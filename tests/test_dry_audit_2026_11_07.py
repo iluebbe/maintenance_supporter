@@ -433,9 +433,15 @@ _TODAY = "2026-11-07"
     ],
     ids=["plain", "details", "details_prefilled", "tag_scan", "disabled", "too_early"],
 )
-async def test_the_buttons_refusal_is_the_one_completing_raises(hass: HomeAssistant, task: dict[str, Any], refusal: str | None) -> None:
+async def test_the_buttons_refusal_is_the_one_completing_raises(
+    hass: HomeAssistant, freezer: Any, task: dict[str, Any], refusal: str | None
+) -> None:
     from homeassistant.exceptions import ServiceValidationError
 
+    # "Too early" is read off the clock: done on _TODAY and due 30 days later,
+    # the task may be completed from five days before that. Without a fixed
+    # day the case stopped being too early on 2026-12-02, and master went red.
+    freezer.move_to(f"{_TODAY} 12:00:00")
     obj = await _object(hass, **task)
     coord = obj.runtime_data.coordinator
     predicted = coord.unattended_refusal(TASK_ID_1, source="notification_action")
