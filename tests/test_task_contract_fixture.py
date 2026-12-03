@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -120,6 +121,11 @@ _MAXIMAL_TASK = {
 }
 
 
+# The day the committed fixture describes (its rotation: overdue since
+# 2026-09-01, the next turn on 2026-12-01).
+_FIXTURE_DAY = "2026-11-20 12:00:00"
+
+
 async def _build_contract_summary(hass: HomeAssistant) -> dict:
     from custom_components.maintenance_supporter.websocket import _build_task_summary
     from custom_components.maintenance_supporter.helpers.object_create import async_create_object
@@ -169,14 +175,19 @@ async def _build_contract_summary(hass: HomeAssistant) -> dict:
     return _build_task_summary(hass, "contract_task", task_data, None, None)
 
 
-async def test_summary_matches_committed_contract_fixture(hass: HomeAssistant) -> None:
+async def test_summary_matches_committed_contract_fixture(hass: HomeAssistant, freezer: Any) -> None:
     """The committed fixture IS the current summary for the maximal task.
 
     On mismatch: if the change is intentional, regenerate via
     ``MS_REGEN_CONTRACT=1 python -m pytest tests/test_task_contract_fixture.py``
     and re-run the FRONTEND suite — the dialog round-trip test consumes the
     same file and will tell you whether the dialog carries the new shape.
+
+    The summary is built on a fixed day: ``upcoming_turns`` lists the turns
+    from today on, so the fixture stopped matching when its second turn
+    (2026-12-01) had passed, and master went red.
     """
+    freezer.move_to(_FIXTURE_DAY)
     summary = await _build_contract_summary(hass)
     # JSON round-trip normalizes tuples/OrderedDicts the same way the WS layer does.
     summary_json = json.loads(json.dumps(summary, default=str, sort_keys=True))
