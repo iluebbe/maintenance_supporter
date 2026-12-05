@@ -1353,7 +1353,7 @@
           "go_back": "Volver"
         },
         "data_description": {
-          "phases_text": "Un paso por línea, en el orden del ciclo. \"Nombre: punto; punto\" define la lista de esa fase. Las piezas y campos obligatorios por fase se editan en el panel y aquí se conservan.",
+          "phases_text": "Un paso por línea, en el orden del ciclo (p. ej. Girar las cuchillas / Girar las cuchillas / Sustituir las cuchillas). \"Nombre: punto; punto\" define la lista de esa fase. Las piezas y campos obligatorios por fase se editan en el panel y aquí se conservan.",
           "go_back": "Volver a las acciones de tarea sin guardar."
         }
       },

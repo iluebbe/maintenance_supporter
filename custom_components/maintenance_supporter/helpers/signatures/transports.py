@@ -79,7 +79,7 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "zha": IntegrationSignature(
         name="Zigbee (ZHA)",
-        verified="2026-07-18 (lock) / 2026-09-27 (STARKVIND filter) @ home-assistant/core 2026.9 + dev, zigpy/zha 2.2.0 + dev",
+        verified="2026-07-18 (lock) / 2026-12-02 (STARKVIND filter) @ home-assistant/core dev, zigpy/zha dev (da12a43), zha-quirks dev (1c6d1dc)",
         source=(
             "home-assistant/core homeassistant/components/zha/lock.py "
             "(lock platform verified present). Locks carry no wear sensor — "
@@ -97,7 +97,11 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "IkeaDeviceRunTime 'device_run_time' is the purifier's own "
             "lifetime, not the filter's, and the zhaquirks 'lifetime' sensor "
             "(Schneider W599001 smoke alarm, half-years, meaning undocumented) "
-            "is not signed."
+            "is not signed. Since zigpy/zha#865 (2026-11-25) the purifier's "
+            "entities come from zha-quirks (zhaquirks/ikea/starkvind.py, "
+            "quirks v2) instead of the library's IkeaFilterRunTime class: "
+            "same unique id, translation_key 'filter_run_time', DURATION, "
+            "MINUTES and DIAGNOSTIC, so the duty reads it unchanged."
         ),
         tasks=(
             LOCK_CYLINDER_CYCLES,

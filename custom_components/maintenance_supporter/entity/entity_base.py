@@ -99,24 +99,29 @@ class MaintenanceEntity(CoordinatorEntity[MaintenanceCoordinator]):
 
         identifiers = {(DOMAIN, self.coordinator.entry.unique_id or "")}
 
-        device_info = DeviceInfo(
-            identifiers=identifiers,
-            name=obj.get("name", "Unknown"),
-        )
-
+        # Collected first and handed over in ONE call: Home Assistant 2026.12
+        # made DeviceInfo a dataclass, and setting a key on it afterwards is
+        # deprecated (a warning at every start, gone in 2027.12). The call
+        # reads the same on every core.
+        info: dict[str, Any] = {"identifiers": identifiers, "name": obj.get("name", "Unknown")}
         if obj.get("manufacturer"):
-            device_info["manufacturer"] = obj["manufacturer"]
+            info["manufacturer"] = obj["manufacturer"]
         if obj.get("model"):
-            device_info["model"] = obj["model"]
+            info["model"] = obj["model"]
         if obj.get("serial_number"):
-            device_info["serial_number"] = obj["serial_number"]
+            info["serial_number"] = obj["serial_number"]
         # suggested_area is looked up by NAME: the area id passed here made
         # Home Assistant create a second area called e.g. "living_room" next
         # to "Living Room" and put the device in it (bug audit 2026-09-29).
         # An id no area has any more suggests nothing.
         if isinstance(obj.get("area_id"), str) and (area := ar.async_get(self.hass).async_get_area(obj["area_id"])):
-            device_info["suggested_area"] = area.name
+            info["suggested_area"] = area.name
 
+        # Called through an untyped name: under mypy the TypedDict of the
+        # older cores takes no ** of a plain dict, and one ignore comment
+        # cannot be right for both generations.
+        build: Any = DeviceInfo
+        device_info: DeviceInfo = build(**info)
         return device_info
 
     @property

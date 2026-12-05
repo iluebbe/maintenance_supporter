@@ -124,11 +124,11 @@ yourself: CI fails when the tree misses a module or its figures drifted.
 
 ## Translations
 
-Panel strings live in `custom_components/maintenance_supporter/frontend-src/locales/<lang>.json` (23 languages; runtime-loaded, only `en.json` is bundled). Config-flow strings live in `custom_components/maintenance_supporter/translations/<lang>.json`.
+Panel strings live in `custom_components/maintenance_supporter/frontend-src/locales/<lang>.json` (24 languages; runtime-loaded, only `en.json` is bundled). Config-flow strings live in `custom_components/maintenance_supporter/translations/<lang>.json`.
 
 When adding a key:
 
-1. Add it to **all 23 languages** — this is enforced, not aspirational. CI
+1. Add it to **all 24 languages** — this is enforced, not aspirational. CI
    checks both key parity *and* that the value was actually translated
    (an English string copied into every file fails the gate).
 2. Use the helper rather than editing 22 files by hand; it refuses to run
@@ -170,7 +170,7 @@ Maintainer-only. Sequence:
 2. Move CHANGELOG `[Unreleased]` block to the new version heading
 3. `git commit + push`
 4. `gh release create v<version> --notes "..."` — HACS picks up new versions from GitHub Releases, not commits/tags alone.
-5. The **Release ZIP** workflow then attaches `maintenance_supporter.zip` automatically. This asset is mandatory: `hacs.json` declares `zip_release`, so HACS installs *only* from the asset — verify the workflow ran green before announcing a release. If it failed, attach manually: `git archive v<version>:custom_components/maintenance_supporter --format=zip -o maintenance_supporter.zip && gh release upload v<version> maintenance_supporter.zip`.
+5. The **Release ZIP** workflow then attaches `maintenance_supporter.zip` automatically (built by `scripts/build_release_zip.py`: the integration folder without `frontend-src/`; `tests/test_release_zip.py` builds the same ZIP on every CI run). This asset is mandatory: `hacs.json` declares `zip_release`, so HACS installs *only* from the asset — verify the workflow ran green before announcing a release. If it failed, attach manually: `git archive v<version>:custom_components/maintenance_supporter --format=zip -o maintenance_supporter.zip && gh release upload v<version> maintenance_supporter.zip`.
 
 ## Reporting issues
 

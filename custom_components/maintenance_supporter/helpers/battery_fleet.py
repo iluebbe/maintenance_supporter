@@ -1405,9 +1405,15 @@ def read_batteries(hass: HomeAssistant) -> list[Battery]:
                 level = snap.get("level")
         if not available and not low:
             continue
-        name = rec["name"]
-        if not name and rec["device_id"] and (dev := dev_reg.async_get(rec["device_id"])):
+        # #308: the row stands for the DEVICE (the pass groups per device), so
+        # it reads the device's name, like a Battery Notes row. The sensor's
+        # friendly name ends with the entity's own part ("Hall Lock Battery",
+        # with the Companion App "Pad 21051182G Battery level") and names
+        # only a battery sensor that has no device.
+        name = None
+        if rec["device_id"] and (dev := dev_reg.async_get(rec["device_id"])):
             name = dev.name_by_user or dev.name
+        name = name or rec["name"]
         note = type_note_by_device.get(rec["device_id"]) if rec["device_id"] else None
         if note is None:
             note = type_note_by_base.get(rec["eid"].split(".", 1)[1])

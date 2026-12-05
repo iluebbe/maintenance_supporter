@@ -285,7 +285,11 @@ async function runCombo(mode, browserName, vp) {
     await panel.evaluate((p) => p._showAllParts());
     await sleep(2000);
     const parts = await page.evaluate(measureTable, ".objects-table");
-    if (parts.missing) record(combo, "all-parts table", (await panel.locator(".empty-state").count()) ? [] : ["no table and no empty state"]);
+    // A narrow or tight panel lists the parts instead (maintenance-parts-list).
+    if (parts.missing) {
+      const other = (await panel.locator(".empty-state").count()) + (await panel.locator("maintenance-parts-list.all-parts-list").count());
+      record(combo, "all-parts table", other ? [] : ["no table, no list and no empty state"]);
+    }
     else record(combo, `all-parts table (${parts.rows} rows${parts.scrollsInside ? `, ${parts.width} px scrolls in ${parts.box} px` : ""})`, parts.problems);
     await shot("parts");
   } catch (e) {

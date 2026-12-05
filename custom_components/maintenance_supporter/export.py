@@ -293,6 +293,8 @@ def _build_export_object(
                 **part,
                 "stock": store.get_part_stock(part["id"]) if store is not None else None,
                 **({"restoring": store.get_part_restoring(part["id"])} if store is not None and part.get("reuse") else {}),
+                # D#292: the dated part of the stock.
+                **({"batches": batches} if store is not None and (batches := store.get_part_batches(part["id"])) else {}),
                 # #261: what is on order is part of the shelf's state.
                 **({"on_order": order} if store is not None and (order := store.get_part_order(part["id"])) is not None else {}),
             }

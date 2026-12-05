@@ -23,8 +23,9 @@ def normalize_language(hass: HomeAssistant) -> str:
     keeps every consumer identical, so a regional-code user never silently
     falls back to English. Defaults to ``en`` when the language is unset.
 
-    Brazilian Portuguese is the one regional variant with its OWN tables
-    (``pt-br``) — it must not collapse into European ``pt``.
+    Two regional variants have their OWN tables and must not collapse into
+    their base language: Brazilian Portuguese (``pt-br``, not European
+    ``pt``) and Traditional Chinese (``zh-hant``, not Simplified ``zh``).
     """
     return normalize_language_code(getattr(hass.config, "language", None))
 
@@ -36,16 +37,25 @@ def request_language(hass: HomeAssistant, language: str | None) -> str:
     return normalize_language_code(language) if language else normalize_language(hass)
 
 
+#: The parts of a Chinese code that mean Traditional script: the script
+#: itself (Home Assistant's ``zh-Hant``) and the regions that write it
+#: (Assist's ``zh-tw`` and ``zh-hk``, and Macau).
+_TRADITIONAL_CHINESE_PARTS = frozenset({"hant", "tw", "hk", "mo"})
+
+
 def normalize_language_code(code: str | None) -> str:
     """Normalize a raw language code to a table key (idempotent).
 
     Every consumer that accepts an explicit ``language`` parameter must run
     it through here instead of truncating to two letters itself — a bare
-    ``[:2]`` would collapse ``pt-BR`` into European ``pt``.
+    ``[:2]`` would collapse ``pt-BR`` into European ``pt`` and ``zh-Hant``
+    into Simplified ``zh``.
     """
-    lang = str(code or "en").lower()
+    lang = str(code or "en").lower().replace("_", "-")
     if lang.startswith("pt") and lang.endswith("br"):
         return "pt-br"
+    if lang.startswith("zh") and _TRADITIONAL_CHINESE_PARTS.intersection(lang.split("-")[1:]):
+        return "zh-hant"
     return lang[:2]
 
 

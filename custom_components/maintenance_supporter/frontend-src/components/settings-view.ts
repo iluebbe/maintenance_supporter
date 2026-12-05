@@ -8,7 +8,7 @@ import type { HomeAssistant, AdvancedFeatures, BudgetStatus, HAUser } from "../t
 import { t, langOf, personStyles, syncCurrencyDecimals, formatNumber } from "../styles";
 import { signApiPath } from "../helpers/document-url";
 import { downloadUrl } from "../helpers/download";
-import { isCsvExport } from "../helpers/import-format";
+import { importSkipped, isCsvExport, type ImportSkipKind, type ImportSkipped } from "../helpers/import-format";
 import { UserService } from "../user-service";
 import { AVATAR_PALETTE, personOf, renderPersonAvatar } from "../helpers/person";
 import { OBJECT_COLUMNS, sanitizeColumns } from "../helpers/object-columns";
@@ -35,6 +35,13 @@ import { normLang } from "../helpers/locale-core";
 import { checkField } from "../helpers/check-field";
 import { toggleWeekday, weekdayChipStyles, weekdayChips } from "../helpers/weekday-chips";
 import { onActivationKey } from "../helpers/keyboard";
+
+/** D#309: one sentence per reason an import left objects out. */
+const IMPORT_SKIPPED_TEXT: Record<ImportSkipKind, string> = {
+  exists: "settings_import_skipped_exists",
+  invalid: "settings_import_skipped_invalid",
+  error: "settings_import_skipped_error",
+};
 
 /** One household member and the notify services they actually resolve to.
  *  Empty `services` means no Companion device is linked, so their reminders
@@ -203,7 +210,7 @@ interface VacationPreviewRow {
 // enforced by tests/test_frontend_const_parity.py (drift fails CI).
 const CURRENCIES = [
   "EUR", "USD", "GBP", "JPY", "CHF", "CAD", "AUD", "NZD", "CNY", "INR", "BRL",
-  "CZK", "PLN", "RUB", "SEK", "NOK", "DKK", "UAH",
+  "CZK", "PLN", "RUB", "SEK", "NOK", "DKK", "UAH", "ZAR",
 ];
 
 /** The currency_decimals <select> options — derived from the registry range
@@ -222,6 +229,8 @@ export class MaintenanceSettingsView extends LitElement {
   /** People an import's tasks pointed at that match nobody on this instance
    *  (by name) — their assignments were cleared; shown until the next import. */
   @state() private _importUnmatched: string[] = [];
+  /** D#309: the objects the last import left out, by reason. */
+  @state() private _importSkipped: ImportSkipped[] = [];
   @state() private _importLoading = false;
   @state() private _includeHistory = true;
   /** D#253: the history CSV's optional date range (YYYY-MM-DD, "" = open). */
@@ -2155,8 +2164,15 @@ export class MaintenanceSettingsView extends LitElement {
               ${this._importLoading ? "…" : t("settings_import_btn", L)}
             </button>
           </div>
+          ${this._importSkipped.map((group) => html`
+            <div class="import-notice import-skipped" data-kind=${group.kind}>
+              ${t(IMPORT_SKIPPED_TEXT[group.kind], L).replace(
+                "{names}",
+                group.names.join(", ") + (group.more ? `, … (+${group.more})` : ""),
+              )}
+            </div>`)}
           ${this._importUnmatched.length
-            ? html`<div class="import-notice">
+            ? html`<div class="import-notice import-unmatched">
                 ${t("settings_import_unmatched_users", L).replace("{names}", this._importUnmatched.join(", "))}
               </div>`
             : nothing}
@@ -2263,7 +2279,8 @@ export class MaintenanceSettingsView extends LitElement {
     // parses JSON and YAML alike.
     const isCsv = isCsvExport(content);
     this._importUnmatched = [];
-    const result = await this._ws<{ created: number; unmatched_users?: string[] }>(
+    this._importSkipped = [];
+    const result = await this._ws<{ created: number; unmatched_users?: string[]; errors?: unknown }>(
       isCsv
         ? { type: "maintenance_supporter/csv/import", csv_content: content }
         : { type: "maintenance_supporter/json/import", json_content: content },
@@ -2272,9 +2289,17 @@ export class MaintenanceSettingsView extends LitElement {
     );
     if (!result) return;
     const count = result.created ?? 0;
-    this._showToast(t("settings_import_success", this._lang).replace("{count}", String(count)));
+    // D#309: the reply names the objects it left out; "0 objects imported
+    // successfully" was all the page said of a file whose object exists
+    // already. With something left out the text stays, to be corrected and
+    // sent again (what did arrive is left out the next time, by its name).
+    const skipped = importSkipped(result.errors);
+    if (count > 0 || !skipped.length) {
+      this._showToast(t("settings_import_success", this._lang).replace("{count}", String(count)));
+    }
+    this._importSkipped = skipped;
     this._importUnmatched = Array.isArray(result.unmatched_users) ? result.unmatched_users : [];
-    this._importCsv = "";
+    if (!skipped.length) this._importCsv = "";
     this.dispatchEvent(new CustomEvent("settings-changed"));
   }
 
@@ -2351,6 +2376,8 @@ export class MaintenanceSettingsView extends LitElement {
       background: rgba(255, 152, 0, 0.1);
       border: 1px solid rgba(255, 152, 0, 0.35);
       font-size: 13.5px; line-height: 1.45;
+      /* object names come from the file: a long one must not widen the page */
+      overflow-wrap: anywhere;
     }
     .bn-note {
       display: flex; align-items: flex-start; gap: 10px;

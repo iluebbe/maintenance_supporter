@@ -13,7 +13,9 @@
     "battery_replacements",
     "battery_low_latch",
     "battery_installed_cells",
-    "restoring"
+    "restoring",
+    "stock",
+    "batches"
   ],
   "runtime_only_state": {
     "next_history_ref": "re-derived from the highest history number at the next completion",

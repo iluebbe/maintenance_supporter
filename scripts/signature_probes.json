@@ -475,13 +475,14 @@
   "urls": [
    "https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/zha/lock.py",
    "https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/zha/strings.json",
-   "https://raw.githubusercontent.com/zigpy/zha/dev/zha/application/platforms/sensor/__init__.py"
+   "https://raw.githubusercontent.com/zigpy/zha-device-handlers/dev/zhaquirks/ikea/starkvind.py"
   ],
   "strings": [
    "LockEntity",
    "\"filter_run_time\": {",
-   "class IkeaFilterRunTime",
-   "_attr_translation_key: str = \"filter_run_time\""
+   "attribute_name=IkeaAirpurifier.AttributeDefs.filter_run_time.name",
+   "translation_key=\"filter_run_time\"",
+   "unit=UnitOfTime.MINUTES"
   ]
  },
  "mqtt": {
@@ -1418,17 +1419,26 @@
  },
  "epson_workforce": {
   "urls": [
-   "https://raw.githubusercontent.com/lymanepp/ha-epson-workforce/master/custom_components/epson_workforce/sensor.py"
+   "https://raw.githubusercontent.com/lymanepp/ha-epson-workforce/master/custom_components/epson_workforce/sensor.py",
+   "https://raw.githubusercontent.com/lymanepp/ha-epson-workforce/master/custom_components/epson_workforce/strings.json"
   ],
   "strings": [
-   "Ink level Black",
-   "Ink level Photoblack",
-   "Ink level Gray",
-   "Ink level Cyan",
-   "Ink level Magenta",
-   "Ink level Yellow",
-   "Ink level Light Cyan",
-   "Ink level Light Magenta"
+   "translation_key=\"ink_bk\"",
+   "translation_key=\"ink_pb\"",
+   "translation_key=\"ink_gy\"",
+   "translation_key=\"ink_c\"",
+   "translation_key=\"ink_m\"",
+   "translation_key=\"ink_y\"",
+   "translation_key=\"ink_lc\"",
+   "translation_key=\"ink_lm\"",
+   "\"Ink level Black\"",
+   "\"Ink level Photoblack\"",
+   "\"Ink level Gray\"",
+   "\"Ink level Cyan\"",
+   "\"Ink level Magenta\"",
+   "\"Ink level Yellow\"",
+   "\"Ink level Light Cyan\"",
+   "\"Ink level Light Magenta\""
   ]
  },
  "ha_creality_ws": {
@@ -2736,13 +2746,13 @@
  },
  "maestro_mcz": {
   "urls": [
-   "https://raw.githubusercontent.com/Robbe-B/maestro_mcz/main/custom_components/maestro_mcz/maestro/models/model_definitions.py",
+   "https://raw.githubusercontent.com/Robbe-B/maestro_mcz/main/custom_components/maestro_mcz/entity_descriptions.py",
    "https://raw.githubusercontent.com/Robbe-B/maestro_mcz/main/custom_components/maestro_mcz/sensor.py"
   ],
   "strings": [
-   "\"ore_prox_manut\"",
-   "\"next_maintenance\"",
-   "self._attr_translation_key = supported_sensor.translation_key"
+   "identity_suffix=\"ore_prox_manut\"",
+   "translation_key=\"next_maintenance\"",
+   "self._attr_translation_key = description.translation_key"
   ]
  },
  "bosch_homecom": {
@@ -3064,8 +3074,8 @@
    "translation_key=\"rita_descale_autonomy\"",
    "translation_key=\"muji_reset_filter_clean\"",
    "translation_key=\"muji_reset_filter_replace\"",
-   "c.async_reset_filter(\"D0520D\", 720)",
-   "c.async_reset_filter(\"D0540E\", 4800)"
+   "c.async_reset_filter(\"D0520D\", \"D05207\"",
+   "c.async_reset_filter(\"D0540E\", \"D05408\""
   ]
  },
  "rituals_perfume_genie": {

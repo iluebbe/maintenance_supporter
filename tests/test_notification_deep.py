@@ -614,11 +614,16 @@ async def test_mgr_lang_normalizes_regional_code(hass: HomeAssistant) -> None:
     hass.config.language = "pt-PT"
     assert NotificationManager(hass)._lang == "pt"
 
-    # zh-Hans / zh-Hant collapse to the "zh" key the translation uses.
+    # zh-Hans reads the "zh" block. Traditional Chinese has its own since
+    # 2026-11 (it read the Simplified one before): zh-Hant as Home Assistant
+    # spells it, zh-TW as Assist does.
     hass.config.language = "zh-Hans"
     assert NotificationManager(hass)._lang == "zh"
-    hass.config.language = "zh-Hant"
-    assert NotificationManager(hass)._lang == "zh"
+    for code in ("zh-Hant", "zh-TW"):
+        hass.config.language = code
+        mgr = NotificationManager(hass)
+        assert mgr._lang == "zh-hant"
+        assert _notif_t("overdue_title", mgr._lang) not in (_notif_t("overdue_title", "en"), _notif_t("overdue_title", "zh"))
 
 
 async def test_mgr_disabled(hass: HomeAssistant) -> None:

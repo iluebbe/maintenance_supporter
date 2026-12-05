@@ -141,6 +141,7 @@ _KIND_EXTRAS = {
     "completed": {"reason", "completed_by", "completed_by_name", "completed_at"},
     "digest": {"overdue", "due_soon"},
     "warranty": {"names", "days"},
+    "part_expiry": {"expiring", "expired", "days"},  # D#292
     "budget": {"period", "spent", "budget", "percent"},
     "place_arrival": {"place", "place_name"},  # 2026-10 places
 }

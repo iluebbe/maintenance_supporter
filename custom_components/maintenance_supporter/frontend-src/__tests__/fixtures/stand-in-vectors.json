@@ -1,0 +1,23 @@
+{
+  "_comment": "#293: who keeps the turn when somebody else did a task of a rotation. One rule in two languages: helpers/assignees.py keeps_turn_for (decides) and helpers/stand-in.ts keepsTurnFor (what the completion dialog shows before the tap). tests/test_rotation_stand_in.py and __tests__/stand-in.test.ts read these vectors. keep_turn: null = nobody said, the rule decides.",
+  "vectors": [
+    { "note": "the person on duty did it", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "anna", "keep_turn": null, "expected": null },
+    { "note": "somebody of the rotation stood in", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": null, "expected": "anna" },
+    { "note": "the last of the pool stood in", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "mum" }, "completed_by": "lena", "keep_turn": null, "expected": "mum" },
+    { "note": "an account outside the rotation acts for the person on duty", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "dad", "keep_turn": null, "expected": null },
+    { "note": "nobody named", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": null, "keep_turn": null, "expected": null },
+    { "note": "the dialog: the turn moves on all the same", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": false, "expected": null },
+    { "note": "the dialog: an outsider stood in", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "dad", "keep_turn": true, "expected": "anna" },
+    { "note": "the dialog cannot keep the turn of the person who did it", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "anna", "keep_turn": true, "expected": null },
+    { "note": "a random rotation hands on too", "task": { "assignee_pool": ["anna", "mum"], "rotation_strategy": "random", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": null, "expected": "anna" },
+    { "note": "least_completed counts who did it: no turn to keep", "task": { "assignee_pool": ["anna", "mum"], "rotation_strategy": "least_completed", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": null, "expected": null },
+    { "note": "least_completed, although the dialog says so", "task": { "assignee_pool": ["anna", "mum"], "rotation_strategy": "least_completed", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "expected": null },
+    { "note": "by_weekday follows the due date", "task": { "assignee_pool": ["anna", "mum"], "rotation_strategy": "by_weekday", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "expected": null },
+    { "note": "shared with people, no rotation", "task": { "assignee_pool": ["anna", "mum"], "rotation_strategy": null, "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "expected": null },
+    { "note": "a rotation of one hands on to nobody", "task": { "assignee_pool": ["anna"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "expected": null },
+    { "note": "nobody on duty", "task": { "assignee_pool": ["anna", "mum"], "rotation_strategy": "round_robin", "responsible_user_id": null }, "completed_by": "mum", "keep_turn": null, "expected": null },
+    { "note": "the person on duty is not of the rotation", "task": { "assignee_pool": ["anna", "mum"], "rotation_strategy": "round_robin", "responsible_user_id": "dad" }, "completed_by": "mum", "keep_turn": null, "expected": null },
+    { "note": "no pool at all", "task": { "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "expected": null },
+    { "note": "empty ids in the pool do not count", "task": { "assignee_pool": ["anna", ""], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "expected": null }
+  ]
+}

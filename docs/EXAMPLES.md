@@ -754,6 +754,25 @@ type: custom:maintenance-battery-fleet-card
 title: Batteries   # optional; the card brings its own header if omitted
 ```
 
+### A person's own dashboard: their tasks and their parts
+
+Two cards make a simple view for one member of the household (#294): the
+task card with a saved view on *My tasks*, and the parts card with the
+objects they look after.
+
+```yaml
+type: vertical-stack
+cards:
+  - type: custom:maintenance-supporter-card
+    view_id: 0f3c9a1e          # a saved view whose person filter is "My tasks";
+                               # pick it under "Saved view" in the card editor
+  - type: custom:maintenance-supporter-parts-card
+    title: Supplies
+    filter_objects:
+      - Dishwasher
+      - Washing machine
+```
+
 ### Gauge / Progress-Bar Countdown
 
 Each task registers a **days-until-due countdown sensor** (disabled by

@@ -24,8 +24,8 @@ is passed in here as a plain ``{part_id: stock}`` map.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Collection, Iterator, Mapping
-from datetime import date
+from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
+from datetime import date, timedelta
 from typing import Any
 from urllib.parse import quote, quote_plus
 from uuid import uuid4
@@ -45,6 +45,15 @@ MAX_PART_NOTES = 500
 MAX_PART_UNIT = 16
 MAX_PART_URL = 500
 MAX_PART_COST = 100_000.0
+# #294: further barcodes of one part (another brand, another pack size).
+MAX_PART_ALT_GTINS = 20
+# D#292: how long a newly bought one keeps, and how many dated batches of a
+# part the Store holds (purchases with different expiry dates).
+MAX_PART_SHELF_LIFE_DAYS = 36_500
+MAX_PART_BATCHES = 50
+#: A batch is "expiring soon" this many days before its date: the panel
+#: marks it and the morning pass announces it once.
+PART_EXPIRY_WARNING_DAYS = 14
 # Stock counts the part's unit — with a package size (#98 follow-up) that is
 # millilitres or grams, where 25 kg of salt is 25 000.
 MAX_PART_STOCK = 100_000
@@ -112,6 +121,7 @@ _BUY_NAME_TEMPLATES = {
     "sv": "Köp {name}",
     "uk": "Купити {name}",
     "zh": "购买{name}",
+    "zh-hant": "購買{name}",
     "pt-br": "Comprar {name}",
     "hu": "{name} vásárlása",
     "ko": "{name} 구매",
@@ -195,6 +205,47 @@ def validate_gtin(raw: Any) -> str | None:
     return s
 
 
+def gtin_key(code: str) -> str:
+    """One product, one key: a GTIN in its 14-digit form (#294).
+
+    The same barcode reads as 12 digits from one scanner (UPC-A) and as 13
+    from the next (EAN-13 with a leading zero); GS1 pads them all to 14.
+    Panel twin: helpers/part-codes.ts gtinKey.
+    """
+    return code.zfill(14)
+
+
+def part_codes(part: Mapping[str, Any]) -> list[str]:
+    """Every barcode a part answers to, as keys: its GTIN and the further
+    ones (#294). The purchase by barcode finds the part through these."""
+    codes = [part.get("gtin"), *(part.get("alt_gtins") or [])]
+    return list(dict.fromkeys(gtin_key(code) for code in codes if isinstance(code, str) and code))
+
+
+def _clean_alt_gtins(raw: Any, primary: str | None) -> list[str]:
+    """The further barcodes of a part (#294): the same thing from another
+    brand or in another pack size, so a purchase is found whichever was
+    bought. Each a valid GTIN; one that repeats the part's own GTIN or
+    another entry (in any length) is dropped."""
+    if raw in (None, ""):
+        return []
+    if isinstance(raw, str):
+        raw = [code for code in re.split(r"[,;\n]+", raw) if code.strip()]
+    if not isinstance(raw, (list, tuple)):
+        raise PartValidationError("alt_gtins must be a list of barcodes")
+    seen = {gtin_key(primary)} if primary else set()
+    codes: list[str] = []
+    for item in raw:
+        code = validate_gtin(item)
+        if code is None or gtin_key(code) in seen:
+            continue
+        seen.add(gtin_key(code))
+        codes.append(code)
+    if len(codes) > MAX_PART_ALT_GTINS:
+        raise PartValidationError(f"at most {MAX_PART_ALT_GTINS} further barcodes per part")
+    return codes
+
+
 # ── Part normalization ───────────────────────────────────────────────────────
 
 
@@ -261,6 +312,10 @@ def portable_stock(part: Mapping[str, Any], raw: Any) -> dict[str, Any]:
     waiting = raw.get("restoring")
     if part.get("reuse") and isinstance(waiting, (int, float)) and not isinstance(waiting, bool) and waiting > 0:
         out["restoring"] = waiting
+    # D#292: the dated part of the stock goes along with it.
+    batches = clean_batches(raw.get("batches"), stock)
+    if batches:
+        out["batches"] = batches
     return out
 
 
@@ -389,6 +444,160 @@ def _clean_cost_mode(raw: Any) -> str | None:
     return str(raw)
 
 
+def _clean_shelf_life(raw: Any) -> int | None:
+    """Days a newly bought one keeps (D#292), or None: it does not expire."""
+    if raw in (None, "", 0, "0", False):
+        return None
+    try:
+        days = int(float(raw))
+    except (TypeError, ValueError) as err:
+        raise PartValidationError("shelf_life_days must be a number of days") from err
+    if not 1 <= days <= MAX_PART_SHELF_LIFE_DAYS:
+        raise PartValidationError(f"shelf_life_days out of range (1-{MAX_PART_SHELF_LIFE_DAYS})")
+    return days
+
+
+# ── Dated batches (D#292) ────────────────────────────────────────────────────
+#
+# "Two identical parts with different expiration dates." The stock stays one
+# number. Beside it the Store keeps the part of it that has a date:
+# ``[{"quantity": 2, "expires": "2027-03-01"}, ...]``; what is left has none.
+# Use takes what expires first, so nobody has to say which box was opened.
+
+
+def clean_batches(raw: Any, stock: float | None) -> list[dict[str, Any]]:
+    """Dated batches as the Store keeps them: an ISO day and a quantity
+    above zero each, one entry per day, the earliest first, and together
+    never more than ``stock`` (the earliest give way: they were used)."""
+    if not isinstance(raw, (list, tuple)) or not stock or stock <= 0:
+        return []
+    by_day: dict[str, float] = {}
+    warned: set[str] = set()
+    for item in raw:
+        if not isinstance(item, Mapping):
+            continue
+        quantity, expires = item.get("quantity"), item.get("expires")
+        if isinstance(quantity, bool) or not isinstance(quantity, (int, float)) or quantity <= 0 or not isinstance(expires, str):
+            continue
+        try:
+            day = date.fromisoformat(expires[:10]).isoformat()
+        except ValueError:
+            continue
+        by_day[day] = by_day.get(day, 0) + float(quantity)
+        if item.get("warned"):
+            warned.add(day)
+    batches: list[dict[str, Any]] = []
+    for day, quantity in sorted(by_day.items()):
+        batch: dict[str, Any] = {"quantity": round_qty(quantity), "expires": day}
+        if day in warned:
+            batch["warned"] = True
+        batches.append(batch)
+    batches = take_from_batches(batches, sum(float(b["quantity"]) for b in batches) - float(stock))
+    return batches[-MAX_PART_BATCHES:]
+
+
+def take_from_batches(batches: Sequence[Mapping[str, Any]], quantity: float) -> list[dict[str, Any]]:
+    """``batches`` (earliest first) after ``quantity`` was used: what expires
+    first goes first. More than they hold empties them; the rest came from
+    the stock without a date."""
+    left = round2(float(quantity))
+    kept: list[dict[str, Any]] = []
+    for batch in batches:
+        if left <= 0:
+            kept.append(dict(batch))
+            continue
+        rest = round_qty(float(batch["quantity"]) - left)
+        left = round2(left - float(batch["quantity"]))
+        if rest > 0:
+            kept.append({**batch, "quantity": rest})
+    return kept
+
+
+def batch_expiry(part: Mapping[str, Any], bought_on: date, on_package: date | None = None) -> date | None:
+    """When a purchase expires: the date on the package when one was given,
+    else the day it was bought plus the part's shelf life, else never. A
+    reusable part (charged, sharpened and used again) has no such date."""
+    if part.get("reuse"):
+        return None
+    if on_package is not None:
+        return on_package
+    days = part.get("shelf_life_days")
+    return bought_on + timedelta(days=int(days)) if isinstance(days, int) and not isinstance(days, bool) and days > 0 else None
+
+
+def part_quantity_text(quantity: Any, unit: Any) -> str:
+    """An amount of a part as a notification says it: "2 pcs", "0.5 l",
+    and "3×" for a part without a unit."""
+    amount = round_qty(float(quantity))
+    return f"{amount} {unit}" if unit else f"{amount}×"
+
+
+def valid_expiry(expires: date, bought_on: date) -> bool:
+    """A date a purchase may carry: not before the day it was bought, and
+    within what a shelf life may be (a year 9999 overflows date math)."""
+    return bought_on <= expires <= bought_on + timedelta(days=MAX_PART_SHELF_LIFE_DAYS)
+
+
+def expired_quantity(batches: Sequence[Mapping[str, Any]], today: date) -> float:
+    """How much of the stock is past its date. The date itself is the last
+    good day, as on a package."""
+    day = today.isoformat()
+    return float(round_qty(sum(float(b["quantity"]) for b in batches if b["expires"] < day)))
+
+
+def next_expiry(batches: Sequence[Mapping[str, Any]]) -> str | None:
+    """The earliest date among the batches (ISO), or None."""
+    return min((str(b["expires"]) for b in batches), default=None)
+
+
+def usable_on(stock: float | None, batches: Sequence[Mapping[str, Any]], day: date) -> float | None:
+    """What of the stock is still good on ``day`` (a task's due date)."""
+    if stock is None:
+        return None
+    return float(round_qty(max(0.0, float(stock) - expired_quantity(batches, day))))
+
+
+def short_for_tasks(
+    part_id: str, stock: float | None, batches: Sequence[Mapping[str, Any]], tasks: Sequence[Mapping[str, Any]]
+) -> list[dict[str, Any]]:
+    """The tasks that will find too little of a part still good on their due
+    date, although there is enough of it today (D#292): "an epoxy about to
+    expire right before I need it".
+
+    ``tasks`` are the object's task summaries (``id``, ``name``, ``next_due``,
+    ``consumes_parts``; an archived or disabled one is skipped). Returns
+    ``[{task_id, task_name, due, needed, usable}]``, the earliest due first.
+    Only dated stock can run short this way; without batches the list is
+    empty, and a part that is short today already has its low mark.
+    """
+    if stock is None or not batches:
+        return []
+    short: list[dict[str, Any]] = []
+    for task in tasks:
+        if task.get("archived") or task.get("enabled") is False:
+            continue
+        due_raw = task.get("next_due")
+        if not isinstance(due_raw, str):
+            continue
+        try:
+            due = date.fromisoformat(due_raw[:10])
+        except ValueError:
+            continue
+        needed = sum(
+            float(link.get("quantity", 1) or 1)
+            for link in task.get("consumes_parts") or []
+            if isinstance(link, Mapping) and link.get("part_id") == part_id and not link.get("entry_id")
+        )
+        if needed <= 0 or needed > float(stock):
+            continue
+        usable = usable_on(stock, batches, due)
+        if usable is not None and usable < needed:
+            short.append(
+                {"task_id": task.get("id"), "task_name": task.get("name"), "due": due.isoformat(), "needed": round_qty(needed), "usable": round_qty(usable)}
+            )
+    return sorted(short, key=lambda row: row["due"])
+
+
 def _clean_reuse(raw: Any) -> str | None:
     """One of :data:`REUSE_KINDS`, or None for a part that is used up."""
     if raw in (None, "", False):
@@ -410,11 +619,19 @@ def normalize_part(raw: Mapping[str, Any]) -> dict[str, Any]:
     name = _clean_str(raw.get("name"), "name", MAX_PART_NAME)
     if not name:
         raise PartValidationError("part name must not be empty")
+    gtin = validate_gtin(raw.get("gtin"))
+    alt_gtins = _clean_alt_gtins(raw.get("alt_gtins"), gtin)
+    if gtin is None and alt_gtins:
+        # The first barcode a part learns is its own: the shop search and
+        # the order lines read "gtin".
+        gtin = alt_gtins.pop(0)
     part: dict[str, Any] = {
         "id": str(raw.get("id") or uuid4().hex),
         "name": name,
         "mpn": _clean_str(raw.get("mpn"), "mpn", MAX_PART_MPN),
-        "gtin": validate_gtin(raw.get("gtin")),
+        "gtin": gtin,
+        # #294: further barcodes this part answers to.
+        "alt_gtins": alt_gtins,
         "vendor": _clean_str(raw.get("vendor"), "vendor", MAX_PART_VENDOR),
         "storage_location": _clean_str(raw.get("storage_location"), "storage_location", MAX_PART_STORAGE_LOCATION),
         "product_url": _clean_url(raw.get("product_url")),
@@ -427,6 +644,8 @@ def normalize_part(raw: Mapping[str, Any]) -> dict[str, Any]:
         "package_size": _clean_package_size(raw.get("package_size")),
         "auto_buy_task": bool(raw.get("auto_buy_task")),
         "reuse": _clean_reuse(raw.get("reuse")),
+        # D#292: days a newly bought one keeps; None = it does not expire.
+        "shelf_life_days": _clean_shelf_life(raw.get("shelf_life_days")),
         # #222: purchase / use, or None = the household setting.
         "cost_mode": _clean_cost_mode(raw.get("cost_mode")),
         # Receipt/datasheet via the refcounted DocumentStore (not inline files).

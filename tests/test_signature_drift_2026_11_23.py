@@ -272,7 +272,8 @@ async def test_blueair_consumables_by_translation_key(hass: HomeAssistant, globa
 
 
 def test_redived_entries_bear_the_date_of_the_dive() -> None:
-    for domain in ("generac", "ha_blueair", "maestro_mcz", "proxmoxve", "proxmoxve_custom", "stiebel_eltron_isg", "uconnect"):
+    # maestro_mcz moved its source again a week later: test_signature_drift_2026_12_02
+    for domain in ("generac", "ha_blueair", "proxmoxve", "proxmoxve_custom", "stiebel_eltron_isg", "uconnect"):
         catalog = SIGNATURES[domain]
         assert catalog.verified.startswith("2026-11-23 @ "), domain
         assert catalog.source and catalog.tasks, domain

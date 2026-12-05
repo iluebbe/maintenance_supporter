@@ -199,11 +199,19 @@ describe("spare parts: e-mail order link, move, order (#265, #262, #261)", () =>
     expect(open !== null, "the part without an order offers Ordered…").to.equal(true);
     open!.click();
     await el.updateComplete;
-    const qty = el.shadowRoot!.querySelector<HTMLInputElement>(".order-qty")!;
+    // the form opens below the part's actions; the pill stays, marked
+    const form = el.shadowRoot!.querySelector<HTMLElement & { updateComplete: Promise<unknown> }>('.part-do-form ms-part-quick-form[data-kind="order"]')!;
+    await form.updateComplete;
+    expect(open!.classList.contains("current"), "the pill stays where it is, marked").to.equal(true);
+    const qty = form.shadowRoot!.querySelector<HTMLInputElement>("input.qty")!;
     expect(qty.value, "prefilled with the restock amount").to.equal("3");
-    const day = el.shadowRoot!.querySelector<HTMLElement>(".order-date")!;
+    expect(form.shadowRoot!.querySelector(".f.amount > span")!.textContent, "the amount says what it counts").to.equal("How many were ordered");
+    const day = form.shadowRoot!.querySelector<HTMLElement & { compact: boolean }>("ms-date-field")!;
+    expect(day.compact, "one line beside the amount").to.equal(true);
+    expect(form.shadowRoot!.querySelector(".f.date > span")!.textContent).to.equal("Expected delivery");
     day.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "2026-12-01" } }));
-    el.shadowRoot!.querySelector<HTMLButtonElement>(".order-confirm")!.click();
+    await form.updateComplete;
+    form.shadowRoot!.querySelector<HTMLButtonElement>(".part-pill.confirm")!.click();
     await new Promise((r) => setTimeout(r, 20));
     await el.updateComplete;
     const msg = sent.find((m) => m.type === "maintenance_supporter/part/order");

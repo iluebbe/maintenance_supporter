@@ -21,7 +21,7 @@ from homeassistant.helpers.storage import Store
 from .const import CONF_PARTS, CONF_TASKS, DEFAULT_MAX_HISTORY_ENTRIES, DOMAIN
 from .helpers.dates import local_date_from_iso
 from .helpers.history import latest_anchor_index, latest_anchor_stamp, trim_history
-from .helpers.parts import MAX_PART_STOCK, round_qty
+from .helpers.parts import MAX_PART_STOCK, clean_batches, round_qty, take_from_batches
 from .helpers.pause import write_anchor
 from .models.shapes import AdaptiveConfig, HistoryEntry, StoredTask
 
@@ -368,7 +368,49 @@ class MaintenanceStore:
             if isinstance(order, dict) and order:
                 parts[part_id] = {"on_order": order}
         else:
-            parts.setdefault(part_id, {})["stock"] = min(max(0, round_qty(stock)), MAX_PART_STOCK)
+            state = parts.setdefault(part_id, {})
+            old = state.get("stock")
+            new = min(max(0, round_qty(stock)), MAX_PART_STOCK)
+            state["stock"] = new
+            # D#292: what leaves the stock leaves the batch that expires
+            # first; what comes in has no date until a purchase names one
+            # (add_part_batch). Here, so every writer keeps the two in step.
+            if state.get("batches"):
+                used = float(old) - float(new) if isinstance(old, (int, float)) and not isinstance(old, bool) else 0.0
+                kept = clean_batches(take_from_batches(clean_batches(state["batches"], MAX_PART_STOCK), max(0.0, used)), new)
+                if kept:
+                    state["batches"] = kept
+                else:
+                    state.pop("batches", None)
+
+    # --- dated batches of a part's stock (D#292) ---
+
+    def get_part_batches(self, part_id: str) -> list[dict[str, Any]]:
+        """The dated part of a part's stock, the earliest date first:
+        ``[{"quantity", "expires", "warned"?}]``. Empty for a part that is
+        not counted or whose stock has no dates."""
+        state = self._data.get("parts", {}).get(part_id, {})
+        return clean_batches(state.get("batches"), self.get_part_stock(part_id))
+
+    def set_part_batches(self, part_id: str, batches: Any) -> None:
+        """Replace a counted part's batches (a move, an import, an undo),
+        fitted to its stock."""
+        state = self._data.get("parts", {}).get(part_id)
+        if state is None:
+            return
+        kept = clean_batches(batches, self.get_part_stock(part_id))
+        if kept:
+            state["batches"] = kept
+        else:
+            state.pop("batches", None)
+
+    def add_part_batch(self, part_id: str, quantity: float, expires: str) -> None:
+        """Date ``quantity`` of the stock that just came in (a purchase)."""
+        self.set_part_batches(part_id, [*self.get_part_batches(part_id), {"quantity": quantity, "expires": expires}])
+
+    def mark_part_batches_warned(self, part_id: str, days: set[str]) -> None:
+        """Remember that these dates were announced as expiring soon."""
+        self.set_part_batches(part_id, [{**b, "warned": True} if b["expires"] in days else b for b in self.get_part_batches(part_id)])
 
     def get_part_restoring(self, part_id: str) -> float:
         """How many used items of a reusable part wait to be ready again
@@ -748,10 +790,13 @@ async def async_migrate_to_store(
                 part = dict(part)
                 stock = part.pop("stock")
                 waiting = part.pop("restoring", None)
+                batches = part.pop("batches", None)
                 if isinstance(stock, (int, float)) and not isinstance(stock, bool) and stock >= 0:
                     store.set_part_stock(part_id, stock)
                     if isinstance(waiting, (int, float)) and not isinstance(waiting, bool):
                         store.set_part_restoring(part_id, waiting)
+                    # D#292: a backup's expiry dates.
+                    store.set_part_batches(part_id, batches)
             # #261: a backup's open order, counted stock or not.
             if isinstance(part, dict) and "on_order" in part:
                 part = dict(part)

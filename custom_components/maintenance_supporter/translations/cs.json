@@ -1353,7 +1353,7 @@
           "go_back": "Zpět"
         },
         "data_description": {
-          "phases_text": "Jeden krok na řádek, v pořadí cyklu. \"Název: bod; bod\" nastaví checklist fáze. Díly a povinná pole fáze se upravují v panelu a zde zůstávají zachovány.",
+          "phases_text": "Jeden krok na řádek, v pořadí cyklu (např. Otočení nožů / Otočení nožů / Výměna nožů). \"Název: bod; bod\" nastaví checklist fáze. Díly a povinná pole fáze se upravují v panelu a zde zůstávají zachovány.",
           "go_back": "Návrat k akcím úkolu bez uložení."
         }
       },

@@ -15,10 +15,12 @@
  */
 
 import { LitElement, html, css, nothing } from "lit";
+import { altGtinsList, altGtinsText } from "../helpers/part-codes";
+import { expiryChipStyles, renderExpiryChip } from "../helpers/part-expiry";
 import { isPartLink } from "../helpers/url";
 import { property, state } from "lit/decorators.js";
+import { keyed } from "lit/directives/keyed.js";
 import { t, ensureLocale, langOf, formatCost, formatDate, formatNumber, formatQty } from "../styles";
-import "./ms-date-field";
 import { reuseWaitingText } from "../helpers/part-reuse";
 import { runWs } from "../helpers/ws-run";
 import type { HomeAssistant, MaintenancePart } from "../types";
@@ -30,10 +32,11 @@ import "./ms-part-use";
 import type { PartUsedDetail } from "./ms-part-use";
 // #238: a purchase at any time, with what was paid.
 import "./ms-part-purchase";
-import type { PartBoughtDetail } from "./ms-part-purchase";
+import type { PartBoughtDetail, PartFormKind, PartFormOpenDetail } from "./ms-part-purchase";
+import "./ms-part-quick-form";
+import type { QuickCommitDetail } from "./ms-part-quick-form";
 import { confirmAction } from "../helpers/confirm";
 import { notice } from "../helpers/notice";
-import { commitOnEnter, positiveCount } from "../helpers/keyboard";
 // #265: several parts ordered by e-mail in one message.
 import { isMailOrderPart, orderMails } from "../helpers/order-mail";
 
@@ -48,6 +51,8 @@ interface PartForm {
   vendor: string;
   mpn: string;
   gtin: string;
+  /** #294: the further barcodes, separated by commas. */
+  alt_gtins: string;
   storage_location: string;
   product_url: string;
   unit: string;
@@ -56,6 +61,8 @@ interface PartForm {
   /** #208: "" = used up, else what readies a used one again. */
   reuse: string;
   restoring: string;
+  /** D#292: days a newly bought one keeps; "" = it does not expire. */
+  shelf_life_days: string;
   /** #222: "" = the household setting, else "purchase" / "use". */
   cost_mode: string;
   reorder_threshold: string;
@@ -70,6 +77,7 @@ const EMPTY_FORM: PartForm = {
   vendor: "",
   mpn: "",
   gtin: "",
+  alt_gtins: "",
   storage_location: "",
   product_url: "",
   unit: "",
@@ -77,6 +85,7 @@ const EMPTY_FORM: PartForm = {
   stock: "",
   reuse: "",
   restoring: "",
+  shelf_life_days: "",
   cost_mode: "",
   reorder_threshold: "",
   restock_quantity: "",
@@ -84,6 +93,10 @@ const EMPTY_FORM: PartForm = {
   auto_buy_task: true,
   notes: "",
 };
+
+/** The small forms a part's actions open on the shelf: the two the other
+ *  parts lists have, and the three only the shelf offers. */
+type ShelfFormKind = PartFormKind | "order" | "dispose" | "adjust";
 
 export class MaintenancePartsSection extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
@@ -104,19 +117,11 @@ export class MaintenancePartsSection extends LitElement {
   private _opened: PartForm | null = null;
   @state() private _busy = false;
   @state() private _error = "";
-  @state() private _restockFor: string | null = null;
-  @state() private _restockQty = "";
-  @state() private _restockInvalid = false;
-  /** #218: the part whose dispose field is open, and its count. */
-  @state() private _disposeFor: string | null = null;
-  @state() private _disposeQty = "1";
-  @state() private _disposeInvalid = false;
+  /** The one open small form of the shelf: which part, and which of its
+   *  actions (Use #226, Bought #238, Ordered #261, Dispose #218, Adjust
+   *  stock). Each had a field and a state of its own in the part's row. */
+  @state() private _formFor: { id: string; kind: ShelfFormKind } | null = null;
   @state() private _docsFor: string | null = null;
-  /** #261: the part whose order form is open, its count and delivery day. */
-  @state() private _orderFor: string | null = null;
-  @state() private _orderQty = "1";
-  @state() private _orderDate = "";
-  @state() private _orderInvalid = false;
   /** #262: the object chosen in the open form's "Move to" list. */
   @state() private _moveTo = "";
   /** #265: the parts ticked for an order e-mail. */
@@ -143,9 +148,7 @@ export class MaintenancePartsSection extends LitElement {
     this._editing = null;
     this._opened = null;
     this._moveTo = "";
-    this._restockFor = null;
-    this._disposeFor = null;
-    this._orderFor = null;
+    this._formFor = null;
     this._docsFor = null;
     this._mailPick = new Set();
     this._error = "";
@@ -210,6 +213,9 @@ export class MaintenancePartsSection extends LitElement {
     this._editing = { ...EMPTY_FORM };
     this._opened = null;
     this._moveTo = "";
+    this._formFor = null;
+    this._error = "";
+    this._revealEditForm();
   }
 
   /** #262: move the part being edited to the chosen object, with its
@@ -236,6 +242,7 @@ export class MaintenancePartsSection extends LitElement {
       vendor: part.vendor || "",
       mpn: part.mpn || "",
       gtin: part.gtin || "",
+      alt_gtins: altGtinsText(part.alt_gtins),
       storage_location: part.storage_location || "",
       product_url: part.product_url || "",
       unit: part.unit || "",
@@ -243,6 +250,7 @@ export class MaintenancePartsSection extends LitElement {
       stock: part.stock != null ? String(part.stock) : "",
       reuse: part.reuse || "",
       restoring: part.restoring ? String(part.restoring) : "",
+      shelf_life_days: part.shelf_life_days != null ? String(part.shelf_life_days) : "",
       cost_mode: part.cost_mode || "",
       reorder_threshold: part.reorder_threshold != null ? String(part.reorder_threshold) : "",
       restock_quantity: part.restock_quantity != null ? String(part.restock_quantity) : "",
@@ -252,6 +260,9 @@ export class MaintenancePartsSection extends LitElement {
     };
     this._opened = { ...this._editing };
     this._moveTo = "";
+    this._formFor = null;
+    this._error = "";
+    this._revealEditForm();
   }
 
   private _formValue(f: PartForm): Record<string, unknown> {
@@ -262,6 +273,7 @@ export class MaintenancePartsSection extends LitElement {
       vendor: f.vendor.trim() || null,
       mpn: f.mpn.trim() || null,
       gtin: f.gtin.trim() || null,
+      alt_gtins: altGtinsList(f.alt_gtins),
       storage_location: f.storage_location.trim() || null,
       product_url: f.product_url.trim() || null,
       unit: f.unit.trim() || null,
@@ -269,6 +281,8 @@ export class MaintenancePartsSection extends LitElement {
       stock: num(f.stock),
       reuse: f.reuse || null,
       ...(f.reuse ? { restoring: num(f.restoring) ?? 0 } : {}),
+      // a reusable part (charged, sharpened, used again) has no expiry
+      shelf_life_days: f.reuse ? null : num(f.shelf_life_days),
       ...(this.fleet ? {} : { cost_mode: f.cost_mode || null }),
       reorder_threshold: num(f.reorder_threshold),
       restock_quantity: num(f.restock_quantity),
@@ -316,32 +330,24 @@ export class MaintenancePartsSection extends LitElement {
     if (result !== undefined) this._notifyChanged();
   }
 
-  private async _restock(part: MaintenancePart): Promise<void> {
-    // Enter + a click on ✓ (or a double Enter) fired two restocks — the
-    // stock went up twice (bug audit 2026-09-26). _send sets _busy before
+  private async _restock(part: MaintenancePart, qty: number): Promise<void> {
+    // Enter + a click on the button (or a double Enter) fired two restocks —
+    // the stock went up twice (bug audit 2026-09-26). _send sets _busy before
     // its first await, so the second call lands here and stops.
     if (this._busy) return;
-    const qty = parseFloat(this._restockQty);
-    if (!Number.isFinite(qty) || qty === 0) {
-      // Don't silently swallow a no-op amount — keep the input open and mark
-      // it so the user sees WHY nothing happened (0 / empty / not a number).
-      this._restockInvalid = true;
-      return;
-    }
-    this._restockInvalid = false;
     const result = await this._send<{ stock: number }>({
       type: "maintenance_supporter/part/restock",
       entry_id: this.entryId,
       part_id: part.id,
       delta: qty,
     });
-    this._restockFor = null;
-    if (result !== undefined) {
-      // Instant local feedback; the panel refresh follows via parts-changed.
-      part.stock = result?.stock;
-      this.requestUpdate();
-      this._notifyChanged();
-    }
+    // A refusal stays in the open form, with the reason.
+    if (result === undefined) return;
+    this._closePartForm(part.id, "adjust");
+    // Instant local feedback; the panel refresh follows via parts-changed.
+    part.stock = result?.stock;
+    this.requestUpdate();
+    this._notifyChanged();
   }
 
   /** #208: the used ones of a reusable part are ready again (charged,
@@ -363,18 +369,16 @@ export class MaintenancePartsSection extends LitElement {
 
   /** #218: used ones that cannot be made ready again (a dead cell, a blade
    *  past sharpening) leave the pile without going back to the stock. */
-  private async _dispose(part: MaintenancePart): Promise<void> {
+  private async _dispose(part: MaintenancePart, qty: number): Promise<void> {
     if (this._busy) return;
-    const qty = positiveCount(this._disposeQty);
-    this._disposeInvalid = qty === null;
-    if (qty === null) return;
     const result = await this._send<{ stock: number; restoring: number }>({
       type: "maintenance_supporter/part/dispose",
       entry_id: this.entryId,
       part_id: part.id,
       quantity: qty,
     });
-    this._disposeFor = null;
+    if (result === undefined) return;
+    this._closePartForm(part.id, "dispose");
     if (result) {
       part.stock = result.stock;
       part.restoring = result.restoring;
@@ -395,12 +399,145 @@ export class MaintenancePartsSection extends LitElement {
   private _renderUse(part: MaintenancePart) {
     if (!this.canWrite || !(typeof part.stock === "number" && part.stock > 0)) return nothing;
     return html`<ms-part-use
+      ?current=${this._formFor?.id === part.id && this._formFor.kind === "use"}
+      data-form-trigger=${`${part.id}|use`}
       .hass=${this.hass}
       .entryId=${this.entryId}
       .sparePart=${part}
-      ?notBooked=${partCostMode(part, this.partsCostMode, this.fleet) === "use"}
-      @part-used=${(e: CustomEvent<PartUsedDetail>) => this._onUsed(part, e.detail)}
     ></ms-part-use>`;
+  }
+
+  /** The form a part's action asked for, on a line of its own below the
+   *  part's actions. Keyed: another form, or another part's, starts afresh. */
+  private _renderPartForm(part: MaintenancePart) {
+    if (!this.canWrite || this._formFor?.id !== part.id) return nothing;
+    const L = this._lang;
+    const kind = this._formFor.kind;
+    const onUse = partCostMode(part, this.partsCostMode, this.fleet) === "use";
+    const close = () => this._closePartForm(part.id, kind);
+    const size = typeof part.package_size === "number" && part.package_size > 0 ? part.package_size : null;
+    const stock = typeof part.stock === "number" ? part.stock : 0;
+    let form;
+    if (kind === "use") {
+      form = html`<ms-part-use
+        form-only
+        .hass=${this.hass}
+        .entryId=${this.entryId}
+        .sparePart=${part}
+        ?notBooked=${onUse}
+        @part-used=${(e: CustomEvent<PartUsedDetail>) => this._onUsed(part, e.detail)}
+        @part-form-close=${close}
+      ></ms-part-use>`;
+    } else if (kind === "buy") {
+      form = html`<ms-part-purchase
+        form-only
+        .hass=${this.hass}
+        .entryId=${this.entryId}
+        .sparePart=${part.on_order ? { ...part, restock_quantity: part.on_order.quantity } : part}
+        .currencySymbol=${this.currencySymbol}
+        ?onUse=${onUse}
+        @part-bought=${(e: CustomEvent<PartBoughtDetail>) => this._onBought(part, e.detail)}
+        @part-form-close=${close}
+      ></ms-part-purchase>`;
+    } else if (kind === "order") {
+      // #261: what was ordered (packages of a part bought in packages) and
+      // when it arrives; the reminder waits until then.
+      form = html`<ms-part-quick-form
+        data-kind="order"
+        .hass=${this.hass}
+        .lang=${L}
+        .label=${size ? t("part_bought_packages", L).replace("{size}", formatQty(size, part.unit, L)) : t("part_order_qty", L)}
+        .value=${String(packagesBought(part))}
+        .dateLabel=${t("part_order_date", L)}
+        .hint=${t("part_order_hint", L)}
+        .confirmLabel=${t("part_order_confirm", L)}
+        confirm-icon="mdi:truck-check-outline"
+        .busy=${this._busy}
+        .error=${this._error}
+        @quick-commit=${(e: CustomEvent<QuickCommitDetail>) => this._order(part, e.detail.amount, e.detail.date)}
+        @part-form-close=${close}
+      ></ms-part-quick-form>`;
+    } else if (kind === "dispose") {
+      form = html`<ms-part-quick-form
+        data-kind="dispose"
+        danger
+        .lang=${L}
+        .label=${t("part_dispose_how_many", L)}
+        .value=${"1"}
+        .unit=${part.unit || ""}
+        .max=${part.restoring ?? 0}
+        .hint=${t("part_dispose_hint", L)}
+        .confirmLabel=${t("part_dispose", L)}
+        confirm-icon="mdi:trash-can-outline"
+        .busy=${this._busy}
+        .error=${this._error}
+        @quick-commit=${(e: CustomEvent<QuickCommitDetail>) => this._dispose(part, e.detail.amount)}
+        @part-form-close=${close}
+      ></ms-part-quick-form>`;
+    } else {
+      // A correction: the count was wrong, or something came or went that
+      // was neither used nor bought. A change, up or down; the line below
+      // says what the stock will be. One restock is the part's packages ×
+      // package size (#98 follow-up).
+      form = html`<ms-part-quick-form
+        data-kind="adjust"
+        .lang=${L}
+        .label=${t("part_adjust_by", L)}
+        .value=${String(restockUnits(part))}
+        .unit=${part.unit || ""}
+        .check=${(n: number) => n !== 0}
+        .preview=${(n: number) => t("part_adjust_new", L).replace("{qty}", formatQty(Math.round((stock + n) * 1e6) / 1e6, part.unit, L))}
+        .confirmLabel=${t("part_restock", L)}
+        .busy=${this._busy}
+        .error=${this._error}
+        @quick-commit=${(e: CustomEvent<QuickCommitDetail>) => this._restock(part, e.detail.amount)}
+        @part-form-close=${close}
+      ></ms-part-quick-form>`;
+    }
+    return html`<div class="part-do-form">${keyed(`${part.id}|${kind}`, form)}</div>`;
+  }
+
+  /** An error that the open form says itself (the edit form, or one of the
+   *  small forms the shelf books for): not a second time above the list. */
+  private get _errorInForm(): boolean {
+    const kind = this._formFor?.kind;
+    return !!this._editing || kind === "order" || kind === "dispose" || kind === "adjust";
+  }
+
+  /** A form is closed (booked, cancelled, Escape): the focus goes back to
+   *  what opened it instead of nowhere. Only the form that says so: a
+   *  booking that comes back after another form was opened left that one
+   *  closed (found live: Bought on one part, Use on the next). */
+  private _closePartForm(id: string, kind: ShelfFormKind): void {
+    const was = this._formFor;
+    if (!was || was.id !== id || was.kind !== kind) return;
+    this._formFor = null;
+    const key = `${was.id}|${was.kind}`;
+    void this.updateComplete.then(() =>
+      [...(this.shadowRoot?.querySelectorAll<HTMLElement>("[data-form-trigger]") ?? [])]
+        .find((el) => el.dataset.formTrigger === key)
+        ?.focus(),
+    );
+  }
+
+  /** An action of a part: its form opens, the same action closes it again. */
+  private _togglePartForm(part: MaintenancePart, kind: ShelfFormKind): void {
+    const same = this._formFor?.id === part.id && this._formFor.kind === kind;
+    this._formFor = same ? null : { id: part.id, kind };
+    this._error = "";
+    if (same) return;
+    void this.updateComplete.then(() =>
+      this.shadowRoot?.querySelector(".part-do-form")?.scrollIntoView({ block: "nearest" }),
+    );
+  }
+
+  /** The edit form is shown: in view, the name ready to type. */
+  private _revealEditForm(): void {
+    void this.updateComplete.then(() => {
+      const form = this.shadowRoot?.querySelector<HTMLElement>(".part-form");
+      form?.scrollIntoView({ block: "nearest" });
+      form?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+    });
   }
 
   /** #238: bought — the stock the server booked; the panel reloads for
@@ -415,61 +552,36 @@ export class MaintenancePartsSection extends LitElement {
   private _renderBought(part: MaintenancePart) {
     if (!this.canWrite || typeof part.stock !== "number") return nothing;
     return html`<ms-part-purchase
+      ?current=${this._formFor?.id === part.id && this._formFor.kind === "buy"}
+      data-form-trigger=${`${part.id}|buy`}
       .hass=${this.hass}
       .entryId=${this.entryId}
-      .sparePart=${part.on_order ? { ...part, restock_quantity: part.on_order.quantity } : part}
-      .currencySymbol=${this.currencySymbol}
-      ?onUse=${partCostMode(part, this.partsCostMode, this.fleet) === "use"}
-      @part-bought=${(e: CustomEvent<PartBoughtDetail>) => this._onBought(part, e.detail)}
+      .sparePart=${part}
     ></ms-part-purchase>`;
   }
 
   private _renderDispose(part: MaintenancePart, L: string) {
-    if (this._disposeFor !== part.id) {
-      return html`<button class="ready-again dispose" title=${t("part_dispose_hint", L)} .disabled=${this._busy}
-        @click=${() => {
-          this._disposeFor = part.id;
-          this._disposeQty = "1";
-          this._disposeInvalid = false;
-        }}>
-        <ha-icon icon="mdi:trash-can-outline"></ha-icon>${t("part_dispose", L)}
-      </button>`;
-    }
-    return html`<input
-        class="restock-input dispose-input${this._disposeInvalid ? " invalid" : ""}"
-        type="number"
-        min="1"
-        max=${String(part.restoring ?? 0)}
-        .value=${this._disposeQty}
-        aria-label=${t("part_dispose_how_many", L)}
-        title=${t("part_dispose_how_many", L)}
-        @input=${(e: Event) => (this._disposeQty = (e.target as HTMLInputElement).value)}
-        @keydown=${commitOnEnter(() => void this._dispose(part), () => (this._disposeFor = null))}
-      />
-      <button class="ready-again dispose confirm" title=${t("part_dispose_hint", L)} .disabled=${this._busy} @click=${() => this._dispose(part)}>
-        <ha-icon icon="mdi:check"></ha-icon>${t("part_dispose", L)}
-      </button>
-      <ha-icon-button title=${t("cancel", L)} @click=${() => (this._disposeFor = null)}
-        ><ha-icon icon="mdi:close"></ha-icon
-      ></ha-icon-button>`;
+    const open = this._formFor?.id === part.id && this._formFor.kind === "dispose";
+    return html`<button class="ready-again dispose ${open ? "current" : ""}" title=${t("part_dispose_hint", L)}
+      aria-expanded=${open ? "true" : "false"} data-form-trigger=${`${part.id}|dispose`} .disabled=${this._busy}
+      @click=${() => this._togglePartForm(part, "dispose")}>
+      <ha-icon icon="mdi:trash-can-outline"></ha-icon>${t("part_dispose", L)}
+    </button>`;
   }
 
   /** #261: the part was ordered and arrives later. */
-  private async _order(part: MaintenancePart): Promise<void> {
+  private async _order(part: MaintenancePart, qty: number, date: string): Promise<void> {
     if (this._busy) return;
-    const qty = positiveCount(this._orderQty);
-    this._orderInvalid = qty === null;
-    if (qty === null) return;
     const result = await this._send<{ on_order: MaintenancePart["on_order"] }>({
       type: "maintenance_supporter/part/order",
       entry_id: this.entryId,
       part_id: part.id,
       quantity: qty,
-      ...(this._orderDate ? { expected_date: this._orderDate } : {}),
+      ...(date ? { expected_date: date } : {}),
     });
     if (result === undefined) return;
-    this._orderFor = null;
-    part.on_order = result?.on_order ?? { quantity: qty, expected: this._orderDate || null };
+    this._closePartForm(part.id, "order");
+    part.on_order = result?.on_order ?? { quantity: qty, expected: date || null };
     this.requestUpdate();
     this._notifyChanged();
   }
@@ -488,8 +600,8 @@ export class MaintenancePartsSection extends LitElement {
     this._notifyChanged();
   }
 
-  /** #261: the order line of a part: what is on order and until when, or the
-   *  small form that records an order. */
+  /** #261: the order of a part: what is on order and until when, or the
+   *  pill that opens the form to record one. */
   private _renderOrder(part: MaintenancePart, L: string) {
     const order = part.on_order;
     if (order) {
@@ -509,53 +621,19 @@ export class MaintenancePartsSection extends LitElement {
       </div>`;
     }
     if (!this.canWrite || this.fleet) return nothing;
-    if (this._orderFor !== part.id) {
-      return html`<div class="part-waiting part-order">
-        <button class="ready-again dispose order-open" title=${t("part_order_hint", L)} .disabled=${this._busy}
-          @click=${() => {
-            this._orderFor = part.id;
-            this._orderQty = String(packagesBought(part));
-            this._orderDate = "";
-            this._orderInvalid = false;
-          }}>
-          <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${t("part_order_btn", L)}
-        </button>
-      </div>`;
-    }
+    const open = this._formFor?.id === part.id && this._formFor.kind === "order";
     return html`<div class="part-waiting part-order">
-      <input
-        class="restock-input order-qty${this._orderInvalid ? " invalid" : ""}"
-        type="number"
-        min="0"
-        step="any"
-        .value=${this._orderQty}
-        aria-label=${t("part_order_qty", L)}
-        title=${t("part_order_qty", L)}
-        @input=${(e: Event) => (this._orderQty = (e.target as HTMLInputElement).value)}
-        @keydown=${commitOnEnter(() => void this._order(part), () => (this._orderFor = null))}
-      />
-      <ms-date-field
-        class="order-date"
-        kind="date"
-        clearable
-        .hass=${this.hass}
-        .lang=${L}
-        .label=${t("part_order_date", L)}
-        .value=${this._orderDate}
-        @value-changed=${(e: CustomEvent) => (this._orderDate = (e.detail.value as string) || "")}
-      ></ms-date-field>
-      <button class="ready-again order-confirm" .disabled=${this._busy} @click=${() => this._order(part)}>
-        <ha-icon icon="mdi:check"></ha-icon>${t("part_order_confirm", L)}
+      <button class="ready-again dispose order-open ${open ? "current" : ""}" title=${t("part_order_hint", L)}
+        aria-expanded=${open ? "true" : "false"} data-form-trigger=${`${part.id}|order`} .disabled=${this._busy}
+        @click=${() => this._togglePartForm(part, "order")}>
+        <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${t("part_order_btn", L)}
       </button>
-      <ha-icon-button title=${t("cancel", L)} @click=${() => (this._orderFor = null)}
-        ><ha-icon icon="mdi:close"></ha-icon
-      ></ha-icon-button>
-      <div class="form-hint order-hint">${t("part_order_hint", L)}</div>
     </div>`;
   }
 
   private _identLine(part: MaintenancePart): string {
-    return [part.vendor, part.mpn ? `MPN: ${part.mpn}` : "", part.gtin ? `GTIN: ${part.gtin}` : ""]
+    const more = part.alt_gtins?.length ? ` +${part.alt_gtins.length}` : "";
+    return [part.vendor, part.mpn ? `MPN: ${part.mpn}` : "", part.gtin ? `GTIN: ${part.gtin}${more}` : ""]
       .filter(Boolean)
       .join(" · ");
   }
@@ -565,8 +643,10 @@ export class MaintenancePartsSection extends LitElement {
     const tracked = part.stock !== null && part.stock !== undefined;
     const ident = this._identLine(part);
     const docsOpen = this._docsFor === part.id;
+    const use = this._renderUse(part), bought = this._renderBought(part), order = this._renderOrder(part, L);
+    const form = this._renderPartForm(part);
     return html`
-      <div class="part-row ${part.is_low ? "low" : ""}">
+      <div class="part-row ${part.is_low ? "low" : ""} ${form !== nothing ? "form-open" : ""}">
         ${picking
           ? isMailOrderPart(part)
             ? html`<input type="checkbox" class="mail-pick" .checked=${this._mailPick.has(part.id)}
@@ -587,8 +667,7 @@ export class MaintenancePartsSection extends LitElement {
                     : nothing}</span
                 >`
               : nothing}
-            ${this._renderUse(part)}
-            ${this._renderBought(part)}
+            ${tracked ? renderExpiryChip(part.batches, part.unit, L) : nothing}
           </div>
           ${tracked && part.reuse && (part.restoring ?? 0) > 0
             ? html`<div class="part-waiting">
@@ -602,7 +681,21 @@ export class MaintenancePartsSection extends LitElement {
                   : nothing}
               </div>`
             : nothing}
-          ${this._renderOrder(part, L)}
+          ${(part.short_for ?? []).map(
+            (row) => html`<div class="part-short-for">
+              <ha-icon icon="mdi:timer-sand-complete"></ha-icon>${t("part_short_for_task", L)
+                .replace("{task}", row.task_name)
+                .replace("{date}", formatDate(row.due, L))
+                .replace("{usable}", formatQty(row.usable, part.unit, L))
+                .replace("{needed}", formatQty(row.needed, part.unit, L))}
+            </div>`,
+          )}
+          ${use !== nothing || bought !== nothing || order !== nothing
+            ? html`<div class="part-do"
+                @part-form-open=${(e: CustomEvent<PartFormOpenDetail>) => this._togglePartForm(part, e.detail.kind)}
+              >${use}${bought}${order}</div>`
+            : nothing}
+          ${form}
           <div class="part-meta">
             ${ident ? html`<span>${ident}</span>` : nothing}
             ${part.storage_location
@@ -619,34 +712,14 @@ export class MaintenancePartsSection extends LitElement {
         ></ha-icon-button>
         ${this.canWrite
           ? html`
-              ${this._restockFor === part.id
-                ? html`
-                    <input
-                      class="restock-input${this._restockInvalid ? " invalid" : ""}"
-                      type="number"
-                      .value=${this._restockQty}
-                      placeholder="+1"
-                      @input=${(e: Event) => (this._restockQty = (e.target as HTMLInputElement).value)}
-                      @keydown=${commitOnEnter(() => void this._restock(part), () => (this._restockFor = null))}
-                    />
-                    <ha-icon-button title=${t("save", L)} .disabled=${this._busy} @click=${() => this._restock(part)}
-                      ><ha-icon icon="mdi:check"></ha-icon
-                    ></ha-icon-button>
-                  `
-                : html`
-                    <ha-icon-button
-                      title=${t("part_restock", L)}
-                      .disabled=${this._busy}
-                      @click=${() => {
-                        this._restockFor = part.id;
-                        this._restockInvalid = false;
-                        // The stock counts units: one restock is its
-                        // packages × package size (#98 follow-up).
-                        this._restockQty = String(restockUnits(part));
-                      }}
-                      ><ha-icon icon="mdi:plus-minus-variant"></ha-icon
-                    ></ha-icon-button>
-                  `}
+              <ha-icon-button
+                title=${t("part_restock", L)}
+                class=${this._formFor?.id === part.id && this._formFor.kind === "adjust" ? "docs-open" : ""}
+                data-form-trigger=${`${part.id}|adjust`}
+                .disabled=${this._busy}
+                @click=${() => this._togglePartForm(part, "adjust")}
+                ><ha-icon icon="mdi:plus-minus-variant"></ha-icon
+              ></ha-icon-button>
               <ha-icon-button title=${t("edit", L)} .disabled=${this._busy} @click=${() => this._openEdit(part)}
                 ><ha-icon icon="mdi:pencil"></ha-icon
               ></ha-icon-button>
@@ -656,6 +729,7 @@ export class MaintenancePartsSection extends LitElement {
             `
           : nothing}
       </div>
+      ${this._editing?.id === part.id ? html`<div class="part-edit">${this._renderForm()}</div>` : nothing}
       ${docsOpen
         ? html`<div class="part-docs">
             <maintenance-task-documents
@@ -669,10 +743,10 @@ export class MaintenancePartsSection extends LitElement {
     `;
   }
 
-  private _field(label: string, key: keyof PartForm, opts: { type?: string; placeholder?: string } = {}) {
+  private _field(label: string, key: keyof PartForm, opts: { type?: string; placeholder?: string; wide?: boolean } = {}) {
     const f = this._editing!;
     return html`
-      <label class="form-field">
+      <label class="form-field ${opts.wide ? "wide" : ""}">
         <span>${label}</span>
         <input
           type=${opts.type || "text"}
@@ -694,7 +768,7 @@ export class MaintenancePartsSection extends LitElement {
     const f = this._editing!;
     const modeName = (mode: string) => t(mode === "use" ? "settings_parts_cost_use" : "settings_parts_cost_purchase", L);
     return html`
-      <label class="form-field">
+      <label class="form-field span-2">
         <span>${t("part_cost_mode", L)}</span>
         <select
           class="cost-mode-select"
@@ -717,18 +791,23 @@ export class MaintenancePartsSection extends LitElement {
     const f = this._editing!;
     return html`
       <div class="part-form">
-        <div class="form-grid">
+        <div class="form-grid form-group group-what">
+          <div class="form-group-title">${t("part_group_what", L)}</div>
           ${this._field(t("part_name", L), "name")}
           ${this._field(t("part_vendor", L), "vendor")}
           ${this._field("MPN", "mpn")}
           ${this._field("GTIN / EAN", "gtin", { placeholder: "4006381333931" })}
+          ${this._field(t("part_alt_gtins", L), "alt_gtins", { placeholder: "036000291452, 5012345678900", wide: true })}
+          <div class="form-hint">${t("part_alt_gtins_hint", L)}</div>
           ${this._field(t("part_storage_location", L), "storage_location")}
           ${this._field(t("part_product_url", L), "product_url", { placeholder: "https://… / mailto:…" })}
-          ${this._field(t("part_unit", L), "unit")}
-          ${this._field(t("part_cost", L), "cost", { type: "number" })}
-          ${this.fleet ? nothing : this._renderCostMode(L)}
+        </div>
+        <div class="form-grid form-group group-stock">
+          <div class="form-group-title">${t("part_group_stock", L)}</div>
           ${this._field(t("part_stock", L), "stock", { type: "number" })}
-          <label class="form-field">
+          ${this._field(t("part_unit", L), "unit")}
+          ${this._field(t("part_reorder_threshold", L), "reorder_threshold", { type: "number" })}
+          <label class="form-field row-start">
             <span>${t("part_reuse", L)}</span>
             <select
               class="reuse-select"
@@ -745,16 +824,18 @@ export class MaintenancePartsSection extends LitElement {
           </label>
           ${f.reuse ? this._field(t("part_restoring", L), "restoring", { type: "number" }) : nothing}
           ${f.reuse ? html`<div class="form-hint">${t("part_reuse_hint", L)}</div>` : nothing}
-          ${this._field(t("part_reorder_threshold", L), "reorder_threshold", { type: "number" })}
+          ${f.reuse ? nothing : this._field(t("part_shelf_life", L), "shelf_life_days", { type: "number" })}
+          ${f.reuse ? nothing : html`<div class="form-hint">${t("part_shelf_life_hint", L)}</div>`}
+        </div>
+        <div class="form-grid form-group group-buying">
+          <div class="form-group-title">${t("part_group_buying", L)}</div>
+          ${this._field(t("part_cost", L), "cost", { type: "number" })}
           ${this._field(t("part_package_size", L), "package_size", { type: "number" })}
           ${this._field(
             f.package_size.trim() ? t("part_restock_packages", L) : t("part_restock_quantity", L),
             "restock_quantity",
             { type: "number" },
           )}
-          ${f.package_size.trim()
-            ? html`<div class="form-hint">${t("part_package_hint", L)}</div>`
-            : nothing}
           <label class="form-field checkbox">
             <input
               type="checkbox"
@@ -765,6 +846,12 @@ export class MaintenancePartsSection extends LitElement {
             />
             <span>${t("part_auto_buy", L)}</span>
           </label>
+          ${f.package_size.trim()
+            ? html`<div class="form-hint">${t("part_package_hint", L)}</div>`
+            : nothing}
+          ${this.fleet ? nothing : this._renderCostMode(L)}
+        </div>
+        <div class="form-grid form-group group-notes">
           <!-- Documented and searched since the parts feature, but the form
                never had a field — only the API and imports could set it
                (audit 2026-09-28). -->
@@ -805,6 +892,7 @@ export class MaintenancePartsSection extends LitElement {
               </div>
             `
           : nothing}
+        ${this._error ? notice("error", this._error) : nothing}
         <div class="form-actions">
           <ha-button appearance="plain" @click=${() => (this._editing = null)}>${t("cancel", L)}</ha-button>
           <ha-button .disabled=${this._busy || !f.name.trim()} @click=${() => this._save()}
@@ -850,34 +938,99 @@ export class MaintenancePartsSection extends LitElement {
             </ha-button>`
           : nothing}
       </div>
-      ${this._error ? notice("error", this._error) : nothing}
-      ${this._editing ? this._renderForm() : nothing}
+      ${this._error && !this._errorInForm ? notice("error", this._error) : nothing}
+      ${this._editing && !this._editing.id ? this._renderForm() : nothing}
       ${this._renderMailBar(mailParts)}
       ${this.parts.map((part) => this._renderRow(part, mailParts.length > 0))}
     `;
   }
 
   static styles = css`
+    ${expiryChipStyles}
+    /* D#292: too little of it will be good when a task is due */
+    .part-short-for {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--warning-color, #ff9800);
+    }
+    .part-short-for ha-icon {
+      --mdc-icon-size: 14px;
+      flex: none;
+      margin-top: 1px;
+    }
     :host {
       display: block;
       margin: 12px 0;
       container-type: inline-size;
     }
-    /* #226: an open Use field takes a line of its own below the name; on a
-       narrow shelf the row's buttons step down a line to give it the width. */
-    .part-name ms-part-use[open],
-    .part-name ms-part-purchase[open] {
-      flex-basis: 100%;
+    /* What can be done with a part, on a line of its own: Use, Bought and
+       Ordered start at the same place in every row. They stood behind the
+       name, the stock and the expiry date, so wherever those ended. */
+    .part-do {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin-top: 6px;
     }
+    .part-do .part-order {
+      margin-top: 0;
+    }
+    /* #226/#238: the open form, below the actions. The row's icons then
+       stay at the part's name instead of the middle of the form, and on a
+       narrow shelf they step down a line to give the form the width. */
+    .part-row.form-open {
+      align-items: flex-start;
+    }
+    .part-row.form-open .part-icon {
+      margin-top: 12px;
+    }
+    .part-row.form-open .part-main {
+      padding-top: 10px;
+    }
+    .part-row.form-open .mail-pick {
+      margin-top: 15px;
+    }
+    /* A phone: the row's four icon buttons took half the width and left
+       the part a column of some 100 px, its name a word per line and its
+       actions one above the other. They stand below the part, in every row. */
     @container (max-width: 520px) {
-      .part-row:has(ms-part-use[open]),
-      .part-row:has(ms-part-purchase[open]) {
+      /* div.: the row's own rule further down centres its items */
+      div.part-row {
         flex-wrap: wrap;
         justify-content: flex-end;
+        align-items: flex-start;
       }
-      .part-row:has(ms-part-use[open]) .part-main,
-      .part-row:has(ms-part-purchase[open]) .part-main {
-        flex: 1 1 calc(100% - 40px);
+      /* the icon (and a mail tick) beside it, nothing else on that line */
+      .part-row .part-main {
+        flex: 1 1 calc(100% - 70px);
+      }
+      .part-row.form-open .part-icon,
+      .part-row.form-open .mail-pick {
+        margin-top: 0;
+      }
+      .part-row.form-open .part-main {
+        padding-top: 0;
+      }
+      .part-row ha-icon-button {
+        --ha-icon-button-size: 40px;
+        --mdc-icon-button-size: 40px;
+      }
+      .part-do {
+        --part-pill-height: 36px;
+        --part-pill-font-size: 13px;
+        --part-pill-pad: 14px;
+      }
+      .part-do .ready-again,
+      .part-waiting .ready-again {
+        min-height: 36px;
+        padding: 2px 14px;
+        font-size: 13px;
+        border-radius: 999px;
       }
     }
     .inventory-value {
@@ -891,6 +1044,23 @@ export class MaintenancePartsSection extends LitElement {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+    .section-head ha-button {
+      flex: none;
+      white-space: nowrap;
+    }
+    /* A phone: the value of the shelf below its title instead of beside it,
+       where the title broke into three lines. */
+    @container (max-width: 520px) {
+      h3 {
+        flex-wrap: wrap;
+        row-gap: 0;
+      }
+      .inventory-value {
+        flex-basis: 100%;
+        margin-left: 30px;
+      }
     }
     h3 {
       display: flex;
@@ -1011,39 +1181,29 @@ export class MaintenancePartsSection extends LitElement {
     .order-badge ha-icon {
       --mdc-icon-size: 16px;
     }
-    .order-date {
-      min-width: 150px;
-    }
-    .order-hint {
-      flex-basis: 100%;
-    }
     .ready-again.dispose {
       border-color: var(--divider-color, #ccc);
       color: var(--secondary-text-color);
     }
-    .ready-again.dispose.confirm {
-      border-color: var(--error-color, #db4437);
-      color: var(--error-color, #db4437);
+    /* the action whose form is open below, like the Use and Bought pills */
+    .ready-again.current {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background: color-mix(in srgb, var(--primary-color) 10%, transparent);
     }
     .reuse-select,
-    .cost-mode-select {
+    .cost-mode-select,
+    .move-select {
+      box-sizing: border-box;
+      width: 100%;
+      height: 36px;
+      padding: 0 8px;
       font: inherit;
-      padding: 6px;
-      border-radius: 4px;
+      font-size: 14px;
+      border-radius: 6px;
       border: 1px solid var(--divider-color, #ccc);
       background: var(--card-background-color, #fff);
       color: var(--primary-text-color);
-    }
-    .restock-input {
-      width: 64px;
-      padding: 4px;
-      border: 1px solid var(--divider-color);
-      border-radius: 4px;
-      background: var(--card-background-color);
-      color: var(--primary-text-color);
-    }
-    .restock-input.invalid {
-      border-color: var(--error-color, #f44336);
     }
     .docs-open {
       color: var(--primary-color);
@@ -1052,16 +1212,54 @@ export class MaintenancePartsSection extends LitElement {
       padding: 0 4px 8px 34px;
       border-bottom: 1px solid var(--divider-color);
     }
-    .part-form {
-      border: 1px solid var(--divider-color);
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 8px;
+    /* The edit form of a part stands at the part it edits (it opened above
+       the whole list, far from a part further down); a new part's at the top. */
+    .part-edit {
+      padding: 8px 4px 4px 34px;
+      border-bottom: 1px solid var(--divider-color);
     }
+    @container (max-width: 520px) {
+      .part-edit {
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+    .part-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      /* four fields a line at most: on a 1600 px panel the form ran to six
+         columns, two of them empty, and a 1200 px field for a few barcodes */
+      max-width: 920px;
+      box-sizing: border-box;
+      border: 1px solid var(--divider-color);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 8px;
+      background: var(--card-background-color, #fff);
+    }
+    /* What it is, what is in stock, how it is bought: eighteen fields in one
+       run read as a list to work through. */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 8px 12px;
+      gap: 10px 12px;
+      align-items: end;
+    }
+    .form-group-title {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary-text-color);
+    }
+    .form-field.row-start {
+      grid-column-start: 1;
+    }
+    /* a list whose choices are sentences: two columns where there are two */
+    @container (min-width: 480px) {
+      .form-field.span-2 {
+        grid-column: span 2;
+      }
     }
     .form-hint {
       grid-column: 1 / -1;
@@ -1072,28 +1270,48 @@ export class MaintenancePartsSection extends LitElement {
     .form-field {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
+      min-width: 0;
       font-size: 12px;
       color: var(--secondary-text-color);
     }
+    /* one height for every control of the form, as in the small forms */
     .form-field input[type="text"],
     .form-field input[type="number"] {
-      padding: 6px;
+      box-sizing: border-box;
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      font: inherit;
+      font-size: 14px;
       border: 1px solid var(--divider-color);
-      border-radius: 4px;
+      border-radius: 6px;
       background: var(--card-background-color);
       color: var(--primary-text-color);
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: 2px solid var(--primary-color);
+      outline-offset: -1px;
+    }
+    /* a field that holds a list: the whole row, like its hint below */
+    .form-field.wide {
+      grid-column: 1 / -1;
     }
     .form-field.notes {
       grid-column: 1 / -1;
     }
     .form-field textarea {
-      padding: 6px;
+      box-sizing: border-box;
+      width: 100%;
+      padding: 8px 10px;
       border: 1px solid var(--divider-color);
-      border-radius: 4px;
+      border-radius: 6px;
       background: var(--card-background-color);
       color: var(--primary-text-color);
       font: inherit;
+      font-size: 14px;
       resize: vertical;
     }
     .part-notes {
@@ -1106,22 +1324,28 @@ export class MaintenancePartsSection extends LitElement {
     .form-field.checkbox {
       flex-direction: row;
       align-items: center;
-      gap: 6px;
-      align-self: end;
+      gap: 8px;
+      min-height: 36px;
+      font-size: 13px;
+      color: var(--primary-text-color);
+    }
+    .form-field.checkbox input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      flex: none;
     }
     .form-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 10px;
     }
     .part-move {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
+      padding-top: 14px;
       border-top: 1px solid var(--divider-color);
     }
     .part-move .form-field {

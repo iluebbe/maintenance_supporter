@@ -1353,7 +1353,7 @@
           "go_back": "Terug"
         },
         "data_description": {
-          "phases_text": "Eén stap per regel, in cyclusvolgorde. \"Naam: punt; punt\" stelt de checklist van die fase in. Onderdelen en verplichte velden per fase beheer je in het paneel; ze blijven hier behouden.",
+          "phases_text": "Eén stap per regel, in cyclusvolgorde (bijv. Mesjes omdraaien / Mesjes omdraaien / Mesjes vervangen). \"Naam: punt; punt\" stelt de checklist van die fase in. Onderdelen en verplichte velden per fase beheer je in het paneel; ze blijven hier behouden.",
           "go_back": "Terug naar taakacties zonder opslaan."
         }
       },

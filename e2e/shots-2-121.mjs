@@ -182,7 +182,9 @@ try {
     const target = section.moveTargets.find((o) => /lawn mower/i.test(o.name)) || section.moveTargets[0];
     section._moveTo = target.entry_id;
     await sleep(400);
-    section.shadowRoot.querySelector(".part-move").scrollIntoView({ block: "center" });
+    // The form from its top: grouped it is as tall as the window, and with
+    // the move block centred the picture began in the middle of a group.
+    section.shadowRoot.querySelector(".part-form").scrollIntoView({ block: "start" });
   }, {
     clip: "() => window.__parts().shadowRoot.querySelector('.part-form')",
     verify: ({ d }) => {

@@ -270,17 +270,21 @@ try {
     await cal.updateComplete;
   }, {
     // The toolbar and the week: the daily task on Anna's four days.
-    clip: "() => { const sr = window.__calendar().shadowRoot; return [sr.querySelector('.cal-user-filter').parentElement, ...sr.querySelectorAll('.cal-day-row')]; }",
+    clip: "() => { const sr = window.__calendar().shadowRoot; return [sr.querySelector('.cal-filters') || sr.querySelector('.cal-user-filter').parentElement, ...sr.querySelectorAll('.cal-day-row')]; }",
     verify: ({ d }) => {
       eval(d);
       const cal = window.__calendar();
       const text = cal?.shadowRoot?.textContent || "";
       const n = text.split("Feed the cat").length - 1;
-      const select = cal?.shadowRoot?.querySelector(".cal-user-filter");
-      console.log("calendar:", !!cal, "filter", select?.selectedOptions?.[0]?.textContent, "days", cal?._windowDays, "| Feed the cat on Anna's days:", n);
+      // The filter is a chip that names the choice in the new look (2.125.1),
+      // a dropdown in the classic one.
+      const select = cal?.shadowRoot?.querySelector("select.cal-user-filter");
+      const chips = [...(cal?.shadowRoot?.querySelectorAll(".cal-filter-chip") || [])].map((c) => c.textContent.replace(/\s+/g, " ").trim());
+      console.log("calendar:", !!cal, "filter", select ? select.selectedOptions?.[0]?.textContent : chips.join(" / "), "days", cal?._windowDays, "| Feed the cat on Anna's days:", n);
+      const mine = select ? select.value === "current_user" : chips.some((c) => /^my tasks$/i.test(c));
       // Anna has four days of every week (Monday, Wednesday, Friday and
       // Sunday): all of them show, not only those among the task's next five dates.
-      return n === 4 && select?.value === "current_user";
+      return n === 4 && mine;
     },
   });
 

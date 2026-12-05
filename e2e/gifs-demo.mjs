@@ -376,16 +376,36 @@ const flowCalendarFilter = async (p, mark) => {
   }
   log("  " + found);
   await p.waitForTimeout(1800);
-  const sel = await p.evaluate((fnStr) => {
-    const card = eval(`(${fnStr})`)();
-    const selects = [...(card?.shadowRoot?.querySelectorAll("select.cal-user-filter") || [])];
-    const objSel = selects.find((s) => [...s.options].some((o) => /family car/i.test(o.textContent || "")));
-    if (!objSel) return "no object dropdown (" + selects.length + " selects)";
-    const opt = [...objSel.options].find((o) => /family car/i.test(o.textContent || ""));
-    objSel.value = opt.value;
-    objSel.dispatchEvent(new Event("change", { bubbles: true }));
-    return "filtered to " + opt.textContent;
-  }, deepFindCard.toString());
+  // The new look (2.125.1) shows each filter as a chip with a menu: open the
+  // objects' one and pick the car, the way a person does.
+  const chip = p.locator("maintenance-supporter-calendar-card .cal-filter-chip").filter({ hasText: /all objects/i }).first();
+  let sel;
+  if (await chip.count()) {
+    await chip.click();
+    await p.waitForTimeout(1200);
+    const item = p.locator("ha-dropdown-item").filter({ hasText: /family car/i }).locator("visible=true").first();
+    if (await item.count()) {
+      await item.hover();
+      await p.waitForTimeout(700);
+      await item.click();
+      await p.waitForTimeout(600);
+      const now = (await p.locator("maintenance-supporter-calendar-card .cal-filter-chip.active").first().textContent().catch(() => "") || "").replace(/\s+/g, " ").trim();
+      sel = /family car/i.test(now) ? "filtered to " + now + " (chip menu)" : "the chip reads \"" + now + "\" after the pick";
+    } else {
+      sel = "no Family Car in the objects menu";
+    }
+  } else {
+    sel = await p.evaluate((fnStr) => {
+      const card = eval(`(${fnStr})`)();
+      const selects = [...(card?.shadowRoot?.querySelectorAll("select.cal-user-filter") || [])];
+      const objSel = selects.find((s) => [...s.options].some((o) => /family car/i.test(o.textContent || "")));
+      if (!objSel) return "no object dropdown (" + selects.length + " selects)";
+      const opt = [...objSel.options].find((o) => /family car/i.test(o.textContent || ""));
+      objSel.value = opt.value;
+      objSel.dispatchEvent(new Event("change", { bubbles: true }));
+      return "filtered to " + opt.textContent;
+    }, deepFindCard.toString());
+  }
   log("  " + sel);
   await p.waitForTimeout(3000);
 };

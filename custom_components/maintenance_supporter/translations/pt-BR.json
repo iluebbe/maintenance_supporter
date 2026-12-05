@@ -1353,7 +1353,7 @@
           "go_back": "Voltar"
         },
         "data_description": {
-          "phases_text": "Um passo por linha, na ordem do ciclo. \"Nome: item; item\" define a lista dessa fase. Peças e campos obrigatórios por fase são gerenciados no painel e são preservados aqui.",
+          "phases_text": "Um passo por linha, na ordem do ciclo (ex.: Virar lâminas / Virar lâminas / Trocar lâminas). \"Nome: item; item\" define a lista dessa fase. Peças e campos obrigatórios por fase são gerenciados no painel e são preservados aqui.",
           "go_back": "Retornar às ações da tarefa sem salvar."
         }
       },

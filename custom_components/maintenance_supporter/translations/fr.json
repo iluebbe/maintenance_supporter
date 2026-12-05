@@ -1353,7 +1353,7 @@
           "go_back": "Retour"
         },
         "data_description": {
-          "phases_text": "Une étape par ligne, dans l'ordre du cycle. « Nom : élément ; élément » définit la check-list de la phase. Les pièces et champs obligatoires par phase se gèrent dans le panneau et sont conservés ici.",
+          "phases_text": "Une étape par ligne, dans l'ordre du cycle (p. ex. Retourner les lames / Retourner les lames / Remplacer les lames). « Nom : élément ; élément » définit la check-list de la phase. Les pièces et champs obligatoires par phase se gèrent dans le panneau et sont conservés ici.",
           "go_back": "Retour aux actions de tâche sans enregistrer."
         }
       },

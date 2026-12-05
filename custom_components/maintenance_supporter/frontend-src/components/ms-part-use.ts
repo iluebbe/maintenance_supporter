@@ -6,11 +6,14 @@
  * part bought in packages.
  * `part/use` takes it off the stock like a completion's parts, so a reusable
  * part's used ones go on the pile and the reorder threshold and the buy
- * reminder follow. Shared by the object's parts shelf and the All-parts view;
- * fires `part-used` with the new counts.
+ * reminder follow. Fires `part-used` with the new counts.
  *
  * Nothing is valued: there is no completion to book a price on. For a part
  * that counts as spending when used, the open field says so.
+ *
+ * Like the Bought pill (ms-part-purchase) it is the pill by default, which
+ * asks the host with `part-form-open`, and the form with `form-only`
+ * (`part-form-close` when done or cancelled).
  */
 
 import { LitElement, html, css, nothing } from "lit";
@@ -20,7 +23,8 @@ import { runWs } from "../helpers/ws-run";
 import type { HomeAssistant, MaintenancePart } from "../types";
 import { notice } from "../helpers/notice";
 import { commitOnEnter } from "../helpers/keyboard";
-import { partPillStyles } from "./part-pill-styles";
+import { partFormStyles, partPillStyles } from "./part-pill-styles";
+import type { PartFormOpenDetail } from "./ms-part-purchase";
 
 export type UsablePart = Pick<MaintenancePart, "id" | "unit" | "package_size">;
 
@@ -44,8 +48,10 @@ export class MsPartUse extends LitElement {
   /** The part counts as spending when used, which a use outside a task
    *  does not book: said while the field is open. */
   @property({ type: Boolean }) public notBooked = false;
-  /** Keep the open field on one line (a table cell, which scrolls). */
-  @property({ type: Boolean, reflect: true }) public nowrap = false;
+  /** The form instead of the pill, open from the start. */
+  @property({ type: Boolean, attribute: "form-only", reflect: true }) public formOnly = false;
+  /** The pill whose form the host shows right now. */
+  @property({ type: Boolean, reflect: true }) public current = false;
 
   @state() private _open = false;
   @state() private _qty = "";
@@ -63,9 +69,18 @@ export class MsPartUse extends LitElement {
     return langOf(this.hass);
   }
 
-  protected updated(): void {
-    // `open` on the host lets the row make room for the field.
-    this.toggleAttribute("open", this._open);
+  protected firstUpdated(): void {
+    if (this.formOnly) this._start();
+  }
+
+  /** The pill's button, or the form's first field: a host puts the focus
+   *  back on the pill when its form closes. */
+  public override focus(): void {
+    this.shadowRoot?.querySelector<HTMLElement>("button, input")?.focus();
+  }
+
+  private _askHost(): void {
+    this.dispatchEvent(new CustomEvent<PartFormOpenDetail>("part-form-open", { detail: { kind: "use" }, bubbles: true, composed: true }));
   }
 
   private _start(): void {
@@ -74,6 +89,11 @@ export class MsPartUse extends LitElement {
     this._error = "";
     this._open = true;
     void this.updateComplete.then(() => this.shadowRoot?.querySelector<HTMLInputElement>("input")?.select());
+  }
+
+  private _close(): void {
+    this._open = false;
+    this.dispatchEvent(new CustomEvent("part-form-close", { bubbles: true, composed: true }));
   }
 
   private async _use(): Promise<void> {
@@ -91,96 +111,93 @@ export class MsPartUse extends LitElement {
       { busy: (b) => { this._busy = b; }, onError: (m) => { this._error = m; } },
     );
     if (result === undefined) return;
-    this._open = false;
     this.dispatchEvent(new CustomEvent<PartUsedDetail>("part-used", {
       detail: { partId: this.sparePart.id, stock: result?.stock ?? 0, restoring: result?.restoring ?? 0 },
       bubbles: true,
       composed: true,
     }));
+    this._close();
   }
 
   protected render() {
     const L = this._lang;
-    if (!this._open) {
-      return html`<button class="use-pill part-pill" title=${t("part_use_hint", L)} @click=${() => this._start()}>
+    if (!this.formOnly) {
+      return html`<button class="use-pill part-pill" title=${t("part_use_hint", L)}
+        aria-expanded=${this.current ? "true" : "false"}
+        @click=${() => this._askHost()}>
         <ha-icon icon="mdi:package-variant-minus"></ha-icon>${t("part_use", L)}
       </button>`;
     }
+    if (!this._open) return nothing;
     return html`
-      <span class="use-field">
-        <input
-          class=${this._invalid ? "invalid" : ""}
-          type="number"
-          min="0"
-          step="any"
-          .value=${this._qty}
-          aria-label=${t("part_use_how_many", L)}
-          title=${t("part_use_how_many", L)}
-          @input=${(e: Event) => (this._qty = (e.target as HTMLInputElement).value)}
-          @keydown=${commitOnEnter(() => void this._use(), () => (this._open = false))}
-        />
-        ${this.sparePart.unit ? html`<span class="unit">${this.sparePart.unit}</span>` : nothing}
-        <button class="use-pill part-pill confirm" title=${t("part_use_hint", L)} .disabled=${this._busy} @click=${() => this._use()}>
-          <ha-icon icon="mdi:check"></ha-icon>${t("part_use", L)}
-        </button>
-        <ha-icon-button class="use-cancel" title=${t("cancel", L)} @click=${() => (this._open = false)}
-          ><ha-icon icon="mdi:close"></ha-icon
-        ></ha-icon-button>
-      </span>
-      ${this.notBooked ? html`<div class="note">${t("part_use_not_booked", L)}</div>` : nothing}
-      ${this._error ? notice("error", this._error) : nothing}
+      <div class="part-form use-form">
+        <div class="foot">
+          <label class="amount">
+            <span class="f-label">${t("part_use_how_many", L)}</span>
+            <span class="use-field">
+              <input
+                class=${this._invalid ? "invalid" : ""}
+                type="number"
+                min="0"
+                step="any"
+                inputmode="decimal"
+                .value=${this._qty}
+                @input=${(e: Event) => (this._qty = (e.target as HTMLInputElement).value)}
+                @keydown=${commitOnEnter(() => void this._use(), () => this._close())}
+              />
+              ${this.sparePart.unit ? html`<span class="unit">${this.sparePart.unit}</span>` : nothing}
+            </span>
+          </label>
+          <span class="actions">
+            <button class="part-pill cancel use-cancel" @click=${() => this._close()}>${t("cancel", L)}</button>
+            <button class="use-pill part-pill confirm" title=${t("part_use_hint", L)} .disabled=${this._busy} @click=${() => this._use()}>
+              <ha-icon icon="mdi:check"></ha-icon>${t("part_use", L)}
+            </button>
+          </span>
+        </div>
+        ${this.notBooked ? html`<div class="note">${t("part_use_not_booked", L)}</div>` : nothing}
+        ${this._error ? notice("error", this._error) : nothing}
+      </div>
     `;
   }
 
-  static styles = [partPillStyles, css`
+  static styles = [partPillStyles, partFormStyles, css`
     :host {
       display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
       max-width: 100%;
       white-space: normal;
+    }
+    :host([form-only]) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    /* one line: how much on the left, the two buttons on the right, and
+       no further apart than a glance */
+    .use-form {
+      max-width: 380px;
+    }
+    .use-form .foot {
+      align-items: flex-end;
+    }
+    .amount {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .f-label {
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--secondary-text-color);
     }
     .use-field {
       display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 6px;
     }
-    :host([nowrap]) .use-field {
-      flex-wrap: nowrap;
-    }
-    input {
-      width: 72px;
-      padding: 4px;
-      font: inherit;
-      font-size: 13px;
-      border: 1px solid var(--divider-color);
-      border-radius: 4px;
-      background: var(--card-background-color);
-      color: var(--primary-text-color);
-    }
-    input.invalid {
-      border-color: var(--error-color, #f44336);
-    }
-    .unit {
-      font-size: 12px;
-      color: var(--secondary-text-color);
-    }
-    .use-cancel {
-      --ha-icon-button-size: 32px;
-    }
-    .note,
-    .error {
-      font-size: 12px;
-      line-height: 1.4;
-      max-width: 36ch;
-    }
-    .note {
-      color: var(--secondary-text-color);
-    }
-    .error {
-      color: var(--error-color);
+    .use-field input {
+      width: 96px;
     }
   `];
 }

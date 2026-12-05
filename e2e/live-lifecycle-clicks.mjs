@@ -765,8 +765,11 @@ step("parts: adjust the stock by +3", async () => {
   await openParts();
   const row = partsSection().locator(".part-row").filter({ hasText: "Lint filter" }).first();
   await tap(row.locator('ha-icon-button[title="Adjust stock"]'));
-  await row.locator("input.restock-input").fill("3");
-  await tap(row.locator('ha-icon-button[title="Save"]'));
+  // The form opens below the part and asks for a change, up or down (the
+  // icon used to turn into a field without a name).
+  const form = row.locator('ms-part-quick-form[data-kind="adjust"]');
+  await form.locator("input.qty").fill("3");
+  await tap(form.locator("button.part-pill.confirm"));
   return until(async () => eq("stock", (await parts(S.obj)).find((x) => x.id === S.part)?.stock, 5));
 }, async () => {
   await needObject();
@@ -1195,16 +1198,16 @@ betaStep("Add (bottom right) › New object opens the object dialog", async () =
 betaStep("the rows carry icons for Complete and Skip (nobody chose a style)", async () => {
   await goObject();
   const row = panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first();
-  // Counted in the row itself: Playwright's locators also find the button
-  // inside each ha-icon-button's shadow root.
-  const [icons, buttons] = await row.evaluate((r) => [r.querySelectorAll("ha-icon-button.btn-complete").length, r.querySelectorAll("ha-button").length]);
+  // The row's icons are plain buttons since 2.117.1 (.row-icon-btn: an
+  // ha-icon-button cost 2.7 ms each); the labelled style is ha-button.
+  const [icons, buttons] = await row.evaluate((r) => [r.querySelectorAll("button.row-icon-btn.btn-complete").length, r.querySelectorAll("ha-button").length]);
   return icons === 1 && buttons === 0 ? null : `${icons} complete icons, ${buttons} labelled buttons`;
 }, needActive);
 betaStep("the row's ✓ icon completes", async () => {
   await guardGap(S.obj, S.t1);
   const n = (await history(S.obj, S.t1)).filter((e) => e.type === "completed").length;
   await goObject();
-  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first().locator("ha-icon-button.btn-complete").first());
+  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first().locator("button.row-icon-btn.btn-complete").first());
   await completeIn({ notes: "From the icon" });
   return until(async () => {
     const h = (await history(S.obj, S.t1)).filter((e) => e.type === "completed");
@@ -1229,7 +1232,7 @@ betaStep("a second Complete within 30 s says it was already recorded", async () 
 betaStep("the row's ⏭ icon skips", async () => {
   const n = (await history(S.obj, S.t2)).length;
   await goObject();
-  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T2 }).first().locator("ha-icon-button.btn-skip").first());
+  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T2 }).first().locator("button.row-icon-btn.btn-skip").first());
   await maybeAnswer(/Skip/);
   return until(async () => {
     const h = await history(S.obj, S.t2);
@@ -1503,7 +1506,7 @@ betaStep("Undo from Home Assistant's toast after the row's ✓", async () => {
   await guardGap(S.obj, S.t1);
   const n = (await history(S.obj, S.t1)).length;
   await goObject();
-  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first().locator("ha-icon-button.btn-complete").first());
+  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first().locator("button.row-icon-btn.btn-complete").first());
   await completeIn({ notes: "Undo the icon" });
   await undoToast();
   return until(async () => {

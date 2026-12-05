@@ -1353,7 +1353,7 @@
           "go_back": "Gå tilbage"
         },
         "data_description": {
-          "phases_text": "Ét trin pr. linje i cyklusrækkefølge. \"Navn: punkt; punkt\" sætter fasens tjekliste. Reservedele og påkrævede felter pr. fase redigeres i panelet og bevares her.",
+          "phases_text": "Ét trin pr. linje i cyklusrækkefølge (f.eks. Vend knive / Vend knive / Udskift knive). \"Navn: punkt; punkt\" sætter fasens tjekliste. Reservedele og påkrævede felter pr. fase redigeres i panelet og bevares her.",
           "go_back": "Vend tilbage til opgavehandlinger uden at gemme."
         }
       },

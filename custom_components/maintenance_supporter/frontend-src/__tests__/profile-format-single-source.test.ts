@@ -72,6 +72,9 @@ const SYNC_CALL = /\b(syncLocaleFromHass|setProfilePrefs)\s*\(/;
 /** Roots whose sync lives in a module they render / load instead of in the root itself. */
 const ROOT_DELEGATES: Record<string, string> = {
   "components/battery-fleet-card.ts": "components/battery-fleet-section.ts",
+  // #294: the parts card is chrome around the list, which draws the amounts
+  // and the expiry dates.
+  "components/parts-card.ts": "components/parts-list.ts",
   // The strategy renders nothing itself — its dates live in the dialogs that
   // dialog-mount opens from entity rows, and dialog-mount pulls hass on its
   // own, so the sync sits there (found by this rule: it did the language

@@ -9,6 +9,7 @@ from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant
 
 from ..const import (
+    CONF_SHARED_DEVICE_USER_IDS,
     CONF_TASKS,
     DOMAIN,
     MAX_META_LENGTH,
@@ -50,6 +51,9 @@ async def ws_list_users(
     # #169 follow-up: every caller gets the avatar (initials + colour) — the
     # resolved value, i.e. the admin override or the name/id-derived default.
     options = get_global_options(hass)
+    # #293: the completion dialog offers "done by" and must not offer an
+    # account several people use (Settings → Shared devices) as a person.
+    shared_devices = set(options.get(CONF_SHARED_DEVICE_USER_IDS) or [])
 
     for user in await hass.auth.async_get_users():
         # Filter out system users and inactive users
@@ -57,6 +61,8 @@ async def ws_list_users(
             continue
 
         entry: dict[str, Any] = {"id": user.id, "name": user.name, **member_display(options, user.id, user.name)}
+        if user.id in shared_devices:
+            entry["is_shared_device"] = True
         if caller_is_admin:
             entry["is_admin"] = user.is_admin
             entry["is_owner"] = user.is_owner

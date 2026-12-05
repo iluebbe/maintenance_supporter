@@ -22,6 +22,7 @@ import { effectivePhase, phaseLabel } from "./phases";
 import { currencySymbolOf, formatQty } from "../styles";
 import { partCostMode, type PartsCostMode } from "./parts-cost";
 import { quickCompleteValues, type QuickCompleteValues } from "./quick-complete";
+import { rotationOf, type RotatingTask } from "./stand-in";
 
 /** Wire-shaped (snake_case) argument bag — what `dialog-mount.openCompleteDialog`
  *  has always accepted, now complete. */
@@ -54,10 +55,22 @@ export interface CompleteDialogArgs {
   /** Buy task of a part bought in packages (#98): one package ("400 ml"),
    *  so the quantity field reads as packages, not millilitres. */
   restock_package?: string;
+  /** The same package as a number, and the part's unit: the dialog says
+   *  what the purchase adds to the stock ("Adds 6 kg"). */
+  restock_package_size?: number | null;
+  restock_unit?: string;
+  /** D#292, buy task: the part's shelf life in days (null = none; the
+   *  expiry field is then asked for) and whether it can have a date at all
+   *  (a reusable part cannot). */
+  restock_shelf_life?: number | null;
+  restock_dated?: boolean;
   /** Currency symbol for the cost suggestion ("" = plain number). */
   currency_symbol?: string;
   /** "1× HEPA filter (Shelf B)" hint lines for consuming tasks. */
   consumes_info?: string[];
+  /** #293: the task's rotation (null = none): the dialog asks who did it
+   *  and says whether the person on duty keeps the turn. */
+  rotation?: RotatingTask | null;
   /** #73: in-cycle checklist ticks (keyed by item text) to prefill. */
   checklist_prefill?: Record<string, boolean>;
   /** The dialog is the fallback of a QR/NFC scan (quick-complete refused):
@@ -156,6 +169,10 @@ export function buildCompleteDialogArgs(o: BuildCompleteDialogArgsOptions): Comp
     // #104 follow-up: restock qty × unit cost powers the cost suggestion.
     restock_unit_cost: isBuy ? (refPart?.cost ?? null) : null,
     restock_package: isBuy && refPart?.package_size ? formatQty(refPart.package_size, refPart.unit, o.lang) : "",
+    restock_package_size: isBuy && typeof refPart?.package_size === "number" && refPart.package_size > 0 ? refPart.package_size : null,
+    restock_unit: isBuy ? (refPart?.unit ?? "") : "",
+    restock_shelf_life: isBuy ? (refPart?.shelf_life_days ?? null) : null,
+    restock_dated: isBuy && !!refPart && !refPart.reuse,
     currency_symbol: currencySymbolOf({ currency_symbol: o.currencySymbol }),
     // #111: name the owning object; never drop a line that fails to resolve.
     consumes_info: links.map((link) => describePartLink(link, o.entryId, o.objects, o.lang)),
@@ -168,6 +185,7 @@ export function buildCompleteDialogArgs(o: BuildCompleteDialogArgsOptions): Comp
       ? partCostMode(refPart, o.partsCostMode ?? "purchase", !!own?.object.battery_fleet)
       : (o.partsCostMode ?? "purchase"),
     prefill: quickCompleteValues(task),
+    rotation: rotationOf(task),
   };
 }
 
@@ -177,8 +195,9 @@ export type CompleteDialogTarget = Pick<
   MaintenanceCompleteDialog,
   | "entryId" | "taskId" | "taskName" | "lang" | "checklist" | "adaptiveEnabled"
   | "requiredFields" | "taskType" | "readingUnit" | "readings" | "readingHistory" | "parts" | "consumesParts"
-  | "phaseLabel" | "requireTagScan" | "restockDefault" | "restockUnitCost" | "restockPackage"
-  | "currencySymbol" | "consumesInfo" | "checklistPrefill" | "viaTagScan" | "partsCostMode" | "prefill" | "open"
+  | "phaseLabel" | "requireTagScan" | "restockDefault" | "restockUnitCost" | "restockPackage" | "restockShelfLife" | "restockDated"
+  | "restockPackageSize" | "restockUnit"
+  | "currencySymbol" | "consumesInfo" | "checklistPrefill" | "viaTagScan" | "partsCostMode" | "prefill" | "rotation" | "open"
 >;
 
 /** Assign every field (always-assign — see module doc) and open the dialog. */
@@ -205,11 +224,16 @@ export function fillAndOpenCompleteDialog(
   dlg.restockDefault = args.restock_default ?? null;
   dlg.restockUnitCost = args.restock_unit_cost ?? null;
   dlg.restockPackage = args.restock_package ?? "";
+  dlg.restockPackageSize = args.restock_package_size ?? null;
+  dlg.restockUnit = args.restock_unit ?? "";
+  dlg.restockShelfLife = args.restock_shelf_life ?? null;
+  dlg.restockDated = !!args.restock_dated;
   dlg.currencySymbol = currencySymbolOf(args);
   dlg.consumesInfo = args.consumes_info ?? [];
   dlg.checklistPrefill = args.checklist_prefill ?? {};
   dlg.viaTagScan = !!args.via_tag_scan;
   dlg.partsCostMode = args.parts_cost_mode ?? "purchase";
   dlg.prefill = args.prefill ?? null;
+  dlg.rotation = args.rotation ?? null;
   dlg.open({ viaTagScan: !!args.via_tag_scan });
 }

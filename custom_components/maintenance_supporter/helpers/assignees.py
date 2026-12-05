@@ -85,17 +85,25 @@ def task_people_attributes(hass: HomeAssistant, task: Mapping[str, Any]) -> dict
     }
 
 
-def credited_user(hass: HomeAssistant, task: Mapping[str, Any], completed_by: str | None) -> tuple[str | None, str | None]:
-    """Who a completion counts for, and the shared device it came from.
+def credited_user(
+    hass: HomeAssistant, task: Mapping[str, Any], completed_by: str | None, done_by: str | None = None
+) -> tuple[str | None, str | None]:
+    """Who a completion counts for, and the account it was entered on.
 
     An account several people use (a kitchen tablet, Settings → Shared
     devices) says nothing about who did the work: its completion counts
     for whoever is on duty, the responsible person (on a rotation whose
     turn it is). That keeps "hold them responsible" and a least-completed
-    rotation honest. Nobody on duty: the account keeps it. Returns
-    ``(completed_by, completed_via)``; ``completed_via`` is the device
-    account when the credit moved, else None.
+    rotation honest. Nobody on duty: the account keeps it.
+
+    ``done_by`` (#293) is the person the completion dialog named. The
+    completion counts for them, whoever's account it was entered on.
+
+    Returns ``(completed_by, completed_via)``; ``completed_via`` is the
+    account when the credit went to somebody else, else None.
     """
+    if done_by:
+        return done_by, (completed_by if completed_by and completed_by != done_by else None)
     if not completed_by:
         return completed_by, None
     devices = global_option(hass, CONF_SHARED_DEVICE_USER_IDS) or []
@@ -103,6 +111,35 @@ def credited_user(hass: HomeAssistant, task: Mapping[str, Any], completed_by: st
     if completed_by in devices and isinstance(on_duty, str) and on_duty and on_duty != completed_by:
         return on_duty, completed_by
     return completed_by, None
+
+
+#: Rotations that hand a task on when it is completed. The other two derive
+#: the person on duty: least_completed from who did it how often, by_weekday
+#: from the due date.
+ROTATIONS_HANDED_ON = frozenset({"round_robin", "random"})
+
+
+def keeps_turn_for(task: Mapping[str, Any], completed_by: str | None, keep_turn: bool | None = None) -> str | None:
+    """The person on duty, when somebody else did the task and the turn
+    stays theirs (#293); None when the rotation moves on as usual.
+
+    A rotation hands a task on when it is completed. Completed by somebody
+    other than the person on duty, that passed them over: the daughter was
+    out, the mother took the bins out, and the next one up was the sister.
+
+    By default the turn stays when another person *of the rotation* did it.
+    An account outside it (a parent who ticks off the children's chores, but
+    takes no turn) acts for the person on duty, as it always did.
+    ``keep_turn`` is the completion dialog's answer and decides either way.
+    """
+    pool = shared_user_ids(task)
+    on_duty = task.get("responsible_user_id")
+    if task.get("rotation_strategy") not in ROTATIONS_HANDED_ON or len(pool) < 2:
+        return None
+    if not isinstance(on_duty, str) or on_duty not in pool or not completed_by or completed_by == on_duty:
+        return None
+    stays = completed_by in pool if keep_turn is None else keep_turn
+    return on_duty if stays else None
 
 
 async def person_display_name(hass: HomeAssistant, user_id: str | None) -> str | None:

@@ -146,24 +146,35 @@ describe("dispose of used ones (#218)", () => {
     expect(open.textContent!.trim()).to.equal("Dispose");
     open.click();
     await el.updateComplete;
-    const input = el.shadowRoot!.querySelector<HTMLInputElement>(".dispose-input")!;
+    // the form opens below the part; the pill stays, marked
+    const form = el.shadowRoot!.querySelector<HTMLElement & { updateComplete: Promise<unknown> }>('.part-do-form ms-part-quick-form[data-kind="dispose"]')!;
+    await form.updateComplete;
+    expect(open.classList.contains("current")).to.equal(true);
+    const input = form.shadowRoot!.querySelector<HTMLInputElement>("input.qty")!;
     expect(input.value).to.equal("1");
     expect(input.max).to.equal("2");
+    expect(form.shadowRoot!.querySelector(".f.amount > span")!.textContent, "the amount says what it counts").to.equal("How many are gone for good");
+    const confirm = form.shadowRoot!.querySelector<HTMLButtonElement>(".part-pill.confirm")!;
+    expect(confirm.textContent!.trim()).to.equal("Dispose");
+    expect(confirm.classList.contains("danger"), "it takes something away for good").to.equal(true);
     expect(sent, "nothing booked by opening it").to.deep.equal([]);
 
-    // Zero is no amount: the field stays open and says so.
-    input.value = "0";
-    input.dispatchEvent(new Event("input"));
-    el.shadowRoot!.querySelector<HTMLButtonElement>(".dispose.confirm")!.click();
-    await el.updateComplete;
-    expect(sent).to.deep.equal([]);
-    expect(el.shadowRoot!.querySelector(".dispose-input.invalid")).to.exist;
+    // Zero is no amount, and more than wait is none either: the form stays open and marks it.
+    for (const bad of ["0", "3", ""]) {
+      input.value = bad;
+      input.dispatchEvent(new Event("input"));
+      confirm.click();
+      await form.updateComplete;
+      expect(sent, `"${bad}" books nothing`).to.deep.equal([]);
+      expect(input.classList.contains("invalid"), `"${bad}" marked`).to.equal(true);
+    }
 
     input.value = "2";
     input.dispatchEvent(new Event("input"));
-    el.shadowRoot!.querySelector<HTMLButtonElement>(".dispose.confirm")!.click();
+    confirm.click();
     await new Promise((r) => setTimeout(r, 20));
     await el.updateComplete;
+    expect(el.shadowRoot!.querySelector(".part-do-form") === null, "the form closed").to.equal(true);
     expect(sent[0]).to.deep.include({ type: "maintenance_supporter/part/dispose", entry_id: "e1", part_id: "p_cells", quantity: 2 });
     expect(el.shadowRoot!.querySelector(".waiting-badge"), "the pile is empty").to.equal(null);
   });

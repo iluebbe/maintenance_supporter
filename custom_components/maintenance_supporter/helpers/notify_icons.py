@@ -49,6 +49,7 @@ KIND_NOTIFY_ICONS: dict[str, str] = {
     "digest": "mdi:clipboard-list-outline",
     "quiet_end": "mdi:weather-sunset-up",
     "warranty": "mdi:shield-check-outline",
+    "part_expiry": "mdi:timer-sand",
     "budget": "mdi:piggy-bank-outline",
     "completed": "mdi:check-circle-outline",
     "place_arrival": "mdi:map-marker-check-outline",

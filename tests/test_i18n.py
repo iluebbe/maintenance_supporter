@@ -43,7 +43,7 @@ _FRONTEND_LOCALES = _COMPONENT / "frontend-src" / "locales"
 _EXPECTED_LANGUAGES = frozenset(
     {
         "cs", "de", "en", "es", "fr", "it", "nl", "pl", "pt", "pt-BR", "ru", "sv", "uk",
-        "zh-Hans", "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr", "sk",
+        "zh-Hans", "zh-Hant", "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr", "sk",
     }
 )
 
@@ -99,8 +99,11 @@ def _non_en_files() -> list[Path]:
         ("en", "en"),
         ("de", "de"),
         ("zh-Hans", "zh"),  # HA's only Simplified-Chinese code
-        ("zh-Hant", "zh"),
-        ("pt-BR", "pt-br"),  # the one regional variant with its own tables
+        ("zh-Hant", "zh-hant"),  # Traditional Chinese has its own tables
+        ("zh-TW", "zh-hant"),  # as Assist spells it
+        ("zh-HK", "zh-hant"),
+        ("zh-CN", "zh"),
+        ("pt-BR", "pt-br"),  # the other regional variant with its own tables
         ("pt-PT", "pt"),
         ("en-GB", "en"),
         ("es-419", "es"),
@@ -253,6 +256,8 @@ _NATIVE_SCRIPTS = {
     "uk": re.compile(r"[Ѐ-ӿ]"),
     "zh": re.compile(r"[一-鿿]"),  # Han
     "zh-Hans": re.compile(r"[一-鿿]"),  # backend file-name variant
+    "zh-hant": re.compile(r"[一-鿿]"),  # Traditional Chinese
+    "zh-Hant": re.compile(r"[一-鿿]"),
     "ja": re.compile(r"[぀-ヿ一-鿿]"),  # Kana + Han
     "hi": re.compile(r"[ऀ-ॿ]"),  # Devanagari
     "ko": re.compile(r"[가-힣ᄀ-ᇿ]"),  # Hangul

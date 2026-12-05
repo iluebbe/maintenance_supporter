@@ -673,10 +673,9 @@ describe("audit 2026-09-26 tranche 2", () => {
       <maintenance-parts-section .hass=${hass as never} .entryId=${"e1"} .canWrite=${true}
         .parts=${[{ id: "p1", name: "Filter", stock: 1, is_low: false, restock_quantity: 2 }] as never}></maintenance-parts-section>
     `);
-    const priv = el as unknown as { _restock: (p: unknown) => Promise<void>; parts: unknown[]; _restockQty: string };
-    priv._restockQty = "2";
-    const first = priv._restock(priv.parts[0]);
-    void priv._restock(priv.parts[0]); // Enter + ✓ / double Enter
+    const priv = el as unknown as { _restock: (p: unknown, qty: number) => Promise<void>; parts: unknown[] };
+    const first = priv._restock(priv.parts[0], 2);
+    void priv._restock(priv.parts[0], 2); // Enter + the button / double Enter
     await tick();
     gate.resolve({ stock: 3 });
     await first;

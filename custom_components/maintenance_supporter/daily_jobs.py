@@ -40,6 +40,7 @@ from .helpers.coordinator_data import task_results
 from .helpers.global_options import entry_option, get_global_entry
 from .helpers.notification_gates import task_may_notify
 from .helpers.notify_hooks import KIND_LEAD_TIME
+from .helpers.parts import PART_EXPIRY_WARNING_DAYS
 from .helpers.pause import is_task_inert
 from .helpers.phases import task_label
 from .helpers.retention import async_run_retention_sweep
@@ -112,6 +113,21 @@ async def async_maybe_send_warranty_reminders(hass: HomeAssistant, *, force: boo
     nm = hass.data.get(DOMAIN, {}).get(NOTIFICATION_MANAGER_KEY)
     if nm is not None:
         await nm.async_send_warranty_reminder(names, days)
+
+
+async def async_check_part_expiry_and_notify(hass: HomeAssistant) -> None:
+    """D#292: take what is past its date off the stock, and say once what
+    reaches its date soon. The booking happens whether or not anybody is
+    notified: an expired filter is no stock with notifications off, too."""
+    from .parts_runtime import async_check_part_expiry
+
+    entries = [e for e in hass.config_entries.async_entries(DOMAIN) if e.unique_id != GLOBAL_UNIQUE_ID]
+    expiring, expired = await async_check_part_expiry(hass, entries)
+    if not expiring and not expired:
+        return
+    nm = hass.data.get(DOMAIN, {}).get(NOTIFICATION_MANAGER_KEY)
+    if nm is not None:
+        await nm.async_send_part_expiry(expiring, expired, PART_EXPIRY_WARNING_DAYS)
 
 
 async def async_maybe_send_lead_reminders(hass: HomeAssistant) -> None:
@@ -239,6 +255,7 @@ def _pass_record(hass: HomeAssistant) -> _PassRecord:
 async def _weekly_digest_tick(hass: HomeAssistant, _now: Any) -> None:
     await async_maybe_send_weekly_digest(hass)
     await async_maybe_send_warranty_reminders(hass)
+    await async_check_part_expiry_and_notify(hass)
     await async_maybe_send_lead_reminders(hass)
     await _pass_record(hass).async_mark(dt_util.now().date().isoformat())
 

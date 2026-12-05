@@ -1353,7 +1353,7 @@
           "go_back": "Geri dön"
         },
         "data_description": {
-          "phases_text": "Döngü sırasına göre her satıra bir adım. \"Ad: madde; madde\" o aşamanın kontrol listesini ayarlar. Aşama başına parçalar ve zorunlu alanlar panelde düzenlenir ve burada korunur.",
+          "phases_text": "Döngü sırasına göre her satıra bir adım (örn. Bıçakları Çevir / Bıçakları Çevir / Bıçakları Değiştir). \"Ad: madde; madde\" o aşamanın kontrol listesini ayarlar. Aşama başına parçalar ve zorunlu alanlar panelde düzenlenir ve burada korunur.",
           "go_back": "Kaydetmeden görev eylemlerine dönün."
         }
       },

@@ -1353,7 +1353,7 @@
           "go_back": "Gå tilbake"
         },
         "data_description": {
-          "phases_text": "Ett trinn per linje i syklusrekkefølge. \"Navn: punkt; punkt\" setter fasens sjekkliste. Deler og påkrevde felter per fase redigeres i panelet og bevares her.",
+          "phases_text": "Ett trinn per linje i syklusrekkefølge (f.eks. Snu kniver / Snu kniver / Bytt kniver). \"Navn: punkt; punkt\" setter fasens sjekkliste. Deler og påkrevde felter per fase redigeres i panelet og bevares her.",
           "go_back": "Gå tilbake til oppgavehandlinger uten å lagre."
         }
       },

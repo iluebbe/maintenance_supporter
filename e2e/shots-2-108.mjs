@@ -22,7 +22,8 @@ const DEEP = `const deep = (pred) => { const st=[document.documentElement]; cons
     for (const k of (el.children || [])) st.push(k); } return o; };
   window.__deep = deep;
   window.__panel = deep((el) => el.tagName === "MAINTENANCE-SUPPORTER-PANEL")[0];
-  window.__fluidUse = () => deep((el) => el.tagName === "MS-PART-USE" && el.sparePart && el.sparePart.name === "Washer fluid")[0];`;
+  // the pill, not the form the shelf shows below the part once it is asked for
+  window.__fluidUse = () => deep((el) => el.tagName === "MS-PART-USE" && !el.hasAttribute("form-only") && el.sparePart && el.sparePart.name === "Washer fluid")[0];`;
 
 const token = await haLogin(REST, { user: "demo", pass: "demo-pass-1", cid: HA + "/" });
 const api = await wsClient(REST, token);
@@ -166,9 +167,11 @@ try {
     clip: "fluid-use",
     verify: ({ d }) => {
       eval(d);
+      // the pill asks, the shelf shows the form below the part's actions
       const use = window.__fluidUse();
-      const input = use && use.shadowRoot.querySelector("input");
-      return !!input && input.value === "5" && use.hasAttribute("open");
+      const form = use && use.getRootNode().querySelector("ms-part-use[form-only]");
+      const input = form && form.shadowRoot.querySelector("input");
+      return !!input && input.value === "5" && use.hasAttribute("current");
     },
   });
 

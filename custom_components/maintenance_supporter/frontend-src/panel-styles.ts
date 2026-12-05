@@ -1294,19 +1294,75 @@ export const panelStyles = css`
     color: var(--secondary-text-color);
   }
   .part-consumer-chip.pooled { border-style: dashed; }
-  /* #226: the Use pill beside the stock. */
-  .all-parts-stock ms-part-use { margin-left: 8px; vertical-align: middle; }
-  .all-parts-stock ms-part-purchase { margin-left: 8px; vertical-align: middle; }
-  .all-parts-stock ms-part-purchase[open] { margin: 6px 0 0; }
+  /* #294: find a part by name or barcode */
+  .parts-filter-bar { align-items: center; gap: 8px; }
+  /* the icon says what the field takes: a scanner's digits as well */
+  .parts-find { position: relative; display: block; flex: 1 1 260px; min-width: 0; max-width: 480px; }
+  .parts-find ha-icon {
+    position: absolute; inset-inline-start: 10px; top: 50%; transform: translateY(-50%);
+    --mdc-icon-size: 18px; color: var(--secondary-text-color); pointer-events: none;
+  }
+  /* two classes: .search-input sets a padding of its own further down */
+  .parts-find .parts-find-input {
+    box-sizing: border-box; width: 100%; min-width: 0; height: 40px;
+    padding: 0 12px 0 36px; border-radius: 8px;
+  }
+  /* A barcode no part carries: a notice, and below it where to add it.
+     One grey strip held the sentence, the select and the button, and read
+     as the head of a table without rows. */
+  .parts-code-unknown {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin: 0 0 12px; padding: 12px;
+    border: 1px solid var(--divider-color); border-radius: 8px;
+    background: var(--card-background-color, #fff);
+  }
+  .parts-code-unknown > ha-icon { flex: none; margin-top: 1px; --mdc-icon-size: 20px; color: var(--secondary-text-color); }
+  .parts-code-unknown-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .parts-code-unknown-text { font-weight: 500; overflow-wrap: anywhere; }
+  .parts-code-add-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .parts-code-target {
+    box-sizing: border-box; flex: 1 1 220px; min-width: 0; max-width: 360px; height: 40px; padding: 0 8px;
+    border: 1px solid var(--divider-color); border-radius: 8px;
+    background: var(--card-background-color, #fff); color: var(--primary-text-color); font: inherit; font-size: 14px;
+  }
   /* Seven columns that fit the panel: every cell kept one line, so the
      table was 1318 px in 1150 and "used by" started outside it. The part's
-     name and its tasks may wrap; the figures keep their line. */
+     name, its place and its tasks may wrap; the figures keep their line.
+     The object stands under the name, with the next expiry date. */
   .all-parts-table td.ap-name,
-  .all-parts-table td.ap-object,
+  .all-parts-table td.ap-storage,
   .all-parts-table td.ap-used { white-space: normal; overflow-wrap: anywhere; }
-  .all-parts-table td.ap-name { min-width: 160px; }
-  .all-parts-table td.ap-object { min-width: 110px; }
-  .all-parts-table td.ap-used { min-width: 150px; }
+  .all-parts-table td.ap-name { min-width: 180px; }
+  .all-parts-table td.ap-storage { min-width: 120px; }
+  .all-parts-table td.ap-used { min-width: 130px; }
+  .ap-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 2px;
+    font-size: 12px; color: var(--secondary-text-color);
+  }
+  .ap-meta .expiry-chip { margin-left: 0; }
+  /* Use and Bought from the column's right edge: Bought stands at the same
+     place in every row, also where nothing is left to use. */
+  .all-parts-table th.ap-actions,
+  .all-parts-table td.ap-actions { text-align: right; padding-left: 0; cursor: default; }
+  /* The stock and its buttons take the width they need and no share of what
+     a wide panel has left: at 1600 px the buttons stood 250 px from the
+     amount they change. */
+  .all-parts-table td.all-parts-stock,
+  .all-parts-table td.ap-actions { width: 1%; }
+  .ap-actions-inner { display: inline-flex; justify-content: flex-end; align-items: center; gap: 6px; }
+  /* A part and its open form read as one block. */
+  .all-parts-table tr.ap-open td { border-bottom: none; }
+  .all-parts-table tbody tr.ap-open,
+  .all-parts-table tbody tr.ap-form-row,
+  .all-parts-table tbody tr.ap-form-row:hover { background: rgba(var(--rgb-primary-color, 3, 169, 244), 0.05); }
+  .all-parts-table tbody tr.ap-form-row { cursor: default; }
+  .all-parts-table tr.ap-form-row td { padding: 0 12px 10px; white-space: normal; }
+  /* the same parts as a list (phone, tight panel) */
+  .all-parts-list {
+    display: block; padding: 0 12px;
+    border: 1px solid var(--divider-color); border-radius: 8px;
+    background: var(--card-background-color, #fff);
+  }
 
   /* (#67) Objects table (desktop All-Objects view) */
   .objects-table-wrap {

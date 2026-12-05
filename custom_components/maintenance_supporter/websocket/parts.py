@@ -12,6 +12,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.typing import VolDictType
+from homeassistant.util import dt as dt_util
 
 from ..const import (
     BATTERY_FLEET_OBJECT_FLAG,
@@ -36,6 +37,7 @@ from ..helpers.parts import (
     iter_part_links,
     map_part_links,
     normalize_part,
+    valid_expiry,
 )
 from ..helpers.permissions import require_write
 from ..helpers.shared_parts import PartMoveError, async_move_part, live_parts
@@ -71,6 +73,8 @@ _PART_FIELDS_SCHEMA: VolDictType = {
     vol.Required("name"): str,
     vol.Optional("mpn"): vol.Any(str, None),
     vol.Optional("gtin"): vol.Any(str, None),
+    # #294: further barcodes (another brand, another pack size).
+    vol.Optional("alt_gtins"): vol.Any([str], None),
     vol.Optional("vendor"): vol.Any(str, None),
     vol.Optional("storage_location"): vol.Any(str, None),
     vol.Optional("product_url"): vol.Any(str, None),
@@ -86,6 +90,8 @@ _PART_FIELDS_SCHEMA: VolDictType = {
     vol.Optional("doc_id"): vol.Any(ID_FIELD, None),
     # #208: what readies a used one again (charge, sharpen, ...); None = used up.
     vol.Optional("reuse"): vol.Any(vol.In(REUSE_KINDS), None),
+    # D#292: days a newly bought one keeps; None = it does not expire.
+    vol.Optional("shelf_life_days"): vol.Any(int, float, None),
     # #222: when this part counts as spending; None = the household setting.
     vol.Optional("cost_mode"): vol.Any(vol.In(PARTS_COST_MODES), None),
     # Initial / edited stock travels WITH the definition for dialog simplicity,
@@ -421,6 +427,9 @@ async def ws_part_use(
         vol.Exclusive("cost", "price"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0, max=MAX_COST)),
         # The day it was bought (a receipt from last week); today when left out.
         vol.Optional("date"): vol.Any(vol.All(str, vol.Length(max=MAX_DATE_LENGTH)), None),
+        # D#292: the date on the package; without one the part's shelf life
+        # counts from the day it was bought.
+        vol.Optional("expires"): vol.Any(vol.All(str, vol.Length(max=MAX_DATE_LENGTH)), None),
         vol.Optional("notes"): vol.Any(vol.All(str, vol.Length(max=MAX_TEXT_LENGTH)), None),
     }
 )
@@ -441,6 +450,14 @@ async def ws_part_purchase(
         day = _parse_iso_date(connection, msg["id"], msg["date"], field="date", not_future=True)
         if day is None:
             return
+    expires = None
+    if msg.get("expires"):
+        expires = _parse_iso_date(connection, msg["id"], msg["expires"], field="expires")
+        if expires is None:
+            return
+        if not valid_expiry(expires, day or dt_util.now().date()):
+            connection.send_error(msg["id"], "invalid_date", "expires must not be before the day it was bought")
+            return
     try:
         result = await async_part_purchase(
             hass,
@@ -452,6 +469,7 @@ async def ws_part_purchase(
             day=day,
             notes=msg.get("notes") or None,
             completed_by=connection.user.id if connection.user else None,
+            expires=expires,
         )
     except ServiceValidationError as err:
         send_exception_error(connection, msg["id"], err, "invalid_input")
@@ -630,6 +648,9 @@ async def ws_parts_overview(
         if not parts:
             continue
         store = get_store(hass, e.entry_id)
+        # The parts card has no object list to ask: a battery fleet's cells
+        # always count when used (#294).
+        fleet = bool((e.data.get(CONF_OBJECT) or {}).get(BATTERY_FLEET_OBJECT_FLAG))
         for part_id, part in parts.items():
             stock = store.get_part_stock(part_id) if store is not None else None
             restoring = store.get_part_restoring(part_id) if store is not None else 0
@@ -639,8 +660,11 @@ async def ws_parts_overview(
                     "part_id": part_id,
                     "entry_id": e.entry_id,
                     "object_name": names.get(e.entry_id),
+                    "fleet": fleet,
                     "stock": stock,
                     "restoring": restoring,
+                    # D#292: the dated part of the stock, the earliest first.
+                    "batches": store.get_part_batches(part_id) if store is not None else [],
                     "low": is_part_low(part, stock, restoring),
                     "on_order": store.get_part_order(part_id) if store is not None else None,
                     "consumers": consumers.get((e.entry_id, part_id), []),

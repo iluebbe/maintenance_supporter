@@ -62,6 +62,7 @@ KIND_LEAD_TIME = "lead_time"  # N days before due (reminder_lead_days)
 KIND_BUNDLE = "bundle"  # several tasks of one object in one message
 KIND_DIGEST = "digest"  # the weekly digest
 KIND_WARRANTY = "warranty"  # warranty-expiry reminder
+KIND_PART_EXPIRY = "part_expiry"  # D#292: spare parts reaching or past their expiry date
 KIND_BUDGET = "budget"  # budget alert
 KIND_TEST = "test"  # the Settings "Send test" button
 KIND_COMPLETED = "completed"  # #173 follow-up: a task was completed (activity, opt-in)
@@ -98,6 +99,9 @@ NOTIFICATION_KINDS: dict[str, KindSpec] = {
     # Fires once from the 08:00 tick (no retry) - like the digest it must not
     # be lost to quiet hours or the cap (the matrix claimed both; bug audit 2026-09-12).
     KIND_WARRANTY: KindSpec(KIND_WARRANTY, "alert", "warranty_reminder_enabled + days", frozenset({"enabled", "target"}), "household"),
+    # D#292: from the morning pass, once per dated batch; like the warranty
+    # reminder it has no retry, so quiet hours and the cap do not hold it.
+    KIND_PART_EXPIRY: KindSpec(KIND_PART_EXPIRY, "alert", "a part's expiry date", frozenset({"enabled", "target"}), "household"),
     KIND_BUDGET: KindSpec(KIND_BUDGET, "alert", "budget_alerts_enabled + threshold", frozenset({"enabled", "target", "quiet_hours", "daily_cap"}), "household"),
     KIND_COMPLETED: KindSpec(KIND_COMPLETED, "activity", "notify_completed (off | automatic | all)", frozenset({"enabled", "target", "kind_enabled", "task_mute", "scope", "quiet_hours", "daily_cap"}), "household"),
     # One message per recipient for what the quiet hours held back — sent at

@@ -63,7 +63,7 @@ def _task_user_ids(task: dict[str, Any]) -> Iterable[str]:
             yield uid
     for entry in task.get("history") or []:
         if isinstance(entry, dict):
-            for key in ("completed_by", "completed_via"):
+            for key in ("completed_by", "completed_via", "stood_in_for"):
                 if isinstance(entry.get(key), str):
                     yield entry[key]
 
@@ -157,7 +157,7 @@ def remap_task_users(task: dict[str, Any], mapping: dict[str, str]) -> None:
     for entry in task.get("history") or []:
         if not isinstance(entry, dict):
             continue
-        for key in ("completed_by", "completed_via"):
+        for key in ("completed_by", "completed_via", "stood_in_for"):
             if isinstance(entry.get(key), str) and entry[key] in mapping:
                 entry[key] = mapping[entry[key]]
 

@@ -191,9 +191,12 @@ export interface HistoryEntry {
   checklist_state?: Record<string, boolean> | null;
   feedback?: string | null;
   completed_by?: string | null;
-  /** The shared device the completion came from; completed_by is whoever
-   *  was on duty (#233 follow-up). */
+  /** The account the completion was entered on when it counts for
+   *  somebody else: a shared device (completed_by is whoever was on duty,
+   *  #233 follow-up) or the person the dialog named (#293). */
   completed_via?: string | null;
+  /** #293: the person whose turn it was and still is; somebody else did it. */
+  stood_in_for?: string | null;
   /** Pre-#161 single completion photo — read for old entries, never written. */
   photo_doc_id?: string | null;
   /** #161: every photo attached to this completion (see helpers/history-photos). */
@@ -477,6 +480,9 @@ export interface MaintenancePart {
   name: string;
   mpn?: string;
   gtin?: string | null;
+  /** #294: further barcodes this part answers to (another brand, another
+   *  pack size); a purchase is found by any of them. */
+  alt_gtins?: string[] | null;
   vendor?: string;
   storage_location?: string;
   product_url?: string;
@@ -493,6 +499,13 @@ export interface MaintenancePart {
   /** #208: what readies a used one again (charge, sharpen, clean, dry,
    *  refill, restore); null/absent = the part is used up. */
   reuse?: string | null;
+  /** D#292: days a newly bought one keeps; null/absent = it does not expire. */
+  shelf_life_days?: number | null;
+  /** D#292: the dated part of the stock, the earliest date first. */
+  batches?: Array<{ quantity: number; expires: string; warned?: boolean }>;
+  /** D#292: tasks of this object that will find too little of the part
+   *  still good on their due date, although there is enough today. */
+  short_for?: Array<{ task_id: string; task_name: string; due: string; needed: number; usable: number }>;
   /** #222: when this part counts as spending; null/absent = the household
    *  setting (Settings → General → Spare parts count as spending). */
   cost_mode?: "purchase" | "use" | null;
@@ -823,4 +836,7 @@ export interface HAUser {
   // Only returned to admin callers of users/list; absent for non-admins.
   is_admin?: boolean;
   is_owner?: boolean;
+  /** #293: an account several people use (Settings → Shared devices); the
+   *  completion dialog does not offer it as a person. */
+  is_shared_device?: boolean;
 }

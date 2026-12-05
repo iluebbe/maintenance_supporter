@@ -31,6 +31,8 @@ from .const import (
     CONF_TASK_CONSUMES_PARTS,
     CONF_TASKS,
     DOMAIN,
+    EVENT_PART_EXPIRED,
+    EVENT_PART_EXPIRING,
     EVENT_PART_RESTOCKED,
     EVENT_PART_STOCK_LOW,
     EVENT_PART_STOCK_OUT,
@@ -46,8 +48,10 @@ from .helpers.global_options import global_option
 from .helpers.i18n import normalize_language
 from .helpers.issues import broken_part_link_issue_id
 from .helpers.parts import (
+    PART_EXPIRY_WARNING_DAYS,
     PART_REF_FIELD,
     POOL_IN_USE_FIELD,
+    batch_expiry,
     build_buy_task,
     buy_task_part_id,
     is_open_buy_task,
@@ -300,6 +304,70 @@ async def async_change_part_stock(
     return new
 
 
+async def async_check_part_expiry(
+    hass: HomeAssistant, entries: Sequence[ConfigEntry], *, today: date | None = None
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """The morning's look at the dated stock (D#292).
+
+    What is past its date comes off the stock. It may still sit on the shelf,
+    but it is of no use, and the count is what the low mark, the buy
+    reminder and "is there enough for this task" read. Booked through the
+    one stock writer, so the low edge fires and the reminder is planned as
+    for any other use; the earliest dates leave first, which are these.
+
+    What reaches its date within PART_EXPIRY_WARNING_DAYS is announced once
+    per date (the batch remembers it).
+
+    Returns ``(expiring, expired)``, each a list of ``{entry_id, object_name,
+    part_id, part_name, unit, quantity, expires}``; the same facts go out as
+    ``maintenance_supporter_part_expiring`` / ``_part_expired`` events.
+    """
+    today = today or dt_util.now().date()
+    day = today.isoformat()
+    soon = (today + timedelta(days=PART_EXPIRY_WARNING_DAYS)).isoformat()
+    expiring: list[dict[str, Any]] = []
+    expired: list[dict[str, Any]] = []
+
+    for entry in entries:
+        store = store_of(entry)
+        if store is None:
+            continue
+        obj = entry.data.get(CONF_OBJECT, {})
+
+        def row(part: Mapping[str, Any], batch: Mapping[str, Any], entry: ConfigEntry = entry, obj: Mapping[str, Any] = obj) -> dict[str, Any]:
+            return {
+                "entry_id": entry.entry_id,
+                "object_id": obj.get("id", ""),
+                "object_name": _object_name(entry),
+                "part_id": part["id"],
+                "part_name": part.get("name", ""),
+                "unit": part.get("unit") or None,
+                "quantity": batch["quantity"],
+                "expires": batch["expires"],
+            }
+
+        for part_id, part in (entry.data.get(CONF_PARTS) or {}).items():
+            batches = store.get_part_batches(part_id)
+            if not batches:
+                continue
+            gone = [b for b in batches if b["expires"] < day]
+            if gone:
+                await async_change_part_stock(hass, entry, part_id, delta=-sum(float(b["quantity"]) for b in gone))
+                for batch in gone:
+                    expired.append(row(part, batch))
+                    hass.bus.async_fire(EVENT_PART_EXPIRED, {**expired[-1], "stock": store.get_part_stock(part_id)})
+                batches = store.get_part_batches(part_id)
+            due = [b for b in batches if b["expires"] <= soon and not b.get("warned")]
+            if due:
+                store.mark_part_batches_warned(part_id, {str(b["expires"]) for b in due})
+                await store.async_save()
+                for batch in due:
+                    expiring.append(row(part, batch))
+                    hass.bus.async_fire(EVENT_PART_EXPIRING, {**expiring[-1], "stock": store.get_part_stock(part_id)})
+                _signal_parts_updated(hass, entry)
+    return expiring, expired
+
+
 async def async_untrack_part_stock(hass: HomeAssistant, entry: ConfigEntry, part_id: str) -> None:
     """Stop counting a part (catalog-only): its stock and waiting pile go,
     and the buy tasks are re-planned."""
@@ -319,8 +387,14 @@ async def async_handle_completion_parts(
     *,
     restock_quantity: float | None = None,
     used_parts: Sequence[Mapping[str, Any]] | None = None,
+    restock_expires: date | None = None,
+    restock_day: date | None = None,
 ) -> None:
     """Completion-side part effects: consume linked parts / restock a buy task.
+
+    ``restock_expires`` (D#292) is the date on the package of what a buy
+    task brought in; without one the part's shelf life counts from
+    ``restock_day`` (the day it was bought, today when left out).
 
     Called from the coordinator's complete path with the (pre-completion) task
     dict. Consumption only tracks parts that HAVE a tracked stock; a buy task
@@ -343,6 +417,10 @@ async def async_handle_completion_parts(
         old_owned = _owned(store, part)
         new = max(0, (store.get_part_stock(part["id"]) or 0) + qty)
         store.set_part_stock(part["id"], new)
+        # D#292: what came in keeps until its date.
+        expires = batch_expiry(part, restock_day or dt_util.now().date(), restock_expires)
+        if expires is not None:
+            store.add_part_batch(part["id"], qty, expires.isoformat())
         # #261: the completed reminder is the receipt of what was on order.
         store.set_part_order(part["id"], None)
         _fire_transition(hass, entry, part, new, stock_transition(part, old_owned, _owned(store, part)))
@@ -673,6 +751,7 @@ async def async_part_purchase(
     completed_by: str | None = None,
     source: str = "panel",
     unattended: bool = False,
+    expires: date | None = None,
 ) -> dict[str, Any] | None:
     """Spare parts bought (#238), at any time: on sale before the reorder
     threshold is reached, with what was paid and when.
@@ -760,6 +839,7 @@ async def async_part_purchase(
             notes=notes,
             cost=cost,
             restock_quantity=packages,
+            restock_expires=expires,
             completed_by=completed_by,
             completed_at=completed_at,
             source=source,

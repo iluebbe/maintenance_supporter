@@ -196,6 +196,8 @@ def _translation_language(language: str | None) -> str:
         return "pt-BR"
     if lang == "zh":
         return "zh-Hans"
+    if lang == "zh-hant":
+        return "zh-Hant"
     return lang
 
 

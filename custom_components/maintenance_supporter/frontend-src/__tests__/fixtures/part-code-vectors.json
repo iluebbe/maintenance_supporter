@@ -1,0 +1,17 @@
+{
+  "_comment": "#294: a part's barcodes. One rule in two languages: helpers/parts.py validate_gtin + gtin_key (what is stored) and helpers/part-codes.ts cleanGtin + gtinKey (what the panel finds a part by). tests/test_part_codes.py and __tests__/part-codes.test.ts read these vectors. code: the digits as stored, null = not a barcode. key: the 14-digit form two codes are compared by.",
+  "codes": [
+    { "note": "EAN-13", "raw": "4006381333931", "code": "4006381333931", "key": "04006381333931" },
+    { "note": "UPC-A, 12 digits", "raw": "036000291452", "code": "036000291452", "key": "00036000291452" },
+    { "note": "the same UPC-A as a scanner reads it in EAN-13 form", "raw": "0036000291452", "code": "0036000291452", "key": "00036000291452" },
+    { "note": "EAN-8", "raw": "96385074", "code": "96385074", "key": "00000096385074" },
+    { "note": "GTIN-14 (a case of twelve)", "raw": "10614141000415", "code": "10614141000415", "key": "10614141000415" },
+    { "note": "typed with spaces and dashes, as printed under the bars", "raw": " 4 006381-333931 ", "code": "4006381333931", "key": "04006381333931" },
+    { "note": "a wrong check digit", "raw": "4006381333932", "code": null, "key": null },
+    { "note": "too short", "raw": "12345", "code": null, "key": null },
+    { "note": "eleven digits are no barcode", "raw": "76123456789", "code": null, "key": null },
+    { "note": "a part number is no barcode", "raw": "00754869-A", "code": null, "key": null },
+    { "note": "a name", "raw": "HEPA filter", "code": null, "key": null },
+    { "note": "nothing", "raw": "", "code": null, "key": null }
+  ]
+}

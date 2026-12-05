@@ -251,6 +251,14 @@ _TEST_NOTIFICATION_RESULTS: dict[str, dict[str, str]] = {
         "push_message": "🔧 测试通知 — 您的通知设置已生效！",
         "user_no_device": "ℹ️ 该用户未关联 Companion 设备 — 其提醒将发送到家庭通知服务。",
     },
+    "zh-hant": {
+        "success": "✅ 測試通知已發送 — 您的服務正常。如果某個裝置未收到，請在您的 notify 群組中檢查該裝置（以及 HA 日誌）。",
+        "no_service": "⚠️ 未設定通知服務。請先在「通用設定」中設定服務。",
+        "invalid_service": "❌ 通知服務格式無效。請使用 'notify.服務名稱' 格式。",
+        "failed": "❌ 測試通知發送失敗。請驗證您的服務設定。",
+        "push_message": "🔧 測試通知 — 您的通知設定已生效！",
+        "user_no_device": "ℹ️ 該使用者未關聯 Companion 裝置 — 其提醒將發送到家庭通知服務。",
+    },
     "pt-br": {
         "success": "✅ Notificação de teste enviada — seu serviço funciona. Se um dispositivo específico não receber nada, verifique esse dispositivo dentro do seu grupo de notificação (e os logs do Home Assistant).",
         "no_service": "⚠️ Nenhum serviço de notificação configurado. Configure um serviço primeiro em Configurações Gerais.",
@@ -553,6 +561,7 @@ _SETTINGS_STRINGS: dict[str, dict[str, str]] = {
         "language_auto": "Мова Home Assistant ({language})",
     },
     "zh": {"dwelling_house": "独栋住宅", "dwelling_apartment": "公寓", "dwelling_unknown": "尚不确定", "scope_all": "所有任务", "region_auto": "自动（{region}）", "region_none": "未找到", "language_auto": "Home Assistant 的语言（{language}）"},
+    "zh-hant": {"dwelling_house": "獨棟住宅", "dwelling_apartment": "公寓", "dwelling_unknown": "尚不確定", "scope_all": "所有任務", "region_auto": "自動（{region}）", "region_none": "找不到", "language_auto": "Home Assistant 的語言（{language}）"},
 }
 
 

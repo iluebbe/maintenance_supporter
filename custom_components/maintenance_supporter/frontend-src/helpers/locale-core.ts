@@ -82,21 +82,27 @@ export function seedEnglish(en: Record<string, string>): void {
 /** Languages available as runtime-loaded JSON. Keep in sync with locales/. */
 const SUPPORTED_LANGS = new Set<string>([
   "de", "nl", "fr", "it", "es", "pt", "pt-br", "ru", "uk", "pl", "cs", "sv", "zh",
-  "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr", "sk",
+  "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr", "sk", "zh-hant",
 ]);
+
+/** The parts of a Chinese code that mean Traditional script: the script
+ *  itself ("zh-Hant") and the regions that write it. */
+const TRADITIONAL_CHINESE_PARTS = new Set<string>(["hant", "tw", "hk", "mo"]);
 
 /** Served base for the runtime locale files (mirrors LOCALES_URL in const.py). */
 const LOCALES_BASE = "/maintenance_supporter_locales";
 
 /** Normalize an HA language code to our table key.
  *
- * Brazilian Portuguese is the one regional variant with its OWN table
- * ("pt-br") — it must not collapse into European "pt". Mirrors
+ * Two regional variants have their OWN table and must not collapse into
+ * their base language: Brazilian Portuguese ("pt-br", not European "pt")
+ * and Traditional Chinese ("zh-hant", not Simplified "zh"). Mirrors
  * normalize_language_code in helpers/i18n.py.
  */
 export function normLang(lang?: string): string {
-  const l = (lang || DEFAULT_LANG).toLowerCase();
+  const l = (lang || DEFAULT_LANG).toLowerCase().replace(/_/g, "-");
   if (l.startsWith("pt") && l.endsWith("br")) return "pt-br";
+  if (l.startsWith("zh") && l.split("-").slice(1).some((part) => TRADITIONAL_CHINESE_PARTS.has(part))) return "zh-hant";
   return l.substring(0, 2);
 }
 

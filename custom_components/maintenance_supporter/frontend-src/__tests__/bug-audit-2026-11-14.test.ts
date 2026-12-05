@@ -576,10 +576,9 @@ describe("F9-7: an open part form stays with its object", () => {
       <maintenance-parts-section .hass=${hass as never} .entryId=${"eB"} .parts=${PARTS} .canWrite=${true}></maintenance-parts-section>
     `);
     await el.updateComplete;
-    const p = el as unknown as { _openAdd(): void; _editing: unknown; _orderFor: string | null; _restockFor: string | null };
+    const p = el as unknown as { _openAdd(): void; _editing: unknown; _formFor: { id: string; kind: string } | null };
     p._openAdd();
-    p._orderFor = "p1";
-    p._restockFor = "p1";
+    p._formFor = { id: "p1", kind: "order" };
     await el.updateComplete;
     expect(p._editing !== null, "the form is open").to.be.true;
 
@@ -587,7 +586,7 @@ describe("F9-7: an open part form stays with its object", () => {
     el.parts = [];
     await el.updateComplete;
     expect(p._editing, "the form does not come along").to.equal(null);
-    expect([p._orderFor, p._restockFor]).to.deep.equal([null, null]);
+    expect(p._formFor, "nor does a part's open small form").to.equal(null);
     expect(sent.length, "and nothing was saved").to.equal(0);
   });
 
@@ -652,13 +651,23 @@ describe("S9-2: the receipt of an order starts from what was ordered", () => {
         count: 2,
       }),
     });
+    // the table of a wide panel (a narrow one lists the same parts)
+    Object.assign(el, { tight: false, narrow: false });
     (el as unknown as { _showAllParts(): void })._showAllParts();
     for (let i = 0; i < 2; i++) {
       await tick(20);
       await el.updateComplete;
     }
-    const pills = [...sr(el).querySelectorAll<HTMLElement & { sparePart: { restock_quantity?: number } }>(".all-parts-stock ms-part-purchase")];
-    expect(pills.map((x) => x.sparePart.restock_quantity), "the ordered 2, and the usual 5 without an order").to.deep.equal([2, 5]);
+    // The amount is the form's: open each part's Bought and read what it starts from.
+    const rows = [...sr(el).querySelectorAll<HTMLElement>(".all-parts-table tbody tr.objects-table-row")];
+    const amounts: Array<number | undefined> = [];
+    for (const row of rows) {
+      row.querySelector<HTMLElement>("td.ap-actions ms-part-purchase")!.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill")!.click();
+      await tick(20);
+      await el.updateComplete;
+      amounts.push(sr(el).querySelector<HTMLElement & { sparePart: { restock_quantity?: number } }>(".ap-form-row ms-part-purchase[form-only]")!.sparePart.restock_quantity);
+    }
+    expect(amounts, "the ordered 2, and the usual 5 without an order").to.deep.equal([2, 5]);
     el.remove();
   });
 });

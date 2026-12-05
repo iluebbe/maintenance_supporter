@@ -422,8 +422,13 @@ class MaintenanceTask:
         used_parts: list[UsedPart] | None = None,
         auto: bool = False,
         completed_at: datetime | None = None,
+        keep_turn: bool = False,
     ) -> bool:
         """Mark this task as completed.
+
+        ``keep_turn`` (#293): somebody stood in for the person on duty, so
+        the rotation stays where it is and the history says for whom
+        (helpers/assignees.keeps_turn_for decides).
 
         ``auto`` marks a completion nobody performed in the UI (a trigger
         recovering on its own): the history entry is flagged so surfaces can
@@ -497,14 +502,16 @@ class MaintenanceTask:
             auto=auto,
             timestamp=ts_iso,
             phase_id=completed_phase_id,
+            stood_in_for=self.responsible_user_id if keep_turn and not auto and is_latest else None,
         )
 
         # Shared tasks: rotate the "currently responsible" pointer to the next
         # assignee for the coming cycle (after this completion is recorded, so
         # least_completed sees it). Auto-completions don't rotate — see above.
         # Pure backfills don't either: the coming cycle's assignee was already
-        # decided by the real latest completion.
-        if not auto and is_latest:
+        # decided by the real latest completion. And not when somebody stood
+        # in (#293): the person on duty still has their turn to do.
+        if not auto and is_latest and not keep_turn:
             self.advance_rotation()
 
         return is_latest
@@ -620,6 +627,7 @@ class MaintenanceTask:
         timestamp: str | None = None,
         phase_id: str | None = None,
         reset_date: str | None = None,
+        stood_in_for: str | None = None,
     ) -> None:
         """Add an entry to the maintenance history.
 
@@ -656,6 +664,8 @@ class MaintenanceTask:
             entry["feedback"] = feedback
         if completed_by is not None:
             entry["completed_by"] = completed_by
+        if stood_in_for:
+            entry["stood_in_for"] = stood_in_for
         # Completion photos (#161): a capped list of document ids. Entries
         # from before v2.75 carry a single `photo_doc_id` — readers accept
         # both via helpers.completion_photos.history_photo_ids.

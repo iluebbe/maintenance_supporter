@@ -228,7 +228,9 @@ device. Errors: `archived` (already retired), `invalid_device`.
 
 ### Spare parts (2.23) — `part/*` — `@require_write`
 `part/create` `{entry_id, name (req), vendor?, mpn?, gtin?  (EAN/UPC digits,
-GS1 check-digit validated), storage_location?, product_url?, unit?, cost?,
+GS1 check-digit validated), alt_gtins? (#294: up to 20 further barcodes of the
+same thing, each validated; a part without a `gtin` takes the first as its
+own), shelf_life_days? (D#292: days a newly bought one keeps), storage_location?, product_url?, unit?, cost?,
 stock? (number ≤100000, two decimals — omit for a catalog-only part),
 reorder_threshold?, restock_quantity?, package_size?, auto_buy_task?, notes?,
 reuse?, restoring?, cost_mode?}` → `{part_id}`. `cost_mode` (2.107, #222):
@@ -269,12 +271,14 @@ task: off `stock` like a completion's parts (a reusable part's used ones onto
 `restoring`), one without `quantity` (> 0), never below zero; nothing is valued
 or recorded in a history; `not_found` for a part without a tracked stock.
 `part/purchase` (#238) `{entry_id, part_id, quantity?, unit_price? | cost?,
-date?, notes?}` → `{task_id, stock, cost}` — bought: booked as the completion
+date?, expires?, notes?}` → `{task_id, stock, cost}` — bought: booked as the completion
 of the part's buy task, the open reminder or a new one done at once (a part no
 longer low keeps it as a plain done one-off). `quantity` counts packages with a
 `package_size` (the part's `restock_quantity` when left out); `unit_price` is
 per package, `cost` the total (not both; neither books no spending). `date`
-`YYYY-MM-DD`, not in the future (`invalid_date`). A part that counts when used
+`YYYY-MM-DD`, not in the future (`invalid_date`). `expires` (D#292): the date on
+the package, not before `date`; without it a part with `shelf_life_days` dates
+the purchase itself. A part that counts when used
 takes the price, averaged with the stock on hand. `part_owner_archived` on an
 archived object, unless live objects still draw on the part (a #111 pool); a
 paused object's purchase goes through. `purchase_cost_too_high` for a total
@@ -289,7 +293,7 @@ ready again (a dead cell): off `restoring` without going back to `stock`, one
 without `quantity`, capped at the waiting ones; same `not_found`.
 `parts/overview` (#130, read tier, no args) → `{parts: [...], count}` — the
 instance-wide inventory: every part with its stored fields plus `part_id`,
-`entry_id` + `object_name` (owner), live `stock`, `restoring`, `low`, and `consumers:
+`entry_id` + `object_name` (owner), `fleet` (a battery fleet's cell), live `stock`, `restoring`, `batches` (D#292: `[{quantity, expires}]`, the dated part of the stock, earliest first), `low`, and `consumers:
 [{entry_id, object_name, task_id, task_name, quantity, pooled}]` covering the
 owner's own task links AND pooled #111 links from other objects.
 Link consumption on the task: `task/create|update` accept
@@ -343,7 +347,7 @@ completion with the credits left out (`null` without one). With `use`, a buy tas
                                "schedule_type":"time_based",
                                "interval_days":90,"warning_days":7} ] } ] }
 ```
-**Call this before hand-building anything.** The integration ships 97 object templates,
+**Call this before hand-building anything.** The integration ships 98 object templates,
 curated (heating, heat pump, frost protection, garden,
 vehicle, health, …), each with its tasks, types and interval defaults already
 chosen and localized. It is the only way to enumerate the `template_id` values
@@ -837,8 +841,18 @@ Phase 5 to confirm triggers resolved to real entities. `compact: true`
 levels (−52 % payload); read absent keys as their empty value. Without the
 flag every field is always present — assistants should simply omit it.
 
+### Standing in on a rotation (#293)
+On a round-robin or random rotation the person on duty keeps the turn when
+somebody else of the rotation completes the task (the history entry gets
+`stood_in_for`); an account outside the rotation acts for the person on duty
+and the turn moves on. `task/complete` takes the dialog's two answers:
+`done_by` (a user the task is shared with, or the caller; the history keeps
+the caller as `completed_via`) and `keep_turn` (bool, decides either way).
+Assistants normally omit both.
+
 ### `users/list`
-→ `{users:[{id,name}]}` (admins also get `is_admin`,`is_owner`). Use to map a
+→ `{users:[{id,name}]}` (admins also get `is_admin`,`is_owner`; an account
+listed under Shared devices carries `is_shared_device: true`). Use to map a
 person to `responsible_user_id`.
 
 ### `settings` (read) / `global/update` (admin-only write)

@@ -2,12 +2,12 @@
 
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import type { HomeAssistant, ReadingSlot, TaskPartLink } from "../types";
+import type { HAUser, HomeAssistant, ReadingSlot, TaskPartLink } from "../types";
 import { lastReadingBefore, type ReadingHistoryEntry } from "../helpers/reading-slots";
 import { t, langOf, nativeFieldStyles, formatCost, formatNumber, formatQty, haTimeZoneHint } from "../styles";
 import { runWs } from "../helpers/ws-run";
 import { alreadyRecordedMessage } from "../helpers/undo-completion";
-import { haNowMinute, stampMs } from "../helpers/ha-time";
+import { haNowMinute, haToday, stampMs } from "../helpers/ha-time";
 import { PART_QTY_RANGE, RESTOCK_QTY_RANGE } from "../helpers/setting-ranges";
 import { partLinkKey, type LinkedPart } from "../helpers/shared-parts";
 import { partCostMode, round2, unitPrice, type PartsCostMode } from "../helpers/parts-cost";
@@ -15,6 +15,7 @@ import { REQUIRED_COMPLETION_LABELS } from "./required-completion-labels";
 import { PhotoUploadController } from "../helpers/photo-upload-controller";
 import { parseDurationMinutes } from "../helpers/duration";
 import "./ms-date-field";
+import type { MsDateField } from "./ms-date-field";
 import "./ms-cost-input";
 import "./ms-photo-picker";
 import { photoPickerStyles } from "./ms-photo-picker";
@@ -22,6 +23,11 @@ import type { QuickCompleteValues } from "../helpers/quick-complete";
 import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { notice } from "../helpers/notice";
 import { checkField } from "../helpers/check-field";
+import { defaultDoneBy, doneByChoices, keepsTurnFor, type RotatingTask } from "../helpers/stand-in";
+import { expiryFromShelfLife } from "../helpers/part-expiry";
+import { personOf, renderPersonAvatar } from "../helpers/person";
+import { UserService } from "../user-service";
+import { personStyles } from "../styles";
 
 /** The server's bounds (websocket USED_PARTS_FIELD quantity / task/complete
  *  restock_quantity) — validated on save with a message, never dropped.
@@ -63,6 +69,17 @@ export class MaintenanceCompleteDialog extends LitElement {
   @property({ attribute: false }) public restockUnitCost: number | null = null;
   /** #98: one package of the part ("400 ml") — the quantity counts packages. */
   @property({ attribute: false }) public restockPackage = "";
+  /** The package as a number and the part's unit, for "Adds 6 kg to the stock". */
+  @property({ attribute: false }) public restockPackageSize: number | null = null;
+  @property({ attribute: false }) public restockUnit = "";
+  /** D#292, buy task: the part's shelf life (days), and whether what is
+   *  bought can carry an expiry date (not a reusable part). */
+  @property({ attribute: false }) public restockShelfLife: number | null = null;
+  @property({ type: Boolean }) public restockDated = false;
+  /** The date on the package ("" = none). */
+  @state() private _restockExpires = "";
+  @state() private _restockExpiresShown = false;
+  private _restockExpiresAuto = false;
   /** Currency symbol for the cost suggestion ("" = plain number). */
   @property() public currencySymbol = "";
   /** #104: when spare parts count ("purchase" | "use"). */
@@ -129,6 +146,17 @@ export class MaintenanceCompleteDialog extends LitElement {
   /** #233: the task's Quick complete prefill: what a completion without
    *  the dialog records is where this one starts too. */
   @property({ attribute: false }) public prefill: QuickCompleteValues | null = null;
+  /** #293: the task's rotation (null = none). With one, the dialog asks who
+   *  did it and says whether the person on duty keeps the turn. */
+  @property({ attribute: false }) public rotation: RotatingTask | null = null;
+  /** The household, for the names (null until loaded, [] when that failed:
+   *  the row stays away and the server decides as it does without it). */
+  @state() private _people: HAUser[] | null = null;
+  /** The chosen person; null until the household is known. */
+  @state() private _doneBy: string | null = null;
+  /** The box's answer; null = untouched, the rule's default shows. */
+  @state() private _keepTurn: boolean | null = null;
+  private _userService: UserService | null = null;
 
   /** The task the open dialog was set up for ("entry|task"). */
   private _openFor = "";
@@ -166,11 +194,75 @@ export class MaintenanceCompleteDialog extends LitElement {
     this._readingValues = {};
     this._restockQty = this.restockDefault !== null ? String(this.restockDefault) : "";
     this._completedAt = "";
+    this._restockExpires = this.restockDated ? expiryFromShelfLife(haToday(), this.restockShelfLife) : "";
+    this._restockExpiresAuto = this._restockExpires !== "";
+    this._restockExpiresShown = this._restockExpires !== "";
     // #99: prefill "parts used" with the task's fixed links — the user can
     // untick or adjust before completing. The whole link is kept, entry_id
     // included, so a shared pool survives the edit (#111).
     this._usedParts = Object.fromEntries(this.consumesParts.map((l) => [partLinkKey(l), { ...l }]));
     this._usedQtyText = {};
+    this._doneBy = null;
+    this._keepTurn = null;
+    if (this.rotation) void this._loadPeople(openFor);
+  }
+
+  /** The household's names for the "Completed by" row. One list per dialog,
+   *  cached by the service for a minute. */
+  private async _loadPeople(openFor: string): Promise<void> {
+    if (!this.hass?.connection) return;
+    if (!this._userService) this._userService = new UserService(this.hass);
+    else this._userService.updateHass(this.hass);
+    const users = await this._userService.getUsers();
+    // Closed meanwhile, or open for another task: that one asked itself.
+    if (!this._open || this._openFor !== openFor || !this.rotation) return;
+    this._people = users;
+    // No names (the list failed): no row, nobody is named, the server decides.
+    if (users.length > 0 && this._doneBy === null) this._doneBy = defaultDoneBy(this.rotation, this.hass.user?.id, users);
+  }
+
+  /** Does the person on duty keep the turn, as the row shows it? */
+  private _keepsTurn(): boolean {
+    if (!this.rotation || !this._doneBy) return false;
+    return keepsTurnFor(this.rotation, this._doneBy, this._keepTurn) !== null;
+  }
+
+  /** #293: who did it, on a rotation. The viewer is chosen, so the usual
+   *  case costs no tap; somebody else is one tap. Under it, only when the
+   *  choice is not the person on duty: whether they keep the turn. */
+  private _renderDoneBy(L: string) {
+    const rotation = this.rotation;
+    if (!rotation || (this._people !== null && this._people.length === 0)) return nothing;
+    const people = this._people;
+    const ids = people ? doneByChoices(rotation, this.hass?.user?.id, people) : (rotation.assignee_pool ?? []);
+    const person = (id: string) => personOf(people?.find((u) => u.id === id));
+    const onDuty = rotation.responsible_user_id ?? null;
+    // Could the turn stay at all with this choice? Then the box is offered.
+    const offered = !!this._doneBy && keepsTurnFor(rotation, this._doneBy, true) !== null;
+    return html`
+      <div class="done-by">
+        <span class="field-label" id="done-by-label">${t("completed_by", L)}</span>
+        <div class="done-by-chips" role="radiogroup" aria-labelledby="done-by-label">
+          ${ids.map((id) => {
+            const p = person(id);
+            const selected = this._doneBy === id;
+            return html`<button type="button" role="radio" aria-checked=${selected ? "true" : "false"}
+              class="done-by-chip ${selected ? "selected" : ""} ${p ? "" : "pending"}"
+              ?disabled=${!p}
+              @click=${() => { this._doneBy = id; this._keepTurn = null; }}>
+              ${p ? renderPersonAvatar(p) : html`<span class="person-avatar pending-avatar"></span>`}
+              <span class="done-by-name">${p ? p.name : "\u2026"}</span>
+              ${id === onDuty ? html`<span class="done-by-turn">${t("complete_turn_badge", L)}</span>` : nothing}
+            </button>`;
+          })}
+        </div>
+        ${offered && onDuty
+          ? checkField(
+              { cls: "keep-turn", checked: this._keepsTurn(), onChange: (e: Event) => { this._keepTurn = (e.target as HTMLInputElement).checked; } },
+              html`<span>${t("complete_keeps_turn", L).replace("{name}", person(onDuty)?.name ?? "")}</span>`,
+            )
+          : nothing}
+      </div>`;
   }
 
   /** "Value must be between {min} and {max}" with locale-formatted bounds. */
@@ -200,6 +292,13 @@ export class MaintenanceCompleteDialog extends LitElement {
     if (this._loading || this._photos.uploading) return;
     this._error = "";
     this._photos.clearError();
+    // A date typed wrong says so under its field: the purchase is not booked
+    // with the date that stood there before.
+    const wrongDate = this.shadowRoot?.querySelector<MsDateField>(".restock-expires ms-date-field");
+    if (wrongDate?.invalid) {
+      wrongDate.focus();
+      return;
+    }
     const data: Record<string, unknown> = {
       type: "maintenance_supporter/task/complete",
       entry_id: this.entryId,
@@ -271,6 +370,10 @@ export class MaintenanceCompleteDialog extends LitElement {
       }
       data.restock_quantity = rq;
     }
+    // D#292: the date on the package of what the buy task brought in.
+    if (this.restockDefault !== null && this.restockDated && this._restockExpires) {
+      data.restock_expires = this._restockExpires;
+    }
     // #99: with a parts section shown, send the explicit selection — it
     // replaces the automatic consumes_parts deduction (empty = none used).
     // entry_id travels only when the pool is somebody else's (#111), so an
@@ -293,6 +396,13 @@ export class MaintenanceCompleteDialog extends LitElement {
             ? { part_id: l.part_id, quantity: l.quantity, entry_id: l.entry_id }
             : { part_id: l.part_id, quantity: l.quantity },
         );
+    }
+    // #293: what the row shows is what is sent, so the dialog and the
+    // server cannot disagree. Without a row (no rotation, names not loaded)
+    // nothing goes out and the server's own rule decides.
+    if (this.rotation && this._doneBy) {
+      data.done_by = this._doneBy;
+      if (keepsTurnFor(this.rotation, this._doneBy, true) !== null) data.keep_turn = this._keepsTurn();
     }
     const res = await runWs(this, data, {
       busy: (b) => { this._loading = b; },
@@ -372,6 +482,16 @@ export class MaintenanceCompleteDialog extends LitElement {
   /** Marker appended to a required field's label. */
   private _req(field: string) {
     return this._demands(field) ? html`<span class="req-mark" aria-hidden="true">*</span>` : nothing;
+  }
+
+  /** What the purchase adds to the stock, in the part's unit: the amount,
+   *  times the package for a part bought in packages. Null while the amount
+   *  is none. The Bought form says the same. */
+  private _restockAdds(): number | null {
+    if (this.restockDefault === null) return null;
+    const qty = parseFloat(this._restockQty.replace(",", "."));
+    if (!Number.isFinite(qty) || qty <= 0) return null;
+    return Math.round(qty * (this.restockPackageSize ?? 1) * 1e6) / 1e6;
   }
 
   /** A buy task's price: restock qty (packages) × the part's price per
@@ -537,7 +657,24 @@ export class MaintenanceCompleteDialog extends LitElement {
                 <input type="number" step="0.01" min=${RESTOCK_QTY_RANGE[0]} max=${RESTOCK_QTY_RANGE[1]} class="field-input"
                   .value=${this._restockQty}
                   @input=${(e: Event) => (this._restockQty = (e.target as HTMLInputElement).value)} />
-              </label>`
+                ${this._restockAdds() !== null
+                  ? html`<span class="restock-adds">${t("part_bought_adds", L).replace("{qty}", formatQty(this._restockAdds()!, this.restockUnit || undefined, L))}</span>`
+                  : nothing}
+              </label>
+              ${!this.restockDated
+                ? nothing
+                : this._restockExpiresShown
+                ? html`<div class="field restock-expires">
+                    <span class="field-label">${t("part_expires", L)}</span>
+                    <ms-date-field compact month-end kind="date" clearable .hass=${this.hass} .lang=${L} .value=${this._restockExpires}
+                      @value-changed=${(e: CustomEvent) => {
+                        this._restockExpires = (e.detail.value as string) || "";
+                        this._restockExpiresAuto = false;
+                      }}></ms-date-field>
+                  </div>`
+                : html`<button type="button" class="backdate-pick restock-expires-add" @click=${() => (this._restockExpiresShown = true)}>
+                    <ha-icon icon="mdi:timer-sand"></ha-icon>${t("part_expires_add", L)}
+                  </button>`}`
             : nothing}
           <!-- Native <input>s rather than <ha-textfield>: when this dialog
                is opened from a Lovelace card via dialog-mount, ha-textfield
@@ -600,6 +737,7 @@ export class MaintenanceCompleteDialog extends LitElement {
                 ></ms-photo-picker>`
               : html`<div class="photo-limit">${t("photos_limit", L).replace("{max}", String(this._photos.max))}</div>`}
           </div>
+          ${this._renderDoneBy(L)}
           ${this.adaptiveEnabled ? html`
             <div class="feedback-section">
               <label class="feedback-label">${t("was_maintenance_needed", L)}</label>
@@ -642,7 +780,7 @@ export class MaintenanceCompleteDialog extends LitElement {
     `;
   }
 
-  static styles = [nativeFieldStyles, photoPickerStyles, css`
+  static styles = [nativeFieldStyles, photoPickerStyles, personStyles, css`
     .req-mark {
       color: var(--error-color, #f44336);
       margin-left: 2px;
@@ -729,6 +867,17 @@ export class MaintenanceCompleteDialog extends LitElement {
       font-size: 13px;
     }
     /* .field/.field-label/.field-input come from nativeFieldStyles */
+    /* the buy task's fields: what the amount adds, and the date on the
+       package filled like the fields around it */
+    .restock-adds {
+      font-size: 12px;
+      color: var(--secondary-text-color);
+    }
+    .restock-expires ms-date-field {
+      --ms-field-bg: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
+      --ms-field-height: 34px;
+      max-width: 240px;
+    }
     /* #161 phase 2: the per-slot reading fields */
     .readings-block { display: flex; flex-direction: column; gap: 8px; }
     .readings-block > .field-label { margin-bottom: -4px; }
@@ -830,6 +979,79 @@ export class MaintenanceCompleteDialog extends LitElement {
       gap: 8px;
       padding: 8px 0;
       border-top: 1px solid var(--divider-color);
+    }
+    /* #293: who did it, on a rotation */
+    .done-by {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px 0;
+      border-top: 1px solid var(--divider-color);
+    }
+    .done-by-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .done-by-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 4px 12px 4px 6px;
+      border: 1px solid var(--divider-color);
+      border-radius: 18px;
+      background: var(--card-background-color, #fff);
+      color: var(--primary-text-color);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .done-by-chip:hover:not(.selected):not(:disabled) {
+      background: var(--secondary-background-color, #f5f5f5);
+    }
+    .done-by-chip.selected {
+      background: var(--primary-color);
+      color: var(--text-primary-color, #fff);
+      border-color: var(--primary-color);
+    }
+    .done-by-chip:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+    .done-by-chip .person-avatar {
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+    }
+    .done-by-chip .pending-avatar {
+      background: var(--divider-color);
+    }
+    .done-by-name {
+      max-width: 14ch;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .done-by-turn {
+      font-size: 11px;
+      opacity: 0.75;
+      padding-left: 2px;
+    }
+    .done-by-turn::before {
+      content: "\u00b7 ";
+    }
+    .keep-turn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .keep-turn input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
     }
     .feedback-label {
       font-weight: 500;

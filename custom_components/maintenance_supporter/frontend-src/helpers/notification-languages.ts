@@ -31,11 +31,12 @@ export const NOTIFICATION_LANGUAGES: ReadonlyArray<readonly [string, string]> = 
   ["tr", "Türkçe"],
   ["uk", "Українська"],
   ["zh", "简体中文"],
+  ["zh-hant", "繁體中文"],
 ];
 
 /** A table language by its own name; the code when it is not one of them.
  *  Home Assistant's own code reads as a table key through locale-core's
- *  normLang ("pt-BR" → "pt-br", "zh-Hans" → "zh"). */
+ *  normLang ("pt-BR" → "pt-br", "zh-Hans" → "zh", "zh-Hant" → "zh-hant"). */
 export function notificationLanguageName(code: string): string {
   return NOTIFICATION_LANGUAGES.find(([c]) => c === code)?.[1] ?? code;
 }

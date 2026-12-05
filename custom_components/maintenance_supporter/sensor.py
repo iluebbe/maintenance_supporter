@@ -838,6 +838,12 @@ class PartStockSensor(MaintenanceEntity, SensorEntity):
         if part.get("reuse"):
             attrs["reuse"] = part["reuse"]
             attrs["restoring"] = self._restoring
+        # D#292: the earliest date in the stock, and how much carries it.
+        store = store_of(self.coordinator.entry)
+        batches = store.get_part_batches(self._part_id) if store else []
+        if batches:
+            attrs["next_expiry"] = batches[0]["expires"]
+            attrs["next_expiry_quantity"] = batches[0]["quantity"]
         return attrs
 
 

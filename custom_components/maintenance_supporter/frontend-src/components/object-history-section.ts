@@ -70,13 +70,6 @@ export class MaintenanceObjectHistorySection extends LitElement {
    *  history list wipe the window (DRY audit 2026-10-12). */
   private readonly _histories = new FullHistoryLoader(this);
   private _localeReady = false;
-  /** HA's date picker measures its field when it first draws (ha-input
-   *  `_syncStartSlotWidth`): a forced layout of the whole object page while
-   *  it was still being built, 12-15 ms per page on a phone at half speed
-   *  (perf 2026-11-02). From and To come one frame after the page, in boxes
-   *  of their size, and measure a page that is laid out already. */
-  @state() private _datePickers = false;
-
   connectedCallback(): void {
     super.connectedCallback();
     try {
@@ -113,10 +106,6 @@ export class MaintenanceObjectHistorySection extends LitElement {
     if (this.entryId && (changed.has("entryId") || changed.has("tasks") || (changed.has("hass") && changed.get("hass") === undefined))) {
       void this._histories.sync(this.hass, this.tasks.map((task) => ({ entryId: this.entryId, task })));
     }
-  }
-
-  firstUpdated(): void {
-    requestAnimationFrame(() => { this._datePickers = true; });
   }
 
   updated(changed: Map<string, unknown>): void {
@@ -353,25 +342,32 @@ export class MaintenanceObjectHistorySection extends LitElement {
             <option value="">${t("object_history_all_tasks", L)}</option>
             ${this.tasks.map((task) => html`<option value=${task.id} ?selected=${task.id === this._filterTask}>${task.name}</option>`)}
           </select>
-          ${this._datePickers ? html`
-            <ms-date-field
-              kind="date"
-              clearable
-              .hass=${this.hass}
-              .lang=${L}
-              .label=${t("date_from", L)}
-              .value=${this._from}
-              @value-changed=${(e: CustomEvent) => { this._from = e.detail.value as string; }}
-            ></ms-date-field>
-            <ms-date-field
-              kind="date"
-              clearable
-              .hass=${this.hass}
-              .lang=${L}
-              .label=${t("date_to", L)}
-              .value=${this._to}
-              @value-changed=${(e: CustomEvent) => { this._to = e.detail.value as string; }}
-            ></ms-date-field>` : html`<span class="date-slot"></span><span class="date-slot"></span>`}
+          <!-- One-line date fields. Home Assistant's own field is 84 px with
+               its hint line, beside a 36 px list; it measured itself while the
+               page was being built (perf 2026-11-02) and arrived a few frames
+               late, so From and To came a frame after the section, in boxes
+               with a height floor. The one-line field draws no picker until
+               its calendar is asked for. -->
+          <ms-date-field
+            compact
+            kind="date"
+            clearable
+            .hass=${this.hass}
+            .lang=${L}
+            .label=${t("date_from", L)}
+            .value=${this._from}
+            @value-changed=${(e: CustomEvent) => { this._from = e.detail.value as string; }}
+          ></ms-date-field>
+          <ms-date-field
+            compact
+            kind="date"
+            clearable
+            .hass=${this.hass}
+            .lang=${L}
+            .label=${t("date_to", L)}
+            .value=${this._to}
+            @value-changed=${(e: CustomEvent) => { this._to = e.detail.value as string; }}
+          ></ms-date-field>
         </div>
 
         ${filtered.length === 0
@@ -434,15 +430,18 @@ export class MaintenanceObjectHistorySection extends LitElement {
     .opt { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
     .opt.disabled { opacity: .5; cursor: default; }
     .po-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    /* The list and the two dates stand on one line, their boxes the same
+       height; the dates carry their names above. */
     .filters {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
       margin-bottom: 10px; font-size: 13px; color: var(--secondary-text-color);
     }
     .filters select, .filters input {
+      box-sizing: border-box; height: 36px;
       background: var(--card-background-color, transparent);
       color: var(--primary-text-color);
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px); padding: 5px 8px; font: inherit;
+      border-radius: var(--ms-radius-6, 6px); padding: 0 8px; font: inherit;
     }
     /* A select is as wide as its longest option: a long task name pushed the
        filter past a phone's edge (2026-10-31, 373 px in a 320 px section). */
@@ -451,17 +450,23 @@ export class MaintenanceObjectHistorySection extends LitElement {
       min-width: 0;
       text-overflow: ellipsis;
     }
-    /* HA's date picker is about 286 px at its narrowest: on a 320 px phone the
-       From/To fields stuck out of the section. They may shrink in the row. */
-    .filters ms-date-field, .filters .date-slot {
+    /* A date needs some 150 px; on a 320 px phone the two share a line
+       below the list and may shrink. */
+    .filters ms-date-field {
       flex: 1 1 140px;
       min-width: 0;
-      max-width: 100%;
+      max-width: 200px;
     }
-    /* A From/To field's height (label and HA's date picker, HA 2026.10).
-       HA loads the picker a few frames after the field: without the floor
-       the row grew by 28 px under the reader's eyes (56 on a phone). */
-    .filters ms-date-field, .filters .date-slot { min-height: 82px; }
+    /* A phone: the list on a line of its own, the two dates share the next
+       (the list and From stood on one line, To alone below them). */
+    @media (max-width: 600px) {
+      .filters select {
+        flex: 1 1 100%;
+      }
+      .filters ms-date-field {
+        max-width: none;
+      }
+    }
     .filters label { display: inline-flex; align-items: center; gap: 6px; }
     .rows { display: flex; flex-direction: column; }
     .row {

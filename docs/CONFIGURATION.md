@@ -30,7 +30,7 @@ Accessible via **Settings > Devices & Services > Maintenance Supporter > Configu
 | `ref_numbers_in_lists` (2.84+) | bool | `false` | — | Show the reference numbers (`#8`, `#8.3`, #170) in front of object and task names in every list (Today, task table, object cards, objects table). Settings → General → *Reference numbers in lists* |
 | `currency_decimals` (2.84+) | int | `0` | 0–3 | Decimal places for **every** displayed amount — KPIs, budget tiles and bars, costs in task lists, history, reports and the service booklet, budget alerts, buy-task notes. `0` shows whole numbers (`930 €`), `2` the classic `929.60 €`. Settings → General → *Decimal places for amounts* (also in the Configure dialog → General Settings) |
 | `parts_cost_mode` (2.96+, D#104) | enum | `purchase` | `purchase` / `use` | **When spare parts count as spending.** `purchase`: a buy reminder's cost counts; a completion records the value of the parts it used (`parts_cost`) as information only. `use`: every completion books the parts it used at their price (the entry carries `cost_basis: "use"`), and a buy reminder's cost becomes the part's price instead of spending; a battery fleet purchase still counts when bought (fleet swaps write no completion that could value the cells). Every entry keeps how it was booked, so switching never re-values history. A part can override it in its form (*Counts as spending*, 2.107+, #222). Settings → General → *Spare parts count as spending* (also in the Configure dialog → General Settings) |
-| `budget_currency` (1.4.9+ in General; 1.4.8+ added 7 currencies; NZD in 2.25/#96) | enum | `EUR` | EUR, USD, GBP, JPY, CHF, CAD, AUD, NZD, CNY, INR, BRL, CZK, PLN, RUB, SEK, NOK, DKK, UAH | Display currency for **all** monetary values — `Avg cost` KPI, activity badges, history rows, and the `unit_of_measurement` of the cost number-inputs in the config flow. The corresponding symbol (e.g. `€`, `$`, `Kč`, `zł`) propagates everywhere. Storage key is still `budget_currency` for backwards-compat |
+| `budget_currency` (1.4.9+ in General; 1.4.8+ added 7 currencies; NZD in 2.25/#96; ZAR in 2.126/#311) | enum | `EUR` | EUR, USD, GBP, JPY, CHF, CAD, AUD, NZD, CNY, INR, BRL, CZK, PLN, RUB, SEK, NOK, DKK, UAH, ZAR | Display currency for **all** monetary values — `Avg cost` KPI, activity badges, history rows, and the `unit_of_measurement` of the cost number-inputs in the config flow. The corresponding symbol (e.g. `€`, `$`, `Kč`, `zł`) propagates everywhere. Storage key is still `budget_currency` for backwards-compat |
 | `notifications_enabled` | bool | `false` | — | Master toggle for the notification system |
 | `notify_service` | string | `""` | — | Notification service to use (e.g., `notify.mobile_app_phone`). Auto-prepends `notify.` if omitted |
 | `panel_enabled` | bool | `true` | — | Show the Maintenance Supporter sidebar panel. Takes effect immediately (no restart). The panel is the integration's hub — QR codes, notification links and the auto-dashboard button all point at it — so it defaults **on**; an explicit `false` is honoured |
@@ -110,7 +110,7 @@ Visible only when `notifications_enabled` is `true`.
 | `notification_bundle_threshold` | int | 2 | 2–20 | Minimum pending tasks before bundling activates |
 | `notification_title_style` (1.4.0+) | enum | `default` | `default` / `object_name` / `task_name` | What appears as the notification's TITLE. `default` keeps the per-status text (e.g. *"Maintenance overdue!"* — backwards-compatible). `object_name` uses the object's name as the title (helpful when phones stack notifications); `task_name` uses the task's name. Bundled notifications honour `object_name` but fall back to the count-based title for `task_name` (multi-task bundles can't pick one task) |
 | `notification_title_prefix` (2.118+, D#248) | string | `""` | ≤40, one line | Put in front of every notification's title, with every title style (*"Rental · Maintenance Overdue!"*), so a phone that hears from more than one Home Assistant tells them apart. Empty = no prefix |
-| `notification_language` (2.121+, #251) | enum | `auto` | `auto` / `en` `cs` `da` `de` `es` `fi` `fr` `hi` `hu` `it` `ja` `ko` `nb` `nl` `pl` `pt` `pt-br` `ru` `sk` `sv` `tr` `uk` `zh` | The language of the notifications' titles, messages and action buttons, the test push included. `auto` = Home Assistant's language, as before; the panel keeps each person's own language. A task's own texts (`notification_texts`) go out as written |
+| `notification_language` (2.121+, #251) | enum | `auto` | `auto` / `en` `cs` `da` `de` `es` `fi` `fr` `hi` `hu` `it` `ja` `ko` `nb` `nl` `pl` `pt` `pt-br` `ru` `sk` `sv` `tr` `uk` `zh` `zh-hant` | The language of the notifications' titles, messages and action buttons, the test push included. `auto` = Home Assistant's language, as before; the panel keeps each person's own language. A task's own texts (`notification_texts`) go out as written |
 
 Scheduled (non-reactive) reminders, notification scoping and your own notification rule (2.80+):
 
@@ -323,7 +323,8 @@ the Amazon store of the HA country, then the UI language — see the note under
 `is_low`) and a global `sensor.maintenance_supporter_parts_to_reorder`
 counter. Events: `maintenance_supporter_part_stock_low` / `_part_stock_out` /
 `_part_restocked` — edge-triggered (one event per crossing, no re-nagging
-while low).
+while low). Dated stock (2.126+): the sensor's `next_expiry` attribute, and
+`maintenance_supporter_part_expiring` / `_part_expired`, once per batch.
 
 ### Time-of-day Scheduling
 

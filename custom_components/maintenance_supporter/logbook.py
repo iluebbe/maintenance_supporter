@@ -170,6 +170,13 @@ _STRINGS: dict[str, dict[str, str]] = {
         "trigger_on": "传感器触发器已激活",
         "trigger_off": "传感器触发器已清除",
     },
+    "zh-hant": {
+        "completed": "已完成",
+        "skipped": "已略過",
+        "reset": "已重置為 {date}",
+        "trigger_on": "感測器觸發器已啟動",
+        "trigger_off": "感測器觸發器已清除",
+    },
     "pt-br": {
         "completed": "foi concluída",
         "skipped": "foi pulada",

@@ -1353,7 +1353,7 @@
           "go_back": "Vissza"
         },
         "data_description": {
-          "phases_text": "Soronként egy lépés, a ciklus sorrendjében. A \"Név: pont; pont\" a fázis ellenőrzőlistáját adja meg. A fázisonkénti alkatrészek és kötelező mezők a panelben szerkeszthetők, itt megmaradnak.",
+          "phases_text": "Soronként egy lépés, a ciklus sorrendjében (pl. Kések megfordítása / Kések megfordítása / Kések cseréje). A \"Név: pont; pont\" a fázis ellenőrzőlistáját adja meg. A fázisonkénti alkatrészek és kötelező mezők a panelben szerkeszthetők, itt megmaradnak.",
           "go_back": "Visszatérés a feladatműveletekhez mentés nélkül."
         }
       },

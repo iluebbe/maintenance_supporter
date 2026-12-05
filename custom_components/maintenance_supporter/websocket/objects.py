@@ -1127,6 +1127,8 @@ async def ws_replace_object(
                 if stock is not None:
                     new_store.set_part_stock(new_pid, stock)
                     new_store.set_part_restoring(new_pid, src_store.get_part_restoring(old_pid))
+                    # D#292: the stock's expiry dates are carried with it.
+                    new_store.set_part_batches(new_pid, src_store.get_part_batches(old_pid))
                 # What is on order (#261) arrives for the successor: left
                 # with the archived predecessor, the carried part was not
                 # on order and its reminder was due today (audit

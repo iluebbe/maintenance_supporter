@@ -31,8 +31,10 @@ export interface ObjectHistoryEntry {
   duration: number | null;
   notes: string | null;
   completedBy: string | null;
-  /** The shared device it came from (completedBy is whoever was on duty). */
+  /** The account it was entered on, when that is not completedBy's own. */
   completedVia: string | null;
+  /** #293: whose turn it was and still is. */
+  stoodInFor: string | null;
   /** #139: name of the cycle phase this completion recorded (null when the
    *  task is phase-less or the entry predates its phases). */
   phaseName: string | null;
@@ -74,17 +76,30 @@ function entryReadings(h: HistoryEntry, unit: string | null | undefined): Array<
   return [];
 }
 
-/** Who completed an entry, as the printables name them: the person, and the
- *  shared device it was done on ("Anna via Kitchen tablet", #233). The
- *  object and the area record each wrote it (DRY audit 2026-10-30, FE6-B4). */
-export function completedByLabel(
-  e: Pick<ObjectHistoryEntry, "completedBy" | "completedVia">,
+/** Who completed an entry, as the printables name them: the person, the
+ *  account it was entered on when that is another one ("Anna (via Kitchen
+ *  tablet)", #233) and whom they stood in for ("Mum (stood in for Anna)",
+ *  #293). The object record, the area record and the task trace each wrote
+ *  it (DRY audit 2026-10-30, FE6-B4). */
+export function whoCompleted(
+  who: { by: string | null | undefined; via?: string | null; stoodInFor?: string | null },
   userName: (id: string) => string | null | undefined,
   lang: string,
 ): string | null {
-  if (!e.completedBy) return null;
-  if (!e.completedVia) return userName(e.completedBy) ?? null;
-  return t("completed_via", lang).replace("{person}", userName(e.completedBy) ?? "").replace("{device}", userName(e.completedVia) ?? "");
+  const by = who.by ? userName(who.by) : null;
+  if (!by) return null;
+  const via = who.via ? userName(who.via) : null;
+  const person = via ? t("completed_via", lang).replace("{person}", by).replace("{device}", via) : by;
+  const other = who.stoodInFor ? userName(who.stoodInFor) : null;
+  return other ? t("completed_stood_in", lang).replace("{person}", person).replace("{other}", other) : person;
+}
+
+export function completedByLabel(
+  e: Pick<ObjectHistoryEntry, "completedBy" | "completedVia"> & { stoodInFor?: string | null },
+  userName: (id: string) => string | null | undefined,
+  lang: string,
+): string | null {
+  return whoCompleted({ by: e.completedBy, via: e.completedVia, stoodInFor: e.stoodInFor }, userName, lang);
 }
 
 export function mergeObjectHistory(
@@ -131,6 +146,7 @@ export function mergeObjectHistory(
         notes: h.notes ?? null,
         completedBy: h.completed_by ?? null,
         completedVia: h.completed_via ?? null,
+        stoodInFor: h.stood_in_for ?? null,
         phaseName: (h.phase_id && task.phases?.[h.phase_id]?.name) || null,
         refNo: typeof h.ref_no === "number" ? h.ref_no : null,
         taskRefNo: typeof task.ref_no === "number" ? task.ref_no : null,

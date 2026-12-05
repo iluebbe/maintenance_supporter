@@ -1353,7 +1353,7 @@
           "go_back": "Tillbaka"
         },
         "data_description": {
-          "phases_text": "Ett steg per rad i cykelordning. \"Namn: punkt; punkt\" anger fasens checklista. Delar och obligatoriska fält per fas redigeras i panelen och bevaras här.",
+          "phases_text": "Ett steg per rad i cykelordning (t.ex. Vänd knivar / Vänd knivar / Byt knivar). \"Namn: punkt; punkt\" anger fasens checklista. Delar och obligatoriska fält per fas redigeras i panelen och bevaras här.",
           "go_back": "Återgå till uppgiftsåtgärder utan att spara."
         }
       },

@@ -41,7 +41,7 @@ from ..helpers.aggregate import (
 from ..helpers.aggregate import object_slug as aggregate_object_slug
 from ..helpers.global_options import get_global_entry, get_global_options
 from ..helpers.i18n import normalize_language
-from ..helpers.parts import MAX_CONSUME_QUANTITY, is_mailto_url, is_part_low, order_lines, resolve_shopping_url
+from ..helpers.parts import MAX_CONSUME_QUANTITY, is_mailto_url, is_part_low, order_lines, resolve_shopping_url, short_for_tasks
 from ..helpers.phases import current_phase_summary
 from ..helpers.places import object_place, zone_name
 from ..helpers.rotation_turns import TURNS_PER_PERSON, current_assignee, rotates_by_weekday, upcoming_turns
@@ -454,11 +454,16 @@ def _build_object_response(
         stock = part_store.get_part_stock(part["id"]) if part_store else None
         # #208: used items of a reusable part waiting to be ready again.
         restoring = part_store.get_part_restoring(part["id"]) if part_store else 0
+        batches = part_store.get_part_batches(part["id"]) if part_store else []
         parts_payload.append(
             {
                 **part,
                 "stock": stock,
                 "restoring": restoring,
+                # D#292: the dated part of the stock, the earliest first ...
+                "batches": batches,
+                # ... and the tasks that will find too little of it still good.
+                "short_for": short_for_tasks(part["id"], stock, batches, tasks),
                 "is_low": is_part_low(part, stock, restoring),
                 # #261: ordered and not here yet: {quantity, expected, ordered_at, note}.
                 "on_order": part_store.get_part_order(part["id"]) if part_store else None,

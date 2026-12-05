@@ -1353,7 +1353,7 @@
           "go_back": "Wróć"
         },
         "data_description": {
-          "phases_text": "Jeden krok w linii, w kolejności cyklu. \"Nazwa: punkt; punkt\" ustawia listę kontrolną fazy. Części i wymagane pola fazy edytuje się w panelu; tutaj zostają zachowane.",
+          "phases_text": "Jeden krok w linii, w kolejności cyklu (np. Obrócenie ostrzy / Obrócenie ostrzy / Wymiana ostrzy). \"Nazwa: punkt; punkt\" ustawia listę kontrolną fazy. Części i wymagane pola fazy edytuje się w panelu; tutaj zostają zachowane.",
           "go_back": "Wróć do akcji zadania bez zapisywania."
         }
       },

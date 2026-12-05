@@ -109,6 +109,8 @@ class Snapshot:
     part_costs: dict[tuple[str, str], Any] = field(default_factory=dict)
     # #261: what is on order; a completed buy reminder closes it.
     orders: dict[tuple[str, str], Any] = field(default_factory=dict)
+    # D#292: the expiry dates of the stock; never compared, put back with it.
+    batches: dict[tuple[str, str], list[dict[str, Any]]] = field(default_factory=dict)
     # The triggers' progress before the action (T-9); never compared, it
     # moves with the sensors.
     trigger_runtime: Any = None
@@ -167,6 +169,7 @@ def capture(hass: HomeAssistant, entry_id: str, task_id: str | None) -> Snapshot
             snap.piles[(ce.entry_id, part_id)] = ce_store.get_part_restoring(part_id)
             snap.part_costs[(ce.entry_id, part_id)] = part.get("cost") if isinstance(part, dict) else None
             snap.orders[(ce.entry_id, part_id)] = ce_store.get_part_order(part_id)
+            snap.batches[(ce.entry_id, part_id)] = ce_store.get_part_batches(part_id)
     return snap
 
 
@@ -289,6 +292,13 @@ async def async_restore(hass: HomeAssistant, record: UndoRecord) -> None:
             await async_change_part_stock(hass, part_entry, part_id, absolute=stocks[key], restoring=piles.get(key))
         else:
             await async_set_part_restoring(hass, part_entry, part_id, piles[key])
+        # D#292: the dates the stock had. The booking above gave units back
+        # without one, or took a purchase off the batch that expires first.
+        if key in stocks and stocks[key] is not None:
+            part_store = store_of(part_entry)
+            if part_store is not None:
+                part_store.set_part_batches(part_id, before.batches.get(key) or [])
+                await part_store.async_save()
 
     # The order a completed buy reminder closed (#261): the reminder is
     # open again and waits for the delivery, so the part is on order again

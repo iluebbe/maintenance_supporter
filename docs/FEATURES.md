@@ -11,7 +11,7 @@ see [EXAMPLES.md](EXAMPLES.md).
 Short clips of the key flows (recorded reproducibly against the demo
 instance — `e2e/gifs-demo.mjs` refreshes them per release):
 
-**Create an object from a template** — pick one of 97 templates and get an
+**Create an object from a template** — pick one of 98 templates and get an
 object with typical tasks pre-configured:
 
 ![Create from template](images/gifs/create-from-template.gif)
@@ -392,8 +392,8 @@ same actions through the services `part_restock`, `part_use`, `part_purchase`,
 
 **Used outside a task** (2.108+, #226): the washer fluid on the garage shelf
 goes into the car at the oil change, and in between whenever a car needs some.
-*Use* beside a counted part's stock, on the object's parts shelf and in *All
-parts*, takes some off the stock: one, or a whole package of a part bought in
+*Use* on a counted part, on the object's parts shelf and in *All parts*, takes
+some off the stock: one, or a whole package of a part bought in
 packages (the jug that is empty), or any amount in the part's unit. It is
 booked like the parts of a completion, so a reusable part's used ones wait to
 be ready again, and the reorder threshold, its events and the buy reminder
@@ -403,17 +403,72 @@ set to count when bought). *Adjust stock* stays for corrections.
 
 ![Use on the washer fluid: a whole 5 l jug prefilled](images/part-use.png)
 
-**Bought, at any time** (2.113+, #238): *Bought…* beside a counted part, on the
+**Bought, at any time** (2.113+, #238): *Bought…* on a counted part, on the
 parts shelf and in *All parts*, records a purchase whether or not the stock is
 low: on sale, before the reorder threshold is reached. It asks how many
-(packages for a part bought in packages, the restock amount prefilled), the
-price each or the total (the part's price prefilled), the day (a receipt from
-last week) and a note such as the shop. The purchase is booked as the
+(packages for a part bought in packages, the restock amount prefilled) and the
+price each or the total (the part's price prefilled). *Another day* (a receipt
+from last week), *Add expiry date* and *Add a note* (the shop) are one tap
+away when a purchase needs them. The purchase is booked as the
 completion of the part's buy task: the open *Buy…* reminder when there is one,
 else a new one done at once. So it adds to the stock, counts as spending for a
 part that counts when bought, and appears in the history, the budget and the
 area report like a completed reminder. The `part_purchase` service does the
 same for automations.
+
+**Where the buttons are** (2.126+): *Use*, *Bought…* and, on the shelf,
+*Ordered…* stand on a line of their own under the part, at the same place for
+every part; in *All parts* they have a column of their own beside the stock.
+The form opens below the part and the button stays where it is, marked; the
+same button closes the form again. On a phone *All parts* is a list instead of
+a table, and a part's four icon buttons stand below it instead of beside it.
+A date in these forms is one line: typed in your profile's format or picked
+from the calendar. For an expiry date, month and year alone (`03/2027` or
+`03/27`, as printed on a package) mean the last day of that month.
+
+*Ordered…*, *Dispose* and *Adjust stock* (the ± icon) open the same kind of
+form in the same place, one at a time. *Adjust stock* asks for a change, up
+or down, and says what the stock will be: *Change by: -1*, *New stock: 4
+pcs*. A refusal is said in the form that caused it. *Edit* opens the part's
+form at the part instead of above the whole list (a new part's form is at the
+top), with its fields in three groups: *The part*, *In stock* and *Buying*.
+
+**Shelf life and expiry dates** (2.126+, discussion #292): some parts go off on
+the shelf: wipes and plasters in a first-aid kit, epoxy, test strips, filter
+cartridges with a date. The stock stays one number; beside it the part of it
+that has a date is remembered, so two boxes of the same thing can have two
+dates.
+
+- **A date per purchase.** *Bought…* and the completion of a buy task take an
+  *Expires* date, the one printed on the package. A part can have a *Shelf
+  life (days)*: then every purchase is dated by itself, from the day it was
+  bought, and the date is shown for you to correct. Without either, what is
+  bought has no date, as before.
+- **Use takes what expires first.** Completing a task, *Use* and a corrected
+  count all take from the earliest date, then the next, and only then from
+  stock without a date. Nobody has to say which box was opened.
+- **The next date with the part**: beside the stock on the parts shelf, under
+  the name in *All parts* and on the parts card. Orange within two weeks of
+  the date, with every batch in the tooltip (*2 pcs until 1 Mar 2027*).
+- **Past its date, a batch leaves the stock.** The date is the last good day.
+  The morning after, the 08:00 pass takes the batch off the count, so the low
+  mark and the buy reminder follow as for any other use, and tells the
+  household once: *Expired and taken off the stock: 2 pcs Antiseptic wipes
+  (First-aid kit)*. Two weeks before a date the same message says what is
+  *expiring*. With notifications off the stock is corrected all the same.
+- **Not enough good ones for a task ahead.** When a task of the object needs a
+  part and too little of it will still be good on the task's due date, the
+  part says so: *Only 0 of the 1 needed will still be good when "Seal the
+  hull" is due on 20 Mar*. There is enough today, so no low mark would tell.
+- The dates go along with the stock: in a backup and its import, when a part
+  moves to another object or its object is replaced, and Undo puts back the
+  very batch a completion took from.
+- A reusable part (charged, sharpened and used again) has no expiry.
+
+A first-aid kit works like this: each item is a part with its count in the
+kit as its stock and, where it has one, a shelf life. *Check the first-aid
+kit* is a task; what it finds used or missing is bought and thereby dated.
+What expires in between announces itself and asks to be bought again.
 
 **Ordered now, received later** (2.121+, #261): buying online is two moments.
 *Ordered…* on a part's row records how many were ordered and, if you like, the
@@ -500,6 +555,11 @@ shopping list is left alone.
 
 ![Buy-task complete dialog](images/parts-buy-dialog.png)
 
+Completing the *Buy…* reminder asks for the *Quantity bought* and says below
+it what that adds to the stock (packages times their size: *Adds 6 kg to the
+stock*). A part that can expire has the same one-line *Expires* field as
+*Bought…*.
+
 **One stock for several appliances (2.44+, #111).** Three robot vacuums and one
 box of dust bags: the box lives on one object and every appliance's task links
 to *it*, so each completion draws on the same number instead of three private
@@ -516,6 +576,31 @@ live completion dialog, reconciling stock by the per-part difference, so
 backfilled or corrected entries keep the shelf honest.
 
 ![All parts view](images/all-parts.png)
+
+**Find a part by name or barcode, and book what was bought (2.126+, #294).**
+The field above the *All parts* table takes a name, a part number or a
+barcode and filters as you type. A barcode followed by Enter opens *Bought…*
+of the part that carries it, with the amount selected, so the number bought is
+all that is left to type; after the purchase the field is empty and focused
+for the next one. That is exactly what a handheld USB or Bluetooth scanner
+sends (the digits, then Enter), and it works by typing or pasting as well.
+
+- **Several barcodes per part.** A part keeps its *GTIN / EAN* and takes
+  *Further barcodes*: the same thing from another brand or in another pack
+  size. A purchase is found by any of them. The 12 digits one scanner reads
+  (UPC-A) and the 13 of the next (EAN-13 with a leading zero) count as one.
+- **A barcode nobody has yet** says so and offers *Add barcode to this part*:
+  pick the part, and the next scan of that product finds it.
+- **`?code=`** opens *All parts* with the barcode looked up:
+  `/maintenance-supporter?code=4006381333931`. Anything that scans a barcode
+  and opens a URL lands on the part's *Bought…* this way, for example a phone
+  shortcut that scans and then opens the link in the Companion app.
+- Booking a purchase is an edit of the inventory: admins, and members with
+  the operator permission (*Settings → Panel access*). Everybody else finds
+  the part and reads its stock.
+
+There is no camera scanner in the panel: what the browsers offer for
+barcodes differs too much between Chrome, Safari and the Companion apps.
 
 Because the pool keeps a single owner, there is exactly **one** reorder
 threshold, **one** low badge, **one** stock sensor and **one** *Buy…* reminder
@@ -967,6 +1052,25 @@ sidebar entry per user under *Profile → Sidebar* if the subview is all you nee
 ![The panel as a card in a panel view](images/panel-card.png)
 
 
+### Parts Card (2.126+, #294)
+The `custom:maintenance-supporter-parts-card` shows spare parts and supplies
+as a short list on any dashboard: the stock of each part, *Use* and
+*Bought…*, and the find field for a name or a barcode. With `filter_objects`
+it holds only the parts of those objects, so a dashboard for one person shows
+what they deal with and nothing else. Put the task card beside it with a
+saved view on *My tasks* (or its simple list preset) and the two cards are a
+person's whole view.
+
+```yaml
+type: custom:maintenance-supporter-parts-card
+title: Supplies            # optional
+filter_objects:            # optional: entry ids or object names
+  - Dishwasher
+  - Washing machine
+low_only: false            # only what is at or below its reorder threshold
+show_find: true            # the find field (name or barcode)
+```
+
 ### Battery Fleet Card
 The `custom:maintenance-battery-fleet-card` (#135) puts the full fleet view on
 any dashboard: what is low now, what runs out soon, the shopping line, and the
@@ -1138,6 +1242,7 @@ where doing it is all there is to record.
 - **Rotation by weekday** (2.125+, D#284): *Rotation → By weekday* gives each person their days, one row of weekday chips per person in the task dialog (a day belongs to one person; a click moves it). The task goes to whoever's day its due date falls on, so a daily *Feed the cat* is Anna's on Monday and Wednesday and Ben's on Tuesday without a copy of the task per day; a day nobody has goes to everyone it is shared with. It follows the due date, so a postponed task changes hands with it
 
   ![A daily task: Anna has Monday, Wednesday, Friday and Sunday, Ben the other days](images/task-rotation-weekday.png)
+- **Standing in** (2.126+, #293): when somebody else does the task of the person on duty (the daughter is out, the mother takes the bins out), the person on duty keeps the turn instead of being passed over. On a rotation the completion dialog asks *Completed by* with one chip per person: you are chosen, so nothing needs a tap. When the choice is not the person on duty, a box below says *Anna keeps the turn*; untick it to hand the task on all the same, or tap Anna's chip when she did it herself and you only enter it. Without the dialog (a notification's Complete, a dashboard button, voice) the same rule applies: another person of the rotation stood in, while an account that takes no turn (a parent ticking off the children's chores, a shared tablet) acts for the person on duty. The history names it: *Mum (stood in for Anna)*. Round-robin and random rotations; least-completed counts who did it anyway, and by weekday follows the date.
 - **Whose turn is next** (2.125+, D#284): a rotating task's page lists its coming due dates with the person for each (*Next turns: Fri, Nov 20 · Anna, Sat, Nov 21 · Ben*), each with its weekday, for a round-robin and a least-completed rotation as well as by weekday (a random one says only the current turn). The calendar draws each coming date with its person, and with *My tasks* it keeps your own turns (up to five of your own dates, however many of the others' lie in between), so everyone sees their week before the previous turn is done
 
   ![The task page lists the next turns, each with its weekday and person](images/task-upcoming-turns.png)
@@ -1187,8 +1292,8 @@ where doing it is all there is to record.
 - **Per-object notes** (1.4.10+) — free-form multiline notes attached to each object: part numbers, replacement procedures, settings reminders, "spare key in garage drawer". Since 2.67 object and task notes render as **Markdown** (bold, lists, links — via HA's own sanitised renderer) on the object detail, task detail and quick-actions dialog; the note editors hint at it, and printables deliberately stay plain text
 - **Calendar tab** (1.5.0+) — rolling-list view of upcoming maintenance with a window chip toggle (**7 / 14 / 30 days, plus "1 year" since 1.5.2**; the year view collapses empty days so only the actually-eventful rows render). Time-based recurring tasks project up to 5 occurrences within the window at 55 % opacity to mark them as "hypothetical assuming you stay on schedule"; sensor-triggered tasks show only their current `next_due` since predicting the next sensor firing would be a guess. Each event row carries (1.5.1+): a small **source icon** — `mdi:clock-outline` for time-based or `mdi:trending-up` (HA primary color) for sensor-based — and, for sensor-based events, a *"predicted · {high|medium|low} confidence"* pill below the title (green / amber / red border) sourced from the `threshold_prediction_confidence` returned by the predictor. Visible in operator mode. Independent of the HA Calendar entity — stays inside the panel for the *"what's due soon?"* glance, with status pills and avg-cost per event
 - **Attach objects to existing HA devices** (2.19+): link an object to a device another integration already provides — its maintenance entities land on that device's page (the smart washing machine gets its descaling task right where its other entities live). **Object hierarchy**: nest objects under each other (anode rod under water heater) via HA's native device hierarchy. Linking to one of Maintenance Supporter's own devices — the object's identically-named twin the picker also lists — is rejected at save time (2.47+), and a link that breaks (device gone, or a pre-2.47 self-link) raises a **fixable Repairs notice** whose Fix button suggests the best-matching real device or removes the link
-- 97 object templates in 10 categories — Vehicle, Home & HVAC, Building & Safety, Household & Routines, Garden & Outdoor, Pool, Appliances, Pets, Tech & IT, Health (car, e-bike, caravan & motorhome, seasonal tires, HVAC, heat pump, split AC / air-to-air heat pump, evaporative cooler, solar PV, balcony solar, solar water heater, ventilation system, domestic water installation, fireplace, sauna, heating oil tank, smoke detectors, electrical safety, windows & doors, drains & fixtures, damp & mould, frost protection, bins & recycling, snow on the roof, flat roof & roof terrace, backflow valve & lifting station, septic system, small sewage treatment plant, private well, water storage tank, rainwater tank, sump pump, radon, termites, mosquitoes, wildfire, storm and earthquake preparation, emergency supplies, holiday home / cabin, tatami & futon care, inverter battery backup, garage door, standby generator, hot tub, robot and cordless vacuums, espresso machine, gas cooker & LPG cylinder, air purifier, RO water filter, irrigation, snow blower, roof moss, wooden deck & facade, litter box, aquarium, printer, NAS, UPS, wallbox, CPAP, hearing aids, …) — fully localized, curatable via Settings → Template gallery
-- **Home profile and recommendations** (2.93+): the template gallery opens with *Recommended for your home* — the basics for a house or an apartment, what your climate and region call for (frost protection where winters freeze, snow on the roof in severe winters, damp and mould checks and roof moss in maritime climates, flat roofs and mosquitoes around the Mediterranean, termite checks, wildfire and storm preparation where they matter, earthquake preparedness in seismic regions, a radon test in countries with radon-prone areas, winter tires in the Alps, the north and eastern Europe; the sauna in Finland, the holiday cabin in Russia and Scandinavia, tatami care in Japan, the water storage tank in Brazil, Mexico, India and the Middle East, the inverter battery in India and South Africa, the air-to-air heat pump in Norway, Sweden, Finland, Australia and New Zealand, bushfire preparation and termite protection across Australia, the house water installation in Germany, Austria and Switzerland, the air purifier in China, Korea and wildfire regions, the gas cooker and LPG cylinder in India, Brazil, Mexico, Spain, Portugal, Poland and Romania, the solar water heater in Cyprus, Greece, Spain, Israel and Turkey) and the equipment your home evidently has — the garage door where a garage was found, lawn care with a garden, the sump pump (North America) or the backflow valve (Germany, Austria, Switzerland) with a basement, the UPS template where NUT or apcupsd monitors one. Equipment only some homes have (a septic tank, an oil tank, a treatment plant) is not pushed on everyone. Each recommendation names its reason. Templates your home type rarely has (a pool in an apartment) move to the end of their category — nothing is hidden. A template the home already uses is marked *Already set up* and left out of the recommendations (2.94+; objects created from a template remember it, older ones are recognised by their name or their tasks in any language). The same judgement shows in the Configure dialog's template step: ★ before what fits your home, sorted first, ✓ after what is already set up, and the tasks it will create listed in your language. The profile is worked out locally: house or apartment from your Home Assistant floors, area names (in any of the 23 languages) and a few devices (a lawn mower, a garage door or gate); the climate from your home location and an offline climate map (Köppen-Geiger 1991–2020 plus the coldest and warmest monthly temperatures, Beck et al. 2023, CC BY 4.0). *Settings → Home profile* shows what was detected and why, and lets you set house or apartment yourself. **State, province or region (2.94+):** in the US, Canada, Australia, Austria, Belgium, Italy and the UK some rules differ below the country — New York inspects cars every year, Florida not at all; Flanders every two years, Wallonia every year. The region is looked up offline from your home location (Natural Earth, public domain) and can be changed in *Settings → Home profile*; the templates then use its cycle and leave out a check that does not exist there. Legal notes cover the vehicle inspection in 31 European countries, the US, Canada, Australia and New Zealand, caravans and motorhomes, smoke and CO alarms, heating and chimney sweeping, gas installations, septic tanks, electrical checks, heat pumps, oil tanks, radon, wells and water meters.
+- 98 object templates in 10 categories — Vehicle, Home & HVAC, Building & Safety, Household & Routines, Garden & Outdoor, Pool, Appliances, Pets, Tech & IT, Health (car, e-bike, caravan & motorhome, seasonal tires, HVAC, heat pump, split AC / air-to-air heat pump, evaporative cooler, solar PV, balcony solar, solar water heater, ventilation system, domestic water installation, fireplace, sauna, heating oil tank, smoke detectors, electrical safety, windows & doors, drains & fixtures, damp & mould, frost protection, bins & recycling, snow on the roof, flat roof & roof terrace, backflow valve & lifting station, septic system, small sewage treatment plant, private well, water storage tank, rainwater tank, sump pump, radon, termites, mosquitoes, wildfire, storm and earthquake preparation, emergency supplies, holiday home / cabin, tatami & futon care, shoes & outdoor clothing, inverter battery backup, garage door, standby generator, hot tub, robot and cordless vacuums, espresso machine, gas cooker & LPG cylinder, air purifier, RO water filter, irrigation, snow blower, roof moss, wooden deck & facade, litter box, aquarium, printer, NAS, UPS, wallbox, CPAP, hearing aids, …) — fully localized, curatable via Settings → Template gallery
+- **Home profile and recommendations** (2.93+): the template gallery opens with *Recommended for your home* — the basics for a house or an apartment, what your climate and region call for (frost protection where winters freeze, snow on the roof in severe winters, damp and mould checks and roof moss in maritime climates, flat roofs and mosquitoes around the Mediterranean, termite checks, wildfire and storm preparation where they matter, earthquake preparedness in seismic regions, a radon test in countries with radon-prone areas, winter tires in the Alps, the north and eastern Europe; the sauna in Finland, the holiday cabin in Russia and Scandinavia, tatami care in Japan, the water storage tank in Brazil, Mexico, India and the Middle East, the inverter battery in India and South Africa, the air-to-air heat pump in Norway, Sweden, Finland, Australia and New Zealand, bushfire preparation and termite protection across Australia, the house water installation in Germany, Austria and Switzerland, the air purifier in China, Korea and wildfire regions, the gas cooker and LPG cylinder in India, Brazil, Mexico, Spain, Portugal, Poland and Romania, the solar water heater in Cyprus, Greece, Spain, Israel and Turkey) and the equipment your home evidently has — the garage door where a garage was found, lawn care with a garden, the sump pump (North America) or the backflow valve (Germany, Austria, Switzerland) with a basement, the UPS template where NUT or apcupsd monitors one. Equipment only some homes have (a septic tank, an oil tank, a treatment plant) is not pushed on everyone. Each recommendation names its reason. Templates your home type rarely has (a pool in an apartment) move to the end of their category — nothing is hidden. A template the home already uses is marked *Already set up* and left out of the recommendations (2.94+; objects created from a template remember it, older ones are recognised by their name or their tasks in any language). The same judgement shows in the Configure dialog's template step: ★ before what fits your home, sorted first, ✓ after what is already set up, and the tasks it will create listed in your language. The profile is worked out locally: house or apartment from your Home Assistant floors, area names (in any of the 24 languages) and a few devices (a lawn mower, a garage door or gate); the climate from your home location and an offline climate map (Köppen-Geiger 1991–2020 plus the coldest and warmest monthly temperatures, Beck et al. 2023, CC BY 4.0). *Settings → Home profile* shows what was detected and why, and lets you set house or apartment yourself. **State, province or region (2.94+):** in the US, Canada, Australia, Austria, Belgium, Italy and the UK some rules differ below the country — New York inspects cars every year, Florida not at all; Flanders every two years, Wallonia every year. The region is looked up offline from your home location (Natural Earth, public domain) and can be changed in *Settings → Home profile*; the templates then use its cycle and leave out a check that does not exist there. Legal notes cover the vehicle inspection in 31 European countries, the US, Canada, Australia and New Zealand, caravans and motorhomes, smoke and CO alarms, heating and chimney sweeping, gas installations, septic tanks, electrical checks, heat pumps, oil tanks, radon, wells and water meters.
 - **Seasons that fit your location** (2.93+): template tasks that belong to a season get a real seasonal window or a fixed date instead of a hint in the notes — mowing April–October, the ash pan October–April, winterize the irrigation on 15 October, gutters in April and November, spring start-up of the evaporative cooler. South of the equator the months are mirrored automatically; where there is no winter at all (Miami, Singapore), year-round tasks like mowing keep their plain interval and winter-only ones (closing the pool, winterizing the irrigation or the caravan) are left out. Everything stays editable in the task dialog. Where a duty depends on the country, the task note says so for your country only — the French boiler and chimney-sweeping duties, the SPANC inspection, the Polish and Swedish chimney rules, the German smoke-alarm check (DIN 14676), the UK Gas Safe engineer, the Italian flue-gas check; the German chimney-sweep notice (Feuerstättenbescheid), the heating checks in Belgium, Spain, Czechia, Poland and Russia, the Finnish, Danish, Czech, Italian and US chimney rules, the smoke-alarm rules of France, the Netherlands, Belgium, Japan and Queensland, the pool-barrier rules of France, Australia and New Zealand, gas-hose and gas-installation rules (India, Brazil, China, France, Spain), the periodic vehicle test in ten European countries plus the NSW pink slip and the NZ Warrant of Fitness, the Australian safety-switch, relief-valve, gas-heater, wastewater-plant and flue rules. Where the country's rhythm differs, the task gets it too — the MOT is yearly in the UK, the RCD test monthly in North America. A duty that exists in one country alone is only part of the template there — an electric car in Germany gets the yearly THG quota (discussion #85), everywhere else it does not.
 - **Template improvements reach your objects** (2.118+, discussion #85): when a template improves after you made an object from it, the object page says so (*The template "Lawn Care" has 14 changes for this object*) and *Review* lists them, task by task, before and after: a new name, a seasonal window, a corrected note, other warning days, and the tasks the template gained since (the electric car got the GHG quota, the car the cabin air filter). Each task remembers what its template gave it, so a change is only offered where the template changed: what you changed yourself stays yours, and where both changed the change is shown unticked with *You changed this too*. Tasks made before 2.118 are matched against everything the templates ever said, in every language they spoke then. Ticked changes are taken over (your anchor, end date and business-day setting stay), the others are not offered again, and a task you deleted is never offered back. A taken-over change adds an *Updated* entry to the task's history; completions, costs and photos are never touched
 
@@ -1373,7 +1478,7 @@ announcement, the shopping list at the store) are in
 ### Documents & manuals (2.11.0+)
 - **Attach files to any object** — PDFs, manuals, photos, receipts, spare-part lists. Stored **backup-safe under `/config`** (so they ride along in every Home Assistant backup) and **content-addressed with reference counting**, so uploading the same file to several objects keeps a single shared copy — a hint tells you when an upload deduped and cost no extra space. The full-text search's extracted text (2.78+) sits next to the files under `maintenance_supporter/docs/text/` — same backup scope, removed with the file
 - **Categories + tags** — file each document as *Manual / Warranty / Invoice / Spare parts / Photo / Other* (localized) plus optional free tags, driving filtering and the storage-by-category breakdown
-- **Open in place** — click a document to open it: images pop into an in-app lightbox, PDFs and other files open inline in a new tab; image documents show a thumbnail in the list. Separate download button, and inline **edit** of title/category
+- **Open in place** — click a document to open it: images pop into an in-app lightbox, PDFs and other files open inline in a new tab; image documents show a thumbnail in the list. Where a page cannot open a tab (Home Assistant's iOS and macOS apps, a browser that blocks every popup), a bar at the foot of the screen offers the document as a link, which the apps open in the browser. Separate download button, and inline **edit** of title/category
 - **Fast capture** — multi-file upload, drag & drop onto the object, and **camera capture** on mobile; optional **web-links** (zero storage, not part of the backup) for manuals that live online, or in an app such as Obsidian or OneNote (#207). Each file can be up to **100 MB** (was 25 MB); a larger one is refused before it is sent, with a message naming the file (#209). A large file costs Home Assistant little memory: an upload is written to disk in pieces, and an opened document is streamed from disk, so a PDF viewer loads the pages it shows
 - **Storage overview** — a collapsible **Document storage** card on the panel overview shows the real backup footprint, the space saved by dedup, and a per-object breakdown; click any object row to jump straight to it, or **search every document** across all objects from the card. Backed by a `sensor.maintenance_supporter_document_storage` (`device_class: data_size`) with per-object and per-category attributes so you can automate on storage growth
 - **Description and order** (2.84+, #164) — every document takes a free-text **description** (shown under its title, searched by the document search), and the list can be ordered **newest / oldest / by title / by category**, remembered per browser. *By title* sorts naturally — "Construct 2" before "Construct 10", "#1, #2, #3" — so numbering your documents gives the sequence you typed. The description also shows under the title in the task's document list and prints next to the task's linked documents in the service booklet, behind the *Document descriptions* print switch (2.85+)
@@ -1389,6 +1494,7 @@ announcement, the shopping list at the store) are in
 Export all three files on the old instance (*Settings → Import / Export*): **Export JSON** (with history), **Export settings (JSON)** and **Download documents ZIP**. On the new instance, import the two JSON files (either order) and then **Restore documents ZIP**.
 
 - **Everything travels** — objects, tasks with every setting, history (costs, notes, readings, used parts, completion photos), spare parts with their stock, the documents with their task and part links, reference numbers, the battery fleet with its replacement history, and the settings. A test moves a seeded instance to a fresh one on every change and compares every stored value.
+- **Only new objects are added** — an import never changes an object that is there. An object whose name exists already is left out and named below the import box with the reason, as is an entry the importer could not read; the pasted text stays, so it can be corrected and sent again. To add tasks to an existing object, use its page, or give the object another name in the file.
 - **People are matched by name** — Home Assistant user ids exist only on the instance that created them, so the exports name the people they point at, and the import maps assignments, rotations, "completed by" and a saved view's person onto the users of the new instance **with the same name**. Create those users before importing. Anyone the import cannot match (no user, or two with that name) is listed after the import; their task assignments are removed, as for a deleted user.
 - **Devices are matched by what the integration calls them** — an object's device link and a task adopted from a suggested setup point at Home Assistant device ids, which every installation mints anew; the export names the devices by their integration identifiers and connections (an ESPHome device has only its MAC address), and the import links the objects to the same appliances on the new instance once their integrations are set up there (set them up before importing). Discovery then recognises the adopted duties instead of offering the appliance again.
 - **Groups and vacation exemptions follow their tasks** — they point at tasks by id and the import creates new ids; they are re-pointed by object and task name, whichever file comes first. Importing a backup *next to* the objects it came from leaves them pointing at the originals.
@@ -1423,7 +1529,7 @@ Archives from before 2.96 (files stored as `blobs/<hash>`) still restore.
 - **Reload banner for a stale frontend** (2.41+) — the panel compares the version esbuild stamped into its JS bundle with the installed integration version (via the `maintenance_supporter/version` WebSocket command) and, when the browser or its service worker is still serving an old cached bundle, shows a banner with a one-click **Reload**. No amount of Home Assistant restarts fixes a cached bundle, so the panel says so instead of looking broken
 - **Restart banner after an update** — HACS installs a new version right away, but Home Assistant runs the old code until it restarts, and an action can fail in between. The integration notes the version it started with; while the files on disk are newer, the panel says *Maintenance Supporter was updated to X. Restart Home Assistant to finish the update.* (and offers no reload, which would not help), and a dialog whose action fails this way says to restart instead of *Unknown error*. The banner goes away by itself when Home Assistant is back
 - **Follows your HA profile formats** (2.73+) — every date, time and number in the panel, the cards and the dialogs renders per *Profile → Date format / Time format / Number format*, exactly like HA's own entity cards (DD/MM/YYYY vs. YYYY-MM-DD, 12/24-hour, `1.234,56` vs. `1,234.56`), and switches live when the profile changes; every date/time input is HA's own picker, not the browser's (#163)
-- Localized UI in **all 23 languages across all three surfaces** (since 1.4.2; 22 since 2.42, Slovak since 2.125): English, German, Spanish, French, Italian, Dutch, Portuguese, Brazilian Portuguese, Russian, Ukrainian, Polish, Czech, Slovak, Swedish, Simplified Chinese, Danish, Finnish, Norwegian Bokmål, Japanese, Hindi, Hungarian, Korean, Turkish — covers panel UI, HA config-flow + Repairs UI, and phone notification messages
+- Localized UI in **all 24 languages across all three surfaces** (since 1.4.2; 22 since 2.42, Slovak since 2.125, Traditional Chinese since 2.126): English, German, Spanish, French, Italian, Dutch, Portuguese, Brazilian Portuguese, Russian, Ukrainian, Polish, Czech, Slovak, Swedish, Simplified Chinese, Traditional Chinese, Danish, Finnish, Norwegian Bokmål, Japanese, Hindi, Hungarian, Korean, Turkish — covers panel UI, HA config-flow + Repairs UI, and phone notification messages
 
 ### WebSocket API
 - 119 commands for full CRUD operations on objects, tasks, triggers, groups, spare parts (create / update / delete / restock / use / purchase), vacation mode, completion actions, quick-complete, and document management (list / upload-link / update / delete / discard an unattached photo / storage summary / search)
@@ -1445,7 +1551,7 @@ Archives from before 2.96 (files stored as `blobs/<hash>`) still restore.
 - **To-do** — one global list entity `todo.maintenance` (2.17+) mirroring every active task; checking an item off completes the task, including via the To-do card and Assist/voice
 - **Summary sensors** — six global count entities on the *Maintenance Supporter* hub device (`sensor.maintenance_supporter_overdue` / `_due_soon` / `_triggered` / `_needs_attention` / `_ok` / `_total_tasks`), fed by the same aggregator as the panel KPI chips. Their entity ids are pinned language-independently; only the friendly name is localized
 - **Document storage sensor** (2.11.0+) — one global **diagnostic** entity (since 2.92) `sensor.maintenance_supporter_document_storage` (`device_class: data_size`) reporting the physical footprint of attached documents, with `dedup_savings_bytes`, `document_count`, and per-object / per-category breakdowns as attributes
-- **Part stock sensors** (2.23+) — one per spare part on the object's device (`sensor.<object>_<part>_stock`): state is the tracked on-hand count (`unavailable` for catalog-only parts), attributes carry the reorder threshold, storage location and `is_low`. Plus one global `sensor.maintenance_supporter_parts_to_reorder` counting parts at/below their threshold across all objects
+- **Part stock sensors** (2.23+) — one per spare part on the object's device (`sensor.<object>_<part>_stock`): state is the tracked on-hand count (`unavailable` for catalog-only parts), attributes carry the reorder threshold, storage location and `is_low`, and for dated stock `next_expiry` with `next_expiry_quantity` (2.126+, D#292). Plus one global `sensor.maintenance_supporter_parts_to_reorder` counting parts at/below their threshold across all objects
 - **Next-due timestamp sensor** (2.19+) — one per task (`device_class: timestamp`), **disabled by default**; enable it for relative-time displays ("in 2 days") on tile/entities cards and plain timestamp automations. Honours the task's time-of-day when that feature is on
 - **Days-until-due countdown sensor** (2.41+) — one per task, **disabled by default**; its state is the plain number of days until the task is due (negative once overdue) for gauge/progress-bar cards, which cannot read the status sensor's `days_until_due` attribute. See the [gauge recipe](EXAMPLES.md#gauge--progress-bar-countdown)
 - **Maintenance cost per area** (2.96+, #191) — for every Home Assistant area that holds objects (archived ones included, like the budget): `sensor.<area>_maintenance_cost`, everything booked so far as a monetary `total` in your currency, so the recorder keeps long-term statistics — a *statistics graph* card with period *year* shows what the room cost per year. `sensor.<area>_maintenance_cost_this_year` (disabled by default) counts the current calendar year and resets on 1 January. Both are placed in their area when created (a later move sticks), so they appear on the area's dashboard; values follow the budget's rules (a completion's booked spending, spare parts included when they count when used), and they read *unavailable* while Home Assistant starts, until every object has been read
@@ -1476,13 +1582,14 @@ activity timeline (logbook) — *"Change Oil (Family Car) was completed —
 - `maintenance_supporter_task_reset` — fired when a task's `last_performed` is reset to a specific date. Payload includes that `date` (2.96+; also as `reset_date`, which older versions sent alone)
 - All three carry the same identification envelope (`entry_id`, `task_id`, `task_name`, `object_name`, `entity_id`)
 - `maintenance_supporter_export_completed` — fired when the `export_data` service has written its file. Payload: `format`, `file_path`
+- `maintenance_supporter_part_expiring` / `_part_expired` (2.126+, D#292) — a dated batch of a part's stock reaches its date within 14 days / is past it and was taken off the stock. Once per batch each, from the morning pass. Data: `entry_id`, `object_id`, `object_name`, `part_id`, `part_name`, `unit`, `quantity`, `expires`, `stock`.
 - `maintenance_supporter_part_stock_low` / `_part_stock_out` / `_part_restocked` (2.23+) — spare-part stock **crossings**. Edge-triggered: one event per transition (a further decrease while already low never re-fires), so automations can reorder / notify without debouncing. Payload: `entry_id`, `object_id`, `object_name`, `part_id`, `part_name`, `stock`, `reorder_threshold`
 
 ### Automation triggers & conditions (HA 2026.7+)
 
 On Home Assistant 2026.7+ the integration contributes **purpose-specific
 building blocks** to the new intent-based automation editor — no entity
-naming or event names to know, localized in all 23 languages:
+naming or event names to know, localized in all 24 languages:
 
 - **Triggers**: *A maintenance task became overdue*, *…became due soon*,
   *A sensor trigger activated*, *A maintenance task returned to OK* — each
@@ -1684,7 +1791,7 @@ Today the classic agent understands **English, German, French, Spanish,
 Italian and Dutch**. In any other language it matches nothing at all — not
 "answers in English", but no match to answer.
 
-**LLM-based Assist pipelines are unaffected in all 23 languages**: they pick
+**LLM-based Assist pipelines are unaffected in all 24 languages**: they pick
 the intents up as tools and both ask and answer in your language, with no
 sentence files involved.
 

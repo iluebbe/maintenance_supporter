@@ -27,6 +27,7 @@ const PICKER_KEYS: Record<string, [string | null, string]> = {
   "maintenance-groups-section-card": ["picker_name_groups", "picker_desc_groups"],
   "maintenance-vacation-section-card": ["picker_name_vacation", "picker_desc_vacation"],
   "maintenance-battery-fleet-card": ["picker_name_battery_fleet", "picker_desc_battery_fleet"],
+  "maintenance-supporter-parts-card": ["picker_name_parts", "picker_desc_parts"],
   // strategies (dashboard + sections)
   "maintenance-supporter": [null, "picker_desc_dashboard"],
   "maintenance-supporter-section": ["picker_name_section", "picker_desc_section"],

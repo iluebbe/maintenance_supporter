@@ -122,7 +122,11 @@ describe("buildCompleteDialogArgs", () => {
     expect(args.restock_default, "packages").to.equal(2);
     expect(args.restock_unit_cost, "per package").to.equal(12);
     expect(args.restock_package).to.equal("400 ml");
-    expect(build({ part_ref: { part_id: "bag" } }).restock_package, "no package size").to.equal("");
+    // the same as a number, with the unit: the dialog says what the purchase adds
+    expect([args.restock_package_size, args.restock_unit]).to.deep.equal([400, "ml"]);
+    const single = build({ part_ref: { part_id: "bag" } });
+    expect(single.restock_package, "no package size").to.equal("");
+    expect([single.restock_package_size, single.restock_unit]).to.deep.equal([null, ""]);
   });
 
   it("forwards the household's parts cost mode (#104)", () => {
@@ -152,6 +156,7 @@ describe("fillAndOpenCompleteDialog", () => {
       task_type: "reading", reading_unit: "km", parts: [{ id: "p", name: "P" }] as never,
       consumes_parts: [{ part_id: "p", quantity: 1 }], phase_label: "1/2 · X",
       require_tag_scan: true, restock_default: 3, restock_unit_cost: 2, currency_symbol: "€",
+      restock_package: "400 ml", restock_package_size: 400, restock_unit: "ml", restock_shelf_life: 365, restock_dated: true,
       consumes_info: ["1× P"], checklist_prefill: { A: true }, via_tag_scan: true,
       parts_cost_mode: "use",
     }, "de");
@@ -160,6 +165,8 @@ describe("fillAndOpenCompleteDialog", () => {
     expect(dlg.requireTagScan).to.equal(true);
     expect(dlg.restockDefault).to.equal(3);
     expect(dlg.restockUnitCost).to.equal(2);
+    expect([dlg.restockPackage, dlg.restockPackageSize, dlg.restockUnit]).to.deep.equal(["400 ml", 400, "ml"]);
+    expect([dlg.restockShelfLife, dlg.restockDated]).to.deep.equal([365, true]);
     expect(dlg.currencySymbol).to.equal("€");
     expect(dlg.consumesInfo).to.deep.equal(["1× P"]);
     expect(dlg.checklistPrefill).to.deep.equal({ A: true });
@@ -172,6 +179,7 @@ describe("fillAndOpenCompleteDialog", () => {
     fillAndOpenCompleteDialog(dlg, {
       entry_id: "e1", task_id: "t1", task_name: "Filter",
       require_tag_scan: true, restock_default: 3, restock_unit_cost: 2, currency_symbol: "€",
+      restock_package: "400 ml", restock_package_size: 400, restock_unit: "ml", restock_shelf_life: 365, restock_dated: true,
       consumes_info: ["1× P"], checklist_prefill: { A: true }, via_tag_scan: true,
       parts_cost_mode: "use",
     }, "en");
@@ -180,6 +188,9 @@ describe("fillAndOpenCompleteDialog", () => {
     expect(dlg.restockDefault).to.equal(null);
     expect(dlg.restockUnitCost).to.equal(null);
     expect(dlg.restockPackage).to.equal("");
+    // the last part's package would multiply the next purchase, its shelf life date it
+    expect([dlg.restockPackageSize, dlg.restockUnit], "no package of the task before").to.deep.equal([null, ""]);
+    expect([dlg.restockShelfLife, dlg.restockDated], "nor its shelf life").to.deep.equal([null, false]);
     expect(dlg.currencySymbol, "reset to the default symbol").to.equal(DEFAULT_CURRENCY_SYMBOL);
     expect(dlg.consumesInfo).to.deep.equal([]);
     expect(dlg.checklistPrefill).to.deep.equal({});

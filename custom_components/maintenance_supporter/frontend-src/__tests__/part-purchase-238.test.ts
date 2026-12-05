@@ -2,8 +2,10 @@
  * #238: record a spare part purchase at any time, with what was paid. Pins:
  *   - the parts shelf shows a *Bought…* pill on a counted part, an empty one
  *     too (not on an uncounted one, not for a reader)
- *   - it opens a form with the restock amount and the part's price; the
- *     total follows the price each and the price each a typed total
+ *   - it opens a form below the part's actions with the restock amount and
+ *     the part's price; the total follows the price each and the price each
+ *     a typed total. The pill keeps its place, marked; a second click closes
+ *   - the day, an expiry date and a note are asked for only on request
  *   - part/purchase carries the quantity, the total as cost, a past day and
  *     the note (today's date and an empty note are left out); the stock
  *     shows the server's count and the panel reloads
@@ -11,8 +13,10 @@
  *     refusal stays open with the reason
  *   - a part that counts when used says the purchase is stock at an average
  *     price
- *   - the All-parts view has the same pill beside the stock, and a click on
- *     it does not open the row's object
+ *   - the All-parts view has the same pill in a column of its own beside
+ *     the stock, the form in a row below the part, and a click on either
+ *     does not open the row's object; a narrow panel shows the parts as a
+ *     list instead of the table
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -60,15 +64,26 @@ async function mountShelf(opts: { canWrite?: boolean; house?: "purchase" | "use"
 
 const rowOf = (el: HTMLElement, name: string) =>
   [...el.shadowRoot!.querySelectorAll<HTMLElement>(".part-row")].find((r) => r.textContent!.includes(name))!;
-const buyOf = (row: HTMLElement) => row.querySelector<Purchase>("ms-part-purchase");
+/** The pill: the first of the row's two purchase elements. */
+const buyOf = (row: HTMLElement) => row.querySelector<Purchase>("ms-part-purchase:not([form-only])");
+/** The form the pill asked the shelf for, below the part's actions. */
+const formOf = (row: HTMLElement) => row.querySelector<Purchase>(".part-do-form ms-part-purchase[form-only]");
+const hostOf = (node: HTMLElement) => (node.getRootNode() as ShadowRoot).host as unknown as Purchase;
 const settle = async (el: { updateComplete: Promise<unknown> }) => { await new Promise((r) => setTimeout(r, 20)); await el.updateComplete; };
 const field = (buy: Purchase, cls: string) => buy.shadowRoot!.querySelector<HTMLInputElement>(`input.${cls}`)!;
 
 async function openBuy(row: HTMLElement) {
-  const buy = buyOf(row)!;
-  buy.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill")!.click();
+  buyOf(row)!.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill")!.click();
+  await hostOf(row).updateComplete;
+  const form = formOf(row)!;
+  await form.updateComplete;
+  return form;
+}
+
+/** What the form leaves out until it is asked for. */
+async function add(buy: Purchase, what: "date" | "expires" | "notes") {
+  buy.shadowRoot!.querySelector<HTMLButtonElement>(`.add[data-add="${what}"]`)!.click();
   await buy.updateComplete;
-  return buy;
 }
 
 async function type(buy: Purchase, cls: string, value: string) {
@@ -115,12 +130,75 @@ describe("record a purchase (#238)", () => {
     expect(defaultPurchaseQuantity({ restock_quantity: 0 })).to.equal(1);
   });
 
+  it("the pill keeps its place and marks its form; the same pill closes it, the other form replaces it", async () => {
+    const { el } = await mountShelf();
+    const row = rowOf(el, "Washer fluid");
+    const pill = buyOf(row)!;
+    expect(row.querySelector(".part-do ms-part-purchase") === pill, "in the line of the part's actions").to.equal(true);
+    expect(row.querySelector(".part-name ms-part-purchase") === null, "no longer behind the name and the stock").to.equal(true);
+    expect(pill.hasAttribute("current")).to.equal(false);
+
+    const form = await openBuy(row);
+    expect(buyOf(row) === pill, "the pill is still there").to.equal(true);
+    expect(pill.hasAttribute("current"), "and says its form is open").to.equal(true);
+    expect(pill.shadowRoot!.querySelector(".buy-pill")!.getAttribute("aria-expanded")).to.equal("true");
+    expect(row.classList.contains("form-open"), "the row's icons stay at the name").to.equal(true);
+    expect(el.shadowRoot!.activeElement === form && form.shadowRoot!.activeElement === field(form, "qty"), "the amount is ready to type").to.equal(true);
+
+    // the Use pill of the same part: its form takes the place
+    row.querySelector<Purchase>("ms-part-use")!.shadowRoot!.querySelector<HTMLButtonElement>(".use-pill")!.click();
+    await el.updateComplete;
+    expect(formOf(row) === null, "one form at a time").to.equal(true);
+    expect(row.querySelector(".part-do-form ms-part-use[form-only]")).to.exist;
+    expect(pill.hasAttribute("current")).to.equal(false);
+
+    pill.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill")!.click();
+    await el.updateComplete;
+    expect(formOf(row)).to.exist;
+    pill.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill")!.click();
+    await el.updateComplete;
+    expect(formOf(row) === null, "the same pill closes it").to.equal(true);
+    expect(row.classList.contains("form-open")).to.equal(false);
+
+    // another part's Bought moves the form there
+    await openBuy(row);
+    const other = await openBuy(rowOf(el, "Water filter"));
+    expect(formOf(row) === null).to.equal(true);
+    expect(field(other, "price").value, "that part's price, not what was typed before").to.equal("8");
+  });
+
+  it("asks for the amount and the price; the day, an expiry date and a note only on request", async () => {
+    const { el } = await mountShelf();
+    const buy = await openBuy(rowOf(el, "Washer fluid"));
+    const root = buy.shadowRoot!;
+    expect([...root.querySelectorAll(".grid.amounts input")].map((i) => i.className.trim())).to.deep.equal(["qty", "price", "total"]);
+    expect(root.querySelector("ms-date-field") === null, "bought today, no date on the package").to.equal(true);
+    expect(root.querySelector(".notes-input") === null).to.equal(true);
+    expect([...root.querySelectorAll<HTMLElement>(".more .add")].map((b) => b.textContent!.trim()))
+      .to.deep.equal(["Another day", "Add expiry date", "Add a note"]);
+
+    await add(buy, "date");
+    expect(root.querySelector(".f.bought-on ms-date-field")).to.exist;
+    expect(root.querySelector<HTMLElement & { compact: boolean }>(".f.bought-on ms-date-field")!.compact, "one line, like the fields beside it").to.equal(true);
+    await add(buy, "notes");
+    expect(root.querySelector(".notes-input")).to.exist;
+    expect([...root.querySelectorAll<HTMLElement>(".more .add")].map((b) => b.dataset.add)).to.deep.equal(["expires"]);
+    await add(buy, "expires");
+    expect(root.querySelector(".more") === null, "nothing left to add").to.equal(true);
+
+    // the two buttons: cancel, then the one that books, filled
+    const actions = [...root.querySelectorAll<HTMLElement>(".foot .actions button")];
+    expect(actions.map((b) => b.textContent!.trim())).to.deep.equal(["Cancel", "Record purchase"]);
+    expect(actions[1].classList.contains("confirm")).to.equal(true);
+  });
+
   it("sends the purchase and shows the server's stock", async () => {
     const { el, sent } = await mountShelf();
     let changed = 0;
     el.addEventListener("parts-changed", () => changed++);
     const buy = await openBuy(rowOf(el, "Washer fluid"));
     await type(buy, "total", "18");
+    await add(buy, "notes");
     await type(buy, "notes-input", "  Hardware store  ");
     field(buy, "notes-input").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, composed: true }));
     await settle(buy);
@@ -130,14 +208,16 @@ describe("record a purchase (#238)", () => {
     ]);
     expect(rowOf(el, "Washer fluid").querySelector(".stock-badge")!.textContent).to.contain("22");
     expect(changed, "the panel reloads").to.equal(1);
-    expect(buy.shadowRoot!.querySelector(".buy-form") === null, "closed again").to.equal(true);
+    expect(formOf(rowOf(el, "Washer fluid")) === null, "closed again").to.equal(true);
+    expect(buyOf(rowOf(el, "Washer fluid"))!.hasAttribute("current")).to.equal(false);
   });
 
   it("a past day goes along, today and a missing price do not", async () => {
     const { el, sent } = await mountShelf();
     const buy = await openBuy(rowOf(el, "Water filter"));
     expect(field(buy, "qty").value, "one without a restock amount").to.equal("1");
-    const date = buy.shadowRoot!.querySelector<HTMLElement & { value: string }>("ms-date-field")!;
+    await add(buy, "date");
+    const date = buy.shadowRoot!.querySelector<HTMLElement & { value: string }>(".f.bought-on ms-date-field")!;
     expect(date.value, "today").to.equal(haToday());
     date.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "2026-01-15" } }));
     await type(buy, "price", "");
@@ -164,9 +244,24 @@ describe("record a purchase (#238)", () => {
     expect(field(buy, "total").classList.contains("invalid"), "a negative total").to.equal(true);
     expect(sent.some((m) => m.type === "maintenance_supporter/part/purchase")).to.equal(false);
     field(buy, "qty").dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, composed: true }));
-    await buy.updateComplete;
-    expect(buy.shadowRoot!.querySelector(".buy-form") === null).to.equal(true);
-    expect(buy.shadowRoot!.querySelector(".buy-pill")).to.exist;
+    await el.updateComplete;
+    const row = rowOf(el, "Water filter");
+    expect(formOf(row) === null).to.equal(true);
+    const pill = buyOf(row)!;
+    expect(pill.shadowRoot!.querySelector(".buy-pill")).to.exist;
+    // the focus is back on the pill, not nowhere
+    await settle(el);
+    expect(el.shadowRoot!.activeElement === pill && pill.shadowRoot!.activeElement === pill.shadowRoot!.querySelector(".buy-pill"), "focus on the pill").to.equal(true);
+  });
+
+  it("Cancel closes without sending", async () => {
+    const { el, sent } = await mountShelf();
+    const row = rowOf(el, "Water filter");
+    const buy = await openBuy(row);
+    buy.shadowRoot!.querySelector<HTMLButtonElement>(".part-pill.cancel")!.click();
+    await el.updateComplete;
+    expect(formOf(row) === null).to.equal(true);
+    expect(sent.some((m) => m.type === "maintenance_supporter/part/purchase")).to.equal(false);
   });
 
   it("a refusal stays open with the reason", async () => {
@@ -208,38 +303,134 @@ describe("the All-parts view's Bought… pill (#238)", () => {
       reorder_threshold: null, stock: null, low: false, consumers: [] },
   ];
 
-  async function openAllParts(user?: { id: string; is_admin: boolean }) {
+  async function openAllParts(user?: { id: string; is_admin: boolean }, narrow = false) {
     let overview = 0;
     const { el, sent } = await mountPanel([obj("e1", [task()], "Garage shelf")], {
       "maintenance_supporter/parts/overview": () => { overview++; return { parts: rows(), count: 2 }; },
       "maintenance_supporter/part/purchase": () => ({ task_id: "t_buy", stock: 10, cost: 20 }),
     }, user ? { user } : {});
+    (el as any).narrow = narrow;
+    (el as any).tight = false;
     (el as any)._showAllParts();
     await settle(el);
     await settle(el);
     return { el, sent: sent as Array<Record<string, unknown>>, overviews: () => overview };
   }
 
-  it("sits beside a counted stock, empty too, and books the row's part without opening its object", async () => {
+  const partRows = (el: HTMLElement) => [...sr(el).querySelectorAll<HTMLElement>(".objects-table tbody tr.objects-table-row")];
+
+  it("sits in its own column beside a counted stock, empty too, and books the row's part without opening its object", async () => {
     const { el, sent, overviews } = await openAllParts();
-    const trs = [...sr(el).querySelectorAll<HTMLElement>(".objects-table tbody tr")];
-    const buy = trs[0].querySelector<Purchase>(".all-parts-stock ms-part-purchase")!;
-    expect(buy, "pill beside the stock").to.exist;
+    const trs = partRows(el);
+    const buy = trs[0].querySelector<Purchase>("td.ap-actions ms-part-purchase")!;
+    expect(buy, "pill in the actions column").to.exist;
+    expect(trs[0].querySelector(".all-parts-stock")!.textContent!.trim(), "the stock cell holds the stock alone").to.equal("0 l");
     expect(trs[1].querySelector("ms-part-purchase") === null, "an uncounted part has none").to.equal(true);
+    expect(trs[1].querySelector("td.ap-actions"), "but keeps the column").to.exist;
+    expect(sr(el).querySelector(".ap-form-row") === null).to.equal(true);
 
     buy.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill")!.click();
-    await buy.updateComplete;
+    await settle(el);
     expect((el as any)._view, "the click stays in the view").to.equal("all_parts");
-    expect(field(buy, "price").value, "the row's price").to.equal("10");
+    const formRow = sr(el).querySelector<HTMLElement>(".ap-form-row")!;
+    expect(formRow.previousElementSibling === trs[0], "the row right below its part").to.equal(true);
+    expect(formRow.dataset.formFor).to.equal("e1|p_fluid");
+    expect(formRow.querySelector("td")!.colSpan, "across the table").to.equal(sr(el).querySelectorAll(".objects-table thead th").length);
+    expect(trs[0].classList.contains("ap-open")).to.equal(true);
+    expect(buy.hasAttribute("current")).to.equal(true);
+    const form = formRow.querySelector<Purchase>("ms-part-purchase[form-only]")!;
+    await form.updateComplete;
+    expect(field(form, "price").value, "the row's price").to.equal("10");
+    form.shadowRoot!.querySelector<HTMLElement>(".part-form")!.click();
+    expect((el as any)._view, "a click in the form is no click on the row").to.equal("all_parts");
+
     const before = overviews();
-    buy.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill.confirm")!.click();
-    await settle(buy);
+    form.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill.confirm")!.click();
+    await settle(form);
     await settle(el);
     expect(sent.find((m) => m.type === "maintenance_supporter/part/purchase")).to.deep.equal({
       type: "maintenance_supporter/part/purchase", entry_id: "e1", part_id: "p_fluid", quantity: 2, cost: 20,
     });
     expect((el as any)._view).to.equal("all_parts");
     expect(overviews(), "the table reloads").to.be.greaterThan(before);
+    expect(sr(el).querySelector(".ap-form-row") === null, "the form is gone").to.equal(true);
+  });
+
+  it("the same pill closes the form; a click between the pills does not open the object", async () => {
+    const { el } = await openAllParts();
+    const cell = partRows(el)[0].querySelector<HTMLElement>("td.ap-actions")!;
+    const pill = cell.querySelector<Purchase>("ms-part-purchase")!.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill")!;
+    pill.click();
+    await settle(el);
+    expect(sr(el).querySelector(".ap-form-row")).to.exist;
+    pill.click();
+    await settle(el);
+    expect(sr(el).querySelector(".ap-form-row") === null).to.equal(true);
+
+    // Cancel gives the focus back to the pill that opened the form
+    pill.click();
+    await settle(el);
+    const form = sr(el).querySelector<Purchase>(".ap-form-row ms-part-purchase[form-only]")!;
+    await form.updateComplete;
+    form.shadowRoot!.querySelector<HTMLButtonElement>(".part-pill.cancel")!.click();
+    await settle(el);
+    expect(sr(el).querySelector(".ap-form-row") === null).to.equal(true);
+    const host = cell.querySelector<Purchase>("ms-part-purchase")!;
+    expect(sr(el).activeElement === host && host.shadowRoot!.activeElement === pill, "focus on the pill").to.equal(true);
+    cell.click();
+    await settle(el);
+    expect((el as any)._view).to.equal("all_parts");
+  });
+
+  it("a form that is done closes its own row, not one opened after it", async () => {
+    const { el } = await openAllParts();
+    const cell = partRows(el)[0].querySelector<HTMLElement>("td.ap-actions")!;
+    cell.querySelector<Purchase>("ms-part-purchase")!.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill")!.click();
+    await settle(el);
+    const first = sr(el).querySelector<Purchase>(".ap-form-row ms-part-purchase[form-only]")!;
+    // the other form of the same part is opened while the first is still there
+    (el as any)._partsForm = { key: "e1|p_fluid", kind: "use" };
+    await settle(el);
+    first.dispatchEvent(new CustomEvent("part-form-close", { bubbles: true, composed: true }));
+    await settle(el);
+    expect((el as any)._partsForm, "the open form stays").to.deep.equal({ key: "e1|p_fluid", kind: "use" });
+  });
+
+  it("the object stands under the part's name, so the table keeps seven columns", async () => {
+    const { el } = await openAllParts();
+    const heads = [...sr(el).querySelectorAll<HTMLElement>(".objects-table thead th")];
+    expect(heads.map((th) => th.textContent!.trim() || th.getAttribute("aria-label")))
+      .to.deep.equal(["Name", "Stock", "Actions", "Reorder at", "Unit price", "Storage location", "Used by"]);
+    expect(partRows(el)[0].querySelector(".ap-name .ap-meta .ap-object")!.textContent).to.equal("Garage shelf");
+  });
+
+  it("a narrow panel shows the parts as a list, with the form below its part", async () => {
+    const { el, sent, overviews } = await openAllParts(undefined, true);
+    expect(sr(el).querySelector(".objects-table") === null, "no table to scroll sideways").to.equal(true);
+    const list = sr(el).querySelector<Purchase>("maintenance-parts-list.all-parts-list")!;
+    await settle(list);
+    const rowEls = [...list.shadowRoot!.querySelectorAll<HTMLElement>(".row")];
+    expect(rowEls.map((r) => r.querySelector(".name")!.textContent!.trim())).to.deep.equal(["Washer fluid", "Cabin filter"]);
+    expect(list.shadowRoot!.querySelector(".find") === null, "the panel's own find field is the one").to.equal(true);
+
+    rowEls[0].querySelector<Purchase>("ms-part-purchase")!.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill")!.click();
+    await settle(list);
+    const form = rowEls[0].querySelector<Purchase>(".form ms-part-purchase[form-only]")!;
+    await form.updateComplete;
+    expect(field(form, "qty").value).to.equal("2");
+    const before = overviews();
+    form.shadowRoot!.querySelector<HTMLButtonElement>(".buy-pill.confirm")!.click();
+    await settle(form);
+    await settle(el);
+    expect(sent.some((m) => m.type === "maintenance_supporter/part/purchase")).to.equal(true);
+    expect(overviews(), "the panel reads the parts again").to.be.greaterThan(before);
+
+    // the name opens the object, as a row of the table does
+    const again = sr(el).querySelector<Purchase>("maintenance-parts-list.all-parts-list")!;
+    await settle(again);
+    again.shadowRoot!.querySelector<HTMLButtonElement>(".name.link")!.click();
+    await settle(el);
+    expect((el as any)._view).to.equal("object");
   });
 
   it("is not there for a reader", async () => {

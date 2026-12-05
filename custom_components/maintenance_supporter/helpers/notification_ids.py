@@ -31,6 +31,7 @@ _TAG_PREFIX = "maintenance_"
 QUIET_END_TAG = f"{_TAG_PREFIX}quiet_end"
 DIGEST_TAG = f"{_TAG_PREFIX}weekly_digest"
 WARRANTY_TAG = f"{_TAG_PREFIX}warranty_reminder"
+PART_EXPIRY_TAG = f"{_TAG_PREFIX}part_expiry"
 
 ACTION_PREFIX = "MS_"
 _TEST_ACTION_PREFIX = f"{ACTION_PREFIX}TEST_"

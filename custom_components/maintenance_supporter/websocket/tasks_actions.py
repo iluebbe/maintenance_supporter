@@ -28,6 +28,7 @@ from ..const import (
 )
 from ..helpers import voice_undo
 from ..helpers.aggregate import async_commit_store, object_id_for_entry, object_name
+from ..helpers.assignees import shared_user_ids
 from ..helpers.completion_photos import MAX_COMPLETION_PHOTOS, normalize_photo_doc_ids
 from ..helpers.completion_requirements import own_photo_doc_ids, quick_complete_on
 from ..helpers.dates import is_past_dated
@@ -110,6 +111,13 @@ def _refuse_too_early(connection: websocket_api.ActiveConnection, msg: dict[str,
         # (even an empty one) REPLACES the task's automatic consumes_parts
         # deduction; omitting the key keeps the automatic behaviour.
         vol.Optional("used_parts"): USED_PARTS_FIELD,
+        # D#292: a buy task's purchase, the date on the package.
+        vol.Optional("restock_expires"): vol.Any(vol.All(str, vol.Length(max=MAX_DATE_LENGTH)), None),
+        # #293, on a rotation: who did it when that is not the account's own
+        # person (somebody the task is shared with), and whether the person
+        # on duty keeps the turn. The completion dialog's two answers.
+        vol.Optional("done_by"): vol.Any(ID_FIELD, None),
+        vol.Optional("keep_turn"): vol.Any(bool, None),
     }
 )
 @websocket_api.async_response
@@ -126,6 +134,21 @@ async def ws_complete_task(
     if ctx is None:
         return
     _entry, rd, slot_task = ctx
+
+    # #293: the dialog may name who did it, but only somebody the task is
+    # shared with (or the account itself). The history keeps the account.
+    account = connection.user.id if connection.user else None
+    done_by = msg.get("done_by") or None
+    if done_by and done_by != account and done_by not in shared_user_ids(slot_task):
+        connection.send_error(msg["id"], "invalid_input", "done_by is nobody this task is shared with")
+        return
+
+    # D#292: the date on the package of what a buy task brought in.
+    restock_expires = None
+    if msg.get("restock_expires"):
+        restock_expires = _parse_iso_date(connection, msg["id"], msg["restock_expires"], field="restock_expires")
+        if restock_expires is None:
+            return
 
     # #133: an optional backdated completion moment. Parsed here (the schema
     # can only cheaply cap the length); range/future validation lives in the
@@ -199,13 +222,18 @@ async def ws_complete_task(
             reading_value=msg.get("reading_value"),
             reading_values=reading_values,
             restock_quantity=msg.get("restock_quantity"),
+            restock_expires=restock_expires,
             used_parts=used_parts,
             completed_at=completed_at,
-            # Who did it: taken from the authenticated connection, never from
-            # the payload — a client must not be able to credit someone else.
-            # This is also what feeds the `least_completed` rotation strategy
-            # and what satisfies a task requiring the "user" detail.
-            completed_by=connection.user.id if connection.user else None,
+            # The account: taken from the authenticated connection, never
+            # from the payload. It is who did it unless the dialog named
+            # somebody the task is shared with (done_by, checked above); the
+            # history then keeps the account as completed_via. The credit
+            # feeds the `least_completed` rotation and satisfies a task
+            # requiring the "user" detail.
+            completed_by=account,
+            done_by=done_by,
+            keep_turn=msg.get("keep_turn"),
             # The panel sets this only on the QR deep-link fallback (a scanned
             # sticker whose task has no quick-complete defaults) - same trust
             # level as task/quick_complete (bug audit 2026-08-29).

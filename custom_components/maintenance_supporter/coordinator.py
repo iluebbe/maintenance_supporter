@@ -63,7 +63,7 @@ from .const import (
 )
 from .helpers.action_listener import action_entity_ids
 from .helpers.aggregate import task_sensor_entity_id as aggregate_task_sensor_entity_id
-from .helpers.assignees import credited_user, task_user_ids
+from .helpers.assignees import credited_user, keeps_turn_for, task_user_ids
 from .helpers.budget import compute_spend
 from .helpers.calendar_source import (
     all_calendar_entity_ids,
@@ -1452,8 +1452,21 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
         source: str | None = None,
         quick: bool = False,
         trigger_change: dict[str, str] | None = None,
+        done_by: str | None = None,
+        keep_turn: bool | None = None,
+        restock_expires: date | None = None,
     ) -> None:
         """Mark a task as completed and persist.
+
+        ``restock_expires`` (D#292): the date on the package of what a buy
+        task brought in.
+
+        ``completed_by`` is the account the completion comes from.
+        ``done_by`` and ``keep_turn`` (#293) are the completion dialog's
+        answers on a rotation: who did it, when that is not the account's
+        person, and whether the person on duty keeps the turn. Without them
+        the turn stays when another person of the rotation did it
+        (helpers/assignees.keeps_turn_for).
 
         ``source`` (#173 follow-up) names the surface: panel, qr, nfc, button,
         todo, voice, notification_action, shopping_list, service,
@@ -1504,9 +1517,12 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
                 translation_key="reading_slots_required",
             )
 
-        # A shared device (a kitchen tablet) credits whoever is on duty; the
-        # history keeps the device (#233 follow-up).
-        completed_by, completed_via = credited_user(self.hass, merged[task_id], completed_by)
+        # A shared device (a kitchen tablet) credits whoever is on duty, the
+        # dialog's "done by" whoever it names; the history keeps the account
+        # (#233 follow-up, #293).
+        completed_by, completed_via = credited_user(self.hass, merged[task_id], completed_by, done_by)
+        # #293: somebody stood in, so the person on duty keeps the turn.
+        stands_in_for = None if auto else keeps_turn_for(merged[task_id], completed_by, keep_turn)
         prefill = (
             quick_complete_values(merged[task_id])
             if not auto and (quick or (unattended and (source or "") not in COMPLETION_SOURCES_UNMANNED))
@@ -1725,6 +1741,7 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
             used_parts=enriched_used,
             auto=auto,
             completed_at=completed_at,
+            keep_turn=stands_in_for is not None,
         )
         # #170: the completion's reference number ("8.3-2") — handed out here,
         # in the one place every completion path passes, from the task's
@@ -1837,6 +1854,8 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
                     merged[task_id],
                     restock_quantity=restock_quantity,
                     used_parts=used_parts,
+                    restock_expires=restock_expires,
+                    restock_day=effective_ts.date(),
                 )
         except Exception:
             _LOGGER.exception("Part consumption failed for task %s", task_id)

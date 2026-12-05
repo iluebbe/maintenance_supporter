@@ -43,6 +43,7 @@ import { confirmQuickComplete, offerUndoToast } from "./helpers/undo-completion"
 // The Battery Fleet card ships in this globally-loaded bundle so it is
 // available on every dashboard without another extra_module_url entry.
 import "./components/battery-fleet-card";
+import "./components/parts-card";
 import {
   openCreateObjectDialog,
   openCreateTaskDialog,
@@ -940,6 +941,6 @@ registerCustomCard({
 localizePickerWhenReady();
 // HA's boot-time registry swap can strand these definitions (audit 2026-09-29).
 healCardRegistry(
-  ["maintenance-supporter-card", "maintenance-battery-fleet-card", "maintenance-supporter-panel-card"],
+  ["maintenance-supporter-card", "maintenance-battery-fleet-card", "maintenance-supporter-panel-card", "maintenance-supporter-parts-card"],
   import.meta.url,
 );

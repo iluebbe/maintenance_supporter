@@ -103,17 +103,20 @@ describe("object-history-section", () => {
     const filters = el.shadowRoot!.querySelector(".filters") as HTMLElement;
     const select = filters.querySelector("select") as HTMLSelectElement;
     expect(select.getBoundingClientRect().right).to.be.at.most(filters.getBoundingClientRect().right + 1);
-    // HA's date picker (not rendered here) is ~286 px wide at its narrowest:
-    // the From/To fields must be allowed to shrink below it on a 320 px phone.
+    // The From/To fields may shrink on a 320 px phone, and stay inside it.
     for (const field of filters.querySelectorAll("ms-date-field")) {
       expect(getComputedStyle(field).minWidth).to.equal("0px");
       expect(getComputedStyle(field).flexShrink).to.equal("1");
+      expect(field.getBoundingClientRect().right).to.be.at.most(filters.getBoundingClientRect().right + 1);
     }
   });
 
-  it("From and To come a frame after the section, in boxes of their size", async () => {
+  it("From and To are one-line fields: there with the section, and no picker of Home Assistant's is drawn", async () => {
     // HA's date picker measured itself while the object page was still being
-    // built: one forced layout of the whole page (perf 2026-11-02).
+    // built (one forced layout of the whole page, perf 2026-11-02) and came a
+    // few frames late, so the row grew under the reader's eyes. The fields
+    // came a frame after the section, in boxes with a height floor. A
+    // one-line field draws no picker until its calendar is asked for.
     const { hass } = createMockHass({ handlers: { "maintenance_supporter/task/history": () => ({ history: FULL.t_oil }) } });
     const el = document.createElement("maintenance-object-history-section") as MaintenanceObjectHistorySection;
     Object.assign(el, {
@@ -123,21 +126,28 @@ describe("object-history-section", () => {
     document.body.append(el);
     try {
       await el.updateComplete;
-      const q = (s: string) => [...el.shadowRoot!.querySelectorAll<HTMLElement>(`.filters ${s}`)];
-      expect(q("ms-date-field").length, "no picker in the first frame").to.equal(0);
-      const slots = q(".date-slot");
-      expect(slots.length, "two boxes instead").to.equal(2);
-      for (const slot of slots) {
-        expect(slot.getBoundingClientRect().height, "a field's height").to.equal(82);
-        expect(getComputedStyle(slot).flexBasis, "a field's width rule").to.equal("140px");
+      const q = (s: string) => [...el.shadowRoot!.querySelectorAll<HTMLElement & { compact?: boolean; updateComplete?: Promise<unknown> }>(`.filters ${s}`)];
+      const fields = q("ms-date-field");
+      expect(fields.length, "both in the first frame").to.equal(2);
+      expect(q(".date-slot").length, "no boxes holding their place").to.equal(0);
+      for (const field of fields) {
+        await field.updateComplete;
+        expect(field.compact, "one line").to.equal(true);
+        expect(field.shadowRoot!.querySelector("ha-selector") === null, "no picker drawn").to.equal(true);
       }
-      await new Promise((res) => requestAnimationFrame(() => res(null)));
+      const before = el.shadowRoot!.querySelector<HTMLElement>(".filters")!.getBoundingClientRect().height;
+      for (let i = 0; i < 3; i++) await new Promise((res) => requestAnimationFrame(() => res(null)));
       await el.updateComplete;
-      expect(q("ms-date-field").length, "the pickers, one frame later").to.equal(2);
-      expect(q(".date-slot").length, "in place of the boxes").to.equal(0);
-      // HA loads the picker a few frames later still: the row keeps its
-      // height meanwhile (it grew by 28 px on prod, 56 on a phone).
-      for (const field of q("ms-date-field")) expect(getComputedStyle(field).minHeight, "a height floor").to.equal("82px");
+      expect(el.shadowRoot!.querySelector<HTMLElement>(".filters")!.getBoundingClientRect().height, "the row does not grow afterwards").to.equal(before);
+
+      // the list and the two dates: boxes of one height on one line
+      const list = q("select")[0].getBoundingClientRect();
+      const boxes = fields.map((f) => f.shadowRoot!.querySelector<HTMLElement>(".row.box")!.getBoundingClientRect());
+      expect(Math.round(list.height)).to.equal(36);
+      for (const box of boxes) {
+        expect(Math.round(box.height), "the list's height").to.equal(36);
+        expect(Math.abs(box.bottom - list.bottom) < 1, "on the list's line").to.equal(true);
+      }
     } finally {
       el.remove();
     }

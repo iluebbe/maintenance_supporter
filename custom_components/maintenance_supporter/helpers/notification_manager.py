@@ -63,6 +63,7 @@ from .notification_gates import STATUS_ENABLED_KEYS, status_reminder_enabled, ta
 from .notification_ids import (
     DIGEST_TAG,
     PANEL_PATH,
+    PART_EXPIRY_TAG,
     QUIET_END_TAG,
     WARRANTY_TAG,
     action_id,
@@ -78,6 +79,7 @@ from .notify_hooks import (
     KIND_COMPLETED,
     KIND_DIGEST,
     KIND_LEAD_TIME,
+    KIND_PART_EXPIRY,
     KIND_PLACE_ARRIVAL,
     KIND_QUIET_END,
     KIND_STATUS,
@@ -85,6 +87,7 @@ from .notify_hooks import (
     async_emit_and_dispatch,
     notification_context,
 )
+from .parts import part_quantity_text
 from .places import reminds_on_site
 from .settings_registry import setting_default
 from .task_trace import KIND_REMINDER, KIND_REMINDER_CLEARED, KIND_SNOOZED
@@ -158,6 +161,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} überfällig, {due_soon} diese Woche fällig.",
         "warranty_title": "Garantie läuft bald ab",
         "warranty_message": "{count} Objekt(e) mit Garantie-Ablauf in {days} Tagen: {names}",
+        "part_expiry_title": "Teile laufen ab",
+        "part_expiring_message": "Laufen in {days} Tagen ab: {names}",
+        "part_expired_message": "Abgelaufen und aus dem Bestand genommen: {names}",
         "completed_title": 'Aufgabe erledigt',
         "completed_message": '{task} für {object}: {reason}{who}',
         "completed_by": ' — von {name}',
@@ -204,6 +210,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} achterstallig, {due_soon} deze week.",
         "warranty_title": "Garantie verloopt binnenkort",
         "warranty_message": "{count} object(en) met garantie die binnen {days} dagen verloopt: {names}",
+        "part_expiry_title": "Onderdelen verlopen",
+        "part_expiring_message": "Verlopen binnen {days} dagen: {names}",
+        "part_expired_message": "Verlopen en uit de voorraad gehaald: {names}",
         "completed_title": 'Taak voltooid',
         "completed_message": '{task} voor {object}: {reason}{who}',
         "completed_by": ' — door {name}',
@@ -250,6 +259,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} en retard, {due_soon} cette semaine.",
         "warranty_title": "Garantie bientôt expirée",
         "warranty_message": "{count} objet(s) dont la garantie expire dans {days} jours : {names}",
+        "part_expiry_title": "Pièces bientôt périmées",
+        "part_expiring_message": "Expirent dans {days} jours : {names}",
+        "part_expired_message": "Périmé et retiré du stock : {names}",
         "completed_title": 'Tâche terminée',
         "completed_message": '{task} pour {object} : {reason}{who}',
         "completed_by": ' — par {name}',
@@ -296,6 +308,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} scadute, {due_soon} questa settimana.",
         "warranty_title": "Garanzia in scadenza",
         "warranty_message": "{count} oggetto/i con garanzia in scadenza entro {days} giorni: {names}",
+        "part_expiry_title": "Ricambi in scadenza",
+        "part_expiring_message": "In scadenza entro {days} giorni: {names}",
+        "part_expired_message": "Scaduto e tolto dalla scorta: {names}",
         "completed_title": 'Attività completata',
         "completed_message": '{task} per {object}: {reason}{who}',
         "completed_by": ' — da {name}',
@@ -342,6 +357,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} vencidas, {due_soon} esta semana.",
         "warranty_title": "Garantía a punto de vencer",
         "warranty_message": "{count} objeto(s) con garantía que vence en {days} días: {names}",
+        "part_expiry_title": "Piezas a punto de caducar",
+        "part_expiring_message": "Caducan en {days} días: {names}",
+        "part_expired_message": "Caducado y retirado de las existencias: {names}",
         "completed_title": 'Tarea completada',
         "completed_message": '{task} para {object}: {reason}{who}',
         "completed_by": ' — por {name}',
@@ -388,6 +406,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} overdue, {due_soon} due this week.",
         "warranty_title": "Warranty expiring soon",
         "warranty_message": "{count} object(s) with warranty expiring within {days} days: {names}",
+        "part_expiry_title": "Parts expiring",
+        "part_expiring_message": "Expiring within {days} days: {names}",
+        "part_expired_message": "Expired and taken off the stock: {names}",
         "completed_title": 'Task completed',
         "completed_message": '{task} for {object}: {reason}{who}',
         "completed_by": ' — by {name}',
@@ -434,6 +455,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} forfaldne, {due_soon} denne uge.",
         "warranty_title": "Garantien udløber snart",
         "warranty_message": "{count} objekt(er) med garanti, der udløber inden for {days} dage: {names}",
+        "part_expiry_title": "Dele udløber",
+        "part_expiring_message": "Udløber inden for {days} dage: {names}",
+        "part_expired_message": "Udløbet og taget ud af lageret: {names}",
         "completed_title": 'Opgave fuldført',
         "completed_message": '{task} for {object}: {reason}{who}',
         "completed_by": ' — af {name}',
@@ -480,6 +504,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} myöhässä, {due_soon} tällä viikolla.",
         "warranty_title": "Takuu päättymässä pian",
         "warranty_message": "{count} kohdetta, joiden takuu päättyy {days} päivän sisällä: {names}",
+        "part_expiry_title": "Osia vanhenee",
+        "part_expiring_message": "Vanhenee {days} päivän sisällä: {names}",
+        "part_expired_message": "Vanhentunut ja poistettu varastosta: {names}",
         "completed_title": 'Tehtävä valmis',
         "completed_message": '{task} kohteelle {object}: {reason}{who}',
         "completed_by": ' — tekijä {name}',
@@ -526,6 +553,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} forfalt, {due_soon} denne uken.",
         "warranty_title": "Garantien utløper snart",
         "warranty_message": "{count} objekt(er) med garanti som utløper innen {days} dager: {names}",
+        "part_expiry_title": "Deler utløper",
+        "part_expiring_message": "Utløper innen {days} dager: {names}",
+        "part_expired_message": "Utløpt og tatt ut av lageret: {names}",
         "completed_title": 'Oppgave fullført',
         "completed_message": '{task} for {object}: {reason}{who}',
         "completed_by": ' — av {name}',
@@ -572,6 +602,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "期限切れ {overdue} 件、今週 {due_soon} 件。",
         "warranty_title": "保証期限が近づいています",
         "warranty_message": "{count}件の保証が{days}日以内に切れます: {names}",
+        "part_expiry_title": "部品の使用期限",
+        "part_expiring_message": "{days}日以内に期限切れ: {names}",
+        "part_expired_message": "期限切れのため在庫から除外: {names}",
         "completed_title": 'タスク完了',
         "completed_message": '{object} の {task}：{reason}{who}',
         "completed_by": '（{name}）',
@@ -618,6 +651,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} अतिदेय, {due_soon} इस सप्ताह।",
         "warranty_title": "वारंटी जल्द समाप्त हो रही है",
         "warranty_message": "{count} वस्तु(ओं) की वारंटी {days} दिनों में समाप्त हो रही है: {names}",
+        "part_expiry_title": "पुर्ज़ों की समाप्ति",
+        "part_expiring_message": "{days} दिनों में समाप्त: {names}",
+        "part_expired_message": "समाप्त, स्टॉक से हटाया गया: {names}",
         "completed_title": 'कार्य पूरा हुआ',
         "completed_message": '{object} के लिए {task}: {reason}{who}',
         "completed_by": ' — {name} द्वारा',
@@ -664,6 +700,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "逾期 {overdue} 项，本周 {due_soon} 项。",
         "warranty_title": "保修即将到期",
         "warranty_message": "{count} 个对象的保修将在 {days} 天内到期：{names}",
+        "part_expiry_title": "配件即将过期",
+        "part_expiring_message": "{days} 天内过期：{names}",
+        "part_expired_message": "已过期并从库存中移除：{names}",
         "completed_title": '任务已完成',
         "completed_message": '{object} 的 {task}：{reason}{who}',
         "completed_by": '（{name}）',
@@ -688,6 +727,55 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "budget_alert_monthly": "月度预算已达 {pct}%（已支出 {spent} / 总预算 {budget}）",
         "budget_alert_yearly": "年度预算已达 {pct}%（已支出 {spent} / 总预算 {budget}）",
     },
+    "zh-hant": {
+        "open_task_link": "開啟任務",
+        "due_soon_title": "維護即將到期",
+        "due_soon_message": "{object} 的 {task} 將在 {days} 天後到期（到期日期：{due}）。",
+        "due_today_title": "維護今天到期",
+        "due_today_message": "{object} 的 {task} 今天到期。",
+        "overdue_title": "維護已逾期！",
+        "overdue_message": "{object} 的 {task} 已逾期 {days} 天！",
+        "triggered_title": "維護已觸發",
+        "triggered_message": "感測器資料已觸發 {object} 的 {task}。",
+        "action_complete": "完成",
+        "action_skip": "略過",
+        "action_snooze": "稍後提醒",
+        "bundled_title": "維護：共有 {count} 項任務",
+        "bundled_message": "{object}: {task_list}",
+        "place_arrival_title": "現場維護：{place}",
+        "place_arrival_message": "此處待辦：{task_list}",
+        "quiet_end_title": "靜音時段積累的 {count} 則提醒",
+        "digest_title": "每週維護摘要",
+        "digest_message": "逾期 {overdue} 項，本週 {due_soon} 項。",
+        "warranty_title": "保固即將到期",
+        "warranty_message": "{count} 個物件的保固將在 {days} 天內到期：{names}",
+        "part_expiry_title": "配件即將過期",
+        "part_expiring_message": "{days} 天內過期：{names}",
+        "part_expired_message": "已過期並從庫存中移除：{names}",
+        "completed_title": "任務已完成",
+        "completed_message": "{object} 的 {task}：{reason}{who}",
+        "completed_by": "（{name}）",
+        "reason_panel": "在面板中完成",
+        "reason_qr": "透過 QR 碼掃描完成",
+        "reason_nfc": "透過 NFC 標籤完成",
+        "reason_button": "透過按鈕實體完成",
+        "reason_todo": "在待辦事項列表中勾選",
+        "reason_voice": "透過語音完成",
+        "reason_notification_action": "從通知中完成",
+        "reason_shopping_list": "從購物清單補貨",
+        "reason_todo_mirror": "在鏡像的待辦事項列表中勾選完成",
+        "reason_service": "由自動化完成",
+        "reason_auto_recovery": "感測器恢復，自動完成",
+        "reason_auto_entity": "實體達到指定狀態，自動完成",
+        "reason_unknown": "已完成",
+        "bundled_overdue": "{task}（逾期）",
+        "bundled_due_soon": "{task}（即將到期）",
+        "bundled_due_today": "{task}（今天到期）",
+        "bundled_triggered": "{task}（已觸發）",
+        "budget_alert_title": "維護預算警報",
+        "budget_alert_monthly": "月度預算已達 {pct}%（已支出 {spent} / 總預算 {budget}）",
+        "budget_alert_yearly": "年度預算已達 {pct}%（已支出 {spent} / 總預算 {budget}）",
+    },
     "ru": {
         "open_task_link": "Открыть задачу",
         "due_soon_title": "Обслуживание скоро требуется",
@@ -710,6 +798,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} просрочено, {due_soon} на этой неделе.",
         "warranty_title": "Гарантия скоро истекает",
         "warranty_message": "У {count} объект(ов) гарантия истекает в течение {days} дн.: {names}",
+        "part_expiry_title": "Срок годности деталей",
+        "part_expiring_message": "Срок истекает в течение {days} дн.: {names}",
+        "part_expired_message": "Срок истёк, снято с запаса: {names}",
         "completed_title": 'Задача выполнена',
         "completed_message": '{task} для {object}: {reason}{who}',
         "completed_by": ' — {name}',
@@ -756,6 +847,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} прострочено, {due_soon} цього тижня.",
         "warranty_title": "Гарантія скоро закінчується",
         "warranty_message": "У {count} об'єкт(ів) гарантія закінчується протягом {days} дн.: {names}",
+        "part_expiry_title": "Термін придатності деталей",
+        "part_expiring_message": "Термін спливає протягом {days} дн.: {names}",
+        "part_expired_message": "Термін сплив, знято із запасу: {names}",
         "completed_title": 'Завдання виконано',
         "completed_message": '{task} для {object}: {reason}{who}',
         "completed_by": ' — {name}',
@@ -802,6 +896,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} atrasadas, {due_soon} esta semana.",
         "warranty_title": "Garantia a expirar em breve",
         "warranty_message": "{count} objeto(s) com garantia a expirar dentro de {days} dias: {names}",
+        "part_expiry_title": "Peças a expirar",
+        "part_expiring_message": "Expiram dentro de {days} dias: {names}",
+        "part_expired_message": "Expirado e retirado do stock: {names}",
         "completed_title": 'Tarefa concluída',
         "completed_message": '{task} para {object}: {reason}{who}',
         "completed_by": ' — por {name}',
@@ -850,6 +947,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} zaległych, {due_soon} w tym tygodniu.",
         "warranty_title": "Gwarancja wkrótce wygasa",
         "warranty_message": "{count} obiekt(y) z gwarancją wygasającą w ciągu {days} dni: {names}",
+        "part_expiry_title": "Części tracą ważność",
+        "part_expiring_message": "Tracą ważność w ciągu {days} dni: {names}",
+        "part_expired_message": "Przeterminowane i zdjęte ze stanu: {names}",
         "completed_title": 'Zadanie ukończone',
         "completed_message": '{task} dla {object}: {reason}{who}',
         "completed_by": ' — przez {name}',
@@ -898,6 +998,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} po termínu, {due_soon} tento týden.",
         "warranty_title": "Záruka brzy vyprší",
         "warranty_message": "{count} objekt(ů) se zárukou končící do {days} dnů: {names}",
+        "part_expiry_title": "Dílům končí trvanlivost",
+        "part_expiring_message": "Trvanlivost končí do {days} dnů: {names}",
+        "part_expired_message": "Prošlé a odebrané ze zásoby: {names}",
         "completed_title": 'Úkol dokončen',
         "completed_message": '{task} pro {object}: {reason}{who}',
         "completed_by": ' — {name}',
@@ -944,6 +1047,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "Po termíne: {overdue}, termín tento týždeň: {due_soon}.",
         "warranty_title": "Záruka čoskoro končí",
         "warranty_message": "Objekty so zárukou končiacou do {days} dní ({count}): {names}",
+        "part_expiry_title": "Dielom končí trvanlivosť",
+        "part_expiring_message": "Trvanlivosť končí do {days} dní: {names}",
+        "part_expired_message": "Po dátume spotreby, odobraté zo zásoby: {names}",
         "completed_title": "Úloha dokončená",
         "completed_message": "{task} pre {object}: {reason}{who}",
         "completed_by": " – urobil(a) {name}",
@@ -991,6 +1097,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} försenade, {due_soon} denna vecka.",
         "warranty_title": "Garantin går snart ut",
         "warranty_message": "{count} objekt med garanti som går ut inom {days} dagar: {names}",
+        "part_expiry_title": "Delar går ut",
+        "part_expiring_message": "Går ut inom {days} dagar: {names}",
+        "part_expired_message": "Utgånget och borttaget ur lagret: {names}",
         "completed_title": 'Uppgift slutförd',
         "completed_message": '{task} för {object}: {reason}{who}',
         "completed_by": ' — av {name}',
@@ -1037,6 +1146,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} atrasadas, {due_soon} vencem nesta semana.",
         "warranty_title": "Garantia expirando em breve",
         "warranty_message": "{count} objeto(s) com garantia expirando em {days} dias: {names}",
+        "part_expiry_title": "Peças vencendo",
+        "part_expiring_message": "Vencem em {days} dias: {names}",
+        "part_expired_message": "Vencido e retirado do estoque: {names}",
         "completed_title": 'Tarefa concluída',
         "completed_message": '{task} para {object}: {reason}{who}',
         "completed_by": ' — por {name}',
@@ -1083,6 +1195,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} lejárt, {due_soon} esedékes ezen a héten.",
         "warranty_title": "Hamarosan lejáró garancia",
         "warranty_message": "{count} objektum garanciája jár le {days} napon belül: {names}",
+        "part_expiry_title": "Lejáró alkatrészek",
+        "part_expiring_message": "{days} napon belül lejár: {names}",
+        "part_expired_message": "Lejárt, levéve a készletről: {names}",
         "completed_title": 'Feladat elvégezve',
         "completed_message": '{task} ({object}): {reason}{who}',
         "completed_by": ' — {name}',
@@ -1129,6 +1244,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "기한 초과 {overdue}건, 이번 주 예정 {due_soon}건.",
         "warranty_title": "보증 기간 만료 임박",
         "warranty_message": "{days}일 이내에 보증이 만료되는 객체 {count}개: {names}",
+        "part_expiry_title": "부품 유효기한",
+        "part_expiring_message": "{days}일 이내 만료: {names}",
+        "part_expired_message": "만료되어 재고에서 제외: {names}",
         "completed_title": '작업 완료',
         "completed_message": '{object}의 {task}: {reason}{who}',
         "completed_by": ' — {name}',
@@ -1175,6 +1293,9 @@ _NOTIFICATION_STRINGS: dict[str, dict[str, str]] = {
         "digest_message": "{overdue} gecikmiş, {due_soon} bu hafta yapılacak.",
         "warranty_title": "Garanti yakında sona eriyor",
         "warranty_message": "{days} gün içinde garantisi sona erecek {count} nesne: {names}",
+        "part_expiry_title": "Süresi dolan parçalar",
+        "part_expiring_message": "{days} gün içinde süresi doluyor: {names}",
+        "part_expired_message": "Süresi doldu ve stoktan çıkarıldı: {names}",
         "completed_title": 'Görev tamamlandı',
         "completed_message": '{object} için {task}: {reason}{who}',
         "completed_by": ' — {name} tarafından',
@@ -2927,6 +3048,34 @@ class NotificationManager:
             _LOGGER.debug("Warranty reminder sent: %s object(s)", len(names))
         except (HomeAssistantError, ValueError, TypeError):
             _LOGGER.exception("Failed to send warranty reminder")
+
+    async def async_send_part_expiry(self, expiring: list[dict[str, Any]], expired: list[dict[str, Any]], days: int) -> None:
+        """D#292: spare parts that reach their expiry date within ``days``
+        days, and those past it that the morning pass took off the stock.
+        One message for both; once a day at most, so like the warranty
+        reminder it skips rate-limit and quiet-hours gating."""
+        self.async_verify_configured_service()
+        if not self.enabled or not self._has_target or not (expiring or expired):
+            return
+        lang = self._lang
+
+        def named(rows: list[dict[str, Any]]) -> list[str]:
+            # At a glance: the amount, the part, where it belongs. The dates
+            # are in the panel.
+            return [f"{part_quantity_text(row['quantity'], row.get('unit'))} {row['part_name']} ({row['object_name']})".strip() for row in rows]
+
+        lines = []
+        if expired:
+            lines.append(_notif_t("part_expired_message", lang, names=", ".join(named(expired))))
+        if expiring:
+            lines.append(_notif_t("part_expiring_message", lang, days=str(days), names=", ".join(named(expiring))))
+        service_data = _service_payload(_notif_t("part_expiry_title", lang), "\n".join(lines), tag=PART_EXPIRY_TAG)
+        context = notification_context(self.hass, KIND_PART_EXPIRY, expiring=named(expiring), expired=named(expired), days=days)
+        try:
+            await async_emit_and_dispatch(self.hass, self.notify_service, service_data, context)
+            _LOGGER.debug("Part expiry notification sent: %s expiring, %s expired", len(expiring), len(expired))
+        except (HomeAssistantError, ValueError, TypeError):
+            _LOGGER.exception("Failed to send the part expiry notification")
 
     async def async_send_lead_reminder(
         self,

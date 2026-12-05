@@ -2,6 +2,192 @@
 
 All notable changes to Maintenance Supporter are documented in this file.
 
+## [2.126.0] - 2026-12-05
+
+Spare parts with a shelf life, a barcode search and a dashboard card of their own, a reworked parts shelf,
+standing in for the person on duty, Traditional Chinese, new template tasks and the South African rand.
+
+### ✨ New
+
+- **Kitchen template: a quick and a thorough clean** (discussion #85, thanks pkolbus). Fridge and freezer each
+  get a quick clean (weekly for the fridge, monthly for the freezer) beside the thorough one, and each task now
+  says what to do. *Clean Refrigerator* becomes *Deep-Clean Refrigerator*, *Defrost Freezer* becomes *Defrost
+  and Clean Freezer*, and *Replace Baking Soda in Refrigerator and Freezer* is new. Objects made from the
+  template are offered the new names, notes and tasks once.
+- **Kitchen template: Clean Microwave** (discussion #85, thanks jose1711). Every 30 days, with a note on
+  loosening the dirt with steam. A kitchen made from the template before is offered the task once.
+- **South African rand** (#311, thanks Danie10). ZAR can be chosen as the currency, in the panel's settings
+  and in the Configure dialog; amounts carry the symbol R.
+
+- **New template: Shoes & Outdoor Clothing** (discussion #85, thanks jose1711). Clean, inspect and waterproof
+  shoes, condition leather, check clothing for damage and renew the water-repellent finish of jackets and
+  trousers. That makes 98 templates.
+- **Traditional Chinese** (#290) as the 24th language, in the wording of Taiwan: config flow, panel and cards,
+  notifications, logbook, calendar, voice responses, region names and the template catalog. With Home Assistant
+  set to 繁體中文 the panel was in Simplified Chinese and the config flow in English before. The texts are
+  converted from the Simplified Chinese ones and follow Home Assistant's own Traditional Chinese terms;
+  corrections from native speakers are welcome.
+- **Standing in on a rotation** (#293, thanks gkotoole). On a rotation the completion dialog asks *Completed by*,
+  one chip per person, with you chosen: the usual case needs no tap. When that is not the person on duty, a box
+  says *Anna keeps the turn*. Untick it to hand the task on all the same, or tap Anna's chip when she did it
+  herself and you only enter it. The history names it: *Mum (stood in for Anna)*.
+
+- **Book a purchase by barcode** (#294, thanks Bunky101). *All parts* has a find field for a name, a part
+  number or a barcode. A barcode followed by Enter opens *Bought…* of the part that carries it with the amount
+  selected, so the number bought is all that is typed: what a handheld USB or Bluetooth scanner sends, and
+  typing or pasting works the same. A part takes *Further barcodes* (another brand, another pack size), a
+  barcode nobody has yet can be added to a part on the spot, and `?code=…` opens the look-up from a link. The
+  header search finds a part by its barcode too. There is no camera scanner in the panel.
+- **Parts card** (#294). `custom:maintenance-supporter-parts-card` lists spare parts on a dashboard with their
+  stock, *Use*, *Bought…* and the find field. `filter_objects` limits it to the parts of some objects: with
+  the task card on *My tasks* beside it, that is one person's own view.
+
+- **Shelf life and expiry dates for parts** (discussion #292, thanks EcoHeliGuy). *Bought…* and the completion
+  of a buy task take an *Expires* date; a part with a *Shelf life (days)* dates every purchase by itself. Two
+  boxes of the same thing can have two dates. Use takes what expires first, the next date stands beside the
+  stock, and the morning after its date a batch leaves the stock, so the buy reminder follows; the household
+  is told once, and two weeks ahead what is expiring. A part also says when too little of it will still be
+  good on the due date of a task that needs it. The dates travel with the stock (backup, a moved part, Undo).
+
+### ✨ Changed
+
+- **A rotation no longer passes over the person on duty** (#293). Round-robin and random rotations handed the
+  task on with every completion, whoever made it: the daughter was out, the mother took the bins out, and the
+  next one up was the sister. Now the person on duty keeps the turn when somebody else *of the rotation* does
+  it, from every surface (dialog, a notification's Complete, dashboard button, voice, service). An account that
+  takes no turn itself (a parent ticking off the children's chores, a shared tablet) still acts for the person
+  on duty, and the rotation moves on as before. If one person's account completes everybody's turns and is part
+  of the rotation, list it under *Settings → Shared devices*, or the turn stays with whoever is on duty.
+  Least-completed and by-weekday rotations are unchanged.
+- **Use and Bought… keep their place, and their form opens below the part.** On an object's parts shelf the
+  two stood behind the part's name, its stock and its date, so in every row somewhere else; in *All parts* they
+  shared a cell with the stock. They have a line of their own on the shelf (with *Ordered…*) and a column of
+  their own in *All parts*, and the button stays where it is while its form is open; Cancel and Escape give
+  the keyboard focus back to it. The *Bought…* form has
+  fields of one height: amount, price each and total on one line, and *Another day*, *Add expiry date* and
+  *Add a note* one tap away instead of always there. A date is typed in your profile's format or picked from
+  the calendar; for an expiry date, month and year alone (`03/2027`, as on a package) mean the end of that
+  month. A date typed wrong is not booked.
+- **Ordered, Dispose, Adjust stock and Edit, where the part is.** *Ordered…* put a count without a name and
+  Home Assistant's tall date field into the part's row, *Dispose* a count and a cross, and *Adjust stock*
+  turned one of the row's icons into a field that did not say whether the number is the new count or a change.
+  All three open the form *Use* and *Bought…* open, below the part: a named amount, for an order the delivery
+  day beside it, Cancel and the action as buttons. *Adjust stock* asks for a change, up or down, and says what
+  the stock will be. The part's edit form opens at the part instead of above the whole list, its fields in
+  three groups (*The part*, *In stock*, *Buying*) and every control the same height. A refusal is said in the
+  form that caused it.
+- **Completing a buy task says what it adds, and its date is the one of Bought.** Under *Quantity bought* the
+  dialog reads *Adds 6 kg to the stock* (packages times their size). The *Expires* field is the one-line date
+  field: typed or picked, month and year alone mean the end of that month, and a date typed wrong is not booked.
+- **The history filter of an object page is one line.** *From* and *To* are one-line date fields, the height of
+  the task list beside them. Home Assistant's tall date fields stood there, arrived a moment after the page and
+  made the list below jump; on a phone the task list has a line of its own and the two dates share the next.
+- **All parts and the parts shelf on a phone.** *All parts* is a list there instead of a table that scrolled
+  sideways, where the *Bought…* form ended outside the screen. On an object's page a part's four icon buttons
+  stand below it instead of beside it: they left the part a column of some 100 px, its name a word per line.
+  In the table the object stands under the part's name, so its seven columns fit the panel again. The find
+  field has the focus when *All parts* opens with a mouse, so a handheld scanner can be used at once.
+- **An import says what it left out, and why** (discussion #309, thanks sethro2 and torbell25). The import
+  only adds new objects: a file whose object exists already was answered with *0 objects imported successfully*
+  and nothing else. *Settings → Import / Export* now names the objects that were not imported, by reason (the
+  name exists already, the data is incomplete, an unexpected error), and keeps the pasted text so that it can
+  be corrected and sent again. Both the CSV and the JSON import.
+- **The release ZIP is half the size.** It carried the whole frontend source folder (516 files: TypeScript,
+  tests and browser scripts that Home Assistant never loads). The ZIP now holds about 460 files instead of 980.
+
+### 🐛 Fixed
+
+- **The battery list named a battery after its sensor** (#308, thanks DUC750). A battery without a Battery Notes
+  entry read *Flur KG Hombot Akku* or, with the Companion App, *Mi Pad 5 21051182G Battery level*: the sensor's
+  name with the entity's own part at the end. It reads the device's name now (the one you gave it, if you did),
+  like every other row; only a battery sensor that hangs on no device keeps its own name. The shopping list and
+  the reminders use the same name.
+- **A document did not open in the iOS and macOS apps** (#299, thanks jjvlaraujo). The eye opened a blank tab
+  and loaded the document into it a moment later; Home Assistant's apps give a page no tab of its own, so
+  nothing happened, without an error. Where no tab comes back, a small bar offers the document as a link to
+  use, which the apps hand to the browser. A browser that blocks every popup gets the same bar.
+- **Epson WorkForce printers on a translated system** (#300). The integration translates its sensor names since
+  24 November, so a new install in German no longer carried the English ids the catalog looked for. The ink
+  tanks are recognised by their translation keys as well.
+- **A warning from Home Assistant 2026.12 at every start.** The core made the description of a device a
+  dataclass and logs a deprecation for an integration that sets the maker, the model, the serial number or the
+  area on it afterwards, with a request to report it here; in 2027.12 it stops working. An object's device is
+  described in one call now, on every supported core.
+
+- **A changed interval read *Schedule type* in a task's trace.** The schedule is stored as one setting, so
+  every change to it carried that name. The trace says what changed: *Interval* for another length,
+  *Schedule type* for another kind of schedule, *Schedule* for anything else in it (other weekdays, another
+  calendar).
+
+- **A minus sign typed into *Adjust stock* was lost.** Typing `-1` over the suggested amount booked `+1`: while
+  a number field holds only the minus sign it reports no value, and the form wrote that back into the field.
+  Corrections downwards worked only when the digits were typed first.
+- **A booking that came back late closed another form.** With a purchase on its way and *Use* opened on the next
+  part, the *Use* form vanished when the purchase arrived. A form closes itself only.
+- **Simplified Chinese.** An object is no longer called a device (设备) in thirteen panel texts: labels read
+  维护项, sentences 对象. The list's *Filter* reads 筛选 instead of the word for the part (过滤器). Five texts
+  that stopped before the English did are complete: the end date of a repetition, the day of the month in the
+  options, the example for the steps of a cycle, the repair for a deleted global entry, and the hint on the
+  entity of a completion action. The Weibull scale is 尺度参数 (scale) instead of 尺寸参数 (size).
+- **Texts that said less than the English, in 19 languages.** The example for the steps of a cycle
+  (*Flip blades / Flip blades / Replace blades*) was missing everywhere but German and Slovak. In ten languages
+  the button that checks a completion action still read *Test action* and answered *Success*, although it only
+  validates and runs nothing: it reads *Validate configuration* and *Configuration valid (action will fire only
+  on task completion)* now. Hindi, Japanese, Russian and Ukrainian lacked the second sentence of a
+  repetition's end date and the last paragraph of the repair for a deleted global entry.
+
+### 🔧 Developer notes
+
+- `helpers/battery_fleet.py`: the native pass names a row `device.name_by_user or device.name` first and the
+  state's `friendly_name` only without a device (the Battery Notes passes already did).
+- `helpers/document-link.ts` (`offerDocumentLink`, `documentLinkBar`): a manual popover built by hand, mounted
+  where `helpers/confirm` mounts; `openSignedDocument` calls it when `window.open` returns no window. Locale
+  key `doc_open_no_tab`.
+- `helpers/import-format.ts`: `importSkipped()` groups the `errors` of `csv/import` and `json/import` into
+  `exists` (`already_configured`), `invalid` and `error`. Locale keys `settings_import_skipped_exists`,
+  `_invalid`, `_error`.
+- Catalog: Epson WorkForce carries `ink_bk` … `ink_lm` beside the former id suffixes. Re-verified against the
+  current sources of MCZ Maestro (definitions moved to `entity_descriptions.py`), Philips Home iD (the filter
+  resets write the lifetime the purifier reports) and ZHA (the IKEA STARKVIND entities come from zha-quirks):
+  same entities, same keys. 289 integrations / 604 verified signatures.
+- Two tests read the clock and expired on 1 December (`test_task_contract_fixture`, the *too early* case of
+  `test_dry_audit_2026_11_07`): both run on a fixed day now.
+- Tests: `tests/test_github_round_2026_12_02.py`, `tests/test_signature_drift_2026_12_02.py`,
+  `frontend-src/__tests__/import-skipped.test.ts`, `document-link.test.ts`.
+- `zh-hant` is the second regional table key beside `pt-br`: `normalize_language_code` and `normLang` map
+  `zh-Hant`, `zh-TW`, `zh-HK` and `zh-MO` to it (shared vectors in `language-code-vectors.json`), everything
+  else Chinese stays `zh`. Files: `translations/zh-Hant.json`, `locales/zh-hant.json`,
+  `assist_sentences/responses/zh-hant.json`; `scripts/add_locale_key.py` wants 24 values now.
+- `tests/test_translation_completeness.py` compares every translated text with its English one by structure
+  (sentences, parentheses, paragraphs, bold markers, numbers) in the config flow, the panel, the voice
+  responses, the Python tables and the template catalog. Key parity never saw an English text that was extended
+  later. A translation that says the same in another shape is listed in `REWORDED` after a read.
+- `scripts/build_release_zip.py` builds the release ZIP for the workflow and for `tests/test_release_zip.py`,
+  so a missing file, or one that should not ship, fails CI instead of a release.
+- Dated stock (D#292): a part's `shelf_life_days`; the Store keeps `batches` beside `stock` and
+  `storage.set_part_stock` takes use from the earliest date, so every stock writer keeps them in step;
+  `part/purchase` takes `expires`, `task/complete` `restock_expires`; parts in the object payload and
+  `parts/overview` carry `batches` (the former also `short_for`); events `maintenance_supporter_part_expiring`
+  / `_part_expired`; notification kind `part_expiry`; stock sensor attributes `next_expiry`,
+  `next_expiry_quantity`. The warning lead is `PART_EXPIRY_WARNING_DAYS` (14), not a setting.
+- The shelf keeps one `_formFor` (part and kind) for Use, Bought, Ordered, Dispose and Adjust stock in place of
+  a state per action. `ms-part-quick-form` is the amount form of the last three (`quick-commit` with amount and
+  date; the shelf books and passes `busy` and `error` in). Its amount field is not bound to state: a number
+  field reports `""` while it holds `-` or `1.`, and writing that back empties it.
+- `ms-part-use` and `ms-part-purchase` are the pill, which asks its host with `part-form-open`, or with
+  `form-only` the form, which says `part-form-close`: the shelf, the *All parts* table and
+  `maintenance-parts-list` each show the form below the part (`MsPartPurchase.start()` is gone).
+  `maintenance-parts-list` takes `rows`, `form` and `linked` from a host and reports `part-form-changed`,
+  `parts-changed` and `part-open`; the panel uses it for *All parts* when `narrow` or `tight`.
+  `ms-date-field compact` is a one-line date field (text plus Home Assistant's picker behind a button),
+  `month-end` reads month and year as that month's last day, and `invalid` tells a form not to book.
+- A part has `alt_gtins` (#294): `part/create` and `part/update` take the list, `helpers/parts.gtin_key`
+  (twin `helpers/part-codes.ts`, vectors `part-code-vectors.json`) is the 14-digit form two barcodes are
+  compared by, and `parts/overview` rows carry `fleet`.
+- `task/complete` takes `done_by` and `keep_turn` (#293); a history entry may carry `stood_in_for`, and
+  `users/list` marks shared devices with `is_shared_device`. The rule is `helpers/assignees.keeps_turn_for`
+  with its twin `helpers/stand-in.ts`, both reading `stand-in-vectors.json`.
+
 ## [2.125.1] - 2026-11-23
 
 Lists that hold still while they load, readable rows under the pointer, a calendar that reads well in a narrow

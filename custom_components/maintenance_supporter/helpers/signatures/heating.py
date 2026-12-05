@@ -567,10 +567,11 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "maestro_mcz": IntegrationSignature(
         name="MCZ pellet stoves (Maestro)",
-        verified="2026-11-23 @ Robbe-B/maestro_mcz main (e500f56)",
+        verified="2026-12-02 @ Robbe-B/maestro_mcz main (4e0c003)",
         source=(
-            "HACS maestro_mcz maestro/models/model_definitions.py (models.py "
-            "until 2026-11) supported_sensors: SensorMczConfigItem 'Next "
+            "HACS maestro_mcz entity_descriptions.py (since ce2fe03, "
+            "2026-11-30; maestro/models/model_definitions.py before, "
+            "models.py until 2026-11): StoveEntityDescription 'Next "
             "maintenance' (status field 'ore_prox_manut' = hours to the next "
             "maintenance, UnitOfTime.HOURS, DURATION, MEASUREMENT, "
             "DIAGNOSTIC, enabled; created only when the stove reports the "

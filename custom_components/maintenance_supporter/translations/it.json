@@ -1353,7 +1353,7 @@
           "go_back": "Indietro"
         },
         "data_description": {
-          "phases_text": "Un passo per riga, nell'ordine del ciclo. \"Nome: voce; voce\" imposta la checklist della fase. Ricambi e campi obbligatori per fase si gestiscono nel pannello e qui restano invariati.",
+          "phases_text": "Un passo per riga, nell'ordine del ciclo (es. Girare le lame / Girare le lame / Sostituire le lame). \"Nome: voce; voce\" imposta la checklist della fase. Ricambi e campi obbligatori per fase si gestiscono nel pannello e qui restano invariati.",
           "go_back": "Torna alle azioni attività senza salvare."
         }
       },

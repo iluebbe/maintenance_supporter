@@ -960,13 +960,16 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "philips_homeid": IntegrationSignature(
         name="Philips Home iD",
-        verified="2026-11-01 @ renaudallard/homeassistant_philips_homeid main 80ecdec",
+        verified="2026-12-02 @ renaudallard/homeassistant_philips_homeid main 04babb9",
         source=(
             "HACS philips_homeid sensor_descriptions.py (every description sets translation_key = "
             "key). MUJI purifiers: 'muji_filter0_remaining' (D0520D) and 'muji_filter1_remaining' "
-            "(D0540E), UnitOfTime.HOURS; button.py 'muji_reset_filter_clean' resets D0520D to 720 h "
-            "and 'muji_reset_filter_replace' D0540E to 4800 h — the first is the filter to clean, "
-            "the second the one to replace. Rita espresso machines: 'rita_aquaclean_autonomy' "
+            "(D0540E), UnitOfTime.HOURS; button.py 'muji_reset_filter_clean' resets D0520D and "
+            "'muji_reset_filter_replace' D0540E — the first is the filter to clean, the second the "
+            "one to replace. Until 2026-11 they wrote a fixed 720 h and 4800 h; since 9212e12 "
+            "(2026-11-25) the lifetime the purifier reports (D05207, D05408; an AC0720 replace "
+            "filter lasts 14400 h), with 360 h and 4800 h only while that is unknown. The warning "
+            "leads (3 and 7 days) do not depend on the lifetime. Rita espresso machines: 'rita_aquaclean_autonomy' "
             "(AqAutmy) and 'rita_descale_autonomy' (DescAutmy), PERCENTAGE remaining. Skipped: "
             "'filter_pre'/'filter_hepa'/'filter_carbon'/'filter_wick' (fltsts0-2/wicksts, labelled "
             "% although the classic Philips protocol reports hours there), the 'muji_*_lifetime' "

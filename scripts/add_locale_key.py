@@ -36,13 +36,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOCALES = os.path.join(HERE, "..", "custom_components", "maintenance_supporter", "frontend-src", "locales")
 
-LANGUAGES = ["en", "de", "nl", "fr", "it", "es", "pt", "pt-br", "ru", "uk", "pl", "cs", "sk", "sv", "zh", "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr"]
+LANGUAGES = ["en", "de", "nl", "fr", "it", "es", "pt", "pt-br", "ru", "uk", "pl", "cs", "sk", "sv", "zh", "zh-hant", "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr"]
 
 # Mirrors tests/test_i18n.py — languages written in a non-Latin script.
 NATIVE_SCRIPTS = {
     "ru": r"[Ѐ-ӿ]",
     "uk": r"[Ѐ-ӿ]",
     "zh": r"[一-鿿]",
+    "zh-hant": r"[一-鿿]",
     "ja": r"[぀-ヿ一-鿿]",
     "hi": r"[ऀ-ॿ]",
 }

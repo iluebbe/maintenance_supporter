@@ -351,15 +351,20 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "epson_workforce": IntegrationSignature(
         name="Epson WorkForce",
-        verified="2026-09-25 @ lymanepp/ha-epson-workforce master",
+        verified="2026-12-02 @ lymanepp/ha-epson-workforce master (9ac386b)",
         source=(
             "lymanepp/ha-epson-workforce custom_components/epson_workforce/sensor.py "
-            "SENSOR_TYPES ink_bk/ink_pb/ink_gy/ink_m/ink_c/ink_y/ink_lc/ink_lm named "
-            "'Ink level <Colour>' (PERCENTAGE, _attr_has_entity_name, no tk → "
-            "entity-id suffixes _ink_level_black … _ink_level_light_magenta); "
-            "parser.py reads the tank bar height = ink left. The 'clean' maintenance-"
-            "box sensor ('Cleaning level') is SKIPPED: the parser only reads a bar "
-            "height, whether it shows capacity used or left is not established."
+            "SENSOR_TYPES ink_bk/ink_pb/ink_gy/ink_m/ink_c/ink_y/ink_lc/ink_lm "
+            "(PERCENTAGE, _attr_has_entity_name). Until 2026-11 named 'Ink level "
+            "<Colour>' without a translation_key → entity-id suffixes "
+            "_ink_level_black … _ink_level_light_magenta. Since 790848f "
+            "(2026-11-24) translation_key = key; strings.json keeps the English "
+            "names and de.json translates them. An existing install keeps its "
+            "ids, a new one on a translated system only carries the key → both "
+            "spellings are keys. parser.py reads the tank bar height = ink left. "
+            "The 'clean' maintenance-box sensor ('Cleaning level') is SKIPPED: the "
+            "parser only reads a bar height, whether it shows capacity used or "
+            "left is not established."
         ),
         tasks=(
             ConsumableSignature(
@@ -372,6 +377,14 @@ SIGNATURES: dict[str, IntegrationSignature] = {
                     "ink_level_yellow",
                     "ink_level_light_cyan",
                     "ink_level_light_magenta",
+                    "ink_bk",
+                    "ink_pb",
+                    "ink_gy",
+                    "ink_c",
+                    "ink_m",
+                    "ink_y",
+                    "ink_lc",
+                    "ink_lm",
                 ),
                 "Replace Ink or Toner",
                 "percent_left",

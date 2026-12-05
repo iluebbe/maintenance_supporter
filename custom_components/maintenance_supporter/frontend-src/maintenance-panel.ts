@@ -155,6 +155,11 @@ import { canWrite } from "./helpers/permissions";
 // #226: the All-parts view's Use pill (the parts shelf imports it too).
 import "./components/ms-part-use";
 import "./components/ms-part-purchase";
+import type { PartFormKind, PartFormOpenDetail } from "./components/ms-part-purchase";
+import "./components/parts-list";
+import type { OpenPartForm } from "./components/parts-list";
+import { cleanGtin, searchParts, type PartSearch } from "./helpers/part-codes";
+import { expiryChipStyles, renderExpiryChip, type PartBatch } from "./helpers/part-expiry";
 import { ancestorsOf, buildObjectTree, nests, objectPath, sortTree, subtreeOf, treeRows, type ObjectTree } from "./helpers/object-tree";
 import { renderStatusBadge, statusKey, statusLabel, type StatusLike } from "./renderers/status";
 import { TOAST_MS, ACTION_TOAST_MS, haToast } from "./helpers/toast";
@@ -193,6 +198,14 @@ interface PartsOverviewRow {
   restock_quantity?: number | null;
   storage_location?: string | null;
   vendor?: string | null;
+  mpn?: string | null;
+  gtin?: string | null;
+  /** #294: further barcodes this part answers to. */
+  alt_gtins?: string[] | null;
+  /** D#292: days a newly bought one keeps, and the dated part of the stock. */
+  shelf_life_days?: number | null;
+  reuse?: string | null;
+  batches?: PartBatch[];
   reorder_threshold?: number | null;
   /** #222: when this part counts as spending; absent = the household's. */
   cost_mode?: PartsCostMode | null;
@@ -296,6 +309,14 @@ export class MaintenanceSupporterPanel extends LitElement {
   @state() private _view: View = "overview";
   // #130: rows of the all-parts view; null until first load.
   @state() private _allParts: PartsOverviewRow[] | null = null;
+  /** #294: the find field of All parts, a name or a barcode. */
+  @state() private _partsQuery = "";
+  /** The part an unknown barcode is to be added to ("entry|part"). */
+  @state() private _partsCodeTarget = "";
+  /** The one open form of the All parts table: which part, which of its two. */
+  @state() private _partsForm: OpenPartForm | null = null;
+  /** A ?code= deep link waits for the parts to load before it is looked up. */
+  private _partsFindPending = false;
   @state() private _selectedEntryId: string | null = null;
   @state() private _selectedTaskId: string | null = null;
   /** #191: the area on the `area` view (HA area id or area-history NO_AREA). */
@@ -1332,6 +1353,19 @@ export class MaintenanceSupporterPanel extends LitElement {
         .then((d) => d?.openCreate());
       return;
     }
+    // #294: ?code=<barcode or name> opens All parts with it in the find
+    // field. Whatever scans a barcode and opens a URL (a phone shortcut, an
+    // NFC tag on the shelf) lands on the part's "Bought" this way.
+    const partCode = params.get("code");
+    if (partCode !== null && !msAction && !params.get("entry_id")) {
+      this._deepLinkHandled = true;
+      cleanMsActionUrl();
+      this._partsQuery = partCode.slice(0, 80);
+      this._partsCodeTarget = "";
+      this._partsFindPending = true;
+      this._showAllParts();
+      return;
+    }
     if (msAction === "open_vacation"
         || msAction === "open_budget"
         || msAction === "open_groups"
@@ -1887,8 +1921,17 @@ export class MaintenanceSupporterPanel extends LitElement {
     this._view = "all_parts";
     this._selectedEntryId = null;
     this._selectedTaskId = null;
+    this._partsForm = null;
     this._scrollContentToTop();
     void this._loadAllParts();
+    // A handheld scanner types into whatever has the focus: with a mouse
+    // that is the find field at once. Not on touch, where the focus would
+    // bring the keyboard up over the list.
+    if (!this.narrow && window.matchMedia?.("(pointer: fine)").matches) {
+      void this.updateComplete.then(() =>
+        this.shadowRoot?.querySelector<HTMLInputElement>(".parts-find-input")?.focus({ preventScroll: true }),
+      );
+    }
   }
 
   private async _loadAllParts(): Promise<void> {
@@ -1899,6 +1942,11 @@ export class MaintenanceSupporterPanel extends LitElement {
       this._allParts = result.parts || [];
     } catch {
       this._allParts = [];
+    }
+    if (this._partsFindPending) {
+      this._partsFindPending = false;
+      await this.updateComplete;
+      void this._onPartsFind();
     }
   }
 
@@ -2451,6 +2499,8 @@ export class MaintenanceSupporterPanel extends LitElement {
         const pscore = scoreFields(tokens, [
           { text: part.name, weight: 3 }, { text: part.mpn, weight: 2 }, { text: part.vendor, weight: 1 },
           { text: part.storage_location, weight: 1 }, { text: part.notes, weight: 1 },
+          // #294: a barcode typed into the search finds its part
+          { text: [part.gtin, ...(part.alt_gtins ?? [])].filter(Boolean).join(" "), weight: 2 },
         ]);
         if (pscore > 0) {
           parts.push({ kind: "part", entryId: obj.entry_id, label: part.name || "", sub: [oname, part.mpn].filter(Boolean).join(" · "), score: pscore, icon: "mdi:cog-outline" });
@@ -5199,8 +5249,13 @@ export class MaintenanceSupporterPanel extends LitElement {
 
   private _renderAllParts() {
     const L = this._lang;
-    const rows = this._allParts;
-    const currency = this._currencySymbol;
+    const all = this._allParts;
+    const found = all ? this._searchAllParts(all) : null;
+    const rows = found ? found.rows : null;
+    // The table needs the panel's width. A phone or a tight panel gets the
+    // list of the parts card: its rows fit, and a form opens below its row
+    // (in the table's stock cell the Bought form ended outside the screen).
+    const asList = this.narrow || this.tight;
     return html`
       <div class="sibling-views">
         <button class="sibling-view-chip" @click=${() => this._showAllObjects()}>
@@ -5210,97 +5265,295 @@ export class MaintenanceSupporterPanel extends LitElement {
           <ha-icon icon="mdi:floor-plan"></ha-icon> ${t("all_areas", L)}
         </button>
       </div>
-      <div class="filter-bar">
+      <div class="filter-bar parts-filter-bar">
+        <label class="parts-find">
+          <ha-icon icon="mdi:barcode-scan"></ha-icon>
+          <input
+            type="search"
+            class="search-input parts-find-input"
+            enterkeyhint="search"
+            autocomplete="off"
+            aria-label=${t("parts_find_placeholder", L)}
+            placeholder=${t("parts_find_placeholder", L)}
+            .value=${this._partsQuery}
+            @input=${(e: Event) => { this._partsQuery = (e.target as HTMLInputElement).value; this._partsCodeTarget = ""; this._partsForm = null; }}
+            @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); void this._onPartsFind(); } }}
+          />
+        </label>
         <ha-button appearance="plain" @click=${() => this._exportPartsCsv()}>
           <ha-icon icon="mdi:file-delimited-outline"></ha-icon> ${t("settings_export_csv", L)}
         </ha-button>
       </div>
-      ${rows === null
+      ${this._renderPartsCodeUnknown(found, L)}
+      ${rows === null || all === null
         ? html`<div class="empty-state">…</div>`
-        : rows.length === 0
+        : all.length === 0
         ? html`<div class="empty-state">${t("parts_section", L)}: 0</div>`
-        : html`
-          <div class="objects-table-wrap">
-            <table class="objects-table all-parts-table">
-              <thead>
-                <tr>
-                  <th>${t("part_name", L)}</th>
-                  <th>${t("object", L)}</th>
-                  <th>${t("part_stock", L)}</th>
-                  <th>${t("part_reorder_threshold", L)}</th>
-                  <th>${t("part_cost", L)}</th>
-                  <th>${t("part_storage_location", L)}</th>
-                  <th>${t("parts_used_by", L)}</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rows.map((row) => html`
-                  <tr class="objects-table-row" @click=${() => this._showObject(row.entry_id)}>
-                    <td class="ap-name">
-                      <span class="objects-table-name">${this._objRef(this._getObject(row.entry_id)?.object)}${row.name}</span>
-                      ${row.low
-                        ? html`<ha-icon class="part-low-icon" icon="mdi:cart-arrow-down"
-                            title="${t("part_reorder_threshold", L)}: ${row.reorder_threshold}"></ha-icon>`
-                        : nothing}
-                    </td>
-                    <td class="ap-object">${row.object_name || "—"}</td>
-                    <td class="all-parts-stock">${row.stock !== null ? formatQty(row.stock, row.unit, L) : "—"}${this._renderAllPartsUse(row)}${this._renderAllPartsBought(row)}</td>
-                    <td>${row.reorder_threshold ?? "—"}</td>
-                    <td>${row.cost != null
-                      ? row.package_size
-                        ? `${formatCost(row.cost, currency, L)} / ${formatQty(row.package_size, row.unit ?? undefined, L)}`
-                        : formatCost(row.cost, currency, L)
-                      : "—"}</td>
-                    <td>${row.storage_location || "—"}</td>
-                    <td class="ap-used">
-                      ${row.consumers.length === 0
-                        ? "—"
-                        : row.consumers.map((c) => html`
-                            <span
-                              class="part-consumer-chip${c.pooled ? " pooled" : ""}"
-                              title=${`${c.object_name ?? ""}: ${c.task_name ?? c.task_id} (×${c.quantity})`}
-                            >${c.pooled ? `${c.object_name} · ` : ""}${c.task_name ?? c.task_id}</span>
-                          `)}
-                    </td>
-                  </tr>
-                `)}
-              </tbody>
-            </table>
-          </div>
-        `}
+        : rows.length === 0
+        ? (found?.code ? nothing : html`<div class="empty-state">${t("parts_find_none", L)}</div>`)
+        : asList
+        ? html`<maintenance-parts-list
+            class="all-parts-list"
+            linked
+            .hass=${this.hass}
+            .rows=${rows}
+            .form=${this._isOperator ? null : this._partsForm}
+            @part-form-changed=${(e: CustomEvent<OpenPartForm | null>) => (this._partsForm = e.detail)}
+            @part-open=${(e: CustomEvent<{ entryId: string }>) => this._showObject(e.detail.entryId)}
+            @parts-changed=${(e: CustomEvent<{ bought: boolean }>) => this._afterPartBooked(e.detail.bought)}
+          ></maintenance-parts-list>`
+        : this._renderAllPartsTable(rows, L)}
     `;
+  }
+
+  /** The table of a wide panel. A part's two actions have a column of their
+   *  own beside the stock they change, so they stand under each other in
+   *  every row; the form opens in a row of its own below the part. Both sat
+   *  in the stock cell, behind an amount and a date of any width. */
+  private _renderAllPartsTable(rows: PartsOverviewRow[], L: string) {
+    const currency = this._currencySymbol;
+    const write = !this._isOperator;
+    return html`
+      <div class="objects-table-wrap">
+        <table class="objects-table all-parts-table">
+          <thead>
+            <tr>
+              <th>${t("part_name", L)}</th>
+              <th>${t("part_stock", L)}</th>
+              ${write ? html`<th class="ap-actions" aria-label=${t("actions", L)}></th>` : nothing}
+              <th>${t("part_reorder_threshold", L)}</th>
+              <th>${t("part_cost", L)}</th>
+              <th>${t("part_storage_location", L)}</th>
+              <th>${t("parts_used_by", L)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((row) => {
+              const key = `${row.entry_id}|${row.part_id}`;
+              const open = write && this._partsForm?.key === key ? this._partsForm.kind : null;
+              const chip = row.stock !== null ? renderExpiryChip(row.batches, row.unit, L) : nothing;
+              return html`
+                <tr class="objects-table-row ${open ? "ap-open" : ""}" data-part=${key} @click=${() => this._showObject(row.entry_id)}>
+                  <td class="ap-name">
+                    <span class="objects-table-name">${this._objRef(this._getObject(row.entry_id)?.object)}${row.name}</span>
+                    ${row.low
+                      ? html`<ha-icon class="part-low-icon" icon="mdi:cart-arrow-down"
+                          title="${t("part_reorder_threshold", L)}: ${row.reorder_threshold}"></ha-icon>`
+                      : nothing}
+                    ${row.object_name || chip !== nothing
+                      ? html`<span class="ap-meta">${row.object_name ? html`<span class="ap-object">${row.object_name}</span>` : nothing}${chip}</span>`
+                      : nothing}
+                  </td>
+                  <td class="all-parts-stock">${row.stock !== null ? formatQty(row.stock, row.unit, L) : "—"}</td>
+                  ${write
+                    ? html`<td class="ap-actions"
+                        @click=${(e: Event) => e.stopPropagation()}
+                        @part-form-open=${(e: CustomEvent<PartFormOpenDetail>) => this._togglePartsForm(key, e.detail.kind)}>
+                        <span class="ap-actions-inner">${this._renderAllPartsUse(row, open === "use")}${this._renderAllPartsBought(row, open === "buy")}</span>
+                      </td>`
+                    : nothing}
+                  <td>${row.reorder_threshold ?? "—"}</td>
+                  <td>${row.cost != null
+                    ? row.package_size
+                      ? `${formatCost(row.cost, currency, L)} / ${formatQty(row.package_size, row.unit ?? undefined, L)}`
+                      : formatCost(row.cost, currency, L)
+                    : "—"}</td>
+                  <td class="ap-storage">${row.storage_location || "—"}</td>
+                  <td class="ap-used">
+                    ${row.consumers.length === 0
+                      ? "—"
+                      : row.consumers.map((c) => html`
+                          <span
+                            class="part-consumer-chip${c.pooled ? " pooled" : ""}"
+                            title=${`${c.object_name ?? ""}: ${c.task_name ?? c.task_id} (×${c.quantity})`}
+                          >${c.pooled ? `${c.object_name} · ` : ""}${c.task_name ?? c.task_id}</span>
+                        `)}
+                  </td>
+                </tr>
+                ${open
+                  ? html`<tr class="ap-form-row" data-form-for=${key}>
+                      <td colspan="7">${this._renderAllPartsForm(row, open)}</td>
+                    </tr>`
+                  : nothing}
+              `;
+            })}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  /** A pill of the actions column: the form it asks for opens below the
+   *  row, and the same pill closes it again. */
+  private _togglePartsForm(key: string, kind: PartFormKind): void {
+    const same = this._partsForm?.key === key && this._partsForm.kind === kind;
+    this._partsForm = same ? null : { key, kind };
+    if (!same) this._revealPartsForm();
+  }
+
+  /** The form of the table is closed: the focus goes back to its pill
+   *  (not after a barcode's purchase, when the find field takes it). */
+  private _closePartsForm(only: OpenPartForm, refocus = true): void {
+    const was = this._partsForm;
+    // A form closes its own row: a booking that comes back after another
+    // part's form was opened leaves that one alone.
+    if (!was || was.key !== only.key || was.kind !== only.kind) return;
+    this._partsForm = null;
+    if (!refocus) return;
+    void this.updateComplete.then(() => {
+      const row = [...(this.shadowRoot?.querySelectorAll<HTMLElement>(".all-parts-table tr[data-part]") ?? [])].find((r) => r.dataset.part === was.key);
+      row?.querySelector<HTMLElement>(was.kind === "buy" ? "td.ap-actions ms-part-purchase" : "td.ap-actions ms-part-use")?.focus();
+    });
+  }
+
+  private _revealPartsForm(): void {
+    void this.updateComplete.then(() =>
+      this.shadowRoot?.querySelector(".ap-form-row")?.scrollIntoView({ block: "nearest" }),
+    );
   }
 
   /** #226: some of a part used outside a task, right where its stock is
    *  read — the washer fluid on the garage shelf topped up in either car. */
-  private _renderAllPartsUse(row: PartsOverviewRow) {
-    if (this._isOperator || !(typeof row.stock === "number" && row.stock > 0)) return nothing;
-    const fleet = !!this._getObject(row.entry_id)?.object.battery_fleet;
+  private _renderAllPartsUse(row: PartsOverviewRow, current: boolean) {
+    if (!(typeof row.stock === "number" && row.stock > 0)) return nothing;
     return html`<ms-part-use
-      nowrap
+      ?current=${current}
       .hass=${this.hass}
       .entryId=${row.entry_id}
       .sparePart=${{ id: row.part_id, unit: row.unit ?? undefined, package_size: row.package_size ?? undefined }}
-      ?notBooked=${partCostMode(row, this._partsCostMode, fleet) === "use"}
-      @part-used=${() => { void this._loadAllParts(); void this._loadData(); }}
     ></ms-part-use>`;
   }
 
   /** #238: a purchase beside the stock it goes into. */
-  private _renderAllPartsBought(row: PartsOverviewRow) {
-    if (this._isOperator || typeof row.stock !== "number") return nothing;
-    const fleet = !!this._getObject(row.entry_id)?.object.battery_fleet;
+  private _renderAllPartsBought(row: PartsOverviewRow, current: boolean) {
+    if (typeof row.stock !== "number") return nothing;
     return html`<ms-part-purchase
+      ?current=${current}
       .hass=${this.hass}
       .entryId=${row.entry_id}
-      .sparePart=${{ id: row.part_id, unit: row.unit ?? undefined, package_size: row.package_size ?? undefined,
-        // A part on order: what was ordered, as on the object's own page
-        // (bug audit 2026-11-14, S9-2).
-        cost: row.cost ?? undefined, restock_quantity: row.on_order?.quantity ?? row.restock_quantity ?? undefined }}
-      .currencySymbol=${this._currencySymbol}
-      ?onUse=${partCostMode(row, this._partsCostMode, fleet) === "use"}
-      @part-bought=${() => { void this._loadAllParts(); void this._loadData(); }}
+      .sparePart=${this._purchasablePart(row)}
     ></ms-part-purchase>`;
+  }
+
+  private _purchasablePart(row: PartsOverviewRow) {
+    return {
+      id: row.part_id, unit: row.unit ?? undefined, package_size: row.package_size ?? undefined,
+      // A part on order: what was ordered, as on the object's own page
+      // (bug audit 2026-11-14, S9-2).
+      cost: row.cost ?? undefined, restock_quantity: row.on_order?.quantity ?? row.restock_quantity ?? undefined,
+      shelf_life_days: row.shelf_life_days ?? undefined, reuse: row.reuse ?? undefined,
+    };
+  }
+
+  /** The open form of a part, in the row below it. Keyed: another part's
+   *  form starts from that part's amounts, not from what was typed before. */
+  private _renderAllPartsForm(row: PartsOverviewRow, kind: PartFormKind) {
+    const fleet = !!this._getObject(row.entry_id)?.object.battery_fleet;
+    const onUse = partCostMode(row, this._partsCostMode, fleet) === "use";
+    const mine: OpenPartForm = { key: `${row.entry_id}|${row.part_id}`, kind };
+    return keyed(
+      `${row.entry_id}|${row.part_id}|${kind}`,
+      kind === "buy"
+        ? html`<ms-part-purchase
+            form-only
+            .hass=${this.hass}
+            .entryId=${row.entry_id}
+            .sparePart=${this._purchasablePart(row)}
+            .currencySymbol=${this._currencySymbol}
+            ?onUse=${onUse}
+            @part-bought=${() => this._afterPartBooked(true, mine)}
+            @part-form-close=${() => this._closePartsForm(mine)}
+          ></ms-part-purchase>`
+        : html`<ms-part-use
+            form-only
+            .hass=${this.hass}
+            .entryId=${row.entry_id}
+            .sparePart=${{ id: row.part_id, unit: row.unit ?? undefined, package_size: row.package_size ?? undefined }}
+            ?notBooked=${onUse}
+            @part-used=${() => this._afterPartBooked(false, mine)}
+            @part-form-close=${() => this._closePartsForm(mine)}
+          ></ms-part-use>`,
+    );
+  }
+
+  // ── #294: find a part by its name or barcode ──────────────────────────────
+
+  private _searchAllParts(all: PartsOverviewRow[]): PartSearch<PartsOverviewRow> {
+    return searchParts(all, this._partsQuery, (row) => [row.name, row.object_name, row.mpn, row.vendor, row.storage_location]);
+  }
+
+  /** Enter in the find field; a handheld scanner sends it after the digits.
+   *  A barcode that exactly one part carries opens that part's "Bought" with
+   *  the amount selected, so the number bought is all that is typed. */
+  private async _onPartsFind(): Promise<void> {
+    const all = this._allParts;
+    if (!all || this._isOperator) return;
+    const found = this._searchAllParts(all);
+    if (!found.code || found.rows.length !== 1) return;
+    // The table shows the form in a row below the part, the list of a
+    // narrow panel on a line below it: one state for both.
+    this._partsForm = { key: `${found.rows[0].entry_id}|${found.rows[0].part_id}`, kind: "buy" };
+    this._revealPartsForm();
+  }
+
+  /** After a booking the form is gone and the counts are read again. A
+   *  purchase found by barcode leaves the field empty and focused: the next
+   *  thing can be scanned. */
+  private _afterPartBooked(bought: boolean, only: OpenPartForm | null = null): void {
+    const byBarcode = bought && !!cleanGtin(this._partsQuery);
+    // The table's form closes here; the list of a narrow panel closed its
+    // own and said so (part-form-changed).
+    if (only) this._closePartsForm(only, !byBarcode);
+    if (byBarcode) {
+      this._partsQuery = "";
+      void this.updateComplete.then(() => this.shadowRoot?.querySelector<HTMLInputElement>(".parts-find-input")?.focus());
+    }
+    void this._loadAllParts();
+    void this._loadData();
+  }
+
+  /** A barcode no part carries yet: say so, and let whoever may edit parts
+   *  add it to one (another brand of the same thing). */
+  private _renderPartsCodeUnknown(found: PartSearch<PartsOverviewRow> | null, L: string) {
+    if (!found?.code || found.rows.length > 0) return nothing;
+    const all = this._allParts ?? [];
+    const code = found.code;
+    return html`
+      <div class="parts-code-unknown" role="status">
+        <ha-icon icon="mdi:barcode-off"></ha-icon>
+        <div class="parts-code-unknown-body">
+          <span class="parts-code-unknown-text">${t("parts_code_unknown", L).replace("{code}", code)}</span>
+          ${this._isOperator || all.length === 0 ? nothing : html`
+            <div class="parts-code-add-row">
+              <select class="parts-code-target" aria-label=${t("parts_code_choose", L)}
+                @change=${(e: Event) => { this._partsCodeTarget = (e.target as HTMLSelectElement).value; }}>
+                <option value="" ?selected=${!this._partsCodeTarget}>${t("parts_code_choose", L)}</option>
+                ${all.map((row) => {
+                  const key = `${row.entry_id}|${row.part_id}`;
+                  return html`<option value=${key} ?selected=${this._partsCodeTarget === key}>${row.name}${row.object_name ? ` · ${row.object_name}` : ""}</option>`;
+                })}
+              </select>
+              <ha-button appearance="filled" class="parts-code-add" .disabled=${!this._partsCodeTarget}
+                @click=${() => void this._addPartCode(code)}>${t("parts_code_add", L)}</ha-button>
+            </div>`}
+        </div>
+      </div>`;
+  }
+
+  private async _addPartCode(code: string): Promise<void> {
+    const row = (this._allParts ?? []).find((r) => `${r.entry_id}|${r.part_id}` === this._partsCodeTarget);
+    if (!row) return;
+    const ok = await runWs(
+      this,
+      { type: "maintenance_supporter/part/update", entry_id: row.entry_id, part_id: row.part_id, name: row.name, alt_gtins: [...(row.alt_gtins ?? []), code] },
+      { lang: this._lang, onError: (m) => this._showToast(m) },
+    );
+    if (ok === undefined) return;
+    this._partsCodeTarget = "";
+    // The barcode finds its part now: straight on to the purchase.
+    this._partsFindPending = true;
+    await this._loadAllParts();
+    void this._loadData();
   }
 
   // ── #191: areas ──────────────────────────────────────────────────────────
@@ -6545,5 +6798,5 @@ export class MaintenanceSupporterPanel extends LitElement {
     await this._loadData();
   };
 
-  static styles = [sharedStyles, topLayerStyles, panelStyles];
+  static styles = [sharedStyles, topLayerStyles, panelStyles, expiryChipStyles];
 }

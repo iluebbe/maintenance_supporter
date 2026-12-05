@@ -144,6 +144,38 @@ describe("trace texts in the reader's words (language check 2026-11-01)", () => 
     expect(editedFieldsText([], "en")).to.equal("");
   });
 
+  it("a changed schedule is named by what changed in it", () => {
+    const every = (n: number, unit?: string) => (unit ? { kind: "interval", every: n, unit } : { kind: "interval", every: n });
+    const weekdays = (...days: number[]) => ({ kind: "weekdays", days });
+    // another length of the interval, in days or in another unit
+    expect(editedFieldsText(["schedule"], "en", { schedule: [every(14), every(28)] })).to.equal("Interval");
+    expect(editedFieldsText(["schedule"], "en", { schedule: [every(2, "weeks"), every(2, "months")] })).to.equal("Interval");
+    // another kind of schedule
+    expect(editedFieldsText(["schedule"], "en", { schedule: [every(14), weekdays(1)] })).to.equal("Schedule type");
+    expect(editedFieldsText(["schedule"], "en", { schedule: [null, every(14)] })).to.equal("Schedule type");
+    // the same kind, something else in it
+    expect(editedFieldsText(["schedule"], "en", { schedule: [weekdays(1), weekdays(2, 4)] })).to.equal("Schedule");
+    // the values were too long to keep: what changed in it is not known
+    expect(editedFieldsText(["schedule"], "en")).to.equal("Schedule");
+    expect(editedFieldsText(["schedule"], "en", {})).to.equal("Schedule");
+    // a trace from before the schedule was one setting keeps its names
+    expect(editedFieldsText(["schedule_type"], "en")).to.equal("Schedule type");
+    expect(editedFieldsText(["schedule", "warning_days"], "en", { schedule: [every(14), every(28)], warning_days: [7, 3] })).to.equal("Interval, Warning days");
+  });
+
+  it("the trace line of an interval edit says Interval", () => {
+    const edit = E("2026-12-05T10:00:00+00:00", "edited", {
+      fields: ["schedule"],
+      changes: { schedule: [{ kind: "interval", every: 14 }, { kind: "interval", every: 28 }] },
+    });
+    expect(eventItem(edit, "en").text).to.equal("Task changed: Interval");
+    const other = E("2026-12-05T10:00:00+00:00", "edited", {
+      fields: ["schedule"],
+      changes: { schedule: [{ kind: "interval", every: 14 }, { kind: "weekdays", days: [1] }] },
+    });
+    expect(eventItem(other, "en").text).to.equal("Task changed: Schedule type");
+  });
+
   it("a count of days takes the language's singular", () => {
     expect(formatDayCount(1, "en")).to.equal("1 day");
     expect(formatDayCount(3, "en")).to.equal("3 days");

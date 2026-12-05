@@ -1214,6 +1214,8 @@ await step("objects-table.png", async () => {
 
 // 8b. All-parts view (#130): instance-wide inventory with consumer chips
 await step("all-parts.png", async () => {
+  // Opens the panel itself: shot alone, no earlier step has left it open.
+  await openPanel("dashboard");
   await p.evaluate(({ finder }) => {
     eval(finder);
     window.__panel._showAllParts();

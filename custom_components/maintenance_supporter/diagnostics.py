@@ -46,6 +46,7 @@ TO_REDACT = {
     "vendor",
     "mpn",
     "gtin",
+    "alt_gtins",
     "storage_location",
     # Per-member avatar overrides (#169): user ids with names/initials.
     "member_display",

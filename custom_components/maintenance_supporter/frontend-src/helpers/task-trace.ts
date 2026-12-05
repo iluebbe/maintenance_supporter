@@ -13,6 +13,7 @@
 
 import { countText, formatDate, formatDateTime, formatNumber, formatRecurrence, formatUnit, monthName, t, withUnit } from "../styles";
 import { historyNoteText } from "./history-note";
+import { whoCompleted } from "./object-history";
 import { conditionText } from "./task-rules";
 import { triggerValueText } from "./trigger-value";
 import { spanText } from "./span-text";
@@ -245,13 +246,13 @@ export function eventItem(e: TraceEvent, lang: string, opts: TraceOptions = {}):
     }
     case "edited": {
       const fields = Array.isArray(e.fields) ? e.fields.map(str).filter(Boolean) : [];
-      const text = fill(t("beta_trace_edited", L), { fields: editedFieldsText(fields, L) || "—" });
       const changes: Record<string, [unknown, unknown]> = {};
       if (isRecord(e.changes)) {
         for (const [field, pair] of Object.entries(e.changes)) {
           if (Array.isArray(pair) && pair.length === 2) changes[field] = [pair[0], pair[1]];
         }
       }
+      const text = fill(t("beta_trace_edited", L), { fields: editedFieldsText(fields, L, changes) || "—" });
       // Two edits never fold: each has its own values.
       return { at: e.at, icon: "mdi:pencil-outline", text, tone: "info", details: [], group: `edited:${e.at}`, changes };
     }
@@ -340,14 +341,27 @@ export const FIELD_LABELS: Record<string, string> = {
   adaptive_config: "adaptive_enabled",
 };
 
+/** A changed schedule by what changed in it. The schedule is stored as one
+ *  setting, so every change to it read "Schedule type", also another
+ *  interval: another kind of schedule is the type, another length of the
+ *  same interval is the interval, and anything else (other weekdays,
+ *  another calendar, values too long to keep) is the schedule. */
+function scheduleLabelKey(change: [unknown, unknown] | undefined): string {
+  if (!change) return "task_section_schedule";
+  const [from, to] = change;
+  if (!isRecord(from) || !isRecord(to) || from.kind !== to.kind) return "schedule_type";
+  return from.kind === "interval" ? "interval" : "task_section_schedule";
+}
+
 /** The changed fields as the dialog names them, each once, without the
  *  hints in brackets ("Done when (optional)"); the ones without a label of
- *  their own as "other settings". */
-export function editedFieldsText(fields: string[], lang: string): string {
+ *  their own as "other settings". `changes` are the values of the edit,
+ *  where the trace kept them. */
+export function editedFieldsText(fields: string[], lang: string, changes?: Record<string, [unknown, unknown]>): string {
   const labels: string[] = [];
   let other = false;
   for (const field of fields) {
-    const key = FIELD_LABELS[field];
+    const key = field === "schedule" ? scheduleLabelKey(changes?.schedule) : FIELD_LABELS[field];
     if (!key) {
       other = true;
       continue;
@@ -525,13 +539,12 @@ export function activityRows(res: Record<string, RecordedState[] | undefined> | 
     .sort((a, b) => a.at - b.at);
 }
 
-/** Who did a completion (and on which device), for its details; the view
- *  asks when it draws them, the members load after the trace. */
+/** Who did a completion (on which device, standing in for whom), for its
+ *  details; the view asks when it draws them, the members load after the
+ *  trace. */
 export function completedByDetail(h: HistoryEntry, userName: (userId: string) => string | null, lang: string): TraceDetail | null {
-  const by = h.completed_by ? userName(h.completed_by) : null;
-  if (!by) return null;
-  const via = h.completed_via ? userName(h.completed_via) : null;
-  return { label: t("completed_by", lang), value: via ? fill(t("completed_via", lang), { person: by, device: via }) : by };
+  const value = whoCompleted({ by: h.completed_by, via: h.completed_via, stoodInFor: h.stood_in_for }, userName, lang);
+  return value ? { label: t("completed_by", lang), value } : null;
 }
 
 /** What a history entry adds that its row in the history does not show:

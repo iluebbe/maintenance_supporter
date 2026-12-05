@@ -361,6 +361,7 @@ NOTIFICATION_LANGUAGE_NAMES: Final[dict[str, str]] = {
     "tr": "Türkçe",
     "uk": "Українська",
     "zh": "简体中文",
+    "zh-hant": "繁體中文",
 }
 
 # v2.26: notification routing — id of a saved filter view; when set, only tasks
@@ -467,7 +468,7 @@ PANEL_TITLES: dict[str, str] = {
     "es": "Mantenimiento", "pt": "Manutenção", "pt-br": "Manutenção", "ru": "Обслуживание", "uk": "Обслуговування",
     "pl": "Konserwacja", "cs": "Údržba", "sv": "Underhåll", "zh": "维护", "da": "Vedligeholdelse", "fi": "Huolto",
     "nb": "Vedlikehold", "ja": "メンテナンス", "hi": "रखरखाव", "hu": "Karbantartás", "ko": "유지보수", "tr": "Bakım",
-    "sk": "Údržba",
+    "sk": "Údržba", "zh-hant": "維護",
 }  # fmt: skip
 PANEL_ICON: Final = "mdi:wrench-clock"
 PANEL_URL: Final = "/maintenance_supporter_panel"
@@ -778,6 +779,7 @@ BUDGET_CURRENCIES: dict[str, str] = {
     "NOK": "kr",
     "DKK": "kr",
     "UAH": "₴",
+    "ZAR": "R",  # #311
 }
 
 # Default currency when the user hasn't chosen one. Its symbol is derived from
@@ -831,6 +833,10 @@ EVENT_TASK_RESET: Final = f"{DOMAIN}_task_reset"
 EVENT_PART_STOCK_LOW: Final = f"{DOMAIN}_part_stock_low"
 EVENT_PART_STOCK_OUT: Final = f"{DOMAIN}_part_stock_out"
 EVENT_PART_RESTOCKED: Final = f"{DOMAIN}_part_restocked"
+# D#292: a dated batch of a part's stock reaches its date soon / is past it
+# (and was taken off the stock). Once per batch each, from the morning pass.
+EVENT_PART_EXPIRING: Final = f"{DOMAIN}_part_expiring"
+EVENT_PART_EXPIRED: Final = f"{DOMAIN}_part_expired"
 
 # --- Service Names ---
 SERVICE_COMPLETE: Final = "complete"

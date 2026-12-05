@@ -269,6 +269,7 @@ async def async_move_part(hass: HomeAssistant, source: ConfigEntry, target: Conf
         raise PartMoveError("not_loaded", "The object's data could not be loaded")
     stock = source_store.get_part_stock(part_id)
     waiting = source_store.get_part_restoring(part_id)
+    batches = source_store.get_part_batches(part_id)
 
     new_id = part_id
     while new_id in target_parts:
@@ -298,6 +299,8 @@ async def async_move_part(hass: HomeAssistant, source: ConfigEntry, target: Conf
     if stock is not None:
         target_store.set_part_stock(new_id, stock)
         target_store.set_part_restoring(new_id, waiting)
+        # D#292: its expiry dates go along.
+        target_store.set_part_batches(new_id, batches)
     target_store.set_part_order(new_id, source_store.get_part_order(part_id))
     relink_history(target_store, source.entry_id, "", moved)
     await target_store.async_save()
@@ -384,6 +387,7 @@ async def async_transfer_pools_on_removal(hass: HomeAssistant, entry: ConfigEntr
     stocks = {pid: source_store.get_part_stock(pid) for pid in pools}
     waiting = {pid: source_store.get_part_restoring(pid) for pid in pools}
     orders = {pid: source_store.get_part_order(pid) for pid in pools}
+    batches = {pid: source_store.get_part_batches(pid) for pid in pools}
 
     # Move the definitions onto the heir, keeping their ids so the links only
     # need their entry_id rewritten (ids are uuid4 — a clash is not a concern,
@@ -422,6 +426,7 @@ async def async_transfer_pools_on_removal(hass: HomeAssistant, entry: ConfigEntr
         if value is not None:
             heir_store.set_part_stock(target_id, value)
             heir_store.set_part_restoring(target_id, waiting.get(pid, 0))
+            heir_store.set_part_batches(target_id, batches.get(pid))
         # An open order goes along (#261): left behind, the heir's part
         # was not on order and its reminder was due today (audit
         # 2026-11-14, L9-2).

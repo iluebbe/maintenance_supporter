@@ -1353,7 +1353,7 @@
           "go_back": "Palaa takaisin"
         },
         "data_description": {
-          "phases_text": "Yksi askel riviä kohden syklin järjestyksessä. \"Nimi: kohta; kohta\" asettaa vaiheen tarkistuslistan. Vaihekohtaiset osat ja pakolliset kentät muokataan paneelissa ja säilyvät täällä.",
+          "phases_text": "Yksi askel riviä kohden syklin järjestyksessä (esim. Terien kääntö / Terien kääntö / Terien vaihto). \"Nimi: kohta; kohta\" asettaa vaiheen tarkistuslistan. Vaihekohtaiset osat ja pakolliset kentät muokataan paneelissa ja säilyvät täällä.",
           "go_back": "Palaa tehtävän toimintoihin tallentamatta."
         }
       },

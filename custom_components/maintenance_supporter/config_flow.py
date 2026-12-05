@@ -95,6 +95,7 @@ _TEMPLATE_STRINGS: dict[str, dict[str, str]] = {
     "tr": {"set_up": "zaten kurulu"},
     "uk": {"set_up": "уже налаштовано"},
     "zh": {"set_up": "已设置"},
+    "zh-hant": {"set_up": "已設定"},
 }
 
 

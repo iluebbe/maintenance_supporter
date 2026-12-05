@@ -9,7 +9,12 @@
  */
 
 import type { HomeAssistant } from "../types";
+import { langOf } from "../styles";
+import { offerDocumentLink } from "./document-link";
 import { downloadUrl } from "./download";
+
+/** How long a signed document path lives, in seconds. */
+const SIGNED_SECONDS = 300;
 
 /** Mint a short-lived signed path for an API route. */
 export async function signApiPath(hass: HomeAssistant, path: string, expires = 300): Promise<string> {
@@ -33,12 +38,18 @@ export async function signDocumentPath(hass: HomeAssistant, docId: string, expir
  * ABSOLUTE URL, because a fragment on a root-relative path won't resolve
  * against the popup's about:blank base. On failure the tab is closed and the
  * error re-thrown for the caller's error display.
+ *
+ * No tab at all (#299: Home Assistant's iOS and macOS apps give a page no
+ * window, a browser may block every popup): the address is offered as a link
+ * to use, for as long as its signature holds. The eye did nothing there.
  */
 export async function openSignedDocument(hass: HomeAssistant, docId: string, fragment = ""): Promise<void> {
   const win = window.open("about:blank", "_blank");
   try {
-    const path = await signDocumentPath(hass, docId);
-    if (win) win.location.href = new URL(path + fragment, window.location.origin).href;
+    const path = await signDocumentPath(hass, docId, SIGNED_SECONDS);
+    const url = new URL(path + fragment, window.location.origin).href;
+    if (win) win.location.href = url;
+    else offerDocumentLink(url, langOf(hass), (SIGNED_SECONDS - 20) * 1000);
   } catch (e) {
     if (win) win.close();
     throw e;
