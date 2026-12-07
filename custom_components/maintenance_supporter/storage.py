@@ -167,8 +167,9 @@ class MaintenanceStore:
                     "Store 'tasks' is %s, expected dict — resetting dynamic state",
                     type(tasks).__name__,
                 )
-            data["tasks"] = {}
-            return data
+            # On to the parts: a file broken in both sections left its
+            # parts unchecked (review 2026-12-06, M17).
+            tasks = {}
         clean: dict[str, Any] = {}
         for tid, state in tasks.items():
             if not isinstance(state, dict):
@@ -237,6 +238,10 @@ class MaintenanceStore:
                 for pid, state in parts.items()
                 if isinstance(state, dict)
             }
+        # The one-time repairs this object has had (see heal_done).
+        heals = data.get("heals")
+        if heals is not None:
+            data["heals"] = [name for name in heals if isinstance(name, str)] if isinstance(heals, list) else []
         return data
 
     def async_delay_save(self) -> None:
@@ -254,6 +259,18 @@ class MaintenanceStore:
     def _get_data(self) -> dict[str, Any]:
         """Return current data for save callback."""
         return self._data
+
+    def heal_done(self, name: str) -> bool:
+        """Whether the one-time repair ``name`` has run for this object. A
+        repair that cannot tell its own result from a value the user set
+        afterwards (the lead-time heal: 24 hours, the old default, is also a
+        lead somebody may want) must not run at every start."""
+        return name in (self._data.get("heals") or ())
+
+    def mark_heal_done(self, name: str) -> None:
+        heals = self._data.setdefault("heals", [])
+        if name not in heals:
+            heals.append(name)
 
     # ------------------------------------------------------------------
     # Task State Accessors

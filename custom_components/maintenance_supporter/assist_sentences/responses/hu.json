@@ -84,6 +84,7 @@
   "batteries_buy": " Venni kell: {needs}.",
   "undo_none": "Az elmúlt {minutes} percből nincs tőled mit visszavonni.",
   "undo_changed": "'{task}' azóta megváltozott, ezért nem nyúlok hozzá.",
+  "undo_not_loaded": "'{task}' most nem vonható vissza, mert az objektuma nincs betöltve.",
   "undone_completed": "Visszavonva: '{task}' – {object} már nincs elvégezve.",
   "undone_reading": "Visszavonva: a leolvasás törölve: '{task}' – {object}.",
   "undone_skipped": "Visszavonva: '{task}' – {object} már nincs kihagyva.",

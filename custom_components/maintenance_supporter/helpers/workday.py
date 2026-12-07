@@ -89,8 +89,6 @@ def build_provider_from_workday_options(
         raw_workdays = _DEFAULT_WORKDAYS
     workday_names = set(raw_workdays)
     workdays = {i for i, key in enumerate(_WEEKDAY_KEYS) if key in workday_names}
-    if not workdays:
-        return None  # a config with no working days can't drive roll-back
 
     # Only a MISSING key means Workday's default; an explicit empty list is
     # the user's "exclude nothing" (holidays count as working days) — the
@@ -99,6 +97,11 @@ def build_provider_from_workday_options(
     raw_excludes = options.get("excludes")
     excludes = set(("sat", "sun", "holiday") if raw_excludes is None else raw_excludes)
     holidays_excluded = "holiday" in excludes
+    # A weekday under "excludes" is no working day, whatever "workdays"
+    # says: Workday itself decides so (review 2026-12-06, L6).
+    workdays -= {i for i, key in enumerate(_WEEKDAY_KEYS) if key in excludes}
+    if not workdays:
+        return None  # a config with no working days can't drive roll-back
 
     calendar: Any = None
     country = options.get("country")
@@ -162,6 +165,8 @@ async def async_setup_business_days(hass: HomeAssistant) -> None:
     which HA flags as a blocking call when done on the event loop (issue #87).
     """
     for entry in hass.config_entries.async_entries(WORKDAY_DOMAIN):
+        if entry.disabled_by is not None:
+            continue  # switched off by the user: not the calendar to follow
         options: dict[str, Any] = {**entry.data, **entry.options}
         fn = await hass.async_add_executor_job(
             build_provider_from_workday_options, options

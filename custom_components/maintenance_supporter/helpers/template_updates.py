@@ -49,7 +49,7 @@ from ..templates_i18n import _T, localize_template_text
 from .home_profile import async_climate, async_home_place
 from .i18n import normalize_language
 from .schedule import Schedule, normalize_task_storage
-from .task_origin import ORIGIN_KEY, task_origin
+from .task_origin import ORIGIN_KEY, is_guest, task_origin
 from .template_fingerprint import FIELDS, MANAGED_SCHEDULE_KEYS, fingerprint, fingerprints, task_values
 from .template_usage import OBJECT_TEMPLATE_ID
 
@@ -261,13 +261,33 @@ def task_changes(task_id: str, task: Mapping[str, Any], home: Home, fallback_lan
 
 def object_template(data: Mapping[str, Any]) -> str | None:
     """The template an object was made from: stored, else the one its
-    template tasks come from."""
+    template tasks come from. A task moved in from another object says
+    nothing about this one: one *Clean Range Hood Filter* moved to a
+    hand-made object had the review offer the whole kitchen there (bug
+    review 2026-12-05, D10-7)."""
     obj = data.get(CONF_OBJECT) or {}
     stored = obj.get(OBJECT_TEMPLATE_ID) if isinstance(obj, Mapping) else None
     if isinstance(stored, str) and get_template_by_id(stored) is not None:
         return stored
     for task in (data.get(CONF_TASKS) or {}).values():
-        found = template_task(task_origin(task)) if isinstance(task, Mapping) else None
+        if not isinstance(task, Mapping) or is_guest(task):
+            continue
+        found = template_task(task_origin(task))
+        if found is not None:
+            return found[0]
+    return None
+
+
+def review_template(data: Mapping[str, Any]) -> str | None:
+    """The template the review names for an object: its own, else the one
+    a task moved in from another object comes from. The guest's own fields
+    are still reviewed there; :func:`new_tasks` asks :func:`object_template`
+    alone, so nothing of the guest's template is offered as a new task."""
+    own = object_template(data)
+    if own is not None:
+        return own
+    for task in (data.get(CONF_TASKS) or {}).values():
+        found = template_task(task_origin(task)) if isinstance(task, Mapping) and is_guest(task) else None
         if found is not None:
             return found[0]
     return None
@@ -290,7 +310,8 @@ def made_on(data: Mapping[str, Any], template_id: str) -> str | None:
     if isinstance(carried, str) and carried:
         days.append(carried[:10])
     for task in (data.get(CONF_TASKS) or {}).values():
-        if not isinstance(task, Mapping):
+        # A guest was made when its first object was, not this one.
+        if not isinstance(task, Mapping) or is_guest(task):
             continue
         origin = task_origin(task) or {}
         created = task.get("created_at")

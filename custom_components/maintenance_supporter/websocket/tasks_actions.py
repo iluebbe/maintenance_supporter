@@ -34,7 +34,7 @@ from ..helpers.completion_requirements import own_photo_doc_ids, quick_complete_
 from ..helpers.dates import is_past_dated
 from ..helpers.global_options import global_option
 from ..helpers.object_ready import async_wait_object_ready
-from ..helpers.parts import MAX_PART_STOCK, sanitize_consumes_parts
+from ..helpers.parts import MAX_PART_STOCK, sanitize_consumes_parts, valid_expiry
 from ..helpers.phases import effective_field
 from ..helpers.reading_slots import resolve_reading_values
 from ..helpers.shared_parts import foreign_part_resolver
@@ -143,13 +143,6 @@ async def ws_complete_task(
         connection.send_error(msg["id"], "invalid_input", "done_by is nobody this task is shared with")
         return
 
-    # D#292: the date on the package of what a buy task brought in.
-    restock_expires = None
-    if msg.get("restock_expires"):
-        restock_expires = _parse_iso_date(connection, msg["id"], msg["restock_expires"], field="restock_expires")
-        if restock_expires is None:
-            return
-
     # #133: an optional backdated completion moment. Parsed here (the schema
     # can only cheaply cap the length); range/future validation lives in the
     # coordinator choke point shared with the HA service.
@@ -162,6 +155,19 @@ async def ws_complete_task(
                 "invalid_format",
                 f"completed_at is not a valid ISO datetime: {msg['completed_at']!r}",
             )
+            return
+
+    # D#292: the date on the package of what a buy task brought in. As for
+    # Bought, not one before the day it was bought: the morning pass would
+    # take the purchase off the stock again (bug review 2026-12-05, P10-2).
+    restock_expires = None
+    if msg.get("restock_expires"):
+        restock_expires = _parse_iso_date(connection, msg["id"], msg["restock_expires"], field="restock_expires")
+        if restock_expires is None:
+            return
+        bought_on = (dt_util.as_local(completed_at) if completed_at else dt_util.now()).date()
+        if not valid_expiry(restock_expires, bought_on):
+            connection.send_error(msg["id"], "invalid_date", "restock_expires must not be before the day it was bought")
             return
 
     # The earliest-completion window guards against doing the work too early
@@ -223,6 +229,8 @@ async def ws_complete_task(
             reading_values=reading_values,
             restock_quantity=msg.get("restock_quantity"),
             restock_expires=restock_expires,
+            # null = the dialog's date field was emptied: no date at all.
+            restock_undated="restock_expires" in msg and msg["restock_expires"] is None,
             used_parts=used_parts,
             completed_at=completed_at,
             # The account: taken from the authenticated connection, never
@@ -368,6 +376,10 @@ async def ws_undo_completion(
     was another task, the ten minutes are over, or the task changed since.
     What already happened outside stays: events, notifications, and a
     completion action — the answer says when the task has one."""
+    # The object may be reloading (the completion's own buy reminder, an
+    # edit): without its coordinator the task was not put back, the stock
+    # was, and the answer said success (review 2026-12-06, H6).
+    await async_wait_object_ready(hass, msg["entry_id"])
     who = voice_undo.user_actor(connection.user.id if connection.user else None)
     record = voice_undo.peek_as(hass, who)
     if (
@@ -377,6 +389,12 @@ async def ws_undo_completion(
         or record.before.task_id != msg["task_id"]
     ):
         connection.send_error(msg["id"], "nothing_to_undo", "Nothing to undo for this task")
+        return
+    if voice_undo.task_out_of_reach(hass, record):
+        # Still not loaded after the wait, or disabled: the stock would go
+        # back without the completion. Refused, and the record is kept for
+        # another try inside its ten minutes (review 2026-12-06, H6).
+        connection.send_error(msg["id"], "not_loaded", "Object not loaded")
         return
     voice_undo.pop_as(hass, who)
     if not voice_undo.unchanged_since(hass, record):

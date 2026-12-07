@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 from collections.abc import Mapping
 from typing import Any
@@ -232,6 +233,12 @@ def cap_task_fields(task_data: dict[str, Any], *, keep_action_owner: bool = Fals
     if "priority" in task_data and task_data["priority"] not in TASK_PRIORITIES:
         task_data.pop("priority")
 
+    # A yes/no is no number of days, though Python counts it as one: true
+    # was kept and read as 1 (review 2026-12-06, L4).
+    for days_key in ("interval_days", "warning_days"):
+        if isinstance(task_data.get(days_key), bool):
+            task_data.pop(days_key)
+
     iv = task_data.get("interval_days")
     if isinstance(iv, int):
         if iv < 1:
@@ -430,7 +437,9 @@ def sanitize_complete_when(value: object) -> CompleteWhen | None:
     if value.get("any_time") is True:
         rule["any_time"] = True
     minutes = value.get("for_minutes")
-    if isinstance(minutes, (int, float)) and not isinstance(minutes, bool) and minutes >= 1:
+    # An imported file can say infinity, which no int can hold (review
+    # 2026-12-06, M20).
+    if isinstance(minutes, (int, float)) and not isinstance(minutes, bool) and math.isfinite(minutes) and minutes >= 1:
         rule["for_minutes"] = min(int(minutes), COMPLETE_WHEN_FOR_MINUTES_RANGE[1])
     return rule
 
@@ -476,7 +485,12 @@ def seed_rotation_assignee(task_data: dict[str, Any]) -> None:
     if not pool or not task_data.get("rotation_strategy"):
         return
     if task_data.get("rotation_strategy") == BY_WEEKDAY:
-        return  # D#284: the due date's weekday decides (helpers/rotation_turns)
+        # D#284: the due date's weekday decides (helpers/rotation_turns), on
+        # every read. A stored person is nobody's word here and went stale:
+        # on a day nobody has, the reminder and the to-do row went to that
+        # one person (bug review 2026-12-05, R10-1).
+        task_data.pop("responsible_user_id", None)
+        return
     current = task_data.get("responsible_user_id")
     # A pool of one is an inert rotation — never seed a MISSING assignee for
     # it. But a STALE one must still be corrected: the old blanket
@@ -695,7 +709,7 @@ def cap_quick_complete_defaults_field(task_data: dict[str, Any]) -> None:
         cleaned["cost"] = float(cost)
 
     duration = defaults.get("duration")
-    if isinstance(duration, int) and 0 <= duration <= MAX_DURATION_MINUTES:
+    if isinstance(duration, int) and not isinstance(duration, bool) and 0 <= duration <= MAX_DURATION_MINUTES:
         cleaned["duration"] = duration
 
     feedback = defaults.get("feedback")

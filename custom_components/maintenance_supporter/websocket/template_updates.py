@@ -41,6 +41,7 @@ from ..helpers.template_updates import (
     built_task,
     new_tasks,
     object_template,
+    review_template,
     task_changes,
     task_language,
     template_task,
@@ -96,7 +97,7 @@ async def ws_template_updates(
         return
     ui_lang = request_language(hass, msg.get("language"))
     data = entry.data
-    template_id = object_template(data)
+    template_id = review_template(data)
     template = get_template_by_id(template_id) if template_id else None
     if template is None:
         connection.send_result(msg["id"], {"template_id": None, "template_name": None, "changes": [], "new_tasks": []})

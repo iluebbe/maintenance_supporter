@@ -8,10 +8,38 @@ import { expect, fixture, html } from "@open-wc/testing";
 import "../components/ms-date-field.js";
 import type { MsDateField } from "../components/ms-date-field";
 import { detectDateOrder, parseTypedDate } from "../helpers/date-parse.js";
-import { setProfilePrefs } from "../styles.js";
+import { formatDate, setProfilePrefs } from "../styles.js";
 
 describe("parseTypedDate (#23)", () => {
   afterEach(() => setProfilePrefs({ date_format: "language" }));
+
+  it("reads back what the formatter writes, in every language and every order", () => {
+    // Bug review 2026-12-05, U10-3: the compact field shows the profile's
+    // format; changing one digit of it was refused in seven languages.
+    const langs = ["cs", "da", "de", "en", "es", "fi", "fr", "hi", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "pt-br", "ru", "sk", "sv", "tr", "uk", "zh", "zh-hant"];
+    const refused: string[] = [];
+    for (const format of ["language", "DMY", "MDY", "YMD"]) {
+      setProfilePrefs({ date_format: format });
+      for (const lang of langs) {
+        for (const day of ["2027-03-15", "2027-11-05", "2028-02-29"]) {
+          const shown = formatDate(day, lang);
+          if (parseTypedDate(shown, lang) !== day) refused.push(`${format} ${lang}: ${shown}`);
+        }
+      }
+    }
+    expect(refused).to.deep.equal([]);
+  });
+
+  it("blanks, a closing dot, the year first, full-width digits", () => {
+    expect(parseTypedDate("15. 03. 2027", "sk")).to.equal("2027-03-15");
+    expect(parseTypedDate("2027. 03. 15.", "hu")).to.equal("2027-03-15");
+    expect(parseTypedDate("2027/03/15", "ja")).to.equal("2027-03-15");
+    expect(parseTypedDate("2027.3.15")).to.equal("2027-03-15");
+    expect(parseTypedDate("２０２７／０３／１５", "ja")).to.equal("2027-03-15");
+    expect(parseTypedDate("15.03.2027 г.", "ru")).to.equal("2027-03-15");
+    expect(parseTypedDate("2027/13/15", "ja"), "no thirteenth month").to.equal(null);
+    expect(parseTypedDate("15. 03.", "sk")).to.equal(null);
+  });
 
   it("ISO, bare year and month/year", () => {
     expect(parseTypedDate("1978-03-15")).to.equal("1978-03-15");

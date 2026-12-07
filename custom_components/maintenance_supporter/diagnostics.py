@@ -38,6 +38,15 @@ TO_REDACT = {
     "responsible_user_id",
     # HA user UUIDs — redact for parity with responsible_user_id (were leaking).
     "assignee_pool",
+    # Whose weekday is whose, and whose to-do list is whose: user ids again
+    # (review 2026-12-06, M4).
+    "weekday_assignees",
+    "todo_person_lists",
+    # Free text and templates the user wrote; an extra-data template or a
+    # shop's search address can carry a token.
+    "notify_extra_data",
+    "notification_texts",
+    "part_search_url_template",
     "admin_panel_user_ids",
     "shared_device_user_ids",
     "serial_number",

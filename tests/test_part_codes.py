@@ -86,6 +86,47 @@ def test_one_product_is_one_key_in_any_length() -> None:
     assert gtin_key(EAN) != gtin_key(UPC)
 
 
+# ─── digits that are not ASCII (bug review 2026-12-05, U10-9) ───────────────
+
+
+def _full_width(code: str) -> str:
+    """The digits as an input method in full-width mode types them."""
+    return code.translate({ord(str(d)): 0xFF10 + d for d in range(10)})
+
+
+def test_full_width_digits_are_stored_as_the_digits_a_scanner_sends() -> None:
+    """They were stored as typed: a scan of that very product, which sends
+    ASCII digits, never found the part that showed the number."""
+    typed = _full_width(EAN)
+    assert typed != EAN and typed.isdecimal() and not typed.isascii()
+    assert validate_gtin(typed) == EAN
+    spaced = f" {typed[:1]} {typed[1:7]}-{typed[7:]} "
+    assert validate_gtin(spaced) == EAN, "with the spaces and the dash under the bars"
+    part = normalize_part({"name": "Pods", "gtin": typed, "alt_gtins": [_full_width(UPC), EAN, _full_width(UPC_AS_EAN)]})
+    assert (part["gtin"], part["alt_gtins"]) == (EAN, [UPC]), "and the same product is kept once, however it was typed"
+    # a wrong check digit is wrong in any width
+    with pytest.raises(PartValidationError, match="check digit"):
+        validate_gtin(_full_width("4006381333932"))
+
+
+@pytest.mark.parametrize("raw", ["400638133393¹", "⁴006381333931", "①②③④⑤⑥⑦⑧"])
+def test_a_superscript_is_no_digit(raw: str) -> None:
+    """isdigit() is True for them and int() refuses them: a plain ValueError
+    left the command without an answer the form can show."""
+    assert raw.isdigit()
+    with pytest.raises(PartValidationError, match="8, 12, 13 or 14 digits"):
+        validate_gtin(raw)
+    with pytest.raises(PartValidationError):
+        normalize_part({"name": "Pods", "alt_gtins": [raw]})
+
+
+def test_a_code_stored_before_is_compared_by_its_ascii_digits() -> None:
+    """No migration: a part saved with full-width digits answers to the
+    scan as it is, and is stored in ASCII with its next save."""
+    stored = {"name": "Pods", "gtin": _full_width(EAN), "alt_gtins": [_full_width(UPC), UPC_AS_EAN]}
+    assert part_codes(stored) == [gtin_key(EAN), gtin_key(UPC)]
+
+
 # ─── the stored part ───────────────────────────────────────────────────────
 
 
@@ -197,6 +238,19 @@ async def test_a_wrong_barcode_changes_nothing(hass: HomeAssistant) -> None:
     await setup_integration(hass, g, entry)
     assert_ws_error(await _update(hass, entry, alt_gtins=[UPC, "4006381333932"]), "invalid_input")
     assert _stored(hass, entry)["alt_gtins"] == [UPC]
+
+
+async def test_the_form_stores_full_width_digits_as_ascii(hass: HomeAssistant) -> None:
+    """Bug review 2026-12-05, U10-9: what the part form sends goes through
+    the same rule."""
+    g = make_global_entry(hass)
+    entry = _dishwasher(hass)
+    await setup_integration(hass, g, entry)
+    assert_ws_success(await _update(hass, entry, gtin=_full_width(EAN), alt_gtins=[_full_width(UPC)]))
+    assert (_stored(hass, entry)["gtin"], _stored(hass, entry)["alt_gtins"]) == (EAN, [UPC])
+    # a superscript is refused like any other wrong barcode
+    assert_ws_error(await _update(hass, entry, gtin="400638133393¹"), "invalid_input")
+    assert _stored(hass, entry)["gtin"] == EAN
 
 
 async def test_a_new_part_comes_with_its_barcodes(hass: HomeAssistant) -> None:

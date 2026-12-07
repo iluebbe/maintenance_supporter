@@ -328,6 +328,13 @@ export function taskTypeLabel(type: string | null | undefined, lang?: string): s
  *  profile formats (DMY/MDY/YMD/system) never reach this path. */
 const RESOLVED_LOCALES = new Map<string, string>();
 
+/** The script a language key stands for. The server country regionalizes a
+ *  language, it never changes its script: Traditional Chinese on a server in
+ *  Germany was formatted as zh-DE, which Intl reads as Simplified (the short
+ *  weekday read 周五 beside Traditional texts), and Simplified on a server in
+ *  Taiwan as zh-TW, which is Traditional (bug review 2026-12-05, D10-10). */
+const LANG_SCRIPTS: Readonly<Record<string, string>> = { zh: "Hans", "zh-hant": "Hant" };
+
 function resolveLocale(lang?: string): string {
   const country = DT_PREFS.country;
   const key = `${lang ?? ""}|${country ?? ""}`;
@@ -335,7 +342,9 @@ function resolveLocale(lang?: string): string {
   if (known !== undefined) return known;
   let locale = langToLocale(lang);
   if (country && /^[A-Za-z]{2}$/.test(country)) {
-    const candidate = `${normLang(lang).split("-")[0]}-${country.toUpperCase()}`;
+    const table = normLang(lang);
+    const script = LANG_SCRIPTS[table];
+    const candidate = `${table.split("-")[0]}${script ? `-${script}` : ""}-${country.toUpperCase()}`;
     try {
       dateFormat(candidate, {});
       locale = candidate;
@@ -524,6 +533,18 @@ export function formatDayShort(iso: string, lang?: string): string {
   if (!day) return formatDate(iso, lang);
   const d = new Date(Date.UTC(+day[1], +day[2] - 1, +day[3]));
   return dateFormat(resolveLocale(lang), { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }).format(d);
+}
+
+/** Short day+month of a date-only value ("Jul 3" / "3. Juli"): the shape of
+ *  formatDateShort for a day that is no instant, so it keeps its day
+ *  whatever the zones say. The ticks under bars that stand for HA days read
+ *  the day before in a browser west of Home Assistant (bug review
+ *  2026-12-05, F10-4). */
+export function formatDayMonthShort(iso: string, lang?: string): string {
+  const day = DATE_ONLY.exec(iso);
+  if (!day) return formatDate(iso, lang);
+  const d = new Date(Date.UTC(+day[1], +day[2] - 1, +day[3]));
+  return dateFormat(resolveLocale(lang), { month: "short", day: "numeric", timeZone: "UTC" }).format(d);
 }
 
 /** Short day+month of an instant ("Jul 3" / "3. Juli") in the profile's

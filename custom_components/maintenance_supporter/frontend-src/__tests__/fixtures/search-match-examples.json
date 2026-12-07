@@ -1,14 +1,52 @@
 {
   "_comment": "Shared examples for the tolerant matcher (#171): __tests__/search-match.test.ts AND tests/test_search_match.py run every case here, so the panel's local groups and the server's document/history groups agree on what matches. Scores are named (EXACT/PREFIX/SUBSTRING/FUZZY/NONE) — each side maps them to its constants.",
-  "fold_length_preserving": ["Kühlschrank", "Straße", "Ærø", "ÉCOLE", "naïve café", "Łódź"],
-  "fold": [["Kühlschrank", "kuhlschrank"], ["Straße", "strase"], ["ÉCOLE", "ecole"], ["Łódź", "lodz"]],
-  "words": [["Fehler-Code E-24, Zulauf!", ["fehler", "code", "e", "24", "zulauf"]]],
-  "compact": [["E-24 / WM14T5", "e24wm14t5"]],
+  "fold_length_preserving": ["Kühlschrank", "Straße", "Ærø", "ÉCOLE", "naïve café", "Łódź", "Ёлка", "फ़िल्टर", "\u0130stanbul \u0130ZM\u0130R", "Αλλαγή φίλτρου"],
+  "fold": [["Kühlschrank", "kuhlschrank"], ["Straße", "strase"], ["ÉCOLE", "ecole"], ["Łódź", "lodz"], ["Ёлка, ёж", "елка, еж"], ["\u0130stanbul", "istanbul"], ["Αλλαγή φίλτρου", "αλλαγη φιλτρου"], ["й", "й"]],
+  "_comment_scripts": "Review 2026-12-06, H1: a word is a run of letters and digits of any script. The Latin cases beside the others pin that nothing changed for them (accents, digits, part numbers with a hyphen or an underscore, a trademark sign). Second round: a combining mark continues a word and never starts one, so a word of a script that writes vowels and other signs as marks stays whole (Hindi, Thai, pointed Arabic and Hebrew). The text is composed (NFC) first, so a letter in pieces is the same letter (written here as escapes: u + \\u0308, kana + \\u3099, Hangul jamo), a mark left over after a Latin, Greek or Cyrillic letter or a digit is dropped like an accent (a Russian stress mark), and the Cyrillic io counts as ie.",
+  "words": [
+    ["Fehler-Code E-24, Zulauf!", ["fehler", "code", "e", "24", "zulauf"]],
+    ["Café-Müller filter_set_2 WM14T5", ["cafe", "muller", "filter", "set", "2", "wm14t5"]],
+    ["Brita™ MAXTRA №5", ["brita", "maxtra", "5"]],
+    ["Замена фильтра, 2 шт.", ["замена", "фильтра", "2", "шт"]],
+    ["更換濾網 (E24)", ["更換濾網", "e24"]],
+    ["フィルター交換", ["フィルター交換"]],
+    ["필터 교체", ["필터", "교체"]],
+    ["फ़िल्टर बदलें", ["फ़िल्टर", "बदलें"]],
+    ["\u095e\u093f\u0932\u094d\u091f\u0930", ["फ़िल्टर"]],
+    ["เปลี่ยนไส้กรอง", ["เปลี่ยนไส้กรอง"]],
+    ["تَغْيِير الفِلْتَر", ["تَغْيِير", "الفِلْتَر"]],
+    ["מַסְנֵן", ["מַסְנֵן"]],
+    ["Ku\u0308hlschrank, cafe\u0301", ["kuhlschrank", "cafe"]],
+    ["\u30db\u309a\u30f3\u30d5\u309a \u304b\u3099\u304d", ["ポンプ", "がき"]],
+    ["\u1111\u1175\u11af\u1110\u1165 교체", ["필터", "교체"]],
+    ["Ёлка, ёж, е\u0308ж", ["елка", "еж", "еж"]],
+    ["за\u0301мок", ["замок"]],
+    ["\u0130stanbul", ["istanbul"]],
+    ["\u0301abc 1\ufe0f\u20e3 x\u0301y", ["abc", "1", "xy"]]
+  ],
+  "compact": [
+    ["E-24 / WM14T5", "e24wm14t5"],
+    ["Brita™ WM14-T5_b", "britawm14t5b"],
+    ["更換 濾網 / E-24", "更換濾網e24"],
+    ["Фильтр-2", "фильтр2"],
+    ["फ़िल्टर-2", "फ़िल्टर2"],
+    ["Ku\u0308hl-Schrank", "kuhlschrank"]
+  ],
   "query_tokens": [
     ["Spuel-Maschine", [["spuel", "spul"], ["maschine"]]],
     ["Strasse", [["strasse", "strase"]]],
     ["Bauer", [["bauer", "baur"]]],
-    ["  ", []]
+    ["  ", []],
+    ["WM14-T5 café", [["wm14"], ["t5"], ["cafe"]]],
+    ["Müller_2", [["muller"], ["2"]]],
+    ["Фильтр", [["фильтр"]]],
+    ["濾網", [["濾網"]]],
+    ["E24 濾網", [["e24"], ["濾網"]]],
+    ["फ़िल्टर", [["फ़िल्टर"]]],
+    ["ไส้กรอง", [["ไส้กรอง"]]],
+    ["Ёж", [["еж"]]],
+    ["Stra\u0308sschen", [["strasschen", "straschen"]]],
+    ["™ / !", []]
   ],
   "within_one_edit": [
     ["abc", "abc", true],
@@ -26,12 +64,38 @@
     [["reinigne"], "reinigen", "FUZZY"],
     [["reinigugn"], "reinigungsmittel", "FUZZY"],
     [["er"], "filter", "NONE"],
-    [["filt"], "fitler", "NONE"]
+    [["filt"], "fitler", "NONE"],
+    [["фильтр"], "фильтр", "EXACT"],
+    [["фильтр"], "фильтра", "PREFIX"],
+    [["ильт"], "фильтр", "SUBSTRING"],
+    [["фильтер"], "фильтр", "FUZZY"],
+    [["ьт"], "фильтр", "NONE"],
+    [["更換"], "更換濾網", "PREFIX"],
+    [["濾網"], "更換濾網", "SUBSTRING"],
+    [["網"], "更換濾網", "SUBSTRING"],
+    [["交換"], "フィルター交換", "SUBSTRING"],
+    [["필터"], "정수필터", "SUBSTRING"],
+    [["濾網"], "更換濾芯", "NONE"],
+    [["फ़िल्टर"], "फ़िल्टर", "EXACT"],
+    [["फ़िल"], "फ़िल्टर", "PREFIX"],
+    [["ल्टर"], "फ़िल्टर", "SUBSTRING"],
+    [["टर"], "फ़िल्टर", "NONE"],
+    [["ไส้กรอง"], "เปลี่ยนไส้กรอง", "SUBSTRING"]
   ],
   "field_score": [
     [["kuhl"], "Kühlschrank", "PREFIX"],
     [["spul"], "Spülmaschine", "PREFIX"],
-    [["e24"], "Fehlercode E-24", "SUBSTRING"]
+    [["e24"], "Fehlercode E-24", "SUBSTRING"],
+    [["e24"], "Fehlercode E24, Zulauf", "EXACT"],
+    [["фильтр"], "Замена: Фильтр.", "EXACT"],
+    [["濾網"], "洗碗機 更換濾網", "SUBSTRING"],
+    [["換濾"], "更換 濾網", "SUBSTRING"],
+    [["24"], "Fehlercode E-2-4", "NONE"],
+    [["kuhlschrank"], "Ku\u0308hlschrank", "EXACT"],
+    [["еж"], "Ёж", "EXACT"],
+    [["फ़िल्टर"], "बदलें: फ़िल्टर.", "EXACT"],
+    [["टर"], "फ़िल्टर बदलें", "NONE"],
+    [["ポンプ"], "\u30db\u309a\u30f3\u30d5\u309a交換", "PREFIX"]
   ],
   "score_fields": {
     "fields": [["Filter reinigen", 3], ["Spülmaschine", 2]],
@@ -43,5 +107,67 @@
       "in_name": [["Filter", 3], ["", 1]],
       "in_notes": [["Pumpe", 3], ["Filter wechseln", 1]]
     }
-  }
+  },
+  "score_fields_scripts": [
+    {
+      "fields": [["Замена фильтра", 3], ["Посудомоечная машина", 2]],
+      "hits": ["Фильтр", "ФИЛЬТРА", "фильтр посуд", "машина замена"],
+      "misses": ["фильтр холодильник", "насос"]
+    },
+    {
+      "fields": [["更換濾網", 3], ["洗碗機 E-24", 2]],
+      "hits": ["濾網", "E24 濾網", "洗碗 濾網", "網"],
+      "misses": ["濾網 冰箱", "E25 濾網", "濾芯"]
+    },
+    {
+      "fields": [["フィルター交換", 3], ["食洗機", 2]],
+      "hits": ["フィルター", "交換", "食洗 交換"],
+      "misses": ["ポンプ"]
+    },
+    {
+      "fields": [["필터 교체", 3], ["식기세척기", 2]],
+      "hits": ["필터", "세척기 교체"],
+      "misses": ["펌프"]
+    },
+    {
+      "fields": [["फ़िल्टर बदलें", 3]],
+      "hits": ["फ़िल्टर", "बदलें फ़िल्टर", "फ़िल", "\u095e\u093f\u0932\u094d\u091f\u0930"],
+      "misses": ["पंप", "टर"]
+    },
+    {
+      "fields": [["เปลี่ยนไส้กรอง", 3], ["เครื่องล้างจาน", 2]],
+      "hits": ["ไส้กรอง", "เปลี่ยน", "ล้างจาน ไส้กรอง"],
+      "misses": ["ปั๊ม"]
+    },
+    {
+      "fields": [["تَغْيِير الفِلْتَر", 3]],
+      "hits": ["الفِلْتَر", "الفِلْتَر تَغْيِير"],
+      "misses": ["مضخة"]
+    },
+    {
+      "fields": [["\u30db\u309a\u30f3\u30d5\u309a交換", 3], ["バルブ", 2], ["\u1111\u1175\u11af\u1110\u1165 교체", 1]],
+      "hits": ["ポンプ", "ポンプ交換", "\u30cf\u3099\u30eb\u30d5\u3099", "필터"],
+      "misses": ["フィルター", "펌프"]
+    },
+    {
+      "fields": [["Ёмкость для воды", 3], ["Теплый пол", 2]],
+      "hits": ["емкость", "ЁМКОСТЬ", "е\u0308мкость", "тёплый", "пол ёмк"],
+      "misses": ["елка"]
+    },
+    {
+      "fields": [["Ku\u0308hlschrank", 3], ["Café crème", 2]],
+      "hits": ["Kühlschrank", "kuhlschrank", "kuehlschrank", "kühlschrnak", "cafe\u0301 cre\u0300me"],
+      "misses": ["gefrierschrank"]
+    },
+    {
+      "fields": [["Αλλαγή φίλτρου", 3], ["\u0130stanbul servis", 2]],
+      "hits": ["φιλτρου", "αλλαγη φιλτρ", "ΦΊΛΤΡΟΥ", "istanbul", "\u0130STANBUL αλλαγή"],
+      "misses": ["αντλία", "ankara"]
+    },
+    {
+      "fields": [["Café-Filter WM14-T5", 3], ["Brita™ MAXTRA", 2]],
+      "hits": ["cafe", "wm14t5", "wm14 t5", "brita maxtra", "britta"],
+      "misses": ["wm15", "cafe 濾網"]
+    }
+  ]
 }

@@ -577,7 +577,9 @@ def parse_lead_days(raw: Any) -> list[int] | None:
         piece = piece.strip()
         if not piece:
             continue
-        if not piece.isdigit() or int(piece) > 365:
+        # isdigit alone also takes "²", which int() refuses (review
+        # 2026-12-06, L5).
+        if not (piece.isascii() and piece.isdigit()) or int(piece) > 365:
             return None
         leads.append(int(piece))
     return leads[: MAX_REMINDER_LEADS * 2]

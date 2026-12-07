@@ -5,12 +5,12 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
-from ...const import TriggerType
+from ...const import CONF_TRIGGER_IDLE_MODE, IDLE_MODES, IDLE_NO_CHANGE, TriggerType
 from .base_trigger import BaseTrigger
 from .compound import CompoundTrigger
 from .counter import CounterTrigger
 from .due_date import DueDateTrigger
-from .idle import IDLE_SINCE_KEY, IdleTrigger
+from .idle import IDLE_LAST_VALUE_KEY, IDLE_SINCE_KEY, IdleTrigger
 from .runtime import RuntimeTrigger
 from .state_change import StateChangeTrigger
 from .threshold import ThresholdTrigger
@@ -72,6 +72,12 @@ def primary_entity_id(trigger_config: Any) -> str | None:
     return next((eid for eid in normalize_entity_ids(trigger_config) if isinstance(eid, str) and eid), None)
 
 
+def _idle_mode(trigger_config: Mapping[str, Any]) -> str:
+    """The kind of an idle rule as the trigger reads it (none = no change)."""
+    mode = trigger_config.get(CONF_TRIGGER_IDLE_MODE)
+    return str(mode) if mode in IDLE_MODES else IDLE_NO_CHANGE
+
+
 def trigger_runtime_stale(old: Any, new: Any) -> bool:
     """Whether a trigger edit invalidates the task's persisted trigger
     runtime (counter baselines, runtime hours, change counts): another type,
@@ -90,6 +96,12 @@ def trigger_runtime_stale(old: Any, new: Any) -> bool:
     if old_tc.get("type") != new_tc.get("type"):
         return True
     if new_tc.get("type") != TriggerType.COMPOUND and normalize_entity_ids(old_tc) != normalize_entity_ids(new_tc):
+        return True
+    # D#275: the two kinds of the idle rule start their count at different
+    # moments (the last change, the start of an outage). Kept across a switch
+    # of the kind, the other kind's start made the rule fire at a later
+    # restart (bug review 2026-12-05, N10-4).
+    if new_tc.get("type") == TriggerType.IDLE and _idle_mode(old_tc) != _idle_mode(new_tc):
         return True
     return bool(old_tc.get("trigger_baseline_value") != new_tc.get("trigger_baseline_value"))
 
@@ -168,6 +180,9 @@ def _inject_per_entity_state(config: dict[str, Any], entity_state: dict[str, Any
         # D#275: when the quiet began, across restarts.
         if entity_state.get(IDLE_SINCE_KEY):
             config["trigger_idle_since"] = entity_state[IDLE_SINCE_KEY]
+        # The value that quiet is counted on (review 2026-12-06, M9.3).
+        if isinstance(entity_state.get(IDLE_LAST_VALUE_KEY), str):
+            config["trigger_idle_last_value"] = entity_state[IDLE_LAST_VALUE_KEY]
 
 
 def create_trigger(

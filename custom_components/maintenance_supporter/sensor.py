@@ -307,6 +307,8 @@ class MaintenanceSensor(MaintenanceEntity, SensorEntity):
                 attrs["trigger_runtime_hours"] = trigger_config.get("trigger_runtime_hours")
             elif ttype == "due_date":
                 attrs["trigger_days_before"] = trigger_config.get("trigger_days_before", 0)
+            elif ttype == "idle":
+                attrs["trigger_idle_days"] = trigger_config.get("trigger_idle_days")
             elif ttype == "compound":
                 attrs["compound_logic"] = trigger_config.get("compound_logic") or "AND"
                 conditions = trigger_config.get("conditions", [])

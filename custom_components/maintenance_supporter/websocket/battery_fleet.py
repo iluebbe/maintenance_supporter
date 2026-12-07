@@ -19,6 +19,7 @@ from ..helpers.aggregate import get_store
 from ..helpers.battery_fleet import (
     async_compute_overview,
     async_level_history,
+    excluded_battery_name,
     fleet_ask_cells,
     fleet_due_without_sensor,
     fleet_excluded_entities,
@@ -125,15 +126,9 @@ async def ws_battery_fleet_overview(hass: HomeAssistant, connection: websocket_a
             "ask_cells": fleet_ask_cells(hass),
             # Manually excluded batteries (issue #107) — names enriched where
             # the entity still exists, so the restore list stays readable.
+            # Under the name the roster showed it by (D10-11).
             "excluded": [
-                {
-                    "entity_id": eid,
-                    "device_name": (
-                        (st := hass.states.get(eid)) is not None
-                        and (st.attributes.get("device_name") or st.attributes.get("friendly_name"))
-                    )
-                    or eid,
-                }
+                {"entity_id": eid, "device_name": excluded_battery_name(hass, eid)}
                 for eid in sorted(fleet_excluded_entities(hass))
             ],
         },

@@ -127,8 +127,10 @@ def test_archived_and_paused_precedence() -> None:
     paused = _payload(MaintenanceTask.from_dict(build_task_data(interval_days=30, last_performed=_days_ago(90))))
     paused["_paused"] = True
     assert compute_live_status(as_result(paused)) == MaintenanceStatus.PAUSED
-    # Disabled wins over archived — the coordinator's short-circuit order.
-    assert compute_status(archived=True, enabled=False, days_until_due=-5, trigger_active=True, all_mode=False, warning_days=7, past_schedule_time=False) == MaintenanceStatus.OK
+    # Archived wins over disabled, and disabled over paused: the
+    # coordinator's short-circuit order (review 2026-12-06, M14).
+    assert compute_status(archived=True, enabled=False, days_until_due=-5, trigger_active=True, all_mode=False, warning_days=7, past_schedule_time=False) == MaintenanceStatus.ARCHIVED
+    assert compute_status(archived=False, enabled=False, paused=True, days_until_due=-5, trigger_active=True, all_mode=False, warning_days=7, past_schedule_time=False) == MaintenanceStatus.OK
 
 
 async def test_twin_reproduces_the_coordinator_status(hass: HomeAssistant) -> None:

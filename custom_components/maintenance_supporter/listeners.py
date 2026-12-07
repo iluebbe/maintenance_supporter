@@ -9,7 +9,7 @@ import logging
 from functools import partial
 from typing import Any
 
-from homeassistant.auth import EVENT_USER_REMOVED
+from homeassistant.auth import EVENT_USER_REMOVED, EVENT_USER_UPDATED
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import (
     CALLBACK_TYPE,
@@ -39,7 +39,7 @@ from .const import (
 )
 from .helpers.action_listener import register_action_listener
 from .helpers.aggregate import async_store_even_unloaded
-from .helpers.assignees import task_user_ids
+from .helpers.assignees import async_refresh_away_users, task_user_ids
 from .helpers.device_link import device_owner_ids
 from .helpers.entity_rename import rewrite_object, rewrite_store, rewrite_tasks
 from .helpers.global_options import get_global_entry
@@ -384,6 +384,12 @@ async def _on_user_removed(hass: HomeAssistant, _event: Event) -> None:
         await async_sync_admin_panel_orphan_issues(hass, gentry)
 
 
+# An account that is deactivated takes no turn in a rotation (R10-7): the
+# coming turns the panel shows follow at the next read.
+async def _on_user_updated(hass: HomeAssistant, _event: Event) -> None:
+    await async_refresh_away_users(hass)
+
+
 @callback
 def async_register_listeners(hass: HomeAssistant) -> list[CALLBACK_TYPE]:
     """Subscribe the listeners above; returns their unsubscribe callbacks,
@@ -398,4 +404,5 @@ def async_register_listeners(hass: HomeAssistant) -> list[CALLBACK_TYPE]:
     unsub_device = hass.bus.async_listen(dr.EVENT_DEVICE_REGISTRY_UPDATED, partial(_on_device_registry_update, hass))
     unsub_entity = hass.bus.async_listen(er.EVENT_ENTITY_REGISTRY_UPDATED, partial(_on_entity_registry_update, hass))
     unsub_user_removed = hass.bus.async_listen(EVENT_USER_REMOVED, partial(_on_user_removed, hass))
-    return [unsub_user_removed, unsub_notification, unsub_tag, unsub_action, unsub_device, unsub_entity]
+    unsub_user_updated = hass.bus.async_listen(EVENT_USER_UPDATED, partial(_on_user_updated, hass))
+    return [unsub_user_removed, unsub_user_updated, unsub_notification, unsub_tag, unsub_action, unsub_device, unsub_entity]

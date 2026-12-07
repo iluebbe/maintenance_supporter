@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "L'entité sélectionnée n'est pas disponible pour le moment. Réessayez lorsqu'elle signale un état.",
       "task_limit": "Un objet peut avoir au maximum {max} tâches.",
-      "archived_no_new_tasks": "Un objet archivé ne peut pas recevoir de nouvelles tâches — restaurez-le d'abord."
+      "archived_no_new_tasks": "Un objet archivé ne peut pas recevoir de nouvelles tâches — restaurez-le d'abord.",
+      "task_gone": "Cette tâche a été supprimée entre-temps. Rien n'a été enregistré."
     }
   },
   "entity": {

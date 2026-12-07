@@ -181,6 +181,16 @@ describe("Bought: the date on the package (D#292)", () => {
     expect("expires" in sent[0]).to.equal(false);
   });
 
+  it("an emptied date on a part with a shelf life says so: no date, not the shelf life's", async () => {
+    // Bug review 2026-12-05, U10-4: left out, the server dates the purchase
+    // by the shelf life, and the form had shown no date.
+    const { el, sent } = await bought({ shelf_life_days: 90 });
+    expect(expiresField(el)!.value, "prefilled").to.equal(addDaysIso(haToday(), 90));
+    await pick(expiresField(el)!, "");
+    await confirm(el);
+    expect(sent[0].expires).to.equal(null);
+  });
+
   it("a date before the day it was bought is refused before anything is sent", async () => {
     const { el, sent } = await bought({});
     addButton(el)!.click();
@@ -305,7 +315,45 @@ describe("completing a buy task: the date on the package (D#292)", () => {
     await el.updateComplete;
     await finish(el);
     expect(sent.length).to.equal(1);
-    expect("restock_expires" in sent[0], "cleared: no date").to.equal(false);
+    // U10-4: a part with a shelf life, the field emptied: "no date" is said,
+    // or the server would date the purchase by the shelf life.
+    expect(sent[0].restock_expires, "cleared: no date").to.equal(null);
+  });
+
+  it("without a shelf life and without a date nothing is said about one", async () => {
+    const { el, sent } = await buyDialog({});
+    await finish(el);
+    expect("restock_expires" in sent[0]).to.equal(false);
+  });
+
+  it("a date before the day it was bought is refused before anything is sent", async () => {
+    // Bug review 2026-12-05, U10-1: 03/26 for 03/27 was booked, and the
+    // morning pass took the purchase off the stock again.
+    const { el, sent } = await buyDialog({ shelf_life_days: 730 });
+    const field = el.shadowRoot!.querySelector<HTMLElement>(".restock-expires ms-date-field")!;
+    field.dispatchEvent(new CustomEvent("value-changed", { detail: { value: addDaysIso(haToday(), -1) } }));
+    await el.updateComplete;
+    await finish(el);
+    await el.updateComplete;
+    expect(sent.length).to.equal(0);
+    expect(el.shadowRoot!.textContent).to.contain("before the day it was bought");
+    field.dispatchEvent(new CustomEvent("value-changed", { detail: { value: haToday() } }));
+    await el.updateComplete;
+    await finish(el);
+    expect(sent.length).to.equal(1);
+    expect(sent[0].restock_expires).to.equal(haToday());
+  });
+
+  it("the day it was bought is the day of a back-dated completion", async () => {
+    const { el, sent } = await buyDialog({ shelf_life_days: 730 });
+    const boughtOn = addDaysIso(haToday(), -10);
+    (el as unknown as { _completedAt: string })._completedAt = `${boughtOn}T09:00`;
+    const field = el.shadowRoot!.querySelector<HTMLElement>(".restock-expires ms-date-field")!;
+    field.dispatchEvent(new CustomEvent("value-changed", { detail: { value: addDaysIso(haToday(), -3) } }));
+    await el.updateComplete;
+    await finish(el);
+    expect(sent.length, "after the purchase, before today: taken").to.equal(1);
+    expect(sent[0].restock_expires).to.equal(addDaysIso(haToday(), -3));
   });
 
   it("says what the purchase adds to the stock, packages times their size", async () => {

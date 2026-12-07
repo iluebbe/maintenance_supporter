@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "所选实体当前不可用。请在其报告状态后重试。",
       "task_limit": "一个对象最多可有 {max} 个任务。",
-      "archived_no_new_tasks": "已归档的对象无法添加新任务 — 请先恢复。"
+      "archived_no_new_tasks": "已归档的对象无法添加新任务 — 请先恢复。",
+      "task_gone": "此任务已在此期间被删除。未保存任何内容。"
     }
   },
   "entity": {

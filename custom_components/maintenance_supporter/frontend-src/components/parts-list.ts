@@ -15,7 +15,8 @@
  *
  * The find field takes a name or a barcode; a barcode and Enter (what a
  * handheld scanner sends) open that part's *Bought…* with the amount
- * selected.
+ * selected. A part whose stock is not counted has no *Bought…*: the line
+ * below it says so instead.
  *
  * By itself the list loads `parts/overview` and the household settings, like
  * the battery fleet section. Given `rows` by a host it shows those and says
@@ -68,10 +69,12 @@ export interface PartListRow {
 }
 
 /** The one open form of a list or table of parts: which part ("entry|part"),
- *  and which of its two forms. */
+ *  and which of its two forms. "uncounted" is no form: the sentence that
+ *  answers a barcode and Enter on a part whose stock is not counted, in the
+ *  form's place (bug review 2026-12-05, U10-7). */
 export interface OpenPartForm {
   key: string;
-  kind: PartFormKind;
+  kind: PartFormKind | "uncounted";
 }
 
 /** A change elsewhere (a completion, another person) reaches the list
@@ -110,6 +113,8 @@ export class MaintenancePartsList extends LitElement {
   /** The one open form, or none. */
   @property({ attribute: false }) public form: OpenPartForm | null = null;
   private _loading = false;
+  /** A load was asked for while one was out (see `_load`). */
+  private _loadAgain = false;
   private _loadedAt = 0;
 
   private get _hosted(): boolean {
@@ -118,7 +123,7 @@ export class MaintenancePartsList extends LitElement {
 
   connectedCallback(): void {
     super.connectedCallback();
-    if (this.hass) void this._load();
+    if (this.hass && !this._loading) void this._load();
   }
 
   updated(changed: Map<string, unknown>): void {
@@ -129,12 +134,22 @@ export class MaintenancePartsList extends LitElement {
     if (changed.has("form") && this.form) {
       this.shadowRoot?.querySelector(".form")?.scrollIntoView({ block: "nearest" });
     }
-    if (!changed.has("hass") || !this.hass) return;
+    // (not while a load is out: that one is this refresh, and `_load` reads
+    // a call it gets meanwhile once more, H19)
+    if (!changed.has("hass") || !this.hass || this._loading) return;
     if (this._loadedAt === 0 || Date.now() - this._loadedAt > REFRESH_MS) void this._load();
   }
 
   private async _load(): Promise<void> {
-    if (this._loading || !this.hass?.connection) return;
+    if (!this.hass?.connection) return;
+    if (this._loading) {
+      // Asked for while a load is out (a booking during the minute's
+      // refresh): that answer may be from before the booking and drew the
+      // old stock over it. Remembered, and read once more when it is in
+      // (review 2026-12-06, H19).
+      this._loadAgain = true;
+      return;
+    }
     this._loading = true;
     try {
       const [res, settings] = await Promise.all([
@@ -152,6 +167,10 @@ export class MaintenancePartsList extends LitElement {
       this._loading = false;
       this._loadedAt = Date.now();
     }
+    if (this._loadAgain) {
+      this._loadAgain = false;
+      void this._load();
+    }
   }
 
   private _shown(): { rows: PartListRow[]; code: string | null } | null {
@@ -167,7 +186,8 @@ export class MaintenancePartsList extends LitElement {
     const was = this.form;
     this.form = form;
     this.dispatchEvent(new CustomEvent<OpenPartForm | null>("part-form-changed", { detail: form, bubbles: true, composed: true }));
-    if (form || !was) return;
+    // (the sentence of a part that is not counted was opened by no pill)
+    if (form || !was || was.kind === "uncounted") return;
     void this.updateComplete.then(() => {
       const row = [...(this.shadowRoot?.querySelectorAll<HTMLElement>(".row") ?? [])].find((r) => r.dataset.part === was.key);
       row?.querySelector<HTMLElement>(was.kind === "buy" ? ".actions ms-part-purchase" : ".actions ms-part-use")?.focus();
@@ -175,10 +195,25 @@ export class MaintenancePartsList extends LitElement {
   }
 
   /** Enter in the find field: a barcode that one part carries opens that
-   *  part's Bought, the amount selected. */
+   *  part's Bought, the amount selected.
+   *
+   *  Not for a part whose stock is not counted. No pill offers Bought for
+   *  it, and the purchase started the count at what was bought: ten on the
+   *  shelf, two booked, a stock of 2 with its low mark and buy reminder.
+   *  The line below the part says why nothing opens (bug review 2026-12-05,
+   *  U10-7). */
   private _onFind(): void {
     const found = this._shown();
-    if (found?.code && found.rows.length === 1) this._setForm({ key: partKey(found.rows[0]), kind: "buy" });
+    if (!found?.code || found.rows.length !== 1) return;
+    const row = found.rows[0];
+    this._setForm({ key: partKey(row), kind: typeof row.stock === "number" ? "buy" : "uncounted" });
+  }
+
+  /** The find field was typed into. The sentence of a part that is not
+   *  counted answered the barcode that stood there, and goes with it. */
+  private _onQuery(query: string): void {
+    this._query = query;
+    if (this.form?.kind === "uncounted") this._setForm(null);
   }
 
   /** A form says it is done. Only its own place is given up: a booking
@@ -227,6 +262,15 @@ export class MaintenancePartsList extends LitElement {
     );
   }
 
+  /** The line below a part: its open form, or the sentence that its stock
+   *  is not counted. That one only while it is true: a count that was
+   *  started meanwhile leaves the line empty (U10-7). */
+  private _renderFormLine(row: PartListRow, open: OpenPartForm["kind"] | null, counted: boolean, mode: PartsCostMode, L: string) {
+    if (!open) return nothing;
+    if (open !== "uncounted") return html`<div class="form">${this._renderForm(row, open, mode)}</div>`;
+    return counted ? nothing : html`<div class="form not-counted" role="status">${t("parts_code_not_counted", L)}</div>`;
+  }
+
   private _renderRow(row: PartListRow, write: boolean, L: string) {
     const key = partKey(row);
     const counted = typeof row.stock === "number";
@@ -263,7 +307,7 @@ export class MaintenancePartsList extends LitElement {
               <ms-part-purchase ?current=${open === "buy"} .hass=${this.hass} .entryId=${row.entry_id} .sparePart=${part}></ms-part-purchase>
             </div>`
           : nothing}
-        ${open && write ? html`<div class="form">${this._renderForm(row, open, mode)}</div>` : nothing}
+        ${this._renderFormLine(row, write ? open : null, counted, mode, L)}
       </div>`;
   }
 
@@ -284,7 +328,7 @@ export class MaintenancePartsList extends LitElement {
               aria-label=${t("parts_find_placeholder", L)}
               placeholder=${t("parts_find_placeholder", L)}
               .value=${this._query}
-              @input=${(e: Event) => { this._query = (e.target as HTMLInputElement).value; }}
+              @input=${(e: Event) => this._onQuery((e.target as HTMLInputElement).value)}
               @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter") { e.preventDefault(); this._onFind(); } }}
             />
           </label>`
@@ -325,7 +369,11 @@ export class MaintenancePartsList extends LitElement {
       box-sizing: border-box;
       width: 100%;
       height: 40px;
-      padding: 0 10px 0 36px;
+      /* The room for the icon is at the inline start, where the icon is:
+         as a left padding it left the text under the icon in Hebrew and
+         Arabic (bug review 2026-12-05, U10-12). */
+      padding: 0 10px;
+      padding-inline-start: 36px;
       border: 1px solid var(--divider-color);
       border-radius: 8px;
       background: var(--card-background-color, #fff);
@@ -434,6 +482,11 @@ export class MaintenancePartsList extends LitElement {
       grid-area: form;
       min-width: 0;
       padding-top: 6px;
+    }
+    .form.not-counted {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--secondary-text-color);
     }
     .empty {
       padding: 12px 0;

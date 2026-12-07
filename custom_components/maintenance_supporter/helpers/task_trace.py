@@ -119,6 +119,10 @@ class TaskTrace:
     def _dirty(self) -> None:
         self._store.async_delay_save(self._data, _SAVE_DELAY)
 
+    async def async_save_now(self) -> None:
+        """Write the trace at once; a delayed save that waits is taken off."""
+        await self._store.async_save(self._data())
+
     @callback
     def add(self, entry_id: str, task_id: str, kind: str, data: Mapping[str, Any]) -> None:
         events = self._events.setdefault(_key(entry_id, task_id), [])

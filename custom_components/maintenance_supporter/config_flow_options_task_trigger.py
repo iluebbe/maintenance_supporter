@@ -47,6 +47,7 @@ class TriggerStepsMixin(TriggerConfigMixin):
         _selected_task_id: str | None
 
         def _show_task_action_menu(self) -> ConfigFlowResult: ...
+        def _task_gone(self) -> ConfigFlowResult | None: ...
         def _update_config_entry(self, new_data: dict[str, Any]) -> None: ...
         def async_show_menu(self, **kwargs: Any) -> ConfigFlowResult: ...
 
@@ -234,6 +235,9 @@ class TriggerStepsMixin(TriggerConfigMixin):
 
     def _save_edited_trigger(self) -> ConfigFlowResult:
         """Save edited trigger configuration to an existing task."""
+        gone = self._task_gone()
+        if gone is not None:
+            return gone
         new_data = dict(self.config_entry.data)
         new_tasks = dict(new_data.get(CONF_TASKS, {}))
         updated_task = dict(new_tasks.get(self._selected_task_id or "", {}))
@@ -292,6 +296,9 @@ class TriggerStepsMixin(TriggerConfigMixin):
                 entities_to_remove = user_input.get("entities_to_remove", entity_ids)
                 remaining = [e for e in entity_ids if e not in entities_to_remove]
 
+                gone = self._task_gone()
+                if gone is not None:
+                    return gone
                 new_data = dict(self.config_entry.data)
                 new_tasks = dict(new_data.get(CONF_TASKS, {}))
                 updated_task = dict(new_tasks.get(self._selected_task_id or "", {}))

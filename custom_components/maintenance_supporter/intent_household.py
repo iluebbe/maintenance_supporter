@@ -35,6 +35,7 @@ from .helpers.aggregate import store_of
 from .helpers.assignees import person_display_name
 from .helpers.entry_tasks import write_task
 from .helpers.i18n import DECIMAL_COMMA_LANGUAGES, normalize_language_code
+from .helpers.object_ready import async_wait_object_ready
 from .helpers.parts import MAX_PART_STOCK, is_part_low, packages_bought, restock_units
 from .helpers.permissions import user_can_write
 from .helpers.reading_slots import resolve_reading_values, sanitize_reading_slots
@@ -543,6 +544,16 @@ class UndoIntent(intent.IntentHandler):
             response.async_set_speech(_sp("undo_none", lang, minutes=minutes))
             return response
         label = record.speech.get("task") or record.speech.get("part") or ""
+        # As the panel's Undo: wait out a reload of the object, or the task
+        # is not put back while its stock is (review 2026-12-06, H6).
+        await async_wait_object_ready(hass, record.before.entry_id)
+        if voice_undo.task_out_of_reach(hass, record):
+            # Still not loaded, or disabled: nothing is put back, and the
+            # answer says so. The record stays for another try (review
+            # 2026-12-06, H6).
+            voice_undo.keep(hass, intent_obj, record)
+            response.async_set_error(intent.IntentResponseErrorCode.FAILED_TO_HANDLE, _sp("undo_not_loaded", lang, task=label))
+            return response
         if not voice_undo.unchanged_since(hass, record):
             response.async_set_error(
                 intent.IntentResponseErrorCode.FAILED_TO_HANDLE, _sp("undo_changed", lang, task=label)

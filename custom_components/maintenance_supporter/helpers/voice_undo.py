@@ -54,7 +54,7 @@ from ..parts_runtime import (
     schedule_buy_task_reconcile,
 )
 from ..shopping_sync import schedule_resync
-from .aggregate import get_object_entries, get_store, store_of
+from .aggregate import get_object_entries, store_of, store_or_cached
 from .task_persist import async_delete_task
 
 UNDO_WINDOW = timedelta(minutes=10)
@@ -145,7 +145,11 @@ def capture(hass: HomeAssistant, entry_id: str, task_id: str | None) -> Snapshot
     """Everything the coming action may change, copied."""
     snap = Snapshot(entry_id=entry_id, task_id=task_id)
     entry = hass.config_entries.async_get_entry(entry_id)
-    store = get_store(hass, entry_id)
+    # The Store the cache keeps while the object reloads, as the restore
+    # reads it: without it the task read as gone for that second, nothing was
+    # compared, and the undo took the stock back but not the completion
+    # (review 2026-12-06, H6).
+    store = store_or_cached(hass, entry) if entry is not None else None
     static: Any =(entry.data.get(CONF_TASKS) or {}).get(task_id) if entry is not None and task_id else None
     # A task that no longer exists (a buy task the restock retired) has no
     # record left to compare or restore — only its stock does.
@@ -161,7 +165,7 @@ def capture(hass: HomeAssistant, entry_id: str, task_id: str | None) -> Snapshot
     # Every tracked stock: a completion may consume from another object's
     # pool (#111), and the list is small.
     for ce in get_object_entries(hass):
-        ce_store = store_of(ce)
+        ce_store = store_or_cached(hass, ce)  # a pool owner mid-reload too (H6)
         if ce_store is None:
             continue
         for part_id, part in (ce.data.get(CONF_PARTS) or {}).items():
@@ -220,6 +224,29 @@ def pop_as(hass: HomeAssistant, who: str) -> UndoRecord | None:
     if record is None or dt_util.utcnow() - record.at > UNDO_WINDOW:
         return None
     return record
+
+
+def keep(hass: HomeAssistant, intent_obj: intent.Intent, record: UndoRecord) -> None:
+    """Hand a record back that :func:`pop` took and the undo could not use
+    yet; an action remembered in between stays the last one."""
+    hass.data.setdefault(_DATA_KEY, {}).setdefault(actor(intent_obj), record)
+
+
+def task_out_of_reach(hass: HomeAssistant, record: UndoRecord) -> bool:
+    """Whether the action changed a task that cannot be put back now: its
+    object is not loaded (disabled, failed, or still setting up after the
+    wait). The restore skips a task without a coordinator, so the stock went
+    back, the completion stayed and the answer said undone (review
+    2026-12-06, H6). A record with nothing of a task to put back (a snooze,
+    a purchase) needs no coordinator."""
+    before, after = record.before, record.after
+    if not before.task_id or before.task is None:
+        return False
+    if (before.task, before.static, before.restore_only) == (after.task, after.static, after.restore_only):
+        return False
+    entry = hass.config_entries.async_get_entry(before.entry_id)
+    rd = getattr(entry, "runtime_data", None) if entry else None
+    return getattr(rd, "coordinator", None) is None
 
 
 def _changed_stocks(record: UndoRecord) -> dict[tuple[str, str], float | None]:
@@ -294,8 +321,12 @@ async def async_restore(hass: HomeAssistant, record: UndoRecord) -> None:
             await async_set_part_restoring(hass, part_entry, part_id, piles[key])
         # D#292: the dates the stock had. The booking above gave units back
         # without one, or took a purchase off the batch that expires first.
+        # Through the Store the stock writer above reached: while the object
+        # reloads (the undo itself asks for that when it removes a reminder)
+        # the stock went back and the dates stayed those of the undone
+        # purchase (bug review 2026-12-05, P10-5).
         if key in stocks and stocks[key] is not None:
-            part_store = store_of(part_entry)
+            part_store = store_or_cached(hass, part_entry)
             if part_store is not None:
                 part_store.set_part_batches(part_id, before.batches.get(key) or [])
                 await part_store.async_save()
@@ -309,7 +340,8 @@ async def async_restore(hass: HomeAssistant, record: UndoRecord) -> None:
         part_entry = hass.config_entries.async_get_entry(entry_id)
         if part_entry is None:
             continue
-        part_store = store_of(part_entry)
+        # Mid-reload too, like the stock above (P10-5).
+        part_store = store_or_cached(hass, part_entry)
         if part_store is None:
             continue
         part_store.set_part_order(part_id, order)

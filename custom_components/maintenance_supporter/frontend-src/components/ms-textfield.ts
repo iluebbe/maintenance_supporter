@@ -27,6 +27,7 @@
 import { LitElement, html, css, nothing } from "lit";
 import { property } from "lit/decorators.js";
 import { betaWith } from "../helpers/beta-ui";
+import { typed } from "../helpers/typed-value";
 
 export class MsTextfield extends LitElement {
   @property() public label = "";
@@ -100,7 +101,7 @@ export class MsTextfield extends LitElement {
           @change=${this._onInput}
         ></textarea>` : html`
         <input
-          .value=${this.value ?? ""}
+          .value=${typed(this.value ?? "")}
           .type=${this.type}
           ?required=${this.required}
           ?disabled=${this.disabled}

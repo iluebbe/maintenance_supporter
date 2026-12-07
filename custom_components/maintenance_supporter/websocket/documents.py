@@ -37,7 +37,7 @@ from ..helpers.documents import MAX_TAG_LEN, MAX_TAGS, async_forget_doc_ids
 from ..helpers.permissions import require_write
 from ..helpers.reference_numbers import format_entry_ref, parse_ref
 from ..helpers.search_match import query_tokens, score_fields, snippet
-from ..helpers.url_safety import is_safe_link
+from ..helpers.url_safety import is_safe_link, stored_link
 from ..helpers.ws_errors import send_unsafe_url_error
 from . import ID_FIELD, _get_object_entries, _load_object_entry
 
@@ -143,7 +143,7 @@ async def ws_documents_add_link(
     if entry is None:
         return
 
-    url = msg["url"].strip()
+    url = stored_link(msg["url"])
     # Web-links must be absolute (http(s) or an app link, #207) — a relative
     # or scheme-less URL is meaningless as a stored external reference (and
     # is_safe_url treats those as "safe", so is_safe_link asks for a scheme).

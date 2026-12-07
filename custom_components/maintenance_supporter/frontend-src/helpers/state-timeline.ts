@@ -194,14 +194,27 @@ export function alertRule(tc: TriggerConfig | null | undefined): AlertRule | nul
 }
 
 /** What one condition of an AND/OR rule draws as its line: a single-shot
- *  state condition or any threshold; null for a condition that counts up
- *  until the service (a counter, a runtime, a change count, a date) or reads
- *  an attribute. */
+ *  state condition or any threshold; null for a condition without a course
+ *  to draw: one that counts (`conditionCounts`), one that reads an attribute,
+ *  an idle time, a date, a state condition without from/to, a threshold
+ *  without limits. */
 export function conditionRule(cond: TriggerConfig): AlertRule | null {
   if (cond.attribute) return null;
   const type = cond.type || "threshold";
   if (type === "state_change") return stateRule(cond);
   return type === "threshold" ? numberRule(cond) : null;
+}
+
+/** Whether a condition counts up until the service: a counter, a runtime, or
+ *  a state condition that counts more than one change. Only such a condition
+ *  is said to count where its line would be. A threshold on an attribute, an
+ *  idle time and a date (which counts down) have no course to draw either,
+ *  and were told to "count up until the service" all the same (bug review
+ *  2026-12-05, F10-8). */
+export function conditionCounts(cond: TriggerConfig): boolean {
+  const type = cond.type || "threshold";
+  if (type === "counter" || type === "runtime") return true;
+  return type === "state_change" && (cond.trigger_target_changes ?? 1) > 1;
 }
 
 const EPS = 1e-9;
@@ -264,23 +277,40 @@ export function stampOf(row: RecordedState): number {
 
 /** One sensor's recorded states as segments from `t0` to `now`. The first
  *  row is the state at the start of the window. An alert shorter than the
- *  rule's hold time never fired: it counts as fine. */
+ *  rule's hold time never fired: it counts as fine. Its length is counted
+ *  from its real start, also when that lies before `t0` (a zoomed window).
+ *  An alert that already stood when the records begin has no known start:
+ *  it stays an alert (drawn as fine, a long alert that ended just inside
+ *  the window was hidden; review 2026-12-06). */
 export function segmentsOf(rows: readonly RecordedState[] | undefined, rule: AlertRule, t0: number, now: number): Segment[] {
   const points = (rows ?? [])
     .map((r) => ({ at: stampOf(r), state: r.s ?? r.state }))
     .filter((p): p is { at: number; state: string } => Number.isFinite(p.at) && typeof p.state === "string")
     .sort((a, b) => a.at - b.at);
-  const raw: Segment[] = [];
+  // One run per stretch of the same kind, rows before the window included:
+  // a state recorded twice in a row (an attribute changed) is one alert, and
+  // the hold is judged on the whole of it.
+  const runs: Array<Segment & { since: number; open: boolean }> = [];
+  let kindNow: SegmentKind | null = null;
+  let since = 0;
+  let open = false;
   points.forEach((p, i) => {
+    const alert = isAlert(p.state, rule);
+    const kind: SegmentKind = alert === null ? "gone" : alert ? "alarm" : "ok";
+    if (kind !== kindNow) {
+      kindNow = kind;
+      since = p.at;
+      open = i === 0 && p.at <= t0;
+    }
     const start = Math.max(t0, p.at);
     const end = Math.min(now, i + 1 < points.length ? points[i + 1].at : now);
     if (end <= start) return;
-    const alert = isAlert(p.state, rule);
-    raw.push({ start, end, kind: alert === null ? "gone" : alert ? "alarm" : "ok" });
+    const last = runs[runs.length - 1];
+    if (last && last.kind === kind && last.end === start) last.end = end;
+    else runs.push({ start, end, kind, since, open });
   });
-  // Merged before the hold is judged: a state recorded twice in a row (an
-  // attribute changed) is one alert.
-  const held = merged(raw).map((s) => (s.kind === "alarm" && s.end - s.start < rule.holdMs && s.end < now ? { ...s, kind: "ok" as const } : s));
+  const held = runs.map(({ since: began, open: unknownStart, ...s }): Segment =>
+    s.kind === "alarm" && !unknownStart && s.end - began < rule.holdMs && s.end < now ? { ...s, kind: "ok" } : s);
   return merged(held);
 }
 

@@ -84,6 +84,7 @@
   "batteries_buy": " Te kopen: {needs}.",
   "undo_none": "Er is van jou niets uit de laatste {minutes} minuten om ongedaan te maken.",
   "undo_changed": "'{task}' is intussen veranderd, dus ik laat het zoals het is.",
+  "undo_not_loaded": "Ik kan '{task}' nu niet ongedaan maken, omdat het object niet geladen is.",
   "undone_completed": "Ongedaan gemaakt: '{task}' bij {object} is niet meer afgerond.",
   "undone_reading": "Ongedaan gemaakt: de meterstand voor '{task}' bij {object} is verwijderd.",
   "undone_skipped": "Ongedaan gemaakt: '{task}' bij {object} is niet meer overgeslagen.",

@@ -54,6 +54,15 @@ def _clean(url: str) -> str:
     return "".join(ch for ch in url if ch.isprintable()).strip()
 
 
+def stored_link(url: str) -> str:
+    """The link as it is kept: ASCII control characters dropped (a browser
+    skips a tab or a line break inside an address, and a line break in a
+    stored one broke the line of the archive's ``Links.txt``), surrounding
+    whitespace trimmed. Other characters stay as they were typed (review
+    2026-12-06, M1)."""
+    return "".join(ch for ch in url if ord(ch) >= 32 and ord(ch) != 127).strip()
+
+
 def link_scheme(url: str | None) -> str | None:
     """The lower-cased scheme of an absolute link, else None."""
     if not url:
@@ -80,8 +89,9 @@ def is_safe_url(url: str | None) -> bool:
     cleaned = _clean(url)
     if not cleaned:
         return True
-    # Block protocol-relative URLs like //evil.com
-    if cleaned.startswith("//"):
+    # Block protocol-relative URLs like //evil.com. A browser reads a
+    # backslash as a slash there (review 2026-12-06, M1).
+    if cleaned[:2].replace(chr(92), "/") == "//":
         return False
     try:
         parsed = urlparse(cleaned)

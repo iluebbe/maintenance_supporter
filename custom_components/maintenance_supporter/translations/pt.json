@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "A entidade selecionada não está disponível neste momento. Tente novamente quando comunicar um estado.",
       "task_limit": "Um objeto pode ter no máximo {max} tarefas.",
-      "archived_no_new_tasks": "Um objeto arquivado não pode receber novas tarefas — restaure-o primeiro."
+      "archived_no_new_tasks": "Um objeto arquivado não pode receber novas tarefas — restaure-o primeiro.",
+      "task_gone": "Esta tarefa foi eliminada entretanto. Nada foi guardado."
     }
   },
   "entity": {

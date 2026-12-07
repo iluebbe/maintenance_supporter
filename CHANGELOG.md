@@ -2,6 +2,395 @@
 
 All notable changes to Maintenance Supporter are documented in this file.
 
+## [2.126.1] - 2026-12-07
+
+A bug-fix release after two reviews of 2.126.0: search in every script, reminders under the rotation by
+weekday, counters and spare parts at their edges, uploads that are checked before they are read, and many
+small races in the panel.
+
+### ✨ Changed
+
+- **A person who is named did the task, also from a shared device's account.** An account listed under
+  *Shared devices* credits whoever is on duty, because a tap there says nothing about who acted. That also
+  overruled a person who was named: the `complete` action with `completed_by: person.mum`, or a tick on Mum's
+  own to-do list, read "Anna (via Mum)" and handed the rotation on when Mum's account runs the wall tablet.
+  Somebody who is named and whom the task is shared with is now who did it, as in the completion dialog:
+  "Mum (stood in for Anna)", and Anna keeps the turn. A name outside the task's people is treated as before.
+- **A deactivated account takes no turn in a rotation.** With the account of the person on duty deactivated
+  in Home Assistant, every completion by the others counted as standing in and the task never left that
+  person; the completion dialog showed a chip that never loaded and a box reading "keeps the turn" without a
+  name. The rotation now passes a deactivated account by (round robin, random and least completed), no turn
+  is kept for it, the coming turns leave it out and the dialog does not offer it. Nothing is removed from the
+  task: activated again, the person is back in the order. A rotation by weekday keeps its days as set.
+- **A template task moved to another object is a guest there.** One task of the kitchen template moved to a
+  hand-made object made the review offer every task the template gained since, all ticked. The moved task
+  keeps the review of its own changes; the template's other tasks are offered only to objects made from the
+  template. This holds for tasks moved from this version on: for one moved earlier, untick what the review
+  offers once and it is not offered again.
+- **Import: links to an object that is there already are kept.** An object whose name exists is left out.
+  Its children then came without their parent, tasks without their parts from its shelf and a replacement
+  without the object it replaced, with nothing said, and sending the text again could not bring them back.
+  The links now follow the object of that name that is there (its parts by their name). A link that finds
+  nothing is listed under the imported object, also when the object it names is not in the file at all.
+
+### 🐛 Fixed
+
+- **A decimal amount typed into a number field was booked wrong.** With the amount of *Use* or *Bought…*
+  selected, typing `.5` booked 5 instead of half a unit, and `12.5`, Backspace, `7` became 712: while a number
+  is half typed the browser reports it without its separator or its sign, and the field wrote that back. Every
+  number field of the panel and the cards now leaves the text alone while it is typed in: amounts, prices and
+  totals of parts, the cost of a completion, thresholds of sensor rules and the numbers in the settings.
+- **Dated stock after *Replace*.** A replaced object keeps a copy of the parts it hands on. The morning pass
+  announced every dated batch twice and booked both off. It now looks only at shelves still in use.
+- **A buy task took any expiry date.** Completing a buy reminder accepted a date before the day it was bought
+  (`03/26` for `03/27`), and the next morning the purchase left the stock again. The dialog and the server now
+  refuse it, as *Bought…* does.
+- **An emptied *Expires* field was dated all the same.** On a part with a shelf life, a purchase booked with
+  the date removed still got the shelf-life date. The date shown is now the date booked: none.
+- **The date field could not read its own format in some languages.** In Czech, Slovak, Hungarian, Korean,
+  Japanese and both Chinese variants the one-line date field shows dates as `15. 03. 2027`, `2027. 03. 15.` or
+  `2027/03/15`, and refused them when a digit was changed. Blanks after the separators, a closing dot, the
+  year first and full-width digits are read now.
+- **`{days_since}` in a task's own notification text** read "?" or counted on from the day the task was last
+  saved in its dialog. It now counts from the day the task was last done.
+- **Two notifications at 08:00 on the due day.** With a lead-time reminder of 0 days and the default quiet
+  hours, the night's summary and the reminder both went out. One of them is enough.
+- **"Nothing happened for N days" over a restart.** A task this rule had triggered read OK for a moment after
+  every restart or reload: its notification was taken off the phones and, with *notify once*, did not return.
+- **"Nothing happened for N days" in charts and texts.** The days of quiet were drawn as one more point of the
+  watched sensor's line (a water meter seemed to drop to zero) and labelled with its unit ("Trigger value:
+  7 m³"). The line is the sensor's own again, and a firing no longer reads as a value of the sensor.
+- **Rotation by weekday on a day nobody has.** The reminder and the to-do entry went to the person stored by
+  an earlier completion instead of everyone the task is shared with, and a completion from a shared device was
+  credited to that person. The person is now always the one the due date names; a stored one is removed.
+- **Import: what was dropped is shown.** The importer names what it left out inside an imported object (a part
+  that failed validation, a sensor rule today's validation refuses, a date it could not read); the page showed
+  only "3 objects imported successfully". The notes are now listed under the import field, and a file that
+  holds only settings says "Settings imported" instead of "0 objects imported".
+- **A CSV that went through a spreadsheet.** Excel and LibreOffice save `False` in their own language
+  (`FALSCH`, `FAUX`) and rewrite dates (`01.12.2026`): a disabled task came back enabled, *remind on site* was
+  lost and a pause lost its end. These spellings are read now, as are dates with the day first and dots or
+  the year first. A date with slashes and the year last stays unread, because day and month cannot be told
+  apart, and is named among the import notes.
+- **No calendar in Brazilian Portuguese and Traditional Chinese.** With Home Assistant set to one of these
+  languages the maintenance calendar entity was not created at all: the weekday names could not be read for a
+  language with a region, and the calendar's setup failed with them.
+- **Calendar, *My tasks*, on a rotation.** A task that rotates between people on a weekday, nth-weekday,
+  day-of-month or calendar schedule showed each person only their share of the next five dates. Each person
+  now sees up to five dates of their own, as with an interval.
+- **A page opened right after a restart.** A panel or dashboard opened in the first seconds after Home
+  Assistant started loaded only the settings again once the integration answered. The panel had no people's
+  names, a task card ignored its saved view and costs showed the default currency. Everything is loaded again
+  now.
+- **Rotation: the coming turns of an overdue task.** An overdue rotating task listed today as a turn of its
+  own, so the people named for the coming dates were one off. The coming turns now start after today.
+- **A buy reminder completed for an earlier day** kept the expiry date counted from today. The date now
+  follows the day of the completion, as it does in *Bought…*.
+- **A part switched to reusable** kept the expiry dates of what was bought before and was booked off as
+  expired. The dates go when a part becomes reusable.
+- **Undo while an object reloads** put the stock back but could leave the expiry dates and an open order as
+  the undone action left them. They go back together now.
+- **Parts:** deleting a part while its edit form was open left the shelf without *Add part*; *Adjust stock*
+  announced a negative stock where zero is booked; a part number made of digits that happens to pass a
+  barcode's check digit was searched as a barcode only, so the part vanished from the list with the last
+  digit typed; the parts card's editor kept a deleted or renamed object in its filter for good; with Home
+  Assistant in a right-to-left language the text of the find field started under its icon.
+- **History: *Completed by* corrected to the person who was stood in for** left "Anna (stood in for Anna)".
+- **CSV export** now carries the weekdays of a rotation by weekday; the import came back with seven empty
+  days.
+- **"Nothing happened for N days":** the rule kept an old start after its kind was switched, or after an
+  outage ended while Home Assistant was down, and could trigger right after a later restart.
+- **Templates: a task accepted in the review and deleted later** was offered again, ticked, after every
+  delete.
+- **The one-time correction of the "Clean Sensors" lead time** rewrote a threshold of 1 set on purpose on a
+  sensor shown in hours. It now recognises the old lead only in the sensor's own unit. It also ran at every
+  start, so a lead set back to 24 hours on purpose became 6 again with each restart; it now runs once per
+  object.
+- **A suggested setup for a device that was offline:** a countdown shown in days was wired as if it counted
+  hours while the sensor had no state (a lead of 48 hours became 48 days). The unit now comes from the
+  entity registry when there is no state.
+- **Battery fleet, choosing other cells for a swap already recorded that day:** the cells booked back
+  counted as a delivery, so an open order of that type was reduced or closed, and charged cells that were
+  never marked ready stayed on the waiting pile although they went into the device.
+- **Restoring a backup, old completions with a part from another object's shared stock:** the history
+  entry kept pointing at the part of the old installation, so editing or deleting it booked nothing back.
+  It now points at the restored part. Imported part lists are capped and cleaned like live ones.
+- **Documents in a JSON import** were not limited as uploads are. An object takes at most 100 documents
+  (completion photos aside) and a document 20 tags of 64 characters; the import says how many documents
+  it left out.
+- **A dated batch whose quantity is no number** removed the part's other dated batches too. Only that
+  batch is dropped.
+- **A task deleted while its form was open under *Configure*:** saving the form (task, checklist, phases,
+  trigger) brought the task back from the form's fields, without its history. The form now says the task
+  is gone and saves nothing.
+- **An idle rule (no change for N days) over a restart:** a change that happened while Home Assistant was
+  restarting, or while the object was reloading, did not start the count again.
+- **A counter that reports 0 for a moment:** the count restarted when the sensor merely repeated that value
+  or updated an attribute, and the next real reading fired the task. Only a different reading, or two
+  minutes without a way back, now confirms that the counter itself was reset.
+- **Undo for an object that is switched off or failed to load:** the spare parts were put back while the
+  completion stayed. Undo now changes nothing and says that it cannot undo right now, in the panel and by
+  voice; it can be tried again within its ten minutes.
+- **To-do lists:** a task could appear twice on a list that had just been added, and a row added at the
+  moment of a tick could stay behind.
+- **Moving a task to another object** could lose the task when something failed half way. The task is
+  written to its new object first.
+- **Status of an archived or paused task:** an archived task that was also switched off counted as active
+  after a live sensor update, and a paused task read as overdue where its status is worked out without a
+  refresh (the calendar's fallback).
+- **Printing where no new tab can open** (Home Assistant's iOS and macOS apps, a pop-up blocker): the print
+  buttons for a report, a service record, a worksheet and QR codes seemed to do nothing. They now say that
+  a new tab is needed.
+- **Settings page:** a failed first read left "Loading…" (in English) for good. It now shows a message with
+  *Try again*, the loading text is translated, and a failed read of the templates is repeated on its own.
+- **Dialogs and late answers:** a completion or a history edit answered late closed the dialog opened in
+  the meantime and lost its photos; of two rows clicked quickly the slower answer could open; an older
+  reload that answered last put older data on the panel; deleting a history entry could delete the entry
+  opened while the question stood. On the dashboard, a failed read for a first click no longer leaves the
+  page while the dialog of a second click is open. *New task* and at once *Edit*, or two quick opens while
+  the editor is still loading: only the last one opens.
+- **Battery fleet:** the list of excluded batteries names a battery after its device, as the roster does
+  (follow-up of #308).
+- **Calendar card:** a card on a view of its own kept the browser's selects for its filters in the new look;
+  a card filtered to one person's id said "All users" and offered no way back to that person.
+- **Runtime chart:** the dates under the bars were a day off in a browser whose time zone differs from Home
+  Assistant's.
+- **Barcodes:** a barcode typed with full-width digits (an input method in that mode) was stored as typed
+  and never matched what a scanner sends; such digits are now stored and compared as ordinary digits, also
+  for parts saved before. A barcode and Enter on a part whose stock is not counted opened *Bought…*, and the
+  purchase started the count; the part is now shown with a line saying that a stock has to be entered first.
+- **A link that opens *All parts* with a barcode** lost the barcode when Home Assistant asked for a login
+  first. The parameter is now `?barcode=`; `?code=` keeps working where no login is in the way.
+- **Quiet hours that differ on some days:** with a start after midnight on those days (weekend 01:00 to
+  10:00) the hour after midnight was not quiet, and held reminders went out just after 00:00. The night
+  before now runs to its own end.
+- **A reusable part that still carried expiry dates** (made reusable on 2.126.0, or merged by the battery
+  fleet) had them announced and its stock booked off. The morning check now removes such dates and leaves
+  the stock alone.
+- **Timeline of an AND/OR rule:** a condition on an attribute, an idle condition and a date condition were
+  said to "count up until the service". They now read "no course to draw"; only a counter, a runtime or a
+  change count is said to count.
+- **Settings:** two quick taps on the day chips of the other quiet hours, or two people's to-do lists picked
+  right after each other, lost the first change.
+- **Calendar, past dates under *My tasks*:** the completions of a task shared by several people followed
+  whoever holds it today. Each completion now shows under the person who did it.
+- **Traditional Chinese outside Taiwan, Hong Kong and Macau:** weekday and date words were written in
+  Simplified characters (and Simplified Chinese on a server in Taiwan in Traditional). The script now
+  follows the language; with the time format on "language" the clock follows it too.
+- **Search in other scripts.** The search took Latin letters and digits only: a query in Cyrillic, Chinese,
+  Japanese, Korean or Hindi found nothing in the panel's search, the document search and the list of parts,
+  and a manual written in one of these scripts counted as a scan without text. Every search field and the
+  documents' text index now read every script, and one Chinese character is a query. Words of scripts that
+  write vowels as marks (Hindi and the other Indic scripts, Thai, pointed Arabic and Hebrew) stay whole,
+  a letter stored in pieces (as in a file name from macOS) matches the composed letter, and the Russian
+  *ё* matches *е*. A PDF that was filed as "no text layer" for this reason is read again once.
+- **Battery list in the new look.** The sparklines and the *record replacement* chips appeared only after the
+  list was folded and unfolded. They now load with it.
+- **Closing a dialog while it saved** could delete the photos being attached to the completion or to the
+  history entry. Photo previews of a dialog that was saved or cancelled are released from memory, and so
+  are those of a dialog that leaves the page with its panel; they are shown again when it comes back (Home
+  Assistant takes a panel out while its tab is hidden).
+- **Documents of the previous task** could still be attached while another task's documents loaded.
+- **A task's documents that could not be read** left the section out as if there were none. It now says
+  that the list could not be loaded.
+- **Document pictures in a panel left open:** the address of a thumbnail or of the enlarged picture is good
+  for a limited time. A picture that fails to load is now asked for once more with a fresh address.
+- **Search:** a Turkish capital `İ` before a hit moved the excerpt by one character each and could name the
+  wrong PDF page. A Han, kana or Hangul word of one character in a document was not found. A word typed
+  with a letter in pieces (`u` plus a combining diaeresis) matched plain text but showed no excerpt. A Greek
+  accent is ignored like a Latin one: `φιλτρο` finds `φίλτρο`.
+- **Calendar entity:** asked for part of a day (`calendar.get_events` for the next hour), it listed every
+  timed task of that day. And when a timed task's half hour was over, the entity could keep it as its
+  current event until the next refresh.
+- **A use of a reusable part announced a restock.** Used ones nobody had counted go onto the waiting pile,
+  so a use can raise what is owned; when that crossed the reorder threshold,
+  `maintenance_supporter_part_restocked` fired. A use no longer fires it. The count and the buy reminder
+  are as before.
+- **The last object removed while another is being added** could leave the new one without the shared
+  services (a window of milliseconds).
+- **Parts list:** a booking made while the list was refreshing could show the old stock.
+- **A dropdown in the new look kept a setting the server had refused.** It goes back to the stored value.
+- **Settings, two quick changes:** the first one was also lost under panel access, shared devices, hidden
+  templates, the table's columns, the default to-do lists, the members' avatars and the battery lifetimes.
+  A person's initials the server refused stayed in the field, and *Use default* on a battery lifetime
+  showed the old value until the answer came.
+- **Vacation:** a date the server refused (an end before the start) stayed in the field although the stored
+  date was another.
+- **Rotation by weekday, where the person of the day was not asked.** A person's task list and the check
+  whether a lead-time reminder may go out read such a task as everybody's, whoever's day the due date is.
+  Changing whose weekday is whose left the reminder on the old person's phone, and a completion took back
+  the reminder the next person had just received. A completion now takes the old reminder off the phone of
+  the person whose day it was and leaves the new one where it went. A notification view that names a person
+  now also holds for bundled reminders and for reminders released after the quiet hours, and an edit that
+  moves the due date to another person's weekday hands the reminder over.
+- **Rotation: a task long overdue.** A daily rotating task more than about five weeks late listed only the
+  current turn. Its coming turns are listed again.
+- **A part quantity that is no number.** `nan` or `inf` as the quantity a task uses (typed into an action, or
+  in a backup file) was stored and spoiled the stock at the next completion. It now counts as 1, and a stock
+  that is no number is not imported. A quantity too small to keep (under 0.005) counted as 0 and now counts
+  as 1, too. A part whose name is no text is left out of an import instead of taking its whole object with
+  it.
+- **A compound trigger was checked less than a plain one:** it accepted a wrong detail attribute, kept
+  unknown fields and took any number of conditions. It is now checked the same way and takes at most 20.
+- **A one-time task that also has a sensor rule lost its date on an edit.** Saving it in the task dialog,
+  whatever was changed, made it a task without a schedule, and so did `update_task` with a new due date.
+  The date now stays. In the dialog it is the task's schedule row (*Once, on ...*): it can be changed
+  there, and removed with the row's remove button or by emptying the date field. A safety interval takes
+  its place. Removing the sensor rule there leaves a one-time task with that date.
+- **The 08:00 pass:** when one of its jobs failed (weekly digest, warranty, expiry dates, lead-time
+  reminders), the later ones did not run and every restart that day sent the digest again. A start in the
+  very moment of 08:00 could run the pass twice.
+- **A sensor that reports `inf` or `nan`** could fire a threshold rule at the periodic check.
+- **Skip, tapped twice around a reload:** the skip of an overdue task was not recognised as the same tap,
+  and a second cycle was skipped.
+- **A pattern that comes round rarely** (the fifth Monday of April, the fifth Sunday of February) had no due
+  date when its next day was more than five years away.
+- **Vacation preview** failed as a whole when a one-time task was dated 9999-12-31.
+- **Vacation preview, tasks due before the departure:** a task that turns due soon or overdue between today
+  and the first day away was not listed, although it stays that way for the whole trip. Such tasks are now
+  a group of their own, *Due before you leave*, above the tasks of the trip (*While you are away*). On a
+  phone a row's buttons now stand below the task's name instead of squeezing it into a narrow column.
+- **State timeline, an alert at the left edge:** an alert was drawn as fine when the part of it inside the
+  chosen time span was shorter than the rule's hold time, even if it had lasted for hours before. Its
+  length now counts from its real start, and an alert that already stood where the records begin stays an
+  alert.
+- **Restoring a documents archive:** a damaged ZIP could answer with an internal error instead of "invalid
+  archive", and one file in an archive made by hand could be larger than an upload may be.
+- **Diagnostics** now also redact the people of a weekday rotation, the people's to-do lists, extra
+  notification data, a task's own notification texts and the parts' search address.
+- **Workday:** a weekday listed under *excludes* counted as a working day, and a Workday entry that is
+  disabled was still followed.
+- **Idle rule:** the task sensor has the attribute `trigger_idle_days`, and `list_tasks` reports the limit
+  in days instead of no limit with the watched entity's unit.
+- **The panel is lighter on every action:** each load asked for the notification targets and the battery
+  tables although only the Settings page shows them.
+- **Import texts:** the notice about people who were not found no longer advises to import again (an import
+  only adds objects). One imported object reads "1 object imported".
+- **A usage counter since the last service, completed while its sensor was unavailable:** the count did
+  not start anew. It now starts from the sensor's first reading afterwards; a state that is no number (an
+  error text, a counted attribute that is missing) counts as no reading. The first firing of such a
+  counter or of a runtime rule after a completion is a new one, also when the object was reloaded meanwhile.
+- **"Nothing happened for N days", completed while the object reloaded:** the task just done was triggered
+  again once the cooldown was over, because the quiet was counted from the sensor's last change. It is never
+  counted from before the last completion. The rule also fired up to seven minutes early and was then taken
+  back by the next periodic check; it fires when the quiet is long enough.
+- **Undo while an object is loading** (right after a restart, or during a reload): the undo could leave out
+  that object's parts. It now waits for the object.
+- **Photo uploads:** uploads sent at the same moment could pass the limit of photos that wait for a
+  completion, and the content type a client named was stored as sent. Only a plain type is stored now.
+- **An upload was read whole before its sender's rights were known:** with a request made by hand, any
+  signed-in user could make Home Assistant hold a text field of an upload in memory up to the size of a file
+  (about 100 MB). The upload is now read piece by piece: a text field of more than 16 KB is refused while it
+  is read, as is a form of more than 64 parts, a second file or an encoded part, and a user without write
+  access is refused before the file is read unless it is an image whose tag `photo` came before it in the
+  form (the panel sends it so; a client of your own that sends the file first has to turn the order round).
+  Restoring a documents archive reads its form the same way. A content type is read in any case
+  (`IMAGE/JPEG` is an image) and stored in lower case. Uploads from the panel work as before.
+- **Removing the last entry and installing again within seconds:** the new installation could have its
+  reminder and trace files overwritten by late writes of the one just removed.
+- **Small things:** a due date read from a device could show the day before for a viewer west of Home
+  Assistant's time zone; an alert that ended on another day showed only the time of its end in the
+  timeline's tooltip; an image whose link could not be made did nothing on a click (the reason is now on
+  the error line); the QR print button stays off when there is nothing to print; the *all or any* dropdown
+  of a task's triggers could keep the pick made for the previous task of a series; a CSV cell that starts
+  with a line break and then a formula sign is neutralised like one that starts with the sign.
+- **Requests made by hand:** a web link of an object was stored with the tabs and line breaks sent in it,
+  which broke its line in the archive's `Links.txt` (it is stored without them, and the list is written one
+  line per title and address also for links stored before); `true` as a task's interval or warning days was
+  kept and read as one day (it is not taken as a number); a file name's control characters stay out of the
+  download header; and asking for the documents archive while the integration is not loaded answers 404
+  instead of an archive with nothing in it.
+
+### 🔧 Developer notes
+
+- `helpers/upload_form.async_read_upload_form(hass, request, max_file_bytes=…, before_file=…)` reads a
+  multipart form part by part and returns an `UploadForm` (text fields in the order sent, the one file
+  spooled and rewound; the caller closes it) or raises `UploadRefused(status, message)`. Both upload views
+  use it in place of `request.post()`, and neither raises `request._client_max_size` any more.
+- `coordinator.complete_maintenance(completed_by_named=True)` marks `completed_by` as a person the surface
+  named (`helpers/assignees.named_person`). `helpers/assignees.away_user_ids(hass)` holds the deactivated
+  accounts (read at setup, on `user_updated` and with every completion of a rotating task);
+  `keeps_turn_for`, `MaintenanceTask.advance_rotation` and `rotation_turns.upcoming_turns` take them as
+  `away`, the dialog's twin `keepsTurnFor` too (five new shared vectors with `away`).
+- A template task's origin notes the entry it was moved from (`origin.moved_from`,
+  `helpers/task_origin.mark_moved`); `template_updates.object_template` and `made_on` skip such a task,
+  `review_template` names its template for the review of its own fields.
+- `_ImportLineage.existing()` maps a skipped payload object to the object of its name
+  (`helpers/object_names.object_named`), `link_rewriter(..., lost)` and `finish()` report what reaches nothing.
+- `helpers/typed-value.ts`: `.value=${typed(state)}` writes into a field only when the state changed and the
+  field does not report it already. A test in `tests/test_bug_review_2026_12_05.py` fails when a number
+  `<input>` binds its value without it; `__tests__/typed-value.test.ts` types with real keystrokes.
+- `task/complete` and `part/purchase`: an explicit `null` for `restock_expires` / `expires` means "no date";
+  left out, the part's shelf life dates the purchase as before.
+- `helpers/trigger_fallback.evaluate_idle`: the periodic sweep now evaluates the idle rule from the start of
+  the quiet on record.
+- A task that rotates by weekday no longer stores `responsible_user_id`; one stored by 2.125 or 2.126 is
+  removed when the object is set up.
+- CSV: new task column `weekday_assignees` (seven lines in one cell, Monday first, an empty line for a day
+  nobody has).
+- `styles.formatDayMonthShort(iso, lang)`: a date-only "Dec 5" that no time zone shifts.
+- Search: `helpers/search_match.py` and `helpers/search-match.ts` take every letter and digit as a word
+  character (`substring_allowed` / `substringAllowed`: three characters, or a Han, kana or Hangul one);
+  shared cases in `fixtures/search-match-examples.json`.
+- `rotation_turns.with_current_assignee(task, next_due)`: the task as a reader that asks "who is it for"
+  needs it under the by-weekday rotation (`tasks/by_user`, the lead reminder's gate).
+- `settings-cache.askSettingsLite(hass)` is the settings read of every surface but the Settings page.
+  `settings-view._writeDrafted` returns the write's promise.
+- `date-parse.tidyTypedDate(text)`: the normal form every typed-date pattern reads.
+- `helpers/dates.MONTHS_AHEAD` (480): how far `next_nth_weekday` looks. `local_date_from_iso` returns None
+  for text that names no existing day.
+- `websocket/tasks_validation._MAX_COMPOUND_CONDITIONS` (20). `helpers/parts.sanitize_consumes_parts` also
+  cleans imported links.
+- `__init__._async_ensure_shared(hass)` builds the shared runtime under a lock, once; a second entry set
+  up at the same moment waits for it. `TaskTrace.async_save_now()`.
+- `daily_jobs._morning_pass(hass)` is the 08:00 pass; the timer and the catch-up run it under
+  `_PassRecord.lock` and both ask the record first. `NotificationManager._pushed_to` (in memory) notes the
+  services a task's last push went to; `async_dismiss_task_notification(..., keep=...)` leaves those alone.
+  `CounterTrigger._source_reports()` asks for a number. `documents-section._resign(docId, failed)`.
+- `notification_gates.task_may_notify(..., next_due=...)`: the view gate asks for the person of the due
+  date itself under the by-weekday rotation (the completion kind is judged as stored); `daily_jobs` no
+  longer resolves it. `task_apply._reminded` counts the due date's person.
+  `__init__._shared_lock(hass)` / `_async_drop_shared(hass)`: the last unload takes the runtime down under
+  the build's lock. `parts_runtime._use_edge(part, qty, booked)`. `search_match.fold` maps `İ` first and
+  folds Greek; `calendar._in_window` / `_timed_event_ended`.
+- `PhotoUploadController.hostDisconnected()` gives the previews back and `hostConnected()` makes them anew
+  from the kept files; the session, the uploads and a running upload stay. `dialog-mount`: the task
+  editor's openers check `isLatestAsk` at the last moment before they open. `_PassRecord.passed`: the
+  08:00 timer skips a pass that ran in this process, not a day the catch-up only noted.
+- `DocumentStore.async_add_file(waiting_photo_cap=...)` counts the waiting photos under the blob lock.
+- A delta counter defers its new baseline while the source has no reading (`_reset_pending`); delta counter
+  and runtime call `_note_recovered()` in `reset()`. `IdleTrigger.evaluate` compares the unrounded quiet.
+- `voice_undo.capture` reads through `store_or_cached`; the undo paths wait with `async_wait_object_ready`.
+  `voice_undo.task_out_of_reach(hass, record)` refuses a record whose task cannot be put back (panel:
+  `not_loaded`; voice: new response `undo_not_loaded`), `voice_undo.keep` hands the record back.
+- Search: a combining mark continues a word and never starts one (`_matchable()` / `matchable()`: NFC,
+  fold, marks after a Latin, Greek or Cyrillic letter dropped); `snippet()` finds a word stored in pieces.
+  `document_text.EXTRACT_VERSION` is 2; of the version 1 records only "no text layer" is read again
+  (`_is_current`).
+- Import: `_ImportLineage.used_parts_rewriter` maps a history entry's `used_parts` like task links;
+  `helpers.parts.link_quantity()` is the one quantity rule of a link; `_links_as_stored` caps and
+  deduplicates link lists. `async_import_documents(capped=True, left_out=[...])` applies the per-object
+  cap (the JSON import only).
+- `task/update` keeps the stored schedule of a one-time task when the message names no other one
+  (`schedule_type` absent or `sensor_based`, no interval); `normalize_task_storage` then keeps it one-time
+  unless `due_date` is an explicit null or `interval_days` is set (`update_task` with an interval alone
+  makes an interval task, as before). The dialog's `_keepsDate` marks a task loaded as sensor-based with
+  a date. `vacation/preview` rows carry `before_departure`. `segmentsOf` tracks each run's real start.
+- `MaintenanceStore.heal_done(name)` / `mark_heal_done(name)` (store key `heals`) note a one-time repair;
+  `catalog_heal.heal_catalog_triggers(..., lead_time=False)` leaves the countdown leads alone.
+- `parts_runtime.async_change_part_stock(delivery=False)`: a positive delta that is no parcel.
+- Options flow: `_task_gone()` before every write of a selected task, abort reason `task_gone`.
+- The idle trigger persists the last value beside the start (`idle_last_value`, injected as
+  `trigger_idle_last_value`). `CounterTrigger._evaluate_drop` waits while the first low value is repeated.
+- `helpers/status.compute_status` checks archived before disabled, like the coordinator;
+  `MaintenanceTask.status` passes `paused`.
+- `task_persist.async_move_task` writes the target before it deletes from the source.
+- Frontend: `document-url.openHtmlInNewTab` returns whether a tab opened and sends a toast when not;
+  `PhotoUploadController.release()` hands a running save's uploads to that save; openers of the task
+  editor, the calendar card and the dashboard strategy count their opens; `_loadData` drops an answer
+  older than one already applied. New texts `print_no_tab`, `retry`, `settings_load_failed`.
+- `helpers/url_safety.is_safe_url` refuses `/\host` and `\\host` like `//host`.
+
 ## [2.126.0] - 2026-12-05
 
 Spare parts with a shelf life, a barcode search and a dashboard card of their own, a reworked parts shelf,

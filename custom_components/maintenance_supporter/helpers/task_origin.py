@@ -29,6 +29,11 @@ A task copied with "Duplicate" is the user's own task and does not inherit
 the origin; a duplicated object's tasks keep a template origin (the copy keeps
 the object's template and its review). Moving, editing, export/import and
 replacing the object keep it.
+
+A template task moved to another object is a guest there: its origin notes
+the object it left (``moved_from``, :func:`mark_moved`), and the review does
+not take the guest for a sign that its new object was made from that
+template (bug review 2026-12-05, D10-7). Moved back, the note goes.
 """
 
 from __future__ import annotations
@@ -44,9 +49,13 @@ from ..entity.triggers import normalize_entity_ids
 from .template_usage import OBJECT_TEMPLATE_ID
 
 ORIGIN_KEY = "origin"
+#: In a template task's origin: the entry id of the object it was moved from.
+MOVED_FROM = "moved_from"
 
 _KINDS = frozenset({"integration", "problem_sensor", "template"})
-_FIELDS = frozenset({"kind", "integration", "duty", "direction", "device_id", "entity_label", "entity_id", "template", "task", "lang"})
+_FIELDS = frozenset(
+    {"kind", "integration", "duty", "direction", "device_id", "entity_label", "entity_id", "template", "task", "lang", MOVED_FROM}
+)
 _MAX_LEN = 255
 # 2.118: field → 8-hex fingerprint (helpers/template_fingerprint).
 _FINGERPRINT_MAPS = frozenset({"applied", "declined"})
@@ -101,6 +110,25 @@ def sanitize_origin(value: Any) -> dict[str, Any] | None:
 def task_origin(task: Mapping[str, Any]) -> dict[str, Any] | None:
     """The task's origin, if it has a valid one."""
     return sanitize_origin(task.get(ORIGIN_KEY))
+
+
+def mark_moved(task: dict[str, Any], source_entry_id: str, target_entry_id: str) -> None:
+    """Note on a template task (in place) that it moves from one object to
+    another. The note names the first object it left and stays through
+    further moves; it goes when the task comes back to that object."""
+    origin = task.get(ORIGIN_KEY)
+    if not isinstance(origin, dict) or origin.get("kind") != "template":
+        return
+    if origin.get(MOVED_FROM) == target_entry_id:
+        del origin[MOVED_FROM]
+    elif not origin.get(MOVED_FROM):
+        origin[MOVED_FROM] = source_entry_id
+
+
+def is_guest(task: Mapping[str, Any]) -> bool:
+    """Is this a template task that was moved in from another object?"""
+    origin = task.get(ORIGIN_KEY)
+    return isinstance(origin, Mapping) and bool(origin.get(MOVED_FROM))
 
 
 def origin_is_duty(task: Mapping[str, Any], integration: str, duty: str, direction: str) -> bool:

@@ -5,6 +5,8 @@ of the lead-time reminders."""
 
 from __future__ import annotations
 
+import asyncio
+import logging
 from datetime import date, timedelta
 from functools import partial
 from typing import Any
@@ -174,14 +176,17 @@ async def async_maybe_send_lead_reminders(hass: HomeAssistant) -> None:
                 continue
             # The per-task gates the lead-time kind declares (#173 mute,
             # vacation, snooze) — before the model is even built.
+            # A view that names a person asks who the task is for: under a
+            # rotation by weekday the person of the due date, which the
+            # gate reads from the published result (review 2026-12-06, H4).
             if not task_may_notify(hass, entry.entry_id, task_id, MaintenanceStatus.DUE_SOON, task_data, kind=KIND_LEAD_TIME, manager=nm):
                 continue
+            published = payload.get(task_id)
             task = MaintenanceTask.from_dict(task_data)
             # The days the panel shows: the published result (the refresh
             # applies what the model alone does not, the schedule-time
             # switch), the model only for a task not published yet (DRY audit
             # 2026-10-30, BR6-B12).
-            published = payload.get(task_id)
             days = published.days_until_due if published is not None else task.days_until_due
             next_due = published.next_due if published is not None else (task.next_due.isoformat() if task.next_due else None)
             # days == 0 is a valid lead ("on the due date"); negatives are the
@@ -214,6 +219,8 @@ async def _retention_tick(hass: HomeAssistant, _now: Any) -> None:
 
 
 #: The hour of the morning pass (local), and where its last day is kept.
+_LOGGER = logging.getLogger(__name__)
+
 MORNING_PASS_HOUR = 8
 _PASS_STORE_KEY = f"{DOMAIN}.daily_jobs"
 _PASS_STORE_VERSION = 1
@@ -233,13 +240,25 @@ class _PassRecord:
         self._store: Store[dict[str, Any]] = Store(hass, _PASS_STORE_VERSION, _PASS_STORE_KEY)
         self._day: str | None = None
         self._loaded = False
+        #: Held by a pass from its look at the record to its mark. The timer
+        #: at 08:00 and the catch-up two minutes after a start both wait for
+        #: the disk (the record's load, a job's save): started around 07:58,
+        #: each could find the day unmarked and the pass ran twice (review
+        #: 2026-12-06, M3, follow-up T1).
+        self.lock = asyncio.Lock()
+        #: The day a pass was run in this process. The day on disk can also
+        #: be one the catch-up only noted (a first start with no record
+        #: sends nothing), and that is no pass for the timer to skip.
+        self.passed: str | None = None
 
     async def async_last_day(self) -> str | None:
         if not self._loaded:
             raw = await self._store.async_load()
-            day = raw.get("morning_pass") if isinstance(raw, dict) else None
-            self._day = day if isinstance(day, str) else None
-            self._loaded = True
+            # A mark made while the file was read is the newer word.
+            if not self._loaded:
+                day = raw.get("morning_pass") if isinstance(raw, dict) else None
+                self._day = day if isinstance(day, str) else None
+                self._loaded = True
         return self._day
 
     async def async_mark(self, day: str) -> None:
@@ -253,11 +272,34 @@ def _pass_record(hass: HomeAssistant) -> _PassRecord:
 
 
 async def _weekly_digest_tick(hass: HomeAssistant, _now: Any) -> None:
-    await async_maybe_send_weekly_digest(hass)
-    await async_maybe_send_warranty_reminders(hass)
-    await async_check_part_expiry_and_notify(hass)
-    await async_maybe_send_lead_reminders(hass)
-    await _pass_record(hass).async_mark(dt_util.now().date().isoformat())
+    """The timer at 08:00. A catch-up that got there first has done the
+    day's pass (its load of the record began before 08:00 and ended after).
+    One that only noted the day has not: the timer's pass is the day's."""
+    record = _pass_record(hass)
+    async with record.lock:
+        if record.passed == dt_util.now().date().isoformat():
+            return
+        await _morning_pass(hass)
+
+
+async def _morning_pass(hass: HomeAssistant) -> None:
+    """The day's jobs and its mark; the caller holds the record's lock."""
+    # Each job on its own: one that fails took the later ones with it, and
+    # the day was never marked, so every start after 08:00 sent the digest
+    # again (review 2026-12-06, M3).
+    for job in (
+        async_maybe_send_weekly_digest,
+        async_maybe_send_warranty_reminders,
+        async_check_part_expiry_and_notify,
+        async_maybe_send_lead_reminders,
+    ):
+        try:
+            await job(hass)
+        except Exception:
+            _LOGGER.exception("The morning pass's %s failed", getattr(job, "__name__", "job"))
+    record, today = _pass_record(hass), dt_util.now().date().isoformat()
+    record.passed = today
+    await record.async_mark(today)
 
 
 async def async_catch_up_morning_pass(hass: HomeAssistant, _now: Any = None) -> None:
@@ -265,15 +307,16 @@ async def async_catch_up_morning_pass(hass: HomeAssistant, _now: Any = None) -> 
     run today (L9-7). A first start with no record keeps today's date and
     sends nothing: the version before it may have sent today's at 08:00."""
     record = _pass_record(hass)
-    last = await record.async_last_day()
-    now = dt_util.now()
-    today = now.date().isoformat()
-    if now.hour < MORNING_PASS_HOUR or last == today:
-        return
-    if last is None:
-        await record.async_mark(today)
-        return
-    await _weekly_digest_tick(hass, now)
+    async with record.lock:
+        last = await record.async_last_day()
+        now = dt_util.now()
+        today = now.date().isoformat()
+        if now.hour < MORNING_PASS_HOUR or last == today:
+            return
+        if last is None:
+            await record.async_mark(today)
+            return
+        await _morning_pass(hass)
 
 
 async def _lead_reminder_retry(hass: HomeAssistant, _now: Any) -> None:

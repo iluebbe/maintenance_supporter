@@ -161,6 +161,8 @@ export function scheduleSentence(d: RuleDraft, lang: string): string {
       return `${t("calendar_entity_label", L)}: ${d.calendarEntity || "—"}${calendarSuffix(shift, L, false)}`;
     case "sensor_based": {
       const span = every();
+      // A one-time task with a sensor rule: its date is its schedule.
+      if (!span && d.dueDate) return fill(t("beta_rules_once_on", L), { date: formatDate(d.dueDate, L) });
       if (!span) return t("beta_rules_sensor_only", L);
       return fill(t(d.triggerCombinator === "all" ? "beta_rules_safety_all" : "beta_rules_safety_any", L), { interval: span });
     }
@@ -288,11 +290,11 @@ export function buildRuleRows(d: RuleDraft, ctx: RuleContext): RuleRow[] {
   const sensor = d.scheduleType === "sensor_based";
   rows.push({
     id: "schedule",
-    icon: scheduleIcon(d.scheduleType),
+    icon: scheduleIcon(sensor && d.dueDate && !(parseInt(d.intervalDays, 10) > 0) ? "one_time" : d.scheduleType),
     text: scheduleSentence(d, L),
     chips: [],
     badges: scheduleBadges(d, L),
-    removable: sensor ? parseInt(d.intervalDays, 10) > 0 : d.scheduleType !== "manual",
+    removable: sensor ? parseInt(d.intervalDays, 10) > 0 || !!d.dueDate : d.scheduleType !== "manual",
   });
   if (sensor) {
     const compound = d.trigger.type === "compound";

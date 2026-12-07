@@ -1581,6 +1581,24 @@ def battery_label(row: Mapping[str, Any]) -> str:
     return f"{area} {name}"
 
 
+def excluded_battery_name(hass: HomeAssistant, entity_id: str) -> str:
+    """The name the roster gave a battery that is now excluded: what Battery
+    Notes calls its device, else the device's own name (as #308 names a
+    native row), else the sensor's name, else the entity id. The list of
+    excluded batteries took the sensor's name first, so "Mi Pad 5" stood
+    there as "Mi Pad 5 21051182G Battery level" (bug review 2026-12-05,
+    D10-11)."""
+    state = hass.states.get(entity_id)
+    attrs: Mapping[str, Any] = state.attributes if state is not None else {}
+    if attrs.get("device_name"):
+        return str(attrs["device_name"])
+    reg = er.async_get(hass).async_get(entity_id)
+    device = dr.async_get(hass).async_get(reg.device_id) if reg is not None and reg.device_id else None
+    if device is not None and (device.name_by_user or device.name):
+        return str(device.name_by_user or device.name)
+    return str(attrs.get("friendly_name") or entity_id)
+
+
 def has_replaced_button(hass: HomeAssistant, entity_id: str) -> bool:
     """Whether Battery Notes minted a replaced button for this note's row
     (naming contract first, registry sibling second — the same lookup

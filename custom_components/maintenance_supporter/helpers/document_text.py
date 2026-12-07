@@ -35,7 +35,7 @@ from homeassistant.helpers.storage import Store
 
 from ..const import DOMAIN
 from .managed_timer import ManagedTimer
-from .search_match import query_tokens, snippet, word_score, words
+from .search_match import query_tokens, snippet, substring_allowed, word_score, words
 
 if TYPE_CHECKING:
     from .documents import DocumentStore
@@ -45,8 +45,9 @@ _LOGGER = logging.getLogger(__name__)
 TEXT_STORE_KEY = f"{DOMAIN}.document_text"
 TEXT_STORE_VERSION = 1
 TEXT_SUBDIR = "text"
-#: Bump when the extraction changes shape — every blob is re-extracted.
-EXTRACT_VERSION = 1
+#: Bump when the extraction changes shape — see _is_current for what is
+#: read again.
+EXTRACT_VERSION = 2
 
 #: Caps keep a single 800-page manual from eating the executor and the RAM.
 MAX_PAGES = 150
@@ -58,6 +59,18 @@ STATUS_TEXT = "text"  # extracted, has words
 STATUS_EMPTY = "empty"  # a PDF without a text layer (scan / image-only)
 STATUS_UNSUPPORTED = "unsupported"  # image or other binary — nothing to extract
 STATUS_ERROR = "error"  # pypdf refused it (encrypted, corrupt)
+
+
+def _is_current(meta: dict[str, Any] | None) -> bool:
+    """Whether a blob's record stands as it is. Version 2 changed only what
+    counts as a word (every script, review 2026-12-06): of the version 1
+    records only "no text layer" can come out differently (a PDF in
+    Cyrillic, Chinese or Hindi had no words by the old rule), so only those
+    are read again, not the whole library."""
+    if meta is None:
+        return False
+    version = meta.get("v")
+    return version == EXTRACT_VERSION or (version == 1 and meta.get("status") != STATUS_EMPTY)
 
 #: The delay after Home Assistant started before the backfill begins.
 BACKFILL_DELAY = 120
@@ -83,7 +96,10 @@ def extract_text_sync(path: Path, mime: str) -> dict[str, Any]:
     mime = (mime or "").lower()
     if mime.startswith("text/"):
         try:
-            raw = path.read_bytes()[: MAX_CHARS * 4]
+            # Only what is kept: the whole file (up to 100 MB) was read
+            # to keep its first 480 kB (review 2026-12-06, M19).
+            with path.open("rb") as handle:
+                raw = handle.read(MAX_CHARS * 4)
         except OSError:
             return {"status": STATUS_ERROR, "text": "", "pages": 0, "indexed_pages": 0, "chars": 0}
         text = " ".join(raw.decode("utf-8", errors="replace").split())[:MAX_CHARS]
@@ -170,7 +186,7 @@ class DocumentTextIndex:
 
     def _needs_extraction(self, digest: str) -> bool:
         m = self._meta.get(digest)
-        if m is None or m.get("v") != EXTRACT_VERSION:
+        if m is None or not _is_current(m):
             return True
         # An error recorded before the file check (``seen``) may have been a
         # missing file, not an unreadable one: tried once more (F4).
@@ -183,7 +199,10 @@ class DocumentTextIndex:
     def _add_to_index(self, digest: str, text: str) -> None:
         counts: dict[str, int] = {}
         for w in words(text):
-            if len(w) < 2:
+            # A word of one character says nothing, except where one
+            # character is a word: a Han, kana or Hangul one ("泵"), which a
+            # query may be, too (the matcher's own rule).
+            if len(w) < 2 and not substring_allowed(w):
                 continue
             counts[w] = counts.get(w, 0) + 1
         for w, n in counts.items():
@@ -373,7 +392,7 @@ class DocumentTextIndex:
         indexed = no_text = unsupported = pending = 0
         for digest in self.store.blobs:
             m = self._meta.get(digest)
-            if m is None or m.get("v") != EXTRACT_VERSION:
+            if m is None or not _is_current(m):
                 pending += 1
             elif m.get("status") == STATUS_TEXT:
                 indexed += 1
@@ -405,7 +424,9 @@ class DocumentTextIndex:
             lo = bisect.bisect_left(vocab, tok)
             hi = bisect.bisect_left(vocab, tok + "￿")
             candidates.update(vocab[lo:hi])
-            if len(tok) >= 3:
+            # The matcher's own rule, so a two-character Chinese query reaches
+            # the run it sits in (review 2026-12-06, H1).
+            if substring_allowed(tok):
                 # Substring + typo candidates: a linear pass over the vocabulary —
                 # tens of thousands of words at most, well under a millisecond
                 # per token in CPython for the length filter alone.

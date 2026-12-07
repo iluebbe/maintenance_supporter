@@ -11,6 +11,7 @@ import { css, html, LitElement, nothing, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 
 import { nativeFieldStyles, t } from "../styles";
+import { typed } from "../helpers/typed-value";
 
 export class MsCostInput extends LitElement {
   @property() public value = "";
@@ -69,7 +70,7 @@ export class MsCostInput extends LitElement {
             @click=${() => this._setCredit(true)}>${t("cost_kind_credit", L)}</button>
         </div>
         <input type="number" step="0.01" min="0" inputmode="decimal" class="field-input amount"
-          .value=${this._amount} @input=${this._onInput} />
+          .value=${typed(this._amount)} @input=${this._onInput} />
       </div>
       ${this._credit ? html`<div class="hint">${t("cost_credit_hint", L)}</div>` : nothing}
     `;

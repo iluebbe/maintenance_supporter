@@ -63,7 +63,7 @@ from .const import (
 )
 from .helpers.action_listener import action_entity_ids
 from .helpers.aggregate import task_sensor_entity_id as aggregate_task_sensor_entity_id
-from .helpers.assignees import credited_user, keeps_turn_for, task_user_ids
+from .helpers.assignees import async_refresh_away_users, credited_user, keeps_turn_for, named_person, task_user_ids
 from .helpers.budget import compute_spend
 from .helpers.calendar_source import (
     all_calendar_entity_ids,
@@ -106,6 +106,7 @@ from .helpers.phases import effective_field as _phase_effective
 from .helpers.phases import task_label
 from .helpers.prediction_cache import PredictionCache
 from .helpers.reference_numbers import assign_history_refs, assign_task_refs, next_history_ref
+from .helpers.rotation_turns import BY_WEEKDAY
 from .helpers.schedule import FLAT_RECURRENCE_KEYS, KIND_INTERVAL, KIND_MANUAL, Schedule, read_legacy_fields
 from .helpers.status import combined_due, compute_live_status, needs_both_legs
 from .helpers.task_trace import KIND_DONE_WHEN, observe_statuses
@@ -133,7 +134,7 @@ def _double_tap_age(stamp: float | None) -> float | None:
     return age if age < MANUAL_COMPLETION_DEDUP_SECONDS else None
 
 
-_LIFECYCLE_TYPES = (HistoryEntryType.COMPLETED, HistoryEntryType.SKIPPED, HistoryEntryType.RESET)
+_LIFECYCLE_TYPES = (HistoryEntryType.COMPLETED, HistoryEntryType.SKIPPED, HistoryEntryType.MISSED, HistoryEntryType.RESET)
 
 
 def _recorded_tap_age(task_data: Mapping[str, Any], entry_type: str, before: datetime) -> float | None:
@@ -157,7 +158,13 @@ def _recorded_tap_age(task_data: Mapping[str, Any], entry_type: str, before: dat
         at = stamp_instant(entry.get("timestamp"))
         if newest_at is None or at >= newest_at:
             newest, newest_at = entry, at
-    if newest is None or newest_at is None or newest.get("type") != entry_type or newest.get("auto") or newest_at >= before:
+    if newest is None or newest_at is None or newest.get("auto") or newest_at >= before:
+        return None
+    # The skip of an overdue task is written as "missed": the same tap, and
+    # the newest entry for a completion that follows it (review 2026-12-06,
+    # M13).
+    kind = HistoryEntryType.SKIPPED if newest.get("type") == HistoryEntryType.MISSED else newest.get("type")
+    if kind != entry_type:
         return None
     age = (dt_util.utcnow() - newest_at).total_seconds()
     return age if 0 <= age < MANUAL_COMPLETION_DEDUP_SECONDS else None
@@ -846,6 +853,7 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
         from .helpers.trigger_fallback import (
             evaluate_counter,
             evaluate_due_date,
+            evaluate_idle,
             evaluate_runtime,
             evaluate_state_change,
             evaluate_threshold,
@@ -863,6 +871,8 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
             result = evaluate_runtime(task.trigger_config, entity_ids)
         elif trigger_type == "due_date":
             result = evaluate_due_date(self.hass.states.get, task.trigger_config, entity_ids)
+        elif trigger_type == "idle":
+            result = evaluate_idle(self.hass.states.get, task.trigger_config, entity_ids)
         else:
             return
 
@@ -1153,6 +1163,7 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
                 {**(task_configs.get(task_id) or {}), **task_result.task},
                 kind=KIND_STATUS,
                 manager=nm,
+                next_due=task_result.next_due,
             )
             if not gate:
                 _LOGGER.debug("Task %s not notifiable (%s)", task_id, gate.blocked_by)
@@ -1186,6 +1197,7 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
                         "task_name": _notify_task_label(tr),
                         "status": status,
                         "days_until_due": tr.days_until_due,
+                        "next_due": tr.next_due,
                     }
                     for tid, tr, status, _old in due_now
                 ],
@@ -1455,11 +1467,14 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
         done_by: str | None = None,
         keep_turn: bool | None = None,
         restock_expires: date | None = None,
+        restock_undated: bool = False,
+        completed_by_named: bool = False,
     ) -> None:
         """Mark a task as completed and persist.
 
         ``restock_expires`` (D#292): the date on the package of what a buy
-        task brought in.
+        task brought in; ``restock_undated``: it has none, whatever the
+        part's shelf life says.
 
         ``completed_by`` is the account the completion comes from.
         ``done_by`` and ``keep_turn`` (#293) are the completion dialog's
@@ -1467,6 +1482,11 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
         person, and whether the person on duty keeps the turn. Without them
         the turn stays when another person of the rotation did it
         (helpers/assignees.keeps_turn_for).
+
+        ``completed_by_named``: ``completed_by`` is a person the surface
+        named (the action's ``completed_by``, the owner of a ticked to-do
+        list), not the account in use. Shared with the task, they are who
+        did it, as with the dialog's ``done_by`` (helpers/assignees.named_person).
 
         ``source`` (#173 follow-up) names the surface: panel, qr, nfc, button,
         todo, voice, notification_action, shopping_list, service,
@@ -1491,6 +1511,13 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
         one, and a required note, cost or duration the prefill holds is
         answered. Automatic completions get none of it, nobody did the work.
         """
+        # A deactivated account takes no turn: it keeps none here and is
+        # passed by when the task is handed on (R10-7). Read BEFORE the
+        # snapshot below: nothing may wait between it and the write, or a
+        # change made meanwhile is overwritten by the snapshot (review
+        # 2026-12-06, H7).
+        rotates = bool((self.entry.data.get(CONF_TASKS, {}).get(task_id) or {}).get("rotation_strategy"))
+        away = await async_refresh_away_users(self.hass) if rotates else frozenset()
         merged = self._get_merged_tasks_data()
         if task_id not in merged:
             _LOGGER.error("Task %s not found in entry %s", task_id, self.entry.title)
@@ -1520,9 +1547,17 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
         # A shared device (a kitchen tablet) credits whoever is on duty, the
         # dialog's "done by" whoever it names; the history keeps the account
         # (#233 follow-up, #293).
-        completed_by, completed_via = credited_user(self.hass, merged[task_id], completed_by, done_by)
+        on_duty = merged[task_id]
+        if on_duty.get("rotation_strategy") == BY_WEEKDAY:
+            # The person the due date names, not a stored one (R10-1).
+            on_duty = {**on_duty, "responsible_user_id": MaintenanceTask.from_dict(dict(on_duty)).responsible_user_id}
+        if completed_by_named and not done_by:
+            # A person somebody named, not an account several people use: the
+            # shared-device rule has nothing to guess (R10-4).
+            done_by = named_person(merged[task_id], completed_by)
+        completed_by, completed_via = credited_user(self.hass, on_duty, completed_by, done_by)
         # #293: somebody stood in, so the person on duty keeps the turn.
-        stands_in_for = None if auto else keeps_turn_for(merged[task_id], completed_by, keep_turn)
+        stands_in_for = None if auto else keeps_turn_for(merged[task_id], completed_by, keep_turn, away)
         prefill = (
             quick_complete_values(merged[task_id])
             if not auto and (quick or (unattended and (source or "") not in COMPLETION_SOURCES_UNMANNED))
@@ -1742,6 +1777,7 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
             auto=auto,
             completed_at=completed_at,
             keep_turn=stands_in_for is not None,
+            away=away,
         )
         # #170: the completion's reference number ("8.3-2") — handed out here,
         # in the one place every completion path passes, from the task's
@@ -1820,9 +1856,12 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
         # writes then loses only the rotation — the completion is recorded,
         # and a retried completion can't double-advance the pointer.
         if task.responsible_user_id != pre_rotation_responsible:
-            td = dict(self.entry.data.get(CONF_TASKS, {}).get(task_id, {}))
-            td["responsible_user_id"] = task.responsible_user_id
-            write_task(self.hass, self.entry, task_id, td)
+            # A rotation by weekday derives its person on every read and
+            # stores none (bug review 2026-12-05, R10-1).
+            if task.rotation_strategy != BY_WEEKDAY:
+                td = dict(self.entry.data.get(CONF_TASKS, {}).get(task_id, {}))
+                td["responsible_user_id"] = task.responsible_user_id
+                write_task(self.hass, self.entry, task_id, td)
             # The refresh inside the persist above ran before this write: its
             # data named the previous person until the next refresh, five
             # minutes on (bug audit 2026-10-16, C-M).
@@ -1855,6 +1894,7 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
                     restock_quantity=restock_quantity,
                     used_parts=used_parts,
                     restock_expires=restock_expires,
+                    restock_undated=restock_undated,
                     restock_day=effective_ts.date(),
                 )
         except Exception:
@@ -1874,8 +1914,11 @@ class MaintenanceCoordinator(DataUpdateCoordinator[CoordinatorData]):
         # still named the previous person, so a reminder of the new cycle it
         # sent went to them. Everything goes, and the next refresh tells the
         # next person (audit 2026-11-14, R9-2).
+        # A rotation by weekday hands nothing on: the refresh inside the
+        # persist already read the next person off the new due date, and
+        # what it told them stays (review 2026-12-06, H4).
         if is_latest:
-            handed_on = task.responsible_user_id != pre_rotation_responsible
+            handed_on = task.rotation_strategy != BY_WEEKDAY and task.responsible_user_id != pre_rotation_responsible
             self._clear_notification_state(task_id, reminded=merged[task_id], since=None if handed_on else sent_before)
 
         _LOGGER.debug("Maintenance completed: %s on %s", task.name, self.maintenance_object.name)

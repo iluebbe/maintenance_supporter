@@ -28,7 +28,7 @@ import { formatDate, formatDateTime, formatTimeOfDay, t } from "../styles";
 import { fmtDateTime, fmtXTick, rangeAddsNothing, timeTicks } from "../renderers/chart-utils";
 import { entityName } from "../helpers/trigger-entities";
 import { spanText } from "../helpers/span-text";
-import { stampMs } from "../helpers/ha-time";
+import { displayTimeZone, stampMs, ymdIn } from "../helpers/ha-time";
 import {
   type AlertRule,
   type Episode,
@@ -65,6 +65,14 @@ function fill(text: string, values: Record<string, string>): string {
   return Object.entries(values).reduce((s, [k, v]) => s.split(`{${k}}`).join(v), text);
 }
 
+/** When an alert ended: the time of day, with the date when that is not
+ *  the day it began (a mark's tooltip said "Mon 22:10 – 06:40" for an alert
+ *  of three days; review 2026-12-06, M28). */
+function endText(start: number, end: number, lang: string): string {
+  const zone = displayTimeZone();
+  return ymdIn(start, zone) === ymdIn(end, zone) ? formatTimeOfDay(new Date(end), lang) : formatDateTime(iso(end), lang);
+}
+
 function iso(ms: number): string {
   return new Date(ms).toISOString();
 }
@@ -74,12 +82,14 @@ function str(v: unknown): string {
 }
 
 /** One condition of an AND/OR rule, as the timeline draws it. `rule` null:
- *  it counts up until the service (no course to draw). */
+ *  no course to draw. `counts` says why, where that is known: it counts up
+ *  until the service (helpers/state-timeline.ts, `conditionCounts`). */
 export interface TimelineCondition {
   label: string;
   entityIds: string[];
   logic: "any" | "all";
   rule: AlertRule | null;
+  counts: boolean;
 }
 
 /** One line: the result, a sensor, a condition or a condition's sensor. */
@@ -265,7 +275,10 @@ export class MaintenanceStateTimeline extends LitElement {
       this.conditions.forEach((c, i) => {
         const id = `c${i}`;
         if (!c.rule) {
-          lanes.push({ id, name: c.label, kind: "condition", segs: [], eps: [], note: t("timeline_condition_counts", L) });
+          // Only a condition that counts is said to count: an attribute, an
+          // idle time or a date is just not drawn (bug review 2026-12-05, F10-8).
+          const note = t(c.counts ? "timeline_condition_counts" : "timeline_condition_not_drawn", L);
+          lanes.push({ id, name: c.label, kind: "condition", segs: [], eps: [], note });
           return;
         }
         const rule = c.rule;
@@ -484,7 +497,7 @@ export class MaintenanceStateTimeline extends LitElement {
     const title = (e: Episode): string =>
       e.endUnknown
         ? this._episodeText(e, L, true)
-        : `${formatDateTime(iso(e.start), L)} – ${e.end === null ? "…" : formatTimeOfDay(new Date(e.end), L)}${e.end === null ? "" : ` · ${spanText(e.end - e.start, L)}`}`;
+        : `${formatDateTime(iso(e.start), L)} – ${e.end === null ? "…" : endText(e.start, e.end, L)}${e.end === null ? "" : ` · ${spanText(e.end - e.start, L)}`}`;
     const inView = (s: { start: number; end: number }) => s.start < t1 && s.end > t0;
     const clip = (a: number, b: number) => span(Math.max(a, t0), Math.min(b, t1));
     if (l.note) {

@@ -84,6 +84,7 @@
   "batteries_buy": " To buy: {needs}.",
   "undo_none": "There is nothing of yours to undo from the last {minutes} minutes.",
   "undo_changed": "'{task}' has changed since, so I left it as it is.",
+  "undo_not_loaded": "I can't undo '{task}' right now, because its object is not loaded.",
   "undone_completed": "Undone: '{task}' on {object} is no longer completed.",
   "undone_reading": "Undone: the reading for '{task}' on {object} is removed.",
   "undone_skipped": "Undone: '{task}' on {object} is no longer skipped.",

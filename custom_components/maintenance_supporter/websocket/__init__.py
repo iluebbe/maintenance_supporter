@@ -39,6 +39,7 @@ from ..helpers.aggregate import (
     task_entity_id,
 )
 from ..helpers.aggregate import object_slug as aggregate_object_slug
+from ..helpers.assignees import away_user_ids
 from ..helpers.global_options import get_global_entry, get_global_options
 from ..helpers.i18n import normalize_language
 from ..helpers.parts import MAX_CONSUME_QUANTITY, is_mailto_url, is_part_low, order_lines, resolve_shopping_url, short_for_tasks
@@ -278,7 +279,12 @@ def _build_task_summary(
         # D#284: whose turn the coming dates are (empty without a rotation),
         # far enough for the calendar to show each person their own dates.
         "upcoming_turns": upcoming_turns(
-            task_data, today=dt_util.now().date(), times_performed=ct.times_performed or 0, per_person=TURNS_PER_PERSON
+            task_data,
+            today=dt_util.now().date(),
+            times_performed=ct.times_performed or 0,
+            per_person=TURNS_PER_PERSON,
+            # Only a rotation asks who is away (R10-7).
+            away=away_user_ids(hass) if task_data.get("rotation_strategy") else (),
         ),
         "earliest_completion_days": task_data.get("earliest_completion_days"),
         "entity_slug": task_data.get("entity_slug"),

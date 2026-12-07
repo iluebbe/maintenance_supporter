@@ -311,6 +311,10 @@ def _trigger_target_and_unit(hass: HomeAssistant, tc: Mapping[str, Any]) -> tupl
         return tc.get("trigger_target_changes"), None
     if ttype == TriggerType.DUE_DATE:
         return tc.get("trigger_days_before") or 0, "d"
+    # The idle rule counts quiet days: it fell through to the threshold's
+    # answer, no limit and the watched entity's unit (review 2026-12-06, L3).
+    if ttype == TriggerType.IDLE:
+        return tc.get("trigger_idle_days"), "d"
     if ttype == TriggerType.COMPOUND:
         return None, None
 
@@ -551,6 +555,9 @@ async def _handle_complete(call: ServiceCall) -> None:
             # scan itself passes via_tag_scan to satisfy require_tag_scan.
             tag_verified=bool(call.data.get("via_tag_scan")),
             consume_linked_parts=bool(call.data.get("consume_parts")),
+            # A person the call named is who did it, also when their account
+            # is listed as a shared device (R10-4).
+            completed_by_named=bool(call.data.get("completed_by")),
         )
 
     await _run_per_task(hass, _one, entity_ids, "complete")

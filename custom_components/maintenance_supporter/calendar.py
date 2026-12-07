@@ -532,22 +532,34 @@ def _day_names(width: str, locale: str) -> Any:
     key = (width, locale)
     cached = _DAY_NAMES_CACHE.get(key)
     if cached is None:
-        from babel.dates import get_day_names
-
-        cached = get_day_names(width, locale=locale)  # type: ignore[arg-type]
+        cached = _load_day_names(width, locale)
         _DAY_NAMES_CACHE[key] = cached
     return cached
+
+
+def _load_day_names(width: str, locale: str) -> Any:
+    """babel's day names for one of our language keys. babel writes a region
+    or a script with an underscore (``pt_BR``, ``zh_Hant``) and raises for
+    ``pt-br`` and ``zh-hant``: with Home Assistant in Brazilian Portuguese or
+    Traditional Chinese the calendar platform's setup failed and there was no
+    calendar entity (found in the bug review of 2026-12-05). A language babel
+    does not know reads English, as everywhere else."""
+    from babel.core import UnknownLocaleError
+    from babel.dates import get_day_names
+
+    try:
+        return get_day_names(width, locale=locale.replace("-", "_"))  # type: ignore[arg-type]
+    except (UnknownLocaleError, LookupError, ValueError):
+        return get_day_names(width, locale="en")  # type: ignore[arg-type]
 
 
 async def async_warm_day_names(hass: HomeAssistant, locale: str) -> None:
     """Preload babel day-name locale data off the event loop (#88)."""
 
     def _load() -> None:
-        from babel.dates import get_day_names
-
         for width in ("abbreviated", "wide"):
             if (width, locale) not in _DAY_NAMES_CACHE:
-                _DAY_NAMES_CACHE[(width, locale)] = get_day_names(width, locale=locale)
+                _DAY_NAMES_CACHE[(width, locale)] = _load_day_names(width, locale)
 
     await hass.async_add_executor_job(_load)
 
@@ -643,6 +655,25 @@ def _task_label(task: MaintenanceTask, hass: HomeAssistant | None = None) -> str
         titles,
     )
 
+def _aware(moment: datetime) -> datetime:
+    return moment if moment.tzinfo else moment.replace(tzinfo=dt_util.DEFAULT_TIME_ZONE)
+
+
+def _timed_event_ended(event: CalendarEvent, now: datetime) -> bool:
+    """Whether a timed event is over; an all-day one is not judged here."""
+    end = event.end
+    return isinstance(end, datetime) and _aware(end) <= now
+
+
+def _in_window(event: CalendarEvent, start: datetime, end: datetime) -> bool:
+    """Whether a timed event overlaps [start, end), as Home Assistant's own
+    calendars answer; an all-day event was picked by its day already."""
+    begins, ends = event.start, event.end
+    if not isinstance(begins, datetime) or not isinstance(ends, datetime):
+        return True
+    return _aware(ends) > _aware(start) and _aware(begins) < _aware(end)
+
+
 class MaintenanceCalendar(CalendarEntity):
     """Calendar entity aggregating all maintenance tasks."""
 
@@ -702,18 +733,22 @@ class MaintenanceCalendar(CalendarEntity):
     def event(self) -> CalendarEvent | None:
         """Return the next upcoming event (cached for up to 1 hour)."""
         now = dt_util.now()
-        if self._cache_time is not None and (now - self._cache_time).total_seconds() < 3600:
-            return self._cached_next_event
+        # The cached event is good until it ends. Home Assistant arms an
+        # alarm for the end of the current event and reads this again when
+        # it fires: answered from the cache with the event just over, it
+        # armed nothing for the next one and the entity stayed "on" until
+        # the next refresh (review 2026-12-06, follow-up T3).
+        cached = self._cached_next_event
+        if (
+            self._cache_time is not None
+            and (now - self._cache_time).total_seconds() < 3600
+            and not (cached is not None and _timed_event_ended(cached, now))
+        ):
+            return cached
 
         # A timed event of today that has already ended is not the next one
         # (bug audit 2026-10-16): it sorted first and the entity showed it.
-        def _ended(e: CalendarEvent) -> bool:
-            end = e.end
-            if not isinstance(end, datetime):
-                return False
-            return (end if end.tzinfo else end.replace(tzinfo=dt_util.DEFAULT_TIME_ZONE)) <= now
-
-        events = [e for e in self._get_all_events(now, now + timedelta(days=365)) if not _ended(e)]
+        events = [e for e in self._get_all_events(now, now + timedelta(days=365)) if not _timed_event_ended(e, now)]
         if events:
             # Events mix all-day (date) and timed (datetime) starts since v1.0.41.
             # Normalise to datetime for comparison so sort doesn't TypeError.
@@ -737,8 +772,15 @@ class MaintenanceCalendar(CalendarEntity):
         start_date: datetime,
         end_date: datetime,
     ) -> list[CalendarEvent]:
-        """Return calendar events within the date range."""
-        return self._get_all_events(start_date, end_date)
+        """Return calendar events within the date range.
+
+        The events are collected by day. A timed one is then held against
+        the window itself: asked for the next hour (`calendar.get_events`,
+        the calendar's HTTP view), the answer listed every timed task of
+        the day (review 2026-12-06, follow-up T3). An all-day event covers
+        its day and stays.
+        """
+        return [e for e in self._get_all_events(start_date, end_date) if _in_window(e, start_date, end_date)]
 
     def _get_all_events(
         self,

@@ -23,8 +23,10 @@ from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
 
 from ..const import CONF_TASKS, DOMAIN, NOTIFICATION_MANAGER_KEY
+from ..models.maintenance_task import MaintenanceTask
 from .aggregate import get_runtime_data, get_store
 from .assignees import task_user_ids
+from .rotation_turns import rotates_by_weekday
 from .sanitize import normalize_people
 from .schedule import normalize_task_storage
 from .task_fields import COMPACT_KEEPS_EMPTY, UNSTORED_TASK_FIELDS
@@ -150,9 +152,29 @@ def note_task_edit(
     if told:
         told = told[:_MAX_TRACED_FIELDS]
         record_trace(hass, entry_id, task_id, KIND_EDITED, fields=told, changes=changed_values(old, new, told))
-    if task_user_ids(old) != task_user_ids(new):
+    if _reminded(hass, entry_id, task_id, old) != _reminded(hass, entry_id, task_id, new):
         _hand_over_reminder(hass, entry_id, task_id, old)
     return edited
+
+
+def _reminded(hass: HomeAssistant, entry_id: str, task_id: str, task: Mapping[str, Any]) -> tuple[list[str], Any]:
+    """What decides whose phones carry a task's reminder: the people it is
+    for and, under the rotation by weekday, whose day is whose and whose
+    day the due date is. The stored task names no person there, so new days
+    alone left the reminder with the person of the old ones (review
+    2026-12-06, H4), and so did a due date moved to somebody else's weekday
+    (its follow-up, B3)."""
+    if not rotates_by_weekday(task):
+        return task_user_ids(task), None
+    return task_user_ids(task), (task.get("weekday_assignees"), _person_of_the_day(hass, entry_id, task_id, task))
+
+
+def _person_of_the_day(hass: HomeAssistant, entry_id: str, task_id: str, task: Mapping[str, Any]) -> str | None:
+    """Whose weekday the due date of these settings falls on. The due date
+    needs what the store knows of the task (when it was last done)."""
+    store = get_store(hass, entry_id)
+    merged = store.merge_task_data(task_id, task) if store is not None else task
+    return MaintenanceTask.from_dict(dict(merged)).responsible_user_id
 
 
 def _hand_over_reminder(hass: HomeAssistant, entry_id: str, task_id: str, before: Mapping[str, Any]) -> None:

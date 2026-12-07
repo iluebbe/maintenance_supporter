@@ -687,6 +687,67 @@ home-assistant/android: collect `clipData` URIs in `parseResult`, fall back
 to `parseResult` otherwise (~10 lines). File an issue/PR there; once it
 ships, drop the Android fallback in `helpers/companion.ts`.
 
+### 🟡 Deferred from the bug review 2026-12-05 (documented, not fixed)
+The review of 2.126.0 had 46 findings. 2.126.1 fixes them except for one,
+left on purpose:
+
+- **A template task between its `added` day and the update** (D10-8): an
+  object made from a template after a task's `added` day, but before the
+  version with that task was installed, is never offered the task (and on
+  release day, west of UTC, the mirror case). A clean fix records at creation
+  which template tasks existed. Rare, and the task is one manual add away.
+
+### 🟡 Deferred from the code review 2026-12-06 (confirmed, not fixed)
+A second review of the same tree. 2.126.1 fixes what it confirmed except for
+the points below.
+
+Left as it is, on purpose:
+
+- **Resume re-anchors disabled tasks**: `pause.wants_fresh_cycle` does not
+  look at `enabled`, so a task that is switched off starts a fresh cycle when
+  its object resumes. Leaving it alone would make it overdue by the whole
+  pause once it is switched on again.
+
+Left over from what 2.126.1 fixed:
+
+- **Printables in the iOS and macOS apps**: the print buttons now say that a
+  new tab is needed, but there is still no way to print there. The pages are
+  blob addresses, which mean nothing outside the page that made them; printing
+  from the apps needs a server route for the generated pages.
+- **Search**: a query without vowel points does not find a pointed Arabic or
+  Hebrew word; Thai, Lao and Khmer text without spaces is one word, in which
+  a query of one or two characters is not found; a zero-width joiner splits a
+  word (Persian, some Indic conjuncts).
+- **Moving a task**: a delete that fails half way leaves the task on its new
+  object without its group, document and vacation links, and `task/move`
+  reloads neither object after an unexpected error.
+- **To-do mirror**: a tick on a row whose task was completed elsewhere at the
+  same moment still completes the task.
+- **Document caps**: only the JSON import caps the documents per object; the
+  ZIP restore and *Replace object* do not (Replace has no task map, so
+  completion photos would count against the cap).
+- **Import, used parts**: two objects that name each other's shared part only
+  in their history resolve one direction; `parts_cost` of an entry is not
+  recomputed when two links to the same part collapse into one.
+- **Idle rule inside a compound trigger**: the last value on record is
+  persisted there too, but no test covers it.
+- **A one-time task with a sensor rule**: a task stored with both keeps
+  both, but the task dialog cannot make one: adding a sensor rule to a
+  one-time task there still replaces its date (the `add_task` and
+  `update_task` actions and an import can).
+
+Larger rework the review suggested (no bug behind it today):
+
+- One lock around a task's mutations in the coordinator and the notification
+  manager (mind re-entrance on the completion → refresh → auto-complete path).
+- Shared number validators (finite, range) instead of per-site checks.
+- Counter and runtime triggers on the delayed-save helper the other triggers
+  use.
+- The text index's word matching off the event loop (measure first).
+- Splitting the largest modules (`maintenance-panel.ts`, `task-dialog.ts`,
+  `settings-view.ts`, `coordinator.py`, the JSON import), and the string
+  tables of notifications and calendar into data files.
+
 ### 🟡 Deferred from the bug audit 2026-09-12
 
 - **PDF text extraction has no byte budget before the character cap**: `page.extract_text()` decompresses a page's

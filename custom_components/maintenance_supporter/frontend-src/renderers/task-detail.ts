@@ -21,6 +21,7 @@ import { isInertTask } from "../status-constants";
 import { entityName } from "../helpers/trigger-entities";
 import { t, formatDate, formatDayCount, formatNumber, formatRecurrence, formatCost, formatDuration } from "../styles";
 import { renderRefChip } from "../helpers/reference";
+import { haTimeZone, ymdIn } from "../helpers/ha-time";
 import type { AdvancedFeatures, CompleteWhen, HomeAssistant, MaintenanceTask, ManualDocRef } from "../types";
 import { renderTriggerSection, type SparklineContext } from "./sparkline";
 import { dueDaysOf } from "./progress";
@@ -401,7 +402,12 @@ function renderKPIBar(task: MaintenanceTask, ctx: TaskDetailContext) {
   // check 2026-10-16). They show the device's date then, marked as such.
   const tc = task.trigger_config;
   const fromSensor = task.next_due == null && tc?.type === "due_date" && task.trigger_current_value != null;
-  const nextDue = fromSensor ? new Date(Date.now() + (task.trigger_current_value as number) * 86_400_000).toISOString() : task.next_due;
+  // The day of that instant where Home Assistant is, as every other due
+  // date: shown as an instant, a viewer west of it read the day before. A
+  // minute of slack for the rounded days (review 2026-12-06, M29).
+  const nextDue = fromSensor
+    ? ymdIn(Date.now() + (task.trigger_current_value as number) * 86_400_000 + 60_000, haTimeZone())
+    : task.next_due;
   const daysUntil = fromSensor ? dueDaysOf(task.trigger_current_value as number) : task.days_until_due;
   const warnWithin = fromSensor ? (tc?.trigger_days_before ?? 0) : task.warning_days;
   const daysClass = daysUntil !== null && daysUntil !== undefined

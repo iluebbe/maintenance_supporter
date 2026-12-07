@@ -16,11 +16,13 @@ The reading is the days of quiet so far. The count starts again with the
 next change (or the device coming back), and with a completion: checking
 on it is the maintenance, and the task is due again after another quiet
 stretch. The moment the quiet began is persisted, so a restart does not
-start the count over (Home Assistant's own ``last_changed`` does).
+start the count over (Home Assistant's own ``last_changed`` does), and so is
+the value it is counted on: a change made while nobody listened starts it.
 """
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
@@ -34,7 +36,9 @@ from ...const import (
     IDLE_NO_CHANGE,
     IDLE_UNAVAILABLE,
     UNAVAILABLE_STATES,
+    HistoryEntryType,
 )
+from ...helpers.dates import stamp_instant
 from ...helpers.managed_timer import ManagedTimer
 from .base_trigger import BaseTrigger
 
@@ -43,6 +47,8 @@ if TYPE_CHECKING:
 
 #: The persisted start of the quiet (per entity, ISO timestamp).
 IDLE_SINCE_KEY = "idle_since"
+#: The value the quiet is counted on (per entity; the no-change kind only).
+IDLE_LAST_VALUE_KEY = "idle_last_value"
 
 
 def _parse(raw: Any) -> datetime | None:
@@ -62,7 +68,13 @@ class IdleTrigger(BaseTrigger):
         mode = trigger_config.get(CONF_TRIGGER_IDLE_MODE)
         self._mode = mode if mode in IDLE_MODES else IDLE_NO_CHANGE
         self._since: datetime | None = _parse(trigger_config.get("trigger_idle_since"))
-        self._last_value: str | None = None
+        # The value on record, so that the first reading after a start is
+        # compared with the one before it: seeded from that first reading, a
+        # change made while Home Assistant was down (or before the entity
+        # reported at boot) did not start the count again, and a door used
+        # during the restart still read "idle" (review 2026-12-06, M9.3).
+        recorded = trigger_config.get("trigger_idle_last_value")
+        self._last_value: str | None = recorded if isinstance(recorded, str) and self._mode == IDLE_NO_CHANGE else None
         self._idle_timer = ManagedTimer(hass, f"IdleTrigger:{self.entity_id}:idle")
 
     # ── the reading: days of quiet ───────────────────────────────────────────
@@ -83,7 +95,11 @@ class IdleTrigger(BaseTrigger):
         return round(self._quiet_days(), 2)
 
     def evaluate(self, value: float) -> bool:
-        return self._since is not None and value >= self._idle_days
+        # The quiet itself, not the two decimals that are shown: rounded up,
+        # a reading in the last seven minutes fired the rule early, and the
+        # periodic check (trigger_fallback.evaluate_idle), which compares
+        # unrounded, took it back (review 2026-12-06, M9).
+        return self._since is not None and self._quiet_days() >= self._idle_days
 
     # ── setup and events ─────────────────────────────────────────────────────
 
@@ -95,19 +111,65 @@ class IdleTrigger(BaseTrigger):
         unavailable = state is None or state.state in UNAVAILABLE_STATES
         if self._mode == IDLE_UNAVAILABLE:
             if not unavailable:
-                self._since = None
+                # It reports: a start on record is over, and the record is
+                # told. Left in the Store, the old date was taken for the
+                # start of an outage at a later restart whose setup ran
+                # before the device had a state, and the rule fired at once
+                # (bug review 2026-12-05, N10-4).
+                if self._since is not None:
+                    self._since = None
+                    self._persist_soon(self._persist_runtime)
             elif self._since is None:
                 self._since = dt_util.utcnow()
                 self._persist_soon(self._persist_runtime)
         else:
-            if state is not None and not unavailable:
-                self._last_value = self._value_of(state)
+            value = self._value_of(state) if state is not None and not unavailable else None
+            if state is not None and value is not None and value != self._last_value:
+                if self._last_value is not None and self._since is not None:
+                    # Another value than the one on record: it changed while
+                    # nobody listened, so the count starts where Home
+                    # Assistant saw that reading begin (review 2026-12-06,
+                    # M9.3).
+                    self._since = max(self._since, self._seen_at(state))
+                self._last_value = value
+                self._persist_soon(self._persist_runtime)
             if self._since is None:
                 # Home Assistant's last change is the best guess there is the
                 # first time (it starts over at every restart, ours does not).
-                self._since = dt_util.as_utc(state.last_changed) if state is not None else dt_util.utcnow()
+                since = dt_util.as_utc(state.last_changed) if state is not None else dt_util.utcnow()
+                # Never before the task's last completion: one made while no
+                # task sensor ran the rule (the object was reloading) clears
+                # the start on record, and the last change, older than that
+                # completion, brought the task just done back as triggered
+                # (bug review 2026-12-05, N10-4).
+                done = self._last_completion()
+                self._since = max(since, done) if done is not None else since
                 self._persist_soon(self._persist_runtime)
         self._reevaluate()
+
+    def _last_completion(self) -> datetime | None:
+        """When the task was last completed, from its history; None when it
+        never was. Looked up on the coordinator's class, as
+        BaseTrigger._already_announced does: a mocked coordinator and the
+        compound condition proxy have no such read."""
+        read = getattr(type(self._coordinator), "merged_task", None)
+        task = read(self._coordinator, self._task_id) if callable(read) else None
+        if not isinstance(task, Mapping):
+            return None
+        stamps = [
+            stamp_instant(entry.get("timestamp"))
+            for entry in task.get("history") or []
+            if isinstance(entry, Mapping) and entry.get("type") == HistoryEntryType.COMPLETED
+        ]
+        # An unreadable stamp sorts first and a stamp ahead of the clock
+        # counts as now: neither may hold the count back.
+        return min(max(stamps), dt_util.utcnow()) if stamps else None
+
+    def _seen_at(self, state: State) -> datetime:
+        """When the reading on hand began, as Home Assistant has it (an
+        attribute has no time of its own: the state's last write)."""
+        seen = state.last_updated if self.attribute else state.last_changed
+        return min(dt_util.as_utc(seen), dt_util.utcnow())
 
     def _listen(self) -> Any:
         from homeassistant.helpers.event import async_track_state_change_event
@@ -133,7 +195,10 @@ class IdleTrigger(BaseTrigger):
             self._last_value = value
             self._quiet_from(dt_util.utcnow())
             return
-        self._last_value = value
+        if self._last_value is None:
+            # The first reading there is: on record, for the next start.
+            self._last_value = value
+            self._persist_soon(self._persist_runtime)
         self._reevaluate()
 
     def _quiet_from(self, since: datetime | None) -> None:
@@ -179,6 +244,8 @@ class IdleTrigger(BaseTrigger):
 
     async def _persist_runtime(self) -> None:
         data: dict[str, Any] = {IDLE_SINCE_KEY: self._since.isoformat()} if self._since is not None else {}
+        if self._last_value is not None:
+            data[IDLE_LAST_VALUE_KEY] = self._last_value
         await self._coordinator.async_persist_trigger_runtime(self._task_id, data, entity_id=self.entity_id)
 
     async def async_teardown(self) -> None:

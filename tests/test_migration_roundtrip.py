@@ -156,13 +156,19 @@ async def _seed(hass: HomeAssistant, global_entry: MockConfigEntry) -> dict[str,
                     # #222: counts when used, whatever the household says.
                     "cost_mode": "use",
                 }
-            )
+            ),
+            # D#292: dated stock. On a part of its own: a reusable part has
+            # no expiry dates (bug review 2026-12-05, P10-6).
+            "part_b": normalize_part({"id": "part_b", "name": "Sealant", "unit": "pcs", "shelf_life_days": 365}),
         },
     }
     rig = MockConfigEntry(domain=DOMAIN, title=FULL_OBJECT["name"], data=rig_data, unique_id="maintenance_supporter_migration_rig")
     rig.add_to_hass(hass)
 
     kitchen_task = {**build_task_data(task_id="kitchen_task", name="Descale"), "object_id": "kitchen_obj", "created_at": "2026-02-01"}
+    # A person named by hand: the rig's task rotates by weekday, and such a
+    # task stores no person (bug review 2026-12-05, R10-1).
+    kitchen_task["responsible_user_id"] = alice.id
     one_time = {**build_task_data(task_id="once_task"), **ONE_TIME_TASK, "object_id": "kitchen_obj", "created_at": "2026-03-01"}
     calendar = {**build_task_data(task_id="bins_task"), **CALENDAR_TASK, "object_id": "kitchen_obj", "created_at": "2026-03-02"}
     for flat in ("schedule_type", "interval_days", "interval_unit", "interval_anchor"):
@@ -180,7 +186,8 @@ async def _seed(hass: HomeAssistant, global_entry: MockConfigEntry) -> dict[str,
     rig_store = hass.data[STORES_CACHE_KEY][rig.entry_id]
     rig_store.set_part_stock("part_a", 1)  # below the threshold → a buy task
     rig_store.set_part_restoring("part_a", 1)  # #208: 1 + 1 waiting = 2 owned, still at it
-    rig_store.set_part_batches("part_a", [{"quantity": 1, "expires": "2031-03-31"}])  # D#292: the one in stock has a date
+    rig_store.set_part_stock("part_b", 3)
+    rig_store.set_part_batches("part_b", [{"quantity": 1, "expires": "2031-03-31"}])  # D#292: one of the three has a date
     rig_store.set_checklist_progress(task["id"], {"step1": True})
     await rig_store.async_save()
     from custom_components.maintenance_supporter.parts_runtime import async_reconcile_buy_tasks

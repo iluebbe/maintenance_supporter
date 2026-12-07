@@ -471,9 +471,9 @@ describe("a threshold on a code, and an AND/OR rule's conditions", () => {
       connection: { sendMessagePromise: async (msg: Record<string, unknown>) => (msg.type === "maintenance_supporter/task/trace" ? record : answer) },
     } as unknown as HomeAssistant;
     const conditions = [
-      { label: "Freezer, Fridge: above -10 °C", entityIds: [TEMP, TEMP2], logic: "any" as const, rule: conditionRule({ type: "threshold", trigger_above: -10 }) },
-      { label: "Freezer door: changes to on", entityIds: [DOOR], logic: "any" as const, rule: conditionRule({ type: "state_change", trigger_to_state: "on" }) },
-      { label: "Compressor: 500 h", entityIds: ["switch.compressor"], logic: "any" as const, rule: null },
+      { label: "Freezer, Fridge: above -10 °C", entityIds: [TEMP, TEMP2], logic: "any" as const, rule: conditionRule({ type: "threshold", trigger_above: -10 }), counts: false },
+      { label: "Freezer door: changes to on", entityIds: [DOOR], logic: "any" as const, rule: conditionRule({ type: "state_change", trigger_to_state: "on" }), counts: false },
+      { label: "Compressor: 500 h", entityIds: ["switch.compressor"], logic: "any" as const, rule: null, counts: true },
     ];
     const el = await fixture<MaintenanceStateTimeline>(html`<maintenance-state-timeline style="width: 800px"
       .hass=${fake} .conditions=${conditions} .compoundLogic=${"AND"} .rangeDays=${7} .lang=${"en"}

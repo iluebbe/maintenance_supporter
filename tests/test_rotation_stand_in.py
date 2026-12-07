@@ -90,7 +90,7 @@ def test_the_rule_gives_what_the_dialog_shows() -> None:
     vectors = json.loads(_VECTORS.read_text(encoding="utf-8"))["vectors"]
     assert len(vectors) > 12
     for v in vectors:
-        assert keeps_turn_for(v["task"], v["completed_by"], v["keep_turn"]) == v["expected"], v["note"]
+        assert keeps_turn_for(v["task"], v["completed_by"], v["keep_turn"], v.get("away", ())) == v["expected"], v["note"]
 
 
 def test_a_random_rotation_keeps_the_turn_too() -> None:

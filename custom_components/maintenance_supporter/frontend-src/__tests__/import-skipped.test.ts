@@ -8,7 +8,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/settings-view.js";
 import type { MaintenanceSettingsView } from "../components/settings-view";
-import { IMPORT_SKIPPED_SHOWN, importSkipped } from "../helpers/import-format";
+import { IMPORT_SKIPPED_SHOWN, IMPORT_WARNINGS_SHOWN, importSkipped, importWarnings } from "../helpers/import-format";
 import { DEFAULT_FEATURES, createMockHass } from "./_test-utils.js";
 
 const CSV = "object_name,task_name\nOther,Example Two";
@@ -167,5 +167,61 @@ describe("settings: an import that left objects out", () => {
     await p.send('{"objects": [{"object": {"name": "Boiler"}}]}');
     expect(p.notices().map((n) => n.kind)).to.deep.equal(["exists"]);
     expect(p.toasts).to.deep.equal([]);
+  });
+});
+
+describe("import: what was dropped inside an imported object (bug review 2026-12-05, D10-2)", () => {
+  const warned = (el: MaintenanceSettingsView) =>
+    [...el.shadowRoot!.querySelectorAll<HTMLElement>(".import-warnings li")].map((n) => (n.textContent ?? "").replace(/\s+/g, " ").trim());
+
+  it("reads the warnings per object and leaves out what is none", () => {
+    expect(importWarnings([
+      { name: "Boiler", warnings: ["part 'Anode' skipped: stock is not a number", "task 'Descale': trigger dropped"] },
+      { name: "Pump", task_count: 2 },
+      { name: " ", warnings: ["x"] },
+      { name: "Shed", warnings: [3, "", "  "] },
+      null,
+      "text",
+    ])).to.deep.equal([
+      { name: "Boiler", warnings: ["part 'Anode' skipped: stock is not a number", "task 'Descale': trigger dropped"] },
+      { name: "?", warnings: ["x"] },
+    ]);
+    expect(importWarnings(undefined)).to.deep.equal([]);
+    expect(importWarnings({ name: "Boiler", warnings: ["x"] })).to.deep.equal([]);
+  });
+
+  it("shows a part of a long list of one object and counts the rest", () => {
+    const many = Array.from({ length: IMPORT_WARNINGS_SHOWN + 4 }, (_, i) => `warning ${i}`);
+    const [boiler] = importWarnings([{ name: "Boiler", warnings: many }]);
+    expect(boiler.warnings.length).to.equal(IMPORT_WARNINGS_SHOWN + 1);
+    expect(boiler.warnings[IMPORT_WARNINGS_SHOWN]).to.equal("… (+4)");
+  });
+
+  it("the page names them under the field, beside the success", async () => {
+    const p = await page([{ created: 2, imported: [{ name: "Boiler", warnings: ["task 'Descale': trigger dropped"] }, { name: "Pump" }] }]);
+    await p.send(CSV);
+    expect(warned(p.el)).to.deep.equal(["Boiler: task 'Descale': trigger dropped"]);
+    expect(p.el.shadowRoot!.querySelector(".import-warnings")!.textContent).to.contain("not everything in the file arrived");
+    expect(p.toasts, "the objects did arrive").to.deep.equal(["2 objects imported successfully."]);
+    expect(p.text(), "nothing to correct and send again").to.equal("");
+  });
+
+  it("drops them with the next import, also one that fails", async () => {
+    const p = await page([{ created: 1, imported: [{ name: "Boiler", warnings: ["x"] }] }, new Error("boom"), { created: 1, imported: [{ name: "Pump" }] }]);
+    await p.send(CSV);
+    expect(warned(p.el).length).to.equal(1);
+    await p.send(CSV);
+    expect(warned(p.el), "they described another file").to.deep.equal([]);
+    await p.send(CSV);
+    expect(warned(p.el)).to.deep.equal([]);
+  });
+
+  it("a file of settings alone says so, not that nothing was imported", async () => {
+    const p = await page([{ created: 0, imported: [], settings_applied: ["currency", "quiet_hours_start"] }]);
+    await p.send('{"settings": {"currency": "EUR"}}');
+    expect(p.toasts).to.deep.equal(["Settings imported."]);
+    const plain = await page([{ created: 0, imported: [] }]);
+    await plain.send(CSV);
+    expect(plain.toasts, "as before without settings").to.deep.equal(["0 objects imported successfully."]);
   });
 });

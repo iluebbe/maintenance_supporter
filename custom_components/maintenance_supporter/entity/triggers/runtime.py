@@ -404,6 +404,13 @@ class RuntimeTrigger(BaseTrigger):
             self._on_since_dt = now
             self._on_since = now.isoformat()
         self._persist_runtime_soon()
+        if not self._recovered_since_reset:
+            # The hours since the completion start at zero, which is the
+            # normal side, and nothing says so before the target is reached
+            # again: that firing was taken for the old one and dropped for
+            # the completion cooldown (review 2026-12-06, H13).
+            self._recovered_since_reset = True
+            self._note_recovered()
         _LOGGER.debug(
             "Runtime trigger reset: %s (accumulated hours cleared)",
             self.entity_id,

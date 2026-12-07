@@ -912,6 +912,18 @@ async def ws_update_task(
     )
     if keeps_interval:
         task.pop("interval_days", None)
+    # A one-time task edited without another schedule (a new date alone, or
+    # the dialog's save of a one-time task with a sensor rule, which reads as
+    # sensor_based) keeps its stored schedule: normalize_task_storage decides
+    # from the flat keys whether it stays one-time. Dropped here, the task
+    # became manual and its date was gone (review 2026-12-06, H8).
+    # An interval given with it is another schedule, as before.
+    keeps_one_time = (
+        not msg.get("schedule")
+        and stored_schedule.kind == KIND_ONE_TIME
+        and msg.get("schedule_type") in (None, "sensor_based")
+        and msg.get("interval_days") is None
+    )
     if msg.get("schedule"):
         incoming = _incoming_schedule(msg).to_dict()
         keep_month_filter(incoming, msg["schedule"], task.get("schedule"))
@@ -929,7 +941,8 @@ async def ws_update_task(
             for key in FLAT_RECURRENCE_KEYS:
                 task.pop(key, None)
     elif _flat_recurrence_edit and not keeps_interval:
-        task.pop("schedule", None)
+        if not keeps_one_time:
+            task.pop("schedule", None)
     elif "schedule_type" in msg:
         # Calendar-kind schedule_type echo with no schedule → keep the nested
         # schedule; drop the stray flat schedule_type so normalize stays clean.

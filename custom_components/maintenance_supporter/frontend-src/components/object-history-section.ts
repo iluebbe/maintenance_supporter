@@ -268,7 +268,7 @@ export class MaintenanceObjectHistorySection extends LitElement {
         data: { objectRef: objectRef(o), tasks: data.tasks, photos: data.photos, fmtNumber: (n) => formatNumber(n, L) },
       },
     );
-    openHtmlInNewTab(htmlDoc, tab);
+    openHtmlInNewTab(htmlDoc, tab, L);
   }
 
   /** The print options panel (#170): layout + one switch per block. */

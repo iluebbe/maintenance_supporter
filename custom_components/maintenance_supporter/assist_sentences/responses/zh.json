@@ -84,6 +84,7 @@
   "batteries_buy": " 需要购买：{needs}。",
   "undo_none": "最近{minutes}分钟内没有你可以撤销的操作。",
   "undo_changed": "“{task}”之后已经变了，我就不动它了。",
+  "undo_not_loaded": "“{task}”现在无法撤销，因为它的对象尚未加载。",
   "undone_completed": "已撤销：{object}的“{task}”不再是已完成。",
   "undone_reading": "已撤销：已删除{object}的“{task}”读数。",
   "undone_skipped": "已撤销：{object}的“{task}”不再是已跳过。",

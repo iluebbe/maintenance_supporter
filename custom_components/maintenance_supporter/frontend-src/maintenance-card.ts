@@ -172,8 +172,18 @@ export class MaintenanceSupporterCard extends LitElement {
     // page's life: no create buttons for a delegated operator, no checklist
     // in the completion dialog. Read again here; a read that worked is
     // cached, so this asks only when it must (bug audit 2026-11-14, F9-5).
-    if (event.objects && this.hass) this._readSettings();
+    // The rest of that load failed with them and nothing asked again: the
+    // saved view's scope was dropped (a "My tasks" card listed every task),
+    // the statistics and the people stayed empty. The whole load runs again,
+    // settings included (bug review 2026-12-05, F10-3).
+    if (event.objects && this.hass && this._loadIncomplete) {
+      this._userNamesLoaded = false;
+      void this._loadData();
+    } else if (event.objects && this.hass) this._readSettings();
   }, () => void this._loadData());
+  /** The last load did not get its objects, its statistics or its saved
+   *  view: it is run again with the subscription's next list. */
+  private _loadIncomplete = false;
 
   /** #145: the household's row-action style (cached settings); the same
    *  answer carries the feature switches + write delegation. */
@@ -240,10 +250,15 @@ export class MaintenanceSupporterCard extends LitElement {
       docs = this._loadMissingDocuments();
       this._stats = statsResult;
       syncCurrencyDecimals(this._stats.budget);
+      this._loadIncomplete = false;
     } catch {
       // WS not available yet
+      this._loadIncomplete = true;
     }
-    await viewScope;
+    // The objects can come from the page's own list while the view is
+    // still on the wire: a view that failed alone left the card unscoped
+    // until the page was loaded again (review 2026-12-06, M26).
+    if (!(await viewScope)) this._loadIncomplete = true;
     // The first rows come with their document chips and people: both
     // answers landed 40 to 90 ms after the rows, half the rows grew by a
     // line and every button below moved up to 94 px (prod look 2026-11-23).
@@ -408,10 +423,10 @@ export class MaintenanceSupporterCard extends LitElement {
   /** Resolve the configured saved view's filters (best-effort). A missing or
    *  deleted view degrades to "no view filter" — same fallback semantics as
    *  the backend's notification routing, never an inexplicably empty card. */
-  private async _loadViewFilters(): Promise<void> {
+  private async _loadViewFilters(): Promise<boolean> {
     if (!this._config.view_id) {
       this._viewFilters = null;
-      return;
+      return true;
     }
     try {
       const res = await this.hass.connection.sendMessagePromise({
@@ -419,8 +434,10 @@ export class MaintenanceSupporterCard extends LitElement {
       }) as { views: SavedView[] };
       const view = (res.views || []).find((v) => v.id === this._config.view_id);
       this._viewFilters = view ? view.filters : null;
+      return true;
     } catch {
       this._viewFilters = null;
+      return false;
     }
   }
 

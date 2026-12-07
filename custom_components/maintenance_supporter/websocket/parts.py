@@ -196,6 +196,15 @@ async def ws_update_part(
     else:
         # Threshold/opt-in edits can change the desired buy-task set.
         schedule_buy_task_reconcile(hass, entry)
+    # D#292: a reusable part has no expiry date (helpers/parts.batch_expiry),
+    # so the dates of what was bought before go when a part becomes reusable.
+    # They stayed, and the morning pass took washed filter pads off the stock
+    # as expired (bug review 2026-12-05, P10-6).
+    if part.get("reuse") and not existing.get("reuse"):
+        dated_store = get_store(hass, entry.entry_id)
+        if dated_store is not None and dated_store.get_part_batches(part["id"]):
+            dated_store.set_part_batches(part["id"], [])
+            await dated_store.async_save()
     # The stock sensor repaints its name and attributes: without a stock
     # change nothing told it the part was renamed (bug audit 2026-10-16).
     async_dispatcher_send(hass, SIGNAL_PARTS_UPDATED, entry.entry_id)
@@ -428,7 +437,7 @@ async def ws_part_use(
         # The day it was bought (a receipt from last week); today when left out.
         vol.Optional("date"): vol.Any(vol.All(str, vol.Length(max=MAX_DATE_LENGTH)), None),
         # D#292: the date on the package; without one the part's shelf life
-        # counts from the day it was bought.
+        # counts from the day it was bought. An explicit null is "no date".
         vol.Optional("expires"): vol.Any(vol.All(str, vol.Length(max=MAX_DATE_LENGTH)), None),
         vol.Optional("notes"): vol.Any(vol.All(str, vol.Length(max=MAX_TEXT_LENGTH)), None),
     }
@@ -470,6 +479,9 @@ async def ws_part_purchase(
             notes=msg.get("notes") or None,
             completed_by=connection.user.id if connection.user else None,
             expires=expires,
+            # The form's emptied date field: left out means "by the shelf
+            # life", null means none (bug review 2026-12-05, U10-4).
+            undated="expires" in msg and msg["expires"] is None,
         )
     except ServiceValidationError as err:
         send_exception_error(connection, msg["id"], err, "invalid_input")

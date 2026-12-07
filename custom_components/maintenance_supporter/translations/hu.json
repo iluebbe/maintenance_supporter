@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "A kiválasztott entitás jelenleg nem érhető el. Próbáld újra, amint állapotot jelent.",
       "task_limit": "Egy objektumnak legfeljebb {max} feladata lehet.",
-      "archived_no_new_tasks": "Archivált objektumhoz nem adhatók új feladatok — először állítsa vissza."
+      "archived_no_new_tasks": "Archivált objektumhoz nem adhatók új feladatok — először állítsa vissza.",
+      "task_gone": "Ezt a feladatot időközben törölték. Semmi sem lett elmentve."
     }
   },
   "entity": {

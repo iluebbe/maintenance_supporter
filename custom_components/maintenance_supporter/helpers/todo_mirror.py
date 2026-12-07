@@ -285,6 +285,11 @@ def mirror_summary(object_name: str, task: Mapping[str, Any], event_titles: Iter
     return f"{object_name}: {task_label(task, event_titles)}"
 
 
+def _row_id(rec: Mapping[str, Any]) -> tuple[Any, Any]:
+    """What makes two records name the same row: its uid and its text."""
+    return rec.get("uid"), rec.get("summary")
+
+
 @callback
 def schedule_check(hass: HomeAssistant) -> None:
     """Ask the mirror (if set up) to re-check its lists soon — safe from anywhere."""
@@ -583,19 +588,37 @@ class TodoMirror:
                     # Drop the record FIRST: the completion's own refresh
                     # re-enters async_sync_entry, which must find nothing to
                     # keep; the captured record still names every row to clear.
-                    store.update_task_state(task_id, **{MIRROR_STATE_KEY: None})
-                    store.async_delay_save()
+                    # Captured again under the lock: the rows were read
+                    # without it, and a refresh that added a row to a list
+                    # in that time had it dropped from the record here, so
+                    # the row stayed on its list for good (review 2026-12-06,
+                    # M10.2). Not held over the completion, whose refresh
+                    # takes the lock itself.
+                    async with self._lock:
+                        record = dict(store.get_task_state(task_id).get(MIRROR_STATE_KEY) or {})
+                        store.update_task_state(task_id, **{MIRROR_STATE_KEY: None})
+                        store.async_delay_save()
                     await self._complete(ce, coordinator, task_id, checked_on)
                     for eid, rec in record.items():
                         await self._remove_item(eid, rec)
                     cache.clear()
                 elif gone:
                     # Hand-deleted rows: forget them so the reconcile below
-                    # re-adds them while the task is still due.
-                    for eid in gone:
-                        record.pop(eid, None)
-                    store.update_task_state(task_id, **{MIRROR_STATE_KEY: record or None})
-                    store.async_delay_save()
+                    # re-adds them while the task is still due. From the
+                    # record as it is now, under the lock: written back from
+                    # the copy read before the lists were asked, a row a
+                    # refresh had added in that time was forgotten and then
+                    # added a second time (review 2026-12-06, M10.2). A row
+                    # that refresh replaced (another uid or text) is not the
+                    # one seen missing.
+                    async with self._lock:
+                        current: dict[str, Any] = dict(store.get_task_state(task_id).get(MIRROR_STATE_KEY) or {})
+                        forgotten = [eid for eid in gone if eid in current and _row_id(current[eid]) == _row_id(record[eid])]
+                        for eid in forgotten:
+                            current.pop(eid)
+                        if forgotten:
+                            store.update_task_state(task_id, **{MIRROR_STATE_KEY: current or None})
+                            store.async_delay_save()
             # Converge on the last computed status (rows for lists that just
             # appeared, rows deleted by hand, nothing after a completion).
             results = task_results(coordinator)
@@ -610,8 +633,10 @@ class TodoMirror:
             await coordinator.complete_maintenance(
                 task_id=task_id,
                 notes=COMPLETION_PROVENANCE_NOTES["todo_mirror"],
-                # #273: a tick on a person's own list is theirs.
+                # #273: a tick on a person's own list is theirs, also when
+                # their account is listed as a shared device (R10-4).
                 completed_by=list_person(person_lists(self._hass), list_entity),
+                completed_by_named=True,
                 unattended=True,
                 source="todo_mirror",
             )

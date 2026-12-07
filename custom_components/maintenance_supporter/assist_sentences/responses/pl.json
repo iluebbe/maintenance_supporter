@@ -84,6 +84,7 @@
   "batteries_buy": " Do kupienia: {needs}.",
   "undo_none": "Z ostatnich {minutes} minut nie ma nic twojego do cofnięcia.",
   "undo_changed": "Zadanie '{task}' zmieniło się w międzyczasie, więc zostawiam je bez zmian.",
+  "undo_not_loaded": "Nie mogę teraz cofnąć zadania '{task}', bo jego obiekt nie jest załadowany.",
   "undone_completed": "Cofnięto: zadanie '{task}' na urządzeniu {object} nie jest już wykonane.",
   "undone_reading": "Cofnięto: usunięto odczyt zadania '{task}' na urządzeniu {object}.",
   "undone_skipped": "Cofnięto: zadanie '{task}' na urządzeniu {object} nie jest już pominięte.",

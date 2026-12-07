@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "L'entità selezionata non è disponibile al momento. Riprova quando segnala uno stato.",
       "task_limit": "Un oggetto può avere al massimo {max} attività.",
-      "archived_no_new_tasks": "Un oggetto archiviato non può ricevere nuove attività — ripristinalo prima."
+      "archived_no_new_tasks": "Un oggetto archiviato non può ricevere nuove attività — ripristinalo prima.",
+      "task_gone": "Questa attività è stata eliminata nel frattempo. Non è stato salvato nulla."
     }
   },
   "entity": {

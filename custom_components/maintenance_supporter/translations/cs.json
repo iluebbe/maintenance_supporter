@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "Vybraná entita teď není dostupná. Zkuste to znovu, až bude hlásit stav.",
       "task_limit": "Objekt může mít nejvýše {max} úkolů.",
-      "archived_no_new_tasks": "Archivovanému objektu nelze přidávat nové úkoly — nejprve jej obnovte."
+      "archived_no_new_tasks": "Archivovanému objektu nelze přidávat nové úkoly — nejprve jej obnovte.",
+      "task_gone": "Tato úloha byla mezitím smazána. Nic nebylo uloženo."
     }
   },
   "entity": {

@@ -61,6 +61,21 @@ def name_taken(hass: HomeAssistant, name: str, *, exclude_entry_id: str | None =
     return False
 
 
+def object_named(hass: HomeAssistant, name: str, *, archived: bool | None = None) -> ConfigEntry | None:
+    """The object that carries ``name`` (by :func:`name_key`); None when
+    none does, or when it cannot be told which. A replaced object and its
+    successor share a name: ``archived`` says which of the two is meant."""
+    key = name_key(name)
+    found = []
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        obj = entry.data.get(CONF_OBJECT) or {}
+        if entry.unique_id != GLOBAL_UNIQUE_ID and (current := str(obj.get(CONF_OBJECT_NAME) or "")) and name_key(current) == key:
+            found.append(entry)
+    if len(found) > 1 and archived is not None:
+        found = [entry for entry in found if bool((entry.data.get(CONF_OBJECT) or {}).get("archived_at")) == archived]
+    return found[0] if len(found) == 1 else None
+
+
 def unique_object_name(hass: HomeAssistant, name: str) -> str:
     """``name`` when no object carries it yet, else the first free "name 2",
     "name 3", … — applying the same template twice, or duplicating the same

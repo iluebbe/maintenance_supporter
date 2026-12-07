@@ -442,6 +442,10 @@ async def async_move_task(
     # The task now belongs to the target object — like the duplicate /
     # replace paths re-stamp it (bug audit 2026-09-12).
     task_data["object_id"] = (target.data.get(CONF_OBJECT) or {}).get("id", "")
+    # A template task is a guest on its new object (D10-7).
+    from .task_origin import mark_moved
+
+    mark_moved(task_data, source.entry_id, target.entry_id)
     # Its own object's parts are now a foreign pool: every link, the task's
     # and each phase's, names the source explicitly (map_part_links, the walker
     # of every other link rewrite — this one walked the phases by hand).
@@ -478,28 +482,27 @@ async def async_move_task(
     if task_room(existing) <= 0:
         raise ValueError(f"The target object already has the maximum of {MAX_TASKS_PER_OBJECT} tasks")
 
-    # The delete awaits before it drops the Store state; take the state as
-    # it was at that moment — a completion landing during the awaits was
-    # lost from the snapshot above (bug audit 2026-09-26).
-    final_state: dict[str, Any] = {}
-    await async_delete_task(hass, source, task_id, removed_state=final_state)
-    if final_state:
-        state = _strip_refs(final_state)
-    # The parts its completions used name their object the same way: an own
-    # part had no entry_id, and after the move a history edit looked it up on
-    # the target, found nothing and put no stock back (bug audit 2026-11-08,
-    # P8-2).
-    if isinstance(state.get("history"), list):
-        state["history"], _ = map_used_parts(
-            state["history"],
-            lambda used: [{**link, "entry_id": link.get("entry_id") or source.entry_id} if isinstance(link, dict) else link for link in used],
-        )
-    photo_ids: set[str] = set()
-    for entry in state.get("history") or []:
-        if isinstance(entry, dict):
-            photo_ids.update(history_photo_ids(entry))
-    rehome_ids = photo_ids & sole_task_docs
+    def _for_target(raw: dict[str, Any]) -> dict[str, Any]:
+        """A Store state as the target keeps it."""
+        kept = _strip_refs(raw)
+        # The parts its completions used name their object the same way: an
+        # own part had no entry_id, and after the move a history edit looked
+        # it up on the target, found nothing and put no stock back (bug audit
+        # 2026-11-08, P8-2).
+        if isinstance(kept.get("history"), list):
+            kept["history"], _ = map_used_parts(
+                kept["history"],
+                lambda used: [{**link, "entry_id": link.get("entry_id") or source.entry_id} if isinstance(link, dict) else link for link in used],
+            )
+        return kept
 
+    # On the target BEFORE it leaves the source: the delete came first, and
+    # when it failed half way, or the target could not be written after it (a
+    # Store that does not save, an error from a list or the registry), the
+    # task was on neither object (review 2026-12-06, L6f). Nothing is awaited
+    # between this write and the delete's own of the source, so the task is
+    # never on both.
+    state = _for_target(state)
     new_data = dict(target.data)
     new_tasks = dict(new_data.get(CONF_TASKS, {}))
     new_tasks[task_id] = task_data
@@ -508,9 +511,40 @@ async def async_move_task(
     obj["task_ids"] = [*obj.get("task_ids", []), task_id]
     new_data[CONF_OBJECT] = obj
     hass.config_entries.async_update_entry(target, data=new_data)
-
     tgt_store.put_task_state(task_id, state)
+    tgt_store.async_delay_save()
+
+    # The delete awaits before it drops the Store state; take the state as
+    # it was at that moment — a completion landing during the awaits was
+    # lost from the snapshot above (bug audit 2026-09-26).
+    final_state: dict[str, Any] = {}
+    try:
+        await async_delete_task(hass, source, task_id, removed_state=final_state)
+    except Exception:
+        if task_id in (source.data.get(CONF_TASKS) or {}):
+            # It never left the source: off the target again.
+            back = dict(target.data)
+            back[CONF_TASKS] = {tid: task for tid, task in (back.get(CONF_TASKS) or {}).items() if tid != task_id}
+            back_obj = dict(back.get(CONF_OBJECT, {}))
+            back_obj["task_ids"] = [tid for tid in back_obj.get("task_ids", []) if tid != task_id]
+            back[CONF_OBJECT] = back_obj
+            hass.config_entries.async_update_entry(target, data=back)
+            tgt_store.remove_task(task_id)
+        elif final_state:
+            tgt_store.put_task_state(task_id, _for_target(final_state))
+        # What the target holds now is all there is of the task: on disk.
+        await tgt_store.async_save()
+        raise
+    if final_state:
+        state = _for_target(final_state)
+        tgt_store.put_task_state(task_id, state)
     await tgt_store.async_save()
+
+    photo_ids: set[str] = set()
+    for entry in state.get("history") or []:
+        if isinstance(entry, dict):
+            photo_ids.update(history_photo_ids(entry))
+    rehome_ids = photo_ids & sole_task_docs
 
     if doc_store is not None and doc_links:
         await doc_store.async_relink_task(task_id, doc_links, rehome_doc_ids=rehome_ids, object_id=task_data["object_id"])
@@ -611,6 +645,18 @@ async def async_delete_task(
     # Remove from task_ids
     obj = dict(new_data.get(CONF_OBJECT, {}))
     obj["task_ids"] = [tid for tid in obj.get("task_ids", []) if tid != task_id]
+    # D#85: a task of the object's template that goes is not offered again
+    # (the review's own rule). One that came with a later release and was
+    # accepted in the review is newer than the object, so only the object's
+    # list of declined tasks keeps it out: it was offered again, ticked,
+    # after every delete (bug review 2026-12-05, D10-4).
+    from .task_origin import task_origin
+    from .template_updates import DECLINED_TASKS_KEY, object_template
+
+    origin = task_origin(removed_task) or {}
+    template_key = origin.get("task")
+    if origin.get("kind") == "template" and isinstance(template_key, str) and origin.get("template") == object_template(entry.data):
+        obj[DECLINED_TASKS_KEY] = sorted({*(obj.get(DECLINED_TASKS_KEY) or []), template_key})
     new_data[CONF_OBJECT] = obj
 
     hass.config_entries.async_update_entry(entry, data=new_data)

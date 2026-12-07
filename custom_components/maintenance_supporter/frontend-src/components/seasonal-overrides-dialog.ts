@@ -9,6 +9,7 @@ import { SEASONAL_FACTOR_RANGE } from "../helpers/setting-ranges";
 import type { HomeAssistant } from "../types";
 import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { notice } from "../helpers/notice";
+import { typed } from "../helpers/typed-value";
 
 const MONTH_KEYS = [
   "month_jan", "month_feb", "month_mar", "month_apr",
@@ -115,7 +116,7 @@ export class SeasonalOverridesDialog extends LitElement {
                 <span class="mn">${t(key, L)}</span>
                 <input type="number" step="0.1" min=${SEASONAL_FACTOR_RANGE[0]} max=${SEASONAL_FACTOR_RANGE[1]}
                   placeholder="1.0"
-                  .value=${this._values[i]}
+                  .value=${typed(this._values[i])}
                   @input=${(e: Event) => {
                     const v = [...this._values];
                     v[i] = (e.target as HTMLInputElement).value;

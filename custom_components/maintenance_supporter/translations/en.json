@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "The selected entity is not available right now. Try again once it reports a state.",
       "task_limit": "An object can have at most {max} tasks.",
-      "archived_no_new_tasks": "An archived object cannot get new tasks — restore it first."
+      "archived_no_new_tasks": "An archived object cannot get new tasks — restore it first.",
+      "task_gone": "This task was deleted in the meantime. Nothing was saved."
     }
   },
   "entity": {

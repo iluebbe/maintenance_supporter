@@ -20,6 +20,7 @@ from ..helpers.entry_tasks import write_task
 from ..helpers.global_options import get_global_options
 from ..helpers.member_display import member_display
 from ..helpers.permissions import require_write, user_may_write
+from ..helpers.rotation_turns import with_current_assignee
 from ..helpers.sanitize import normalize_people
 from ..helpers.task_apply import note_task_edit
 from . import (
@@ -165,7 +166,10 @@ async def ws_tasks_by_user(
         obj_name = object_name(entry)
 
         for tid, tdata in tasks_data.items():
-            if task_is_for(tdata, user_id):
+            # A rotation by weekday is for the person of the due date, which
+            # only the published result knows (review 2026-12-06, H4).
+            ct = ct_tasks.get(tid)
+            if task_is_for(with_current_assignee(tdata, ct.next_due if ct is not None else None), user_id):
                 task_summary = _build_task_summary(hass, tid, tdata, ct_tasks.get(tid))
                 task_summary["object_name"] = obj_name
                 task_summary["entry_id"] = entry.entry_id

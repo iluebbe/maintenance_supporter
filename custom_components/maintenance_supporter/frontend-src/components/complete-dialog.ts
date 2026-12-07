@@ -12,7 +12,8 @@ import { PART_QTY_RANGE, RESTOCK_QTY_RANGE } from "../helpers/setting-ranges";
 import { partLinkKey, type LinkedPart } from "../helpers/shared-parts";
 import { partCostMode, round2, unitPrice, type PartsCostMode } from "../helpers/parts-cost";
 import { REQUIRED_COMPLETION_LABELS } from "./required-completion-labels";
-import { PhotoUploadController } from "../helpers/photo-upload-controller";
+import { PhotoUploadController, type ReleasedUploads } from "../helpers/photo-upload-controller";
+import { haToast } from "../helpers/toast";
 import { parseDurationMinutes } from "../helpers/duration";
 import "./ms-date-field";
 import type { MsDateField } from "./ms-date-field";
@@ -23,11 +24,12 @@ import type { QuickCompleteValues } from "../helpers/quick-complete";
 import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { notice } from "../helpers/notice";
 import { checkField } from "../helpers/check-field";
-import { defaultDoneBy, doneByChoices, keepsTurnFor, type RotatingTask } from "../helpers/stand-in";
+import { awayOf, defaultDoneBy, doneByChoices, keepsTurnFor, type RotatingTask } from "../helpers/stand-in";
 import { expiryFromShelfLife } from "../helpers/part-expiry";
 import { personOf, renderPersonAvatar } from "../helpers/person";
 import { UserService } from "../user-service";
 import { personStyles } from "../styles";
+import { typed } from "../helpers/typed-value";
 
 /** The server's bounds (websocket USED_PARTS_FIELD quantity / task/complete
  *  restock_quantity) — validated on save with a message, never dropped.
@@ -160,6 +162,15 @@ export class MaintenanceCompleteDialog extends LitElement {
 
   /** The task the open dialog was set up for ("entry|task"). */
   private _openFor = "";
+  /** A completion is on its way and its photos are still this dialog's
+   *  list: closing leaves them to the save's end (H16), an open that starts
+   *  over hands them to it (M27). False again once the answer is in, and as
+   *  soon as they are handed over: the answer then belongs to a dialog that
+   *  is gone. */
+  private _saveHoldsPhotos = false;
+  /** The uploads handed to the completion on its way by an open that
+   *  started over under it. */
+  private _saveUploads: ReleasedUploads | null = null;
 
   public open(opts: { viaTagScan?: boolean } = {}): void {
     // Opened again for the task it shows: nothing to do. For ANOTHER task
@@ -169,8 +180,19 @@ export class MaintenanceCompleteDialog extends LitElement {
     // second (bug audit 2026-11-14, F9-2).
     const openFor = `${this.entryId}|${this.taskId}`;
     if (this._open && this._openFor === openFor) return;
-    // The photos picked for the task it showed belong to no completion.
-    if (this._open) this._photos.discardOrphans();
+    if (this._saveHoldsPhotos) {
+      // The completion of what it showed is still on its way (opened for
+      // another task under it, or closed and opened again before the
+      // answer): the photos are that save's, and its end attaches them or
+      // discards them. They were deleted here under the completion about to
+      // name them, and the answer then closed the dialog opened since and
+      // ended its photo session (review 2026-12-06, M27).
+      this._saveUploads = this._photos.release();
+      this._saveHoldsPhotos = false;
+    } else if (this._open) {
+      // The photos picked for the task it showed belong to no completion.
+      this._photos.discardOrphans();
+    }
     this._openFor = openFor;
     this._open = true;
     // Reset on every open — a plain open after a scan fallback must not
@@ -224,7 +246,7 @@ export class MaintenanceCompleteDialog extends LitElement {
   /** Does the person on duty keep the turn, as the row shows it? */
   private _keepsTurn(): boolean {
     if (!this.rotation || !this._doneBy) return false;
-    return keepsTurnFor(this.rotation, this._doneBy, this._keepTurn) !== null;
+    return keepsTurnFor(this.rotation, this._doneBy, this._keepTurn, awayOf(this.rotation, this._people)) !== null;
   }
 
   /** #293: who did it, on a rotation. The viewer is chosen, so the usual
@@ -238,7 +260,8 @@ export class MaintenanceCompleteDialog extends LitElement {
     const person = (id: string) => personOf(people?.find((u) => u.id === id));
     const onDuty = rotation.responsible_user_id ?? null;
     // Could the turn stay at all with this choice? Then the box is offered.
-    const offered = !!this._doneBy && keepsTurnFor(rotation, this._doneBy, true) !== null;
+    // Not for a person on duty whose account is deactivated: the task moves on.
+    const offered = !!this._doneBy && keepsTurnFor(rotation, this._doneBy, true, awayOf(rotation, people)) !== null;
     return html`
       <div class="done-by">
         <span class="field-label" id="done-by-label">${t("completed_by", L)}</span>
@@ -371,8 +394,19 @@ export class MaintenanceCompleteDialog extends LitElement {
       data.restock_quantity = rq;
     }
     // D#292: the date on the package of what the buy task brought in.
-    if (this.restockDefault !== null && this.restockDated && this._restockExpires) {
-      data.restock_expires = this._restockExpires;
+    if (this.restockDefault !== null && this.restockDated) {
+      if (this._restockExpires) {
+        // What was bought cannot have expired before (as in Bought).
+        const boughtOn = this._completedAt ? this._completedAt.slice(0, 10) : haToday();
+        if (this._restockExpires < boughtOn) {
+          this._error = t("part_expires_too_early", this.lang);
+          return;
+        }
+        data.restock_expires = this._restockExpires;
+      } else if (this.restockShelfLife) {
+        // An emptied field says "no date"; left out, the shelf life dates it.
+        data.restock_expires = null;
+      }
     }
     // #99: with a parts section shown, send the explicit selection — it
     // replaces the automatic consumes_parts deduction (empty = none used).
@@ -402,31 +436,55 @@ export class MaintenanceCompleteDialog extends LitElement {
     // nothing goes out and the server's own rule decides.
     if (this.rotation && this._doneBy) {
       data.done_by = this._doneBy;
-      if (keepsTurnFor(this.rotation, this._doneBy, true) !== null) data.keep_turn = this._keepsTurn();
+      if (keepsTurnFor(this.rotation, this._doneBy, true, awayOf(this.rotation, this._people)) !== null) data.keep_turn = this._keepsTurn();
     }
+    // Read now: by the answer the dialog may show another task (its opener
+    // assigns that task's properties before it calls open()).
+    const sentFor = { entryId: this.entryId, taskId: this.taskId, taskName: this.taskName };
+    const lang = this.lang;
+    this._saveHoldsPhotos = true;
     const res = await runWs(this, data, {
       busy: (b) => { this._loading = b; },
-      lang: this.lang,
+      lang,
       fallbackKey: "save_error",
-      onError: (m) => { this._error = m; },
+      // In the dialog that sent it. Once that one is closed or shows another
+      // task, in Home Assistant's toast: the line was set on a dialog nobody
+      // saw, or under the next task.
+      onError: (m) => {
+        if (this._saveHoldsPhotos && this._open) this._error = m;
+        else haToast(this, m);
+      },
     });
-    if (res === undefined) return;
-    const already = alreadyRecordedMessage(res, this.lang);
+    // Still the dialog that sent it: no open started over since (M27).
+    const mine = this._saveHoldsPhotos;
+    const handedOver = this._saveUploads;
+    this._saveHoldsPhotos = false;
+    this._saveUploads = null;
+    if (res === undefined) {
+      // Refused. The dialog that sent it keeps its photos for another try.
+      // Closed meanwhile (the close left them to this end, H16) or started
+      // over (they were handed to this save), nobody is left to cancel them.
+      if (!mine) handedOver?.discard();
+      else if (!this._open) this._photos.discardOrphans();
+      return;
+    }
+    const already = alreadyRecordedMessage(res, lang);
     if (already) {
       // Nothing new was recorded (its photos with it): say so in Home
       // Assistant's toast, which every opener's page shows.
-      this._close();
+      if (mine) this._close();
+      else handedOver?.discard();
       this.dispatchEvent(new CustomEvent("hass-notification", { detail: { message: already }, bubbles: true, composed: true }));
       return;
     }
-    this._photos.markAttached(); // attached now — Cancel cleanup must not touch them
-    this._open = false;
+    if (mine) {
+      this._photos.markAttached(); // attached now — Cancel cleanup must not touch them
+      this._open = false;
+    }
     // The opener offers Undo when the server remembered the completion for
     // this person (task/undo, ten minutes, one level).
     const detail: TaskCompletedDetail = {
-      entryId: this.entryId,
-      taskId: this.taskId,
-      taskName: this.taskName,
+      ...sentFor,
       undo: (res as { undo?: boolean } | null)?.undo === true,
     };
     this.dispatchEvent(new CustomEvent<TaskCompletedDetail>("task-completed", { detail }));
@@ -557,6 +615,13 @@ export class MaintenanceCompleteDialog extends LitElement {
 
   private _close(): void {
     this._open = false;
+    // Closed while the completion is on its way: its photos are not orphans
+    // yet. Discarded here, they were deleted under the entry that was about
+    // to name them. The save's own end attaches them, or discards them when
+    // the server refused (review 2026-12-06, H16). Only while they are that
+    // save's: the photos of a dialog opened under another task's running
+    // save are orphans like any other (M27).
+    if (this._saveHoldsPhotos) return;
     this._photos.discardOrphans();
   }
 
@@ -565,7 +630,18 @@ export class MaintenanceCompleteDialog extends LitElement {
    *  "future" east of HA and stored hours early west of it (next_due a day
    *  early once that crossed midnight). */
   private _pickCompletedAt(): void {
-    this._completedAt = `${haNowMinute()}:00`;
+    this._setCompletedAt(`${haNowMinute()}:00`);
+  }
+
+  /** The completion moment: picked, changed or cleared. A date the shelf
+   *  life gave follows the day of the completion, as it follows the day in
+   *  Bought: a receipt from 20 days back was dated today plus the shelf
+   *  life, 20 days longer than the rule says. A date from the package stays
+   *  (bug review 2026-12-05, U10-5). */
+  private _setCompletedAt(value: string): void {
+    this._completedAt = value;
+    if (!this._restockExpiresAuto) return;
+    this._restockExpires = expiryFromShelfLife(value ? value.slice(0, 10) : haToday(), this.restockShelfLife);
   }
 
   render() {
@@ -597,7 +673,7 @@ export class MaintenanceCompleteDialog extends LitElement {
               <label class="field">
                 <span class="field-label">${t("reading_value_label", L)}${this.readingUnit ? ` (${this.readingUnit})` : ""}</span>
                 <input type="number" step="any" class="field-input"
-                  .value=${this._readingValue}
+                  .value=${typed(this._readingValue)}
                   @input=${(e: Event) => (this._readingValue = (e.target as HTMLInputElement).value)} />
               </label>`
             : nothing}
@@ -629,7 +705,7 @@ export class MaintenanceCompleteDialog extends LitElement {
                       >`)}
                     ${checked
                       ? html`<input class="used-part-qty" type="number" min=${USED_QTY_RANGE[0]} max=${USED_QTY_RANGE[1]} step="0.01"
-                          .value=${this._usedQtyText[key] ?? String(link.quantity)}
+                          .value=${typed(this._usedQtyText[key] ?? String(link.quantity))}
                           @input=${(e: Event) => {
                             const raw = (e.target as HTMLInputElement).value;
                             this._usedQtyText = { ...this._usedQtyText, [key]: raw };
@@ -655,7 +731,7 @@ export class MaintenanceCompleteDialog extends LitElement {
               <label class="field">
                 <span class="field-label">${t("restock_quantity_label", L)}${this.restockPackage ? ` (× ${this.restockPackage})` : ""}</span>
                 <input type="number" step="0.01" min=${RESTOCK_QTY_RANGE[0]} max=${RESTOCK_QTY_RANGE[1]} class="field-input"
-                  .value=${this._restockQty}
+                  .value=${typed(this._restockQty)}
                   @input=${(e: Event) => (this._restockQty = (e.target as HTMLInputElement).value)} />
                 ${this._restockAdds() !== null
                   ? html`<span class="restock-adds">${t("part_bought_adds", L).replace("{qty}", formatQty(this._restockAdds()!, this.restockUnit || undefined, L))}</span>`
@@ -700,7 +776,7 @@ export class MaintenanceCompleteDialog extends LitElement {
           <label class="field">
             <span class="field-label">${this._demands("duration") ? t("quick_complete_defaults_duration", L) : t("duration_minutes", L)}${this._req("duration")}</span>
             <input type="number" step="1" min="0" inputmode="numeric" class="field-input"
-              .value=${this._duration}
+              .value=${typed(this._duration)}
               @input=${(e: Event) => (this._duration = (e.target as HTMLInputElement).value)} />
           </label>
           <div class="field">
@@ -713,7 +789,7 @@ export class MaintenanceCompleteDialog extends LitElement {
                   .lang=${L}
                   .value=${this._completedAt}
                   .helper=${haTimeZoneHint(L)}
-                  @value-changed=${(e: CustomEvent) => (this._completedAt = e.detail.value as string)}
+                  @value-changed=${(e: CustomEvent) => this._setCompletedAt(e.detail.value as string)}
                 ></ms-date-field>`
               : html`<button type="button" class="backdate-pick" @click=${this._pickCompletedAt}>
                   <ha-icon icon="mdi:calendar-clock"></ha-icon>${t("completed_at_pick", L)}

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import random
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from typing import Any, cast
@@ -22,7 +22,7 @@ from ..const import (
 from ..helpers.dates import parse_iso_date, stamp_instant
 from ..helpers.history import completed_entries, finite_amount, latest_anchor_stamp, signed_amount, trim_history
 from ..helpers.phases import clamp_phase_cursor, current_phase
-from ..helpers.rotation_turns import BY_WEEKDAY, pool_of, sanitize_weekday_assignees, weekday_turn
+from ..helpers.rotation_turns import BY_WEEKDAY, pool_of, present, sanitize_weekday_assignees, weekday_turn
 from ..helpers.schedule import KIND_ONE_TIME, Schedule, read_legacy_fields
 from ..helpers.status import compute_status, effective_warning_days, is_past_schedule_time, needs_both_legs
 from .shapes import (
@@ -293,6 +293,10 @@ class MaintenanceTask:
         """
         return compute_status(
             archived=self.archived_at is not None,
+            # The task's own pause; the model does not know its object's.
+            # Left out, a paused task read due or overdue wherever the model
+            # is asked without the coordinator (review 2026-12-06, M14).
+            paused=self.paused_at is not None,
             enabled=self.enabled,
             days_until_due=self.days_until_due,
             trigger_active=self._trigger_active,
@@ -423,12 +427,16 @@ class MaintenanceTask:
         auto: bool = False,
         completed_at: datetime | None = None,
         keep_turn: bool = False,
+        away: Collection[str] = (),
     ) -> bool:
         """Mark this task as completed.
 
         ``keep_turn`` (#293): somebody stood in for the person on duty, so
         the rotation stays where it is and the history says for whom
         (helpers/assignees.keeps_turn_for decides).
+
+        ``away``: the deactivated accounts, which the rotation passes by
+        (:meth:`advance_rotation`).
 
         ``auto`` marks a completion nobody performed in the UI (a trigger
         recovering on its own): the history entry is flagged so surfaces can
@@ -512,11 +520,11 @@ class MaintenanceTask:
         # decided by the real latest completion. And not when somebody stood
         # in (#293): the person on duty still has their turn to do.
         if not auto and is_latest and not keep_turn:
-            self.advance_rotation()
+            self.advance_rotation(away)
 
         return is_latest
 
-    def advance_rotation(self) -> None:
+    def advance_rotation(self, away: Collection[str] = ()) -> None:
         """Advance ``responsible_user_id`` to the next pool member.
 
         No-op unless a rotation strategy is set and the pool has ≥2 members.
@@ -525,23 +533,29 @@ class MaintenanceTask:
           completions in history (tie-break by pool order).
         - ``random``: a random *other* member (falls back to the pool if the
           current pointer is the only entry left).
+
+        ``away`` are the deactivated accounts: none of them is handed the
+        turn while anybody else is there to take it (bug review 2026-12-05,
+        R10-7; :func:`rotation_turns.present` is the one rule).
         """
         pool = [u for u in self.assignee_pool if u]
         if len(pool) < 2 or not self.rotation_strategy:
             return
+        here = present(pool, away)
         current = self.responsible_user_id
         if self.rotation_strategy == "round_robin":
             idx = pool.index(current) if current in pool else -1
-            self.responsible_user_id = pool[(idx + 1) % len(pool)]
+            order = [pool[(idx + step) % len(pool)] for step in range(1, len(pool) + 1)]
+            self.responsible_user_id = next(u for u in order if u in here)
         elif self.rotation_strategy == "least_completed":
             counts = dict.fromkeys(pool, 0)
             for h in self.history:
                 who = h.get("completed_by")
                 if who in counts:
                     counts[who] += 1
-            self.responsible_user_id = min(pool, key=lambda u: counts[u])
+            self.responsible_user_id = min(here, key=lambda u: counts[u])
         elif self.rotation_strategy == "random":
-            others = [u for u in pool if u != current] or pool
+            others = [u for u in here if u != current] or here
             self.responsible_user_id = random.choice(others)
         elif self.rotation_strategy == BY_WEEKDAY:
             self.apply_weekday_turn()

@@ -35,6 +35,13 @@ async function mount(reject: (settings: Record<string, unknown>) => boolean = ()
         updates.push(s);
         if (reject(s)) throw new Error("server says no");
         settings = { ...settings, general: { ...settings.general, ...s } };
+        // As the server answers: the table is worked out from the overrides
+        // it stored. (The rows kept their first months here, which a row
+        // that follows the server showed again: review 2026-12-06, M22.)
+        const stored: Record<string, number> = settings.general.battery_lifetime_months;
+        settings.general.battery_lifetimes = CATALOG.map((r) => ({
+          ...r, months: stored[r.type] ?? r.default_months, source: r.type in stored ? "override" : "table",
+        }));
         return settings;
       },
     },

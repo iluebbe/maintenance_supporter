@@ -104,6 +104,7 @@ class TaskCrudMixin:
         def _get_global_options(self) -> dict[str, Any]: ...
         def _show_init_menu(self) -> ConfigFlowResult: ...
         def _show_task_action_menu(self) -> ConfigFlowResult: ...
+        def _task_gone(self) -> ConfigFlowResult | None: ...
         def _update_config_entry(self, new_data: dict[str, Any]) -> None: ...
         def async_show_form(self, **kwargs: Any) -> ConfigFlowResult: ...
 
@@ -198,6 +199,9 @@ class TaskCrudMixin:
                 errors[CONF_TASK_LAST_PERFORMED] = ERROR_LAST_PERFORMED_FUTURE
 
             if not errors:
+                gone = self._task_gone()
+                if gone is not None:
+                    return gone
                 new_data = dict(self.config_entry.data)
                 new_tasks = dict(new_data.get(CONF_TASKS, {}))
                 updated_task = dict(new_tasks.get(self._selected_task_id or "", {}))
@@ -613,6 +617,9 @@ class TaskCrudMixin:
             raw = user_input.get("checklist_text", "")
             items = [line.strip()[:MAX_CHECKLIST_ITEM_LENGTH] for line in raw.splitlines() if line.strip()][:MAX_CHECKLIST_ITEMS]
 
+            gone = self._task_gone()
+            if gone is not None:
+                return gone
             new_data = dict(self.config_entry.data)
             new_tasks = dict(new_data.get(CONF_TASKS, {}))
             updated_task = dict(new_tasks.get(self._selected_task_id or "", {}))
@@ -668,6 +675,9 @@ class TaskCrudMixin:
             raw_defs, raw_seq = parse_phases_text(
                 user_input.get("phases_text", ""), task.get("phases") or {}
             )
+            gone = self._task_gone()
+            if gone is not None:
+                return gone
             new_data = dict(self.config_entry.data)
             new_tasks = dict(new_data.get(CONF_TASKS, {}))
             updated_task = dict(new_tasks.get(self._selected_task_id or "", {}))

@@ -1110,6 +1110,10 @@ interface LlCustomEventDetail {
 }
 
 const LL_CUSTOM_HANDLER_FLAG = "_msSupporterLlCustomBound";
+/** Counts the dialog actions handled, so an action that reads from the
+ *  server first can tell it is no longer the latest. One handler per window
+ *  (the flag above), so one count. */
+let llAsked = 0;
 
 function deepLink(path: string): void {
   history.pushState(null, "", path);
@@ -1144,6 +1148,7 @@ function registerLlCustomHandler(): void {
     }
 
     // Everything else needs the heavy dialog-mount module — load it lazily.
+    const asked = ++llAsked;
     void (async () => {
       let dm: DialogMountModule;
       try {
@@ -1194,9 +1199,15 @@ function registerLlCustomHandler(): void {
         if (!hass) return;
         try {
           const draft = await loadHistoryEntryDraft(hass, detail.entry_id, detail.task_id, detail.original_timestamp);
+          // Another row was clicked while this entry was read: that one
+          // opens, not this slower answer over it (review 2026-12-06, M27).
+          if (asked !== llAsked) return;
           if (!draft) return;
           dm.openHistoryEditDialog(draft);
         } catch {
+          // A read that failed after another row was asked for must not
+          // take the page away from under that one's dialog (follow-up F5).
+          if (asked !== llAsked) return;
           deepLink("/maintenance-supporter");
         }
       }

@@ -55,6 +55,7 @@ import { collapsible } from "../helpers/collapsible";
 import { notice } from "../helpers/notice";
 import { selectField, selectIsHa } from "../helpers/select-field";
 import { checkField } from "../helpers/check-field";
+import { typed } from "../helpers/typed-value";
 
 /** mdi:delete-outline and mdi:close for the beta editor's icon buttons. */
 const DELETE_PATH = "M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19M8,9H16V19H8V9M15.5,4L14.5,3H9.5L8.5,4H5V6H19V4H15.5Z";
@@ -257,6 +258,10 @@ export class MaintenanceTaskDialog extends LitElement {
   @state() private _intervalDays = "30";
   @state() private _intervalUnit = "days";
   @state() private _dueDate = "";
+  /** A one-time task that also has a sensor rule reads as sensor-based. Its
+   *  date stays with it (review 2026-12-06, H8): shown in the schedule
+   *  section, sent back on save, gone once it is removed there. */
+  @state() private _keepsDate = false;
   @state() private _warningDays = "7";
   @state() private _earliestCompletionDays = "";
   @state() private _intervalAnchor: "completion" | "planned" = "completion";
@@ -595,6 +600,7 @@ export class MaintenanceTaskDialog extends LitElement {
     this._intervalDays = task.interval_days != null ? String(task.interval_days) : "";
     this._intervalUnit = task.interval_unit || "days";
     this._dueDate = task.due_date || "";
+    this._keepsDate = task.schedule_type === "sensor_based" && !!task.due_date;
     // Calendar kinds read the nested schedule (the only place they live).
     const sched = task.schedule;
     this._weekdays = sched?.kind === "weekdays" ? [...(sched.weekdays ?? [])] : [];
@@ -787,6 +793,7 @@ export class MaintenanceTaskDialog extends LitElement {
     this._intervalDays = "30";
     this._intervalUnit = "days";
     this._dueDate = "";
+    this._keepsDate = false;
     this._warningDays = String(this.defaultWarningDays);
     this._earliestCompletionDays = "";
     this._intervalAnchor = "completion";
@@ -944,7 +951,7 @@ export class MaintenanceTaskDialog extends LitElement {
   private async _loadUsers(): Promise<void> {
     if (!this._userService) {
       this._userService = new UserService(this.hass);
-    }
+    } else this._userService.updateHass(this.hass);
     try {
       this._availableUsers = await this._userService.getUsers();
     } catch (error) {
@@ -1458,7 +1465,7 @@ export class MaintenanceTaskDialog extends LitElement {
               min=${CONSUMES_QTY_RANGE[0]}
               max=${CONSUMES_QTY_RANGE[1]}
               step="0.01"
-              .value=${this._consumesQtyText[key] ?? String(link.quantity)}
+              .value=${typed(this._consumesQtyText[key] ?? String(link.quantity))}
               @input=${(e: Event) => {
                 // Keep the text as typed; a valid number also updates the
                 // link, an empty / partial one is judged on save.
@@ -1597,7 +1604,7 @@ export class MaintenanceTaskDialog extends LitElement {
                 <!-- The typed text as-is: a "|| '1'" here rewrote a cleared
                      field to 1 and the next digit gave "13" (bug audit
                      2026-09-26 #2); an empty field saves as 1. -->
-                <input class="phase-qty" aria-label=${t("quantity", L)} type="number" min=${PART_QTY_RANGE[0]} step="0.01" placeholder="1" .value=${d.partQty}
+                <input class="phase-qty" aria-label=${t("quantity", L)} type="number" min=${PART_QTY_RANGE[0]} step="0.01" placeholder="1" .value=${typed(d.partQty)}
                   @input=${(e: Event) => this._patchPhaseDef(d.id, { partQty: (e.target as HTMLInputElement).value })} />
               ` : nothing}
             ` : nothing}
@@ -1803,6 +1810,20 @@ export class MaintenanceTaskDialog extends LitElement {
   private _setScheduleType(value: string): void {
     if (value === "time_based" && !(parseInt(this._intervalDays, 10) > 0)) this._intervalDays = "30";
     this._scheduleType = value;
+    // A type picked by hand starts over: the date of a one-time task rides
+    // a sensor rule only as long as the task is left as it was loaded.
+    this._keepsDate = false;
+  }
+
+  /** The date a sensor-based task keeps from being a one-time task. A safety
+   *  interval takes its place (a task has one schedule). */
+  private _keptDueDate(): string {
+    return this._showsKeptDate() ? this._dueDate : "";
+  }
+
+  /** Its field stays while it is emptied, so the date can be typed anew. */
+  private _showsKeptDate(): boolean {
+    return this._keepsDate && this._scheduleType === "sensor_based" && !(parseInt(this._intervalDays, 10) > 0);
   }
 
   /** The task/create | task/update message from the form (validated above). */
@@ -1841,8 +1862,9 @@ export class MaintenanceTaskDialog extends LitElement {
       data.interval_days = null;
       if (this._taskId) data.due_date = null;
     } else {
-      // Switching away from one-time clears the stale due_date on edit.
-      if (this._taskId) data.due_date = null;
+      // Switching away from one-time clears the stale due_date on edit; a
+      // one-time task with a sensor rule sends its date back and stays one.
+      if (this._taskId) data.due_date = this._keptDueDate() || null;
       if (this._scheduleType !== "manual" && this._intervalDays) {
         data.interval_days = parseInt(this._intervalDays, 10);
         data.interval_unit = this._intervalUnit;
@@ -2156,7 +2178,7 @@ export class MaintenanceTaskDialog extends LitElement {
         ? html`
             <div class="select-row">
               ${selectIsHa() ? nothing : html`<label>${t("trigger_combinator", L)}</label>`}
-              ${selectField({ label: t("trigger_combinator", L), onChange: (e: Event) => (this._triggerCombinator = (e.target as HTMLSelectElement).value as "any" | "all") }, html`
+              ${selectField({ label: t("trigger_combinator", L), value: this._triggerCombinator, onChange: (e: Event) => (this._triggerCombinator = (e.target as HTMLSelectElement).value as "any" | "all") }, html`
                 <option value="any" ?selected=${this._triggerCombinator === "any"}>${t("trigger_combinator_any", L)}</option>
                 <option value="all" ?selected=${this._triggerCombinator === "all"}>${t("trigger_combinator_all", L)}</option>
               `)}
@@ -2729,6 +2751,7 @@ export class MaintenanceTaskDialog extends LitElement {
       return { ...this._buildSchedule(), ...this._recurrenceExtras() };
     }
     const every = parseInt(this._intervalDays, 10);
+    if (this._keptDueDate()) return { kind: "one_time", due_date: this._keptDueDate() };
     if (this._scheduleType === "manual" || !every || every <= 0) return null;
     return {
       kind: "interval",
@@ -2741,7 +2764,7 @@ export class MaintenanceTaskDialog extends LitElement {
 
   private static readonly _PREVIEW_RELEVANT = new Set([
     "_open", "_scheduleType", "_intervalDays", "_intervalUnit", "_intervalAnchor",
-    "_dueDate", "_weekdays", "_nth", "_nthWeekday", "_domDay", "_domLastDay",
+    "_dueDate", "_keepsDate", "_weekdays", "_nth", "_nthWeekday", "_domDay", "_domLastDay",
     "_domBusiness", "_calOffset", "_calMonths", "_calendarEntity", "_seasonMonths", "_endsMode", "_endsCount",
     "_endsUntil", "_lastPerformed",
   ]);
@@ -3504,9 +3527,10 @@ export class MaintenanceTaskDialog extends LitElement {
               `
             : nothing}
           ${this._renderCalendarFields()}
-          ${this._scheduleType === "one_time"
+          ${this._scheduleType === "one_time" || this._showsKeptDate()
             ? html`
                 <ms-date-field
+                  class="due-date-field"
                   kind="date"
                   .hass=${this.hass}
                   .lang=${L}
@@ -3904,7 +3928,7 @@ export class MaintenanceTaskDialog extends LitElement {
       intervalDays: this._intervalDays,
       intervalUnit: this._intervalUnit,
       intervalAnchor: this._intervalAnchor,
-      dueDate: this._dueDate,
+      dueDate: this._scheduleType === "sensor_based" ? this._keptDueDate() : this._dueDate,
       weekdays: this._weekdays,
       nth: this._nth,
       nthWeekday: this._nthWeekday,
@@ -3979,15 +4003,23 @@ export class MaintenanceTaskDialog extends LitElement {
   }
 
   /** Remove a rule: the sensor rule leaves the interval as the schedule (or
-   *  none); the schedule of a sensor-based task is its safety interval, any
-   *  other schedule leaves the task without one. */
+   *  none), and a one-time task that had a sensor rule its date: it is a
+   *  plain one-time task then (it became a manual one and lost the date;
+   *  review 2026-12-06, H8, follow-up F1). The schedule of a sensor-based
+   *  task is its safety interval, any other schedule leaves the task
+   *  without one. */
   private _removeRule(id: RuleRowId): void {
     if (id === "trigger") {
       this._resetTriggerFields();
-      this._scheduleType = parseInt(this._intervalDays, 10) > 0 ? "time_based" : "manual";
+      this._scheduleType = this._keptDueDate() ? "one_time" : parseInt(this._intervalDays, 10) > 0 ? "time_based" : "manual";
+      this._keepsDate = false;
     } else if (id === "schedule") {
-      if (this._scheduleType === "sensor_based") this._intervalDays = "";
-      else this._scheduleType = "manual";
+      if (this._scheduleType === "sensor_based") {
+        this._intervalDays = "";
+        this._keepsDate = false;
+      } else {
+        this._scheduleType = "manual";
+      }
     }
     if (this._ruleSel === id) this._ruleSel = null;
   }
@@ -4017,6 +4049,7 @@ export class MaintenanceTaskDialog extends LitElement {
    *  stays as its safety interval, any other schedule goes. */
   private _setSensorRule(type: TriggerType, entityId = ""): void {
     if (this._scheduleType !== "time_based" && this._scheduleType !== "sensor_based") this._intervalDays = "";
+    if (this._scheduleType !== "sensor_based") this._keepsDate = false;
     this._scheduleType = "sensor_based";
     this._resetTriggerFields();
     this._triggerType = type;

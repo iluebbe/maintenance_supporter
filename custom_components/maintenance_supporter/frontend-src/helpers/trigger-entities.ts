@@ -56,9 +56,18 @@ export function triggerUnit(
 }
 
 /** Whether the task's rule counts state changes: its firings' value is
- *  the count, not a reading (the history and the trace leave it out). */
+ *  the count, not a reading (the history and the trace leave it out). The
+ *  same goes for a rule on quiet days: its value is the days, and read
+ *  "Trigger value: 7 m³" beside a water meter (bug review 2026-12-05,
+ *  F10-1). */
 export function isStateRule(task: { trigger_config?: TriggerConfig | null } | null | undefined): boolean {
-  return task?.trigger_config?.type === "state_change";
+  return task?.trigger_config?.type === "state_change" || isIdleRule(task?.trigger_config);
+}
+
+/** A rule on "nothing happened for N days": its reading is the days of
+ *  quiet, never a value of the sensor it watches. */
+export function isIdleRule(tc: TriggerConfig | null | undefined): boolean {
+  return tc?.type === "idle";
 }
 
 /** One sensor of the rule: the entity and the condition it answers. */

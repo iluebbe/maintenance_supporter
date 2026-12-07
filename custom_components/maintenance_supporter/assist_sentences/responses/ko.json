@@ -84,6 +84,7 @@
   "batteries_buy": " 살 것: {needs}.",
   "undo_none": "최근 {minutes}분 동안 되돌릴 작업이 없어요.",
   "undo_changed": "'{task}' 작업이 그사이에 바뀌어서 그대로 둘게요.",
+  "undo_not_loaded": "'{task}' 작업은 대상이 로드되지 않아 지금은 되돌릴 수 없어요.",
   "undone_completed": "되돌렸어요: {object}의 '{task}', 완료를 취소했어요.",
   "undone_reading": "되돌렸어요: {object}의 '{task}' 측정값을 지웠어요.",
   "undone_skipped": "되돌렸어요: {object}의 '{task}', 건너뛰기를 취소했어요.",

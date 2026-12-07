@@ -23,10 +23,11 @@ is passed in here as a plain ``{part_id: stock}`` map.
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from datetime import date, timedelta
-from typing import Any
+from typing import Any, TypeGuard
 from urllib.parse import quote, quote_plus
 from uuid import uuid4
 
@@ -185,14 +186,21 @@ def validate_gtin(raw: Any) -> str | None:
     8/12/13/14 digits (spaces/dashes tolerated), verifies the GS1 mod-10 check
     digit, and returns the normalized digit string. ``None`` for empty input;
     raises :class:`PartValidationError` for malformed input.
+
+    The digits are stored as ASCII whatever they were typed as: an input
+    method in full-width mode gave full-width digits, which were stored as
+    typed and never equalled what a scanner sends. Decimal digits only
+    (``isdecimal``): ``isdigit`` also took a superscript, which then failed
+    in ``int`` with a plain ValueError (bug review 2026-12-05, U10-9).
     """
     if raw is None:
         return None
     s = re.sub(r"[\s-]", "", str(raw))
     if not s:
         return None
-    if not s.isdigit() or len(s) not in (8, 12, 13, 14):
+    if not s.isdecimal() or len(s) not in (8, 12, 13, 14):
         raise PartValidationError("gtin must be 8, 12, 13 or 14 digits (EAN/UPC/GTIN)")
+    s = _ascii_digits(s)
     digits = [int(c) for c in s]
     check = digits[-1]
     total = 0
@@ -203,6 +211,12 @@ def validate_gtin(raw: Any) -> str | None:
     if (10 - total % 10) % 10 != check:
         raise PartValidationError("gtin check digit is invalid")
     return s
+
+
+def _ascii_digits(text: str) -> str:
+    """The decimal digits of ``text`` as ASCII digits, whatever they were
+    typed as (full-width ones from an input method); the rest as it is."""
+    return "".join(str(int(c)) if c.isdecimal() else c for c in text)
 
 
 def gtin_key(code: str) -> str:
@@ -217,9 +231,14 @@ def gtin_key(code: str) -> str:
 
 def part_codes(part: Mapping[str, Any]) -> list[str]:
     """Every barcode a part answers to, as keys: its GTIN and the further
-    ones (#294). The purchase by barcode finds the part through these."""
+    ones (#294). The purchase by barcode finds the part through these.
+
+    A code stored before full-width digits were turned into ASCII ones is
+    read as its ASCII digits here, so the part is found without anybody
+    saving it again (bug review 2026-12-05, U10-9). Panel twin:
+    helpers/part-codes.ts partCodeKeys."""
     codes = [part.get("gtin"), *(part.get("alt_gtins") or [])]
-    return list(dict.fromkeys(gtin_key(code) for code in codes if isinstance(code, str) and code))
+    return list(dict.fromkeys(gtin_key(_ascii_digits(code)) for code in codes if isinstance(code, str) and code))
 
 
 def _clean_alt_gtins(raw: Any, primary: str | None) -> list[str]:
@@ -296,6 +315,19 @@ def _clean_url(raw: Any) -> str:
     return s
 
 
+def _is_count(value: Any) -> TypeGuard[float]:
+    """A number a stock can be: an int or a float, no bool, and finite. A
+    file can say ``NaN`` or ``Infinity``, and ``nan < 0`` is false, so a range
+    test alone lets it pass (review 2026-12-06, H3). An integer too large for
+    a float is none either."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def portable_stock(part: Mapping[str, Any], raw: Any) -> dict[str, Any]:
     """The stock a backup row carries for the normalized ``part``, with a
     reusable part's used ones waiting (#208): a count from 0 for the stock,
@@ -306,14 +338,15 @@ def portable_stock(part: Mapping[str, Any], raw: Any) -> dict[str, Any]:
     if not isinstance(raw, Mapping):
         return {}
     stock = raw.get("stock")
-    if isinstance(stock, bool) or not isinstance(stock, (int, float)) or stock < 0:
+    if not _is_count(stock) or stock < 0:
         return {}
     out: dict[str, Any] = {"stock": stock}
     waiting = raw.get("restoring")
-    if part.get("reuse") and isinstance(waiting, (int, float)) and not isinstance(waiting, bool) and waiting > 0:
+    if part.get("reuse") and _is_count(waiting) and waiting > 0:
         out["restoring"] = waiting
-    # D#292: the dated part of the stock goes along with it.
-    batches = clean_batches(raw.get("batches"), stock)
+    # D#292: the dated part of the stock goes along with it. Not for a
+    # reusable part, which has no expiry date (bug review 2026-12-05, P10-6).
+    batches = [] if part.get("reuse") else clean_batches(raw.get("batches"), stock)
     if batches:
         out["batches"] = batches
     return out
@@ -477,13 +510,18 @@ def clean_batches(raw: Any, stock: float | None) -> list[dict[str, Any]]:
         if not isinstance(item, Mapping):
             continue
         quantity, expires = item.get("quantity"), item.get("expires")
-        if isinstance(quantity, bool) or not isinstance(quantity, (int, float)) or quantity <= 0 or not isinstance(expires, str):
+        # A quantity that is no number is that batch's fault alone: "nan <= 0"
+        # is false, so it went into the sum below, and with the sum no number
+        # every batch of the part was taken away (review 2026-12-06).
+        if not _is_count(quantity) or quantity <= 0 or not isinstance(expires, str):
             continue
         try:
             day = date.fromisoformat(expires[:10]).isoformat()
         except ValueError:
             continue
-        by_day[day] = by_day.get(day, 0) + float(quantity)
+        # No batch holds more than the stock. Without the bound one absurd
+        # number (1e300) swallows the others in the float arithmetic below.
+        by_day[day] = by_day.get(day, 0) + min(float(quantity), float(stock))
         if item.get("warned"):
             warned.add(day)
     batches: list[dict[str, Any]] = []
@@ -513,11 +551,13 @@ def take_from_batches(batches: Sequence[Mapping[str, Any]], quantity: float) -> 
     return kept
 
 
-def batch_expiry(part: Mapping[str, Any], bought_on: date, on_package: date | None = None) -> date | None:
+def batch_expiry(part: Mapping[str, Any], bought_on: date, on_package: date | None = None, *, undated: bool = False) -> date | None:
     """When a purchase expires: the date on the package when one was given,
     else the day it was bought plus the part's shelf life, else never. A
-    reusable part (charged, sharpened and used again) has no such date."""
-    if part.get("reuse"):
+    reusable part (charged, sharpened and used again) has no such date, and
+    neither has a purchase booked as ``undated`` (the form's date field was
+    emptied: the date shown is the date booked)."""
+    if part.get("reuse") or undated:
         return None
     if on_package is not None:
         return on_package
@@ -654,6 +694,27 @@ def normalize_part(raw: Mapping[str, Any]) -> dict[str, Any]:
     return part
 
 
+def link_quantity(raw: Any) -> float | int:
+    """A part link's quantity as it is stored: 0.01..MAX_CONSUME_QUANTITY,
+    and 1 for anything that is no such number. One rule for a task's links
+    and for the parts an imported history entry recorded (review 2026-12-06,
+    M5)."""
+    try:
+        qty = float(raw)
+    except (TypeError, ValueError, OverflowError):
+        qty = 1.0
+    # Decimal consumption is allowed (#98). Zero/negative behaves like
+    # invalid input (falls back to 1), matching the old integer clamp.
+    # So does what is no number at all: float("nan") succeeds, "nan <= 0"
+    # is false and min(nan, cap) is nan, which went into the entry and
+    # from there into the stock (review 2026-12-06, H3).
+    if not math.isfinite(qty) or qty <= 0:
+        qty = 1.0
+    # Two decimals are kept: 0.001 rounded to 0, a link that used nothing
+    # (review 2026-12-06, follow-up B6).
+    return round_qty(min(qty, MAX_CONSUME_QUANTITY)) or 1
+
+
 def sanitize_consumes_parts(
     raw: Any,
     valid_part_ids: set[str] | None = None,
@@ -694,17 +755,9 @@ def sanitize_consumes_parts(
             known = foreign_part_ids(entry_id) if foreign_part_ids else None
             if known is None or part_id not in known:
                 continue
-        try:
-            qty = float(item.get("quantity", 1))
-        except (TypeError, ValueError):
-            qty = 1.0
-        # Decimal consumption is allowed (#98). Zero/negative behaves like
-        # invalid input (falls back to 1), matching the old integer clamp.
-        if qty <= 0:
-            qty = 1.0
         link: dict[str, Any] = {
             "part_id": part_id,
-            "quantity": round_qty(min(qty, MAX_CONSUME_QUANTITY)),
+            "quantity": link_quantity(item.get("quantity", 1)),
         }
         # Only written when the pool lives elsewhere, so a same-object link is
         # byte-identical to what every earlier version wrote.

@@ -84,6 +84,7 @@
   "batteries_buy": " Kúpiť: {needs}.",
   "undo_none": "Za posledných {minutes} min nie je od vás čo vrátiť.",
   "undo_changed": "Úloha „{task}“ sa medzitým zmenila, takže ju nechávam tak.",
+  "undo_not_loaded": "Úlohu „{task}“ teraz nemôžem vrátiť späť, pretože jej objekt nie je načítaný.",
   "undone_completed": "Vrátené: úloha „{task}“ pre {object} už nie je dokončená.",
   "undone_reading": "Vrátené: odpočet k úlohe „{task}“ pre {object} je odstránený.",
   "undone_skipped": "Vrátené: úloha „{task}“ pre {object} už nie je preskočená.",

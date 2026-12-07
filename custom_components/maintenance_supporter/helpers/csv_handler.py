@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import logging
+import re
 from collections.abc import Mapping
 from datetime import date, datetime
 from typing import Any
@@ -101,6 +102,11 @@ _COLUMNS = [
     # round trip turned a task shared with two people into a household one.
     "assignee_pool",
     "rotation_strategy",
+    # D#284: the person per weekday of a rotation by weekday (user ids, one
+    # line per day from Monday, an empty line for a day nobody has). Without
+    # the column the rotation came back with seven empty days (bug review
+    # 2026-12-05, R10-5).
+    "weekday_assignees",
     # #134 audit: priority routes notifications/filters and labels drive views
     # — a CSV migration losing them silently was the object_notes class again.
     "priority",
@@ -120,9 +126,19 @@ def _csv_safe(val: str | None) -> str:
     CSV injection. A field stored as null is an empty cell."""
     if not val:
         return ""
-    if val[0] in ("=", "+", "-", "@"):
+    # A line break in front does not keep a spreadsheet from reading the
+    # formula behind it (review 2026-12-06, L5).
+    if val.lstrip("\r\n")[:1] in ("=", "+", "-", "@"):
         return "\t" + val
     return val
+
+
+def _weekday_cell(days: object) -> str:
+    """A rotation's person per weekday as one cell: seven lines from Monday,
+    an empty line for a day nobody has; empty when no day names anyone."""
+    if not isinstance(days, list) or not any(isinstance(uid, str) and uid for uid in days):
+        return ""
+    return "\n".join(_csv_safe(uid) if isinstance(uid, str) else "" for uid in days)
 
 
 def export_objects_csv(hass: HomeAssistant, entry_ids: set[str] | None = None) -> str:
@@ -200,6 +216,7 @@ def export_objects_csv(hass: HomeAssistant, entry_ids: set[str] | None = None) -
                     "responsible_user_id": _csv_safe(tdata.get("responsible_user_id", "")),
                     "assignee_pool": "\n".join(_csv_safe(uid) for uid in (tdata.get("assignee_pool") or []) if uid),
                     "rotation_strategy": tdata.get("rotation_strategy") or "",
+                    "weekday_assignees": _weekday_cell(tdata.get("weekday_assignees")),
                     "priority": tdata.get("priority") or DEFAULT_TASK_PRIORITY,
                     # Labels ride one cell, "\n"-separated like the checklist.
                     "labels": "\n".join(_csv_safe(lb) for lb in (tdata.get("labels") or []) if lb),
@@ -469,10 +486,10 @@ def import_objects_csv(
                     "serial_number": (row.get("object_serial_number") or "").strip() or None,
                     "area_id": (row.get("object_area_id") or "").strip() or None,
                     "installation_date": import_day(
-                        (row.get("object_installation_date") or "").strip(), f"{obj_name}: installation date", obj_warnings
+                        _sheet_date((row.get("object_installation_date") or "").strip()), f"{obj_name}: installation date", obj_warnings
                     ),
                     "warranty_expiry": import_day(
-                        (row.get("object_warranty_expiry") or "").strip(), f"{obj_name}: warranty expiry", obj_warnings
+                        _sheet_date((row.get("object_warranty_expiry") or "").strip()), f"{obj_name}: warranty expiry", obj_warnings
                     ),
                     # In the object-CSV export columns but never read back on
                     # import until now (round-trip gap, audit 2026-07-11).
@@ -480,7 +497,7 @@ def import_objects_csv(
                     "notes": (row.get("object_notes") or "").strip() or None,
                     # Only a zone is a place (what the place picker offers).
                     CONF_OBJECT_PLACE: place if (place := (row.get("object_place") or "").strip()).startswith("zone.") else None,
-                    CONF_OBJECT_REMIND_ON_SITE: (row.get("object_remind_on_site") or "").strip().lower() == "true",
+                    CONF_OBJECT_REMIND_ON_SITE: _cell_is_true(row.get("object_remind_on_site")),
                     "archived_at": archived_at if _is_iso_moment(archived_at) else None,
                     "predecessor_entry_id": predecessor or None,
                     "parent_entry_id": parent or None,
@@ -515,9 +532,11 @@ def import_objects_csv(
         if interval_unit in INTERVAL_UNITS:
             task_data["interval_unit"] = interval_unit
 
-        due_date = import_due_date(row.get("due_date"))
+        due_date = import_due_date(_sheet_date(row.get("due_date")))
         if due_date is not None:
             task_data["due_date"] = due_date
+        elif (row.get("due_date") or "").strip():
+            current["warnings"].append(f"{task_name}: due date {row['due_date'].strip()!r} is not a date — dropped")
 
         anchor = (row.get("interval_anchor") or "").strip()
         if anchor in ("planned", "completion"):
@@ -556,7 +575,7 @@ def import_objects_csv(
             if slots:
                 task_data["readings"] = slots
 
-        last_performed = (row.get("last_performed") or "").strip()
+        last_performed = str(_sheet_date((row.get("last_performed") or "").strip()))
         if last_performed:
             lp_date = parse_iso_date(last_performed)
             if lp_date is None:
@@ -576,7 +595,7 @@ def import_objects_csv(
             task_data["notes"] = notes
 
         # Optional fields (backwards-compatible — missing columns default to empty)
-        if (row.get("enabled") or "").strip().lower() == "false":
+        if _cell_is_false(row.get("enabled")):
             task_data["enabled"] = False
         doc_url = (row.get("documentation_url") or "").strip()
         if doc_url:
@@ -592,6 +611,11 @@ def import_objects_csv(
             task_data["responsible_user_id"] = resp_user
         task_data["assignee_pool"] = (row.get("assignee_pool") or "").splitlines()
         task_data["rotation_strategy"] = (row.get("rotation_strategy") or "").strip()
+        # D#284: one line per weekday (R10-5). normalize_people keeps the
+        # people the task is shared with and fills up to seven days.
+        weekday_lines = (row.get("weekday_assignees") or "").splitlines()
+        if any(line.strip() for line in weekday_lines):
+            task_data["weekday_assignees"] = [line.strip() or None for line in weekday_lines]
         normalize_people(task_data)
 
         # #134 audit: priority (closed set) + labels ("\n" cell like checklist).
@@ -621,14 +645,57 @@ def import_objects_csv(
         paused_at = (row.get("task_paused_at") or "").strip().lstrip("\t")
         if _is_iso_moment(paused_at):
             task_data["paused_at"] = paused_at
-            paused_until = pause_end_day((row.get("task_paused_until") or "").lstrip("\t"))
+            until_cell = (row.get("task_paused_until") or "").strip().lstrip("\t")
+            paused_until = pause_end_day(_sheet_date(until_cell))
             if paused_until is not None:
                 task_data["paused_until"] = paused_until
+            elif until_cell:
+                current["warnings"].append(f"{task_name}: the end of the pause {until_cell!r} is not a date — the pause has no end")
 
         current["tasks"][task_id] = task_data
         current["object"]["task_ids"].append(task_id)
 
     return list(objects_map.values())
+
+
+#: "False" and "True" as the spreadsheets of the shipped languages save
+#: them (a CSV opened and saved in Excel or LibreOffice), lower case.
+_FALSE_CELLS = frozenset(
+    {"false", "0", "no", "falsch", "nein", "faux", "non", "falso", "onwaar", "nee", "falskt", "falsk", "usann", "epätosi", "fałsz", "nepravda", "hamis", "yanlış", "ложь", "хибність"}
+)
+_TRUE_CELLS = frozenset(
+    {"true", "1", "yes", "wahr", "ja", "vrai", "oui", "verdadero", "verdadeiro", "vero", "waar", "sant", "sand", "sann", "tosi", "prawda", "pravda", "igaz", "doğru", "истина", "істина"}
+)
+_DAY_FIRST_DOTS = re.compile(r"^(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})\.?$")
+_YEAR_FIRST = re.compile(r"^(\d{4})[/.]\s?(\d{1,2})[/.]\s?(\d{1,2})\.?$")
+
+
+def _cell_is_false(value: Any) -> bool:
+    return isinstance(value, str) and value.strip().lower() in _FALSE_CELLS
+
+
+def _cell_is_true(value: Any) -> bool:
+    return isinstance(value, str) and value.strip().lower() in _TRUE_CELLS
+
+
+def _sheet_date(value: Any) -> Any:
+    """A date cell as ISO text when a spreadsheet rewrote it in a form that
+    reads one way only: the day first with dots (``01.12.2026``) or the year
+    first (``2026/12/01``). Anything else comes back as it was: day and
+    month with slashes cannot be told apart by looking, and the callers say
+    so (bug review 2026-12-05, D10-3)."""
+    if not isinstance(value, str):
+        return value
+    text = value.strip().lstrip("\t")
+    for pattern, (year, month, day) in ((_DAY_FIRST_DOTS, (3, 2, 1)), (_YEAR_FIRST, (1, 2, 3))):
+        found = pattern.match(text)
+        if found is None:
+            continue
+        try:
+            return date(int(found[year]), int(found[month]), int(found[day])).isoformat()
+        except ValueError:
+            return value
+    return value
 
 
 def _is_iso_moment(value: str) -> bool:

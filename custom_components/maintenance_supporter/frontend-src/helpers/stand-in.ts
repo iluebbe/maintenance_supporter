@@ -28,14 +28,30 @@ function poolOf(task: RotatingTask): string[] {
 }
 
 /** The person on duty when the turn stays theirs, else null. `keepTurn` is
- *  the dialog's answer (null: nobody said, the rule decides). */
-export function keepsTurnFor(task: RotatingTask, completedBy: string | null | undefined, keepTurn: boolean | null = null): string | null {
+ *  the dialog's answer (null: nobody said, the rule decides). `away` are the
+ *  deactivated accounts: no turn is kept for one of them, whatever the
+ *  answer, or the task stayed with an account nobody can use. */
+export function keepsTurnFor(
+  task: RotatingTask,
+  completedBy: string | null | undefined,
+  keepTurn: boolean | null = null,
+  away: readonly string[] = [],
+): string | null {
   const pool = poolOf(task);
   const onDuty = task.responsible_user_id;
   if (!HANDED_ON.has(task.rotation_strategy || "") || pool.length < 2) return null;
   if (typeof onDuty !== "string" || !pool.includes(onDuty) || !completedBy || completedBy === onDuty) return null;
+  if (away.includes(onDuty)) return null;
   const stays = keepTurn === null ? pool.includes(completedBy) : keepTurn;
   return stays ? onDuty : null;
+}
+
+/** The people of the rotation whose account is deactivated: in the pool and
+ *  not among the household's accounts (the list leaves a deactivated account
+ *  out). Nobody while there is no list: nothing is known then. */
+export function awayOf(rotation: RotatingTask, users: readonly HAUser[] | null | undefined): string[] {
+  if (!users || users.length === 0) return [];
+  return poolOf(rotation).filter((id) => !users.some((u) => u.id === id));
 }
 
 /** What the dialog needs of a task on a rotation; null for any other task
@@ -55,18 +71,22 @@ function isPerson(viewerId: string | null | undefined, users: readonly HAUser[])
   return !!viewerId && !users.some((u) => u.id === viewerId && u.is_shared_device);
 }
 
-/** The people to choose from: everybody of the rotation, and the viewer
- *  when they are a person outside it (a parent who takes no turn). */
+/** The people to choose from: everybody of the rotation whose account is
+ *  in use, and the viewer when they are a person outside it (a parent who
+ *  takes no turn). */
 export function doneByChoices(rotation: RotatingTask, viewerId: string | null | undefined, users: readonly HAUser[]): string[] {
-  const pool = poolOf(rotation);
+  const away = awayOf(rotation, users);
+  const pool = poolOf(rotation).filter((id) => !away.includes(id));
   return isPerson(viewerId, users) && !pool.includes(viewerId) ? [...pool, viewerId] : pool;
 }
 
 /** Who the dialog starts with: the viewer (their account is who they are),
  *  on a shared device the person on duty. The same the server assumes when
- *  the dialog names nobody. */
+ *  the dialog names nobody. Nobody when the person on duty is no choice
+ *  (their account is deactivated): somebody has to be tapped. */
 export function defaultDoneBy(rotation: RotatingTask, viewerId: string | null | undefined, users: readonly HAUser[]): string | null {
   if (isPerson(viewerId, users)) return viewerId;
   const onDuty = rotation.responsible_user_id;
-  return typeof onDuty === "string" && onDuty ? onDuty : null;
+  if (typeof onDuty !== "string" || !onDuty || awayOf(rotation, users).includes(onDuty)) return null;
+  return onDuty;
 }

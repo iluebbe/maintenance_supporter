@@ -18,6 +18,11 @@
     { "note": "nobody on duty", "task": { "assignee_pool": ["anna", "mum"], "rotation_strategy": "round_robin", "responsible_user_id": null }, "completed_by": "mum", "keep_turn": null, "expected": null },
     { "note": "the person on duty is not of the rotation", "task": { "assignee_pool": ["anna", "mum"], "rotation_strategy": "round_robin", "responsible_user_id": "dad" }, "completed_by": "mum", "keep_turn": null, "expected": null },
     { "note": "no pool at all", "task": { "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "expected": null },
-    { "note": "empty ids in the pool do not count", "task": { "assignee_pool": ["anna", ""], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "expected": null }
+    { "note": "empty ids in the pool do not count", "task": { "assignee_pool": ["anna", ""], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "expected": null },
+    { "note": "the person on duty is deactivated: no turn is kept for them", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": null, "away": ["anna"], "expected": null },
+    { "note": "deactivated on duty, and the dialog said the turn stays: it does not", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": true, "away": ["anna"], "expected": null },
+    { "note": "deactivated on duty, on a random rotation", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "random", "responsible_user_id": "anna" }, "completed_by": "lena", "keep_turn": null, "away": ["anna"], "expected": null },
+    { "note": "somebody else of the rotation is deactivated: the turn stays as usual", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": null, "away": ["lena"], "expected": "anna" },
+    { "note": "an account outside the rotation is deactivated: nothing changes", "task": { "assignee_pool": ["anna", "mum", "lena"], "rotation_strategy": "round_robin", "responsible_user_id": "anna" }, "completed_by": "mum", "keep_turn": null, "away": ["dad"], "expected": "anna" }
   ]
 }

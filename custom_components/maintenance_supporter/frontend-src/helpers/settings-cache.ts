@@ -183,6 +183,19 @@ function slot(): CacheSlot {
   return (w.__msSettingsCache ??= { promise: null });
 }
 
+/** The settings read every surface but the Settings page makes (see
+ *  `fetchSettingsOnce`). The panel asked the full one with every load, about
+ *  twenty places from the first draw to every action (review 2026-12-06,
+ *  M23). */
+export function askSettingsLite(hass: HomeAssistant): Promise<SettingsWire> {
+  const ask = (msg: Record<string, unknown>) => hass.connection.sendMessagePromise<SettingsWire>(msg);
+  return ask({ type: "maintenance_supporter/settings", lite: true }).catch((err: unknown) => {
+    // The old server rejects the unknown key; anything else is a failure.
+    if ((err as { code?: string } | null)?.code === "invalid_format") return ask({ type: "maintenance_supporter/settings" });
+    throw err;
+  });
+}
+
 /** `lite`: without what only the Settings page shows (the notify targets,
  *  the Battery Notes hint, the battery lifetime table), each a scan of the
  *  whole home the server ran for every card on every dashboard (perf
@@ -191,13 +204,7 @@ function slot(): CacheSlot {
 export function fetchSettingsOnce(hass: HomeAssistant): Promise<SettingsCache> {
   const s = slot();
   if (s.promise) return s.promise;
-  const ask = (msg: Record<string, unknown>) => hass.connection.sendMessagePromise<SettingsWire>(msg);
-  const p: Promise<SettingsCache> = ask({ type: "maintenance_supporter/settings", lite: true })
-    .catch((err: unknown) => {
-      // The old server rejects the unknown key; anything else is a failure.
-      if ((err as { code?: string } | null)?.code === "invalid_format") return ask({ type: "maintenance_supporter/settings" });
-      throw err;
-    })
+  const p: Promise<SettingsCache> = askSettingsLite(hass)
     .then((r) => {
       const parsed = parseSettings(r);
       // Cards and the dialogs mounted on dashboards read the beta UI here.

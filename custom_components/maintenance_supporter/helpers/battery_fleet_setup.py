@@ -627,7 +627,12 @@ async def _async_correct_cells(hass: HomeAssistant, corrections: list[tuple[str,
     """Correct today's swaps ``(cells booked, cells that went in, count)``
     (D#213): the booked ones go back to their stock, the right ones leave
     theirs. The cells taken out are the same either way, so their pile
-    stays as the first booking left it. Returns ``{part_id: qty}`` taken."""
+    stays as the first booking left it. Returns ``{part_id: qty}`` taken.
+
+    The ones that go back are no delivery (an open order of that type was
+    counted down or closed by it), and the right ones are a use like the
+    first booking's: what the stock cannot cover were charged cells off
+    their pile (review 2026-12-06, M6)."""
     fleet = find_fleet_entry(hass)
     store = store_or_cached(hass, fleet) if fleet is not None else None
     taken: dict[str, int] = {}
@@ -636,12 +641,16 @@ async def _async_correct_cells(hass: HomeAssistant, corrections: list[tuple[str,
 
     parts = fleet.data.get(CONF_PARTS) or {}
     for booked, right, qty in corrections:
-        for part_type, delta in ((booked, qty), (right, -qty)):
-            pid = f"{FLEET_PART_PREFIX}{part_type.lower()}"
-            if pid in parts and store.get_part_stock(pid) is not None:
-                await async_change_part_stock(hass, fleet, pid, delta=delta)
-                if delta < 0:
-                    taken[pid] = taken.get(pid, 0) + qty
+        back = f"{FLEET_PART_PREFIX}{booked.lower()}"
+        if back in parts and store.get_part_stock(back) is not None:
+            await async_change_part_stock(hass, fleet, back, delta=qty, delivery=False)
+        pid = f"{FLEET_PART_PREFIX}{right.lower()}"
+        if (
+            pid in parts
+            and store.get_part_stock(pid) is not None
+            and await async_change_part_stock(hass, fleet, pid, delta=-qty, use=True, keeps_used=False) is not None
+        ):
+            taken[pid] = taken.get(pid, 0) + qty
     return taken
 
 

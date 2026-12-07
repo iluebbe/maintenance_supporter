@@ -368,8 +368,15 @@ def _threshold_for(sig: ConsumableSignature, hass: HomeAssistant, entity_id: str
         if sig.below_percent is None:
             return float(get_consumable_threshold(hass))
         return float(sig.below_percent)
+    # The live unit, else the registry's: a device that is offline while its
+    # setup is adopted has no state, and its countdown in days was read as
+    # hours (a 24 hour lead became 24 days; bug review 2026-12-05).
     state = hass.states.get(entity_id)
-    unit = (state.attributes.get("unit_of_measurement") if state else None) or "h"
+    unit = state.attributes.get("unit_of_measurement") if state else None
+    if not unit:
+        known = er.async_get(hass).async_get(entity_id)
+        unit = known.unit_of_measurement if known is not None else None
+    unit = unit or "h"
     factor = DISPLAY_UNIT_FACTORS.get(unit) or DISPLAY_UNIT_FACTORS.get(str(unit).strip().lower(), 1.0)
     # Lengths and volumes relative to the signature's base (round 18): an
     # odometer shown in metres read the km floor as metres, while the

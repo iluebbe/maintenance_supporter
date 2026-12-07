@@ -25,6 +25,7 @@ import { notice } from "../helpers/notice";
 import { commitOnEnter } from "../helpers/keyboard";
 import { partFormStyles, partPillStyles } from "./part-pill-styles";
 import type { PartFormOpenDetail } from "./ms-part-purchase";
+import { typed } from "../helpers/typed-value";
 
 export type UsablePart = Pick<MaintenancePart, "id" | "unit" | "package_size">;
 
@@ -141,7 +142,7 @@ export class MsPartUse extends LitElement {
                 min="0"
                 step="any"
                 inputmode="decimal"
-                .value=${this._qty}
+                .value=${typed(this._qty)}
                 @input=${(e: Event) => (this._qty = (e.target as HTMLInputElement).value)}
                 @keydown=${commitOnEnter(() => void this._use(), () => this._close())}
               />

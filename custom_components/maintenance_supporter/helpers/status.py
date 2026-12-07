@@ -102,9 +102,9 @@ def compute_status(
 ) -> MaintenanceStatus:
     """The status ladder, precedence top to bottom.
 
+    * archived → ARCHIVED (v2.10.0: retired but retained);
     * disabled → OK (a switched-off task is inert: no due, nothing to notify —
       the coordinator's short-circuit rule, folded in here);
-    * archived → ARCHIVED (v2.10.0: retired but retained);
     * paused → PAUSED (v2.20, N3: the object's schedules are frozen);
     * trigger ∧/∨ safety interval: with the ``"all"`` combinator BOTH legs
       must be met — the trigger fired AND the due date reached (the interval
@@ -113,10 +113,14 @@ def compute_status(
     * past due, or due today past ``schedule_time`` → OVERDUE;
     * within the (span-capped) warning window → DUE_SOON; else OK.
     """
-    if not enabled:
-        return MaintenanceStatus.OK
+    # Archived before disabled, the coordinator's order: the other way
+    # round, an archived task that was also switched off read OK here and
+    # ARCHIVED there, and the entities' recomputation after a live trigger
+    # update counted it as live (review 2026-12-06, M14).
     if archived:
         return MaintenanceStatus.ARCHIVED
+    if not enabled:
+        return MaintenanceStatus.OK
     if paused:
         return MaintenanceStatus.PAUSED
 

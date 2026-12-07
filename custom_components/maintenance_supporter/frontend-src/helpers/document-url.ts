@@ -9,9 +9,10 @@
  */
 
 import type { HomeAssistant } from "../types";
-import { langOf } from "../styles";
+import { langOf, t } from "../styles";
 import { offerDocumentLink } from "./document-link";
 import { downloadUrl } from "./download";
+import { haToast } from "./toast";
 
 /** How long a signed document path lives, in seconds. */
 const SIGNED_SECONDS = 300;
@@ -70,12 +71,32 @@ export async function downloadSignedDocument(hass: HomeAssistant, docId: string,
  * the tab `preopenTab()` opened inside the click's synchronous part — a
  * window.open after an await is no longer a user gesture and popup
  * blockers (Safari, Firefox strict) swallowed it (bug audit 2026-09-26 #2).
- * Without a usable tab it opens one itself, as before. */
-export function openHtmlInNewTab(html: string, tab: Window | null = null): void {
+ * Without a usable tab it opens one itself, as before.
+ *
+ * No tab at all (Home Assistant's iOS and macOS apps give a page no window,
+ * a browser may block every popup): the page said nothing and the print
+ * button seemed dead. It says so now and answers false (review 2026-12-06,
+ * L7f). The link `openSignedDocument` offers there is no way out for these
+ * pages: the app hands a link's address to the browser, and a blob address
+ * means nothing outside the page that made it. */
+export function openHtmlInNewTab(html: string, tab: Window | null = null, lang?: string): boolean {
   const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-  if (tab && !tab.closed) tab.location.href = url;
-  else window.open(url, "_blank");
+  const shown = tab && !tab.closed ? tab : window.open(url, "_blank");
+  if (!shown) {
+    URL.revokeObjectURL(url);
+    sayNoPrintTab(lang);
+    return false;
+  }
+  if (shown === tab) tab.location.href = url;
   setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return true;
+}
+
+/** Say that the page to print got no tab, in Home Assistant's own toast:
+ *  every page these printables are opened from shows it. */
+function sayNoPrintTab(lang?: string): void {
+  const root = document.querySelector<HTMLElement & { hass?: HomeAssistant }>("home-assistant");
+  haToast(root ?? window, t("print_no_tab", lang || langOf(root?.hass)));
 }
 
 /** Open the blank tab a later `openHtmlInNewTab(html, tab)` fills — call it

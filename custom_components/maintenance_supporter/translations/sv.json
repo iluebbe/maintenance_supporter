@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "Den valda entiteten är inte tillgänglig just nu. Försök igen när den rapporterar ett tillstånd.",
       "task_limit": "Ett objekt kan ha högst {max} uppgifter.",
-      "archived_no_new_tasks": "Ett arkiverat objekt kan inte få nya uppgifter — återställ det först."
+      "archived_no_new_tasks": "Ett arkiverat objekt kan inte få nya uppgifter — återställ det först.",
+      "task_gone": "Uppgiften har tagits bort under tiden. Ingenting sparades."
     }
   },
   "entity": {

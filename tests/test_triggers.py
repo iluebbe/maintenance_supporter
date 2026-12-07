@@ -463,6 +463,9 @@ class TestCounterTrigger:
             "trigger_baseline_value": 500,
         }
         trigger = CounterTrigger(hass, entity, config)
+        # The entity reports: without a live state the new start waits for
+        # the next reading (review 2026-12-06, H12).
+        set_sensor_state(hass, "sensor.counter", "600")
         trigger._current_value = 600
 
         trigger.reset_baseline()

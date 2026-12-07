@@ -172,6 +172,14 @@ async def ws_update_history_entry(
         else:
             patched[field] = value
 
+    # #293: "stood in for" and "via" were said of the person the entry named
+    # before. Corrected to that very person, the entry read "Anna (stood in
+    # for Anna)" or "Mum (via Mum)" (bug review 2026-12-05, R10-6).
+    if "completed_by" in msg and patched.get("completed_by"):
+        for said_of_another in ("stood_in_for", "completed_via"):
+            if patched.get(said_of_another) == patched["completed_by"]:
+                patched.pop(said_of_another)
+
     # #161 phase 2: the slot snapshot. Ids resolve against the task's current
     # slots OR the entry's own snapshot (a slot deleted since the completion
     # stays editable); anything else is refused rather than guessed.

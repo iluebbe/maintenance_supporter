@@ -41,6 +41,10 @@ interface MaintenanceDocument {
   added_at?: string;
 }
 
+/** An image address signed anew that fails again within this time is a file
+ *  that is gone, not an address that ran out (see _resign). */
+const RESIGN_PAUSE_MS = 60_000;
+
 export class MaintenanceDocumentsSection extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
   @property({ attribute: false }) public entryId!: string;
@@ -59,6 +63,10 @@ export class MaintenanceDocumentsSection extends LitElement {
   @state() private _category = "manual";
   @state() private _thumbs: Record<string, string> = {};
   @state() private _lightboxUrl = "";
+  /** The document the lightbox shows, and per document the address that was
+   *  last replaced after its image failed, with the time (see _resign). */
+  private _lightboxDoc = "";
+  private _resigned = new Map<string, { from: string; at: number }>();
   @state() private _editingId = "";
   @state() private _editTitle = "";
   @state() private _editCategory = "manual";
@@ -178,6 +186,34 @@ export class MaintenanceDocumentsSection extends LitElement {
     );
   }
 
+  /** An image that failed to load gets a fresh address. A signed address
+   *  is good for five minutes and is kept as long as the list: Chromium
+   *  shows the image it holds, but an engine that asks again after that (a
+   *  row drawn anew, a phone that dropped the image) got a 401 and showed a
+   *  broken image, in the list and in the lightbox (review 2026-12-06, M29,
+   *  follow-up T2). Once per address, and a fresh address that fails within
+   *  a minute is a file that is gone: its row falls back to the icon. */
+  private async _resign(docId: string, failed: string): Promise<void> {
+    const doc = this._docs.find((d) => d.id === docId);
+    if (!doc || !failed) return;
+    const last = this._resigned.get(docId);
+    if (last?.from === failed) return;
+    if (last && Date.now() - last.at < RESIGN_PAUSE_MS) {
+      if (this._thumbs[docId] === failed) {
+        this._thumbs = Object.fromEntries(Object.entries(this._thumbs).filter(([id]) => id !== docId));
+      }
+      return;
+    }
+    this._resigned.set(docId, { from: failed, at: Date.now() });
+    try {
+      const url = await this._sign(doc);
+      if (this._thumbs[docId] === failed) this._thumbs = { ...this._thumbs, [docId]: url };
+      if (this._lightboxUrl === failed) this._lightboxUrl = url;
+    } catch {
+      /* the image stays as it is */
+    }
+  }
+
   private _category_of(doc: MaintenanceDocument): string {
     return docCategory(doc);
   }
@@ -265,7 +301,12 @@ export class MaintenanceDocumentsSection extends LitElement {
    *  inline in a new tab (the serve view sends Content-Disposition: inline). */
   private async _preview(doc: MaintenanceDocument): Promise<void> {
     if (this._isImage(doc)) {
-      this._lightboxUrl = this._thumbs[doc.id] || (await this._sign(doc));
+      this._lightboxDoc = doc.id;
+      const thumb = this._thumbs[doc.id];
+      if (thumb) this._lightboxUrl = thumb;
+      // Without a thumbnail a failed signing was an unhandled rejection and
+      // the click did nothing (review 2026-12-06, M29).
+      else await this._signed(async () => { this._lightboxUrl = await this._sign(doc); });
       return;
     }
     await this._signed(() => openSignedDocument(this.hass, doc.id));
@@ -466,7 +507,8 @@ export class MaintenanceDocumentsSection extends LitElement {
 
       ${this._lightboxUrl
         ? html`<div class="lightbox top-layer" popover="manual" ${topLayer} @click=${() => (this._lightboxUrl = "")}>
-            <img class="lightbox-img" src=${this._lightboxUrl} @click=${(e: Event) => e.stopPropagation()} />
+            <img class="lightbox-img" src=${this._lightboxUrl} @click=${(e: Event) => e.stopPropagation()}
+              @error=${() => this._resign(this._lightboxDoc, this._lightboxUrl)} />
             <button class="lightbox-close" title=${t("doc_close", L)} @click=${() => (this._lightboxUrl = "")}>
               <ha-icon icon="mdi:close"></ha-icon>
             </button>
@@ -493,6 +535,7 @@ export class MaintenanceDocumentsSection extends LitElement {
               alt=${doc.title || ""}
               title=${t("doc_open", L)}
               @click=${() => this._preview(doc)}
+              @error=${() => this._resign(doc.id, thumb)}
             />`
           : html`<ha-icon
               class="doc-icon ${isFile ? "clickable" : ""}"

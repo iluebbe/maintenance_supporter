@@ -14,15 +14,15 @@
  */
 
 import { html, nothing, svg } from "lit";
-import { alertRule, conditionRule, isDiscreteThreshold, type AlertRule } from "../helpers/state-timeline";
+import { alertRule, conditionCounts, conditionRule, isDiscreteThreshold, type AlertRule } from "../helpers/state-timeline";
 import "../components/state-timeline";
 import "../components/runtime-bars";
 import type { TimelineCondition } from "../components/state-timeline";
-import { t, fireMoreInfo, formatDueDays, formatHold, formatNumber, withUnit } from "../styles";
+import { t, fireMoreInfo, formatDueDays, formatHold, formatNumber, formatUnit, withUnit } from "../styles";
 import { fmtNum, fmtVal, px } from "./chart-utils";
 import { dueDaysOf } from "./progress";
 import { stampMs } from "../helpers/ha-time";
-import { compoundLogic, entityName, primaryTriggerEntity, ruleSensors, triggerEntityIds, triggerUnit, type RuleSensor } from "../helpers/trigger-entities";
+import { compoundLogic, entityName, isIdleRule, primaryTriggerEntity, ruleSensors, triggerEntityIds, triggerUnit, type RuleSensor } from "../helpers/trigger-entities";
 import { betaUi } from "../helpers/beta-ui";
 import { conditionText } from "../helpers/task-rules";
 import "../components/trigger-chart";
@@ -206,8 +206,8 @@ export function renderTriggerSection(task: MaintenanceTask, ctx: SparklineContex
         : currentVal !== null && currentVal !== undefined && !alertRule(tc)
           ? html`
               <div class="trigger-value-row">
-                <span class="trigger-current ${task.trigger_active ? "active" : ""}">${triggerType === "due_date" && typeof currentVal === "number" ? formatDueDays(dueDaysOf(currentVal), L) : typeof currentVal === "number" ? fmtVal(currentVal, "", L) : currentVal}</span>
-                ${unit ? html`<span class="trigger-unit">${unit}</span>` : nothing}
+                <span class="trigger-current ${task.trigger_active ? "active" : ""}">${triggerType === "due_date" && typeof currentVal === "number" ? formatDueDays(dueDaysOf(currentVal), L) : isIdleRule(tc) && typeof currentVal === "number" ? formatUnit(Math.floor(currentVal * 10) / 10, "day", L) : typeof currentVal === "number" ? fmtVal(currentVal, "", L) : currentVal}</span>
+                ${unit && !isIdleRule(tc) ? html`<span class="trigger-unit">${unit}</span>` : nothing}
               </div>
             `
           : nothing}
@@ -530,7 +530,9 @@ function rawStatsPoints(task: MaintenanceTask, ctx: SparklineContext): ChartPoin
   // STATE — appending trigger_current_value (a change counter on
   // state_change triggers) would graft a wrong-dimension point onto it.
   const fromHistory = !!entityId && !!ctx.historyFallbackIds?.has(entityId) && statsPoints.length >= 2;
-  if (task.trigger_current_value != null && !fromHistory) {
+  // The reading of a rule on quiet days is those days: on the sensor's own
+  // series the line dropped to about zero at its right edge (F10-1).
+  if (task.trigger_current_value != null && !fromHistory && !(isIdleRule(tc) && statsPoints.length >= 2)) {
     points.push({ ts: Date.now(), val: task.trigger_current_value });
   }
   points.sort((a, b) => a.ts - b.ts);
@@ -578,6 +580,7 @@ function timelineCondition(cond: TriggerConfig, ctx: SparklineContext): Timeline
     entityIds: ids,
     logic: cond.entity_logic === "all" ? "all" : "any",
     rule: conditionRule(cond),
+    counts: conditionCounts(cond),
   };
 }
 

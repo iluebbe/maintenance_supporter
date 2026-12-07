@@ -110,6 +110,15 @@ class _OptionsFlowBase(TriggerConfigMixin, OptionsFlow):
 
         return self._show_init_menu()
 
+    def _task_gone(self) -> ConfigFlowResult | None:
+        """The abort when the task a form edits is no longer there: it was
+        deleted in the panel (or by an action) while the form was open, and
+        saving the form brought it back from the form's fields, without its
+        history (review 2026-12-06, M20)."""
+        if (self._selected_task_id or "") in (self.config_entry.data.get(CONF_TASKS) or {}):
+            return None
+        return self.async_abort(reason="task_gone")
+
     def _add_task_refused(self) -> ConfigFlowResult | None:
         """The abort when this object takes no new task (archived, or at the
         cap) — said before the form, not after it was filled in."""

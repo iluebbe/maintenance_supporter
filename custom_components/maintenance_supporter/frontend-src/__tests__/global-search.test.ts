@@ -192,4 +192,65 @@ describe("global search (#171)", () => {
     expect(["task", "object"]).to.include(panel._view);
     expect(activeLabel.length).to.be.greaterThan(0);
   });
+
+  // Review 2026-12-06, H1: the matcher took Latin letters and digits only, so
+  // a Cyrillic or Chinese query had no word and the search showed nothing.
+  it("H1: finds objects, tasks and parts by a query in another script", async () => {
+    const washer = obj("e1", [task({ name: "Замена фильтра" }), task({ name: "更換濾網", notes: "每月一次" })], "Посудомоечная машина");
+    (washer as Record<string, unknown>).parts = [{ id: "p1", name: "濾網 E-24", mpn: "00668114" }, { id: "p2", name: "Schlauch E-24" }];
+    const fridge = obj("e2", [task({ name: "Разморозка" })], "Холодильник");
+    const calls: Record<string, unknown>[] = [];
+    const { el } = await mountPanel([washer, fridge], {
+      "maintenance_supporter/search": (msg: Record<string, unknown>) => { calls.push(msg); return { documents: [], history: [] }; },
+    });
+    const input = await open(el, "фильтр");
+    expect(groups(el)).to.deep.equal(["Tasks"]);
+    expect(labels(el)).to.deep.equal(["Замена фильтра"]);
+    for (const [q, expectGroup, expectLabel] of [
+      ["посудомоечная", "Objects", "Посудомоечная машина"],
+      ["холодильн", "Objects", "Холодильник"], // a prefix
+      ["филтра", "Tasks", "Замена фильтра"], // one typo
+      ["濾網", "Tasks", "更換濾網"], // two characters inside a run without spaces
+      ["濾網", "Spare parts", "濾網 E-24"],
+      ["E24 濾網", "Spare parts", "濾網 E-24"], // both halves count
+      ["每月", "Tasks", "更換濾網"], // task notes
+    ] as const) {
+      input.value = q;
+      input.dispatchEvent(new Event("input"));
+      await el.updateComplete;
+      expect(groups(el), q).to.include(expectGroup);
+      expect(labels(el), q).to.include(expectLabel);
+    }
+    input.value = "E24 濾網";
+    input.dispatchEvent(new Event("input"));
+    await el.updateComplete;
+    expect(labels(el), "the Chinese half is not dropped").to.deep.equal(["濾網 E-24"]);
+    input.value = "冰箱";
+    input.dispatchEvent(new Event("input"));
+    await el.updateComplete;
+    expect(labels(el), "what is nowhere finds nothing").to.deep.equal([]);
+    // The server half (documents, history notes) is asked with the query as typed.
+    await new Promise((r) => setTimeout(r, 320));
+    expect(calls.length).to.equal(1);
+    expect(calls[0].query).to.equal("冰箱");
+  });
+
+  // One ideograph is a word: the palette waited for a second character.
+  it("H1: a single ideograph is a query, a single Latin letter is not", async () => {
+    const washer = obj("e1", [task({ name: "清洗泵" }), task({ name: "Clean the arm" })], "洗碗机");
+    const calls: Record<string, unknown>[] = [];
+    const { el } = await mountPanel([washer], {
+      "maintenance_supporter/search": (msg: Record<string, unknown>) => { calls.push(msg); return { documents: [], history: [] }; },
+    });
+    const input = await open(el, "泵");
+    expect(labels(el)).to.deep.equal(["清洗泵"]);
+    await new Promise((r) => setTimeout(r, 320));
+    expect(calls.map((c) => c.query), "the server half is asked too").to.deep.equal(["泵"]);
+    input.value = "a";
+    input.dispatchEvent(new Event("input"));
+    await el.updateComplete;
+    expect(labels(el), "one Latin letter is no query").to.deep.equal([]);
+    await new Promise((r) => setTimeout(r, 320));
+    expect(calls.length).to.equal(1);
+  });
 });

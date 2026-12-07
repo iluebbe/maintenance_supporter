@@ -19,6 +19,10 @@ from ..const import TIME_HHMMSS_PATTERN
 from .workday import is_business_day
 
 INTERVAL_UNITS = ("days", "weeks", "months", "years")
+#: How far a pattern is searched for its next date. A fifth weekday in one
+#: month comes round every five or six years, a fifth Sunday in February
+#: every twenty-eight: five years ahead found neither (review 2026-12-06, M18).
+MONTHS_AHEAD = 480
 
 
 def parse_hhmm(value: Any) -> time | None:
@@ -48,7 +52,12 @@ def local_date_from_iso(value: Any) -> str | None:
     try:
         parsed = datetime.fromisoformat(value)
     except ValueError:
-        return value[:10] if len(value) >= 10 and value[4] == "-" else None
+        # Only a day that exists: "2026-99-99" is no date (review
+        # 2026-12-06, M18).
+        try:
+            return date.fromisoformat(value[:10]).isoformat()
+        except ValueError:
+            return None
     if parsed.tzinfo is None:
         return parsed.date().isoformat()
     return dt_util.as_local(parsed).date().isoformat()
@@ -274,7 +283,7 @@ def next_weekday_in_set(ref: date, weekdays: tuple[int, ...], *, inclusive: bool
     return None  # pragma: no cover  (unreachable: a non-empty weekday set always matches within 7 days)
 
 
-def _iter_months(year: int, month: int, limit: int = 60) -> Iterator[tuple[int, int]]:
+def _iter_months(year: int, month: int, limit: int = MONTHS_AHEAD) -> Iterator[tuple[int, int]]:
     """Yield ``(year, month)`` forward from the given month, ``limit`` times."""
     for _ in range(limit):
         yield year, month

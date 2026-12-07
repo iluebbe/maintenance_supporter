@@ -84,6 +84,7 @@
   "batteries_buy": " Zu kaufen: {needs}.",
   "undo_none": "Von dir gibt es aus den letzten {minutes} Minuten nichts rückgängig zu machen.",
   "undo_changed": "'{task}' hat sich inzwischen geändert — ich lasse es, wie es ist.",
+  "undo_not_loaded": "Ich kann '{task}' gerade nicht rückgängig machen, weil das Objekt nicht geladen ist.",
   "undone_completed": "Rückgängig gemacht: '{task}' an {object} ist nicht mehr erledigt.",
   "undone_reading": "Rückgängig gemacht: Der Messwert für '{task}' an {object} ist entfernt.",
   "undone_skipped": "Rückgängig gemacht: '{task}' an {object} ist nicht mehr übersprungen.",

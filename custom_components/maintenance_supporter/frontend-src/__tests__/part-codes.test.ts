@@ -66,6 +66,24 @@ describe("finding a part (#294)", () => {
     expect(searchParts(PARTS, "  ", texts).rows.length, "an empty field shows all").to.equal(3);
   });
 
+  it("full-width digits are the ASCII ones, typed or stored before (bug review 2026-12-05, U10-9)", () => {
+    // An input method in full-width mode types these. The server stored
+    // them as typed, and a scan (ASCII digits) never found that part.
+    const wide = (code: string) => code.replace(/\d/g, (d) => String.fromCharCode(0xff10 + Number(d)));
+    expect(wide("4006381333931") === "4006381333931", "other characters").to.equal(false);
+    expect(cleanGtin(wide("4006381333931"))).to.equal("4006381333931");
+    expect(cleanGtin(` ${wide("4")} ${wide("006381")}-${wide("333931")} `), "with the spaces and the dash").to.equal("4006381333931");
+    expect(searchParts(PARTS, wide("036000291452"), texts), "typed into the find field").to.deep.equal({ rows: [PODS], code: "036000291452" });
+    // a part saved before the server turned them: found without another save
+    const old: Sample = { ...SALT, gtin: wide("5012345678900"), alt_gtins: [wide("036000291452"), "0036000291452"] };
+    expect(partCodeKeys(old)).to.deep.equal(["05012345678900", "00036000291452"]);
+    expect(searchParts([OIL, old], "5012345678900", texts)).to.deep.equal({ rows: [old], code: "5012345678900" });
+    expect(searchParts([OIL, old], "0036000291452", texts).rows, "by its further barcode").to.deep.equal([old]);
+    // decimal digits only, as the server reads them
+    expect(cleanGtin("400638133393¹"), "a superscript").to.equal(null);
+    expect(cleanGtin("①②③④⑤⑥⑦⑧"), "circled digits").to.equal(null);
+  });
+
   it("the form's list of further barcodes, there and back", () => {
     expect(altGtinsText(["036000291452", "5012345678900"])).to.equal("036000291452, 5012345678900");
     expect(altGtinsText(null)).to.equal("");
@@ -93,9 +111,9 @@ const ROWS: Row[] = [
 
 interface Sent { type: string; [key: string]: unknown }
 
-async function allParts(opts: { admin?: boolean; search?: string; sent?: Sent[]; narrow?: boolean } = {}) {
+async function allParts(opts: { admin?: boolean; search?: string; sent?: Sent[]; narrow?: boolean; rows?: Row[] } = {}) {
   const sent = opts.sent ?? [];
-  let rows = ROWS;
+  let rows = opts.rows ?? ROWS;
   const handlers = {
     "maintenance_supporter/parts/overview": () => ({ parts: rows, count: rows.length }),
     "maintenance_supporter/part/update": (msg: Sent) => {
@@ -187,6 +205,26 @@ describe("All parts: find by name or barcode (#294)", () => {
     expect(boughtOpen(el)).to.deep.equal([]);
   });
 
+  it("a part number that passes a barcode's check digit stays a search (bug review 2026-12-05, U10-8)", async () => {
+    // One in ten numbers of 8, 12, 13 or 14 digits passes. The part found
+    // by "1234567" vanished with the last digit, behind "No part has the
+    // barcode 12345670" and the offer to add that barcode to a part.
+    const belt: Row = {
+      part_id: "p3", entry_id: "e2", object_name: "Car", name: "Drive belt", unit: null, cost: null,
+      storage_location: null, vendor: null, mpn: "12345670", gtin: null, alt_gtins: [],
+      reorder_threshold: null, stock: 2, low: false, consumers: [],
+    };
+    const { el, settle } = await allParts({ rows: [...ROWS, belt] });
+    (el as any)._showAllParts();
+    await settle();
+    await type(el, "1234567", settle);
+    expect(names(el)).to.deep.equal(["Drive belt"]);
+    await type(el, "12345670", settle, true);
+    expect(names(el), "the last digit keeps it").to.deep.equal(["Drive belt"]);
+    expect(sr(el).querySelector(".parts-code-unknown") === null, "no barcode to add to a part").to.equal(true);
+    expect(boughtOpen(el), "a search, not a purchase").to.deep.equal([]);
+  });
+
   it("an unknown barcode is added to a part, then goes on to its Bought", async () => {
     const { el, settle, sent } = await allParts();
     (el as any)._showAllParts();
@@ -263,5 +301,157 @@ describe("All parts: find by name or barcode (#294)", () => {
     expect(names(el)).to.deep.equal(["Dishwasher pods"]);
     expect(boughtOpen(el)).to.deep.equal(["e1|p1"]);
     expect(location.search, "one look-up per link").to.equal("");
+  });
+
+  it("?barcode= does the same, under a name the login leaves alone (bug review 2026-12-05, F10-9)", async () => {
+    // Home Assistant's login answers with ?code=<its own>, and its frontend
+    // takes every `code` off the address afterwards: a ?code= link opened
+    // without a session arrived without its barcode.
+    const { el, settle } = await allParts({ search: "?barcode=4006381333931" });
+    await settle();
+    await settle();
+    expect((el as any)._view).to.equal("all_parts");
+    expect(field(el).value).to.equal("4006381333931");
+    expect(names(el)).to.deep.equal(["Dishwasher pods"]);
+    expect(boughtOpen(el)).to.deep.equal(["e1|p1"]);
+    expect(location.search, "one look-up per link").to.equal("");
+  });
+
+  it("?barcode= is read before a ?code= beside it (F10-9)", async () => {
+    const { el, settle } = await allParts({ search: "?barcode=4006381333931&code=96385074" });
+    await settle();
+    await settle();
+    expect(field(el).value).to.equal("4006381333931");
+    expect(names(el)).to.deep.equal(["Dishwasher pods"]);
+  });
+});
+
+// ─── a barcode on a part whose stock is not counted ─────────────────────────
+
+/** Kept without a count: ten on the shelf, nobody counts them. */
+const BLADES: Row = {
+  part_id: "p4", entry_id: "e2", object_name: "Car", name: "Wiper blades", unit: null, cost: null,
+  storage_location: null, vendor: null, mpn: null, gtin: "96385074", alt_gtins: [],
+  reorder_threshold: null, stock: null, low: false, consumers: [],
+};
+const NOT_COUNTED = "This part's stock is not counted. Enter a stock in the part's form to book purchases.";
+
+describe("All parts: a barcode on a part that is not counted (bug review 2026-12-05, U10-7)", () => {
+  beforeEach(() => resetTaskSeq());
+  afterEach(() => history.replaceState(null, "", location.pathname));
+
+  const sentence = (el: HTMLElement) => sr(el).querySelector<HTMLElement>(".all-parts-table tr.ap-not-counted");
+  const forms = (el: HTMLElement) => sr(el).querySelectorAll("ms-part-purchase[form-only], ms-part-use[form-only]").length;
+
+  it("shows the part and why no Bought opens: a purchase would start the count at what was bought", async () => {
+    const { el, settle, sent } = await allParts({ rows: [...ROWS, BLADES] });
+    (el as any)._showAllParts();
+    await settle();
+    await type(el, "96385074", settle, true);
+    expect(names(el)).to.deep.equal(["Wiper blades"]);
+    expect(forms(el), "no form, as no pill offers one for this part").to.equal(0);
+    const row = sentence(el);
+    expect(row !== null, "the sentence stands below the part").to.equal(true);
+    expect(row!.dataset.noteFor).to.equal("e2|p4");
+    expect(row!.previousElementSibling === sr(el).querySelector('.all-parts-table tr[data-part="e2|p4"]')).to.equal(true);
+    expect(row!.textContent!.trim()).to.equal(NOT_COUNTED);
+    expect(sent.length, "nothing was booked").to.equal(0);
+    // Enter again changes nothing
+    field(el).dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    await settle();
+    expect([forms(el), sentence(el) !== null]).to.deep.equal([0, true]);
+    // the sentence answered that barcode: it goes when the field changes
+    await type(el, "9638507", settle);
+    expect(names(el)).to.deep.equal(["Wiper blades"]);
+    expect(sentence(el) === null).to.equal(true);
+  });
+
+  it("a counted part opens its Bought as before, next to one that is not", async () => {
+    const { el, settle } = await allParts({ rows: [...ROWS, BLADES] });
+    (el as any)._showAllParts();
+    await settle();
+    await type(el, "036000291452", settle, true);
+    expect(boughtOpen(el)).to.deep.equal(["e1|p1"]);
+    expect(sentence(el) === null).to.equal(true);
+    // a part with nothing left is counted too: zero is a count
+    await type(el, "", settle);
+    (el as any)._allParts = [{ ...ROWS[0], stock: 0 }, BLADES];
+    await settle();
+    await type(el, "4006381333931", settle, true);
+    expect(boughtOpen(el)).to.deep.equal(["e1|p1"]);
+    expect(sentence(el) === null).to.equal(true);
+  });
+
+  it("the sentence goes once the part is counted", async () => {
+    const { el, settle } = await allParts({ rows: [...ROWS, BLADES] });
+    (el as any)._showAllParts();
+    await settle();
+    await type(el, "96385074", settle, true);
+    expect(sentence(el) !== null).to.equal(true);
+    // a stock was entered elsewhere and the page read the parts again
+    (el as any)._allParts = [...ROWS, { ...BLADES, stock: 10 }];
+    await settle();
+    expect(sentence(el) === null, "it is no longer true").to.equal(true);
+    expect(forms(el), "and no form opens by itself").to.equal(0);
+  });
+
+  it("on a narrow panel the sentence stands in the list, below its part", async () => {
+    const { el, settle, sent } = await allParts({ narrow: true, rows: [...ROWS, BLADES] });
+    (el as any)._showAllParts();
+    await settle();
+    await type(el, "96385074", settle, true);
+    const list = sr(el).querySelector<HTMLElement & { updateComplete: Promise<unknown> }>("maintenance-parts-list.all-parts-list")!;
+    await list.updateComplete;
+    await settle();
+    const rows = [...list.shadowRoot!.querySelectorAll<HTMLElement>(".row")];
+    expect(rows.map((r) => r.dataset.part)).to.deep.equal(["e2|p4"]);
+    expect(rows[0].querySelector("ms-part-purchase, ms-part-use") === null, "no pill, no form").to.equal(true);
+    const line = rows[0].querySelector<HTMLElement>(".form.not-counted");
+    expect(line !== null).to.equal(true);
+    expect(line!.textContent!.trim()).to.equal(NOT_COUNTED);
+    expect(sent.length).to.equal(0);
+    await type(el, "9638507", settle);
+    await list.updateComplete;
+    expect(list.shadowRoot!.querySelector(".form") === null, "gone with the barcode").to.equal(true);
+  });
+
+  it("a link with its barcode ends the same way", async () => {
+    const { el, settle } = await allParts({ search: "?barcode=96385074", rows: [...ROWS, BLADES] });
+    await settle();
+    await settle();
+    expect(names(el)).to.deep.equal(["Wiper blades"]);
+    expect([forms(el), sentence(el) !== null]).to.deep.equal([0, true]);
+  });
+
+  it("a member who may not book anything reads no advice to", async () => {
+    const { el, settle } = await allParts({ admin: false, rows: [...ROWS, BLADES] });
+    (el as any)._showAllParts();
+    await settle();
+    await type(el, "96385074", settle, true);
+    expect(names(el)).to.deep.equal(["Wiper blades"]);
+    expect(sentence(el) === null).to.equal(true);
+  });
+});
+
+describe("All parts: the find field's room for its icon (bug review 2026-12-05, U10-12)", () => {
+  afterEach(() => document.documentElement.removeAttribute("dir"));
+  const paddings = (el: HTMLElement) => {
+    const style = getComputedStyle(field(el));
+    return { left: style.paddingLeft, right: style.paddingRight };
+  };
+
+  it("left-to-right: on the left, where the icon stands", async () => {
+    const { el, settle } = await allParts();
+    (el as any)._showAllParts();
+    await settle();
+    expect(paddings(el)).to.deep.equal({ left: "36px", right: "12px" });
+  });
+
+  it("right-to-left: on the right, where the icon stands there", async () => {
+    document.documentElement.setAttribute("dir", "rtl");
+    const { el, settle } = await allParts();
+    (el as any)._showAllParts();
+    await settle();
+    expect(paddings(el)).to.deep.equal({ left: "12px", right: "36px" });
   });
 });

@@ -173,9 +173,16 @@ function projectTask(input: ProjectionInput): CalendarEvent[] {
   // so every drawn date has its person (a random one knows only the first).
   const isDate = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
   const scheduled: string[] = Array.isArray(task.upcoming_dates) ? task.upcoming_dates.filter(isDate) : [];
-  const upcoming: string[] = scheduled.length || !rotates(task)
-    ? scheduled
-    : turnsOf(task).slice(1).map((turn) => turn.date).filter(isDate);
+  // The turns reach further than the schedule's five dates (as far as it
+  // takes for everybody to have five), so a rotating task steps them whenever
+  // they reach at least as far: under "My tasks" a person with two weekdays
+  // of a Mon-Fri task saw the two dates among the next five and nothing
+  // after. A random rotation knows only its first turn, and a task overdue
+  // for months may know few: both keep the schedule's dates (bug review
+  // 2026-12-05, F10-2).
+  const turnDates: string[] = rotates(task) ? turnsOf(task).slice(1).map((turn) => turn.date).filter(isDate) : [];
+  const lastScheduled = scheduled.length ? scheduled[scheduled.length - 1] : "";
+  const upcoming: string[] = turnDates.length && turnDates[turnDates.length - 1] >= lastScheduled ? turnDates : scheduled;
   const pushUpcoming = (after: string): void => {
     for (const d of upcoming) {
       if (out.length >= limit) break;
@@ -347,6 +354,8 @@ export interface HistoryEntryShape {
   notes?: string;
   cost?: number;
   duration?: number;
+  /** Who did it: the past view's person filter reads it for a shared task. */
+  completed_by?: string | null;
 }
 
 /** `${entry_id}/${task_id}` — the key of a task's fetched full history. */
@@ -432,10 +441,20 @@ export function buildPastBuckets(
     const entryId = obj.entry_id;
     const tasks = obj.tasks || [];
     for (const task of tasks) {
-      if (userFilter && !taskIsFor(task, userFilter)) continue;
+      // A task shared with several people: each entry belongs to the person
+      // who did it, not to whoever holds the task today. Under a person
+      // filter the whole history followed today's holder, so after the turn
+      // moved on last week's completion showed under the next person and not
+      // under the one who did it. An entry that names nobody (a firing, a
+      // missed cycle) keeps the task's rule (bug review 2026-12-05, R10-8).
+      const shared = (task.assignee_pool?.length ?? 0) >= 2;
+      const forViewer = !userFilter || taskIsFor(task, userFilter);
+      if (!shared && !forViewer) continue;
       const history = fullHistory[pastHistoryKey(entryId, task.id)] ?? ((task.history || []) as HistoryEntryShape[]);
       for (const h of history) {
         if (typeof h?.timestamp !== "string") continue;
+        const doneBy = shared && typeof h.completed_by === "string" && h.completed_by ? h.completed_by : null;
+        if (userFilter && (doneBy ? doneBy !== userFilter : !forViewer)) continue;
         const dateKey = stampDate(h.timestamp);  // YYYY-MM-DD, HA's day
         if (!dateKey || dateKey < windowStart || dateKey > windowEnd) continue;
         const bucket = byDate.get(dateKey);
@@ -452,7 +471,7 @@ export function buildPastBuckets(
           projected: false,
           schedule_type: task.schedule_type,
           interval_days: task.interval_days ?? null,
-          responsible_user_id: task.responsible_user_id ?? null,
+          responsible_user_id: doneBy ?? task.responsible_user_id ?? null,
           avg_cost: entrySpend(h),
           adaptive_enabled: !!task.adaptive_config?.enabled,
           prediction_confidence: null,

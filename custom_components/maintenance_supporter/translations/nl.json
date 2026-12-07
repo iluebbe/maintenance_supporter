@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "De gekozen entiteit is nu niet beschikbaar. Probeer het opnieuw zodra ze een status meldt.",
       "task_limit": "Een object kan maximaal {max} taken hebben.",
-      "archived_no_new_tasks": "Een gearchiveerd object kan geen nieuwe taken krijgen — herstel het eerst."
+      "archived_no_new_tasks": "Een gearchiveerd object kan geen nieuwe taken krijgen — herstel het eerst.",
+      "task_gone": "Deze taak is intussen verwijderd. Er is niets opgeslagen."
     }
   },
   "entity": {

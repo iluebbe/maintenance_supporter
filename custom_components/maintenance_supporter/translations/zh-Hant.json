@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "所選實體目前不可用。請在其報告狀態後重試。",
       "task_limit": "一個物件最多可有 {max} 個任務。",
-      "archived_no_new_tasks": "已封存的物件無法新增新任務 — 請先恢復。"
+      "archived_no_new_tasks": "已封存的物件無法新增新任務 — 請先恢復。",
+      "task_gone": "此任務已在此期間被刪除。未儲存任何內容。"
     }
   },
   "entity": {

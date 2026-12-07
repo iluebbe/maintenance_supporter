@@ -6,6 +6,7 @@ import csv
 import json as json_mod
 import logging
 import re
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache, partial
 from typing import Any
@@ -31,6 +32,7 @@ from ..const import (
     CONF_OBJECT,
     CONF_OBJECT_MANUFACTURER,
     CONF_OBJECT_MODEL,
+    CONF_PARTS,
     CONF_SAVED_FILTER_VIEWS,
     CONF_TASKS,
     CONF_VACATION_BUFFER_DAYS,
@@ -42,6 +44,7 @@ from ..const import (
     DOMAIN,
     HISTORY_DETAIL_CHARS,
     MAX_COST,
+    MAX_DOCS_PER_OBJECT,
     MAX_ENTITY_SLUG_LENGTH,
     MAX_ID_LENGTH,
     MAX_IMPORT_PAYLOAD_BYTES,
@@ -78,14 +81,19 @@ from ..helpers.import_mapping import (
     resolve_task_refs_by_name,
 )
 from ..helpers.notify_icons import normalize_icon
+from ..helpers.object_names import object_named
 from ..helpers.parts import (
+    MAX_CONSUMES_PER_TASK,
     PartValidationError,
     is_part_url,
     iter_part_links,
+    link_quantity,
+    map_part_link_lists,
     map_part_links,
     normalize_part,
     portable_order,
     portable_stock,
+    sanitize_consumes_parts,
 )
 from ..helpers.pause import pause_end_day
 from ..helpers.phases import clamp_phase_cursor, sanitize_phase_defs, sanitize_phase_sequence
@@ -293,6 +301,59 @@ def _history_timestamp(value: Any) -> str | None:
 # dependency order and these ids remapped through an old→new map.
 
 _LINEAGE_KEYS = ("predecessor_entry_id", "replaced_by_entry_id", "parent_entry_id")
+#: How an import warning calls a lineage link that could not be kept.
+_LINEAGE_WORDS = {
+    "predecessor_entry_id": "link to the object it replaced",
+    "replaced_by_entry_id": "link to its replacement",
+    "parent_entry_id": "parent object",
+}
+
+
+def _parts_by_name(payload_parts: Any, existing_parts: Any) -> dict[str, str]:
+    """Payload part id → the id of the part of the same name on an object
+    that is there already. A name that two parts there carry maps to
+    neither: a link must not land on a guess."""
+
+    def key(part: Any) -> str:
+        return " ".join(str(part.get("name") or "").casefold().split()) if isinstance(part, dict) else ""
+
+    there: dict[str, list[str]] = {}
+    for part_id, part in (existing_parts if isinstance(existing_parts, dict) else {}).items():
+        if key(part):
+            there.setdefault(key(part), []).append(str(part_id))
+    return {
+        str(part["id"]): there[key(part)][0]
+        for part in (payload_parts if isinstance(payload_parts, list) else [])
+        if isinstance(part, dict) and part.get("id") and len(there.get(key(part), ())) == 1
+    }
+
+
+def _links_as_stored(links: list[Any]) -> list[Any]:
+    """The part links an import keeps, as a live write stores a list of them:
+    at most MAX_CONSUMES_PER_TASK, one per part, the known keys, a quantity
+    that is a number. The file's quantity was copied as it was, "nan"
+    included (review 2026-12-06, H3), and a list as long as the file made it
+    (M5). Which links are kept is the lineage's decision
+    (:meth:`_ImportLineage.link_rewriter`), so the sanitizer is told that
+    their parts exist."""
+    known = {str(link.get("part_id") or "").strip() for link in links if isinstance(link, dict)}
+    return sanitize_consumes_parts(links, foreign_part_ids=lambda _owner: known)
+
+
+def _history_pool_owners(obj_entry: Any) -> set[str]:
+    """Old entry ids of the pools an object's HISTORY names (the parts its
+    past completions used), its own aside."""
+    owners: set[str] = set()
+    tasks = obj_entry.get("tasks") if isinstance(obj_entry, dict) else None
+    for task in tasks if isinstance(tasks, list) else []:
+        history = task.get("history") if isinstance(task, dict) else None
+        for hist_entry in history if isinstance(history, list) else []:
+            used = hist_entry.get("used_parts") if isinstance(hist_entry, dict) else None
+            for link in used if isinstance(used, list) else []:
+                if isinstance(link, dict) and isinstance(link.get("entry_id"), str) and link["entry_id"]:
+                    owners.add(link["entry_id"])
+    owners.discard(str(obj_entry.get("entry_id") or "") if isinstance(obj_entry, dict) else "")
+    return owners
 
 
 def _object_dependencies(obj_entry: Any) -> set[str]:
@@ -322,7 +383,16 @@ def _import_order(objects: list[Any]) -> list[int]:
         old = obj_entry.get("entry_id") if isinstance(obj_entry, dict) else None
         if isinstance(old, str) and old:
             by_old.setdefault(old, idx)
-    deps = [sorted(by_old[d] for d in _object_dependencies(o) if d in by_old) for o in objects]
+    needs = [{by_old[d] for d in _object_dependencies(o) if d in by_old} for o in objects]
+    # A pool that only the history names (the task draws on another part by
+    # now) is created first as well, so the entries that used it can follow
+    # its new ids (review 2026-12-06, M5). Only a pool owner that needs
+    # nothing itself: such an edge can close no circle with a real
+    # dependency, so none of those is ever the one that gets broken.
+    deps = [
+        sorted(need | {by_old[d] for d in _history_pool_owners(o) if d in by_old and not needs[by_old[d]]} - {idx})
+        for idx, (o, need) in enumerate(zip(objects, needs, strict=True))
+    ]
     order: list[int] = []
     done: set[int] = set()
     for root in range(len(objects)):
@@ -355,6 +425,19 @@ class _ImportLineage:
         self.entry_ids: dict[str, str] = {}
         self.part_ids: dict[str, dict[str, str]] = {}
         self._pending: list[tuple[str, dict[str, str]]] = []
+        # What the payload calls its objects and their parts, for the
+        # warnings about links that could not be kept.
+        self._names: dict[str, str] = {}
+        self._part_names: dict[str, dict[str, str]] = {}
+        for o in objects:
+            if not isinstance(o, dict) or not isinstance(o.get("entry_id"), str) or not o["entry_id"]:
+                continue
+            obj = o.get("object")
+            self._names[o["entry_id"]] = str(obj.get("name") or "").strip() if isinstance(obj, dict) else ""
+            parts = o.get("parts")
+            self._part_names[o["entry_id"]] = {
+                str(p["id"]): str(p.get("name") or "").strip() for p in (parts if isinstance(parts, list) else []) if isinstance(p, dict) and p.get("id")
+            }
 
     def _live(self, entry_id: str) -> bool:
         return self._hass.config_entries.async_get_entry(entry_id) is not None
@@ -391,34 +474,127 @@ class _ImportLineage:
         if pending:
             self._pending.append((new_entry_id, pending))
 
-    def link_rewriter(self, own_old_entry_id: str, part_id_map: dict[str, str]) -> Any:
+    def existing(self, obj_entry: Any) -> None:
+        """A payload object was skipped because an object of its name is
+        there already: for the rest of the run its old id means that object,
+        and its parts the parts of the same name there.
+
+        The links of the objects that are created then reach it: a child
+        keeps its parent, a task its parts in the shared pool, a successor
+        the object it replaced. They were dropped without a word, and the
+        text sent again (the first send's objects are "there already" in the
+        second) could never bring them back (bug review 2026-12-05, D10-5).
+        """
+        old = obj_entry.get("entry_id") if isinstance(obj_entry, dict) else None
+        obj = obj_entry.get("object") if isinstance(obj_entry, dict) else None
+        if not isinstance(old, str) or not old or not isinstance(obj, dict) or old in self.entry_ids:
+            return
+        found = object_named(self._hass, str(obj.get("name") or ""), archived=bool(obj.get("archived_at")))
+        if found is None:
+            return
+        self.entry_ids[old] = found.entry_id
+        self.part_ids[old] = _parts_by_name(obj_entry.get("parts"), found.data.get(CONF_PARTS))
+
+    def link_rewriter(self, own_old_entry_id: str, part_id_map: dict[str, str], lost: list[str] | None = None) -> Any:
         """The rewrite for one object's part links (helpers.parts.map_part_links):
         own links follow the fresh part ids, a pool link to a payload object
-        follows that object's new ids, a link to a live object (a
+        follows that object's new ids (or the object of its name that is
+        there already, :meth:`existing`), a link to a live object (a
         same-instance import) stays, the rest is dropped rather than left
-        pointing nowhere."""
+        pointing nowhere. ``lost`` collects, in words, each link into
+        another object's pool that was dropped. The links come back with the
+        file's quantity; the caller stores each list through
+        :func:`_links_as_stored`."""
 
         def _rewrite(link: dict[str, Any]) -> dict[str, Any] | None:
-            owner = str(link.get("entry_id") or "").strip()
-            part_id = str(link.get("part_id") or "")
-            if not owner or owner == own_old_entry_id:
-                if part_id not in part_id_map:
-                    return None
-                return {"part_id": part_id_map[part_id], "quantity": link.get("quantity", 1)}
-            new_owner = self.entry_ids.get(owner)
-            owner_parts = self.part_ids.get(owner) or {}
-            if new_owner is not None and part_id in owner_parts:
-                return {**link, "entry_id": new_owner, "part_id": owner_parts[part_id]}
-            return link if self._live(owner) else None
+            target = self._target(own_old_entry_id, part_id_map, link)
+            if target is None:
+                owner = str(link.get("entry_id") or "").strip()
+                if lost is not None and owner and owner != own_old_entry_id:
+                    lost.append(self._lost_link(owner, str(link.get("part_id") or ""), found=owner in self.entry_ids))
+                return None
+            new_owner, new_part = target
+            if new_owner is None:
+                return {"part_id": new_part, "quantity": link.get("quantity", 1)}
+            return {**link, "entry_id": new_owner, "part_id": new_part}
 
         return _rewrite
 
-    def finish(self) -> None:
-        """Point the references to objects created LATER at their new ids."""
+    def _target(self, own_old_entry_id: str, part_id_map: dict[str, str], link: Mapping[str, Any]) -> tuple[str | None, str] | None:
+        """Where a part link of the file points after the import: ``(owner,
+        part id)``, the owner None for a part of the object itself. None =
+        it reaches nothing here."""
+        owner = str(link.get("entry_id") or "").strip()
+        part_id = str(link.get("part_id") or "")
+        if not owner or owner == own_old_entry_id:
+            return (None, part_id_map[part_id]) if part_id in part_id_map else None
+        new_owner = self.entry_ids.get(owner)
+        owner_parts = self.part_ids.get(owner) or {}
+        if new_owner is not None and part_id in owner_parts:
+            return new_owner, owner_parts[part_id]
+        if self._live(owner):
+            return owner, part_id
+        return None
+
+    def used_parts_rewriter(self, own_old_entry_id: str, part_id_map: dict[str, str]) -> Callable[[list[Any]], list[dict[str, Any]]]:
+        """The rewrite for the parts ONE history entry recorded. The ids follow
+        the lineage like a task's links: only the object's own were mapped, so
+        after a restore an entry that used a part of another object's pool
+        named ids that are gone, and editing or deleting it booked nothing
+        back (review 2026-12-06, M5). A link that reaches nothing stays as it
+        was written: it is the record of what was used, by name.
+
+        The list is stored the way a completion stores it: at most
+        MAX_CONSUMES_PER_TASK links, one per part (the last wins), each with
+        a quantity that is a number. What the entry recorded besides (name,
+        price) stays."""
+
+        def _rewrite(links: list[Any]) -> list[dict[str, Any]]:
+            out: dict[tuple[str | None, str], dict[str, Any]] = {}
+            for link in links[:MAX_CONSUMES_PER_TASK]:
+                if not isinstance(link, dict):
+                    continue
+                part_id = str(link.get("part_id") or "").strip()
+                if not part_id:
+                    continue
+                owner: str | None = str(link.get("entry_id") or "").strip()
+                if not owner or owner == own_old_entry_id:
+                    owner = None
+                target = self._target(own_old_entry_id, part_id_map, link)
+                if target is not None:
+                    owner, part_id = target
+                kept = {**link, "part_id": part_id, "quantity": link_quantity(link.get("quantity", 1))}
+                kept.pop("entry_id", None)
+                if owner is not None:
+                    kept["entry_id"] = owner
+                out[(owner, part_id)] = kept
+            return list(out.values())
+
+        return _rewrite
+
+    def _lost_link(self, owner: str, part_id: str, *, found: bool) -> str:
+        """Why a link into another object's pool could not be kept."""
+        if owner not in self.payload_ids:
+            return "the object that holds the part is not in the file"
+        owner_name = self._names.get(owner) or "another object"
+        part_name = (self._part_names.get(owner) or {}).get(part_id) or "a part"
+        if found:
+            return f"{owner_name!r} has no part {part_name!r} here"
+        return f"{part_name!r} belongs to {owner_name!r}, which was not imported"
+
+    def finish(self) -> dict[str, list[str]]:
+        """Point the references to objects created LATER at their new ids.
+        Returns, per created object, the references that reach nothing: the
+        object they name was neither imported nor found here."""
+        lost: dict[str, list[str]] = {}
         for new_entry_id, refs in self._pending:
             entry = self._hass.config_entries.async_get_entry(new_entry_id)
             if entry is None:
                 continue
+            for key, old in refs.items():
+                if old not in self.entry_ids and not self._live(old):
+                    whom = self._names.get(old) or "the object it names"
+                    lost.setdefault(new_entry_id, []).append(f"{_LINEAGE_WORDS[key]} dropped — {whom!r} was not imported")
             obj = dict(entry.data.get(CONF_OBJECT) or {})
             changed = {key: self.entry_ids[old] for key, old in refs.items() if old in self.entry_ids}
             if not changed:
@@ -438,9 +614,21 @@ class _ImportLineage:
                 continue
             pred = self._hass.config_entries.async_get_entry(pred_id)
             pred_obj = dict((pred.data.get(CONF_OBJECT) or {}) if pred else {})
-            if pred is not None and not pred_obj.get("replaced_by_entry_id"):
+            # Also over a pointer that reaches nothing: the retired object
+            # of an earlier send keeps the id its successor had in the file.
+            if pred is not None and not self._live(str(pred_obj.get("replaced_by_entry_id") or "")):
                 pred_obj["replaced_by_entry_id"] = new_entry_id
                 self._hass.config_entries.async_update_entry(pred, data={**pred.data, CONF_OBJECT: pred_obj})
+        return lost
+
+
+def _report_lost_lineage(created: list[dict[str, Any]], lost: dict[str, list[str]]) -> None:
+    """Add :meth:`_ImportLineage.finish`'s losses to the objects' warnings."""
+    for info in created:
+        if words := lost.get(info["entry_id"]):
+            info["warnings"] = [*info.get("warnings", []), *words]
+            for warning in words:
+                _LOGGER.warning("Import of %s: %s", info.get("name"), warning)
 
 
 def _stamp_imported_action_owner(task_data: dict[str, Any], user_id: str | None) -> None:
@@ -853,7 +1041,9 @@ async def ws_import_csv(
         else:
             obj_name = obj_data.get("object", {}).get("name", f"row {idx + 1}")
             errors.append({"name": obj_name, "reason": result.get("reason", "unknown")})
-    lineage.finish()
+            if result.get("reason") == "already_configured":
+                lineage.existing(obj_data)
+    _report_lost_lineage(created, lineage.finish())
     if created:
         # The JSON import's sweep: a person no user here is cleared now, not
         # at the next restart (bug audit 2026-10-16).
@@ -1202,7 +1392,11 @@ async def ws_import_json(
             parts_list = obj_entry.get("parts", [])
             if isinstance(parts_list, list):
                 for part_entry in parts_list:
-                    if not isinstance(part_entry, dict) or not (part_entry.get("name") or "").strip():
+                    # A name that is no text (a number in a file edited by
+                    # hand) raised here and took the whole object with it
+                    # (review 2026-12-06, L5).
+                    part_name = part_entry.get("name") if isinstance(part_entry, dict) else None
+                    if not isinstance(part_name, str) or not part_name.strip():
                         continue
                     old_id = str(part_entry.get("id") or "")
                     new_id = old_id if _keep_fleet_part_id(is_fleet, old_id) else _uuid4().hex
@@ -1391,21 +1585,20 @@ async def ws_import_json(
 
                 # #130: history entries carry used_parts, and since they are
                 # editable (stock reconciled by delta), the part ids must follow
-                # the regenerated ones. Own-part ids remap via part_id_map; links
-                # into another object's pool (entry_id set) are kept verbatim —
-                # if that entry doesn't exist in this instance they degrade to
-                # the safe recorded-only path, name preserved.
+                # the regenerated ones: the object's own and those of another
+                # object's pool alike (_ImportLineage.used_parts_rewriter). A
+                # link whose part is not in this instance stays as written and
+                # degrades to the safe recorded-only path, name preserved.
+                used_rewrite = lineage.used_parts_rewriter(own_old_entry_id, part_id_map)
                 for hist_entry in task_data.get("history") or []:
-                    used = hist_entry.get("used_parts")
-                    if not isinstance(used, list):
+                    if "used_parts" not in hist_entry:
                         continue
-                    for link in used:
-                        if (
-                            isinstance(link, dict)
-                            and not link.get("entry_id")
-                            and link.get("part_id") in part_id_map
-                        ):
-                            link["part_id"] = part_id_map[link["part_id"]]
+                    used = hist_entry["used_parts"]
+                    kept_used = used_rewrite(used) if isinstance(used, list) else []
+                    if kept_used:
+                        hist_entry["used_parts"] = kept_used
+                    else:
+                        hist_entry.pop("used_parts")
 
                 # Task phases (#139): sanitize like the live WS write and clamp the
                 # cursor to the imported sequence. The cursor rides entry.data
@@ -1429,7 +1622,10 @@ async def ws_import_json(
                 # than restored pointing nowhere.
                 if task_data.get("consumes_parts") is not None and not isinstance(task_data["consumes_parts"], list):
                     task_data.pop("consumes_parts", None)
-                task_data, _links_changed = map_part_links(task_data, lineage.link_rewriter(own_old_entry_id, part_id_map))
+                lost_links: list[str] = []
+                task_data, _links_changed = map_part_links(task_data, lineage.link_rewriter(own_old_entry_id, part_id_map, lost_links))
+                task_data, _links_changed = map_part_link_lists(task_data, _links_as_stored)
+                task_warnings.extend(f"{task_name}: part link dropped — {why}" for why in dict.fromkeys(lost_links))
                 ref = task_data.get("part_ref")
                 if isinstance(ref, dict) and ref.get("part_id") in part_id_map:
                     task_data["part_ref"] = {"part_id": part_id_map[ref["part_id"]]}
@@ -1585,15 +1781,26 @@ async def ws_import_json(
                     # abort the WHOLE import without a reply. The store skips
                     # malformed records itself; this backstop turns anything it
                     # still raises into a per-object warning (bug audit 2026-09-12).
+                    docs_left_out: list[str] = []
                     try:
                         await doc_store.async_import_documents(
-                            obj_id, import_docs, task_id_map=task_id_map, part_id_map=part_id_map, id_map=doc_id_map
+                            obj_id,
+                            import_docs,
+                            task_id_map=task_id_map,
+                            part_id_map=part_id_map,
+                            id_map=doc_id_map,
+                            capped=True,
+                            left_out=docs_left_out,
                         )
                     except Exception:  # one object's documents must not sink the import
                         _LOGGER.exception("JSON import of %s: documents skipped", obj_name)
                         task_warnings.append("documents: skipped — malformed document records")
                         await _drop_imported_documents(doc_store, obj_id)
                         doc_id_map = {}
+                        docs_left_out = []
+                    if docs_left_out:
+                        # The cap of an upload (review 2026-12-06, L5b).
+                        task_warnings.append(f"documents: {len(docs_left_out)} left out, an object takes at most {MAX_DOCS_PER_OBJECT}")
                     if doc_id_map:
                         _remap_document_refs(import_tasks, import_parts, doc_id_map)
 
@@ -1639,7 +1846,9 @@ async def ws_import_json(
         else:
             errors.append({"name": obj_name, "reason": result.get("reason", "unknown")})
             await _drop_imported_documents(doc_store, obj_id)
-    lineage.finish()
+            if result.get("reason") == "already_configured":
+                lineage.existing(obj_entry)
+    _report_lost_lineage(created, lineage.finish())
     if moved_tasks:
         gentry = get_global_entry(hass)
         if gentry is not None and (changed := repair_task_refs(dict(get_global_options(hass)), hass, moved_tasks)):

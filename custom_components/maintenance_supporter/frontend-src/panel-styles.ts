@@ -1305,7 +1305,8 @@ export const panelStyles = css`
   /* two classes: .search-input sets a padding of its own further down */
   .parts-find .parts-find-input {
     box-sizing: border-box; width: 100%; min-width: 0; height: 40px;
-    padding: 0 12px 0 36px; border-radius: 8px;
+    /* the room for the icon is on the icon's side, right-to-left too (U10-12) */
+    padding: 0 12px; padding-inline-start: 36px; border-radius: 8px;
   }
   /* A barcode no part carries: a notice, and below it where to add it.
      One grey strip held the sentence, the select and the button, and read

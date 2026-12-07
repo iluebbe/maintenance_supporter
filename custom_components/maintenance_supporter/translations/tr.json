@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "Seçilen varlık şu anda kullanılamıyor. Bir durum bildirdiğinde tekrar deneyin.",
       "task_limit": "Bir nesnenin en fazla {max} görevi olabilir.",
-      "archived_no_new_tasks": "Arşivlenmiş bir nesneye yeni görev eklenemez — önce geri yükleyin."
+      "archived_no_new_tasks": "Arşivlenmiş bir nesneye yeni görev eklenemez — önce geri yükleyin.",
+      "task_gone": "Bu görev bu arada silindi. Hiçbir şey kaydedilmedi."
     }
   },
   "entity": {

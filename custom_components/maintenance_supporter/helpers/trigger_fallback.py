@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.util import dt as dt_util
 
-from ..const import UNAVAILABLE_STATES
+from ..const import CONF_TRIGGER_IDLE_DAYS, CONF_TRIGGER_IDLE_MODE, IDLE_UNAVAILABLE, UNAVAILABLE_STATES
 from ..models.shapes import TriggerConfig
 from .dates import days_until, due_instant, parse_persisted_utc
 
@@ -119,9 +119,12 @@ def _numeric_entity_value(get_state: StateGetter, entity_id: str, attribute: str
         raw = state.attributes.get(attribute) if attribute else state.state
         if raw is None:
             return None
-        return float(raw)
+        value = float(raw)
     except (ValueError, TypeError):
         return None
+    # "inf" and "nan" are text a sensor can report and no reading: the
+    # trigger itself drops them too (review 2026-12-06, M7).
+    return value if math.isfinite(value) else None
 
 
 def evaluate_threshold(
@@ -346,6 +349,46 @@ def evaluate_due_date(
     # No readable date at all, or too few to decide: the event-driven latch
     # stays as it is (_aggregate_known).
     return FallbackResult(current_value=soonest, active=_aggregate_known(per_entity, entity_logic))
+
+
+def evaluate_idle(
+    get_state: StateGetter,
+    trigger_config: TriggerConfig,
+    entity_ids: list[str],
+) -> FallbackResult:
+    """Nothing happened for N days: the quiet so far, counted from the start
+    the live trigger keeps on record (``idle_since`` per entity). Without one
+    there is no verdict: the live trigger learns it at setup. In the
+    "unavailable" mode an entity that reports is not quiet, whatever is on
+    record. The kind had no evaluator, so a triggered task read OK on the
+    first refresh after every restart and reload (bug review 2026-12-05,
+    N10-3)."""
+    trigger_state = trigger_config.get("_trigger_state", {})
+    raw_days = trigger_config.get(CONF_TRIGGER_IDLE_DAYS)
+    idle_days = float(raw_days) if isinstance(raw_days, int | float) and not isinstance(raw_days, bool) and raw_days > 0 else 7.0
+    watches_outage = trigger_config.get(CONF_TRIGGER_IDLE_MODE) == IDLE_UNAVAILABLE
+
+    per_entity: list[bool | None] = []
+    longest: float | None = None
+    for eid in entity_ids:
+        if watches_outage:
+            state = get_state(eid)
+            if state is not None and state.state not in UNAVAILABLE_STATES:
+                per_entity.append(False)
+                longest = max(longest or 0.0, 0.0)
+                continue
+        since = parse_persisted_utc((trigger_state.get(eid) or {}).get("idle_since"))
+        if since is None:
+            per_entity.append(None)
+            continue
+        quiet = max((dt_util.utcnow() - since).total_seconds() / 86400, 0.0)
+        longest = quiet if longest is None else max(longest, quiet)
+        per_entity.append(quiet >= idle_days)
+
+    return FallbackResult(
+        current_value=round(longest, 2) if longest is not None else None,
+        active=_aggregate_known(per_entity, trigger_config.get("entity_logic", "any")),
+    )
 
 
 def evaluate_runtime(

@@ -182,6 +182,22 @@ export function openEditObjectDialog(
   return true;
 }
 
+/** The task dialog is one element, and its editor reads the task from the
+ *  server before it opens: each open is numbered, and a task whose answer
+ *  is no longer the latest open's opens nothing. Counted on the element:
+ *  every bundle carries this module, the element is shared (review
+ *  2026-12-06, M27). */
+type Asked = HTMLElement & { __msAsk?: number };
+
+function nextAsk(dlg: Asked): number {
+  dlg.__msAsk = (dlg.__msAsk ?? 0) + 1;
+  return dlg.__msAsk;
+}
+
+function isLatestAsk(dlg: Asked, asked: number): boolean {
+  return dlg.__msAsk === asked;
+}
+
 export function openCreateTaskDialog(
   entryId = "",
   objects?: Array<{ entry_id: string; object: { name: string } }>,
@@ -190,6 +206,9 @@ export function openCreateTaskDialog(
   if (!syncHass(dlg)) return false;
   const hass = getHass();
   if (!hass) return false;
+  // An open like the editor's: a task still being read for the editor must
+  // not open over this form.
+  const asked = nextAsk(dlg);
   void (async () => {
     const settings = await fetchSettingsOnce(hass);
     const dlgFull = dlg as MaintenanceTaskDialog & {
@@ -203,6 +222,11 @@ export function openCreateTaskDialog(
     // backend's required entry_id (bug audit 2026-08-22). Callers pass the
     // entry (quick-actions) or their object list (card header button).
     whenDefined(TASK_DIALOG_TAG, () => {
+      // And the other way round: this form waited for the settings and, on
+      // the dialog's first open, for its module, and opened over what was
+      // clicked meanwhile. Asked here, at the last moment before it opens
+      // (review 2026-12-06, follow-up F4).
+      if (!isLatestAsk(dlg, asked)) return;
       applyTaskDialogSettings(dlgFull, settings);
       dlgFull.openCreate(entryId, objects);
     });
@@ -250,6 +274,7 @@ export function openEditTaskDialog(
   // logged + the dialog stays closed.
   const hass = getHass();
   if (!hass) return false;
+  const asked = nextAsk(dlg);
   void (async () => {
     try {
       // Fetch features + task in parallel — both are needed before openEdit.
@@ -272,6 +297,12 @@ export function openEditTaskDialog(
         openEdit: (entryId: string, task: unknown) => Promise<void>;
       };
       whenDefined(TASK_DIALOG_TAG, () => {
+        // Two rows clicked in a row: the slower answer opened last, over the
+        // task clicked last (review 2026-12-06, M27). Asked here, at the
+        // last moment before the editor opens, not after the read: on the
+        // dialog's first open its module is still loading then, and a click
+        // made during that load is the one that opens (follow-up F4).
+        if (!isLatestAsk(dlg, asked)) return;
         applyTaskDialogSettings(dlgFull, settings);
         void dlgFull.openEdit(entryId, fullTask);
       });

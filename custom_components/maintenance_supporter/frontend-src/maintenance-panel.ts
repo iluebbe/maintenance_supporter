@@ -3,7 +3,7 @@
 import { LitElement, html, nothing, render, type TemplateResult } from "lit";
 import { isSafeLink } from "./helpers/url";
 import { clickOnActivationKey, onActivationKey } from "./helpers/keyboard";
-import { matchesQuery, queryTokens, scoreFields } from "./helpers/search-match";
+import { matchesQuery, queryTokens, scoreFields, substringAllowed } from "./helpers/search-match";
 import { objectRef, parseRef, renderRefChip, taskRef, type HasRef } from "./helpers/reference";
 import { applySubscriptionEvent, type SubscriptionEvent } from "./helpers/subscription-merge";
 import { isStaleBundle, pendingRestartVersion, type ServerVersion } from "./helpers/bundle-version";
@@ -75,6 +75,9 @@ interface RemoteHistoryHit {
   type?: string | null; snippet: string; score: number; ref?: string | null;
 }
 const SEARCH_MIN_CHARS = 2;
+/** Is `q` enough to search for? Two characters, or one that is a word of
+ *  its own: a single ideograph such as 泵 (review 2026-12-06, H1). */
+const searchable = (q: string): boolean => q.length >= SEARCH_MIN_CHARS || (q.length > 0 && substringAllowed(q));
 const SEARCH_DEBOUNCE_MS = 250;
 /** The new look's list search follows the box after this pause in typing. */
 const LIST_SEARCH_PAUSE_MS = 150;
@@ -149,7 +152,7 @@ import type { MaintenanceTaskDetailView } from "./components/task-detail-view";
 import "./components/task-detail-view";
 import { computeWindow, RowHeights, sectionWindow, VIRTUAL_MIN_ROWS } from "./helpers/virtual-window";
 import { INITIAL_STICKY, nextStickyState, stickyStateOnSelect, stickyTop, type StickyState } from "./helpers/sticky-pane";
-import { invalidateSettingsCache, parseSettings, rememberedRowActionStyle, rememberRowActionStyle, type SettingsWire } from "./helpers/settings-cache";
+import { askSettingsLite, invalidateSettingsCache, parseSettings, rememberedRowActionStyle, rememberRowActionStyle, type SettingsWire } from "./helpers/settings-cache";
 import { partCostMode, type PartsCostMode } from "./helpers/parts-cost";
 import { canWrite } from "./helpers/permissions";
 // #226: the All-parts view's Use pill (the parts shelf imports it too).
@@ -443,7 +446,16 @@ export class MaintenanceSupporterPanel extends LitElement {
    *  when the subscription's list arrives (bug audit 2026-11-14, F9-5). */
   private _loadIncomplete = false;
   private _reloadIfIncomplete(): void {
-    if (this._loadIncomplete && this.hass) void this._loadData();
+    if (!this._loadIncomplete || !this.hass) return;
+    void this._loadData();
+    // The people were asked once, beside that first load, and a failed
+    // answer reads as "nobody": no names on the rows, nothing to sort or
+    // group by person until the page was reloaded (bug review 2026-12-05,
+    // F10-3).
+    void this._userService?.getUsers(true).then(() => {
+      this._usersVersion++;
+      this.requestUpdate();
+    });
   }
   private _toastTimer: ReturnType<typeof setTimeout> | null = null;
   private _dismissedSuggestions = new Set<string>();
@@ -1172,15 +1184,28 @@ export class MaintenanceSupporterPanel extends LitElement {
       });
   }
 
+  /** Counts the loads; `_loadApplied` is the newest one whose answer was
+   *  taken. */
+  private _loadSeq = 0;
+  private _loadApplied = 0;
+
   private async _loadData(): Promise<void> {
+    const seq = ++this._loadSeq;
     const [objResult, statsResult, budgetResult, groupsResult, settingsResult, viewsResult] = await Promise.all([
       this.hass.connection.sendMessagePromise({ type: "maintenance_supporter/objects", compact: true }).catch(() => null),
       this.hass.connection.sendMessagePromise({ type: "maintenance_supporter/statistics" }).catch(() => null),
       this.hass.connection.sendMessagePromise({ type: "maintenance_supporter/budget_status" }).catch(() => null),
       this.hass.connection.sendMessagePromise({ type: "maintenance_supporter/groups" }).catch(() => null),
-      this.hass.connection.sendMessagePromise({ type: "maintenance_supporter/settings" }).catch(() => null),
+      askSettingsLite(this.hass).catch(() => null),
       this.hass.connection.sendMessagePromise({ type: "maintenance_supporter/views/list" }).catch(() => null),
     ]);
+    // An older load's answer that lands after a newer one's (two actions in
+    // a row, an action beside the subscription's reload) put the older
+    // objects and settings back over the newer ones. Only that one is
+    // dropped: the newest answer in hand is always taken, so loads asked
+    // faster than they answer still draw (review 2026-12-06, M27).
+    if (seq < this._loadApplied) return;
+    this._loadApplied = seq;
     this._loadIncomplete = !objResult || !groupsResult || !settingsResult || !viewsResult;
     if (viewsResult) this._savedViews = (viewsResult as { views: SavedView[] }).views || [];
     // The one settings parser (helpers/settings-cache) — the panel kept its
@@ -1224,9 +1249,13 @@ export class MaintenanceSupporterPanel extends LitElement {
         this._batteryFleetSetupAvailable = false;
       });
     // Checked once per panel lifetime, and again after every reconnect (a
-    // Home Assistant restart ends the "restart pending" state).
+    // Home Assistant restart ends the "restart pending" state). A load that
+    // got nothing did not get the version either, and no reconnect follows
+    // a page opened in the seconds after a restart: the repeated load asks
+    // again, or none of the version banners was ever judged (bug review
+    // 2026-12-05, F10-3).
     if (!this._staleChecked) {
-      this._staleChecked = true;
+      this._staleChecked = !this._loadIncomplete;
       this._checkServerVersion();
     }
     if (statsResult) this._stats = statsResult as StatisticsResponse;
@@ -1353,10 +1382,16 @@ export class MaintenanceSupporterPanel extends LitElement {
         .then((d) => d?.openCreate());
       return;
     }
-    // #294: ?code=<barcode or name> opens All parts with it in the find
+    // #294: ?barcode=<barcode or name> opens All parts with it in the find
     // field. Whatever scans a barcode and opens a URL (a phone shortcut, an
     // NFC tag on the shelf) lands on the part's "Bought" this way.
-    const partCode = params.get("code");
+    //
+    // The parameter was named `code`, which is also the name of the answer
+    // Home Assistant's login sends back: its frontend takes every `code` off
+    // the address after a login, so a link opened without a session arrived
+    // without its barcode. `barcode` is read first; `code` still works where
+    // no login is in the way (bug review 2026-12-05, F10-9).
+    const partCode = params.get("barcode") ?? params.get("code");
     if (partCode !== null && !msAction && !params.get("entry_id")) {
       this._deepLinkHandled = true;
       cleanMsActionUrl();
@@ -2407,7 +2442,7 @@ export class MaintenanceSupporterPanel extends LitElement {
     // pauses, and drop answers that arrive for an older query.
     if (this._searchTimer) clearTimeout(this._searchTimer);
     const q = value.trim();
-    if (q.length < SEARCH_MIN_CHARS) { this._searchRemote = null; return; }
+    if (!searchable(q)) { this._searchRemote = null; return; }
     this._searchTimer = setTimeout(() => {
       this._searchTimer = null;
       const seq = ++this._searchSeq;
@@ -2435,7 +2470,7 @@ export class MaintenanceSupporterPanel extends LitElement {
     const L = this._lang;
     const q = this._paletteQuery.trim();
     // A one-digit reference ("8") is a complete query; text needs two chars.
-    if (q.length < SEARCH_MIN_CHARS && !parseRef(q)) return [];
+    if (!searchable(q) && !parseRef(q)) return [];
     const tokens = queryTokens(q);
     if (!tokens.length) return [];
     const objects: SearchHit[] = [];
@@ -2583,7 +2618,7 @@ export class MaintenanceSupporterPanel extends LitElement {
       object: t("objects", L), task: t("tasks", L), part: t("search_group_parts", L),
       document: t("documents", L), content: t("search_group_content", L), history: t("search_group_history", L),
     };
-    const waiting = q.length >= SEARCH_MIN_CHARS && (!this._searchRemote || this._searchRemote.query !== q);
+    const waiting = searchable(q) && (!this._searchRemote || this._searchRemote.query !== q);
     let lastKind: SearchHit["kind"] | null = null;
     return html`
       <div class="palette-backdrop top-layer" popover="manual" ${topLayer} @click=${() => this._closePalette()}>
@@ -2596,7 +2631,7 @@ export class MaintenanceSupporterPanel extends LitElement {
             @input=${(e: Event) => this._onPaletteInput((e.target as HTMLInputElement).value)}
           />
           <div class="palette-results">
-            ${q.length < SEARCH_MIN_CHARS && !parseRef(q)
+            ${!searchable(q) && !parseRef(q)
               ? html`<div class="palette-empty">${t("search_empty_hint", L)}</div>`
               : results.length === 0
                 ? html`<div class="palette-empty">${waiting ? t("search_searching", L) : t("palette_no_results", L)}</div>`
@@ -5370,11 +5405,20 @@ export class MaintenanceSupporterPanel extends LitElement {
                         `)}
                   </td>
                 </tr>
-                ${open
+                ${!open
+                  ? nothing
+                  : open !== "uncounted"
                   ? html`<tr class="ap-form-row" data-form-for=${key}>
                       <td colspan="7">${this._renderAllPartsForm(row, open)}</td>
                     </tr>`
-                  : nothing}
+                  // A barcode and Enter on a part whose stock is not counted:
+                  // no form, the sentence that says why (U10-7). Only while
+                  // that is true.
+                  : typeof row.stock === "number"
+                  ? nothing
+                  : html`<tr class="ap-form-row ap-not-counted" data-note-for=${key}>
+                      <td colspan="7"><span role="status" style="font-size:13px;color:var(--secondary-text-color)">${t("parts_code_not_counted", L)}</span></td>
+                    </tr>`}
               `;
             })}
           </tbody>
@@ -5484,15 +5528,22 @@ export class MaintenanceSupporterPanel extends LitElement {
 
   /** Enter in the find field; a handheld scanner sends it after the digits.
    *  A barcode that exactly one part carries opens that part's "Bought" with
-   *  the amount selected, so the number bought is all that is typed. */
+   *  the amount selected, so the number bought is all that is typed.
+   *
+   *  Not for a part whose stock is not counted: no pill offers "Bought" for
+   *  it, and the purchase started the count at what was bought (ten on the
+   *  shelf, two booked, a stock of 2 with its low mark and buy reminder).
+   *  The line below the part says why nothing opens (bug review 2026-12-05,
+   *  U10-7). */
   private async _onPartsFind(): Promise<void> {
     const all = this._allParts;
     if (!all || this._isOperator) return;
     const found = this._searchAllParts(all);
     if (!found.code || found.rows.length !== 1) return;
+    const row = found.rows[0];
     // The table shows the form in a row below the part, the list of a
     // narrow panel on a line below it: one state for both.
-    this._partsForm = { key: `${found.rows[0].entry_id}|${found.rows[0].part_id}`, kind: "buy" };
+    this._partsForm = { key: `${row.entry_id}|${row.part_id}`, kind: typeof row.stock === "number" ? "buy" : "uncounted" };
     this._revealPartsForm();
   }
 

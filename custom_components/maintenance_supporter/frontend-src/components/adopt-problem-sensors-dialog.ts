@@ -31,6 +31,7 @@ import type { HAUser, HomeAssistant } from "../types";
 import { collapsible } from "../helpers/collapsible";
 import { notice } from "../helpers/notice";
 import { checkField } from "../helpers/check-field";
+import { typed } from "../helpers/typed-value";
 
 interface ProblemSensor {
   entity_id: string;
@@ -401,7 +402,7 @@ export class MaintenanceAdoptProblemSensorsDialog extends LitElement {
                     type="number"
                     min=${TRIGGER_FOR_MINUTES_RANGE[0]}
                     max=${TRIGGER_FOR_MINUTES_RANGE[1]}
-                    .value=${this._forMinutes}
+                    .value=${typed(this._forMinutes)}
                     @input=${(e: Event) => (this._forMinutes = (e.target as HTMLInputElement).value)}
                   />
                 </label>

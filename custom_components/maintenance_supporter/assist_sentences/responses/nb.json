@@ -84,6 +84,7 @@
   "batteries_buy": " Må kjøpes: {needs}.",
   "undo_none": "Det er ingenting fra deg å angre fra de siste {minutes} minuttene.",
   "undo_changed": "'{task}' er endret siden, så jeg lar den være.",
+  "undo_not_loaded": "Jeg kan ikke angre '{task}' akkurat nå, fordi objektet ikke er lastet inn.",
   "undone_completed": "Angret: '{task}' på {object} er ikke lenger utført.",
   "undone_reading": "Angret: avlesningen for '{task}' på {object} er fjernet.",
   "undone_skipped": "Angret: '{task}' på {object} er ikke lenger hoppet over.",

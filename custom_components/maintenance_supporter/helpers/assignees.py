@@ -10,13 +10,37 @@ service, and no person filter matches it.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from typing import Any
 
 from homeassistant.core import HomeAssistant, State
 
-from ..const import CONF_SHARED_DEVICE_USER_IDS
+from ..const import CONF_SHARED_DEVICE_USER_IDS, DOMAIN
 from .global_options import global_option
+
+#: ``hass.data[DOMAIN]`` key of :func:`away_user_ids`.
+AWAY_USERS_KEY = "_away_user_ids"
+
+
+def away_user_ids(hass: HomeAssistant) -> frozenset[str]:
+    """The accounts that are deactivated in Home Assistant.
+
+    A deactivated account cannot do a task, so a rotation passes it by: it
+    is not handed the next turn and keeps none when somebody else did the
+    task (bug review 2026-12-05, R10-7). Nothing is removed from the task:
+    activated again, the person is back in the rotation. As read last by
+    :func:`async_refresh_away_users` (at setup, when an account changes and
+    with every completion), so the readers that cannot wait can ask.
+    """
+    away: frozenset[str] = hass.data.get(DOMAIN, {}).get(AWAY_USERS_KEY, frozenset())
+    return away
+
+
+async def async_refresh_away_users(hass: HomeAssistant) -> frozenset[str]:
+    """Read the deactivated accounts again; returns them."""
+    away = frozenset(u.id for u in await hass.auth.async_get_users() if not u.is_active)
+    hass.data.setdefault(DOMAIN, {})[AWAY_USERS_KEY] = away
+    return away
 
 
 def shared_user_ids(task: Mapping[str, Any]) -> list[str]:
@@ -85,6 +109,19 @@ def task_people_attributes(hass: HomeAssistant, task: Mapping[str, Any]) -> dict
     }
 
 
+def named_person(task: Mapping[str, Any], user_id: str | None) -> str | None:
+    """The person a surface named as the one who did it (the action's
+    ``completed_by``, the owner of a ticked to-do list), when they are one
+    of the people the task is shared with; else None.
+
+    Such a person is who did it, like the completion dialog's "done by":
+    the shared-device rule is about an account that says nothing about who
+    acted, and here somebody was named (bug review 2026-12-05, R10-4). A
+    name outside the task's people stays what it was, the account.
+    """
+    return user_id if user_id and user_id in shared_user_ids(task) else None
+
+
 def credited_user(
     hass: HomeAssistant, task: Mapping[str, Any], completed_by: str | None, done_by: str | None = None
 ) -> tuple[str | None, str | None]:
@@ -119,7 +156,9 @@ def credited_user(
 ROTATIONS_HANDED_ON = frozenset({"round_robin", "random"})
 
 
-def keeps_turn_for(task: Mapping[str, Any], completed_by: str | None, keep_turn: bool | None = None) -> str | None:
+def keeps_turn_for(
+    task: Mapping[str, Any], completed_by: str | None, keep_turn: bool | None = None, away: Collection[str] = ()
+) -> str | None:
     """The person on duty, when somebody else did the task and the turn
     stays theirs (#293); None when the rotation moves on as usual.
 
@@ -131,12 +170,18 @@ def keeps_turn_for(task: Mapping[str, Any], completed_by: str | None, keep_turn:
     An account outside it (a parent who ticks off the children's chores, but
     takes no turn) acts for the person on duty, as it always did.
     ``keep_turn`` is the completion dialog's answer and decides either way.
+
+    ``away`` are the deactivated accounts (:func:`away_user_ids`): a turn
+    is never kept for one of them, whatever the dialog said, or the task
+    stayed with an account nobody can use (R10-7).
     """
     pool = shared_user_ids(task)
     on_duty = task.get("responsible_user_id")
     if task.get("rotation_strategy") not in ROTATIONS_HANDED_ON or len(pool) < 2:
         return None
     if not isinstance(on_duty, str) or on_duty not in pool or not completed_by or completed_by == on_duty:
+        return None
+    if on_duty in away:
         return None
     stays = completed_by in pool if keep_turn is None else keep_turn
     return on_duty if stays else None

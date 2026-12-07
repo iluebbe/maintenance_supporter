@@ -111,7 +111,9 @@ def _validate_trigger_config(
 
     # --- Compound triggers ---
     if trigger_type == "compound":
-        return _validate_compound_trigger(hass, trigger_config)
+        # With the errors found so far: a fresh list there dropped the
+        # detail_attribute error collected above (review 2026-12-06, H11).
+        return _validate_compound_trigger(hass, trigger_config, errors)
 
     # --- Non-compound: entity validation ---
     entity_ids = normalize_entity_ids(trigger_config)
@@ -388,16 +390,29 @@ def _validate_combinator(trigger_config: dict[str, Any], errors: list[str]) -> N
         errors.append(f"trigger_config.trigger_combinator must be 'any' or 'all', got '{combinator}'")
 
 
+# The most conditions a compound trigger takes. The panel's editor adds them
+# one by one and nobody builds twenty; without a limit a client could store a
+# list of any length in the entry (review 2026-12-06, H11).
+_MAX_COMPOUND_CONDITIONS = 20
+
+
 def _validate_compound_trigger(
     hass: HomeAssistant,
     trigger_config: dict[str, Any],
+    errors: list[str] | None = None,
 ) -> tuple[list[str], list[str]]:
-    """Validate a compound trigger config."""
-    errors: list[str] = []
+    """Validate a compound trigger config. ``errors`` are the ones the caller
+    has found already; they are returned with the ones found here."""
+    errors = [] if errors is None else errors
     warnings: list[str] = []
 
     _validate_combinator(trigger_config, errors)
     trigger_config.pop(CONF_TRIGGER_HOLD_UNTIL_DONE, None)
+
+    # Strip unknown keys, as the plain path does: on a compound trigger they
+    # were stored as they came (review 2026-12-06, H11).
+    for key in set(trigger_config) - _TRIGGER_ALLOWED_KEYS:
+        del trigger_config[key]
 
     # null / a non-string read as AND by the trigger, but ``.upper()`` on it
     # here answered unknown_error (bug audit 2026-10-16, W small).
@@ -409,6 +424,9 @@ def _validate_compound_trigger(
     conditions = trigger_config.get("conditions")
     if not isinstance(conditions, list) or len(conditions) < 2:
         errors.append("Compound trigger requires 'conditions' list with at least 2 entries")
+        return errors, warnings
+    if len(conditions) > _MAX_COMPOUND_CONDITIONS:
+        errors.append(f"Compound trigger takes at most {_MAX_COMPOUND_CONDITIONS} conditions, got {len(conditions)}")
         return errors, warnings
 
     for idx, condition in enumerate(conditions):

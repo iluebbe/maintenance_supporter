@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "Wybrana encja jest teraz niedostępna. Spróbuj ponownie, gdy zgłosi stan.",
       "task_limit": "Obiekt może mieć najwyżej {max} zadań.",
-      "archived_no_new_tasks": "Do zarchiwizowanego obiektu nie można dodawać nowych zadań — najpierw go przywróć."
+      "archived_no_new_tasks": "Do zarchiwizowanego obiektu nie można dodawać nowych zadań — najpierw go przywróć.",
+      "task_gone": "To zadanie zostało w międzyczasie usunięte. Nic nie zapisano."
     }
   },
   "entity": {

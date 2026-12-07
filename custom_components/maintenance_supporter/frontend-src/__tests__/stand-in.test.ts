@@ -9,7 +9,7 @@
  */
 
 import { expect, fixture as mount, html } from "@open-wc/testing";
-import { defaultDoneBy, doneByChoices, keepsTurnFor, rotationOf, type RotatingTask } from "../helpers/stand-in.js";
+import { awayOf, defaultDoneBy, doneByChoices, keepsTurnFor, rotationOf, type RotatingTask } from "../helpers/stand-in.js";
 import { buildCompleteDialogArgs } from "../helpers/complete-dialog-args.js";
 import { completedByLabel } from "../helpers/object-history.js";
 import { completedByDetail } from "../helpers/task-trace.js";
@@ -24,6 +24,7 @@ interface Vector {
   task: RotatingTask;
   completed_by: string | null;
   keep_turn: boolean | null;
+  away?: string[];
   expected: string | null;
 }
 
@@ -40,7 +41,7 @@ describe("who keeps the turn, the shared vectors (#293)", () => {
   it("gives every expected value", () => {
     const all = vectors.vectors as Vector[];
     expect(all.length).to.be.greaterThan(12);
-    for (const v of all) expect(keepsTurnFor(v.task, v.completed_by, v.keep_turn), v.note).to.equal(v.expected);
+    for (const v of all) expect(keepsTurnFor(v.task, v.completed_by, v.keep_turn, v.away ?? []), v.note).to.equal(v.expected);
   });
 });
 
@@ -274,5 +275,62 @@ describe("the completion dialog on a rotation (#293)", () => {
     await el.updateComplete;
     expect(chosen(el)).to.deep.equal(["Mum"]);
     expect(box(el), "her own turn").to.equal(null);
+  });
+});
+
+// ─── a deactivated account (bug review 2026-12-05, R10-7) ───────────────────
+
+describe("a deactivated account in a rotation (R10-7)", () => {
+  // Anna's account is deactivated: the household's list leaves her out.
+  const WITHOUT_ANNA = FAMILY.filter((u) => u.id !== "anna");
+  const names = (el: MaintenanceCompleteDialog) => chips(el).map((c) => c.querySelector(".done-by-name")!.textContent);
+
+  it("is told from the household's list, once there is one", () => {
+    expect(awayOf(BINS, WITHOUT_ANNA)).to.deep.equal(["anna"]);
+    expect(awayOf(BINS, FAMILY)).to.deep.equal([]);
+    expect(awayOf(BINS, []), "no list: nothing is known").to.deep.equal([]);
+    expect(awayOf(BINS, null)).to.deep.equal([]);
+  });
+
+  it("is no choice, and is not chosen for a shared device", () => {
+    expect(doneByChoices(BINS, "mum", WITHOUT_ANNA)).to.deep.equal(["mum", "lena"]);
+    expect(doneByChoices(BINS, "dad", WITHOUT_ANNA)).to.deep.equal(["mum", "lena", "dad"]);
+    expect(defaultDoneBy(BINS, "tablet", WITHOUT_ANNA), "nobody: somebody has to be tapped").to.equal(null);
+    expect(defaultDoneBy(BINS, "mum", WITHOUT_ANNA)).to.equal("mum");
+    expect(defaultDoneBy({ ...BINS, responsible_user_id: "mum" }, "tablet", WITHOUT_ANNA), "the person on duty is there").to.equal("mum");
+  });
+
+  it("the dialog: no chip that never loads, no box without a name, no turn kept", async () => {
+    const sent: Sent[] = [];
+    const el = await openDialog("mum", BINS, sent, WITHOUT_ANNA);
+    expect(names(el)).to.deep.equal(["Mum", "Lena"]);
+    expect(chips(el).some((c) => c.disabled)).to.equal(false);
+    expect(chosen(el)).to.deep.equal(["Mum"]);
+    expect(box(el) === null, "no box: the task moves on").to.equal(true);
+    await complete(el);
+    expect(sent[0].done_by).to.equal("mum");
+    expect("keep_turn" in sent[0]).to.equal(false);
+  });
+
+  it("the dialog on the tablet: nobody is chosen for the account that is gone", async () => {
+    const sent: Sent[] = [];
+    const el = await openDialog("tablet", BINS, sent, WITHOUT_ANNA);
+    expect(names(el)).to.deep.equal(["Mum", "Lena"]);
+    expect(chosen(el)).to.deep.equal([]);
+    chips(el)[1].click(); // Lena did it
+    await el.updateComplete;
+    expect(box(el) === null).to.equal(true);
+    await complete(el);
+    expect(sent[0].done_by).to.equal("lena");
+    expect("keep_turn" in sent[0]).to.equal(false);
+  });
+
+  it("the dialog: somebody else's account is deactivated, the box is there as usual", async () => {
+    const sent: Sent[] = [];
+    const el = await openDialog("mum", BINS, sent, FAMILY.filter((u) => u.id !== "lena"));
+    expect(names(el)).to.deep.equal(["Anna", "Mum"]);
+    expect(boxText(el)).to.equal("Anna keeps the turn");
+    await complete(el);
+    expect(sent[0].keep_turn).to.equal(true);
   });
 });

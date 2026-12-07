@@ -16,6 +16,7 @@ import { sectionCardSharedStyles } from "./section-card-shared-styles";
 import type { BudgetStatus, HomeAssistant } from "../types";
 import { budgetLevel } from "../helpers/budget-level";
 import { notice } from "../helpers/notice";
+import { typed } from "../helpers/typed-value";
 
 interface CardConfig { type: string; title?: string; }
 
@@ -184,7 +185,7 @@ export class MaintenanceBudgetSectionCard extends LitElement {
                     <label>${t("budget_monthly_set", L)}</label>
                     <div class="input-wrap">
                       <input type="number" min="0" step="1"
-                        .value=${this._localMonthly}
+                        .value=${typed(this._localMonthly)}
                         ?disabled=${this._busy}
                         @input=${(e: Event) => {
                           this._localMonthly = (e.target as HTMLInputElement).value;
@@ -197,7 +198,7 @@ export class MaintenanceBudgetSectionCard extends LitElement {
                     <label>${t("budget_yearly_set", L)}</label>
                     <div class="input-wrap">
                       <input type="number" min="0" step="1"
-                        .value=${this._localYearly}
+                        .value=${typed(this._localYearly)}
                         ?disabled=${this._busy}
                         @input=${(e: Event) => {
                           this._localYearly = (e.target as HTMLInputElement).value;

@@ -13,6 +13,9 @@
 
 const LIGATURES: Record<string, string> = {
   "ß": "s", "ẞ": "s", "æ": "a", "œ": "o", "ø": "o", "đ": "d", "ð": "d", "þ": "t", "ł": "l", "ı": "i",
+  // Russian writes "ё" as "е" more often than not, so the two are one letter
+  // to a search (review 2026-12-06).
+  "ё": "е",
 };
 
 export const SCORE_EXACT = 10;
@@ -22,27 +25,70 @@ export const SCORE_FUZZY = 2;
 const FUZZY_MIN_LEN = 5;
 const SUBSTRING_MIN_LEN = 3;
 
-const WORD_RE = /[a-z0-9]+/g;
+// A word is a run of letters and digits of ANY script (review 2026-12-06, H1):
+// with [a-z0-9] a Cyrillic, Chinese or Hindi query had no token at all and
+// every search surface answered with nothing. A-Z stays out because the fold
+// lower-cases: a capital is only what a sign like "™" ("TM") decomposes to,
+// and such a sign never was part of a word. The twin uses [^\W_A-Z].
+//
+// A combining mark continues a word and never starts one (review 2026-12-06):
+// Devanagari and the other Indic scripts, Thai, pointed Arabic and Hebrew
+// write vowels and other signs as marks, and with letters and digits alone
+// such a word fell apart at every sign ("फ़िल्टर" gave फ / ल / टर).
+const WORD_RE = /(?:(?![A-Z])[\p{L}\p{N}])(?:(?![A-Z])[\p{L}\p{N}\p{M}])*/gu;
+// Where the fold drops accents anyway, a mark that is left after composing is
+// an accent too (a Russian stress mark, the dot of a lower-cased "İ"): gone,
+// as a composed "é" loses its accent. The digits are in for a keycap sign.
+// A capture, no lookbehind: older iOS web views do not parse one.
+const ACCENT_RE = /([0-9a-z\u00c0-\u024f\u1e00-\u1eff\u0370-\u03ff\u1f00-\u1fff\u0400-\u0482\u048a-\u052f])\p{M}+/gu;
+// Han, kana and Hangul. These are written without spaces between the words, so
+// a short query has to be found inside a longer run ("濾網" in "更換濾網").
+const CJK_RE = /[぀-ヿ㐀-䶿一-鿿가-힣豈-﫿\u{20000}-\u{3ffff}]/u;
+
+// The one letter whose lower case is two characters ("i" and a combining
+// dot): taken as "i" first, so the fold keeps the length (the twin's snippet
+// offsets depend on it).
+const DOTTED_CAPITAL_I = /\u0130/g;
+const isGreek = (ch: string): boolean => ch >= "\u0370" && ch <= "\u03ff";
 
 /** Lower-case, strip diacritics, map ligatures — one char in, one char out. */
 export function fold(text: string): string {
   let out = "";
-  for (const ch of text.toLowerCase()) {
+  for (const ch of text.replace(DOTTED_CAPITAL_I, "i").toLowerCase()) {
     if (ch.charCodeAt(0) < 128 && ch.length === 1) { out += ch; continue; }
     const mapped = LIGATURES[ch];
     if (mapped) { out += mapped; continue; }
     const base = ch.normalize("NFKD")[0] || ch;
-    out += base.charCodeAt(0) < 128 ? base : ch;
+    // A Greek letter loses its accent like a Latin one; a Cyrillic one keeps
+    // what makes it another letter ("й").
+    out += base.charCodeAt(0) < 128 || isGreek(base) ? base : ch;
   }
   return out;
 }
 
+/** `text` as the matcher reads it: composed first (NFC), so a letter typed or
+ *  stored in pieces ("u" plus a combining diaeresis, as macOS writes file
+ *  names) is the same letter, then folded, then without the marks that only
+ *  accent a Latin, Greek or Cyrillic letter. Unlike fold() this may change
+ *  the length. */
+function matchable(text: string): string {
+  return fold(text.normalize("NFC")).replace(ACCENT_RE, "$1");
+}
+
 export function words(text: string): string[] {
-  return fold(text).match(WORD_RE) || [];
+  return matchable(text).match(WORD_RE) || [];
 }
 
 export function compact(text: string): string {
-  return fold(text).replace(/[^a-z0-9]+/g, "");
+  return words(text).join("");
+}
+
+/** May `token` match in the middle of a word? Three characters and more, or
+ *  any token with a Han, kana or Hangul character: there a word of one or two
+ *  characters is normal and sits inside a run without spaces (review
+ *  2026-12-06, H1). */
+export function substringAllowed(token: string): boolean {
+  return token.length >= SUBSTRING_MIN_LEN || CJK_RE.test(token);
 }
 
 function collapseDigraphs(token: string): string {
@@ -92,7 +138,7 @@ export function wordScore(variants: string[], word: string): number {
     if (!tok) continue;
     if (word === tok) return SCORE_EXACT;
     if (word.startsWith(tok)) { best = Math.max(best, SCORE_PREFIX); continue; }
-    if (tok.length >= SUBSTRING_MIN_LEN && word.includes(tok)) { best = Math.max(best, SCORE_SUBSTRING); continue; }
+    if (substringAllowed(tok) && word.includes(tok)) { best = Math.max(best, SCORE_SUBSTRING); continue; }
     if (tok.length >= FUZZY_MIN_LEN && best < SCORE_FUZZY) {
       if (withinOneEdit(tok, word) || (word.length > tok.length && withinOneEdit(tok, word.slice(0, tok.length)))) best = SCORE_FUZZY;
     }
@@ -108,7 +154,7 @@ export function fieldScore(variants: string[], text: string): number {
   }
   if (best < SCORE_SUBSTRING) {
     const flat = compact(text);
-    for (const tok of variants) if (tok.length >= SUBSTRING_MIN_LEN && flat.includes(tok)) return SCORE_SUBSTRING;
+    for (const tok of variants) if (substringAllowed(tok) && flat.includes(tok)) return SCORE_SUBSTRING;
   }
   return best;
 }

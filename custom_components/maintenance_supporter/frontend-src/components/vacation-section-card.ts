@@ -24,6 +24,7 @@ import { vacationPhase, type VacationPhase } from "../helpers/vacation-phase";
 import "./ms-date-field";
 import type { HomeAssistant } from "../types";
 import { notice } from "../helpers/notice";
+import { typed } from "../helpers/typed-value";
 
 /** The status pill's text per phase (literal keys: the locale tripwire reads them). */
 const PHASE_LABEL_KEYS: Record<VacationPhase, string> = {
@@ -248,7 +249,7 @@ export class MaintenanceVacationSectionCard extends LitElement {
                   <div class="date-field buffer">
                     <label>${t("vacation_buffer", L)}</label>
                     <input type="number" min=${VACATION_BUFFER_DAYS_RANGE[0]} max=${VACATION_BUFFER_DAYS_RANGE[1]}
-                      .value=${this._localBuffer}
+                      .value=${typed(this._localBuffer)}
                       ?disabled=${this._busy}
                       @input=${(e: Event) => {
                         this._localBuffer = (e.target as HTMLInputElement).value;

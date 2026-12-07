@@ -84,6 +84,7 @@
   "batteries_buy": " Alınacaklar: {needs}.",
   "undo_none": "Son {minutes} dakikada senin geri alınacak bir işlemin yok.",
   "undo_changed": "'{task}' o zamandan beri değişti, olduğu gibi bırakıyorum.",
+  "undo_not_loaded": "'{task}' şu anda geri alınamıyor, çünkü nesnesi yüklü değil.",
   "undone_completed": "Geri alındı: {object} için '{task}' artık tamamlanmış değil.",
   "undone_reading": "Geri alındı: {object} için '{task}' okuması silindi.",
   "undone_skipped": "Geri alındı: {object} için '{task}' artık atlanmış değil.",

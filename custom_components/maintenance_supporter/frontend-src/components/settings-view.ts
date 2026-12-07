@@ -8,7 +8,15 @@ import type { HomeAssistant, AdvancedFeatures, BudgetStatus, HAUser } from "../t
 import { t, langOf, personStyles, syncCurrencyDecimals, formatNumber } from "../styles";
 import { signApiPath } from "../helpers/document-url";
 import { downloadUrl } from "../helpers/download";
-import { importSkipped, isCsvExport, type ImportSkipKind, type ImportSkipped } from "../helpers/import-format";
+import {
+  IMPORT_WARNINGS_SHOWN,
+  importSkipped,
+  importWarnings,
+  isCsvExport,
+  type ImportSkipKind,
+  type ImportSkipped,
+  type ImportWarnings,
+} from "../helpers/import-format";
 import { UserService } from "../user-service";
 import { AVATAR_PALETTE, personOf, renderPersonAvatar } from "../helpers/person";
 import { OBJECT_COLUMNS, sanitizeColumns } from "../helpers/object-columns";
@@ -35,6 +43,7 @@ import { normLang } from "../helpers/locale-core";
 import { checkField } from "../helpers/check-field";
 import { toggleWeekday, weekdayChipStyles, weekdayChips } from "../helpers/weekday-chips";
 import { onActivationKey } from "../helpers/keyboard";
+import { typed } from "../helpers/typed-value";
 
 /** D#309: one sentence per reason an import left objects out. */
 const IMPORT_SKIPPED_TEXT: Record<ImportSkipKind, string> = {
@@ -202,6 +211,8 @@ interface VacationPreviewRow {
   confidence: "deterministic" | "estimated" | "unpredictable";
   events: Array<{ date: string; status: "due_soon" | "overdue" | "triggered_est" }>;
   will_suppress: boolean;
+  /** Everything the row says happens before the first day away. */
+  before_departure?: boolean;
   /** The task's own skip rule (#150); absent on older backends = allowed. */
   allow_skip?: boolean;
 }
@@ -218,6 +229,10 @@ const CURRENCIES = [
 const CURRENCY_DECIMAL_OPTIONS: readonly number[] = (([lo, hi]) =>
   Array.from({ length: hi - lo + 1 }, (_, i) => lo + i))(SETTING_INT_RANGES.currency_decimals);
 
+/** How long a failed templates read waits before a draw asks again: about
+ *  the seconds a restarted Home Assistant does not know our commands. */
+const TEMPLATES_RETRY_MS = 10_000;
+
 export class MaintenanceSettingsView extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
   @property({ attribute: false }) public features!: AdvancedFeatures;
@@ -225,12 +240,15 @@ export class MaintenanceSettingsView extends LitElement {
 
   @state() private _settings: SettingsResponse | null = null;
   @state() private _loading = true;
+  /** The page's first read was refused or got no answer. */
+  @state() private _loadFailed = false;
   @state() private _importCsv = "";
   /** People an import's tasks pointed at that match nobody on this instance
    *  (by name) — their assignments were cleared; shown until the next import. */
   @state() private _importUnmatched: string[] = [];
   /** D#309: the objects the last import left out, by reason. */
   @state() private _importSkipped: ImportSkipped[] = [];
+  @state() private _importWarnings: ImportWarnings[] = [];
   @state() private _importLoading = false;
   @state() private _includeHistory = true;
   /** D#253: the history CSV's optional date range (YYYY-MM-DD, "" = open). */
@@ -325,6 +343,7 @@ export class MaintenanceSettingsView extends LitElement {
 
   private async _loadSettings(): Promise<void> {
     this._loading = true;
+    this._loadFailed = false;
     try {
       const result = await this.hass.connection.sendMessagePromise({
         type: "maintenance_supporter/settings",
@@ -333,7 +352,9 @@ export class MaintenanceSettingsView extends LitElement {
       syncCurrencyDecimals(this._settings.budget);
       this._hydrateVacationFromSettings();
     } catch {
-      /* ignore */
+      // Without the settings there is no page to draw: say so and offer the
+      // read again. It kept saying "Loading…" (review 2026-12-06, L7a).
+      this._loadFailed = !this._settings;
     }
     // Saved views feed the notification-scope picker (best-effort).
     try {
@@ -369,7 +390,16 @@ export class MaintenanceSettingsView extends LitElement {
   private _renderBatteryLifetimes(L: string) {
     const rows = this._settings?.general?.battery_lifetimes;
     if (!rows || !rows.length) return nothing;
-    const overrides = this._settings?.general?.battery_lifetime_months ?? {};
+    // Each edit sends the whole map: two types changed in a row sent the map
+    // of the last render twice, and the first change was lost. A row shows
+    // the months being written while a write of the table is out, and the
+    // next edit starts from them (review 2026-12-06, M22; `_drafts`).
+    const stored = this._settings?.general?.battery_lifetime_months ?? {};
+    const overrides = this._drafted("battery_lifetime_months", stored);
+    // A type the map being written no longer names runs on its default:
+    // while "Use default" was on its way the row still showed the override
+    // it had just dropped (review 2026-12-06, follow-up F3).
+    const shown = (r: NonNullable<typeof rows>[number]): number => (overrides === stored ? r.months : overrides[r.type] ?? r.default_months);
     const sourceLabel = (r: NonNullable<typeof rows>[number]) => t("lifetime_source_" + r.source, L);
     const unit = t("settings_battery_lifetime_months", L);
     const learnedLine = (r: NonNullable<typeof rows>[number]) =>
@@ -381,26 +411,31 @@ export class MaintenanceSettingsView extends LitElement {
         : nothing;
     // No live() on the month inputs (bug audit 2026-09-12, #176 class): the
     // view re-renders on every hass assignment and live() reset a half-typed
-    // value to the stored months. An out-of-range or rejected entry snaps
-    // back by writing the input directly instead.
-    const commit = (type: string, input: HTMLInputElement, stored: number) => {
+    // value to the stored months. An out-of-range entry snaps back by
+    // writing the input directly instead. A rejected one snaps back through
+    // the draft: the row shows the entry while its write is out and the
+    // server's months once it was refused. (Writing a number remembered
+    // from before the write was wrong when a later edit of the same row was
+    // still out.)
+    const commit = (type: string, input: HTMLInputElement, before: number) => {
       const months = Number.parseInt(input.value, 10);
-      if (!Number.isFinite(months) || months < 1 || months > 240) { input.value = String(stored); return; }
-      void this._updateSetting("battery_lifetime_months", { ...overrides, [type]: months })
-        .then((ok) => { if (!ok) input.value = String(stored); });
+      if (!Number.isFinite(months) || months < 1 || months > 240) { input.value = String(before); return; }
+      void this._writeDrafted("battery_lifetime_months", stored, (current) => ({ ...current, [type]: months }));
     };
     const reset = (type: string) => {
-      const next = { ...overrides };
-      delete next[type];
-      this._updateSetting("battery_lifetime_months", next);
+      void this._writeDrafted("battery_lifetime_months", stored, (current) => {
+        const next = { ...current };
+        delete next[type];
+        return next;
+      });
     };
     const fleetRows = rows.filter((r) => r.in_fleet);
     const otherRows = rows.filter((r) => !r.in_fleet);
     const row = (r: NonNullable<typeof rows>[number]) => html`
       <div class="bl-row ${r.source === "override" ? "bl-override" : ""}">
         <span class="bl-type">${r.type}${r.in_fleet ? html` <span class="bl-fleet">${t("settings_battery_lifetime_in_fleet", L)}</span>` : nothing}</span>
-        <input class="bl-months" type="number" min="1" max="240" .value=${String(r.months)}
-          @change=${(e: Event) => commit(r.type, e.target as HTMLInputElement, r.months)} />
+        <input class="bl-months" type="number" min="1" max="240" .value=${typed(String(shown(r)))}
+          @change=${(e: Event) => commit(r.type, e.target as HTMLInputElement, shown(r))} />
         <span class="bl-unit">${t("settings_battery_lifetime_months", L)}</span>
         <span class="bl-source">${sourceLabel(r)}</span>
         ${r.source === "override"
@@ -460,7 +495,12 @@ export class MaintenanceSettingsView extends LitElement {
    *  the backend (name / user id); an override is stored per user id. */
   private _renderMemberAvatars(L: string) {
     if (!this._users.length) return nothing;
-    const overrides = this._settings?.member_display || {};
+    // Through the draft, as `_setMemberAvatar` writes: a row shows its
+    // change while the write is out and the server's value once that was
+    // refused. Read from the settings alone, nothing changed between the two
+    // and refused initials stayed in their field (review 2026-12-06,
+    // follow-up F3). `typed`, not `live`: this is a field typed into.
+    const overrides = this._drafted("member_display", this._settings?.member_display || {});
     return html`
       <div class="settings-section member-avatars" data-section="member_avatars">
         <h3>${t("member_avatars", L)}</h3>
@@ -468,6 +508,9 @@ export class MaintenanceSettingsView extends LitElement {
         ${this._users.map((u) => {
           const person = personOf(u)!;
           const override = overrides[u.id] || {};
+          // The avatar itself follows the members' list, read again after
+          // the answer; the swatch marks a colour picked just now at once.
+          const picked = override.color ?? person.color;
           return html`
             <div class="member-avatar-row">
               ${renderPersonAvatar(person)}
@@ -475,11 +518,11 @@ export class MaintenanceSettingsView extends LitElement {
               <input class="member-initials" type="text" maxlength="3" autocomplete="off"
                 aria-label="${t("member_initials", L)}"
                 placeholder="${person.initials}"
-                .value=${override.initials ?? ""}
+                .value=${typed(override.initials ?? "")}
                 @change=${(e: Event) => this._setMemberAvatar(u.id, { initials: (e.target as HTMLInputElement).value })} />
               <span class="member-palette" role="radiogroup" aria-label="${t("member_color", L)}">
                 ${AVATAR_PALETTE.map((color) => html`
-                  <button type="button" class="member-swatch${person.color === color ? " selected" : ""}"
+                  <button type="button" class="member-swatch${picked === color ? " selected" : ""}"
                     style="--person-color: ${color}" title=${color} aria-label=${color}
                     @click=${() => this._setMemberAvatar(u.id, { color })}></button>`)}
               </span>
@@ -493,16 +536,21 @@ export class MaintenanceSettingsView extends LitElement {
 
   /** Merge one member's override into the map and save; null resets the member. */
   private async _setMemberAvatar(userId: string, patch: { initials?: string; color?: string } | null): Promise<void> {
-    const current = { ...(this._settings?.member_display || {}) };
-    if (patch === null) {
-      delete current[userId];
-    } else {
-      const next = { ...(current[userId] || {}), ...patch };
-      if ("initials" in patch && !(patch.initials || "").trim()) delete next.initials;
-      if (Object.keys(next).length) current[userId] = next;
-      else delete current[userId];
-    }
-    await this._updateSetting("member_display", current);
+    // From the draft: each change sends the whole map, and a second member
+    // changed before the first answer sent the map of the last render, so
+    // the first member's change was lost (review 2026-12-06, M22).
+    await this._writeDrafted("member_display", this._settings?.member_display || {}, (drafted) => {
+      const current = { ...drafted };
+      if (patch === null) {
+        delete current[userId];
+      } else {
+        const next = { ...(current[userId] || {}), ...patch };
+        if ("initials" in patch && !(patch.initials || "").trim()) delete next.initials;
+        if (Object.keys(next).length) current[userId] = next;
+        else delete current[userId];
+      }
+      return current;
+    });
     // The avatars come back resolved through users/list — refresh the cache.
     try {
       this._users = (await this._userService?.getUsers(true)) ?? this._users;
@@ -541,6 +589,36 @@ export class MaintenanceSettingsView extends LitElement {
       this.requestUpdate();
       return false;
     }
+  }
+
+  /** A list setting as tapped while its writes are out, by setting key (bug
+   *  review 2026-12-05, F10-7). A tap on the weekend's day chips sends the
+   *  whole list, and the list came from the last render: Fri on and Sun off
+   *  in quick succession sent [4, 5, 6] and then [5], and Friday was lost.
+   *  The draft shows a tap at once, the next tap starts from it, and it is
+   *  dropped when the last write of its key has answered or was refused:
+   *  from then on the server's value shows again. `_writeDrafted` resolves
+   *  as its write does (`_updateSetting`), for a caller that has to wait
+   *  for it (M22). */
+  private readonly _drafts = new Map<string, { value: unknown; writes: number }>();
+
+  private _drafted<T>(key: string, stored: T): T {
+    const draft = this._drafts.get(key);
+    return draft ? (draft.value as T) : stored;
+  }
+
+  private _writeDrafted<T>(key: string, stored: T, change: (current: T) => T): Promise<boolean> {
+    const value = change(this._drafted(key, stored));
+    this._drafts.set(key, { value, writes: (this._drafts.get(key)?.writes ?? 0) + 1 });
+    this.requestUpdate();
+    const answered = (): void => {
+      const draft = this._drafts.get(key);
+      if (!draft) return;
+      if (draft.writes > 1) this._drafts.set(key, { ...draft, writes: draft.writes - 1 });
+      else this._drafts.delete(key);
+      this.requestUpdate();
+    };
+    return this._updateSetting(key, value).finally(answered);
   }
 
   private _sendTestNotification = async (userId?: string): Promise<void> => {
@@ -657,7 +735,7 @@ export class MaintenanceSettingsView extends LitElement {
    *  sending a default. */
   private _intSetting(key: string, current: number) {
     const [lo, hi] = settingIntRange(key);
-    return html`<input type="number" min=${lo} max=${hi} .value=${String(current)}
+    return html`<input type="number" min=${lo} max=${hi} .value=${typed(String(current))}
       @change=${(e: Event) => this._onBoundedIntChange(e, key, lo, hi, current)} />`;
   }
 
@@ -670,8 +748,14 @@ export class MaintenanceSettingsView extends LitElement {
 
   render() {
     const L = this._lang;
+    if (this._loadFailed && !this._loading) {
+      return html`<div class="settings-section settings-load-failed">
+        <p class="settings-load-error" role="alert">${t("settings_load_failed", L)}</p>
+        <button class="ha-button secondary settings-retry" @click=${() => { void this._loadSettings(); }}>${t("retry", L)}</button>
+      </div>`;
+    }
     if (this._loading || !this._settings) {
-      return html`<div class="settings-loading">Loading…</div>`;
+      return html`<div class="settings-loading">${t("loading", L)}</div>`;
     }
 
     return html`
@@ -709,7 +793,12 @@ export class MaintenanceSettingsView extends LitElement {
   // --- Section: Panel Access (1.0.44+) ---
 
   private _renderPanelAccess(L: string) {
-    const selected = new Set(this._settings!.admin_panel_user_ids || []);
+    // Each switch sends the whole list: two people switched on in a row
+    // sent [a] and then [b], and the first was lost. The draft shows a
+    // switch at once and the next one starts from it (review 2026-12-06,
+    // M22; `_drafts`).
+    const stored = this._settings!.admin_panel_user_ids || [];
+    const selected = new Set(this._drafted("admin_panel_user_ids", stored));
     const nonAdmins = this._users.filter((u) => !u.is_admin);
     // v2.8.4: the allowlist only takes effect while delegation is on. Default
     // off → content edits stay admin-only; we hide the user list so selecting
@@ -717,9 +806,11 @@ export class MaintenanceSettingsView extends LitElement {
     const writeEnabled = this._settings!.operator_write_enabled ?? false;
 
     const toggle = (uid: string, on: boolean): void => {
-      const next = new Set(selected);
-      if (on) next.add(uid); else next.delete(uid);
-      this._updateSetting("admin_panel_user_ids", [...next]);
+      this._writeDrafted("admin_panel_user_ids", stored, (current) => {
+        const next = new Set(current);
+        if (on) next.add(uid); else next.delete(uid);
+        return [...next];
+      });
     };
 
     return html`
@@ -745,11 +836,15 @@ export class MaintenanceSettingsView extends LitElement {
    *  whoever is on duty, and the history notes the device. Any account
    *  can be one (a tablet is often its own person in Home Assistant). */
   private _renderSharedDevices(L: string) {
-    const selected = new Set(this._settings!.shared_device_user_ids || []);
+    // Drafted like the panel's list above: each switch sends the whole list (M22).
+    const stored = this._settings!.shared_device_user_ids || [];
+    const selected = new Set(this._drafted("shared_device_user_ids", stored));
     const toggle = (uid: string, on: boolean): void => {
-      const next = new Set(selected);
-      if (on) next.add(uid); else next.delete(uid);
-      this._updateSetting("shared_device_user_ids", [...next]);
+      this._writeDrafted("shared_device_user_ids", stored, (current) => {
+        const next = new Set(current);
+        if (on) next.add(uid); else next.delete(uid);
+        return [...next];
+      });
     };
     return html`
       <div class="settings-section shared-devices">
@@ -832,10 +927,13 @@ export class MaintenanceSettingsView extends LitElement {
   // non-empty — an empty catalog answer would otherwise re-trigger the load
   // from render() forever (Lit update loop; caught by the settings tests).
   private _templatesRequested = false;
+  /** When a templates read that failed may be asked again (0 = none failed). */
+  private _templatesRetryAt = 0;
 
   private async _loadTemplates(): Promise<void> {
-    if (this._templatesRequested) return;
+    if (this._templatesRequested && !(this._templatesRetryAt && Date.now() >= this._templatesRetryAt)) return;
     this._templatesRequested = true;
+    this._templatesRetryAt = 0;
     try {
       const res = await this.hass.connection.sendMessagePromise<{
         templates: Array<{ id: string; name: string; category: string; disabled?: boolean }>;
@@ -848,7 +946,13 @@ export class MaintenanceSettingsView extends LitElement {
       this._allTemplates = res.templates || [];
       this._templateCategories = res.categories || {};
       this._homeProfile = res.profile ?? null;
-    } catch { /* section renders empty; retried on next open */ }
+    } catch {
+      // The sections draw empty, and a later draw of the page asks again.
+      // The flag stayed set, so nothing did until the page was opened anew
+      // (review 2026-12-06, L7a). After a pause, not from the next draw:
+      // every state change in Home Assistant draws this page.
+      this._templatesRetryAt = Date.now() + TEMPLATES_RETRY_MS;
+    }
   }
 
   // --- Section: Home profile (v2.93) ---
@@ -936,7 +1040,8 @@ export class MaintenanceSettingsView extends LitElement {
 
   private _renderTemplateToggles(L: string) {
     this._loadTemplates();
-    const hidden = new Set(this._settings!.disabled_template_ids || []);
+    // Drafted: each switch sends the whole list of hidden templates (M22, `_drafts`).
+    const hidden = new Set(this._drafted("disabled_template_ids", this._settings!.disabled_template_ids || []));
     // v2.27: cluster by category (declaration order = display order) so the
     // growing catalog stays scannable — each group gets a header with its
     // icon, an enabled/total count and a toggle-all checkbox.
@@ -997,10 +1102,14 @@ export class MaintenanceSettingsView extends LitElement {
   }
 
   private _toggleTemplate(id: string, visible: boolean): void {
-    const hidden = new Set(this._settings!.disabled_template_ids || []);
-    if (visible) hidden.delete(id);
-    else hidden.add(id);
-    this._updateSetting("disabled_template_ids", [...hidden]);
+    // From the draft: two templates switched off in a row sent [a] and then
+    // [b], and the first came back (review 2026-12-06, M22).
+    this._writeDrafted("disabled_template_ids", this._settings!.disabled_template_ids || [], (current) => {
+      const hidden = new Set(current);
+      if (visible) hidden.delete(id);
+      else hidden.add(id);
+      return [...hidden];
+    });
   }
 
   /** Expand/collapse one gallery group (collapsed by default). */
@@ -1013,16 +1122,20 @@ export class MaintenanceSettingsView extends LitElement {
 
   /** Toggle-all for one category group in the template gallery. */
   private _toggleTemplateGroup(ids: string[], visible: boolean): void {
-    const hidden = new Set(this._settings!.disabled_template_ids || []);
-    for (const id of ids) {
-      if (visible) hidden.delete(id);
-      else hidden.add(id);
-    }
-    this._updateSetting("disabled_template_ids", [...hidden]);
+    // From the draft, as one template's switch above (M22).
+    this._writeDrafted("disabled_template_ids", this._settings!.disabled_template_ids || [], (current) => {
+      const hidden = new Set(current);
+      for (const id of ids) {
+        if (visible) hidden.delete(id);
+        else hidden.add(id);
+      }
+      return [...hidden];
+    });
   }
 
   private _renderObjectsColumns(L: string) {
-    const selected = sanitizeColumns(this._settings!.objects_table_columns);
+    // Drafted: each box sends the whole list of columns (M22, `_drafts`).
+    const selected = sanitizeColumns(this._drafted("objects_table_columns", this._settings!.objects_table_columns));
     return html`
       <div class="settings-section" data-section="objects_table_columns">
         <h3>${t("objects_table_columns_label", L)}</h3>
@@ -1035,14 +1148,17 @@ export class MaintenanceSettingsView extends LitElement {
   }
 
   private _toggleColumn(key: string, on: boolean): void {
-    const current = new Set(sanitizeColumns(this._settings!.objects_table_columns));
-    if (on) current.add(key);
-    else current.delete(key);
-    // Persist in canonical order; required columns are always kept.
-    const next = OBJECT_COLUMNS
-      .filter((c) => c.required || current.has(c.key))
-      .map((c) => c.key);
-    this._updateSetting("objects_table_columns", next);
+    // From the draft: two boxes ticked in a row each sent the list of the
+    // last render, and the first tick was lost (review 2026-12-06, M22).
+    this._writeDrafted("objects_table_columns", this._settings!.objects_table_columns, (columns) => {
+      const current = new Set(sanitizeColumns(columns));
+      if (on) current.add(key);
+      else current.delete(key);
+      // Persist in canonical order; required columns are always kept.
+      return OBJECT_COLUMNS
+        .filter((c) => c.required || current.has(c.key))
+        .map((c) => c.key);
+    });
   }
 
   // --- Section: General ---
@@ -1208,16 +1324,21 @@ export class MaintenanceSettingsView extends LitElement {
 
   /** #273: each person's own to-do list. Their tasks appear on it too, and
    *  a tick there completes the task as them. */
-  private _renderPersonLists(L: string, picked: Readonly<Record<string, string>>) {
+  private _renderPersonLists(L: string, stored: Readonly<Record<string, string>>) {
     const people = this._users;
     if (!people.length) return nothing;
+    // A row's pick shows before the server answers, and the next row's pick
+    // starts from it: each pick sends the whole map (F10-7, `_drafts`).
+    const picked = this._drafted("todo_person_lists", stored);
     const lists = this._todoEntities("").filter((id) => !isOwnTodoList(this.hass, id));
     for (const id of Object.values(picked)) if (!lists.includes(id)) lists.unshift(id);
     const set = (userId: string, entity: string): void => {
-      const next: Record<string, string> = { ...picked };
-      if (entity) next[userId] = entity;
-      else delete next[userId];
-      void this._updateSetting("todo_person_lists", next);
+      this._writeDrafted("todo_person_lists", stored, (current) => {
+        const next: Record<string, string> = { ...current };
+        if (entity) next[userId] = entity;
+        else delete next[userId];
+        return next;
+      });
     };
     return html`
         <div class="setting-row todo-person-lists">
@@ -1240,12 +1361,16 @@ export class MaintenanceSettingsView extends LitElement {
   /** #231: the to-do lists every task without its own goes onto while due —
    *  one checkbox per list (not our own Maintenance list, which takes no
    *  rows), at most as many as a task may name. */
-  private _renderMirrorTodoDefault(L: string, picked: string[]) {
+  private _renderMirrorTodoDefault(L: string, stored: string[]) {
+    // A box shows its tick before the server answers, and the next box
+    // starts from it: each tick sends the whole list, and two lists ticked
+    // in a row sent [a] and then [b] (review 2026-12-06, M22; `_drafts`).
+    const picked = this._drafted("mirror_todo_default_entities", stored);
     const lists = this._todoEntities("").filter((id) => !isOwnTodoList(this.hass, id));
     for (const id of [...picked].reverse()) if (!lists.includes(id)) lists.unshift(id);
     const full = picked.length >= MAX_MIRROR_TODO_LISTS;
     const toggle = (id: string, on: boolean): void => {
-      void this._updateSetting("mirror_todo_default_entities", on ? [...picked, id] : picked.filter((x) => x !== id));
+      this._writeDrafted("mirror_todo_default_entities", stored, (current) => (on ? [...current, id] : current.filter((x) => x !== id)));
     };
     return html`
         <div class="setting-row mirror-todo-default">
@@ -1281,12 +1406,14 @@ export class MaintenanceSettingsView extends LitElement {
    *  night into Saturday ends at the weekend's end. */
   private _renderWeekendQuietHours(n: SettingsResponse["notifications"], L: string) {
     const on = !!n.quiet_hours_weekend_enabled;
-    const days = n.quiet_hours_weekend_days ?? [5, 6];
+    const stored = n.quiet_hours_weekend_days ?? [5, 6];
+    // The chips show a tap before the server answers (F10-7, `_drafts`).
+    const days = this._drafted("quiet_hours_weekend_days", stored);
     return html`
       ${checkField({ cls: "setting-row sub-row quiet-weekend-toggle", checked: on, onChange: (e: Event) => this._updateSetting("quiet_hours_weekend_enabled", (e.target as HTMLInputElement).checked), boxAfter: true }, html`<span class="setting-desc">${t("settings_quiet_weekend", L)}</span>`)}
       ${on ? html`
         <div class="setting-row sub-row quiet-weekend-row quiet-weekend">
-          ${weekdayChips({ lang: L, selected: days, label: t("settings_quiet_weekend_days", L), cls: "quiet-weekend-days", onToggle: (day) => void this._updateSetting("quiet_hours_weekend_days", toggleWeekday(days, day)) })}
+          ${weekdayChips({ lang: L, selected: days, label: t("settings_quiet_weekend_days", L), cls: "quiet-weekend-days", onToggle: (day) => this._writeDrafted("quiet_hours_weekend_days", stored, (current) => toggleWeekday(current, day)) })}
         </div>
         <div class="setting-row sub-row quiet-weekend-row">
           <span class="setting-desc">${t("settings_quiet_start", L)}</span>
@@ -1494,12 +1621,12 @@ export class MaintenanceSettingsView extends LitElement {
         <h3>${t("settings_budget", L)}</h3>
         <label class="setting-row">
           <span class="setting-label">${t("settings_budget_monthly", L)}</span>
-          <input type="number" min="0" step="0.01" .value=${String(b.monthly)}
+          <input type="number" min="0" step="0.01" .value=${typed(String(b.monthly))}
             @change=${(e: Event) => this._updateSetting("budget_monthly", parseFloat((e.target as HTMLInputElement).value) || 0)} />
         </label>
         <label class="setting-row">
           <span class="setting-label">${t("settings_budget_yearly", L)}</span>
-          <input type="number" min="0" step="0.01" .value=${String(b.yearly)}
+          <input type="number" min="0" step="0.01" .value=${typed(String(b.yearly))}
             @change=${(e: Event) => this._updateSetting("budget_yearly", parseFloat((e.target as HTMLInputElement).value) || 0)} />
         </label>
         ${checkField({ cls: "setting-row", checked: b.alerts_enabled, onChange: (e: Event) => this._updateSetting("budget_alerts_enabled", (e.target as HTMLInputElement).checked), boxAfter: true }, html`<span class="setting-label">${t("settings_budget_alerts", L)}</span>`)}
@@ -1581,7 +1708,7 @@ export class MaintenanceSettingsView extends LitElement {
           </div>
           <label class="vac-field">
             <span class="filter-label">${t("vacation_buffer", L)}</span>
-            <input type="number" min=${VACATION_BUFFER_DAYS_RANGE[0]} max=${VACATION_BUFFER_DAYS_RANGE[1]} .value=${String(this._vacBuffer)}
+            <input type="number" min=${VACATION_BUFFER_DAYS_RANGE[0]} max=${VACATION_BUFFER_DAYS_RANGE[1]} .value=${typed(String(this._vacBuffer))}
               @change=${(e: Event) => this._setVacationBuffer(e)} />
           </label>
         </div>
@@ -1644,10 +1771,29 @@ export class MaintenanceSettingsView extends LitElement {
     `);
   }
 
+  /** What falls due before the departure is a group of its own, first: it
+   *  is to be done before leaving. Without such a task the list stands
+   *  alone, as it always did. */
   private _renderVacationPreview(L: string) {
+    const before = this._vacPreview.filter((row) => row.before_departure === true);
+    if (!before.length) return this._renderVacationPreviewRows(this._vacPreview, L);
+    const during = this._vacPreview.filter((row) => row.before_departure !== true);
+    return html`
+      <div class="vac-preview-group" data-group="before">${t("vacation_preview_before", L)}</div>
+      ${this._renderVacationPreviewRows(before, L)}
+      ${during.length
+        ? html`
+            <div class="vac-preview-group" data-group="during">${t("vacation_preview_during", L)}</div>
+            ${this._renderVacationPreviewRows(during, L)}
+          `
+        : nothing}
+    `;
+  }
+
+  private _renderVacationPreviewRows(rows: VacationPreviewRow[], L: string) {
     return html`
       <div class="vac-preview-list">
-        ${this._vacPreview.map((row) => {
+        ${rows.map((row) => {
           const eventLabel = row.events.map((e) => {
             const statusKey = `vacation_event_${e.status}`;
             return `${e.date} (${t(statusKey, L)})`;
@@ -1761,6 +1907,12 @@ export class MaintenanceSettingsView extends LitElement {
   }
 
   private _setVacationDate(which: "start" | "end", value: string): void {
+    // Kept at once, like the switch: the field has written the date into
+    // itself, and a refused one (an end before the start) goes back to the
+    // stored date only when the state changes back from it. Unchanged, the
+    // field went on showing the refused date (review 2026-12-06, M24).
+    if (which === "start") this._vacStart = value;
+    else this._vacEnd = value;
     const patch: Record<string, unknown> = {};
     patch[which] = value || null;
     this._saveVacation(patch);
@@ -1924,7 +2076,7 @@ export class MaintenanceSettingsView extends LitElement {
                   ${overLimit ? html` — ${t("qr_print_over_limit", L)}` : nothing}
                 </div>
                 <button
-                  ?disabled=${this._qrBatchLoading || overLimit || actionCount === 0}
+                  ?disabled=${this._qrBatchLoading || overLimit || actionCount === 0 || estimatedQrs === 0}
                   @click=${this._generateBatch}>
                   ${this._qrBatchLoading ? t("qr_print_generating", L) : t("qr_print_generate", L)}
                 </button>
@@ -2171,6 +2323,18 @@ export class MaintenanceSettingsView extends LitElement {
                 group.names.join(", ") + (group.more ? `, … (+${group.more})` : ""),
               )}
             </div>`)}
+          ${this._importWarnings.length
+            ? html`<div class="import-notice import-warnings">
+                ${t("settings_import_warnings", L)}
+                <ul>
+                  ${this._importWarnings.slice(0, IMPORT_WARNINGS_SHOWN).map((group) => group.warnings.map((warning) => html`
+                    <li><strong>${group.name}</strong>: ${warning}</li>`))}
+                  ${this._importWarnings.length > IMPORT_WARNINGS_SHOWN
+                    ? html`<li>… (+${this._importWarnings.length - IMPORT_WARNINGS_SHOWN})</li>`
+                    : nothing}
+                </ul>
+              </div>`
+            : nothing}
           ${this._importUnmatched.length
             ? html`<div class="import-notice import-unmatched">
                 ${t("settings_import_unmatched_users", L).replace("{names}", this._importUnmatched.join(", "))}
@@ -2280,7 +2444,8 @@ export class MaintenanceSettingsView extends LitElement {
     const isCsv = isCsvExport(content);
     this._importUnmatched = [];
     this._importSkipped = [];
-    const result = await this._ws<{ created: number; unmatched_users?: string[]; errors?: unknown }>(
+    this._importWarnings = [];
+    const result = await this._ws<{ created: number; unmatched_users?: string[]; errors?: unknown; imported?: unknown; settings_applied?: unknown }>(
       isCsv
         ? { type: "maintenance_supporter/csv/import", csv_content: content }
         : { type: "maintenance_supporter/json/import", json_content: content },
@@ -2294,10 +2459,17 @@ export class MaintenanceSettingsView extends LitElement {
     // already. With something left out the text stays, to be corrected and
     // sent again (what did arrive is left out the next time, by its name).
     const skipped = importSkipped(result.errors);
-    if (count > 0 || !skipped.length) {
-      this._showToast(t("settings_import_success", this._lang).replace("{count}", String(count)));
+    // A file of settings alone imports no object: "0 objects imported
+    // successfully" said nothing of what it did (D10-2).
+    const settingsOnly = count === 0 && Array.isArray(result.settings_applied) && result.settings_applied.length > 0;
+    if (settingsOnly) {
+      this._showToast(t("settings_import_settings_applied", this._lang));
+    } else if (count > 0 || !skipped.length) {
+      // "1 objects imported" read wrong in every language with a plural.
+      this._showToast(t(count === 1 ? "settings_import_success_one" : "settings_import_success", this._lang).replace("{count}", String(count)));
     }
     this._importSkipped = skipped;
+    this._importWarnings = importWarnings(result.imported);
     this._importUnmatched = Array.isArray(result.unmatched_users) ? result.unmatched_users : [];
     if (!skipped.length) this._importCsv = "";
     this.dispatchEvent(new CustomEvent("settings-changed"));
@@ -2371,6 +2543,10 @@ export class MaintenanceSettingsView extends LitElement {
   // --- Styles ---
 
   static styles = [personStyles, weekdayChipStyles, css`
+    .import-warnings ul {
+      margin: 4px 0 0;
+      padding-inline-start: 20px;
+    }
     .import-notice {
       margin-top: 8px; padding: 8px 12px; border-radius: 8px;
       background: rgba(255, 152, 0, 0.1);
@@ -2400,6 +2576,12 @@ export class MaintenanceSettingsView extends LitElement {
       text-align: center;
       padding: 32px;
       color: var(--secondary-text-color);
+    }
+    /* The first read failed: the reason's line and the button to ask again. */
+    .settings-load-failed { text-align: center; }
+    .settings-load-error {
+      margin: 0 0 12px;
+      color: var(--error-color, #f44336);
     }
 
     .settings-section {
@@ -2772,6 +2954,12 @@ export class MaintenanceSettingsView extends LitElement {
       color: var(--secondary-text-color);
       font-size: 13px;
     }
+    .vac-preview-group {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--secondary-text-color);
+      margin: 12px 0 6px;
+    }
     .vac-preview-list {
       display: flex;
       flex-direction: column;
@@ -2809,6 +2997,14 @@ export class MaintenanceSettingsView extends LitElement {
     .vac-preview-actions button {
       font-size: 12px;
       padding: 4px 10px;
+    }
+    /* On a phone the buttons took the row's width and left the name a
+       column of a few letters: the name gets its own line. */
+    @media (max-width: 640px) {
+      .vac-preview-row {
+        flex-direction: column;
+        gap: 8px;
+      }
     }
     .vac-notify-on { background: var(--success-color, #4caf50) !important; color: #fff; }
     .vac-end-now {

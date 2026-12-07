@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "Den valgte entitet er ikke tilgængelig lige nu. Prøv igen, når den melder en tilstand.",
       "task_limit": "Et objekt kan højst have {max} opgaver.",
-      "archived_no_new_tasks": "Et arkiveret objekt kan ikke få nye opgaver — gendan det først."
+      "archived_no_new_tasks": "Et arkiveret objekt kan ikke få nye opgaver — gendan det først.",
+      "task_gone": "Opgaven er blevet slettet i mellemtiden. Intet blev gemt."
     }
   },
   "entity": {

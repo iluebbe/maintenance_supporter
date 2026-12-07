@@ -22,6 +22,7 @@ import { DOC_FILTER_MIN, filterDocuments } from "../helpers/document-filter";
 import type { HomeAssistant } from "../types";
 import { onActivationKey } from "../helpers/keyboard";
 import { menuIsHa, renderHaMenu } from "../helpers/menu";
+import { typed } from "../helpers/typed-value";
 
 interface Doc {
   id: string;
@@ -70,15 +71,35 @@ export class MaintenanceTaskDocuments extends LitElement {
     return this.partId ? "part_ids" : "task_ids";
   }
 
+  /** Shown for another task (or part) than the one the list was read for. */
+  private _movedOn(): boolean {
+    return !!this.hass && !!this.entryId && !!this._refId && this._loadedKey !== `${this.entryId}|${this._refId}`;
+  }
+
+  willUpdate(changed: Map<string, unknown>): void {
+    super.willUpdate(changed);
+    // The element is reused from task to task. Until the new list is in,
+    // the documents of the task shown before stayed on offer: attaching one
+    // wrote this task's id into a document of the other object. Its pick,
+    // its filter and its error line stay behind as well. Before the draw,
+    // so that not one frame shows them under the new task (review
+    // 2026-12-06, H18); `updated` then reads the new list.
+    if (!this._movedOn()) return;
+    this._docs = [];
+    this._loaded = false;
+    this._attachId = "";
+    this._filter = "";
+    this._error = "";
+  }
+
   updated(changed: Map<string, unknown>): void {
     super.updated(changed);
     if (this.hass && !this._localeReady) {
       this._localeReady = true;
       void ensureLocale(this._lang).then(() => this.requestUpdate());
     }
-    const key = `${this.entryId}|${this._refId}`;
-    if (this.hass && this.entryId && this._refId && this._loadedKey !== key) {
-      this._loadedKey = key;
+    if (this._movedOn()) {
+      this._loadedKey = `${this.entryId}|${this._refId}`;
       void this._load();
     }
   }
@@ -101,7 +122,11 @@ export class MaintenanceTaskDocuments extends LitElement {
     if (seq !== this._loadSeq) return;
     if (failure) this._error = failure;
     this._loaded = true;
-    if (r === undefined) return;
+    if (r === undefined) {
+      // A list that could not be read offers nothing (H18).
+      this._docs = [];
+      return;
+    }
     this._docs = r?.documents || [];
     this._error = "";
   }
@@ -186,8 +211,19 @@ export class MaintenanceTaskDocuments extends LitElement {
 
   render() {
     // Hide entirely for objects with no documents — no clutter on every task.
-    if (!this._loaded || this._docs.length === 0) return nothing;
+    if (!this._loaded) return nothing;
     const L = this._lang;
+    if (this._docs.length === 0) {
+      // A list that could not be read says so: its error was set and never
+      // shown, the section was simply missing (review 2026-12-06, H18,
+      // follow-up F2).
+      return this._error
+        ? html`<div class="task-docs">
+            <h3><ha-icon icon="mdi:paperclip"></ha-icon> ${t("documents", L)}</h3>
+            <div class="tdoc-error">${this._error}</div>
+          </div>`
+        : nothing;
+    }
     const linked = this._linked();
     const available = this._available();
     return html`
@@ -273,7 +309,7 @@ export class MaintenanceTaskDocuments extends LitElement {
               aria-label=${t("doc_page", L)}
               title=${t("doc_page", L)}
               placeholder=${t("doc_page", L)}
-              .value=${page ? String(page) : ""}
+              .value=${typed(page ? String(page) : "")}
               ?disabled=${this._busy}
               @change=${(e: Event) => {
                 const v = parseInt((e.target as HTMLInputElement).value, 10);

@@ -45,7 +45,7 @@ from ..models.shapes import HistoryEntry
 from .aggregate import store_of
 from .completion_photos import history_photo_ids
 from .document_text import text_sidecar_path
-from .url_safety import is_safe_link
+from .url_safety import is_safe_link, stored_link
 
 if TYPE_CHECKING:
     from .document_text import DocumentTextIndex
@@ -240,6 +240,10 @@ def counts_toward_cap(doc: dict[str, Any]) -> bool:
     return not (is_photo and doc.get("task_ids"))
 
 
+class _ObjectFull(Exception):
+    """An imported document that found no room on its object; carries its title."""
+
+
 class DocumentStore:
     """Global store for maintenance-object documents (metadata + blob registry).
 
@@ -387,6 +391,7 @@ class DocumentStore:
         tags: list[str] | None = None,
         description: str | None = None,
         completion_photo: bool = False,
+        waiting_photo_cap: int | None = None,
     ) -> dict[str, Any]:
         """Store an uploaded file (content-addressed + deduped) for an object.
 
@@ -405,7 +410,19 @@ class DocumentStore:
         history entry points at it, the retention sweep and
         ``documents/discard_upload`` may remove it (see
         ``completion_requirements.is_unattached_photo``).
+
+        ``waiting_photo_cap``: refuse the file, with
+        ``ValueError("too_many_waiting_photos")``, when the object already
+        has that many photos waiting for a completion (the cap on what
+        somebody who may not write can leave behind).
         """
+        # The type a client names is stored and served back as the
+        # Content-Type: only a plain type/subtype, as the archive import
+        # takes it (review 2026-12-06, H10). Parameters are left off
+        # ("text/plain; charset=utf-8" stays a text file).
+        mime = mime.split(";", 1)[0].strip()
+        if not _MIME_RE.fullmatch(mime):
+            mime = "application/octet-stream"
         if isinstance(content, bytes):
             if len(content) > MAX_DOC_BYTES:
                 raise ValueError("file_too_large")
@@ -415,6 +432,21 @@ class DocumentStore:
             # Checked under the lock: two uploads racing past a check made
             # before it both got in at the 99th document (F13).
             self._check_object_cap(object_id)
+            if waiting_photo_cap is not None:
+                # Under the lock too: the upload view counts before it calls,
+                # and the photo is on record only after the copy, so uploads
+                # sent together all passed at one below the cap (review
+                # 2026-12-06, H10).
+                from .completion_requirements import is_unattached_photo, photo_references
+
+                references = photo_references(self.hass, strict=False) or set()
+                waiting = sum(
+                    1
+                    for doc_id, known in self.documents.items()
+                    if known.get("object_id") == object_id and is_unattached_photo(known, doc_id, references)
+                )
+                if waiting >= waiting_photo_cap:
+                    raise ValueError("too_many_waiting_photos")
             digest, wrote_new, size = await self.hass.async_add_executor_job(self._store_stream_sync, content, MAX_DOC_BYTES)
 
             # Register / adopt the blob and bump its refcount — in the same
@@ -548,6 +580,9 @@ class DocumentStore:
         task_id_map: dict[str, str] | None = None,
         part_id_map: dict[str, str] | None = None,
         id_map: dict[str, str] | None = None,
+        *,
+        capped: bool = False,
+        left_out: list[str] | None = None,
     ) -> int:
         """Recreate document metadata for an imported object (P6).
 
@@ -561,6 +596,14 @@ class DocumentStore:
         for every doc whose export carried an ``id`` — the importer uses it
         to re-point completion photos and part ``doc_id`` links. Returns the
         number created.
+
+        ``capped``: the object takes as many documents as through an upload
+        or a new link (``MAX_DOCS_PER_OBJECT``, completion photos aside). For
+        a file from outside: it could fill the one store that every object
+        shares without a bound (review 2026-12-06, L5b). ``left_out`` (if
+        given) gets the title of each document that found no room. Not for
+        Replace object, which carries what one object already holds: the
+        completion photos lose their task there and would count.
         """
 
         def _remember(meta: dict[str, Any], new_id: str) -> None:
@@ -587,6 +630,7 @@ class DocumentStore:
             return {task_id_map[t]: int(p) for t, p in pages.items() if t in task_id_map and isinstance(p, int) and not isinstance(p, bool) and p >= 1}
 
         created = 0
+        counted = sum(1 for d in self.documents.values() if d.get("object_id") == object_id and counts_toward_cap(d))
         for meta in docs:
             if not isinstance(meta, dict):
                 continue
@@ -595,9 +639,19 @@ class DocumentStore:
             # JSON importer calls this outside its per-object try
             # (bug audit 2026-09-12).
             try:
-                created += self._import_one_document(meta, object_id, _remember, _remap, _remap_parts, _remap_pages)
+                new_id = self._import_one_document(
+                    meta, object_id, _remember, _remap, _remap_parts, _remap_pages, full=capped and counted >= MAX_DOCS_PER_OBJECT
+                )
+            except _ObjectFull as full:
+                if left_out is not None:
+                    left_out.append(str(full))
+                continue
             except (TypeError, ValueError, AttributeError):
                 _LOGGER.warning("Skipping malformed document record %r during import", meta.get("id"))
+                continue
+            if new_id is not None:
+                created += 1
+                counted += counts_toward_cap(self.documents[new_id])
         if created:
             await self._async_save()
         return created
@@ -610,9 +664,16 @@ class DocumentStore:
         remap: Callable[[dict[str, Any]], list[str]],
         remap_parts: Callable[[dict[str, Any]], list[str]],
         remap_pages: Callable[[dict[str, Any]], dict[str, int]],
-    ) -> int:
-        """Recreate ONE exported document record; returns 1 if created, else 0."""
-        tags = [x for x in (meta.get("tags") or []) if isinstance(x, str)]
+        *,
+        full: bool = False,
+    ) -> str | None:
+        """Recreate ONE exported document record; returns its new id, or None
+        when the record is none. ``full``: the object has no room for another
+        document that counts toward its cap; such a record raises
+        :class:`_ObjectFull` and leaves nothing behind."""
+        # As many tags, and as long, as the upload and the edit take (review
+        # 2026-12-06, L5b).
+        tags = [x[:MAX_TAG_LEN] for x in (meta.get("tags") or []) if isinstance(x, str)][:MAX_TAGS]
         # Text where text belongs: a number as title or file name broke the
         # panel's list, and a list as MIME type the file view (a 500) — the
         # record was stored as it came (bug audit 2026-10-16, F8).
@@ -626,10 +687,9 @@ class DocumentStore:
             # crafted export still can't smuggle a javascript:/data: URL that
             # the frontend would later open.
             if not isinstance(url, str) or not is_safe_link(url):
-                return 0
-            new_id = uuid4().hex
-            remember(meta, new_id)
-            self.documents[new_id] = {
+                return None
+            url = stored_link(url)
+            record: dict[str, Any] = {
                 "object_id": object_id,
                 "kind": KIND_WEBLINK,
                 "url": url,
@@ -641,22 +701,20 @@ class DocumentStore:
                 **({"task_pages": pages} if pages else {}),
                 "added_at": imported_added_at(meta),
             }
-            return 1
+            if full and counts_toward_cap(record):
+                raise _ObjectFull(record["title"])
+            new_id = uuid4().hex
+            remember(meta, new_id)
+            self.documents[new_id] = record
+            return new_id
         if meta.get("kind") == KIND_FILE:
             digest = meta.get("hash")
             if not isinstance(digest, str) or len(digest) != 64 or not all(c in "0123456789abcdef" for c in digest):
-                return 0
+                return None
             size = _safe_size(meta.get("size"))
             raw_mime = meta.get("mime")
             mime = raw_mime if isinstance(raw_mime, str) and _MIME_RE.fullmatch(raw_mime) else "application/octet-stream"
-            blob = self.blobs.get(digest)
-            if blob is None:
-                blob = {"size": size, "mime": mime, "refcount": 0}
-                self.blobs[digest] = blob
-            blob["refcount"] += 1
-            new_id = uuid4().hex
-            remember(meta, new_id)
-            self.documents[new_id] = {
+            record = {
                 "object_id": object_id,
                 "kind": KIND_FILE,
                 "hash": digest,
@@ -671,8 +729,19 @@ class DocumentStore:
                 **({"task_pages": pages} if pages else {}),
                 "added_at": imported_added_at(meta),
             }
-            return 1
-        return 0
+            # Before the file is counted as used once more.
+            if full and counts_toward_cap(record):
+                raise _ObjectFull(record["title"])
+            blob = self.blobs.get(digest)
+            if blob is None:
+                blob = {"size": size, "mime": mime, "refcount": 0}
+                self.blobs[digest] = blob
+            blob["refcount"] += 1
+            new_id = uuid4().hex
+            remember(meta, new_id)
+            self.documents[new_id] = record
+            return new_id
+        return None
 
     # ------------------------------------------------------------------
     # Update

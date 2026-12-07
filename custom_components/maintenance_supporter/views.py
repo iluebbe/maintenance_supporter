@@ -34,6 +34,7 @@ from .helpers.completion_requirements import MAX_UNATTACHED_PHOTOS_PER_OBJECT, u
 from .helpers.doc_archive import MAX_ARCHIVE_BYTES, ArchiveTooLarge, async_build_documents_archive_file, import_documents_archive
 from .helpers.documents import KIND_FILE, MAX_TAG_LEN, MAX_TAGS
 from .helpers.permissions import user_can_write
+from .helpers.upload_form import UploadForm, UploadRefused, async_read_upload_form
 
 UPLOAD_URL = "/api/maintenance_supporter/document/upload"
 SERVE_URL = "/api/maintenance_supporter/document/{doc_id}"
@@ -43,6 +44,10 @@ DOCS_ARCHIVE_URL = "/api/maintenance_supporter/documents/archive"
 
 # The documents archive is streamed out in pieces of this size.
 _ARCHIVE_CHUNK_BYTES = 1024 * 1024
+
+# An upload is spooled a little past what may be kept: the store (a document)
+# and the restore (an archive) judge the size and say so in their own words.
+_SPOOL_MARGIN_BYTES = 1024 * 1024
 
 # Survives the hass.data[DOMAIN] pop on last-entry unload (see registrar).
 _VIEWS_REGISTERED_KEY = f"{DOMAIN}_views_registered"
@@ -62,7 +67,9 @@ def _content_disposition(filename: str, *, inline: bool = True) -> str:
     ``filename*`` form together handle non-ASCII names without letting quotes or
     control chars break the header.
     """
-    ascii_name = "".join(c for c in filename if c.isascii() and c not in '"\\\r\n').strip() or "document"
+    # Printable ones only: a tab or an escape character has no place in a
+    # header either (review 2026-12-06, M21).
+    ascii_name = "".join(c for c in filename if c.isascii() and c.isprintable() and c not in '"\\').strip() or "document"
     kind = "inline" if inline else "attachment"
     return f"{kind}; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(filename)}"
 
@@ -102,19 +109,39 @@ class DocumentUploadView(HomeAssistantView):
             return self.json_message("Not authorized", HTTPStatus.FORBIDDEN)
         may_write = user_can_write(self.hass, user)
 
-        # aiohttp caps request bodies at 1 MiB by default; allow the full
-        # per-file limit plus a margin for multipart framing.
-        request._client_max_size = docmod.MAX_DOC_BYTES + 1024 * 1024
+        def _a_photo_at_most(form: UploadForm, content_type: str) -> None:
+            """Asked before the file is read. Whoever may not write may send
+            a completion photo and nothing else: an image, tagged ``photo``
+            and nothing else. The tag has to come before the file (the panel
+            sends it so): with the file first, all of it was spooled before
+            the form said what it was (review 2026-12-06, follow-up B7)."""
+            if not may_write and not (content_type.startswith("image/") and form.getall("tags") == ["photo"]):
+                raise UploadRefused(HTTPStatus.FORBIDDEN, "Not authorized")
 
-        data = await request.post()
-        entry_id = data.get("entry_id")
-        file_field = data.get("file")
-        if not isinstance(entry_id, str) or not isinstance(file_field, web.FileField):
+        # The form is read piece by piece: a text field is small or refused,
+        # and the file is spooled only for a sender who may send one.
+        # request.post() read all of it first, a text field held in memory up
+        # to the size of a file, for any signed-in user (review 2026-12-06,
+        # H10).
+        try:
+            form = await async_read_upload_form(
+                self.hass, request, max_file_bytes=docmod.MAX_DOC_BYTES + _SPOOL_MARGIN_BYTES, before_file=_a_photo_at_most
+            )
+        except UploadRefused as err:
+            return self.json_message(err.message, err.status)
+        try:
+            return await self._put_on_record(form, may_write)
+        finally:
+            await form.async_close(self.hass)
+
+    async def _put_on_record(self, form: UploadForm, may_write: bool) -> web.Response:
+        """Store the upload that was read (the caller closes its file)."""
+        entry_id = form.get("entry_id")
+        if entry_id is None or form.file is None:
             return self.json_message("entry_id and file are required", HTTPStatus.BAD_REQUEST)
-        if not may_write and not (
-            [t for t in data.getall("tags", []) if isinstance(t, str)] == ["photo"]
-            and (file_field.content_type or "").startswith("image/")
-        ):
+        tags_sent = form.getall("tags")
+        # Once more with the whole form: a tag may follow the file.
+        if not may_write and not (tags_sent == ["photo"] and form.content_type.startswith("image/")):
             return self.json_message("Not authorized", HTTPStatus.FORBIDDEN)
 
         entry = self.hass.config_entries.async_get_entry(entry_id)
@@ -139,42 +166,48 @@ class DocumentUploadView(HomeAssistantView):
         # tag = MAX_TAG_LEN): the filename is echoed back in every
         # Content-Disposition header and the title/tags land in the global
         # store verbatim (bug audit 2026-09-12).
-        filename = (file_field.filename or "document")[:MAX_NAME_LENGTH]
-        mime = file_field.content_type or "application/octet-stream"
+        filename = (form.filename or "document")[:MAX_NAME_LENGTH]
+        mime = form.content_type
 
-        title = data.get("title")
-        if isinstance(title, str):
+        title = form.get("title")
+        if title is not None:
             title = title[:MAX_NAME_LENGTH]
-        tags = [t.strip()[:MAX_TAG_LEN] for t in data.getall("tags", []) if isinstance(t, str) and t.strip()][:MAX_TAGS]
-        description = data.get("description")
-        description = description if isinstance(description, str) else None
+        tags = [t.strip()[:MAX_TAG_LEN] for t in tags_sent if t.strip()][:MAX_TAGS]
+        description = form.get("description")
 
         try:
-            # aiohttp spooled the upload into a temporary file; the store
-            # copies it from there in pieces. Never read() whole: a file can
-            # be 100 MB, on a Pi with 1 GB of memory.
+            # The upload was spooled into a temporary file; the store copies
+            # it from there in pieces. Never read() whole: a file can be
+            # 100 MB, on a Pi with 1 GB of memory.
             doc = await _get_store(self.hass).async_add_file(
                 object_id_for_entry(entry),
-                content=file_field.file,
+                content=form.file,
                 filename=filename,
                 mime=mime,
-                title=title.strip() if isinstance(title, str) and title.strip() else None,
+                title=title.strip() if title is not None and title.strip() else None,
                 tags=tags,
                 description=description,
                 # A non-writer may only upload completion photos; a writer's
                 # complete dialog says so. A photo filed in the Documents
                 # section is neither, so the sweep leaves it alone.
-                completion_photo=not may_write or data.get("purpose") == "completion",
+                completion_photo=not may_write or form.get("purpose") == "completion",
+                # Counted again where the photo is put on record: uploads
+                # sent together all pass the check above (review 2026-12-06,
+                # H10).
+                waiting_photo_cap=None if may_write else MAX_UNATTACHED_PHOTOS_PER_OBJECT,
             )
         except ValueError as err:
+            if str(err) == "too_many_waiting_photos":
+                return self.json_message(
+                    f"At most {MAX_UNATTACHED_PHOTOS_PER_OBJECT} photos per object may wait for a completion",
+                    HTTPStatus.CONFLICT,
+                )
             if str(err) == "too_many_documents":
                 return self.json_message(
                     f"At most {MAX_DOCS_PER_OBJECT} documents per object",
                     HTTPStatus.CONFLICT,
                 )
             return self.json_message("File too large", HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
-        finally:
-            await self.hass.async_add_executor_job(file_field.file.close)
 
         return self.json(doc)
 
@@ -330,6 +363,10 @@ class DocumentsArchiveView(HomeAssistantView):
         """
         if not self._require_admin(request):
             return web.Response(status=HTTPStatus.FORBIDDEN)
+        # A 404 once the integration is gone, as the other document views:
+        # the answer was an archive with nothing in it, which looks like a
+        # backup (review 2026-12-06, L5).
+        _get_store(self.hass)
 
         raw = request.query.get("entry_ids")
         entry_ids = {e for e in raw.split(",") if e} if raw else None
@@ -365,16 +402,20 @@ class DocumentsArchiveView(HomeAssistantView):
         if not self._require_admin(request):
             return self.json_message("Not authorized", HTTPStatus.FORBIDDEN)
 
-        request._client_max_size = MAX_ARCHIVE_BYTES + 1024 * 1024
-        data = await request.post()
-        file_field = data.get("file")
-        if not isinstance(file_field, web.FileField):
-            return self.json_message("file is required", HTTPStatus.BAD_REQUEST)
-        # The spooled upload file itself, read in pieces by the restore (F5).
-        result = await import_documents_archive(self.hass, file_field.file)
-        if "error" in result:
-            return self.json_message(result["error"], HTTPStatus.BAD_REQUEST, message_code=result.get("code"))
-        return self.json(result)
+        try:
+            form = await async_read_upload_form(self.hass, request, max_file_bytes=MAX_ARCHIVE_BYTES + _SPOOL_MARGIN_BYTES)
+        except UploadRefused as err:
+            return self.json_message(err.message, err.status)
+        try:
+            if form.file is None:
+                return self.json_message("file is required", HTTPStatus.BAD_REQUEST)
+            # The spooled upload file itself, read in pieces by the restore (F5).
+            result = await import_documents_archive(self.hass, form.file)
+            if "error" in result:
+                return self.json_message(result["error"], HTTPStatus.BAD_REQUEST, message_code=result.get("code"))
+            return self.json(result)
+        finally:
+            await form.async_close(self.hass)
 
 
 def async_register_document_views(hass: HomeAssistant) -> None:

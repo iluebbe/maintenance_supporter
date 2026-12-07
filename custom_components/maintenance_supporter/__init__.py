@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any
 
@@ -62,10 +63,11 @@ from .frontend import async_register_card
 from .helpers.aggregate import object_id_for_entry
 from .helpers.aggregate import object_name as aggregate_object_name
 from .helpers.area_leftovers import async_check_leftover_areas
+from .helpers.assignees import async_refresh_away_users
 from .helpers.assist_sentences import async_sync as async_sync_assist_sentences
 from .helpers.battery_fleet_setup import retranslate_seeded_texts
 from .helpers.calendar_source import calendar_occurrence_provider
-from .helpers.catalog_heal import heal_catalog_triggers
+from .helpers.catalog_heal import LEAD_TIME_HEAL, heal_catalog_triggers
 from .helpers.complete_when import async_track_complete_when
 from .helpers.dates import local_date_from_iso
 from .helpers.device_link import (
@@ -84,6 +86,7 @@ from .helpers.issues import async_purge_entry_issues, device_link_lost_issue_id
 from .helpers.notification_manager import NotificationManager
 from .helpers.places import PLACES_KEY, PlaceArrivals
 from .helpers.reference_numbers import REFERENCE_NUMBERS_KEY, ReferenceNumbers
+from .helpers.rotation_turns import without_stored_weekday_turns
 from .helpers.sanitize import seed_rotation_assignee
 from .helpers.schedule import normalize_task_storage, set_calendar_occurrence_provider
 from .helpers.task_origin import backfill_origins
@@ -115,6 +118,38 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up the Maintenance Supporter integration."""
     return await _async_setup_shared(hass)
+
+
+# The lock of _async_ensure_shared. A key of its own beside hass.data[DOMAIN]:
+# the last unload pops that dict, and the lock must be the same one for
+# every entry that sets up afterwards.
+_SHARED_SETUP_LOCK_KEY = f"{DOMAIN}_shared_setup_lock"
+
+
+def _shared_lock(hass: HomeAssistant) -> asyncio.Lock:
+    """The lock of the shared runtime's build and take-down. It has a key
+    of its own: the runtime's dict goes with the last entry."""
+    lock: asyncio.Lock = hass.data.setdefault(_SHARED_SETUP_LOCK_KEY, asyncio.Lock())
+    return lock
+
+
+async def _async_ensure_shared(hass: HomeAssistant) -> None:
+    """Build the shared runtime when it is missing, one entry at a time.
+
+    After the last entry went, the next ones to set up find none. Two that
+    set up together both built it (every listener and daily job twice, the
+    first set never unsubscribed), or the second took a manager that was not
+    loaded yet for all of it and went on without the document store (review
+    2026-12-06, K1). The second waits here and then finds everything in
+    place: the listeners' key is the last thing the build sets. The lock is
+    held while building and while the last entry's unload takes the runtime
+    down, and by nothing else: nothing is left behind that could block the
+    next setup.
+    """
+    async with _shared_lock(hass):
+        shared = hass.data.setdefault(DOMAIN, {})
+        if NOTIFICATION_MANAGER_KEY not in shared or EVENT_UNSUBS_KEY not in shared:
+            await _async_setup_shared(hass)
 
 
 async def _async_setup_shared(hass: HomeAssistant) -> bool:
@@ -149,6 +184,9 @@ async def _async_setup_shared(hass: HomeAssistant) -> bool:
     # user's Workday integration when one is configured — public holidays and
     # custom working weekdays instead of the plain Mon-Fri rule (#83 follow-up).
     await async_setup_business_days(hass)
+
+    # The deactivated accounts, which a rotation passes by (R10-7).
+    await async_refresh_away_users(hass)
 
     # Create the notification manager (shared across all entries)
     hass.data[DOMAIN][NOTIFICATION_MANAGER_KEY] = NotificationManager(hass)
@@ -363,8 +401,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MaintenanceSupporterConf
     # document store, event listeners) and HA runs async_setup only once per
     # boot — a reinstall in the same run must rebuild the shared runtime
     # (journey O1: sensor setup crashed on the missing document store).
-    if NOTIFICATION_MANAGER_KEY not in hass.data.setdefault(DOMAIN, {}):
-        await _async_setup_shared(hass)
+    await _async_ensure_shared(hass)
 
     is_global = entry.unique_id == GLOBAL_UNIQUE_ID
     # True once the object's stored device link resolved to a live device this
@@ -488,9 +525,20 @@ async def async_setup_entry(hass: HomeAssistant, entry: MaintenanceSupporterConf
         # Catalog triggers written by a signature that could never fire
         # (gree/daikin hvac_action runtime, 2026-09-25; hOn filters read
         # inverted, 2026-09-27) are repaired once.
-        if (healed_data := heal_catalog_triggers(hass, entry.data)) is not None:
+        # The lead-time heal once per object: it cannot tell the old default
+        # from a lead the user set back to it (D10-6).
+        lead_healed = store.heal_done(LEAD_TIME_HEAL)
+        if (healed_data := heal_catalog_triggers(hass, entry.data, lead_time=not lead_healed)) is not None:
             _LOGGER.info("Repaired catalog trigger(s) of %s (see helpers/catalog_heal.py)", entry.title)
             hass.config_entries.async_update_entry(entry, data=healed_data)
+        if not lead_healed:
+            store.mark_heal_done(LEAD_TIME_HEAL)
+            store.async_delay_save()
+
+        # A rotation by weekday keeps no stored person (bug review
+        # 2026-12-05, R10-1): one left by 2.125 or 2.126 goes.
+        if (healed_tasks := without_stored_weekday_turns(entry.data.get(CONF_TASKS) or {})) is not None:
+            hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_TASKS: healed_tasks})
 
         # 2.95: tasks created before the fingerprint get their origin once,
         # where it is certain (catalog duty by name + entity, template task
@@ -907,25 +955,42 @@ async def async_unload_entry(hass: HomeAssistant, entry: MaintenanceSupporterCon
 
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
-    # Clean up domain data if no entries left
-    remaining = [e for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id != entry.entry_id]
-    if not remaining:
-        nm = hass.data.get(DOMAIN, {}).get(NOTIFICATION_MANAGER_KEY)
-        if nm is not None:
-            await nm.async_unload()
-        # The index's backfill timer / extraction tasks must not outlive the
-        # integration when the LAST entry to go is an object entry (the
-        # global entry may already be gone) - bug audit 2026-09-12.
-        text_index = hass.data.get(DOMAIN, {}).get(DOCUMENT_TEXT_INDEX_KEY)
-        if text_index is not None:
-            text_index.cancel()
-        for unsub in hass.data.get(DOMAIN, {}).get(EVENT_UNSUBS_KEY, []):
-            unsub()
-
-        set_calendar_occurrence_provider(None)
-        hass.data.pop(DOMAIN, None)
+    # Clean up domain data if no entries left. Under the lock the shared
+    # runtime is built under: the saves below wait for the disk, and an
+    # entry set up meanwhile found the runtime still there, went on with it
+    # and lost it when this unload came back and dropped it (review
+    # 2026-12-06, follow-up B8). It waits now and builds a new one.
+    async with _shared_lock(hass):
+        remaining = [e for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id != entry.entry_id]
+        if not remaining:
+            await _async_drop_shared(hass)
 
     return unload_ok
+
+
+async def _async_drop_shared(hass: HomeAssistant) -> None:
+    """Take the shared runtime down: the last entry is going."""
+    nm = hass.data.get(DOMAIN, {}).get(NOTIFICATION_MANAGER_KEY)
+    if nm is not None:
+        await nm.async_unload()
+    # The trace is written now as well: what it noted in its last ten
+    # seconds waited for a delayed save, which came after the removed
+    # object's clean-up and wrote that object's trace back (review
+    # 2026-12-06, H9).
+    task_trace = hass.data.get(DOMAIN, {}).get(TASK_TRACE_KEY)
+    if isinstance(task_trace, TaskTrace):
+        await task_trace.async_save_now()
+    # The index's backfill timer / extraction tasks must not outlive the
+    # integration when the LAST entry to go is an object entry (the
+    # global entry may already be gone) - bug audit 2026-09-12.
+    text_index = hass.data.get(DOMAIN, {}).get(DOCUMENT_TEXT_INDEX_KEY)
+    if text_index is not None:
+        text_index.cancel()
+    for unsub in hass.data.get(DOMAIN, {}).get(EVENT_UNSUBS_KEY, []):
+        unsub()
+
+    set_calendar_occurrence_provider(None)
+    hass.data.pop(DOMAIN, None)
 
 
 async def _async_forget_removed_object_tasks(hass: HomeAssistant, entry: ConfigEntry, store: MaintenanceStore) -> None:
@@ -945,13 +1010,23 @@ async def _async_forget_removed_object_tasks(hass: HomeAssistant, entry: ConfigE
         # Loaded for this one clean-up.
         nm = NotificationManager(hass)
         await nm.async_load()
-    nm.purge_entry(entry.entry_id)
+        nm.purge_entry(entry.entry_id)
+        # Written now, not with the delayed save the purge asks for: this
+        # one-off instance is dropped right here, and a reinstall within
+        # those seconds loaded the old state and then had its own file
+        # overwritten by the late write (review 2026-12-06, H9). The
+        # manager's unload is its save at once; it takes the pending one off.
+        await nm.async_unload()
+    else:
+        nm.purge_entry(entry.entry_id)
     if isinstance(hass.data.get(DOMAIN, {}).get(TASK_TRACE_KEY), TaskTrace):
         forget_trace_entry(hass, entry.entry_id)
     else:
         trace = TaskTrace(hass)
         await trace.async_load()
         trace.forget_entry(entry.entry_id)
+        # At once too (H9).
+        await trace.async_save_now()
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:

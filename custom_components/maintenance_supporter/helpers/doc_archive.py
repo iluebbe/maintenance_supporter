@@ -38,6 +38,7 @@ import re
 import tempfile
 import unicodedata
 import zipfile
+import zlib
 from pathlib import PurePosixPath
 from typing import IO, Any
 
@@ -47,7 +48,8 @@ from ..const import CONF_OBJECT, CONF_PARTS, CONF_TASKS, DOCUMENT_STORE_KEY, DOM
 from ..export import object_entries
 from .aggregate import merged_tasks
 from .completion_photos import history_photo_ids
-from .documents import KIND_WEBLINK, async_rewrite_doc_refs, doc_wire_dict
+from .documents import KIND_WEBLINK, MAX_DOC_BYTES, async_rewrite_doc_refs, doc_wire_dict
+from .url_safety import stored_link
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -180,7 +182,9 @@ def _safe_part(name: Any, fallback: str) -> str:
     """One path segment that every OS unpacks: no separators or reserved
     characters, no trailing dots, bounded length."""
     text = _UNSAFE_CHARS.sub(" ", str(name or ""))
-    text = re.sub(r"\s+", " ", text).strip().strip(".").strip()[:80].strip()
+    # Cut first: a dot at the eightieth place ended the name again (review
+    # 2026-12-06, L5).
+    text = re.sub(r"\s+", " ", text).strip()[:80].strip().strip(".").strip()
     if not text:
         return fallback
     return f"{text}_" if _WINDOWS_RESERVED.match(PurePosixPath(text).stem) else text
@@ -344,7 +348,9 @@ def _write_archive(store: Any, manifest: dict[str, Any], blob_hashes: list[str],
         for obj in manifest.get("objects") or []:
             links = [d for d in obj.get("documents") or [] if d.get("kind") == KIND_WEBLINK]
             if links and obj.get("folder"):
-                text = "".join(f"{d.get('title') or d.get('url')}\n{d.get('url')}\n\n" for d in links)
+                # One line each: a link stored before 2.126.1 may hold a line
+                # break (review 2026-12-06, M1).
+                text = "".join(f"{_one_line(d.get('title') or d.get('url'))}\n{_one_line(d.get('url'))}\n\n" for d in links)
                 zf.writestr(f"{obj['folder']}/{LINKS_NAME}", text)
         for arcname, path in files:
             zf.write(path, arcname=arcname)
@@ -392,12 +398,21 @@ def _blob_on_disk(store: Any, digest: str) -> bool:
         return False
 
 
+def _one_line(value: object) -> str:
+    """A title or an address on one line of ``Links.txt``."""
+    return " ".join(str(value or "").split())
+
+
 def _doc_key(doc: dict[str, Any]) -> tuple[str | None, str | None]:
     """A document's identity for the idempotent re-import: kind + content
     hash (file) or URL (link). Only strings count — a list-valued URL in a
-    crafted manifest was unhashable and crashed the set lookup."""
+    crafted manifest was unhashable and crashed the set lookup. A link counts
+    as it is kept (:func:`stored_link`), or a second restore of a manifest
+    with a line break in an address added the link once more."""
     kind = doc.get("kind")
     ref = doc.get("hash") or doc.get("url")
+    if isinstance(ref, str) and not doc.get("hash"):
+        ref = stored_link(ref)
     return (kind if isinstance(kind, str) else None, ref if isinstance(ref, str) else None)
 
 
@@ -487,7 +502,9 @@ def _restore_files_sync(store: Any, source: IO[bytes]) -> tuple[Any, set[str], i
             # the whole-archive ceiling (checked DURING the copy).
             with zf.open(member) as fh:
                 try:
-                    actual, wrote_new, size = store._store_stream_sync(fh, remaining, accept)
+                    # One file is as large as an upload may be, also in
+                    # an archive made by hand (review 2026-12-06, M2).
+                    actual, wrote_new, size = store._store_stream_sync(fh, min(remaining, MAX_DOC_BYTES), accept)
                 except ValueError as err:
                     raise ValueError("archive_too_large") from err
             total += size
@@ -533,7 +550,9 @@ async def import_documents_archive(hass: HomeAssistant, data: bytes | IO[bytes])
         # 500 (bug audit 2026-10-16, F9).
         try:
             manifest, stored, written = await hass.async_add_executor_job(_restore_files_sync, store, source)
-        except (zipfile.BadZipFile, ValueError, json.JSONDecodeError, KeyError, RuntimeError) as err:
+        # A damaged member fails in the decompressor as often as in the
+        # archive's own checks (review 2026-12-06, M2).
+        except (zipfile.BadZipFile, zlib.error, EOFError, ValueError, json.JSONDecodeError, KeyError, RuntimeError) as err:
             return {"error": f"invalid archive: {err}"}
         if manifest is None:
             # Zipped without it (only the folders): nothing says which

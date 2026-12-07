@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "Die ausgewählte Entität ist gerade nicht verfügbar. Versuche es erneut, sobald sie einen Zustand meldet.",
       "task_limit": "Ein Objekt kann höchstens {max} Aufgaben haben.",
-      "archived_no_new_tasks": "Ein archiviertes Objekt kann keine neuen Aufgaben erhalten — bitte zuerst wiederherstellen."
+      "archived_no_new_tasks": "Ein archiviertes Objekt kann keine neuen Aufgaben erhalten — bitte zuerst wiederherstellen.",
+      "task_gone": "Diese Aufgabe wurde inzwischen gelöscht. Es wurde nichts gespeichert."
     }
   },
   "entity": {

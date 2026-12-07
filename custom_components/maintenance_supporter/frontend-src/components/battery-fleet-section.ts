@@ -18,6 +18,7 @@ import type { HomeAssistant } from "../types";
 import { collapsible } from "../helpers/collapsible";
 import { checkField } from "../helpers/check-field";
 import { commitOnEnter, positiveCount } from "../helpers/keyboard";
+import { typed } from "../helpers/typed-value";
 
 /** helpers/battery_fleet.py ``_row`` plus the cell choices of
  *  ``roster_cell_choices`` (tests/test_typed_shapes.py pins the two, DRY audit
@@ -182,6 +183,13 @@ export class MaintenanceBatteryFleetSection extends LitElement {
       void fetchSettingsOnce(this.hass).then((s) => { this._access = s.access; });
       if (this._ov === null && !this._loading) this._load();
     }
+    // The roster is drawn open: its history loads now. Home Assistant's
+    // ha-expansion-panel (the new look) fires no event for a panel that
+    // starts open, so the sparklines and the "record replacement" chips
+    // stayed away until the list was folded and unfolded by hand. The
+    // classic <details> does fire on mount, and finds the request made
+    // (review 2026-12-06, H14).
+    if (!this._historyRequested && this._ov?.all?.length && this._rosterOpen()) void this._fetchHistory();
   }
 
   private async _load(): Promise<void> {
@@ -235,7 +243,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
         type="number"
         min="1"
         max=${String(c.restoring)}
-        .value=${this._disposeQty}
+        .value=${typed(this._disposeQty)}
         aria-label=${t("part_dispose_how_many", L)}
         title=${t("part_dispose_how_many", L)}
         @input=${(e: Event) => (this._disposeQty = (e.target as HTMLInputElement).value)}
@@ -383,7 +391,13 @@ export class MaintenanceBatteryFleetSection extends LitElement {
 
   private _loadHistory = async (open: boolean): Promise<void> => {
     lsSet(LS_KEYS.batteryRosterOpen, open ? "1" : "0");
-    if (!open || this._historyRequested) return;
+    if (open) await this._fetchHistory();
+  };
+
+  /** One request per visit, whoever asks first: the roster drawn open, its
+   *  toggle, or a type chip unfolding it. */
+  private async _fetchHistory(): Promise<void> {
+    if (this._historyRequested) return;
     this._historyRequested = true;
     try {
       const res = await this.hass.connection.sendMessagePromise<{ series: HistorySeries }>({
@@ -393,7 +407,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
     } catch {
       this._history = null; // sparklines are an enhancement — rows render without them
     }
-  };
+  }
 
   /** Inline-SVG sparkline: 30 d level line, a faint threshold line, and —
    *  where the ~date comes from the discharge trend — a dotted projection

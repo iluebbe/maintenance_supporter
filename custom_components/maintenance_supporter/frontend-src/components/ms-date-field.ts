@@ -37,7 +37,7 @@ import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import type { HomeAssistant } from "../types";
 import { formatDate, t } from "../styles";
-import { parseTypedDate } from "../helpers/date-parse";
+import { parseTypedDate, tidyTypedDate } from "../helpers/date-parse";
 
 export type DateFieldKind = "date" | "time" | "datetime";
 
@@ -114,7 +114,7 @@ export class MsDateField extends LitElement {
   /** Typed text → "YYYY-MM-DD", or null. */
   private _parse(text: string): string | null {
     // month and year as a package has them: 03/2027, 03.2027, 03-2027, 03/27
-    const month = this.monthEnd ? text.trim().match(/^(\d{1,2})[./-](\d{4}|\d{2})$/) : null;
+    const month = this.monthEnd ? tidyTypedDate(text).match(/^(\d{1,2})[./-](\d{4}|\d{2})$/) : null;
     if (month) {
       const m = Number(month[1]);
       const y = month[2].length === 2 ? 2000 + Number(month[2]) : Number(month[2]);

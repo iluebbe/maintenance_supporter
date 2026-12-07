@@ -132,14 +132,15 @@ def test_w1_a_live_fleet_wins_over_an_archived_one(hass: HomeAssistant) -> None:
 
 
 def test_w2_the_csv_import_drops_a_date_it_cannot_read() -> None:
-    """A spreadsheet saves "01.10.2026" back. Stored as it was, the task never
+    """A spreadsheet saves "10/01/2026" back. Stored as it was, the task never
     fell due and the object dialog, which sends the date back on every save,
-    refused every edit of the object."""
+    refused every edit of the object. (The day first with dots reads one way
+    only and is taken since the bug review of 2026-12-05, D10-3.)"""
     from custom_components.maintenance_supporter.helpers.csv_handler import import_objects_csv
 
     csv_content = (
         "object_name,object_installation_date,object_warranty_expiry,task_name,schedule_type,interval_days,last_performed\n"
-        "Boiler,01.10.2026,20301231,Service,time_based,365,01.10.2026\n"
+        "Boiler,10/01/2026,20301231,Service,time_based,365,10/01/2026\n"
         "Boiler,,,Bleed,time_based,30,20261001\n"
     )
     (boiler,) = import_objects_csv(csv_content)
@@ -148,8 +149,8 @@ def test_w2_the_csv_import_drops_a_date_it_cannot_read() -> None:
     service, bleed = boiler["tasks"].values()
     assert "last_performed" not in service and "last_performed" not in str(service.get("schedule"))
     assert bleed["last_performed"] == "2026-10-01"
-    assert "Boiler: installation date '01.10.2026' is not a date — dropped" in boiler["warnings"]
-    assert "Service: last performed date '01.10.2026' is not a date — dropped" in boiler["warnings"]
+    assert "Boiler: installation date '10/01/2026' is not a date — dropped" in boiler["warnings"]
+    assert "Service: last performed date '10/01/2026' is not a date — dropped" in boiler["warnings"]
 
 
 async def test_w2_the_json_import_drops_or_mends_the_dates(hass: HomeAssistant) -> None:

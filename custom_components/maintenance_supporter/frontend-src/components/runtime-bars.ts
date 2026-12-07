@@ -5,10 +5,10 @@
 
 import { LitElement, css, html, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import { formatDate, t } from "../styles";
-import { fmtDateTick, fmtVal, niceTicks, rangeAddsNothing } from "../renderers/chart-utils";
+import { formatDate, formatDayMonthShort, t } from "../styles";
+import { fmtVal, niceTicks, rangeAddsNothing } from "../renderers/chart-utils";
 import { spanText } from "../helpers/span-text";
-import { stampMs } from "../helpers/ha-time";
+import { addDaysIso, stampMs } from "../helpers/ha-time";
 import { firstStamp, withLiveState, type RecordedState } from "../helpers/state-timeline";
 import { hoursPerBucket, runtimeIntervals, untilTarget } from "../helpers/runtime-days";
 import type { HistoryEntry, HomeAssistant } from "../types";
@@ -116,7 +116,11 @@ export class MaintenanceRuntimeBars extends LitElement {
     // new device said "12 days to the target".
     const enough = t1 - t0 >= DAY;
     const until = enough ? untilTarget(this.current, this.target, perDay) : null;
-    const label = (i: number) => fmtDateTick(buckets[i].start, L, false);
+    // The bars are HA days: labelled by the day, not by the instant it
+    // starts at, which is the day before on a clock west of Home Assistant
+    // (and a week's last instant the day after, east of it; bug review
+    // 2026-12-05, F10-4).
+    const label = (i: number) => formatDayMonthShort(buckets[i].day, L);
     const xLabels = buckets.length > 2 ? [0, Math.floor((buckets.length - 1) / 2), buckets.length - 1] : buckets.map((_, i) => i);
     return html`
       ${chips}
@@ -127,7 +131,7 @@ export class MaintenanceRuntimeBars extends LitElement {
           <div class="rb-bars">
             ${buckets.map((b) => {
               const done = services.filter((at) => at >= b.start && at < b.end);
-              const title = `${weekly ? `${formatDate(b.day, L)} – ${formatDate(new Date(b.end - 1).toISOString(), L)}` : formatDate(b.day, L)}: ${fmtVal(b.hours, "h", L)}`;
+              const title = `${weekly ? `${formatDate(b.day, L)} – ${formatDate(addDaysIso(b.day, 6), L)}` : formatDate(b.day, L)}: ${fmtVal(b.hours, "h", L)}`;
               return html`<div class="rb-col" title=${title}>
                 <div class="rb-bar ${b.hours > 0 ? "some" : ""}" style="height:${(b.hours / top) * 100}%"></div>
                 ${done.length ? html`<span class="rb-service" title=${done.map((at) => formatDate(new Date(at).toISOString(), L)).join(", ")}></span>` : nothing}

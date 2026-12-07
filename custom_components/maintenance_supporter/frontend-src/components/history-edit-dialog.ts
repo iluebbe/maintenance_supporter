@@ -15,7 +15,8 @@ import { runWs } from "../helpers/ws-run";
 import { haWallTime } from "../helpers/ha-time";
 import { PART_QTY_RANGE } from "../helpers/setting-ranges";
 import { focusModalShell, modalShellStyles, renderModalShell, shellIsHa } from "../helpers/modal-shell";
-import { PhotoUploadController } from "../helpers/photo-upload-controller";
+import { PhotoUploadController, type ReleasedUploads } from "../helpers/photo-upload-controller";
+import { haToast } from "../helpers/toast";
 import { parseDurationMinutes } from "../helpers/duration";
 import { confirmAction } from "../helpers/confirm";
 import "./ms-date-field";
@@ -24,6 +25,7 @@ import "./history-photo";
 import "./ms-photo-picker";
 import { photoPickerStyles } from "./ms-photo-picker";
 import { notice } from "../helpers/notice";
+import { typed } from "../helpers/typed-value";
 
 export interface HistoryEntryDraft {
   entry_id: string;
@@ -99,6 +101,13 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     hass: () => this.hass,
   });
   private _photosOriginal = "";
+  /** A save or delete is on its way and the uploads are still this dialog's
+   *  list: closing leaves them to the write's end (H16), an open hands them
+   *  to it (M27). False again once the answer is in, and as soon as they
+   *  are handed over: the answer then belongs to a dialog that is gone. */
+  private _writeHoldsPhotos = false;
+  /** The uploads handed to the write on its way by an open under it. */
+  private _writeUploads: ReleasedUploads | null = null;
 
   // #161 phase 2: the reading rows (entry snapshot ∪ task slots) with the
   // typed text per slot id; the original numbers as a JSON key.
@@ -111,6 +120,19 @@ export class MaintenanceHistoryEditDialog extends LitElement {
    *  so the backend can find the entry. */
   public openEdit(draft: HistoryEntryDraft): void {
     this._openGen++;
+    if (this._writeHoldsPhotos) {
+      // The save or delete of the entry it showed is still on its way
+      // (closed and opened again before the answer, or opened for another
+      // entry under it): the uploads are that write's, and its end settles
+      // them. The reset below dropped them from the bookkeeping, and the
+      // answer then closed the dialog opened since (review 2026-12-06, M27).
+      this._writeUploads = this._photos.release();
+      this._writeHoldsPhotos = false;
+    } else if (this._open) {
+      // Opened for another entry over one being edited: what was uploaded
+      // for that one is referenced by nothing.
+      this._photos.discardOrphans();
+    }
     this._draft = { ...draft };
     this._originalSnapshot = { ...draft };
     this._error = "";
@@ -234,6 +256,13 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     this._error = "";
     this._draft = null;
     this._originalSnapshot = null;
+    // Closed (backdrop, Escape) while the save is on its way: its photos
+    // are not orphans yet. Discarded here, they were deleted under the entry
+    // that was about to name them. The write's own end attaches them, or
+    // discards them when the server refused (review 2026-12-06, H16). Only
+    // while they are that write's: the uploads of a dialog opened under
+    // another entry's running write are orphans like any other (M27).
+    if (this._writeHoldsPhotos) return;
     // Cancelled after uploading: nothing references those files.
     this._photos.discardOrphans();
   }
@@ -251,8 +280,9 @@ export class MaintenanceHistoryEditDialog extends LitElement {
    *  names them. */
   private async _delete(): Promise<void> {
     if (!this._draft || !this._originalSnapshot) return;
+    const gen = this._openGen;
     const L = this._lang;
-    const used = (this._originalSnapshot.used_parts || []).filter((u) => u.quantity > 0);
+    const used =(this._originalSnapshot.used_parts || []).filter((u) => u.quantity > 0);
     const parts = used.map((u) => `${formatNumber(u.quantity, L)}× ${u.name || u.part_id}`).join(", ");
     // The confirm dialog, not the browser's native modal — this dialog is
     // also mounted on dashboards (DRY audit 2026-09-26).
@@ -264,16 +294,19 @@ export class MaintenanceHistoryEditDialog extends LitElement {
       confirmText: t("delete", L),
       danger: true,
     });
-    if (!confirmed || !this._draft || !this._originalSnapshot) return;
+    // Closed, or opened for another entry, while the question stood: the
+    // answer is about an entry the dialog no longer shows, and `_draft`
+    // would name the other one (M27).
+    if (!confirmed || gen !== this._openGen || !this._draft || !this._originalSnapshot) return;
     const draft = this._draft;
     this._error = "";
-    const ok = await this._runWs({
+    const sent = await this._runWs({
       type: "maintenance_supporter/task/history/delete",
       entry_id: draft.entry_id,
       task_id: draft.task_id,
       timestamp: this._originalSnapshot.original_timestamp,
-    });
-    if (ok === undefined) return;
+    }, false);
+    if (!sent) return;
     this.dispatchEvent(
       new CustomEvent("history-entry-saved", {
         detail: { entry_id: draft.entry_id, task_id: draft.task_id, deleted: true },
@@ -281,15 +314,41 @@ export class MaintenanceHistoryEditDialog extends LitElement {
         composed: true,
       }),
     );
-    this.close();
+    // Not the dialog opened since for another entry (M27).
+    if (sent.mine) this.close();
   }
 
-  /** helpers/ws-run runWs bound to the Save/Delete busy flag and the error line. */
-  private _runWs(payload: Record<string, unknown>): Promise<unknown> {
-    return runWs(this, payload, {
+  /** helpers/ws-run runWs bound to the Save/Delete busy flag and the error
+   *  line. Undefined when the server refused; else whether the dialog is
+   *  still the one that sent it (`mine`: no open since, M27). `attaches`:
+   *  the write names the uploads (a save), so they outlive it. */
+  private async _runWs(payload: Record<string, unknown>, attaches: boolean): Promise<{ mine: boolean } | undefined> {
+    this._writeHoldsPhotos = true;
+    const res = await runWs(this, payload, {
       busy: (b) => { this._saving = b; },
-      onError: (m) => { this._error = m; },
+      // In the dialog that sent it. Once that one is closed or shows another
+      // entry, in Home Assistant's toast: the line was set on a dialog
+      // nobody saw, or under the next entry.
+      onError: (m) => {
+        if (this._writeHoldsPhotos && this._open) this._error = m;
+        else haToast(this, m);
+      },
     });
+    const mine = this._writeHoldsPhotos;
+    const handedOver = this._writeUploads;
+    this._writeHoldsPhotos = false;
+    this._writeUploads = null;
+    if (res === undefined) {
+      // Refused. The dialog that sent it keeps its uploads for another try.
+      // Closed meanwhile (the close left them to this end, H16) or opened
+      // anew (they were handed to this write), nobody is left to cancel them.
+      if (!mine) handedOver?.discard();
+      else if (!this._open) this._photos.discardOrphans();
+      return undefined;
+    }
+    // Handed over to a delete: the entry is gone and nothing names them.
+    if (!mine && !attaches) handedOver?.discard();
+    return { mine };
   }
 
   private async _save(): Promise<void> {
@@ -359,8 +418,11 @@ export class MaintenanceHistoryEditDialog extends LitElement {
       this.close();
       return;
     }
-    if ((await this._runWs(patch)) === undefined) return;
-    this._photos.markAttached(); // saved — they belong to the entry now
+    const sent = await this._runWs(patch, true);
+    if (!sent) return;
+    // Saved: they belong to the entry now. Not the uploads of a dialog
+    // opened since: those are still that one's to keep or cancel (M27).
+    if (sent.mine) this._photos.markAttached();
     // Notify upstream so they can refresh
     this.dispatchEvent(
       new CustomEvent("history-entry-saved", {
@@ -373,7 +435,8 @@ export class MaintenanceHistoryEditDialog extends LitElement {
         composed: true,
       }),
     );
-    this.close();
+    // Not the dialog opened since for another entry (M27).
+    if (sent.mine) this.close();
   }
 
   render() {
@@ -427,7 +490,7 @@ export class MaintenanceHistoryEditDialog extends LitElement {
           <label>
             <span>${t("duration", L)}</span>
             <input type="number" min="0" step="1" inputmode="numeric"
-              .value=${d.duration != null ? String(d.duration) : ""}
+              .value=${typed(d.duration != null ? String(d.duration) : "")}
               @input=${(e: Event) => {
                 // Whole minutes, like the server stores them (helpers/duration).
                 this._set("duration", parseDurationMinutes((e.target as HTMLInputElement).value));
@@ -451,7 +514,7 @@ export class MaintenanceHistoryEditDialog extends LitElement {
                   <span class="part-label">${o.name}${o.foreign && o.object_name ? ` (${o.object_name})` : ""}</span>
                   ${qty > 0 ? html`
                     <input class="part-qty" type="number" min=${PART_QTY_RANGE[0]} max=${PART_QTY_RANGE[1]} step="0.01"
-                      .value=${String(qty)}
+                      .value=${typed(String(qty))}
                       @input=${(e: Event) => {
                         const v = parseFloat((e.target as HTMLInputElement).value);
                         if (!isNaN(v) && v > 0) this._partQty = { ...this._partQty, [key]: v };
@@ -524,7 +587,7 @@ export class MaintenanceHistoryEditDialog extends LitElement {
       <label>
         <span>${t("reading_value_label", L)}${d.reading_unit ? ` (${d.reading_unit})` : ""}</span>
         <input type="number" step="any"
-          .value=${d.reading_value != null ? String(d.reading_value) : ""}
+          .value=${typed(d.reading_value != null ? String(d.reading_value) : "")}
           @input=${(e: Event) => {
             const v = (e.target as HTMLInputElement).value;
             const num = v === "" ? NaN : Number(v);

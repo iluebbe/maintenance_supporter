@@ -84,6 +84,7 @@
   "batteries_buy": " Koupit: {needs}.",
   "undo_none": "Za posledních {minutes} minut od tebe není co vracet.",
   "undo_changed": "Úkol '{task}' se mezitím změnil, takže ho nechávám, jak je.",
+  "undo_not_loaded": "Úkol '{task}' teď nemohu vrátit zpět, protože jeho objekt není načtený.",
   "undone_completed": "Vráceno: úkol '{task}' u zařízení {object} už není splněný.",
   "undone_reading": "Vráceno: odečet k úkolu '{task}' u zařízení {object} je odstraněn.",
   "undone_skipped": "Vráceno: úkol '{task}' u zařízení {object} už není přeskočený.",

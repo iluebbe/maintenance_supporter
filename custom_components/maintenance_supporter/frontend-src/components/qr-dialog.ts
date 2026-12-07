@@ -61,6 +61,8 @@ export class MaintenanceQrDialog extends LitElement {
   /** #233: the task's Quick complete prefill (null while the switch is off). */
   @state() private _quickValues: QuickCompleteValues | null = null;
   @state() private _urlMode: "companion" | "local" | "server" = "companion";
+  /** Why Print showed nothing ("" = no such note); gone with the next open. */
+  @state() private _printNote = "";
 
   private _entryId = "";
   private _taskId: string | null = null;
@@ -105,6 +107,7 @@ export class MaintenanceQrDialog extends LitElement {
     const seq = ++this._generateSeq;
     this._loading = true;
     this._error = "";
+    this._printNote = "";
     this._viewResult = null;
     this._completeResult = null;
     this._quickResult = null;
@@ -198,8 +201,15 @@ export class MaintenanceQrDialog extends LitElement {
       .filter(Boolean)
       .join(" ");
     const w = window.open("", "_blank", "width=600,height=500");
-    if (!w) return;
     const L = this._dialogLang;
+    if (!w) {
+      // No window (Home Assistant's iOS and macOS apps, a popup blocker):
+      // Print did nothing at all (review 2026-12-06, L7f). Said in the
+      // dialog, which stays open with the codes and their downloads.
+      this._printNote = t("print_no_tab", L);
+      return;
+    }
+    this._printNote = "";
     const safeTitle = escapeHtml(title);
     const safeSub = escapeHtml(subtitle);
 
@@ -344,6 +354,7 @@ ${safeSub ? `<div class="sub">${safeSub}</div>` : ""}
                     <div class="url-display">${this._viewResult!.url}</div>
                   `
                 : nothing}
+          ${this._printNote ? notice("warning", this._printNote) : nothing}
           <div class="action-row">
             <label>${t("qr_url_mode", L)}</label>
             <div class="action-toggle">

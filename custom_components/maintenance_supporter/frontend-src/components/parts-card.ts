@@ -145,7 +145,12 @@ export class MaintenanceSupporterPartsCardEditor extends LitElement {
 
   private _toggleObject(entryId: string, name: string, on: boolean): void {
     // The stored value may be the id or the name (hand-written YAML).
-    const kept = (this._config.filter_objects ?? []).filter((v) => v !== entryId && v !== name);
+    // A value no box stands for (its object was deleted or renamed, or has
+    // no parts left) goes with the first change made here. Kept, it stayed
+    // for good: the card was empty with every box unticked, and "empty =
+    // all objects" was out of reach (bug review 2026-12-05, U10-10).
+    const offered = new Set((this._objects ?? []).flatMap((o) => [o.entryId, o.name]));
+    const kept = (this._config.filter_objects ?? []).filter((v) => v !== entryId && v !== name && offered.has(v));
     this._set("filter_objects", on ? [...kept, entryId] : kept);
   }
 

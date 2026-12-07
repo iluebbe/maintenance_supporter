@@ -52,7 +52,7 @@ from ..const import (
     NOTIFICATION_TITLE_STYLES,
     MaintenanceStatus,
 )
-from .aggregate import priority_rank, task_results_of
+from .aggregate import priority_rank, store_of, task_results_of
 from .assignees import person_display_name, task_user_ids
 from .completes_itself import completes_itself
 from .global_options import get_global_options, global_option
@@ -89,6 +89,7 @@ from .notify_hooks import (
 )
 from .parts import part_quantity_text
 from .places import reminds_on_site
+from .rotation_turns import rotates_by_weekday
 from .settings_registry import setting_default
 from .task_trace import KIND_REMINDER, KIND_REMINDER_CLEARED, KIND_SNOOZED
 from .task_trace import record as record_trace
@@ -1678,6 +1679,10 @@ class NotificationManager:
         # for quiet hours and one sent in a bundle do not (audit
         # 2026-11-14, N9-1).
         self._pushed_seq: dict[str, int] = {}
+        # Per task, the services its last push went to. Not kept across a
+        # restart: it is read in the moment after a completion's refresh
+        # sent one (clear_and_dismiss).
+        self._pushed_to: dict[str, tuple[str, ...]] = {}
         # Reminders that fell into quiet hours: key → the facts needed for the
         # one summary that goes out when the quiet hours end.
         self._quiet_held: dict[str, dict[str, Any]] = {}
@@ -1840,6 +1845,8 @@ class NotificationManager:
                 self_completing=self_completing,
             ):
                 success = True
+        if success:
+            self._pushed_to[task_key_of(entry_id, task_id)] = tuple(service for service in target_services if service)
         return success
 
     @property
@@ -1910,6 +1917,17 @@ class NotificationManager:
             return {}
         task: Mapping[str, Any] = (entry.data.get(CONF_TASKS) or {}).get(task_id) or {}
         return task
+
+    def _with_last_done(self, entry_id: str, task_id: str, task: Mapping[str, Any]) -> Mapping[str, Any]:
+        """``task`` with the day it was last done as the Store keeps it, for
+        ``{days_since}``. A completion writes that day to the Store only;
+        ``entry.data`` holds at most the copy the task dialog saved last, so
+        the text read "?" or counted on from the dialog's last save (bug
+        review 2026-12-05, N10-1)."""
+        entry = self.hass.config_entries.async_get_entry(entry_id)
+        store = store_of(entry) if entry is not None else None
+        state = store.get_task_state(task_id) if store is not None else {}
+        return {**task, "last_performed": state["last_performed"]} if "last_performed" in state else task
 
     async def _user_services(self, user_ids: Iterable[str]) -> list[str]:
         """Every notify service of these users' phones, each once."""
@@ -2068,7 +2086,16 @@ class NotificationManager:
         now = current.time()
 
         if start <= end:
-            return start <= now <= end
+            if start <= now <= end:
+                return True
+            # Today's own window is one stretch within the day (other hours
+            # on some days, with a start after midnight: Friday 22:00 to
+            # 08:00, Saturday 01:00 to 10:00). Yesterday's overnight window
+            # still runs to its own end: Saturday 00:30 was not quiet, and
+            # the refresh just after midnight sent what the evening had held
+            # (bug review 2026-12-05, N10-6).
+            before = self._quiet_window((current - timedelta(days=1)).date())
+            return before is not None and before[0] > before[1] and now <= before[1]
         # Overnight quiet hours (e.g., 22:00 - 08:00)
         return now >= start or now <= end
 
@@ -2200,11 +2227,15 @@ class NotificationManager:
         _LOGGER.debug("Quiet hours (%s): holding %s — held reminders go out as one summary at the end", period, what)
 
     def _hold_for_quiet_end(self, key: str, facts: dict[str, Any]) -> None:
+        # Every refresh of the night holds the same reminder again: only a
+        # hold that says something new is written (review 2026-12-06, L1).
+        news = self._quiet_held.get(key) != facts
         self._quiet_held[key] = facts
         if facts.get("entry_id") and facts.get("task_id"):
             self._count_sent([task_key_of(str(facts["entry_id"]), str(facts["task_id"]))])
         self._note_quiet_skip("a reminder")
-        self._dirty()
+        if news:
+            self._dirty()
 
     async def _held_targets(self, facts: Mapping[str, Any]) -> tuple[str, ...]:
         """Where a held reminder would have gone: the routing of
@@ -2493,6 +2524,7 @@ class NotificationManager:
             task_data if task_data is not None else self._task_config(entry_id, task_id),
             kind=KIND_STATUS,
             manager=self,
+            next_due=next_due,
         )
         if not gate:
             _LOGGER.debug("Skipping %s notification for %s (%s)", new_status, task_id, gate.blocked_by)
@@ -2545,7 +2577,7 @@ class NotificationManager:
             object_name,
             days_until_due,
             next_due,
-            task=cfg,
+            task=self._with_last_done(entry_id, task_id, cfg),
             # #228: a triggered task says what its trigger is about.
             detail=self._trigger_detail(new_status, entry_id, task_id, cfg),
         )
@@ -2935,7 +2967,14 @@ class NotificationManager:
             if not t.get("task_id")
             or (
                 task_may_notify(
-                    self.hass, entry_id, t["task_id"], t["status"], self._task_config(entry_id, t["task_id"]), kind=KIND_BUNDLE, manager=self
+                    self.hass,
+                    entry_id,
+                    t["task_id"],
+                    t["status"],
+                    self._task_config(entry_id, t["task_id"]),
+                    kind=KIND_BUNDLE,
+                    manager=self,
+                    next_due=t.get("next_due"),
                 )
                 and self.reminder_due(entry_id, t["task_id"], t["status"], t.get("days_until_due"))
             )
@@ -3113,6 +3152,12 @@ class NotificationManager:
             self._note_quiet_skip("a lead-time reminder")
             return
         await self.async_flush_quiet_held()
+        # The summary that just went out may have named this task as due
+        # today: with the default quiet hours the morning pass is the first
+        # to send after them, and the due day got two pings at 08:00 (bug
+        # review 2026-12-05, N10-2).
+        if days == 0 and self._due_today_sent.get(task_key_of(entry_id, task_id)) == today:
+            return
         # The per-task gates the lead-time kind declares (mute, vacation,
         # snooze — an active snooze on the due-soon key silences leads too).
         if not task_may_notify(
@@ -3135,7 +3180,9 @@ class NotificationManager:
         # audit 2026-09-26).
         # #252: the task's own due-soon texts, too.
         cfg = self._task_config(entry_id, task_id)
-        title, message = self._build_message(MaintenanceStatus.DUE_SOON, self._lang, task_name, object_name, days, next_due, task=cfg)
+        title, message = self._build_message(
+            MaintenanceStatus.DUE_SOON, self._lang, task_name, object_name, days, next_due, task=self._with_last_done(entry_id, task_id, cfg)
+        )
 
         context = notification_context(
             self.hass,
@@ -3411,6 +3458,16 @@ class NotificationManager:
             stood = tkey in self._on_phones or any(stamp is not None for stamp in since[1])
             self._forget_marks(entry_id, task_id, since)
             if since[3] != now[3] or not stood:
+                # The new push replaced the old one on the phones it went
+                # to. A rotation by weekday reads the next person off the
+                # new due date: the push went to them, and the old one
+                # stayed with the one who did the work (review 2026-12-06,
+                # H4, follow-up B2). It leaves the other phones.
+                if stood and since[3] != now[3] and tkey in self._pushed_to and rotates_by_weekday(reminded):
+                    self.hass.async_create_task(
+                        self.async_dismiss_task_notification(task_id, user_ids=task_user_ids(reminded), keep=self._pushed_to[tkey]),
+                        f"{DOMAIN} dismiss the previous person's reminder {task_id}",
+                    )
                 return
             self._on_phones.pop(tkey, None)
             # Only held: the pushes that list the old cycle lose it. A
@@ -3469,7 +3526,7 @@ class NotificationManager:
         self._seeded_entries.discard(entry_id)
         self._dirty()
 
-    async def async_dismiss_task_notification(self, task_id: str, user_ids: Iterable[str] = ()) -> None:
+    async def async_dismiss_task_notification(self, task_id: str, user_ids: Iterable[str] = (), *, keep: Iterable[str] = ()) -> None:
         """Dismiss a task notification on Companion App devices and its
         persistent-notification card.
 
@@ -3487,19 +3544,23 @@ class NotificationManager:
         among its members (:func:`_companion_phones`) — sent to the group
         itself it reached Telegram too, skipped it left the reminder on
         every phone of a ``notify.family`` (audit 2026-10-17).
+
+        ``keep``: services a newer push under the same tag went to. What is
+        behind them keeps it.
         """
         services = [self.notify_service]
         try:
             services.extend(await self._user_services(user_ids))
         except Exception:  # a lookup failure must not keep the action from finishing
             _LOGGER.debug("User notify services unavailable for %s", user_ids, exc_info=True)
-        await self._async_dismiss_tag(task_tag(task_id), services)
+        await self._async_dismiss_tag(task_tag(task_id), services, keep=keep)
 
-    async def _async_dismiss_tag(self, tag: str, services: Iterable[str]) -> None:
+    async def _async_dismiss_tag(self, tag: str, services: Iterable[str], *, keep: Iterable[str] = ()) -> None:
         """Take the push with ``tag`` off the phones behind ``services`` (and
         its persistent-notification card): a task's reminder, an object's
-        bundle or the quiet-hours summary."""
-        leaves = [leaf for s in services if s for leaf in _notify_leaves(self.hass, s)]
+        bundle or the quiet-hours summary. Not off what is behind ``keep``."""
+        kept = {leaf for s in keep if s for leaf in _notify_leaves(self.hass, s)}
+        leaves = [leaf for s in services if s for leaf in _notify_leaves(self.hass, s) if leaf not in kept]
         # A persistent notification carries the tag as its id (see
         # async_dispatch_notify): the card is dismissed by it. It stayed
         # forever after the task was done (bug audit 2026-10-17, N-19).

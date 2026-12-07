@@ -29,7 +29,12 @@ export function selectIsHa(): boolean {
 
 export function selectField(o: SelectFieldOptions, options: unknown): TemplateResult {
   if (selectIsHa()) {
-    return html`<ms-ha-select class=${o.cls ?? nothing} .label=${o.label ?? ""} .value=${o.value} .disabled=${!!o.disabled}
+    // live() here as on the native select below: ms-ha-select keeps the
+    // picked value itself, so after a refused write the bound value was the
+    // one Lit had set before and the dropdown kept showing the refused pick
+    // (review 2026-12-06, H15).
+    const bound = o.live && o.value !== undefined ? live(o.value) : o.value;
+    return html`<ms-ha-select class=${o.cls ?? nothing} .label=${o.label ?? ""} .value=${bound} .disabled=${!!o.disabled}
       @change=${o.onChange}>${options}</ms-ha-select>`;
   }
   if (o.value === undefined) {

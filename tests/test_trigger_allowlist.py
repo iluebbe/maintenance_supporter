@@ -68,6 +68,8 @@ _RUNTIME_INJECTED_KEYS = frozenset(
         "trigger_rebaseline_pending",
         # D#275: when the idle rule's quiet began, injected from the Store.
         "trigger_idle_since",
+        # The value that quiet is counted on (review 2026-12-06, M9.3).
+        "trigger_idle_last_value",
         # Compound trigger runtime state (per-condition triggered flags).
         # Written by compound.py at runtime; extracted out of the save path by
         # storage.py before the dict ever reaches the WS save validator.

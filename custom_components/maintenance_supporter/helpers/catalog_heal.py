@@ -226,32 +226,52 @@ def _healed_lead_time_trigger(hass: HomeAssistant, tc: Mapping[str, Any]) -> dic
     entity_ids = normalize_entity_ids(dict(tc))
     if not entity_ids:
         return None
+    from .signatures._model import DISPLAY_UNIT_FACTORS, _entity_unit
+
     ent_reg = er.async_get(hass)
     leads = set()
+    units: set[str | None] = set()
     for entity_id in entity_ids:
         reg = ent_reg.async_get(entity_id) if isinstance(entity_id, str) else None
         heal = _LEAD_TIME_HEALS.get(reg.platform) if reg is not None else None
         if reg is None or heal is None or reg.translation_key not in heal[0]:
             return None  # not (only) an affected countdown — the user's own trigger
         leads.add((heal[1], _catalog_lead_hours(reg.platform, reg.translation_key)))
+        units.add(_entity_unit(hass, reg))
     if len(leads) != 1:
         return None
     old, new = leads.pop()
     if old == new:
         return None
     # The catalog wrote the old lead in the entity's display unit of the day
-    # (24 h = 86400 s): a value that is exactly that in a duration unit is
-    # the catalog's; any other value is the user's.
-    from .signatures._model import DISPLAY_UNIT_FACTORS
-
-    for factor in {f for unit, f in DISPLAY_UNIT_FACTORS.items() if not unit.endswith("Wh")}:
+    # (24 h = 86400 s): a value that is exactly that is the catalog's; any
+    # other value is the user's. Compared in the unit the sensor is shown in:
+    # tried in every duration unit, a threshold the user set to 1 on a sensor
+    # in hours read as "24 h, written in days" and became 0.25 (bug review
+    # 2026-12-05, D10-6). Only a sensor whose unit is not known is still
+    # tried in all of them.
+    duration = {unit: f for unit, f in DISPLAY_UNIT_FACTORS.items() if not unit.endswith("Wh")}
+    if None in units:
+        factors = set(duration.values())
+    else:
+        factors = {f for unit in units if unit is not None and (f := duration.get(unit) or duration.get(unit.strip().lower()))}
+    for factor in factors:
         if math.isclose(below, round(old * factor, 3), rel_tol=1e-9, abs_tol=1e-9):
             return {**tc, "trigger_below": round(new * factor, 3)}
     return None
 
 
-def heal_catalog_triggers(hass: HomeAssistant, data: Mapping[str, Any]) -> dict[str, Any] | None:
-    """The entry data with healed triggers, or None when nothing changed."""
+# The store mark of the lead-time heal (MaintenanceStore.heal_done).
+LEAD_TIME_HEAL = "lead_time_6h"
+
+
+def heal_catalog_triggers(hass: HomeAssistant, data: Mapping[str, Any], *, lead_time: bool = True) -> dict[str, Any] | None:
+    """The entry data with healed triggers, or None when nothing changed.
+
+    ``lead_time`` False leaves the countdown leads alone: that heal reads
+    "24 hours" as the catalog's old default, which is also a lead the user
+    may have set back on purpose, and it rewrote that at every start (bug
+    review 2026-12-05, D10-6). The caller runs it once per object."""
     tasks = data.get(CONF_TASKS)
     if not isinstance(tasks, Mapping):
         return None
@@ -265,7 +285,7 @@ def heal_catalog_triggers(hass: HomeAssistant, data: Mapping[str, Any]) -> dict[
             or _healed_wear_trigger(hass, tc)
             or _healed_stray_key_trigger(hass, tc)
             or _healed_state_set_trigger(hass, tc)
-            or _healed_lead_time_trigger(hass, tc)
+            or (_healed_lead_time_trigger(hass, tc) if lead_time else None)
         )
         if healed is None:
             continue

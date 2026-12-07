@@ -225,7 +225,9 @@ def _events_from_next_due(
     # Overdue the day AFTER the due date, as the status ladder has it (on the
     # due date a task reads due soon); the preview said so a day early (bug
     # audit 2026-10-17, C-7).
-    overdue_from = next_due + timedelta(days=1)
+    # The last day there is has no day after it (a one-time task dated
+    # 9999-12-31 failed the whole preview; review 2026-12-06, M15).
+    overdue_from = next_due + timedelta(days=1) if next_due < date.max else date.max
     events: list[PreviewEvent] = []
     if window_start <= due_soon_from <= window_end and due_soon_from > today:
         events.append(PreviewEvent(date=due_soon_from, status="due_soon"))
@@ -238,6 +240,14 @@ def _events_from_next_due(
             events.append(PreviewEvent(date=today, status="overdue"))
         elif today <= window_end and due_soon_from <= today < overdue_from:
             events.append(PreviewEvent(date=today, status="due_soon"))
+        # What turns between today and the departure and is not done by
+        # then stays so for the whole trip: listed with its day, which lies
+        # before the window (review 2026-12-06, M15; these tasks were not
+        # listed at all).
+        if today < due_soon_from < window_start:
+            events.append(PreviewEvent(date=due_soon_from, status="due_soon"))
+        if today < overdue_from < window_start:
+            events.append(PreviewEvent(date=overdue_from, status="overdue"))
     return events
 
 
@@ -372,6 +382,9 @@ def compute_preview(
                 "kind": kind,
                 "confidence": confidence,
                 "events": [{"date": e.date.isoformat(), "status": e.status} for e in events],
+                # Everything it says happens before the first day away: a
+                # task to look at before leaving, listed as a group of its own.
+                "before_departure": all(e.date < window_start for e in events),
                 "will_suppress": task_id not in state.exempt_task_ids,
                 # Absent = allowed, mirroring the task payload (#150).
                 "allow_skip": t.get("allow_skip") is not False,

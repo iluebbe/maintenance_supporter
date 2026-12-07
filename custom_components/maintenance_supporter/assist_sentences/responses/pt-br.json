@@ -84,6 +84,7 @@
   "batteries_buy": " Para comprar: {needs}.",
   "undo_none": "Não há nada seu para desfazer dos últimos {minutes} minutos.",
   "undo_changed": "'{task}' mudou desde então, então vou deixar como está.",
+  "undo_not_loaded": "Não consigo desfazer '{task}' agora, porque o objeto não está carregado.",
   "undone_completed": "Desfeito: '{task}' em {object} não está mais concluída.",
   "undone_reading": "Desfeito: a leitura de '{task}' em {object} foi removida.",
   "undone_skipped": "Desfeito: '{task}' em {object} não está mais pulada.",

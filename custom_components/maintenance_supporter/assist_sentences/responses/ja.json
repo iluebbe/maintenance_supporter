@@ -84,6 +84,7 @@
   "batteries_buy": " 購入するもの：{needs}。",
   "undo_none": "この{minutes}分間に、あなたが取り消せる操作はありません。",
   "undo_changed": "「{task}」はその後変更されたので、そのままにしておきます。",
+  "undo_not_loaded": "「{task}」は対象が読み込まれていないため、今は元に戻せません。",
   "undone_completed": "取り消しました：{object}の「{task}」は未完了に戻りました。",
   "undone_reading": "取り消しました：{object}の「{task}」の測定値を削除しました。",
   "undone_skipped": "取り消しました：{object}の「{task}」のスキップを戻しました。",

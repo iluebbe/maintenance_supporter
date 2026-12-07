@@ -21,6 +21,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import date
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -34,9 +35,11 @@ from ..const import (
     NOTIFICATION_MANAGER_KEY,
     MaintenanceStatus,
 )
+from .aggregate import get_task_results
 from .global_options import get_global_options, global_option
-from .notify_hooks import KIND_STATUS, NOTIFICATION_KINDS
+from .notify_hooks import KIND_COMPLETED, KIND_STATUS, NOTIFICATION_KINDS
 from .places import somebody_on_site, waits_for_someone_on_site
+from .rotation_turns import rotates_by_weekday, with_current_assignee
 from .settings_registry import setting_default
 
 _LOGGER = logging.getLogger(__name__)
@@ -86,6 +89,25 @@ def scope_view_matches(hass: HomeAssistant, task_data: Mapping[str, Any]) -> boo
     return scope is None or view_matches_task(scope["filters"], task_data)
 
 
+def _as_asked(
+    hass: HomeAssistant, entry_id: str, task_id: str, task_data: Mapping[str, Any], next_due: date | str | None
+) -> Mapping[str, Any]:
+    """The task for the gate that asks whose it is (a view that names a
+    person). Under the rotation by weekday that is the person of the due
+    date, whom the stored task never names: read as stored, the task was
+    everybody's, and a view of one person let through the reminders of the
+    other's days. The refresh hands in its payload, which names the person;
+    the bundle and a reminder released after the quiet hours read the
+    stored task (review 2026-12-06, H4 and its follow-up B3). Asked here,
+    for every caller that has not."""
+    if not rotates_by_weekday(task_data) or task_data.get("responsible_user_id"):
+        return task_data
+    if next_due is None:
+        live = get_task_results(hass, entry_id).get(task_id)
+        next_due = live.next_due if live is not None else None
+    return with_current_assignee(task_data, next_due)
+
+
 def task_may_notify(
     hass: HomeAssistant,
     entry_id: str,
@@ -95,8 +117,14 @@ def task_may_notify(
     *,
     kind: str,
     manager: Any | None = None,
+    next_due: date | str | None = None,
 ) -> GateResult:
     """May ``task_id`` be the subject of a ``kind`` notification right now?
+
+    ``next_due`` is the due date the caller has in hand (the coordinator
+    during a refresh, whose new results are not published yet); without one
+    the published result is asked. It names the person of a task that
+    rotates by weekday, see :func:`_as_asked`.
 
     ``task_data`` is the task's config dict (it carries ``notify_enabled``,
     labels, responsible user, priority); the coordinator merges its computed
@@ -125,8 +153,12 @@ def task_may_notify(
         return GateResult(False, "task_mute")
     if "kind_enabled" in gates and kind == KIND_STATUS and not status_reminder_enabled(get_global_options(hass), status):
         return GateResult(False, "kind_enabled")
-    if "scope" in gates and not scope_view_matches(hass, task_data):
-        return GateResult(False, "scope")
+    if "scope" in gates:
+        # A completion is news of the turn just done, whoever is next: judged
+        # as stored. A reminder is for the person of the due date.
+        asked = task_data if kind == KIND_COMPLETED else _as_asked(hass, entry_id, task_id, task_data, next_due)
+        if not scope_view_matches(hass, asked):
+            return GateResult(False, "scope")
     if "vacation" in gates:
         from .vacation import get_vacation_state
 

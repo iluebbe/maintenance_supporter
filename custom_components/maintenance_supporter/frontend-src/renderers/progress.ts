@@ -16,7 +16,7 @@ import { t, formatDate, formatDueDays, formatLastDone, formatNumber, withUnit } 
 import { fmtVal, px } from "./chart-utils";
 import { cycleSpanDays, daysProgress } from "../helpers/interval";
 import { daysBetweenIso, stampMs } from "../helpers/ha-time";
-import { compoundLogic, isCounterTrigger, miniSeriesKey, primaryTriggerEntity } from "../helpers/trigger-entities";
+import { compoundLogic, isCounterTrigger, isIdleRule, miniSeriesKey, primaryTriggerEntity } from "../helpers/trigger-entities";
 import type { MaintenanceTask, TaskRow, StatisticsPoint } from "../types";
 
 const MINI_SPARKLINE_W = 60;
@@ -285,6 +285,8 @@ export function renderMiniSparkline(
   } else {
     // FALLBACK: original behavior from task history
     if (!row.history) return nothing;
+    // A rule on quiet days has no readings of its own to draw (F10-1).
+    if (isIdleRule(row.trigger_config)) return nothing;
     for (const h of row.history) {
       if (h.trigger_value != null) {
         points.push({ ts: stampMs(h.timestamp), val: h.trigger_value });
@@ -292,7 +294,7 @@ export function renderMiniSparkline(
     }
   }
 
-  if (row.trigger_current_value != null) {
+  if (row.trigger_current_value != null && !isIdleRule(row.trigger_config)) {
     points.push({ ts: Date.now(), val: row.trigger_current_value });
   }
   if (points.length < 2) return nothing;

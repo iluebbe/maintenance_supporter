@@ -15,6 +15,7 @@ import "./ms-textfield";
 import type { HAUser, HomeAssistant, TaskRow } from "../types";
 import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { checkField } from "../helpers/check-field";
+import { typed } from "../helpers/typed-value";
 
 export type BulkMode = "assign" | "labels" | "edit";
 export type BulkChanges = Record<string, unknown>;
@@ -185,7 +186,7 @@ export class MaintenanceBulkEditDialog extends LitElement {
       <div class="row edit-row">
         <input type="checkbox" class="set-warning" .checked=${this._setWarning} @change=${(e: Event) => (this._setWarning = (e.target as HTMLInputElement).checked)} />
         <span class="grow">${t("warning_days", L)}</span>
-        <input type="number" class="warning" min=${WARNING_DAYS_RANGE[0]} max=${WARNING_DAYS_RANGE[1]} .value=${String(this._warning)} ?disabled=${!this._setWarning}
+        <input type="number" class="warning" min=${WARNING_DAYS_RANGE[0]} max=${WARNING_DAYS_RANGE[1]} .value=${typed(String(this._warning))} ?disabled=${!this._setWarning}
           @change=${(e: Event) => {
             const v = parseInt((e.target as HTMLInputElement).value, 10);
             this._warning = Number.isInteger(v) ? Math.min(Math.max(v, WARNING_DAYS_RANGE[0]), WARNING_DAYS_RANGE[1]) : this._warning;

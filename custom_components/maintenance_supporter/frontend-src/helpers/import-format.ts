@@ -54,6 +54,35 @@ export function importSkipped(errors: unknown): ImportSkipped[] {
   }));
 }
 
+export interface ImportWarnings {
+  name: string;
+  warnings: string[];
+}
+
+/** How many objects, and warnings per object, the page lists. */
+export const IMPORT_WARNINGS_SHOWN = 10;
+
+/**
+ * What the importer dropped inside the objects it did import (a part that
+ * failed validation, a rule today's validator refuses, a date a spreadsheet
+ * rewrote): the reply names it per object, and the page said "3 objects
+ * imported successfully" (bug review 2026-12-05, D10-2). Malformed rows are
+ * left out; the texts are the server's own.
+ */
+export function importWarnings(imported: unknown): ImportWarnings[] {
+  const found: ImportWarnings[] = [];
+  for (const item of Array.isArray(imported) ? imported : []) {
+    if (!item || typeof item !== "object") continue;
+    const { name, warnings } = item as { name?: unknown; warnings?: unknown };
+    const texts = (Array.isArray(warnings) ? warnings : []).filter((w): w is string => typeof w === "string" && w.trim() !== "");
+    if (!texts.length) continue;
+    const shown = texts.slice(0, IMPORT_WARNINGS_SHOWN);
+    if (texts.length > shown.length) shown.push(`… (+${texts.length - shown.length})`);
+    found.push({ name: typeof name === "string" && name.trim() ? name.trim() : "?", warnings: shown });
+  }
+  return found;
+}
+
 export function isCsvExport(content: string): boolean {
   const header = content.replace(/^\uFEFF/, "").trimStart().split(/\r?\n/, 1)[0] ?? "";
   const count = (ch: string) => header.split(ch).length - 1;

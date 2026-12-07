@@ -84,6 +84,7 @@
   "batteries_buy": " Ostettavaa: {needs}.",
   "undo_none": "Sinulta ei ole mitään peruttavaa viimeisen {minutes} minuutin ajalta.",
   "undo_changed": "Tehtävä '{task}' on muuttunut sen jälkeen, joten jätän sen ennalleen.",
+  "undo_not_loaded": "En voi juuri nyt kumota tehtävää '{task}', koska sen kohdetta ei ole ladattu.",
   "undone_completed": "Peruttu: tehtävä '{task}' kohteessa {object} ei ole enää tehty.",
   "undone_reading": "Peruttu: tehtävän '{task}' lukema kohteessa {object} on poistettu.",
   "undone_skipped": "Peruttu: tehtävää '{task}' kohteessa {object} ei ole enää ohitettu.",

@@ -38,6 +38,7 @@ import {
 } from "./helpers/calendar-bucket";
 import { haToday } from "./helpers/ha-time";
 import { calendarStyles } from "./calendar-styles";
+import { onBetaUiChange } from "./helpers/beta-ui";
 import { menuIsHa, renderHaMenu } from "./helpers/menu";
 import { syncLocaleFromHass, sharedStyles, currencySymbolOf, t, ensureLocale, isLocaleLoaded, setProfilePrefs, formatDueDays, formatInterval, formatWeekday, formatMonth, langOf, formatCost, syncCurrencyDecimals} from "./styles";
 import { registerCustomCard } from "./helpers/register-card";
@@ -107,7 +108,14 @@ export class MaintenanceCalendarCard extends LitElement {
   private _follow = new ObjectsFollower((event) => {
     const next = mergeSubscriptionEvent(this._objects, event);
     if (next !== null) this._objects = next;
+    // The subscription's list: the server answers. A first load that failed
+    // (the page opened seconds after a restart) left the statistics unread,
+    // so costs kept the default currency for the page's life: load again
+    // (bug review 2026-12-05, F10-3).
+    if (event.objects && this.hass && this._loadIncomplete) void this._loadData();
   }, () => void this._loadData());
+  /** The last load failed: it is run again with the subscription's next list. */
+  private _loadIncomplete = false;
   /** The card draws no entity state: a change of only `states` redraws
    *  at most once a second, as in the panel. */
   private readonly _statesGate = new StatesRedrawGate(this);
@@ -176,14 +184,26 @@ export class MaintenanceCalendarCard extends LitElement {
     void this._loadPastHistories();
   };
 
+  /** The look decides how the filters are drawn (`menuIsHa`), and it is
+   *  known only once somebody on the page has read the settings: the card
+   *  left that to a task card or the panel, so on a view of its own the
+   *  filters stayed browser selects in the new look, and next to a task
+   *  card they changed a moment after they were drawn without this card
+   *  drawing again. It reads the settings with its first load and draws
+   *  again when the look changes (bug review 2026-12-05, F10-5). */
+  private _offBetaUi: (() => void) | null = null;
+
   connectedCallback(): void {
     super.connectedCallback();
     window.addEventListener("history-entry-saved", this._onHistorySaved);
+    this._offBetaUi = onBetaUiChange(() => this.requestUpdate());
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
     window.removeEventListener("history-entry-saved", this._onHistorySaved);
+    this._offBetaUi?.();
+    this._offBetaUi = null;
     this._follow.stop();
   }
 
@@ -208,9 +228,44 @@ export class MaintenanceCalendarCard extends LitElement {
       void this._loadPastHistories();
     }
     if (changedProps.has("hass") && this.hass && this.objects === undefined) this._follow.sync(this.hass.connection);
+    const person = this._configuredPerson;
+    if (this.hass && person && person !== this._personAskedFor) {
+      this._personAskedFor = person;
+      void this._loadPersonName(person);
+    }
+  }
+
+  /** `user_filter: <a user's id>` in the config: the one person the card is
+   *  filtered to. The filter offered "All users" and "My tasks" only, so its
+   *  chip read "All users" over that person's dates, and after picking
+   *  another choice there was no way back. The person is a third choice,
+   *  by name once the people are read, "One person" until then or for an
+   *  account that is gone (bug review 2026-12-05, F10-6). */
+  private get _configuredPerson(): string {
+    const value = this._config.user_filter;
+    return typeof value === "string" && value !== "current_user" ? value : "";
+  }
+  @state() private _person: { id: string; name: string } | null = null;
+  private _personAskedFor = "";
+
+  /** `users/list` is read tier: whoever sees the card may ask. A failure
+   *  leaves the neutral label. */
+  private async _loadPersonName(userId: string): Promise<void> {
+    try {
+      const res = await this.hass.connection.sendMessagePromise<{ users?: Array<{ id: string; name: string }> }>({
+        type: "maintenance_supporter/users/list",
+      });
+      const name = (res.users || []).find((u) => u.id === userId)?.name;
+      // Not an answer for the person the config named before.
+      if (name && userId === this._configuredPerson) this._person = { id: userId, name };
+    } catch {
+      // "One person" stays.
+    }
   }
 
   private async _loadData(): Promise<void> {
+    // F10-5: the page's one settings read (cached), for the look.
+    void fetchSettingsOnce(this.hass);
     try {
       const [objResult, statsResult] = await Promise.all([
         // What the page has: the subscription's list, or the strategy's
@@ -224,8 +279,10 @@ export class MaintenanceCalendarCard extends LitElement {
       this._objects = liveObjects(this.hass.connection) ?? objResult;
       this._stats = statsResult;
       syncCurrencyDecimals(this._stats.budget);
+      this._loadIncomplete = false;
     } catch {
       // WS not available yet
+      this._loadIncomplete = true;
     }
   }
 
@@ -262,12 +319,18 @@ export class MaintenanceCalendarCard extends LitElement {
     // Only what the task's history lets you edit: a triggered or missed
     // entry opened the editor — with Delete — for a record the sensors and
     // the schedule wrote (bug audit 2026-10-16, FE-5).
+    const click = ++this._clickSeq;
     if (ev.history_timestamp && EDITABLE_HISTORY_TYPES.includes(String(ev.history_type || "completed"))) {
-      void this._openHistoryEntry(ev);
+      void this._openHistoryEntry(ev, click);
       return;
     }
     this._openTask(ev);
   }
+
+  /** Counts the clicks on events. A past entry is read from the server
+   *  before its editor opens: of two clicks in a row the slower answer
+   *  opened last, over what was clicked last (review 2026-12-06, M27). */
+  private _clickSeq = 0;
 
   private _openTask(ev: CalendarEvent): void {
     // Embedded in the panel, the panel opens the task page itself and
@@ -296,7 +359,7 @@ export class MaintenanceCalendarCard extends LitElement {
 
   /** Fetch the recorded entry and open the history-edit dialog directly
    *  (mirrors the strategy shim's ll-custom "edit-history" path). */
-  private async _openHistoryEntry(ev: CalendarEvent): Promise<void> {
+  private async _openHistoryEntry(ev: CalendarEvent, click: number): Promise<void> {
     // Editing a history entry is write tier: a household member without
     // write access gets the task's quick actions (read view) instead of an
     // editor whose Save the server refuses (bug audit 2026-09-27).
@@ -311,6 +374,8 @@ export class MaintenanceCalendarCard extends LitElement {
     }
     try {
       const draft = await loadHistoryEntryDraft(this.hass, ev.entry_id, ev.task_id, ev.history_timestamp!);
+      // Another event was clicked while this one was read: that one opens.
+      if (click !== this._clickSeq) return;
       if (!draft) return;
       if (openHistoryEditDialog(draft)) return;
     } catch {
@@ -527,6 +592,8 @@ export class MaintenanceCalendarCard extends LitElement {
    *  dropdown is not there (the classic look, an older core). */
   private _renderUserFilter(L: string) {
     const choices = [{ value: "", label: t("all_users", L) }, { value: "current_user", label: t("my_tasks", L) }];
+    const person = this._configuredPerson;
+    if (person) choices.push({ value: person, label: this._person?.id === person ? this._person.name : t("bulk_assign_one", L) });
     return this._renderFilter(choices, this._userFilter, (value) => { this._userFilter = value; });
   }
 

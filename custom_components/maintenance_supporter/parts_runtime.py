@@ -236,6 +236,20 @@ def _book_use(store: Any, part: dict[str, Any], qty: float, *, keeps_used: bool 
     return before, _owned(store, part)
 
 
+def _use_edge(part: Mapping[str, Any], qty: float, booked: tuple[float | None, float | None]) -> str | None:
+    """The edge a booked use crossed (:func:`stock_transition`), for its
+    event. A use is no restock. Used ones of a reusable part that nobody
+    had counted go onto the waiting pile, so what is owned can rise on a
+    use (two cells swapped at 0 in stock, 0 waiting: 2 waiting), and when
+    that crossed the reorder threshold, an automation on the restocked
+    event heard of a purchase that never was (review 2026-12-06, follow-up
+    T4). The count itself stands, and with it the buy reminder's end: the
+    household owns those cells. A use taken back (a negative quantity) is
+    stock that returns and keeps its event."""
+    edge = stock_transition(part, *booked)
+    return None if qty > 0 and edge == "restocked" else edge
+
+
 def _signal_parts_updated(hass: HomeAssistant, entry: ConfigEntry) -> None:
     async_dispatcher_send(hass, SIGNAL_PARTS_UPDATED, entry.entry_id)
 
@@ -250,6 +264,7 @@ async def async_change_part_stock(
     use: bool = False,
     keeps_used: bool = True,
     restoring: float | None = None,
+    delivery: bool = True,
 ) -> float | None:
     """Change one part's stock (clamped at 0), fire the edge event, save.
 
@@ -263,6 +278,9 @@ async def async_change_part_stock(
     ``keeps_used`` False: the ones taken out are another part
     (:func:`_book_use`).
 
+    ``delivery`` False: a positive delta is a booking taken back, not a
+    parcel, so an open order stays as it is (review 2026-12-06, M6).
+
     ``restoring``: set a reusable part's waiting pile in the same booking
     (after the stock, which a first count creates), so what is owned moves
     once and fires at most one edge: the part form and undo set both.
@@ -275,7 +293,7 @@ async def async_change_part_stock(
         booked = _book_use(store, part, -float(delta or 0), keeps_used=keeps_used)
         if booked is None:
             return None
-        old_owned, new_owned = booked
+        edge = _use_edge(part, -float(delta or 0), booked)
     else:
         old_owned = _owned(store, part)
         old = store.get_part_stock(part_id)
@@ -285,20 +303,20 @@ async def async_change_part_stock(
             target = max(0.0, (old or 0) + float(delta or 0))
         store.set_part_stock(part_id, target)
         # #261: a restock is a delivery; what arrived is no longer on order.
-        if absolute is None and float(delta or 0) > 0:
+        if delivery and absolute is None and float(delta or 0) > 0:
             order = store.get_part_order(part_id)
             _receive_order(store, part, float(delta or 0))
             if order is not None and store.get_part_order(part_id) is None:
                 _end_order_wait(store, entry, part_id, order)
         if restoring is not None:
             store.set_part_restoring(part_id, restoring)
-        new_owned = _owned(store, part)
+        edge = stock_transition(part, old_owned, _owned(store, part))
     new: float | None = store.get_part_stock(part_id)
     # Immediate save: part CRUD and the buy-task reconcile may reload the entry
     # right after, which re-reads the store from disk — a debounced save would
     # silently lose the stock write across that reload.
     await store.async_save()
-    _fire_transition(hass, entry, part, new, stock_transition(part, old_owned, new_owned))
+    _fire_transition(hass, entry, part, new, edge)
     _signal_parts_updated(hass, entry)
     schedule_buy_task_reconcile(hass, entry)
     return new
@@ -346,9 +364,22 @@ async def async_check_part_expiry(
                 "expires": batch["expires"],
             }
 
-        for part_id, part in (entry.data.get(CONF_PARTS) or {}).items():
+        # Only a shelf still in use: a replaced object keeps a copy of what
+        # it handed on, and both were announced and booked off (bug review
+        # 2026-12-05, P10-1).
+        for part_id, part in live_parts(hass, entry).items():
             batches = store.get_part_batches(part_id)
             if not batches:
+                continue
+            # A reusable part has no expiry dates (helpers/parts.batch_expiry).
+            # One that was made reusable on 2.126.0, or by the battery fleet's
+            # part merge, still holds the dates of what was bought before:
+            # they go here without a word, nothing is announced and nothing
+            # comes off the stock (bug review 2026-12-05, P10-6).
+            if part.get("reuse"):
+                store.set_part_batches(part_id, [])
+                await store.async_save()
+                _signal_parts_updated(hass, entry)
                 continue
             gone = [b for b in batches if b["expires"] < day]
             if gone:
@@ -389,12 +420,14 @@ async def async_handle_completion_parts(
     used_parts: Sequence[Mapping[str, Any]] | None = None,
     restock_expires: date | None = None,
     restock_day: date | None = None,
+    restock_undated: bool = False,
 ) -> None:
     """Completion-side part effects: consume linked parts / restock a buy task.
 
     ``restock_expires`` (D#292) is the date on the package of what a buy
     task brought in; without one the part's shelf life counts from
-    ``restock_day`` (the day it was bought, today when left out).
+    ``restock_day`` (the day it was bought, today when left out), unless
+    ``restock_undated`` says this purchase has no date at all.
 
     Called from the coordinator's complete path with the (pre-completion) task
     dict. Consumption only tracks parts that HAVE a tracked stock; a buy task
@@ -418,7 +451,7 @@ async def async_handle_completion_parts(
         new = max(0, (store.get_part_stock(part["id"]) or 0) + qty)
         store.set_part_stock(part["id"], new)
         # D#292: what came in keeps until its date.
-        expires = batch_expiry(part, restock_day or dt_util.now().date(), restock_expires)
+        expires = batch_expiry(part, restock_day or dt_util.now().date(), restock_expires, undated=restock_undated)
         if expires is not None:
             store.add_part_batch(part["id"], qty, expires.isoformat())
         # #261: the completed reminder is the receipt of what was on order.
@@ -460,10 +493,11 @@ async def async_handle_completion_parts(
             # that consumed nothing and tell nobody — surface it instead.
             broken.append(str(link.get("part_id") or "?"))
             continue
-        booked = _book_use(target_store, part, float(link.get("quantity", 1) or 1))
+        used = float(link.get("quantity", 1) or 1)
+        booked = _book_use(target_store, part, used)
         if booked is None:
             continue  # catalog-only part — nothing to decrement
-        _fire_transition(hass, target_entry, part, target_store.get_part_stock(part["id"]), stock_transition(part, *booked))
+        _fire_transition(hass, target_entry, part, target_store.get_part_stock(part["id"]), _use_edge(part, used, booked))
         touched[target_entry.entry_id] = (target_entry, target_store)
         changed = True
 
@@ -562,10 +596,10 @@ def apply_history_parts_edit(
         if resolved is None:
             continue
         owner, part, store = resolved
-        edge = _book_use(store, part, delta)
-        if edge is None:
+        moved = _book_use(store, part, delta)
+        if moved is None:
             continue  # catalog-only part — nothing to adjust
-        _fire_transition(hass, owner, part, store.get_part_stock(part["id"]), stock_transition(part, *edge))
+        _fire_transition(hass, owner, part, store.get_part_stock(part["id"]), _use_edge(part, delta, moved))
         touched[owner.entry_id] = (owner, store)
 
     # #104: a part already on the entry keeps the price it was booked at; one
@@ -752,6 +786,7 @@ async def async_part_purchase(
     source: str = "panel",
     unattended: bool = False,
     expires: date | None = None,
+    undated: bool = False,
 ) -> dict[str, Any] | None:
     """Spare parts bought (#238), at any time: on sale before the reorder
     threshold is reached, with what was paid and when.
@@ -840,6 +875,7 @@ async def async_part_purchase(
             cost=cost,
             restock_quantity=packages,
             restock_expires=expires,
+            restock_undated=undated,
             completed_by=completed_by,
             completed_at=completed_at,
             source=source,

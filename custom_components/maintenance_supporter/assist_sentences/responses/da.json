@@ -84,6 +84,7 @@
   "batteries_buy": " Skal købes: {needs}.",
   "undo_none": "Der er intet fra dig at fortryde fra de sidste {minutes} minutter.",
   "undo_changed": "'{task}' er ændret siden, så jeg lader den være.",
+  "undo_not_loaded": "Jeg kan ikke fortryde '{task}' lige nu, fordi objektet ikke er indlæst.",
   "undone_completed": "Fortrudt: '{task}' på {object} er ikke længere udført.",
   "undone_reading": "Fortrudt: aflæsningen for '{task}' på {object} er fjernet.",
   "undone_skipped": "Fortrudt: '{task}' på {object} er ikke længere sprunget over.",

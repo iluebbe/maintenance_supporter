@@ -1085,6 +1085,25 @@ def normalize_task_storage(task: Mapping[str, Any]) -> dict[str, Any]:
     for key in FLAT_RECURRENCE_KEYS:
         if key in out:
             merged[key] = out[key]
+    # A one-time task that also has a trigger reads as "sensor_based" in the
+    # flat view. An edit that names no schedule_type (the update_task action
+    # with a new due_date) was rebuilt from that: the task became manual and
+    # its date was gone (review 2026-12-06, H8). Without another type the task
+    # stays one-time: a new due_date replaces the date, none keeps it.
+    # "sensor_based" is what such a task reads as, so the task dialog sends
+    # it back on every save: the task stays one-time then too, unless the
+    # edit takes the date away (an explicit null) or gives it an interval.
+    # An interval ends the one-time reading without a type as well: the
+    # update_task action with interval_days alone made such a task an
+    # interval task before, and had its interval dropped by the first
+    # version of this rule (review 2026-12-06, follow-up B1).
+    flat_type = out.get("schedule_type")
+    stays_one_time = not out.get("interval_days") and (
+        flat_type is None or (flat_type == "sensor_based" and not ("due_date" in out and out["due_date"] is None))
+    )
+    if has_nested and isinstance(nested, Mapping) and nested.get("kind") == KIND_ONE_TIME and stays_one_time:
+        merged["schedule_type"] = KIND_ONE_TIME
+        merged["due_date"] = out.get("due_date") or nested.get("due_date")
     schedule = Schedule.from_legacy(
         schedule_type=merged["schedule_type"],
         interval_days=merged["interval_days"],

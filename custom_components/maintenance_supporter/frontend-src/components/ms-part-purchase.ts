@@ -39,6 +39,7 @@ import type { MsDateField } from "./ms-date-field";
 import { notice } from "../helpers/notice";
 import { commitOnEnter } from "../helpers/keyboard";
 import { partFormStyles, partPillStyles } from "./part-pill-styles";
+import { typed } from "../helpers/typed-value";
 
 export type PurchasablePart = Pick<MaintenancePart, "id" | "unit" | "package_size" | "cost" | "restock_quantity"> &
   // D#292: a part with a shelf life dates its purchases; a reusable one never
@@ -198,8 +199,11 @@ export class MsPartPurchase extends LitElement {
     // What was paid is the total: the price each is rounded, the receipt is not.
     if (this._total.trim() !== "") msg.cost = round2(total);
     if (this._date && this._date !== haToday()) msg.date = this._date;
-    // The date shown is the date booked, whether typed or from the shelf life.
+    // The date shown is the date booked, whether typed or from the shelf
+    // life. An emptied field on a part with a shelf life says "no date":
+    // left out, the server would date the purchase by the shelf life.
     if (this._expires) msg.expires = this._expires;
+    else if (!this.sparePart.reuse && this.sparePart.shelf_life_days) msg.expires = null;
     if (this._notes.trim()) msg.notes = this._notes.trim();
     const result = await runWs<{ task_id: string; stock: number; cost: number | null }>(this, msg, {
       busy: (b) => { this._busy = b; },
@@ -257,19 +261,19 @@ export class MsPartPurchase extends LitElement {
           <label class="f">
             <span>${size ? t("part_bought_packages", L).replace("{size}", formatQty(size, part.unit, L)) : t("part_bought_quantity", L)}</span>
             <input class="qty ${this._invalid === "qty" ? "invalid" : ""}" type="number" min="0" step="any" inputmode="decimal"
-              .value=${this._qty}
+              .value=${typed(this._qty)}
               @input=${(e: Event) => { this._qty = (e.target as HTMLInputElement).value; this._followPrice(); }} />
           </label>
           <label class="f">
             <span>${size ? t("part_bought_price_package", L) : t("part_bought_price_each", L)} (${cur})</span>
             <input class="price" type="number" min="0" step="0.01" inputmode="decimal"
-              .value=${this._price}
+              .value=${typed(this._price)}
               @input=${(e: Event) => { this._price = (e.target as HTMLInputElement).value; this._followPrice(); }} />
           </label>
           <label class="f">
             <span>${t("part_bought_total", L)} (${cur})</span>
             <input class="total ${this._invalid === "total" ? "invalid" : ""}" type="number" min="0" step="0.01" inputmode="decimal"
-              .value=${this._total}
+              .value=${typed(this._total)}
               @input=${(e: Event) => { this._total = (e.target as HTMLInputElement).value; this._followTotal(); }} />
           </label>
         </div>

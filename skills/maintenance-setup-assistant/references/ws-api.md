@@ -278,7 +278,8 @@ longer low keeps it as a plain done one-off). `quantity` counts packages with a
 per package, `cost` the total (not both; neither books no spending). `date`
 `YYYY-MM-DD`, not in the future (`invalid_date`). `expires` (D#292): the date on
 the package, not before `date`; without it a part with `shelf_life_days` dates
-the purchase itself. A part that counts when used
+the purchase itself, and an explicit `null` books the purchase without a date.
+A part that counts when used
 takes the price, averaged with the stock on hand. `part_owner_archived` on an
 archived object, unless live objects still draw on the part (a #111 pool); a
 paused object's purchase goes through. `purchase_cost_too_high` for a total
@@ -556,7 +557,7 @@ the others are saved.
 items (without a shared `changes`) to undo.
 
 ### Task actions (no write gate)
-- `task/complete` `{entry_id, task_id, notes?, cost? (-1e6..1e6; below zero = a credit), duration? (min, 0..525600), checklist_state? {str:bool}, feedback? (needed|not_needed|not_sure), photo_doc_ids? [doc id, max 10]}` → `{"success": true, "undo": bool}` (`undo`: `task/undo` can take it back); a repeat of a completion just recorded (a double tap) records nothing and answers `{"success": true, "undo": false, "already_recorded_seconds": n}` — photos are documents uploaded beforehand via `POST /api/maintenance_supporter/document/upload` (multipart `entry_id`, `tags=photo`, `file`); the history entry stores them as `photo_doc_ids` (entries written before 2.75 carry a single `photo_doc_id`, still accepted on input) — refused with `tag_scan_required` when the task has `require_tag_scan` (only the NFC handler, `task/quick_complete` and the `complete` service with `via_tag_scan: true` pass). Also takes `completed_at` (see *Backdated completions*), `reading_value` / `reading_values` (*Meter readings*), `used_parts` (*Spare parts*) and `restock_quantity` (a buy task). `via_tag_scan: true` exists here too — it is the panel's QR deep-link fallback and ASSERTS that someone scanned the tag at the thing: an assistant must never send it. Other refusals: `too_early` (completion window), `completion_details_required` (required fields), `task_inactive` (archived / disabled / paused)
+- `task/complete` `{entry_id, task_id, notes?, cost? (-1e6..1e6; below zero = a credit), duration? (min, 0..525600), checklist_state? {str:bool}, feedback? (needed|not_needed|not_sure), photo_doc_ids? [doc id, max 10]}` → `{"success": true, "undo": bool}` (`undo`: `task/undo` can take it back); a repeat of a completion just recorded (a double tap) records nothing and answers `{"success": true, "undo": false, "already_recorded_seconds": n}` — photos are documents uploaded beforehand via `POST /api/maintenance_supporter/document/upload` (multipart `entry_id`, `tags=photo`, `file`, the file last: from a user without write access a file that comes before its tag is refused unread); the history entry stores them as `photo_doc_ids` (entries written before 2.75 carry a single `photo_doc_id`, still accepted on input) — refused with `tag_scan_required` when the task has `require_tag_scan` (only the NFC handler, `task/quick_complete` and the `complete` service with `via_tag_scan: true` pass). Also takes `completed_at` (see *Backdated completions*), `reading_value` / `reading_values` (*Meter readings*), `used_parts` (*Spare parts*) and `restock_quantity` (a buy task). `via_tag_scan: true` exists here too — it is the panel's QR deep-link fallback and ASSERTS that someone scanned the tag at the thing: an assistant must never send it. Other refusals: `too_early` (completion window), `completion_details_required` (required fields), `task_inactive` (archived / disabled / paused)
 - `task/quick_complete` `{entry_id, task_id, source? (qr|panel, default qr)}` → `{"success": true, "via": "quick", "undo": bool}` — records the task's prefill; needs *Quick complete* on (`quick_complete_defaults` present, `{}` included), else `no_defaults`. Only `source: qr` (the code on the thing) counts as the tag scan; `panel` is a tap in the panel or on a card
 - `task/checklist_progress` `{entry_id, task_id, checklist_state (req, {item text: bool})}` →
   `{"success": true, "checklist_state": {...}}` — persists in-cycle ticks WITHOUT
@@ -1435,7 +1436,9 @@ notifying (the cat's medication doesn't care that you're away).
 `{}` → `{rows:[…], window_end}` — the projected impact of the **currently
 stored** dates, even while the toggle is off (that's the "Preview impact"
 button). No start/end stored → `{rows: [], window_end: null}`, so patch the
-dates via `vacation/update` first if you want a live preview.
+dates via `vacation/update` first if you want a live preview. A row with
+`before_departure: true` turns due soon or overdue between today and the first
+day away (its `events` lie before the window).
 
 ### `vacation/update` — **admin**
 `{enabled?, start?, end? (YYYY-MM-DD | null), buffer_days? (0..14),

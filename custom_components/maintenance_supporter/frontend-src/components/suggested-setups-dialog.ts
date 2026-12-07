@@ -32,6 +32,7 @@ import { runWs } from "../helpers/ws-run";
 import { focusModalShell, modalShellStyles, renderModalShell, shellIsHa } from "../helpers/modal-shell";
 import type { HomeAssistant } from "../types";
 import { notice } from "../helpers/notice";
+import { typed } from "../helpers/typed-value";
 
 interface SetupTask {
   task_name: string;
@@ -406,7 +407,7 @@ export class MaintenanceSuggestedSetupsDialog extends LitElement {
                                                   type="number"
                                                   step="any"
                                                   min="0"
-                                                  .value=${this._baselines.get(`${s.device_id} ${task.task_name}`) ?? ""}
+                                                  .value=${typed(this._baselines.get(`${s.device_id} ${task.task_name}`) ?? "")}
                                                   @input=${(e: Event) => {
                                                     const next = new Map(this._baselines);
                                                     next.set(`${s.device_id} ${task.task_name}`, (e.target as HTMLInputElement).value);

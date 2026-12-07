@@ -84,6 +84,7 @@
   "batteries_buy": " À acheter : {needs}.",
   "undo_none": "Tu n'as rien à annuler des {minutes} dernières minutes.",
   "undo_changed": "'{task}' a changé depuis, je le laisse tel quel.",
+  "undo_not_loaded": "Je ne peux pas annuler '{task}' pour l'instant, car son objet n'est pas chargé.",
   "undone_completed": "Annulé : '{task}' sur {object} n'est plus fait.",
   "undone_reading": "Annulé : le relevé de '{task}' sur {object} est supprimé.",
   "undone_skipped": "Annulé : '{task}' sur {object} n'est plus sauté.",

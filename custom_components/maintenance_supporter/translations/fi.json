@@ -1428,7 +1428,8 @@
     "abort": {
       "entity_unavailable": "Valittu entiteetti ei ole juuri nyt käytettävissä. Yritä uudelleen, kun se ilmoittaa tilan.",
       "task_limit": "Kohteella voi olla enintään {max} tehtävää.",
-      "archived_no_new_tasks": "Arkistoidulle kohteelle ei voi lisätä uusia tehtäviä — palauta se ensin."
+      "archived_no_new_tasks": "Arkistoidulle kohteelle ei voi lisätä uusia tehtäviä — palauta se ensin.",
+      "task_gone": "Tämä tehtävä on sillä välin poistettu. Mitään ei tallennettu."
     }
   },
   "entity": {

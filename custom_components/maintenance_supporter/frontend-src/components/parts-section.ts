@@ -37,6 +37,7 @@ import "./ms-part-quick-form";
 import type { QuickCommitDetail } from "./ms-part-quick-form";
 import { confirmAction } from "../helpers/confirm";
 import { notice } from "../helpers/notice";
+import { typed } from "../helpers/typed-value";
 // #265: several parts ordered by e-mail in one message.
 import { isMailOrderPart, orderMails } from "../helpers/order-mail";
 
@@ -144,6 +145,15 @@ export class MaintenancePartsSection extends LitElement {
    *  opened on. */
   protected willUpdate(changed: Map<string, unknown>): void {
     super.willUpdate(changed);
+    // The part whose edit form is open is gone (deleted or moved, here or
+    // by somebody else). The form is drawn at its part's row, so it went
+    // with the row, but still counted as open and kept "Add part" hidden
+    // (bug review 2026-12-05, U10-6).
+    const editedId = this._editing?.id;
+    if (changed.has("parts") && editedId && !this.parts.some((p) => p.id === editedId)) {
+      this._editing = null;
+      this._moveTo = "";
+    }
     if (!changed.has("entryId") || changed.get("entryId") === undefined) return;
     this._editing = null;
     this._opened = null;
@@ -327,7 +337,14 @@ export class MaintenancePartsSection extends LitElement {
       entry_id: this.entryId,
       part_id: part.id,
     });
-    if (result !== undefined) this._notifyChanged();
+    if (result === undefined) return;
+    // Its edit form goes with it, at once: left open it hid "Add part"
+    // (bug review 2026-12-05, U10-6).
+    if (this._editing?.id === part.id) {
+      this._editing = null;
+      this._moveTo = "";
+    }
+    this._notifyChanged();
   }
 
   private async _restock(part: MaintenancePart, qty: number): Promise<void> {
@@ -478,7 +495,9 @@ export class MaintenancePartsSection extends LitElement {
       // A correction: the count was wrong, or something came or went that
       // was neither used nor bought. A change, up or down; the line below
       // says what the stock will be. One restock is the part's packages ×
-      // package size (#98 follow-up).
+      // package size (#98 follow-up). The server books no stock below zero,
+      // so the line says zero too: stock 5, change -8 read "New stock: -3"
+      // and booked 0 (bug review 2026-12-05, U10-11).
       form = html`<ms-part-quick-form
         data-kind="adjust"
         .lang=${L}
@@ -486,7 +505,7 @@ export class MaintenancePartsSection extends LitElement {
         .value=${String(restockUnits(part))}
         .unit=${part.unit || ""}
         .check=${(n: number) => n !== 0}
-        .preview=${(n: number) => t("part_adjust_new", L).replace("{qty}", formatQty(Math.round((stock + n) * 1e6) / 1e6, part.unit, L))}
+        .preview=${(n: number) => t("part_adjust_new", L).replace("{qty}", formatQty(Math.max(0, Math.round((stock + n) * 1e6) / 1e6), part.unit, L))}
         .confirmLabel=${t("part_restock", L)}
         .busy=${this._busy}
         .error=${this._error}
@@ -750,7 +769,7 @@ export class MaintenancePartsSection extends LitElement {
         <span>${label}</span>
         <input
           type=${opts.type || "text"}
-          .value=${String(f[key] ?? "")}
+          .value=${typed(String(f[key] ?? ""))}
           placeholder=${opts.placeholder || ""}
           @input=${(e: Event) => {
             (this._editing as unknown as Record<string, unknown>)[key] = (e.target as HTMLInputElement).value;

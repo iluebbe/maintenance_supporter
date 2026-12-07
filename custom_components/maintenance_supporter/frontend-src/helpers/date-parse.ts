@@ -10,6 +10,12 @@
  *  detected from how the formatter renders a probe date, so every profile
  *  setting (DMY / MDY / YMD / system / language + country) is honoured
  *  without a second table. Invalid calendar dates (31 Feb) are refused.
+ *
+ *  The compact date field shows the profile's own format and reads it back
+ *  when a digit is changed, so every format the formatter writes is read:
+ *  blanks after the separators (`15. 03. 2027`), a closing dot
+ *  (`2027. 03. 15.`), the year first with slashes or dots (`2027/03/15`),
+ *  full-width digits (bug review 2026-12-05, U10-3).
  */
 import { formatDate } from "../styles";
 
@@ -33,11 +39,28 @@ function iso(y: number, m: number, d: number): string | null {
   return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
+/** Typed text as the patterns read it: full-width digits as plain ones,
+ *  no direction marks, no spaces around the separators. Every reader of
+ *  typed dates starts here: the expiry field's "month and year" pattern
+ *  read the raw text and passed "03 / 2027" on, which then came back as
+ *  the FIRST of the month (review 2026-12-06, L7). */
+export function tidyTypedDate(text: string): string {
+  return text
+    .normalize("NFKC")
+    // direction marks some locales put between the parts
+    .replace(/[\u200e\u200f\u061c]/g, "")
+    .trim()
+    // "15.03.2027 г." (the year's abbreviation in Bulgarian and Russian)
+    .replace(/\s*г\.?$/, "")
+    .replace(/\s*([./-])\s*/g, "$1")
+    .replace(/\.$/, "");
+}
+
 /** Parse typed text into "YYYY-MM-DD"; null when it is not a date. */
 export function parseTypedDate(text: string, lang?: string): string | null {
-  const s = text.trim();
+  const s = tidyTypedDate(text);
   let m: RegExpMatchArray | null;
-  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return iso(+m[1], +m[2], +m[3]);
+  if ((m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/))) return iso(+m[1], +m[2], +m[3]);
   if ((m = s.match(/^(\d{4})$/))) return iso(+m[1], 1, 1);
   if ((m = s.match(/^(\d{1,2})[./](\d{4})$/))) return iso(+m[2], +m[1], 1);
   if ((m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/))) return iso(+m[3], +m[2], +m[1]);
