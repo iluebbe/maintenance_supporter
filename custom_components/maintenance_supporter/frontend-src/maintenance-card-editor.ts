@@ -3,6 +3,7 @@
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import { t, langOf } from "./styles";
+import { checkField } from "./helpers/check-field";
 import type { HomeAssistant, CardConfig, HAUser, MaintenanceObjectResponse, SavedView } from "./types";
 import { CURRENT_USER } from "./helpers/assignees";
 import { STATUS_ORDER } from "./status-constants";
@@ -159,10 +160,7 @@ export class MaintenanceSupporterCardEditor extends LitElement {
    *  through and ticked, so it can be unticked. */
   private _staleRow(key: "filter_objects" | "filter_labels" | "filter_users", value: string) {
     return html`
-      <label class="object-row stale">
-        <input type="checkbox" .checked=${true} @change=${() => this._dropStale(key, value)} />
-        <span>${value}</span>
-      </label>
+      ${checkField({ cls: "object-row stale", checked: true, onChange: () => this._dropStale(key, value) }, html`<span>${value}</span>`)}
     `;
   }
 
@@ -266,12 +264,7 @@ export class MaintenanceSupporterCardEditor extends LitElement {
                 : html`
                 <div class="object-list">
                   ${objectRows.map((row) => html`
-                    <label class="object-row">
-                      <input type="checkbox"
-                        .checked=${row.checked}
-                        @change=${(e: Event) => this._toggleObject(row.entryId, row.name, (e.target as HTMLInputElement).checked)} />
-                      <span>${row.name}</span>
-                    </label>
+                    ${checkField({ cls: "object-row", checked: row.checked, onChange: (e: Event) => this._toggleObject(row.entryId, row.name, (e.target as HTMLInputElement).checked) }, html`<span>${row.name}</span>`)}
                   `)}
                   ${staleObjects.map((value) => this._staleRow("filter_objects", value))}
                 </div>
@@ -287,12 +280,7 @@ export class MaintenanceSupporterCardEditor extends LitElement {
           <div class="field-label">${t("card_filter_areas", L)}</div>
           <div class="object-list">
             ${areas.map((a) => html`
-              <label class="object-row">
-                <input type="checkbox"
-                  .checked=${selectedAreas.has(a.id)}
-                  @change=${(e: Event) => this._toggleArea(a.id, (e.target as HTMLInputElement).checked)} />
-                <span>${a.name}</span>
-              </label>
+              ${checkField({ cls: "object-row", checked: selectedAreas.has(a.id), onChange: (e: Event) => this._toggleArea(a.id, (e.target as HTMLInputElement).checked) }, html`<span>${a.name}</span>`)}
             `)}
           </div>
           <div class="field-help">${t("card_filter_areas_help", L)}</div>
@@ -302,12 +290,7 @@ export class MaintenanceSupporterCardEditor extends LitElement {
           <div class="field-label">${t("labels", L)}</div>
           <div class="object-list">
             ${labelNames.map((name) => html`
-              <label class="object-row">
-                <input type="checkbox"
-                  .checked=${selectedLabels.has(name)}
-                  @change=${(e: Event) => this._toggleLabel(name, (e.target as HTMLInputElement).checked)} />
-                <span>${name}</span>
-              </label>
+              ${checkField({ cls: "object-row", checked: selectedLabels.has(name), onChange: (e: Event) => this._toggleLabel(name, (e.target as HTMLInputElement).checked) }, html`<span>${name}</span>`)}
             `)}
             ${staleLabels.map((value) => this._staleRow("filter_labels", value))}
           </div>
@@ -316,12 +299,7 @@ export class MaintenanceSupporterCardEditor extends LitElement {
           <div class="field-label">${t("priority", L)}</div>
           <div class="object-list">
             ${TASK_PRIORITIES_HIGH_FIRST.map((pr) => html`
-              <label class="object-row">
-                <input type="checkbox"
-                  .checked=${selectedPriorities.has(pr)}
-                  @change=${(e: Event) => this._togglePriority(pr, (e.target as HTMLInputElement).checked)} />
-                <span>${t(`priority_${pr}`, L)}</span>
-              </label>
+              ${checkField({ cls: "object-row", checked: selectedPriorities.has(pr), onChange: (e: Event) => this._togglePriority(pr, (e.target as HTMLInputElement).checked) }, html`<span>${t(`priority_${pr}`, L)}</span>`)}
             `)}
           </div>
           <div class="field-help">${t("card_filter_priority_help", L)}</div>
@@ -330,19 +308,9 @@ export class MaintenanceSupporterCardEditor extends LitElement {
         <div class="field users-field">
           <div class="field-label">${t("task_section_people", L)}</div>
           <div class="object-list">
-            <label class="object-row">
-              <input type="checkbox" data-user=${CURRENT_USER}
-                .checked=${selectedUsers.has(CURRENT_USER)}
-                @change=${(e: Event) => this._toggleUser(CURRENT_USER, (e.target as HTMLInputElement).checked)} />
-              <span>${t("card_filter_users_me", L)}</span>
-            </label>
+            ${checkField({ cls: "object-row", value: CURRENT_USER, checked: selectedUsers.has(CURRENT_USER), onChange: (e: Event) => this._toggleUser(CURRENT_USER, (e.target as HTMLInputElement).checked) }, html`<span>${t("card_filter_users_me", L)}</span>`)}
             ${userRows.map((u) => html`
-              <label class="object-row">
-                <input type="checkbox" data-user=${u.id}
-                  .checked=${selectedUsers.has(u.id)}
-                  @change=${(e: Event) => this._toggleUser(u.id, (e.target as HTMLInputElement).checked)} />
-                <span>${u.name}</span>
-              </label>
+              ${checkField({ cls: "object-row", value: u.id, checked: selectedUsers.has(u.id), onChange: (e: Event) => this._toggleUser(u.id, (e.target as HTMLInputElement).checked) }, html`<span>${u.name}</span>`)}
             `)}
             ${staleUsers.map((value) => this._staleRow("filter_users", value))}
           </div>

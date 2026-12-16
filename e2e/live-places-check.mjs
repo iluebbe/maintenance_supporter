@@ -199,7 +199,7 @@ try {
       const form = [...sr.querySelectorAll("ha-form")].find((f) => f.schema && f.schema[0] && f.schema[0].name === "place");
       out.pickerValue = form ? form.data.place : null;
       const box = sr.querySelector(".place-on-site");
-      out.checked = box ? box.querySelector("input").checked : null;
+      out.checked = box ? box.querySelector("ha-checkbox, input").checked : null;
       out.hint = !!sr.querySelector(".place-hint");
       // In-box spill: each place element stays inside its container.
       const spill = [];

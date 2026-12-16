@@ -134,24 +134,24 @@ await shoot("bulk-edit.png", async ({ d }) => {
   panel._bulk.toggleMode();
   await panel.updateComplete;
   await sleep(300);
-  for (const box of [...root.querySelectorAll("label.cell.bulk-check input")].slice(0, 3)) {
+  for (const box of [...root.querySelectorAll(".cell.bulk-check :is(ha-checkbox, input)")].slice(0, 3)) {
     box.click();
     await panel.updateComplete;
   }
   // Select mode's ⋮ › Edit… (an item of HA's dropdown).
   void panel._bulk.edit("edit", panel._rowsFiltered(true));
   let dlg = null;
-  for (let i = 0; i < 20 && !dlg?.shadowRoot?.querySelector("input.set-priority"); i++) {
+  for (let i = 0; i < 20 && !dlg?.shadowRoot?.querySelector(".set-priority"); i++) {
     await sleep(250);
     dlg = root.querySelector("maintenance-bulk-edit-dialog");
   }
   const sr = dlg.shadowRoot;
-  sr.querySelector("input.set-warning").click();
+  sr.querySelector(".set-warning").click();
   await dlg.updateComplete;
   const days = sr.querySelector("input.warning");
   days.value = "7";
   days.dispatchEvent(new Event("change"));
-  sr.querySelector("input.set-priority").click();
+  sr.querySelector(".set-priority").click();
   await dlg.updateComplete;
   const prio = sr.querySelector("select.priority");
   prio.value = "high";

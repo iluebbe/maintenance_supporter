@@ -65,7 +65,7 @@ describe("documents-section", () => {
     urlInput.dispatchEvent(new Event("input"));
     await el.updateComplete;
 
-    el.shadowRoot!.querySelector<HTMLButtonElement>(".link-form .btn.primary")!.click();
+    el.shadowRoot!.querySelector<HTMLButtonElement>(".link-form .confirm")!.click();
     await el.updateComplete;
 
     const msg = sent.find((m) => m.type === "maintenance_supporter/documents/add_link");

@@ -636,9 +636,9 @@ step("edit a history entry's note", async () => {
   if (!(await entry.count())) return "no entry 'From the row' shown";
   await tap(entry.locator(".history-edit-btn"));
   const d = page.locator("maintenance-history-edit-dialog");
-  await d.locator("button.save").waitFor({ timeout: 8000 });
+  await d.locator(".actions .save").waitFor({ timeout: 8000 });
   await d.locator("textarea").first().fill("From the row, edited");
-  await tap(d.locator("button.save"));
+  await tap(d.locator(".actions .save"));
   return until(async () => ((await history(S.obj, S.t1)).some((e) => e.notes === "From the row, edited") ? null : "the note did not change"));
 }, async () => {
   await needActive();
@@ -655,7 +655,7 @@ step("delete a history entry", async () => {
   if (!(await entry.count())) return "no entry 'First clean' shown";
   await tap(entry.locator(".history-edit-btn"));
   const d = page.locator("maintenance-history-edit-dialog");
-  await tap(d.locator("button.delete-entry"));
+  await tap(d.locator(".actions .delete-entry"));
   await answer(/Delete/);
   return until(async () => {
     const h = await history(S.obj, S.t1);
@@ -683,7 +683,7 @@ step("documents: add a link", async () => {
   await tap(docsSection().locator("button.btn").filter({ hasText: /Add link/i }).first());
   await docsSection().locator('.link-form input[type="url"]').fill("https://example.com/washer-manual.pdf");
   await docsSection().locator(".link-form input").nth(1).fill("Washer manual");
-  await tap(docsSection().locator(".link-form .btn.primary"));
+  await tap(docsSection().locator(".link-form .confirm"));
   return until(async () => ((await docs(S.obj)).some((d) => d.url === "https://example.com/washer-manual.pdf" && d.title === "Washer manual") ? null : "no link stored"));
 }, needObject);
 step("documents: upload a file", async () => {
@@ -751,7 +751,7 @@ step("parts: adjust the stock by +3", async () => {
   // icon used to turn into a field without a name).
   const form = row.locator('ms-part-quick-form[data-kind="adjust"]');
   await form.locator("input.qty").fill("3");
-  await tap(form.locator("button.part-pill.confirm"));
+  await tap(form.locator(".part-pill.confirm"));
   return until(async () => eq("stock", (await parts(S.obj)).find((x) => x.id === S.part)?.stock, 5));
 }, async () => {
   await needObject();
@@ -905,7 +905,7 @@ async function selectTwo() {
     // Rendered is not on screen: the window draws a screen more below the
     // fold. A user scrolls until the row is in view; a click that scrolls it
     // there itself moves the window, and the rows' elements, under it.
-    const box = row.locator('input[type="checkbox"]').first();
+    const box = row.locator('ha-checkbox, input[type="checkbox"]').first();
     for (let i = 0; i < 20; i++) {
       const b = await box.boundingBox();
       if (b && b.y > 140 && b.y + b.height < VP.height - 40) break;
@@ -983,7 +983,7 @@ step("card: skip an overdue task with a reason (recorded as missed)", async () =
   const qa = await openCard(T3);
   await tap(qa.locator(".primary-row ha-button").filter({ hasText: /^\s*Skip\s*$/ }).first());
   await qa.locator(".inline-form ms-textfield input").first().fill("Not needed yet");
-  await tap(qa.locator(".inline-form button.btn.primary"));
+  await tap(qa.locator(".inline-form ha-button.confirm"));
   return until(async () => {
     const h = await history(S.obj, S.t3);
     const last = h[h.length - 1];
@@ -1433,7 +1433,7 @@ step("Today lists an overdue task of the household", async () => {
   const text = await panel.evaluate((p) => p.shadowRoot.querySelector(".today-view, .content")?.textContent || "");
   return text.includes(T1) ? null : "the overdue task is not on Today";
 }, async () => { await needActive(); await ws("task/update", { entry_id: S.obj, task_id: S.t1, last_performed: dayOffset(-60) }); await sleep(1000); });
-step("settings: Task row actions shows Icons while nobody chose", async () => {
+step("settings: Task row actions shows the buttons while nobody chose", async () => {
   await goOverview();
   await tap(panel.locator("ha-tab-group ha-tab, ha-tab-group-tab, ha-tab, .tab, [role=tab]").filter({ hasText: /^\s*Settings\s*$/ }).first());
   await sleep(2000);
@@ -1443,7 +1443,7 @@ step("settings: Task row actions shows Icons while nobody chose", async () => {
     const sel = row?.querySelector("ms-ha-select, select");
     return sel ? (sel.value ?? null) : null;
   });
-  return eq("row actions setting", shown, "icons");
+  return eq("row actions setting", shown, "buttons_compact");
 });
 step("objects view: the sort dropdown is Home Assistant's", async () => {
   await goList();

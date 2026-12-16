@@ -152,7 +152,7 @@ try {
       const sr = dlg && dlg.shadowRoot;
       if (!sr) return false;
       const form = [...sr.querySelectorAll("ha-form")].find((f) => f.schema && f.schema[0] && f.schema[0].name === "place");
-      const box = sr.querySelector(".place-on-site input");
+      const box = sr.querySelector(".place-on-site :is(ha-checkbox, input)");
       return !!form && form.data.place === zone && !!box && box.checked && !!sr.querySelector(".place-hint");
     },
   });

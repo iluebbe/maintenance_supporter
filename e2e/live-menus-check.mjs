@@ -461,7 +461,7 @@ async function runCombo(browserName, vp) {
       // The selection chip in the list's toolbar (HA's list pages).
       await tap(panel.locator(".ms-toolbar .ms-chip.icon-only").first());
       await sleep(600);
-      const box = panel.locator(".task-row, tr, .row").filter({ hasText: TASK_NAME }).locator('input[type="checkbox"]').first();
+      const box = panel.locator(".task-row, tr, .row").filter({ hasText: TASK_NAME }).locator('ha-checkbox, input[type="checkbox"]').first();
       await tap(box);
       await sleep(400);
       await tap(panel.locator(".bulk-more").first());

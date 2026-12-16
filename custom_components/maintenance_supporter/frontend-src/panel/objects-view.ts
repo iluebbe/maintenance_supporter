@@ -3,6 +3,7 @@
 
 import { html, nothing } from "lit";
 import { isSafeLink } from "../helpers/url";
+import { checkField } from "../helpers/check-field";
 import { objectRef } from "../helpers/reference";
 import { mdiQrcode } from "@mdi/js";
 import { t, formatDate, countText } from "../styles";
@@ -222,9 +223,9 @@ export function renderObjectCard(host: ObjectsViewHost, obj: MaintenanceObjectRe
       data-entry-id=${obj.entry_id}
       @click=${() => (bulk ? host._bulk.toggleObj(obj.entry_id) : host._showObject(obj.entry_id))}>
       ${bulk
-        ? html`<label class="obj-bulk-check bulk-check" @click=${(e: Event) => e.stopPropagation()}>
-            <input type="checkbox" .checked=${host._bulk.objSelected.has(obj.entry_id)} @change=${() => host._bulk.toggleObj(obj.entry_id)} />
-          </label>`
+        ? html`<span class="obj-bulk-check bulk-check" @click=${(e: Event) => e.stopPropagation()}>
+            ${checkField({ checked: host._bulk.objSelected.has(obj.entry_id), title: obj.object.name, onChange: () => host._bulk.toggleObj(obj.entry_id) }, nothing)}
+          </span>`
         : nothing}
       ${overdue ? html`<span class="overdue-dot" title="${t("has_overdue", L)}"></span>` : nothing}
       <div class="object-card-header">
@@ -318,8 +319,8 @@ function renderObjectsTable(host: ObjectsViewHost, tree: ObjectTree) {
               data-entry-id=${obj.entry_id}
               @click=${() => (host._bulk.objMode ? host._bulk.toggleObj(obj.entry_id) : host._showObject(obj.entry_id))}>
               ${host._bulk.objMode
-                ? html`<td class="oc-bulk"><input type="checkbox" .checked=${host._bulk.objSelected.has(obj.entry_id)}
-                    @click=${(e: Event) => e.stopPropagation()} @change=${() => host._bulk.toggleObj(obj.entry_id)} /></td>`
+                ? html`<td class="oc-bulk" @click=${(e: Event) => e.stopPropagation()}>
+                    ${checkField({ checked: host._bulk.objSelected.has(obj.entry_id), title: obj.object.name, onChange: () => host._bulk.toggleObj(obj.entry_id) }, nothing)}</td>`
                 : nothing}
               ${cols.map((key) => key === "name"
                 ? renderObjectNameCell(host, obj, L, depth, tree.children.get(obj.entry_id)?.length ?? 0, align)

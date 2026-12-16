@@ -30,6 +30,15 @@ export function onActivationKey(act: (e: KeyboardEvent) => void): (e: KeyboardEv
   };
 }
 
+/** Whether a key press goes into a field: a page-wide shortcut leaves it
+ *  alone. */
+export function isTyping(e: KeyboardEvent): boolean {
+  const target = e.composedPath()[0];
+  return target instanceof HTMLElement
+    && (target.tagName === "INPUT" || target.tagName === "TEXTAREA"
+      || target.tagName === "SELECT" || target.isContentEditable);
+}
+
 /** An inline field: Enter commits, Escape cancels. The restock, use, buy
  *  and dispose fields each spelled it out (DRY audit 2026-10-30, FE6-B8). */
 export function commitOnEnter(commit: () => void, cancel: () => void): (e: KeyboardEvent) => void {

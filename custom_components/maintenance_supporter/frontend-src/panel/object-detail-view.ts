@@ -259,7 +259,7 @@ export function renderObjectPage(host: ObjectDetailHost, obj: MaintenanceObjectR
         : html`<div class="task-table object-tasks">${[...visibleTasks].sort((a, b) =>
             statusRank(a.status) - statusRank(b.status) || (a.days_until_due ?? 99999) - (b.days_until_due ?? 99999),
           ).map((task) => html`
-            <div class="task-row${!task.enabled ? ' task-disabled' : ''}${host._objectSplitActive() && task.id === host._selectedTaskId ? ' selected' : ''}">
+            <div @click=${() => host._showTask(obj.entry_id, task.id)} class="task-row${!task.enabled ? ' task-disabled' : ''}${host._objectSplitActive() && task.id === host._selectedTaskId ? ' selected' : ''}">
               <span class="cell-badges">
                 ${host._statusBadge(task)}
                 ${!task.enabled ? html`<span class="badge-disabled">${t("disabled", L)}</span>` : nothing}
@@ -268,10 +268,10 @@ export function renderObjectPage(host: ObjectDetailHost, obj: MaintenanceObjectR
                   ? html`<span class="doc-badge" title="${docBadgeTitle(task.document_count, L)}"><ha-icon icon="mdi:paperclip"></ha-icon>${task.document_count}</span>`
                   : nothing}
               </span>
-              <span class="cell task-name" @click=${() => host._showTask(obj.entry_id, task.id)}>${host._listRef(obj.entry_id, task.id)}${renderTaskTitle(task.name, task.next_event_titles, triggerDetailText(task, host._lang))}</span>
+              <span class="cell task-name">${host._listRef(obj.entry_id, task.id)}${renderTaskTitle(task.name, task.next_event_titles, triggerDetailText(task, host._lang))}</span>
               <span class="task-sub${taskUserIds(task).length ? '' : ' task-sub-empty'}">${renderUserBadge(task, (id) => host._userService?.getUserName(id) ?? null, (id) => host._userService?.getPerson(id) ?? null)}</span>
               <span class="cell type">${taskTypeLabel(task.type, L)}</span>
-              <span class="due-cell" @click=${() => host._showTask(obj.entry_id, task.id)}>
+              <span class="due-cell">
                 ${renderDueText(task.days_until_due, task.last_performed, L)}
                 ${task.trigger_config
                   ? renderTriggerProgress(task, { trend: computeTrend(task, host._miniStatsData), lang: L })

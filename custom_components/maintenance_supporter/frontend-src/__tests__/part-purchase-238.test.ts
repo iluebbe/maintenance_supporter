@@ -187,7 +187,7 @@ describe("record a purchase (#238)", () => {
     expect(root.querySelector(".more") === null, "nothing left to add").to.equal(true);
 
     // the two buttons: cancel, then the one that books, filled
-    const actions = [...root.querySelectorAll<HTMLElement>(".foot .actions button")];
+    const actions = [...root.querySelectorAll<HTMLElement>(".foot .actions ha-button")];
     expect(actions.map((b) => b.textContent!.trim())).to.deep.equal(["Cancel", "Record purchase"]);
     expect(actions[1].classList.contains("confirm")).to.equal(true);
   });

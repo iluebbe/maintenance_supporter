@@ -101,7 +101,7 @@ try {
     const rows = [...dlg.shadowRoot.querySelectorAll(".used-part-row")];
     return rows.map((r) => ({
       label: r.querySelector(".used-part-check span").textContent.trim(),
-      checked: r.querySelector('input[type="checkbox"]').checked,
+      checked: r.querySelector('ha-checkbox, input[type="checkbox"]').checked,
     }));
   }, { finder: deepFindPanel });
   log("  rows:", JSON.stringify(uiRows));
@@ -116,8 +116,8 @@ try {
     const rows = [...dlg.shadowRoot.querySelectorAll(".used-part-row")];
     const filterRow = rows.find((r) => r.textContent.includes("Filter"));
     const sealRow = rows.find((r) => r.textContent.includes("Seal"));
-    filterRow.querySelector('input[type="checkbox"]').click();
-    sealRow.querySelector('input[type="checkbox"]').click();
+    filterRow.querySelector('ha-checkbox, input[type="checkbox"]').click();
+    sealRow.querySelector('ha-checkbox, input[type="checkbox"]').click();
     return true;
   }, { finder: deepFindPanel });
   assert(submitted === true, "selection adjusted");

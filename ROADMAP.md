@@ -700,11 +700,6 @@ left on purpose:
 ### 🟡 Left over from the classic look's removal (2.127.0)
 The classic look and its switch are gone. What the removal left for later:
 
-- **An idle rule's days so far on the task page**: the classic trigger card
-  showed how long the sensor had been quiet ("2.3 days"). The sensor rule
-  card shows the rule ("no change for 7 days") and the sensor's state, not
-  the time so far (`renderers/sparkline.progressSpec` has no `idle` case; the
-  list rows do show it).
 - **Names that still say "beta"**: `_betaStep`, `.beta-dialog`,
   `.beta-content`, the `beta_*` text keys, `task-dialog-beta*.test.ts`,
   `e2e/live-beta-editor-*.mjs`. Renaming is churn without a change in
@@ -713,10 +708,6 @@ The classic look and its switch are gone. What the removal left for later:
   an install that had it (a downgrade finds the choice), and the server
   still answers `features.beta_editor` and the trace's `enabled` for browser
   tabs on an older bundle. Both can go a few releases on.
-- **The docked task at the page's end**: a docked task pane nearly as tall
-  as the window slides up to 120 px out of view when the overview is
-  scrolled to its very end, past the list (the room for the create button
-  lies below the list). Scrolling back shows it.
 
 ### 🟡 Left over from 2.127.0 (architecture work, template rule, the round of 2026-12-09)
 Built on purpose without these; each is a decision to revisit, not a bug:
@@ -826,37 +817,6 @@ task's mutations, was decided against: a lifecycle method does not `await`
 between reading a task's state and writing it, which a test checks
 (`tests/test_task_mutations_atomic.py`), and a lock over a completion's tail
 would deadlock two objects that share a part pool.
-
-### 🟡 Small points from the browser walkthroughs of 2026-12-12/13 (chosen for after 2.127.0)
-Seen while every user story was played through by hand. None loses data:
-
-Behaviour:
-- A click into the middle of a dashboard row opens nothing; the whole row
-  should open the task, as on the Today tab.
-- After a task or an object is created nothing leads to it: a message with
-  *Open*.
-- Deleting a task from the docked pane ends on the object's page: stay on
-  the dashboard.
-- Escape does not close the docked task.
-- Recording more used parts than the stock holds gives no hint: a line under
-  the field, still allowed.
-- *Install Assist sentences*, switched on, showed no confirmation: reproduce
-  first.
-- The "Buy …" task shows a date under *Interval*: a label that fits.
-
-Wording:
-- *More details* stands three times below each other in the task editor.
-- The rule's row and the history show raw states ("off → on", "due_soon"):
-  Home Assistant's translated states.
-
-Looks:
-- At 320 px the chips of a row's second line are cut off hard.
-- The quick-action sheets of a task and an object cut a long name without an
-  ellipsis (the dialogs have one, `helpers/dialog-title.ts`).
-- A long type name ("Benutzerdefiniert") is 7 px wider than its column.
-- On a phone a lone separator dot can end a line in the task's head.
-- Checkboxes and Cancel buttons come in two designs: Home Assistant's
-  everywhere.
 
 ### 🟡 Deferred from the bug audit 2026-09-12
 

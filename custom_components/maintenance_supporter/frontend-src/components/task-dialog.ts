@@ -2,7 +2,7 @@
 
 import { LitElement, html, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import type { HomeAssistant, MaintenanceTask, NotificationTextKind, NotificationTexts, ReadingSlot, TaskPartLink, TriggerType, HAUser } from "../types";
+import type { CreatedRef, HomeAssistant, MaintenanceTask, NotificationTextKind, NotificationTexts, ReadingSlot, TaskPartLink, TriggerType, HAUser } from "../types";
 import { formStyles, nativeFieldStyles, t, langOf } from "../styles";
 import { UserService } from "../user-service";
 import { runWs } from "../helpers/ws-run";
@@ -767,6 +767,7 @@ export class MaintenanceTaskDialog extends LitElement {
     this._loading = true;
     this._error = "";
     this._templateError = "";
+    const isNew = !this._taskId;
     let next: number | undefined;
     try {
       // helpers/ws-run runWs: a refusal (or a payload that failed to build)
@@ -819,7 +820,12 @@ export class MaintenanceTaskDialog extends LitElement {
         this._open = false;
         this._series = [];
       }
-      this.dispatchEvent(new CustomEvent("task-saved"));
+      // A new task, once the dialog is out of the way: the panel offers to
+      // open it.
+      const created: CreatedRef | undefined = isNew && !this._open && savedTaskId && this._entryId
+        ? { entryId: this._entryId, taskId: savedTaskId, name: this._name.trim() }
+        : undefined;
+      this.dispatchEvent(new CustomEvent("task-saved", { detail: { created } }));
     } finally {
       this._loading = false;
     }

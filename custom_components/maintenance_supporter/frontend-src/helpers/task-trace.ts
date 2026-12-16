@@ -12,11 +12,12 @@
  *  their values in the details). Pure, unit-tested in task-trace.test.ts. */
 
 import { countText, formatDate, formatDateTime, formatNumber, formatRecurrence, formatUnit, monthName, t, withUnit } from "../styles";
-import { historyNoteText } from "./history-note";
+import { historyNoteLine } from "./history-note";
 import { whoCompleted } from "./object-history";
 import { conditionText } from "./task-rules";
 import { triggerValueText } from "./trigger-value";
 import { spanText } from "./span-text";
+import type { StateWords } from "./state-text";
 import { compoundLogic, triggerEntityIds } from "./trigger-entities";
 import { URGENT_STATUSES } from "../status-constants";
 import { ownTextKinds } from "./notification-texts";
@@ -91,6 +92,10 @@ export interface TraceOptions {
   stateRule?: boolean;
   /** An entity by its name: the steps named the sensor by its id. */
   entityName?: (entityId: string) => string;
+  /** The rule's states in words (helpers/state-text `ruleStateWords`). */
+  stateWords?: StateWords;
+  /** Any other entity's: the one a "done when" watches. */
+  entityStateWords?: StateWords;
   /** How many sensors the rule watches: a firing of a rule on several
    *  names its sensor. */
   sensors?: number;
@@ -227,7 +232,7 @@ export function eventItem(e: TraceEvent, lang: string, opts: TraceOptions = {}):
       const result = str(e.result);
       const minutes = Number(e.minutes);
       const entity = named(str(e.entity)) || "—";
-      const state = str(e.state) || "—";
+      const state = (str(e.state) && opts.entityStateWords ? opts.entityStateWords(str(e.entity), str(e.state)) : str(e.state)) || "—";
       const details: TraceDetail[] = [{ label: bare(t("complete_when", L)), value: `${entity} → ${state}` }];
       if (result === "not_due" && str(e.status)) details.push({ label: t("report_col_status", L), value: statusLabel(str(e.status), L) });
       return {
@@ -260,7 +265,7 @@ export function eventItem(e: TraceEvent, lang: string, opts: TraceOptions = {}):
       // The rule let go of the task by itself: what the sensor reads now
       // (an update entity: the version now installed).
       const installed = str(e.installed);
-      const state = str(e.state);
+      const state = str(e.state) && opts.stateWords ? opts.stateWords(str(e.entity), str(e.state)) : str(e.state);
       const value = typeof e.value === "number" && Number.isFinite(e.value) ? e.value : null;
       const text = installed
         ? fill(t("beta_trace_trigger_cleared_update", L), { installed })
@@ -381,6 +386,8 @@ export interface ChangeContext {
   userName: (userId: string) => string | null;
   /** The trigger sensor's unit, for a rule's values. */
   unit?: string;
+  /** A state in words (helpers/state-text `stateInWords`). */
+  stateWords?: (entityId: string, state: string, attribute?: string | null) => string;
 }
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -404,8 +411,9 @@ function ruleText(rule: TriggerConfig, ctx: ChangeContext): string {
     const all = compoundLogic(rule) === "AND";
     text = t(all ? "beta_rules_all_of" : "beta_rules_any_of", L).split("{n}").join(n);
   } else {
-    const who = triggerEntityIds(rule).map(ctx.entityName).join(", ");
-    const what = conditionText(rule, ctx.unit, L);
+    const ids = triggerEntityIds(rule);
+    const who = ids.map(ctx.entityName).join(", ");
+    const what = conditionText(rule, ctx.unit, L, ctx.stateWords && ids.length ? (s) => ctx.stateWords!(ids[0], s, rule.attribute) : undefined);
     text = who ? `${who}: ${what}` : what;
   }
   if (rule.trigger_hold_until_done) return `${text} · ${t("trigger_end_hold", L)}`;
@@ -449,7 +457,8 @@ export function changeValue(field: string, v: unknown, ctx: ChangeContext): stri
       if (!isRecord(v) || typeof v.entity_id !== "string") return "—";
       // As the task's badge says it: how long the state must hold, and
       // whether it also counts while the task is not due.
-      let text = `${ctx.entityName(v.entity_id)} → ${str(v.to_state) || "—"}`;
+      const state = str(v.to_state);
+      let text = `${ctx.entityName(v.entity_id)} → ${(state && ctx.stateWords?.(v.entity_id, state)) || state || "—"}`;
       const minutes = Number(v.for_minutes);
       if (Number.isFinite(minutes) && minutes > 0) text += ` ${t("complete_when_badge_for", L).replace("{minutes}", String(minutes))}`;
       if (v.any_time === true) text += `, ${t("complete_when_badge_any_time", L)}`;
@@ -568,11 +577,11 @@ export function historyItem(h: HistoryEntry, lang: string, opts: TraceOptions = 
   const type = str(h.type);
   const rawNote = str(h.notes).trim();
   const ownNote = type === "triggered" && rawNote === TRIGGER_NOTE;
-  const notes = ownNote ? "" : historyNoteText(rawNote, lang).trim();
+  const notes = ownNote ? "" : historyNoteLine(rawNote, lang);
   const short = notes.length > 80 ? `${notes.slice(0, 79)}…` : notes;
   const base = short ? `${t(type, lang)} · ${short}` : t(type, lang);
   const fired = type === "triggered"
-    ? triggerValueText(h, lang, { unit: opts.triggerUnit, stateRule: opts.stateRule, entityName: opts.entityName, sensors: opts.sensors })
+    ? triggerValueText(h, lang, { unit: opts.triggerUnit, stateRule: opts.stateRule, entityName: opts.entityName, stateWords: opts.stateWords, sensors: opts.sensors })
     : "";
   return {
     at: str(h.timestamp),

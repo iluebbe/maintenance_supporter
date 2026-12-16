@@ -10,6 +10,7 @@
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import { t, langOf, formatNumber, haTimeZoneHint } from "../styles";
+import { checkField } from "../helpers/check-field";
 import type { HomeAssistant, ReadingSlot, ReadingValue } from "../types";
 import { runWs } from "../helpers/ws-run";
 import { haWallTime } from "../helpers/ha-time";
@@ -505,13 +506,11 @@ export class MaintenanceHistoryEditDialog extends LitElement {
               const key = `${o.entry_id}:${o.part_id}`;
               const qty = this._partQty[key] || 0;
               return html`
-                <label class="part-row-edit">
-                  <input type="checkbox" .checked=${qty > 0}
-                    @change=${(e: Event) => {
-                      const on = (e.target as HTMLInputElement).checked;
-                      this._partQty = { ...this._partQty, [key]: on ? 1 : 0 };
-                    }} />
-                  <span class="part-label">${o.name}${o.foreign && o.object_name ? ` (${o.object_name})` : ""}</span>
+                <div class="part-row-edit">
+                  ${checkField({ cls: "part-label", checked: qty > 0, onChange: (e: Event) => {
+                    const on = (e.target as HTMLInputElement).checked;
+                    this._partQty = { ...this._partQty, [key]: on ? 1 : 0 };
+                  } }, html`<span>${o.name}${o.foreign && o.object_name ? ` (${o.object_name})` : ""}</span>`)}
                   ${qty > 0 ? html`
                     <input class="part-qty" type="number" min=${PART_QTY_RANGE[0]} max=${PART_QTY_RANGE[1]} step="0.01"
                       .value=${typed(String(qty))}
@@ -520,7 +519,7 @@ export class MaintenanceHistoryEditDialog extends LitElement {
                         if (!isNaN(v) && v > 0) this._partQty = { ...this._partQty, [key]: v };
                       }} />
                   ` : nothing}
-                </label>
+                </div>
               `;
             })}
           </div>
@@ -545,16 +544,18 @@ export class MaintenanceHistoryEditDialog extends LitElement {
         </div>
         ${error ? notice("error", error) : nothing}
         <div class="actions">
-          <button class="delete-entry" @click=${this._delete} ?disabled=${this._saving} title=${t("history_delete_entry", L)}>
+          <ha-button appearance="plain" variant="danger" class="delete-entry" @click=${this._delete} .disabled=${this._saving} title=${t("history_delete_entry", L)}>
             <ha-icon icon="mdi:delete-outline"></ha-icon> ${t("history_delete_entry", L)}
-          </button>
-          <button class="cancel" @click=${this.close} ?disabled=${this._saving}>
-            ${t("cancel", L)}
-          </button>
-          <button class="save" @click=${this._save} ?disabled=${this._saving || this._photos.uploading}
-            title=${this._photos.uploading ? t("uploading", L) : ""}>
-            ${this._saving ? t("saving", L) : t("save", L)}
-          </button>
+          </ha-button>
+          <div class="decide">
+            <ha-button appearance="plain" variant="neutral" class="cancel" @click=${this.close} .disabled=${this._saving}>
+              ${t("cancel", L)}
+            </ha-button>
+            <ha-button appearance="accent" class="save" @click=${this._save} .disabled=${this._saving || this._photos.uploading}
+              title=${this._photos.uploading ? t("uploading", L) : ""}>
+              ${this._saving ? t("saving", L) : t("save", L)}
+            </ha-button>
+          </div>
         </div>
     `, { title: t("history_edit_title", L) });
   }
@@ -609,7 +610,8 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     label:not([class]) > span,
     .cost-field > span { font-size: 12px; font-weight: 500; color: var(--secondary-text-color); }
     .cost-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    /* Two columns only where the cost switch leaves room for its amount. */
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
     input, textarea {
       padding: 8px 10px; font-size: 14px;
       background: var(--secondary-background-color, #2c2c2c);
@@ -619,27 +621,14 @@ export class MaintenanceHistoryEditDialog extends LitElement {
       width: 100%; box-sizing: border-box;
       font-family: inherit;
     }
-    .delete-entry { margin-right: auto; color: var(--error-color, #d32f2f); background: transparent; border: 1px solid var(--error-color, #d32f2f); border-radius: var(--ha-border-radius-md, 8px); padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .delete-entry { margin-inline-end: auto; }
+    /* Cancel and Save stay side by side when a phone has no room for three. */
+    .decide { display: flex; gap: 8px; margin-inline-start: auto; }
     .delete-entry ha-icon { --mdc-icon-size: 18px; }
     .actions {
-      display: flex; gap: 8px; justify-content: flex-end;
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;
       margin-top: 8px;
     }
-    button {
-      padding: 8px 16px; font-size: 14px;
-      border-radius: var(--ha-border-radius-md, 8px); cursor: pointer;
-      border: none; font-weight: 500;
-    }
-    button.cancel {
-      background: transparent;
-      color: var(--primary-text-color);
-      border: 1px solid var(--divider-color);
-    }
-    button.save {
-      background: var(--primary-color);
-      color: var(--text-primary-color, white);
-    }
-    button[disabled] { opacity: 0.5; cursor: wait; }
     .error {
       color: var(--error-color, #d32f2f);
       font-size: 13px; padding: 8px;
@@ -658,7 +647,10 @@ export class MaintenanceHistoryEditDialog extends LitElement {
       font-size: 14px;
     }
     .part-row-edit input[type="checkbox"] { width: auto; }
-    .part-label { flex: 1; color: var(--primary-text-color); }
+    .part-row-edit .part-label {
+      flex: 1; display: flex; flex-direction: row; align-items: center; gap: 8px;
+      color: var(--primary-text-color); font-size: 14px;
+    }
     .part-qty { width: 76px; }
     /* #161 phase 2: readings on the entry */
     .readings-block {

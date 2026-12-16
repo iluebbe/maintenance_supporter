@@ -30,6 +30,7 @@ import { topLayerStyles } from "./helpers/top-layer";
 /** The list search follows the box after this pause in typing. */
 const LIST_SEARCH_PAUSE_MS = 150;
 import type {
+  CreatedRef,
   HomeAssistant,
   MaintenanceObject,
   MaintenanceObjectResponse,
@@ -116,6 +117,7 @@ import { renderObjectDetail, renderObjectPage } from "./panel/object-detail-view
 import { renderAllObjects } from "./panel/objects-view";
 import { renderOverview } from "./panel/overview-view";
 import { onPartsFind, renderAllParts } from "./panel/parts-view";
+import { DockController } from "./panel/dock-controller";
 import { StickyPaneController } from "./panel/sticky-pane-controller";
 import { renderTaskDetail, taskDetailCtx } from "./panel/task-detail-context";
 import { TemplateGalleryController } from "./panel/template-gallery-controller";
@@ -219,7 +221,7 @@ export class MaintenanceSupporterPanel extends LitElement {
   @state() _mirrorTodoDefault: string[] = [];
   /** #273: user id → that person's own to-do list. */
   @state() _todoPersonLists: Record<string, string> = {};
-  /** #145: global "Task row actions" style (buttons_compact | buttons | icons). */
+  /** #145: global "Task row actions" style (buttons_compact | buttons). */
   /** Starts as this browser last saw it, so the first draw of the list
    *  already wears the household's style (helpers/settings-cache). */
   @state() _rowActionStyle = rememberedRowActionStyle();
@@ -382,6 +384,7 @@ export class MaintenanceSupporterPanel extends LitElement {
   readonly _bulk = new BulkActionsController(this);
   readonly _virt = new VirtualListController(this);
   readonly _sticky = new StickyPaneController(this);
+  readonly _dock = new DockController(this);
   readonly _links = new DeepLinkController(this);
 
   get _lang(): string {
@@ -1585,6 +1588,18 @@ export class MaintenanceSupporterPanel extends LitElement {
     this._fetchRuleStats(this._getTask(entryId, taskId));
   }
 
+  /** The docked task goes away; the list beside it stays as it is. False:
+   *  none is docked (its own page, a narrow panel). */
+  _closeDockedTask(): boolean {
+    const onObject = this._objectSplitActive();
+    if (!this._selectedTaskId || !(onObject || this._splitActive())) return false;
+    if (onObject) history.replaceState({ ...(history.state as PanelState | null), msp_task: null }, "");
+    else this._selectedEntryId = null;
+    this._selectedTaskId = null;
+    this._moreMenuOpen = false;
+    return true;
+  }
+
   // --- Toast ---
 
   /** Home Assistant's own toast, at the foot of the screen as for every
@@ -1736,7 +1751,9 @@ export class MaintenanceSupporterPanel extends LitElement {
       task_id: taskId,
       ...extra,
     });
-    if (res) this._showObject(entryId);
+    // Docked beside a list, the list stays; its own page has nothing left to
+    // show and gives way to the object.
+    if (res && !this._closeDockedTask()) this._showObject(entryId);
   }
 
   // v2.10.0: archive / unarchive a single task (reversible — no confirm).
@@ -1884,11 +1901,27 @@ export class MaintenanceSupporterPanel extends LitElement {
     if (e.detail.entry_id) this._showObject(e.detail.entry_id);
   };
 
-  private _onObjectSaved = async (e: CustomEvent<{ device_swap?: DeviceSwap }>): Promise<void> => {
+  private _onObjectSaved = async (e: CustomEvent<{ device_swap?: DeviceSwap; created?: CreatedRef }>): Promise<void> => {
     const swap = this._deviceSwapText(e.detail?.device_swap);
     if (swap) this._showToast(swap);
     await this._onDialogEvent();
+    this._offerCreated(e.detail?.created);
   };
+
+  private _onTaskSaved = async (e: CustomEvent<{ created?: CreatedRef } | null>): Promise<void> => {
+    await this._onDialogEvent();
+    this._offerCreated(e.detail?.created);
+  };
+
+  /** "Created: Dryer" with *Open*: the dialog closed on a list that may be
+   *  filtered, sorted or a page away, and nothing led to the new one. */
+  private _offerCreated(created: CreatedRef | undefined): void {
+    if (!created) return;
+    this._showActionToast(t("created_named", this._lang).split("{name}").join(created.name), t("doc_open", this._lang), () => {
+      if (created.taskId) this._showTask(created.entryId, created.taskId);
+      else this._showObject(created.entryId);
+    });
+  }
 
   /** "3 sensor links moved to the new device. 1 could not be matched." */
   private _deviceSwapText(swap: DeviceSwap | undefined): string {
@@ -2259,7 +2292,7 @@ export class MaintenanceSupporterPanel extends LitElement {
         .defaultWarningDays=${this._defaultWarningDays}
         .mirrorTodoDefault=${this._mirrorTodoDefault}
         .todoPersonLists=${this._todoPersonLists}
-        @task-saved=${this._onDialogEvent}
+        @task-saved=${this._onTaskSaved}
       ></maintenance-task-dialog>
       <maintenance-complete-dialog
         .hass=${this.hass}

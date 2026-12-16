@@ -15,6 +15,7 @@
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import { StatesRedrawGate } from "../helpers/hass-changes";
+import { checkField } from "../helpers/check-field";
 import { registerCustomCard } from "../helpers/register-card";
 import { langOf, t } from "../styles";
 import type { HomeAssistant, MaintenanceObjectResponse } from "../types";
@@ -173,24 +174,15 @@ export class MaintenanceSupporterPartsCardEditor extends LitElement {
             ? html`<div class="field-help">${t("parts_card_empty", L)}</div>`
             : html`<div class="object-list">
                 ${this._objects.map((o) => html`
-                  <label class="check-row">
-                    <input type="checkbox" .checked=${selected.has(o.entryId) || selected.has(o.name)}
-                      @change=${(e: Event) => this._toggleObject(o.entryId, o.name, (e.target as HTMLInputElement).checked)} />
-                    <span>${o.name}</span>
-                  </label>`)}
+                  ${checkField({ cls: "check-row", checked: selected.has(o.entryId) || selected.has(o.name),
+                    onChange: (e: Event) => this._toggleObject(o.entryId, o.name, (e.target as HTMLInputElement).checked) }, html`<span>${o.name}</span>`)}`)}
               </div>
               <div class="field-help">${t("card_filter_objects_help", L)}</div>`}
         </div>
-        <label class="check-row low-only">
-          <input type="checkbox" .checked=${!!c.low_only}
-            @change=${(e: Event) => this._set("low_only", (e.target as HTMLInputElement).checked)} />
-          <span>${t("parts_card_low_only", L)}</span>
-        </label>
-        <label class="check-row show-find">
-          <input type="checkbox" .checked=${c.show_find !== false}
-            @change=${(e: Event) => this._set("show_find", (e.target as HTMLInputElement).checked)} />
-          <span>${t("parts_card_show_find", L)}</span>
-        </label>
+        ${checkField({ cls: "check-row low-only", checked: !!c.low_only, onChange: (e: Event) => this._set("low_only", (e.target as HTMLInputElement).checked) },
+          html`<span>${t("parts_card_low_only", L)}</span>`)}
+        ${checkField({ cls: "check-row show-find", checked: c.show_find !== false, onChange: (e: Event) => this._set("show_find", (e.target as HTMLInputElement).checked) },
+          html`<span>${t("parts_card_show_find", L)}</span>`)}
       </div>
     `;
   }

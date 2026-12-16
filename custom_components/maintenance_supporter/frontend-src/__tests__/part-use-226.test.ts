@@ -112,7 +112,7 @@ describe("use a part outside a task (#226)", () => {
     const form = await openUse(row);
     expect(useOf(row) === pill, "the pill is still there").to.equal(true);
     expect(pill.hasAttribute("current")).to.equal(true);
-    const buttons = [...form.shadowRoot!.querySelectorAll<HTMLElement>(".actions button")];
+    const buttons = [...form.shadowRoot!.querySelectorAll<HTMLElement>(".actions ha-button")];
     expect(buttons.map((b) => b.textContent!.trim()), "cancel, then the one that books").to.deep.equal(["Cancel", "Use"]);
     expect(form.shadowRoot!.querySelector(".f-label")!.textContent).to.equal("How much was used");
     pill.shadowRoot!.querySelector<HTMLButtonElement>(".use-pill")!.click();

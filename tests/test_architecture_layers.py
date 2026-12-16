@@ -71,6 +71,7 @@ CORE = {
     "helpers.numbers",
     "helpers.parts",
     "helpers.pause",
+    "helpers.plain_notes",
     "helpers.prediction_cache",
     "helpers.print_pages",
     "helpers.qrcodegen",

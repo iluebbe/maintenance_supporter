@@ -19,10 +19,11 @@ import { historyPhotoIds } from "../helpers/history-photos";
 import { renderRefChip } from "../helpers/reference";
 import { entryReadingValues } from "../helpers/reading-slots";
 import { matchesQuery } from "../helpers/search-match";
-import { historyNoteText } from "../helpers/history-note";
+import { historyNoteText, renderHistoryNote } from "../helpers/history-note";
 import { triggerValueText, type TriggerValueContext } from "../helpers/trigger-value";
 import { entityName, triggerEntityIds } from "../helpers/trigger-entities";
 import { stampMs } from "../helpers/ha-time";
+import { ruleStateWords } from "../helpers/state-text";
 import { EDITABLE_HISTORY_TYPES } from "../status-constants";
 
 // Moved to status-constants (the calendar card's bundle shares it, FE-5).
@@ -82,6 +83,7 @@ export function triggerValueCtx(ctx: HistoryEntryContext): TriggerValueContext {
     unit: ctx.triggerUnit,
     stateRule: ctx.stateRule,
     entityName: (id) => entityName(ctx.hass, id),
+    stateWords: ruleStateWords(ctx.hass, ctx.task?.trigger_config),
     sensors: triggerEntityIds(ctx.task?.trigger_config).length,
     history: ctx.task?.history,
   };
@@ -248,7 +250,7 @@ export function renderHistoryEntry(entry: HistoryEntry, ctx: HistoryEntryContext
             : nothing}
         </div>
         <div class="history-date">${formatDateTime(entry.timestamp, L)}</div>` : nothing}
-        ${entry.notes ? html`<div class="history-notes">${historyNoteText(entry.notes, L)}</div>` : nothing}
+        ${entry.notes ? html`<div class="history-notes">${renderHistoryNote(entry.notes, L)}</div>` : nothing}
         ${renderHistoryPhotos(ctx.hass, entry)}
         ${renderHistoryReadings(entry, ctx)}
         ${entry.cost != null || entry.duration != null || fired || partsCost != null

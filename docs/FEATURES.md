@@ -122,7 +122,7 @@ it was last done, *done 23 d ago*, muted so it never reads as a status; the
 card and the object page do the same. A manual task without a due date also
 trades the green *OK* pill for a grey outlined **No due date** (2.103.4+,
 D#203), so it does not look like a task on schedule; its status stays `ok`
-for counts, filters, sensors and automations. On panels wider than ~1500 px the dashboard becomes a **master-detail split**: the task list stays on the left and the full task detail (trigger chart, KPIs, history, actions) docks on the right — clicking a task previews it in place instead of switching pages, and the detail's breadcrumb still opens the full page (2.71+). The docked detail never scrolls on its own: it docks scroll-aware — a detail taller than the window is pinned by its bottom edge while you scroll down and by its top edge on the way back up — and selecting a task parks it where you are looking, even at the end of a long list. The task detail page adds the full trigger chart
+for counts, filters, sensors and automations. On panels wider than ~1500 px the dashboard becomes a **master-detail split**: the task list stays on the left and the full task detail (trigger chart, KPIs, history, actions) docks on the right — clicking a task previews it in place instead of switching pages, and the detail's breadcrumb still opens the full page (2.71+). The docked detail never scrolls on its own: it docks scroll-aware — a detail taller than the window is pinned by its bottom edge while you scroll down and by its top edge on the way back up — and selecting a task parks it where you are looking, even at the end of a long list. *Escape* closes it (2.128+), and deleting the docked task keeps the list where it was. A click anywhere in a row opens its task; while you select several, it ticks the row. The task detail page adds the full trigger chart
 (current value vs. threshold over 7d–1y), KPI tiles, and the cost & duration
 history chart.
 
@@ -274,10 +274,16 @@ object and don't print a Complete QR for it.
 
 ### Markdown notes (2.67+)
 Task and object notes render as Markdown — bold, lists, links — on the task
-detail, the object detail and the quick-actions dialog. The note editors
-hint at it; printables deliberately stay plain text. A link may also open an
-app (#207): `[Boiler manual](obsidian://open?vault=Home&file=Boiler)`,
-`onenote:` or `mailto:` links work like web links.
+detail, the object detail and the quick-actions dialog. Since 2.128 the note
+of a completion in the task history and the notes of a spare part do too
+(D#320). A link may also open an app (#207):
+`[Boiler manual](obsidian://open?vault=Home&file=Boiler)`, `onenote:` or
+`mailto:` links work like web links.
+
+Places with a single line (the object's and the area's history, the trace,
+the objects table, the activity log, a spoken answer) show the words without
+the marks. Printed pages keep the lines and lists and print a link's address
+behind its text.
 
 ![Markdown notes on a task](images/task-notes-markdown.png)
 
@@ -402,7 +408,9 @@ booked like the parts of a completion, so a reusable part's used ones wait to
 be ready again, and the reorder threshold, its events and the buy reminder
 follow. Nothing is booked as spending, since there is no completion to value
 it on; for a part that counts when used, *Use* says so (such a part is best
-set to count when bought). *Adjust stock* stays for corrections.
+set to count when bought). *Adjust stock* stays for corrections. More than
+the stock holds can be booked, here and when a task is completed; a line
+below the amount says what is there (2.128+).
 
 ![Use on the washer fluid: a whole 5 l jug prefilled](images/part-use.png)
 
@@ -1300,7 +1308,7 @@ where doing it is all there is to record.
 - **Quick task creation** — `New Maintenance Task` button on the Tasks view opens the task dialog with an Object selector dropdown, no need to navigate into the parent first (1.0.44+)
 - **Operator mode** for non-admin HA users — non-admins get a read-only view (Complete / Skip / Reset / Postpone / Snooze / QR) so household members can run tasks without changing anything. Admins can **optionally delegate** create/edit/delete to selected non-admins via the **Panel Access** section — off by default, enforced server-side, toggled from the Settings tab or config flow. Orphaned ids surface as a fixable repair issue. Useful for shared/family/hotel setups (1.0.44+; server-enforced + opt-in 2.8.4)
 - **Per-object documentation URL** (1.4.0+) — store a link to the PDF manual / vendor page on each object. The link may also open an app (#207), for example a note in Obsidian (`obsidian://…`) or OneNote (`onenote:…`); links that run scripts or open local files (`javascript:`, `data:`, `file:` and the like) are refused. Shown as a clickable link in the object-detail header *and* on every task-detail page belonging to that object (1.4.1+) so the manual is always one click away from any maintenance task. When the URL field is empty, the object header, the objects-table "manual" column and the object-manual row on task-detail pages fall back to **attached documents in the "manual" category** (2.47+/2.48+), so an uploaded handbook counts as the object's manual everywhere the URL would show
-- **Per-object notes** (1.4.10+) — free-form multiline notes attached to each object: part numbers, replacement procedures, settings reminders, "spare key in garage drawer". Since 2.67 object and task notes render as **Markdown** (bold, lists, links — via HA's own sanitised renderer) on the object detail, task detail and quick-actions dialog; the note editors hint at it, and printables deliberately stay plain text
+- **Per-object notes** (1.4.10+) — free-form multiline notes attached to each object: part numbers, replacement procedures, settings reminders, "spare key in garage drawer". Since 2.67 object and task notes render as **Markdown** (bold, lists, links — via HA's own sanitised renderer) on the object detail, task detail and quick-actions dialog, since 2.128 also the notes of completions and spare parts (see *Markdown notes*); the note editors hint at it, and printed pages show the text without the marks
 - **Calendar tab** (1.5.0+) — rolling-list view of upcoming maintenance with a window chip toggle (**7 / 14 / 30 days, plus "1 year" since 1.5.2**; the year view collapses empty days so only the actually-eventful rows render). Time-based recurring tasks project up to 5 occurrences within the window at 55 % opacity to mark them as "hypothetical assuming you stay on schedule"; sensor-triggered tasks show only their current `next_due` since predicting the next sensor firing would be a guess. Each event row carries (1.5.1+): a small **source icon** — `mdi:clock-outline` for time-based or `mdi:trending-up` (HA primary color) for sensor-based — and, for sensor-based events, a *"predicted · {high|medium|low} confidence"* pill below the title (green / amber / red border) sourced from the `threshold_prediction_confidence` returned by the predictor. Visible in operator mode. Independent of the HA Calendar entity — stays inside the panel for the *"what's due soon?"* glance, with status pills and avg-cost per event
 - **Attach objects to existing HA devices** (2.19+): link an object to a device another integration already provides — its maintenance entities land on that device's page (the smart washing machine gets its descaling task right where its other entities live). **Object hierarchy**: nest objects under each other (anode rod under water heater) via HA's native device hierarchy. Linking to one of Maintenance Supporter's own devices — the object's identically-named twin the picker also lists — is rejected at save time (2.47+), and a link that breaks (device gone, or a pre-2.47 self-link) raises a **fixable Repairs notice** whose Fix button suggests the best-matching real device or removes the link
 - 98 object templates in 10 categories — Vehicle, Home & HVAC, Building & Safety, Household & Routines, Garden & Outdoor, Pool, Appliances, Pets, Tech & IT, Health (car, e-bike, caravan & motorhome, seasonal tires, HVAC, heat pump, split AC / air-to-air heat pump, evaporative cooler, solar PV, balcony solar, solar water heater, ventilation system, domestic water installation, fireplace, sauna, heating oil tank, smoke detectors, electrical safety, windows & doors, drains & fixtures, damp & mould, frost protection, bins & recycling, snow on the roof, flat roof & roof terrace, backflow valve & lifting station, septic system, small sewage treatment plant, private well, water storage tank, rainwater tank, sump pump, radon, termites, mosquitoes, wildfire, storm and earthquake preparation, emergency supplies, holiday home / cabin, tatami & futon care, shoes & outdoor clothing, inverter battery backup, garage door, standby generator, hot tub, robot and cordless vacuums, espresso machine, gas cooker & LPG cylinder, air purifier, RO water filter, irrigation, snow blower, roof moss, wooden deck & facade, litter box, aquarium, printer, NAS, UPS, wallbox, CPAP, hearing aids, …) — fully localized, curatable via Settings → Template gallery

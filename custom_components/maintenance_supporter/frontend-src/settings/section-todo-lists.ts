@@ -3,6 +3,7 @@
 
 import { html, nothing } from "lit";
 import type { HomeAssistant } from "../types";
+import { checkField } from "../helpers/check-field";
 import { t } from "../styles";
 import { MAX_MIRROR_TODO_LISTS, isOwnTodoList } from "../helpers/mirror-lists";
 import { entityName } from "../helpers/trigger-entities";
@@ -70,12 +71,8 @@ export function renderMirrorTodoDefault(host: TodoListsHost, L: string, stored: 
       </div>
       ${lists.length
         ? lists.map((id) => html`
-          <label class="setting-row mirror-todo-default-list">
-            <span class="setting-label">${entityName(host.hass, id)}</span>
-            <input type="checkbox" data-list=${id} .checked=${picked.includes(id)}
-              ?disabled=${full && !picked.includes(id)}
-              @change=${(e: Event) => toggle(id, (e.target as HTMLInputElement).checked)} />
-          </label>`)
+          ${checkField({ cls: "setting-row mirror-todo-default-list", value: id, checked: picked.includes(id), disabled: full && !picked.includes(id),
+            onChange: (e: Event) => toggle(id, (e.target as HTMLInputElement).checked), boxAfter: true }, html`<span class="setting-label">${entityName(host.hass, id)}</span>`)}`)
         : html`<div class="setting-row hint">${t("settings_mirror_todo_default_none", L)}</div>`}
   `;
 }

@@ -10,10 +10,10 @@ import { cleanLink, isSafeLink, linkScheme } from "./url";
  * available — test runners, exotic hosts — fall back to the plain pre-wrap
  * text these sites always rendered.
  *
- * Deliberately used ONLY on block-shaped notes (task detail, object detail,
- * object quick-actions). One-line ellipsized sites (table cells, history
- * rows) keep plain text: markdown would break their layout and their
- * `title` tooltips would still show raw source. Printables stay plain too.
+ * Used on block-shaped notes: a task's, an object's and a part's, and the
+ * note of a completion in the task history (D#320, `renderHistoryNote`).
+ * One-line sites (table cells, the object and area history, a step of the
+ * trace) take `notesPlainText`, printed pages `notesPrintText`.
  *
  * App links (#207): HA's sanitiser keeps only http(s), mailto, tel and ftp
  * links and empties every other href, so `[Manual](obsidian://…)` rendered
@@ -37,28 +37,70 @@ export function renderNotesMarkdown(
   return html`${notes}`;
 }
 
-/** Notes as one line of plain text for the one-line sites (a table cell and
- *  its tooltip): the marks of the markdown dropped, a link's text kept, line
- *  breaks as spaces. The objects table showed the raw source, "**Filter**
- *  [manual](https://…)" (column test on the faketime year, 2026-11-01). */
-export function notesPlainText(notes: string | null | undefined): string {
-  if (!notes) return "";
-  const lines = notes
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/<((?:https?|mailto):[^>\s]+)>/g, "$1")
+/** Whether a note has anything Markdown would draw differently. A plain
+ *  sentence does not need the element (a long history has hundreds). */
+export function hasMarkdown(notes: string): boolean {
+  return /[*_`~[\]<>#|\\]|^\s*[-+]\s|^\s*\d+[.)]\s|https?:\/\/|www\./m.test(notes);
+}
+
+/** A note's lines without the lines that are marks only (fences, rules). */
+function contentLines(notes: string): string[] {
+  return notes
     .split(/\r?\n/)
-    .filter((line) => !/^\s*(```|~~~)/.test(line) && !/^\s*([-*_])(\s*\1){2,}\s*$/.test(line))
-    .map((line) => line.replace(/^\s*(?:#{1,6}\s+|>\s?|[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+)/, ""));
-  return lines
-    .join(" ")
+    .filter((line) => !/^\s*(```|~~~)/.test(line) && !/^\s*([-*_])(\s*\1){2,}\s*$/.test(line));
+}
+
+/** The marks inside a line dropped, their text kept. */
+function withoutInlineMarks(text: string): string {
+  return text
     .replace(/(\*\*|__)(.+?)\1/g, "$2")
     .replace(/~~(.+?)~~/g, "$1")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/(^|[^\w*])\*(?!\s)([^*]*?\S)\*(?!\w)/g, "$1$2")
-    .replace(/(^|[^\w])_(?!\s)([^_]*?\S)_(?!\w)/g, "$1$2")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/(^|[^\w])_(?!\s)([^_]*?\S)_(?!\w)/g, "$1$2");
+}
+
+/** Notes as one line of plain text for the one-line sites (a table cell and
+ *  its tooltip): the marks of the markdown dropped, a link's text kept, line
+ *  breaks as spaces, the points of a list with commas between them. The objects table showed the raw source, "**Filter**
+ *  [manual](https://…)" (column test on the faketime year, 2026-11-01).
+ *  The server has the same for the activity log and the voice answers
+ *  (helpers/plain_notes.py; shared fixture plain-notes-vectors.json). */
+export function notesPlainText(notes: string | null | undefined): string {
+  if (!notes) return "";
+  const lines = contentLines(
+    notes
+      .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/<((?:https?|mailto):[^>\s]+)>/g, "$1"),
+  );
+  let text = "";
+  let inList = false;
+  for (const line of lines) {
+    const item = /^\s*(?:[-*+]|\d+[.)])\s+/.test(line);
+    const words = line.replace(/^\s*(?:#{1,6}\s+|>\s?|[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+)/, "").trim();
+    // The points of a list ran into each other without their marks.
+    if (text && words) text += item && inList && !/[.,:;!?]$/.test(text) ? ", " : " ";
+    text += words;
+    inList = item;
+  }
+  return withoutInlineMarks(text).replace(/\s+/g, " ").trim();
+}
+
+/** Notes for a printed page: the lines and the lists stay, the marks go, and
+ *  a link carries its address, since nobody can click on paper. */
+export function notesPrintText(notes: string | null | undefined): string {
+  if (!notes) return "";
+  const lines = contentLines(
+    notes
+      .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/\[([^\]]+)\]\(\s*<?([^)>\s]*)>?[^)]*\)/g, (_all, text: string, url: string) =>
+        url && url !== text ? `${text} (${url})` : text)
+      .replace(/<((?:https?|mailto):[^>\s]+)>/g, "$1"),
+  ).map((line) => line
+    .replace(/^(\s*)[-*+]\s+(?:\[[ xX]\]\s+)?/, "$1• ")
+    .replace(/^\s*(?:#{1,6}\s+|>\s?)/, ""));
+  return withoutInlineMarks(lines.join("\n")).trim();
 }
 
 /** The placeholder an app link travels as (".invalid" never resolves). */

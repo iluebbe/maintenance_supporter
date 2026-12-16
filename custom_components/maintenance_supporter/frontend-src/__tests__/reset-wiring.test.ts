@@ -87,7 +87,7 @@ describe("reset wiring (2.95)", () => {
     const { el } = await mountSetups();
     const sr = el.shadowRoot!;
     const offers = [...sr.querySelectorAll(".offer")];
-    expect(offers.map((o) => o.getAttribute("data-task"))).to.deep.equal(["t_brush", "t_blades"]);
+    expect(offers.map((o) => o.querySelector("input")!.value)).to.deep.equal(["t_brush", "t_blades"]);
     expect(text(offers[0].querySelector(".offer-before"))).to.contain("Roborock");
     expect(text(offers[0].querySelector(".offer-after"))).to.contain("Reset main brush consumable").and.not.contain("switched on");
     expect(text(offers[1].querySelector(".offer-after"))).to.contain("switched on");
@@ -109,7 +109,7 @@ describe("reset wiring (2.95)", () => {
     };
     expect(wire.items).to.deep.equal([{ entry_id: "obj_q7", task_id: "t_brush" }]);
     expect(heard).to.deep.equal([{ wired: 1 }]);
-    expect([...sr.querySelectorAll(".offer")].map((o) => o.getAttribute("data-task"))).to.deep.equal(["t_blades"]);
+    expect([...sr.querySelectorAll(".offer input")].map((o) => (o as HTMLInputElement).value)).to.deep.equal(["t_blades"]);
   });
 
   it("an older backend without offers shows no section", async () => {

@@ -103,6 +103,9 @@ export class StickyPaneController implements ReactiveController {
       this._state = nextStickyState(this._state, m);
     }
     const next = this._state;
+    // The create button floats at the list's right edge.
+    const right = document.documentElement.clientWidth - list.getBoundingClientRect().right;
+    list.style.setProperty("--ms-fab-right", `${Math.max(0, Math.round(right))}px`);
     pane.style.top = `${stickyTop(next.mode, m)}px`;
     pane.style.marginTop = next.marginTop > 0 ? `${next.marginTop}px` : "";
   }

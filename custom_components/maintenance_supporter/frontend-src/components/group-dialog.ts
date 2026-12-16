@@ -4,6 +4,7 @@ import { css, html, LitElement, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 
 import { t, langOf } from "../styles";
+import { checkField } from "../helpers/check-field";
 import { runWs } from "../helpers/ws-run";
 import "./ms-textfield";
 import type {
@@ -144,12 +145,7 @@ export class MaintenanceGroupDialog extends LitElement {
                         const key = `${obj.entry_id}:${task.id}`;
                         const checked = this._selected.has(key);
                         return html`
-                          <label class="task-row">
-                            <input type="checkbox"
-                              .checked=${checked}
-                              @change=${() => this._toggleTask(obj.entry_id, task.id)} />
-                            <span>${task.name}</span>
-                          </label>
+                          ${checkField({ cls: "task-row", checked, onChange: () => this._toggleTask(obj.entry_id, task.id) }, html`<span>${task.name}</span>`)}
                         `;
                       })}
                   </div>

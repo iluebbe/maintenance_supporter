@@ -228,7 +228,7 @@ async def test_instructions_speaks_only_stored_guidance(
     from custom_components.maintenance_supporter.intent import INTENT_TASK_INSTRUCTIONS
 
     task = _ok_task("Pump Service")
-    task["notes"] = "Bleed the housing before restarting."
+    task["notes"] = "**Bleed** the housing before restarting."
     task["checklist"] = ["Power off", "Swap seal", "Bleed housing"]
     task["consumes_parts"] = [{"part_id": "p1", "quantity": 2}]
     obj = make_object_entry(hass, tasks={TASK_ID_1: task}, name="Pool Pump", uid="intent_guide")

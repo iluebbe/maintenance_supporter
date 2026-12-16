@@ -21,7 +21,8 @@
  *      ${dialogTitleSlot(title)}
  *
  *  Not for ha-adaptive-dialog (helpers/modal-shell.ts): it has no
- *  `accessibleLabel` to hand on, so there the title stays Home Assistant's. */
+ *  `accessibleLabel` to hand on, so there the title stays Home Assistant's
+ *  element and only gets the ellipsis ({@link ellipsizeAdaptiveTitle}). */
 
 import { html, nothing, type TemplateResult } from "lit";
 
@@ -39,6 +40,36 @@ export function headerTitleProp(title: string | undefined): string | undefined {
 /** What `accessibleLabel` gets: the title, where the title is our own element. */
 export function accessibleLabelProp(title: string | undefined): string | undefined {
   return ownsDialogTitle() ? title : undefined;
+}
+
+/** The frames Home Assistant gets to draw its header before we stop looking. */
+const TITLE_FRAMES = 30;
+
+function findTitle(root: ParentNode | null): HTMLElement | null {
+  if (!root) return null;
+  const own = root.querySelector<HTMLElement>("#ha-dialog-title");
+  if (own) return own;
+  for (const el of root.querySelectorAll("*")) {
+    const inner = el.shadowRoot && findTitle(el.shadowRoot);
+    if (inner) return inner;
+  }
+  return null;
+}
+
+/** An ellipsis for the title ha-adaptive-dialog draws from `headerTitle` (a
+ *  bottom sheet on a phone, a dialog otherwise): "Filter prüfen und reinigen
+ *  im Dachg" ended at the edge. The element is in Home Assistant's shadow
+ *  roots, so the rule goes onto it once it is there; a core that names it
+ *  differently keeps the cut title. Call it on every render: turning the
+ *  phone swaps the sheet for the dialog. */
+export function ellipsizeAdaptiveTitle(dialog: Element | undefined, frames = TITLE_FRAMES): void {
+  if (!dialog) return;
+  const title = findTitle(dialog.shadowRoot);
+  if (title) {
+    Object.assign(title.style, { display: "block", minWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" });
+    return;
+  }
+  if (frames > 0) requestAnimationFrame(() => { if (dialog.isConnected) ellipsizeAdaptiveTitle(dialog, frames - 1); });
 }
 
 /** The title as ha-dialog's first child. One line, an ellipsis where it ends

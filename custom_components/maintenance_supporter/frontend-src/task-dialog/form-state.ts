@@ -677,6 +677,7 @@ export function ruleDraftOf(form: TaskForm): RuleDraft {
     requiredCount: form._requiredCompletion.length,
     allowSkip: form._allowSkip,
     requireTagScan: form._requireTagScan,
+    completesOnRecovery: form._autoCompleteOnRecovery && !form._holdUntilDone,
     checklistCount: form.checklistsEnabled ? form._checklistText.split("\n").filter((s) => s.trim()).length : 0,
     partsCount: Object.keys(form._consumesParts).length,
     responsibleUserId: form._responsibleUserId,

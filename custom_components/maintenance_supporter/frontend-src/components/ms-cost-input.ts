@@ -80,9 +80,10 @@ export class MsCostInput extends LitElement {
     nativeFieldStyles,
     css`
       :host { display: block; }
-      .wrap { display: flex; gap: 8px; align-items: stretch; }
+      .wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
       .sign {
         display: inline-flex;
+        min-height: 32px;
         flex: none;
         border: 1px solid var(--divider-color);
         border-radius: var(--ha-border-radius-md, 8px);
@@ -99,7 +100,7 @@ export class MsCostInput extends LitElement {
       }
       .kind.on { background: var(--primary-color); color: var(--text-primary-color, #fff); }
       .kind.credit.on { background: var(--success-color, #4caf50); }
-      .amount { flex: 1; min-width: 0; }
+      .amount { flex: 1 1 88px; width: 88px; min-width: 0; }
       .hint { margin-top: 4px; font-size: 12px; color: var(--secondary-text-color); }
     `,
   ];

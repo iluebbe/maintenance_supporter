@@ -758,6 +758,14 @@ export interface HassEntity {
   last_updated: string;
 }
 
+/** What a dialog just created, for the panel's "Created: … / Open". */
+export interface CreatedRef {
+  entryId: string;
+  /** A task; without it the object itself. */
+  taskId?: string;
+  name: string;
+}
+
 export interface HomeAssistant {
   connection: {
     // Result defaults to `any` (home-assistant-js-websocket ergonomics):

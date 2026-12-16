@@ -29,6 +29,8 @@
  *  what stands in where the element is missing. */
 
 import { css, html, type TemplateResult } from "lit";
+import { ref } from "lit/directives/ref.js";
+import { ellipsizeAdaptiveTitle } from "./dialog-title";
 import { haHas } from "./ha-has";
 import { topLayer, topLayerStyles } from "./top-layer";
 
@@ -94,7 +96,7 @@ export function renderModalShell(close: () => void, body: unknown, opts: { title
     // `closed` bubbles from HA components inside (a picker's list): only
     // the dialog's own closes it.
     return html`
-      <ha-adaptive-dialog open .headerTitle=${opts.title}
+      <ha-adaptive-dialog open .headerTitle=${opts.title} ${ref((el) => ellipsizeAdaptiveTitle(el))}
         @closed=${(e: Event) => { if (e.target === e.currentTarget) close(); }}>
         <div class="ha-shell-body">${body}</div>
       </ha-adaptive-dialog>

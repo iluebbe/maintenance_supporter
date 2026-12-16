@@ -323,10 +323,10 @@ export class MsPartPurchase extends LitElement {
               : nothing}
           </span>
           <span class="actions">
-            <button class="part-pill cancel" @click=${() => this._close()}>${t("cancel", L)}</button>
-            <button class="buy-pill part-pill confirm" .disabled=${this._busy} @click=${() => this._record()}>
+            <ha-button size="small" appearance="plain" variant="neutral" class="part-pill cancel" @click=${() => this._close()}>${t("cancel", L)}</ha-button>
+            <ha-button size="small" appearance="accent" class="buy-pill part-pill confirm" .disabled=${this._busy} @click=${() => this._record()}>
               <ha-icon icon="mdi:check"></ha-icon>${t("part_bought_confirm", L)}
-            </button>
+            </ha-button>
           </span>
         </div>
       </div>

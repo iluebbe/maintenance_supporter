@@ -92,6 +92,7 @@ export function renderMemberAvatars(host: Host, L: string) {
     <div class="settings-section member-avatars" data-section="member_avatars">
       <h3>${t("member_avatars", L)}</h3>
       <p class="section-desc">${t("member_avatars_hint", L)}</p>
+      <div class="member-list">
       ${host._users.map((u) => {
         const person = personOf(u)!;
         const override = overrides[u.id] || {};
@@ -118,5 +119,6 @@ export function renderMemberAvatars(host: Host, L: string) {
               : nothing}
           </div>`;
       })}
+      </div>
     </div>`;
 }

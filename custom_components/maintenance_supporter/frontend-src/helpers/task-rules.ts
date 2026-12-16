@@ -62,6 +62,8 @@ export interface RuleDraft {
   completeWhenState: string;
   completeWhenFor: string;
   completeWhenAnyTime: boolean;
+  /** The sensor rule records the completion itself once it is over. */
+  completesOnRecovery?: boolean;
   quickOn: boolean;
   requiredCount: number;
   allowSkip: boolean;
@@ -81,6 +83,8 @@ export interface RuleContext {
   lang: string;
   entityName: (entityId: string) => string;
   userName: (userId: string) => string;
+  /** A state in words (helpers/state-text); without it as it is stored. */
+  stateWords?: (entityId: string, state: string, attribute?: string | null) => string;
 }
 
 /** The calendar kinds the dialog offers as schedule types. */
@@ -188,7 +192,7 @@ export function scheduleBadges(d: RuleDraft, lang: string): string[] {
 
 /** The sensor rule as a sentence (its entities are the row's chips): the
  *  form read as the rule it saves, worded like the task page and the trace. */
-export function triggerSentence(d: RuleDraft, lang: string): string {
+export function triggerSentence(d: RuleDraft, lang: string, stateWords?: RuleContext["stateWords"]): string {
   const L = lang;
   if (d.trigger.type === "compound") {
     const key = d.compoundLogic === "OR" ? "beta_rules_any_of" : "beta_rules_all_of";
@@ -199,15 +203,18 @@ export function triggerSentence(d: RuleDraft, lang: string): string {
     return d.trigger.template.trim() ? conditionText(configFromTypeFields(d.trigger), null, L) : t("beta_rules_template_missing", L);
   }
   if (!d.triggerEntityIds.length) return t("beta_rules_pick_entity", L);
-  return conditionText(configFromTypeFields(d.trigger), d.triggerUnit, L);
+  const tc = configFromTypeFields(d.trigger);
+  const id = d.triggerEntityIds[0];
+  return conditionText(tc, d.triggerUnit, L, stateWords ? (s) => stateWords(id, s, tc.attribute) : undefined);
 }
 
 /** One sensor's part of a stored rule, worded like the rule row of the beta
  *  editor ("below 60%", "goes up by 40 since the last completion", "changes
  *  to paper_jam"), with the sensor's unit. The task page's sensor rows say
  *  it under each sensor (renderers/sparkline.ts); a compound passes each
- *  condition. */
-export function conditionText(tc: TriggerConfig, unit: string | null | undefined, lang: string): string {
+ *  condition. `words`: the sensor's states as Home Assistant names them
+ *  (helpers/state-text), "changes to Problem" instead of "on". */
+export function conditionText(tc: TriggerConfig, unit: string | null | undefined, lang: string, words: (state: string) => string = (s) => s): string {
   const L = lang;
   const v = (n: number) => withUnit(formatNumber(n, L), unit, L);
   const parts: string[] = [];
@@ -227,8 +234,8 @@ export function conditionText(tc: TriggerConfig, unit: string | null | undefined
       break;
     case "state_change": {
       // One state or several on each side: "changes from off or standby".
-      const from = stateList(tc.trigger_from_state);
-      const to = stateList(tc.trigger_to_state);
+      const from = stateList(tc.trigger_from_state).map(words);
+      const to = stateList(tc.trigger_to_state).map(words);
       if (from.length) parts.push(fill(t("beta_rules_changes_from", L), { state: formatOrList(from, L) }));
       if (to.length) parts.push(fill(t("beta_rules_changes_to", L), { state: formatOrList(to, L) }));
       if (!from.length && !to.length) parts.push(t("beta_rules_changes", L));
@@ -269,10 +276,13 @@ export function completionSentence(d: RuleDraft, ctx: RuleContext): { text: stri
   if (d.completeWhenEntity && d.completeWhenState.trim()) {
     const name = ctx.entityName(d.completeWhenEntity);
     chips.push(name);
-    text = fill(t("complete_when_badge", L), { entity: name, state: d.completeWhenState.trim() });
+    const state = d.completeWhenState.trim();
+    text = fill(t("complete_when_badge", L), { entity: name, state: ctx.stateWords?.(d.completeWhenEntity, state) ?? state });
     const hold = parseInt(d.completeWhenFor, 10);
     if (Number.isFinite(hold) && hold > 0) text += ` · ${fill(t("complete_when_badge_for", L), { minutes: formatNumber(hold, L) })}`;
     if (d.completeWhenAnyTime) text += ` · ${t("complete_when_badge_any_time", L)}`;
+  } else if (d.completesOnRecovery && d.scheduleType === "sensor_based") {
+    text = t("auto_complete_on_recovery", L);
   } else {
     text = t("beta_rules_by_hand", L);
   }
@@ -316,7 +326,7 @@ export function buildRuleRows(d: RuleDraft, ctx: RuleContext): RuleRow[] {
     rows.push({
       id: "trigger",
       icon: TRIGGER_ICONS[d.trigger.type] ?? "mdi:gauge",
-      text: triggerSentence(d, L),
+      text: triggerSentence(d, L, ctx.stateWords),
       chips: [...new Set(ids)].map((id) => ctx.entityName(id)),
       badges: !compound && !template && d.triggerEntityIds.length > 1
         ? [t(d.entityLogic === "all" ? "entity_logic_all" : "entity_logic_any", L)]

@@ -1,0 +1,20 @@
+{
+  "note": "Notes as one line of plain text: helpers/notes-markdown.ts notesPlainText and helpers/plain_notes.py must agree.",
+  "vectors": [
+    ["", ""],
+    ["Filter changed", "Filter changed"],
+    ["Filter changed\nSeal checked", "Filter changed Seal checked"],
+    ["Line one\r\nline two", "Line one line two"],
+    ["**Filter** changed, _twice_, with `care`", "Filter changed, twice, with care"],
+    ["__Both__ and *one* and ~~none~~", "Both and one and none"],
+    ["# Service\n\n- oil\n- [x] filter\n+ belt\n1. first\n2) second", "Service oil, filter, belt, first, second"],
+    ["Seal changed:\n- valve oiled\n- sieve *rinsed*.\n- tray dried\n\nBring an O-ring", "Seal changed: valve oiled, sieve rinsed. tray dried Bring an O-ring"],
+    ["> quoted\n---\nafter", "quoted after"],
+    ["See the [manual](https://example.com/m) or <https://example.com/x>", "See the manual or https://example.com/x"],
+    ["![seal](https://example.com/s.png) is worn", "seal is worn"],
+    ["```\ncode\n```", "code"],
+    ["part_number_12 and 2 * 3 * 4", "part_number_12 and 2 * 3 * 4"],
+    ["mqtt_user wrote snake_case", "mqtt_user wrote snake_case"],
+    ["5 * a lot", "5 * a lot"]
+  ]
+}

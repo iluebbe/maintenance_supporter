@@ -141,7 +141,7 @@ describe("history delete: the confirm names the parts that go back", () => {
     el.openEdit(draft);
     await el.updateComplete;
     await new Promise((r) => setTimeout(r, 20));
-    el.shadowRoot!.querySelector<HTMLButtonElement>("button.delete-entry")!.click();
+    el.shadowRoot!.querySelector<HTMLButtonElement>(".delete-entry")!.click();
     let dlg: MaintenanceConfirmDialog | null = null;
     for (let i = 0; i < 50 && !dlg?.shadowRoot?.querySelector("ha-dialog"); i++) {
       await new Promise((r) => setTimeout(r, 10));

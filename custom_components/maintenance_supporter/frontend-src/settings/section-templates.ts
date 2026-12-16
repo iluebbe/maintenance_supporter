@@ -48,14 +48,10 @@ export function renderTemplateToggles(host: Host, L: string) {
               <ha-icon icon=${(host._templateCategories[catId]?.icon as string) || "mdi:folder-outline"}></ha-icon>
               <span class="tpl-group-name">${catName(catId)}</span>
               <span class="tpl-group-count">${enabled}/${tpls.length}</span>
-              <input
-                type="checkbox"
-                title=${t("settings_templates_toggle_group", L)}
-                .checked=${enabled === tpls.length}
-                @click=${(e: Event) => e.stopPropagation()}
-                @change=${(e: Event) =>
-                  host._toggleTemplateGroup(tpls.map((tpl) => tpl.id), (e.target as HTMLInputElement).checked)}
-              />
+              <span class="tpl-group-check" @click=${(e: Event) => e.stopPropagation()} @keydown=${(e: Event) => e.stopPropagation()}>
+                ${checkField({ title: t("settings_templates_toggle_group", L), checked: enabled === tpls.length,
+                  onChange: (e: Event) => host._toggleTemplateGroup(tpls.map((tpl) => tpl.id), (e.target as HTMLInputElement).checked) }, nothing)}
+              </span>
             </div>
             ${open
               ? tpls.map((tpl) => html`

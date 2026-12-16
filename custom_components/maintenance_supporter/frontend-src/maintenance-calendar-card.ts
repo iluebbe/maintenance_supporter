@@ -37,6 +37,7 @@ import {
   type HistoryEntryShape,
 } from "./helpers/calendar-bucket";
 import { haToday } from "./helpers/ha-time";
+import { checkField } from "./helpers/check-field";
 import { calendarStyles } from "./calendar-styles";
 import { menuIsHa, renderHaMenu } from "./helpers/menu";
 import { syncLocaleFromHass, sharedStyles, currencySymbolOf, t, ensureLocale, isLocaleLoaded, setProfilePrefs, formatDueDays, formatInterval, formatWeekday, formatMonth, langOf, formatCost, syncCurrencyDecimals} from "./styles";
@@ -752,33 +753,11 @@ class MaintenanceCalendarCardEditor extends LitElement {
             )}
           </select>
         </div>
-        <div class="row toggle">
-          <label for="chips">${t("cal_editor_show_chips", L)}</label>
-          <input
-            id="chips"
-            type="checkbox"
-            .checked=${showChips}
-            @change=${(e: Event) =>
-              this._valueChanged(
-                "show_window_chips",
-                (e.target as HTMLInputElement).checked,
-              )}
-          />
-        </div>
+        ${checkField({ cls: "row toggle", inputCls: "chips", checked: showChips, boxAfter: true,
+          onChange: (e: Event) => this._valueChanged("show_window_chips", (e.target as HTMLInputElement).checked) }, html`<span>${t("cal_editor_show_chips", L)}</span>`)}
         <div class="hint">${t("cal_editor_chips_hint", L)}</div>
-        <div class="row toggle">
-          <label for="userf">${t("cal_editor_show_user_filter", L)}</label>
-          <input
-            id="userf"
-            type="checkbox"
-            .checked=${showUserFilter}
-            @change=${(e: Event) =>
-              this._valueChanged(
-                "show_user_filter",
-                (e.target as HTMLInputElement).checked,
-              )}
-          />
-        </div>
+        ${checkField({ cls: "row toggle", inputCls: "userf", checked: showUserFilter, boxAfter: true,
+          onChange: (e: Event) => this._valueChanged("show_user_filter", (e.target as HTMLInputElement).checked) }, html`<span>${t("cal_editor_show_user_filter", L)}</span>`)}
         <div class="row">
           <label for="userv">${t("cal_editor_default_user", L)}</label>
           <select
@@ -795,19 +774,8 @@ class MaintenanceCalendarCardEditor extends LitElement {
             </option>
           </select>
         </div>
-        <div class="row toggle">
-          <label for="objf">${t("cal_editor_show_object_filter", L)}</label>
-          <input
-            id="objf"
-            type="checkbox"
-            .checked=${this._config.show_object_filter !== false}
-            @change=${(e: Event) =>
-              this._valueChanged(
-                "show_object_filter",
-                (e.target as HTMLInputElement).checked,
-              )}
-          />
-        </div>
+        ${checkField({ cls: "row toggle", inputCls: "objf", checked: this._config.show_object_filter !== false, boxAfter: true,
+          onChange: (e: Event) => this._valueChanged("show_object_filter", (e.target as HTMLInputElement).checked) }, html`<span>${t("cal_editor_show_object_filter", L)}</span>`)}
         <div class="hint">${t("cal_editor_object_hint", L)}</div>
       </div>
     `;
@@ -822,6 +790,9 @@ class MaintenanceCalendarCardEditor extends LitElement {
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      color: var(--primary-text-color);
+      font-size: 14px;
+      font-weight: 500;
     }
     label { font-weight: 500; color: var(--primary-text-color); font-size: 14px; }
     input[type="text"], select {

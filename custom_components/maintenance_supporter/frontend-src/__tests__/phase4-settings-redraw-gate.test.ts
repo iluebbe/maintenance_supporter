@@ -304,7 +304,7 @@ describe("Phase 4: what is typed or was just changed is never lost or shown late
   it("a ticked list shows at once, also when a state change falls into the same update", async () => {
     let answer!: (v: unknown) => void;
     const m = await mount({ handlers: { [UPDATE]: () => new Promise((resolve) => { answer = resolve; }) } });
-    const box = (id: string) => m.el.shadowRoot!.querySelector<HTMLInputElement>(`input[data-list="${id}"]`)!;
+    const box = (id: string) => m.el.shadowRoot!.querySelector<HTMLInputElement>(`.mirror-todo-default-list input[value="${id}"]`)!;
     const other = { "sensor.power": entity("sensor.power", "Power", "1") };
 
     // The state change first, then the tick: one update, whose only changed property is `hass`.
@@ -325,7 +325,7 @@ describe("Phase 4: what is typed or was just changed is never lost or shown late
   it("a refused change goes back to the stored value, also under a state change", async () => {
     let refuse!: (e: unknown) => void;
     const m = await mount({ handlers: { [UPDATE]: () => new Promise((_resolve, reject) => { refuse = reject; }) } });
-    const box = () => m.el.shadowRoot!.querySelector<HTMLInputElement>('input[data-list="todo.chores"]')!;
+    const box = () => m.el.shadowRoot!.querySelector<HTMLInputElement>('.mirror-todo-default-list input[value="todo.chores"]')!;
     box().checked = true;
     box().dispatchEvent(new Event("change"));
     await m.el.updateComplete;

@@ -17,6 +17,7 @@ import type { MaintenanceObject } from "../types";
 import type { ObjectHistoryEntry } from "./object-history";
 import { objectHistoryTotals } from "./object-history";
 import { escapeHtml as esc } from "./html-escape";
+import { notesPrintText } from "./notes-markdown";
 
 export interface ServiceRecordLabels {
   title: string;
@@ -189,7 +190,7 @@ export function buildServiceRecordHtml(
   };
 
   const notesOf = (e: ObjectHistoryEntry): string =>
-    [inc.notes ? e.notes : null, inc.person && e.completedBy ? `${labels.completedBy}: ${e.completedBy}` : null]
+    [inc.notes ? notesPrintText(e.notes) : null, inc.person && e.completedBy ? `${labels.completedBy}: ${e.completedBy}` : null]
       .filter(Boolean)
       .join(" · ");
 

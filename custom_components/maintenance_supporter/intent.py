@@ -71,6 +71,7 @@ from .helpers.intent_speech import async_load, async_refusal, speak, speak_count
 from .helpers.numbers import not_bool_int
 from .helpers.parts import is_part_low
 from .helpers.phases import current_phase, effective_field
+from .helpers.plain_notes import notes_plain_text
 from .helpers.shared_parts import live_parts
 from .parts_runtime import resolve_part_link
 
@@ -593,7 +594,7 @@ class TaskInstructionsIntent(intent.IntentHandler):
 
         notes = task.get("notes")
         if isinstance(notes, str) and notes.strip():
-            trimmed = notes.strip()
+            trimmed = notes_plain_text(notes)
             if len(trimmed) > 240:
                 trimmed = trimmed[:237] + "…"
             segments.append(_sp("guide_notes", lang, notes=trimmed))

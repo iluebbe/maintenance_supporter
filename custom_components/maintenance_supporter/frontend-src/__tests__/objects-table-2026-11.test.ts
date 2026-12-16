@@ -69,7 +69,7 @@ describe("objects table (2026-11)", () => {
 
   it("notesPlainText drops the marks and keeps the text", () => {
     expect(notesPlainText("**Filter** every year, see [the manual](https://example.com/m.pdf)")).to.equal("Filter every year, see the manual");
-    expect(notesPlainText("# Title\n- one\n- [x] two\n> quoted _really_ `code`")).to.equal("Title one two quoted really code");
+    expect(notesPlainText("# Title\n- one\n- [x] two\n> quoted _really_ `code`")).to.equal("Title one, two quoted really code");
     expect(notesPlainText("snake_case_name and 2*3*4 stay")).to.equal("snake_case_name and 2*3*4 stay");
     expect(notesPlainText(null)).to.equal("");
   });

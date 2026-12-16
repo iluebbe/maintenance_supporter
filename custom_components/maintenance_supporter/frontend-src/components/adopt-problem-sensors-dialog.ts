@@ -337,13 +337,9 @@ export class MaintenanceAdoptProblemSensorsDialog extends LitElement {
                         .filter(Boolean)
                         .join(" · ");
                       return html`
-                        <label class="row">
-                          <input
-                            type="checkbox"
-                            .checked=${checked}
-                            @change=${() => this._toggle(s.entity_id)}
-                          />
-                          <div class="row-main">
+                        <div class="row">
+                          ${checkField({ checked, title: s.name, onChange: () => this._toggle(s.entity_id) }, nothing)}
+                          <div class="row-main" @click=${() => this._toggle(s.entity_id)}>
                             <div class="row-top">
                               <span class="row-name">${s.name}</span>
                               <span class="chip ${active ? "chip-active" : "chip-ok"}">
@@ -385,7 +381,7 @@ export class MaintenanceAdoptProblemSensorsDialog extends LitElement {
                                 </div>`
                               : nothing}
                           </div>
-                        </label>
+                        </div>
                       `;
                     })}
                   </div>

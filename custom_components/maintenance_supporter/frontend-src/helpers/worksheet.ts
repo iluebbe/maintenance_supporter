@@ -16,6 +16,7 @@
 import type { MaintenanceTask } from "../types";
 import { displayTimeZone, ymdIn } from "./ha-time";
 import { escapeHtml as esc } from "./html-escape";
+import { notesPrintText } from "./notes-markdown";
 
 export interface WorksheetLabels {
   title: string;          // "Work sheet"
@@ -149,7 +150,7 @@ export function buildTaskWorksheetHtml(
   </table>
   ${checklist ? `<h2>${esc(L.checklist)}</h2><ul class="check">${checklist}</ul>` : ""}
   ${partsLines.length ? `<h2>${esc(L.parts)}</h2><ul class="check">${partsLines.map((line) => `<li><span class="box"></span>${esc(line)}</li>`).join("")}</ul>` : ""}
-  ${task.notes ? `<h2>${esc(L.notes)}</h2><div class="notes">${esc(task.notes)}</div>` : ""}
+  ${task.notes ? `<h2>${esc(L.notes)}</h2><div class="notes">${esc(notesPrintText(task.notes))}</div>` : ""}
   ${excerpt ? `<h2>${esc(L.manualExcerpt)}</h2>
     <div class="excerpt">${esc(excerpt.title)} — ${esc(L.pages)} ${excerpt.startPage}–${excerpt.endPage}:
       <a href="${esc(excerpt.url)}" target="_blank" rel="noopener">PDF</a>

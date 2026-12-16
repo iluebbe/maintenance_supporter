@@ -1,2 +1,0 @@
-/*! maintenance_supporter frontend 2.127.0 */
-import{a as u,b as i,c as p,e as s}from"./chunk-RKH546WB.js";import{f as r}from"./chunk-RXQKQWLB.js";var m=Symbol("never bound"),n=class extends p{constructor(t){super(t);this._last=m;if(t.type!==u.PROPERTY||t.name!=="value")throw new Error("typed() binds the value property: .value=${typed(x)}")}render(t){return t}update(t,[e]){if(e===this._last)return r;this._last=e;let o=e==null?"":String(e);return t.element.value===o?r:(s(t),o)}},b=i(n);export{b as a};

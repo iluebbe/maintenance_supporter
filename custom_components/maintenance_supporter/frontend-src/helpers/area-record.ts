@@ -7,6 +7,7 @@
 
 import type { AreaHistoryEntry, AreaTotals, CostBuckets, CostBucket, ObjectCostRow } from "./area-history";
 import { escapeHtml as esc } from "./html-escape";
+import { notesPrintText } from "./notes-markdown";
 
 export interface AreaRecordLabels {
   title: string;
@@ -107,7 +108,7 @@ export function buildAreaRecordHtml(
 
   const entryRows = done
     .map((e) => {
-      const notes = [e.notes, e.completedBy ? `${labels.completedBy}: ${e.completedBy}` : null].filter(Boolean).join(" · ");
+      const notes = [notesPrintText(e.notes), e.completedBy ? `${labels.completedBy}: ${e.completedBy}` : null].filter(Boolean).join(" · ");
       const task = e.phaseName ? `${e.taskName} · ${e.phaseName}` : e.taskName;
       return `<tr>
       <td class="nowrap">${esc(fmt.date(e.timestamp))}</td>

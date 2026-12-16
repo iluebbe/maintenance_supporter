@@ -300,10 +300,10 @@ export class MaintenanceBatteryFleetSection extends LitElement {
             ${c.rechargeable ? html`<span class="bf-cell-tag">${t("battery_fleet_cells_rechargeable", L)}</span>` : nothing}
           </label>`)}
         <div class="bf-cells-actions">
-          <button class="bf-cells-cancel" @click=${() => { this._choosing = null; }}>${t("cancel", L)}</button>
-          <button class="bf-cells-ok" .disabled=${this._marking} @click=${() => this._confirmCells()}>
+          <ha-button size="small" appearance="plain" variant="neutral" class="bf-cells-cancel" @click=${() => { this._choosing = null; }}>${t("cancel", L)}</ha-button>
+          <ha-button size="small" appearance="accent" class="bf-cells-ok" .disabled=${this._marking} @click=${() => this._confirmCells()}>
             ${t("battery_fleet_mark_one", L)}
-          </button>
+          </ha-button>
         </div>
       </div>
     `;
@@ -1350,21 +1350,6 @@ export class MaintenanceBatteryFleetSection extends LitElement {
       color: var(--secondary-text-color);
     }
     .bf-cells-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .bf-cells-actions button {
-      padding: 6px 12px;
-      border-radius: var(--ha-border-radius-md, 8px);
-      border: 1px solid var(--divider-color);
-      background: transparent;
-      color: var(--primary-text-color);
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .bf-cells-actions .bf-cells-ok {
-      background: var(--primary-color);
-      border-color: var(--primary-color);
-      color: var(--text-primary-color, #fff);
-    }
     .bf-roster-hint {
       font-size: 12px;
       color: var(--secondary-text-color);

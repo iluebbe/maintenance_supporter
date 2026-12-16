@@ -37,6 +37,18 @@ function show(el?: Element): void {
 
 export const topLayer = ref(show);
 
+/** Whether a dialog or one of our overlays stands open anywhere in the page,
+ *  Home Assistant's own (more-info, a picker) included. For a key that acts
+ *  on the page behind it; the focus need not be inside the dialog. HA's toast
+ *  and tooltips are popovers too, and no reason to wait. */
+export function layerOpen(root: ParentNode = document): boolean {
+  for (const el of root.querySelectorAll("*")) {
+    if (el.localName === "dialog" ? (el as HTMLDialogElement).open : el.classList.contains("top-layer")) return true;
+    if (el.shadowRoot && layerOpen(el.shadowRoot)) return true;
+  }
+  return false;
+}
+
 /** Undo the browser's popover box (centred, fit-content, framed, Canvas
  *  colours). Zero specificity: each overlay's own rules still win, and
  *  `display` stays theirs, so an overlay whose popover was closed by the

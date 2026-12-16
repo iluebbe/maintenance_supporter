@@ -5,6 +5,7 @@
 import { html, nothing } from "lit";
 import { buildRuleRows, deviceEntityFacts, ruleChoices, suggestionsFor } from "../helpers/task-rules";
 import type { RuleChoice, RuleRowId } from "../helpers/task-rules";
+import { stateInWords } from "../helpers/state-text";
 import { entityName } from "../helpers/trigger-entities";
 import { t } from "../styles";
 import { renderCompletionSection } from "./completion-section";
@@ -45,10 +46,11 @@ export function renderRules(host: RulesHost, L: string) {
     lang: L,
     entityName: (id) => entityName(host.hass, id),
     userName: (id) => host._userName(id),
+    stateWords: (id, state, attribute) => stateInWords(host.hass, id, state, attribute),
   });
   const byId = new Map(rows.map((r) => [r.id, r]));
   const groups: Array<{ title: string; ids: RuleRowId[]; add?: boolean }> = [
-    { title: t("task_section_details", L), ids: ["task"] },
+    { title: t("task_section_task", L), ids: ["task"] },
     { title: t("task_section_schedule", L), ids: ["schedule", "trigger"], add: true },
     { title: t("task_section_completion", L), ids: ["completion"] },
     { title: t("task_section_people", L), ids: ["people"] },
@@ -111,7 +113,7 @@ export function renderRules(host: RulesHost, L: string) {
 
 export function sidebarTitle(sel: RuleRowId | "add", L: string): string {
   switch (sel) {
-    case "task": return t("task_section_details", L);
+    case "task": return t("task_section_task", L);
     case "schedule": return t("task_section_schedule", L);
     case "trigger": return t("task_section_trigger", L);
     case "completion": return t("task_section_completion", L);

@@ -9,6 +9,7 @@ import { objectRef, parseRef, taskRef } from "../helpers/reference";
 import { t, formatDate } from "../styles";
 import { openSignedDocument } from "../helpers/document-url";
 import { docDisplayName } from "../helpers/document-categories";
+import { isTyping } from "../helpers/keyboard";
 import { topLayer } from "../helpers/top-layer";
 import { reactiveState } from "../helpers/controller-state";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
@@ -97,11 +98,7 @@ export class CommandPaletteController implements ReactiveController {
       && !e.ctrlKey && !e.metaKey && !e.altKey
       && !this.open
     ) {
-      const target = e.composedPath()[0];
-      const typing = target instanceof HTMLElement
-        && (target.tagName === "INPUT" || target.tagName === "TEXTAREA"
-          || target.tagName === "SELECT" || target.isContentEditable);
-      if (typing) return;
+      if (isTyping(e)) return;
       e.preventDefault();
       this.show();
       return;

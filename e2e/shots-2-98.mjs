@@ -171,9 +171,9 @@ if (want("history-delete-parts.png")) {
       for (let i = 0; i < 20; i++) {
         await sleep(250);
         dlg = panel.shadowRoot.querySelector("maintenance-history-edit-dialog");
-        if (dlg?.shadowRoot?.querySelector("button.delete-entry")) break;
+        if (dlg?.shadowRoot?.querySelector(".delete-entry")) break;
       }
-      dlg.shadowRoot.querySelector("button.delete-entry").click();
+      dlg.shadowRoot.querySelector(".delete-entry").click();
       for (let i = 0; i < 20; i++) {
         await sleep(250);
         const c = window.__deep((el) => el.tagName === "MAINTENANCE-CONFIRM-DIALOG" && el.shadowRoot && el.shadowRoot.querySelector("ha-dialog[open], ha-dialog"))[0];

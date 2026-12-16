@@ -236,7 +236,7 @@ describe("bug audit 2026-09-26 #2, tranche 4 (frontend)", () => {
         pickFiles(el.shadowRoot!, ["a.png"]);
         await tick();
         await el.updateComplete;
-        const save = el.shadowRoot!.querySelector<HTMLButtonElement>("button.save")!;
+        const save = el.shadowRoot!.querySelector<HTMLButtonElement>(".save")!;
         expect(save.disabled, "no save while uploading").to.equal(true);
         (el as unknown as HistoryEditPriv)._set("notes", "changed");
         await (el as unknown as HistoryEditPriv)._save();

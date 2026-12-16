@@ -84,24 +84,26 @@ export const settingsViewStyles = [personStyles, weekdayChipStyles, css`
       cursor: pointer;
       gap: 12px;
     }
+    /* One grid for all people, the rows' cells its items: as a line of its
+       own each row put its second column where its name ended, so a long
+       name pushed it out of line. Same for .member-list. */
     .notify-per-person {
+      display: grid;
+      grid-template-columns: fit-content(45%) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px 12px;
       padding: 10px 0;
       border-bottom: 1px solid var(--divider-color, #e0e0e0);
     }
-    .notify-person-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 6px 0 0;
-      flex-wrap: wrap;
-    }
+    .notify-per-person > .setting-label { grid-column: 1 / -1; }
+    .notify-person-row { display: contents; }
     .notify-person-name {
+      grid-column: 1;
       font-weight: 500;
       min-width: 120px;
+      overflow-wrap: anywhere;
     }
     .notify-person-target {
-      flex: 1;
-      min-width: 160px;
       font-size: 0.9em;
       word-break: break-word;
       color: var(--secondary-text-color, #727272);
@@ -109,9 +111,39 @@ export const settingsViewStyles = [personStyles, weekdayChipStyles, css`
     .notify-person-target.muted {
       font-style: italic;
     }
+    @media (max-width: 480px) {
+      .notify-person-row {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 12px;
+        padding: 2px 0;
+      }
+      .notify-person-target { grid-column: 1; }
+      .notify-person-row > button { grid-area: 1 / 2 / span 2; }
+    }
     /* #169 follow-up: member avatar editor */
-    .member-avatar-row { display: flex; align-items: center; gap: 10px; padding: 6px 0 0; flex-wrap: wrap; }
-    .member-avatar-name { font-weight: 500; min-width: 120px; }
+    .member-avatars { container-type: inline-size; }
+    .member-list {
+      display: grid;
+      grid-template-columns: auto fit-content(18em) auto auto auto;
+      /* As high as the reset button, which only some rows have. */
+      grid-auto-rows: minmax(34px, auto);
+      justify-content: start;
+      align-items: center;
+      gap: 2px 10px;
+    }
+    .member-avatar-row { display: contents; }
+    .member-avatar-row > .person-avatar { grid-column: 1; }
+    .member-avatar-name { font-weight: 500; min-width: 120px; overflow-wrap: anywhere; }
+    /* Too narrow for one line each: the colours below the name. */
+    @container (max-width: 620px) {
+      .member-list { grid-template-columns: auto minmax(0, 1fr) auto; grid-auto-rows: auto; justify-content: stretch; row-gap: 6px; }
+      .member-avatar-name { min-width: 0; }
+      .member-palette, .member-reset { grid-column: 2 / -1; justify-self: start; }
+      .member-avatar-row:not(:last-child) > :last-child { margin-bottom: 8px; }
+    }
     .member-initials {
       width: 4.5em; padding: 4px 6px; text-align: center; text-transform: uppercase;
       border: 1px solid var(--divider-color, #e0e0e0); border-radius: var(--ha-border-radius-md, 8px);

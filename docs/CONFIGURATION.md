@@ -234,7 +234,7 @@ Tasks are created within an object's options flow via **Add Task** or managed vi
 | `required_completion_fields` | list | `[]` | Details the task demands on completion — any of `notes`, `cost`, `duration`, `photo`, `user`. Enforced centrally, so a button press, to-do tick, NFC tap, notification button, voice command or service call is refused rather than recording a bare completion; automatic completions (trigger recovery) are exempt |
 | `last_performed` | date | *(none)* | — | Date the task was last completed. When unset, `next_due` is anchored on `created_at` (set to today on creation), so the task transitions to OVERDUE after `interval_days` instead of being due "today" forever. |
 | `created_at` | date | *(today on create)* | — | Anchor date for `next_due` when `last_performed` is unset. Set automatically; serialized in ConfigEntry. Migrated from earliest history timestamp for pre-v1.0.34 entries. |
-| `notes` | string (multiline, ≤2000 chars) | `""` | — | General notes about the task. Rendered as **Markdown** on the task detail since 2.67 |
+| `notes` | string (multiline, ≤2000 chars) | `""` | — | General notes about the task. Rendered as **Markdown** on the task detail since 2.67 (a completion's notes in the history since 2.128) |
 | `documentation_url` | string | `""` | — | URL to external documentation or manual; app links (`obsidian://…`) work too (#207) |
 | `responsible_user_id` | string | `""` | — | HA user ID of the person responsible for this task |
 | `assignee_pool` (2.17+) | list[string] | `[]` | max 25 | HA user IDs sharing this task (*Shared with*). With ≥2 members and a `rotation_strategy`, `responsible_user_id` advances to the next member on every completion. Without a rotation and without a responsible person, the task is meant for each of them: each one's reminders and *My Tasks* |
@@ -283,7 +283,7 @@ is dynamic state (Store). Parts round-trip through JSON export/import
 | `mpn` | string | `""` | ≤64 | Manufacturer part number — spares often have no retail barcode, so this is usually the sharpest identifier |
 | `gtin` | string | *(none)* | 8/12/13/14 digits | Barcode number, validated against the GS1 **GTIN** family check digit — covers **EAN-13** (worldwide), **UPC-A** (North America), EAN-8 and GTIN-14 |
 | `storage_location` | string | `""` | ≤120 | Where the part physically lives ("basement shelf B, box 3") — shown before the job (task detail / work sheet) and on the buy task |
-| `notes` | string | `""` | ≤500 | Free-form notes about the part (compatible models, "order two, one always fails") |
+| `notes` | string | `""` | ≤500 | Free-form notes about the part (compatible models, "order two, one always fails"). Rendered as **Markdown** since 2.128 |
 | `product_url` | string | `""` | http(s), ≤500 | Direct link to buy the part — wins over the shopping search |
 | `unit` | string | `""` | ≤16 | Display unit for the stock ("pcs", "kg", "L") |
 | `cost` | number | *(none)* | 0–100000 | Price — per **package** when `package_size` is set, else per unit; completing a buy task offers cost = packages × price |

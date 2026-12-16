@@ -203,15 +203,15 @@ export class MaintenanceGroupsSectionCard extends LitElement {
                                   this._editingName = (e.target as HTMLInputElement).value;
                                 }}
                                 @keydown=${(e: KeyboardEvent) => this._onKeyDown(e, this._saveEdit.bind(this))} />
-                              <button class="btn small primary"
-                                @click=${this._saveEdit}
-                                ?disabled=${this._busy || !this._editingName.trim()}>
-                                ${t("save", L)}
-                              </button>
-                              <button class="btn small"
+                              <ha-button size="small" appearance="plain" variant="neutral" class="group-cancel"
                                 @click=${() => { this._editingId = null; }}>
                                 ${t("cancel", L)}
-                              </button>
+                              </ha-button>
+                              <ha-button size="small" appearance="accent" class="group-save"
+                                @click=${this._saveEdit}
+                                .disabled=${this._busy || !this._editingName.trim()}>
+                                ${t("save", L)}
+                              </ha-button>
                             `
                           : html`
                               <span class="group-name">${g.name || "Unnamed"}</span>
@@ -324,7 +324,6 @@ export class MaintenanceGroupsSectionCard extends LitElement {
       font-family: inherit;
     }
     /* Card-specific overrides on the shared .btn */
-    .btn.small { padding: 4px 8px; font-size: 12px; }
     .btn ha-icon { --mdc-icon-size: 16px; }
   `];
 }

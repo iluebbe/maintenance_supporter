@@ -29,9 +29,10 @@ import {
   type ServiceRecordTask,
 } from "../helpers/service-record";
 import { openHtmlInNewTab, preopenTab, signDocumentPath } from "../helpers/document-url";
+import { checkField } from "../helpers/check-field";
 import { FullHistoryLoader } from "../helpers/full-history";
 import { objectRef, taskRef } from "../helpers/reference";
-import { historyNoteText } from "../helpers/history-note";
+import { historyNoteLine, historyNoteText } from "../helpers/history-note";
 import { docDisplayName, isPhotoDocument } from "../helpers/document-categories";
 import { LS_KEYS, lsGet, lsSet } from "../helpers/storage-keys";
 import "./ms-date-field";
@@ -275,12 +276,10 @@ export class MaintenanceObjectHistorySection extends LitElement {
   private _renderPrintOptions() {
     const L = this._lang;
     const inc = this._printInclude;
-    const box = (key: keyof ServiceRecordInclude, labelKey: string, disabled = false) => html`
-      <label class="opt ${disabled ? "disabled" : ""}">
-        <input type="checkbox" .checked=${inc[key]} ?disabled=${disabled}
-          @change=${(e: Event) => this._toggleInclude(key, (e.target as HTMLInputElement).checked)} />
-        <span>${t(labelKey, L)}</span>
-      </label>`;
+    const box = (key: keyof ServiceRecordInclude, labelKey: string, disabled = false) => checkField({
+      cls: `opt ${disabled ? "disabled" : ""}`, checked: inc[key], disabled,
+      onChange: (e: Event) => this._toggleInclude(key, (e.target as HTMLInputElement).checked),
+    }, html`<span>${t(labelKey, L)}</span>`);
     const byTask = this._printLayout === "by_task";
     return html`
       <div class="print-options" role="dialog" aria-label=${t("print_options_title", L)}>
@@ -389,7 +388,7 @@ export class MaintenanceObjectHistorySection extends LitElement {
                         : nothing}
                       ${e.duration != null ? html`<span>${formatDuration(e.duration, L)}</span>` : nothing}
                     </span>
-                    ${e.notes ? html`<span class="notes" title=${historyNoteText(e.notes, L)}>${historyNoteText(e.notes, L)}</span>` : nothing}
+                    ${e.notes ? html`<span class="notes" title=${historyNoteLine(e.notes, L)}>${historyNoteLine(e.notes, L)}</span>` : nothing}
                   </div>
                 `)}
               </div>

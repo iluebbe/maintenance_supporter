@@ -5,7 +5,7 @@
 import { css } from "lit";
 
 export const partPillStyles = css`
-  .part-pill {
+  button.part-pill {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -22,16 +22,15 @@ export const partPillStyles = css`
     cursor: pointer;
     white-space: nowrap;
   }
-  .part-pill:hover,
-  .part-pill.confirm {
+  button.part-pill:hover {
     border-color: var(--primary-color);
     color: var(--primary-color);
   }
-  .part-pill ha-icon {
+  button.part-pill ha-icon {
     --mdc-icon-size: 16px;
   }
   /* the pill whose form a host shows below its row */
-  :host([current]) .part-pill {
+  :host([current]) button.part-pill {
     border-color: var(--primary-color);
     color: var(--primary-color);
     background: color-mix(in srgb, var(--primary-color) 10%, transparent);
@@ -139,20 +138,12 @@ export const partFormStyles = css`
     gap: 8px;
     margin-inline-start: auto;
   }
-  .part-form .part-pill {
-    min-height: 36px;
-    padding: 2px 14px;
-    font-size: 13px;
-    border-radius: 18px;
+  /* Home Assistant's buttons, as high as the fields beside them */
+  .part-form .actions ha-button {
+    --ha-button-height: 36px;
   }
-  .part-form .part-pill.confirm {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-    color: var(--text-primary-color, #fff);
-    font-weight: 500;
-  }
-  .part-form .part-pill.confirm:disabled {
-    opacity: 0.6;
-    cursor: default;
+  .part-form .actions ha-icon {
+    --mdc-icon-size: 18px;
+    margin-inline-end: 4px;
   }
 `;

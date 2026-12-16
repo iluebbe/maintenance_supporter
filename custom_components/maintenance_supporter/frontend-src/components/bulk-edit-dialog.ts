@@ -184,8 +184,7 @@ export class MaintenanceBulkEditDialog extends LitElement {
     return html`
       <div class="hint">${t("bulk_edit_hint", L)}</div>
       <div class="row edit-row">
-        <input type="checkbox" class="set-warning" .checked=${this._setWarning} @change=${(e: Event) => (this._setWarning = (e.target as HTMLInputElement).checked)} />
-        <span class="grow">${t("warning_days", L)}</span>
+        ${checkField({ cls: "grow", inputCls: "set-warning", checked: this._setWarning, onChange: (e: Event) => (this._setWarning = (e.target as HTMLInputElement).checked) }, t("warning_days", L))}
         <input type="number" class="warning" min=${WARNING_DAYS_RANGE[0]} max=${WARNING_DAYS_RANGE[1]} .value=${typed(String(this._warning))} ?disabled=${!this._setWarning}
           @change=${(e: Event) => {
             const v = parseInt((e.target as HTMLInputElement).value, 10);
@@ -193,21 +192,18 @@ export class MaintenanceBulkEditDialog extends LitElement {
           }} />
       </div>
       <div class="row edit-row">
-        <input type="checkbox" class="set-priority" .checked=${this._setPriority} @change=${(e: Event) => (this._setPriority = (e.target as HTMLInputElement).checked)} />
-        <span class="grow">${t("priority", L)}</span>
+        ${checkField({ cls: "grow", inputCls: "set-priority", checked: this._setPriority, onChange: (e: Event) => (this._setPriority = (e.target as HTMLInputElement).checked) }, t("priority", L))}
         <select class="priority" .value=${this._priority} ?disabled=${!this._setPriority} @change=${(e: Event) => (this._priority = (e.target as HTMLSelectElement).value)}>
           ${TASK_PRIORITIES.map((p) => html`<option value=${p} ?selected=${this._priority === p}>${t(`priority_${p}`, L)}</option>`)}
         </select>
       </div>
       <div class="row edit-row">
-        <input type="checkbox" class="set-mute" .checked=${this._setMute} @change=${(e: Event) => (this._setMute = (e.target as HTMLInputElement).checked)} />
-        <span class="grow">${t("bulk_no_notifications", L)}</span>
-        <input type="checkbox" class="mute" .checked=${this._mute} ?disabled=${!this._setMute} @change=${(e: Event) => (this._mute = (e.target as HTMLInputElement).checked)} />
+        ${checkField({ cls: "grow", inputCls: "set-mute", checked: this._setMute, onChange: (e: Event) => (this._setMute = (e.target as HTMLInputElement).checked) }, t("bulk_no_notifications", L))}
+        ${checkField({ inputCls: "mute", title: t("bulk_no_notifications", L), checked: this._mute, disabled: !this._setMute, onChange: (e: Event) => (this._mute = (e.target as HTMLInputElement).checked) }, nothing)}
       </div>
       <div class="row edit-row">
-        <input type="checkbox" class="set-quick" .checked=${this._setQuick} @change=${(e: Event) => (this._setQuick = (e.target as HTMLInputElement).checked)} />
-        <span class="grow">${t("quick_complete_label", L)}</span>
-        <input type="checkbox" class="quick" .checked=${this._quick} ?disabled=${!this._setQuick} @change=${(e: Event) => (this._quick = (e.target as HTMLInputElement).checked)} />
+        ${checkField({ cls: "grow", inputCls: "set-quick", checked: this._setQuick, onChange: (e: Event) => (this._setQuick = (e.target as HTMLInputElement).checked) }, t("quick_complete_label", L))}
+        ${checkField({ inputCls: "quick", title: t("quick_complete_label", L), checked: this._quick, disabled: !this._setQuick, onChange: (e: Event) => (this._quick = (e.target as HTMLInputElement).checked) }, nothing)}
       </div>
     `;
   }

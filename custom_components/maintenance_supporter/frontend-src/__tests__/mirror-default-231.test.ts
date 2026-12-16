@@ -164,7 +164,7 @@ describe("default to-do lists (#231): Settings → General", () => {
 
   it("offers every to-do list but our own and writes the ticked ones", async () => {
     const { el, sent, boxes } = await mount(["todo.family"]);
-    expect(boxes().map((b) => b.dataset.list)).to.deep.equal(["todo.cloud", "todo.family"]);
+    expect(boxes().map((b) => b.value)).to.deep.equal(["todo.cloud", "todo.family"]);
     expect(boxes().map((b) => b.checked)).to.deep.equal([false, true]);
     expect(el.shadowRoot!.querySelector(".mirror-todo-default")!.textContent).to.contain("unless the task picks its own lists or none");
 
@@ -180,7 +180,7 @@ describe("default to-do lists (#231): Settings → General", () => {
   it("keeps a saved list that is not loaded, and stops at five", async () => {
     const five = ["todo.a", "todo.b", "todo.c", "todo.d", "todo.e"];
     const { boxes } = await mount(five);
-    const ids = boxes().map((b) => b.dataset.list);
+    const ids = boxes().map((b) => b.value);
     expect(ids.slice(0, 5)).to.deep.equal(five);
     const free = boxes().filter((b) => !b.checked);
     expect(free.length).to.equal(2);

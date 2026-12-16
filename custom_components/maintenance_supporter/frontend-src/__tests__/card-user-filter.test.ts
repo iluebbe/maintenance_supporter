@@ -159,7 +159,7 @@ describe("maintenance-card editor: people (#310)", () => {
       stale: r.classList.contains("stale"),
     }));
   const tick = async (el: HTMLElement & { updateComplete: Promise<boolean> }, id: string, on: boolean) => {
-    const box = el.shadowRoot!.querySelector<HTMLInputElement>(`.users-field input[data-user="${id}"]`)!;
+    const box = el.shadowRoot!.querySelector<HTMLInputElement>(`.users-field input[value="${id}"]`)!;
     box.checked = on;
     box.dispatchEvent(new Event("change"));
     await el.updateComplete;

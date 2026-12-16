@@ -15,7 +15,7 @@
 
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import { sharedStyles, t, formatDate, formatInterval, formatRecurrence, formatCost, formatDuration, currencySymbolOf, langOf, syncCurrencyDecimals} from "../styles";
+import { sharedStyles, t, formatDate, formatInterval, formatCost, formatDuration, currencySymbolOf, langOf, scheduleFact, syncCurrencyDecimals } from "../styles";
 import { runWs } from "../helpers/ws-run";
 import { snoozedMessage, type SnoozeResult } from "../helpers/snooze";
 import { focusModalShell, modalShellStyles, renderModalShell, shellIsHa } from "../helpers/modal-shell";
@@ -667,7 +667,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
                     ? html`<span><strong>${t("last_performed", L)}:</strong> ${formatDate(task.last_performed, L)}</span>`
                     : nothing}
                   ${(task.schedule?.kind && !["manual", "one_time"].includes(task.schedule.kind)) || task.interval_days != null
-                    ? html`<span><strong>${t("interval", L)}:</strong> ${formatRecurrence(task, L)}</span>`
+                    ? html`<span><strong>${scheduleFact(task, L).label}:</strong> ${scheduleFact(task, L).value}</span>`
                     : nothing}
                   ${phaseLabel(task)
                     ? html`<span><strong>${t("phase_current", L)}:</strong> ${phaseLabel(task)}</span>`
@@ -688,12 +688,12 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
                       <ms-textfield label=${t("skip_reason", L)} .value=${this._skipReason}
                         @input=${(e: Event) => { this._skipReason = (e.target as HTMLInputElement).value; }}></ms-textfield>
                       <div class="inline-actions">
-                        <button class="btn cancel" @click=${() => { this._showSkip = false; }} ?disabled=${this._busy}>
+                        <ha-button appearance="plain" variant="neutral" class="cancel" @click=${() => { this._showSkip = false; }} .disabled=${this._busy}>
                           ${t("cancel", L)}
-                        </button>
-                        <button class="btn primary" @click=${this._onSkipConfirm} ?disabled=${this._busy}>
+                        </ha-button>
+                        <ha-button appearance="accent" class="confirm" @click=${this._onSkipConfirm} .disabled=${this._busy}>
                           ${t("skip", L)}
-                        </button>
+                        </ha-button>
                       </div>
                     </div>
                   `
@@ -709,12 +709,12 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
                         @value-changed=${(e: CustomEvent) => { this._resetDate = e.detail.value as string; }}
                       ></ms-date-field>
                       <div class="inline-actions">
-                        <button class="btn cancel" @click=${() => { this._showReset = false; }} ?disabled=${this._busy}>
+                        <ha-button appearance="plain" variant="neutral" class="cancel" @click=${() => { this._showReset = false; }} .disabled=${this._busy}>
                           ${t("cancel", L)}
-                        </button>
-                        <button class="btn primary" @click=${this._onResetConfirm} ?disabled=${this._busy}>
+                        </ha-button>
+                        <ha-button appearance="accent" class="confirm" @click=${this._onResetConfirm} .disabled=${this._busy}>
                           ${t("reset", L)}
-                        </button>
+                        </ha-button>
                       </div>
                     </div>
                   `
@@ -730,13 +730,13 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
                         @value-changed=${(e: CustomEvent) => { this._postponeDate = e.detail.value as string; }}
                       ></ms-date-field>
                       <div class="inline-actions">
-                        <button class="btn cancel" @click=${() => { this._showPostpone = false; }} ?disabled=${this._busy}>
+                        <ha-button appearance="plain" variant="neutral" class="cancel" @click=${() => { this._showPostpone = false; }} .disabled=${this._busy}>
                           ${t("cancel", L)}
-                        </button>
-                        <button class="btn primary qa-postpone-confirm" @click=${this._onPostponeConfirm}
-                          ?disabled=${this._busy || !this._postponeDate}>
+                        </ha-button>
+                        <ha-button appearance="accent" class="confirm qa-postpone-confirm" @click=${this._onPostponeConfirm}
+                          .disabled=${this._busy || !this._postponeDate}>
                           ${t("postpone", L)}
-                        </button>
+                        </ha-button>
                       </div>
                     </div>
                   `
@@ -850,6 +850,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
     .task-name { font-size: 18px; font-weight: 600; }
     .object { font-size: 13px; color: var(--secondary-text-color); }
     .link-inline {
+      text-align: start;
       background: transparent; border: none; padding: 0; cursor: pointer;
       color: var(--primary-color); font-size: inherit; font-family: inherit;
     }
@@ -899,7 +900,6 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
       color: var(--text-primary-color, white);
       border-color: var(--primary-color);
     }
-    .btn.cancel { background: transparent; }
     .btn.ghost { padding: 6px 10px; font-size: 13px; }
     .btn.danger { color: var(--error-color); }
     .btn ha-icon { --mdc-icon-size: 18px; }

@@ -4,6 +4,7 @@
 
 import { html, nothing, type TemplateResult } from "lit";
 import { onActivationKey } from "../helpers/keyboard";
+import { checkField } from "../helpers/check-field";
 import { repeat } from "lit/directives/repeat.js";
 import { guard } from "lit/directives/guard.js";
 import { mdiAccountOutline, mdiCheck, mdiCheckboxBlankCircleOutline, mdiChevronDoubleDown, mdiChevronDoubleUp, mdiCircleMedium, mdiCubeOutline, mdiFolderOutline, mdiMapMarkerOutline, mdiNfcVariant, mdiSkipNext, mdiTagOutline } from "@mdi/js";
@@ -117,6 +118,7 @@ function renderVirtSizerRow(host: TaskTableHost, rows: TaskRow[]) {
   const L = host._lang;
   const oneLine = !host.narrow && !host.tight;
   let widest = "";
+  let widestType = "";
   let anyDisabled = false;
   let anyNfc = false;
   let anyPriority = false;
@@ -130,6 +132,8 @@ function renderVirtSizerRow(host: TaskTableHost, rows: TaskRow[]) {
   for (const r of rows) {
     const label = statusLabel(statusKey(r), L);
     if (label.length > widest.length) widest = label;
+    const type = taskTypeLabel(r.type, L);
+    if (type.length > widestType.length) widestType = type;
     if (!r.enabled) anyDisabled = true;
     if (r.nfc_tag_id) anyNfc = true;
     if (r.priority === "high" || r.priority === "low") anyPriority = true;
@@ -163,7 +167,7 @@ function renderVirtSizerRow(host: TaskTableHost, rows: TaskRow[]) {
         ? html`<span class="cell object-name">${longestObject}</span>
             <span class="cell task-name virt-names">${longest.map(({ row }) => html`<span>${host._listRef(row.entry_id, row.task_id)}${renderTaskTitle(row.task_name, row.next_event_titles, row.trigger_detail)}</span>`)}</span>`
         : html`<span></span><span></span>`}
-      <span></span><span></span><span></span>
+      <span></span><span class="cell type">${widestType}</span><span></span>
       <span class="row-actions virt-actions">
         ${anyPlain ? renderRowActions(host, L, noop, noop, anySkip) : nothing}
         ${anySelf ? renderRowActions(host, L, noop, noop, false, false, true) : nothing}
@@ -327,12 +331,16 @@ function renderOverviewRow(host: TaskTableHost, row: TaskRow) {
   const hasSub = row.group_names.length > 0 || areaName || people.length > 0;
 
   const bulkSelected = host._bulk.mode && host._bulk.selected.has(host._bulk.key(row));
+  // The whole row opens the task, as on the Today tab (a click between the
+  // cells did nothing); while selecting it ticks the row, as a card does on
+  // the objects page.
+  const open = () => (host._bulk.mode ? host._bulk.toggleRow(row) : host._showTask(row.entry_id, row.task_id));
   return html`
-    <div class="task-row${!row.enabled ? ' task-disabled' : ''}${bulkSelected ? ' bulk-selected' : ''}${host._splitActive() && row.entry_id === host._selectedEntryId && row.task_id === host._selectedTaskId ? ' selected' : ''}">
+    <div @click=${open} class="task-row${!row.enabled ? ' task-disabled' : ''}${bulkSelected ? ' bulk-selected' : ''}${host._splitActive() && row.entry_id === host._selectedEntryId && row.task_id === host._selectedTaskId ? ' selected' : ''}">
       ${host._bulk.mode ? html`
-        <label class="cell bulk-check" @click=${(e: Event) => e.stopPropagation()}>
-          <input type="checkbox" .checked=${bulkSelected} @change=${() => host._bulk.toggleRow(row)} />
-        </label>
+        <span class="cell bulk-check" @click=${(e: Event) => e.stopPropagation()}>
+          ${checkField({ checked: bulkSelected, title: row.task_name, onChange: () => host._bulk.toggleRow(row) }, nothing)}
+        </span>
       ` : nothing}
       <span class="cell-badges">
         ${host._statusBadge(row)}
@@ -343,25 +351,25 @@ function renderOverviewRow(host: TaskTableHost, row: TaskRow) {
       </span>
       <span class="row-head">
         <span class="cell object-name" @click=${(e: Event) => { e.stopPropagation(); host._showObject(row.entry_id); }}>${row.object_name}</span>
-        <span class="cell task-name" @click=${() => host._showTask(row.entry_id, row.task_id)}>${host._listRef(row.entry_id, row.task_id)}${renderTaskTitle(row.task_name, row.next_event_titles, row.trigger_detail)}</span>
+        <span class="cell task-name">${host._listRef(row.entry_id, row.task_id)}${renderTaskTitle(row.task_name, row.next_event_titles, row.trigger_detail)}</span>
       </span>
       <span class="task-sub${hasSub ? '' : ' task-sub-empty'}">
         ${row.group_names.length > 0 ? html`
-          <span class="sub-chip" title="${t("groups", L)}">
-            <ha-svg-icon .path=${mdiFolderOutline}></ha-svg-icon>${row.group_names.join(", ")}
+          <span class="sub-chip" title="${t("groups", L)}: ${row.group_names.join(", ")}">
+            <ha-svg-icon .path=${mdiFolderOutline}></ha-svg-icon><span class="chip-text">${row.group_names.join(", ")}</span>
           </span>` : nothing}
         ${areaName ? html`
-          <span class="sub-chip">
-            <ha-svg-icon .path=${mdiMapMarkerOutline}></ha-svg-icon>${areaName}
+          <span class="sub-chip" title=${areaName}>
+            <ha-svg-icon .path=${mdiMapMarkerOutline}></ha-svg-icon><span class="chip-text">${areaName}</span>
           </span>` : nothing}
         ${renderPeopleChip(people, "sub-chip")}
         ${(row.labels || []).map((label) => html`
-          <span class="sub-chip label-chip" title="${t("labels", L)}">
-            <ha-svg-icon .path=${mdiTagOutline}></ha-svg-icon>${label}
+          <span class="sub-chip label-chip" title="${t("labels", L)}: ${label}">
+            <ha-svg-icon .path=${mdiTagOutline}></ha-svg-icon><span class="chip-text">${label}</span>
           </span>`)}
       </span>
       <span class="cell type">${taskTypeLabel(row.type, L)}</span>
-      <span class="due-cell" @click=${() => host._showTask(row.entry_id, row.task_id)}>
+      <span class="due-cell">
         ${renderDueText(row.days_until_due, row.last_performed, L)}
         ${hasDaysBar
           ? html`<div class="days-bar"><div class="days-bar-fill${daysOverflow ? " overflow" : ""}" style="width:${pct}%;background:${barColor}"></div></div>`
@@ -390,6 +398,9 @@ function renderOverviewRow(host: TaskTableHost, row: TaskRow) {
  *  badges already say why (the card's isInertTask rule). */
 export function renderRowActions(host: TaskTableHost, L: string, onComplete: () => void, onSkip?: () => void, allowSkip = true, quick = false, selfCompleting = false, inert = false): TemplateResult {
   if (inert) return html`<span class="row-actions"></span>`;
+  // The row opens the task on a click: what lands between the buttons, or on
+  // a disabled one, must not.
+  const stop = (e: Event) => e.stopPropagation();
   if (selfCompleting) {
     return html`<span class="row-actions"><span class="self-completing" title=${t("completes_itself_help", L)}>${t("completes_itself", L)}</span></span>`;
   }
@@ -398,23 +409,23 @@ export function renderRowActions(host: TaskTableHost, L: string, onComplete: () 
     // Skip wears HA's warning variant on every surface, so the colour reads
     // the same whether or not the word is there (#150).
     return html`
-      <span class="row-actions as-buttons compact">
-        <ha-button size="small" appearance="accent" variant="success" title="${completeTitle}" aria-label="${completeTitle}" @click=${(e: Event) => { e.stopPropagation(); onComplete(); }}>
+      <span class="row-actions as-buttons compact" @click=${stop}>
+        <ha-button size="small" appearance="accent" variant="success" title="${completeTitle}" aria-label="${completeTitle}" @click=${() => onComplete()}>
           <ha-svg-icon .path=${quick ? mdiCheckboxBlankCircleOutline : mdiCheck}></ha-svg-icon>
         </ha-button>
         ${allowSkip ? html`
-          <ha-button size="small" appearance="outlined" variant="warning" title="${t("skip", L)}" aria-label="${t("skip", L)}" ?disabled=${host._actionLoading} @click=${(e: Event) => { e.stopPropagation(); onSkip?.(); }}>
+          <ha-button size="small" appearance="outlined" variant="warning" title="${t("skip", L)}" aria-label="${t("skip", L)}" ?disabled=${host._actionLoading} @click=${() => onSkip?.()}>
             <ha-svg-icon .path=${mdiSkipNext}></ha-svg-icon>
           </ha-button>` : nothing}
       </span>`;
   }
   return html`
-    <span class="row-actions as-buttons">
-      <ha-button size="small" appearance="accent" variant="success" title="${completeTitle}" @click=${(e: Event) => { e.stopPropagation(); onComplete(); }}>
+    <span class="row-actions as-buttons" @click=${stop}>
+      <ha-button size="small" appearance="accent" variant="success" title="${completeTitle}" @click=${() => onComplete()}>
         <ha-svg-icon slot="start" .path=${mdiCheck}></ha-svg-icon>${t("complete", L)}
       </ha-button>
       ${allowSkip ? html`
-        <ha-button size="small" appearance="outlined" variant="warning" title="${t("skip", L)}" ?disabled=${host._actionLoading} @click=${(e: Event) => { e.stopPropagation(); onSkip?.(); }}>
+        <ha-button size="small" appearance="outlined" variant="warning" title="${t("skip", L)}" ?disabled=${host._actionLoading} @click=${() => onSkip?.()}>
           <ha-svg-icon slot="start" .path=${mdiSkipNext}></ha-svg-icon>${t("skip", L)}
         </ha-button>` : nothing}
     </span>`;

@@ -18,7 +18,7 @@
 
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import { t, langOf, unitLabel } from "../styles";
+import { formatQty, t, langOf, unitLabel } from "../styles";
 import { runWs } from "../helpers/ws-run";
 import type { HomeAssistant, MaintenancePart } from "../types";
 import { notice } from "../helpers/notice";
@@ -27,7 +27,7 @@ import { partFormStyles, partPillStyles } from "./part-pill-styles";
 import type { PartFormOpenDetail } from "./ms-part-purchase";
 import { typed } from "../helpers/typed-value";
 
-export type UsablePart = Pick<MaintenancePart, "id" | "unit" | "package_size">;
+export type UsablePart = Pick<MaintenancePart, "id" | "unit" | "package_size" | "stock">;
 
 export interface PartUsedDetail {
   partId: string;
@@ -130,6 +130,8 @@ export class MsPartUse extends LitElement {
       </button>`;
     }
     if (!this._open) return nothing;
+    const stock = this.sparePart.stock;
+    const over = typeof stock === "number" && parseFloat(this._qty) > stock;
     return html`
       <div class="part-form use-form">
         <div class="foot">
@@ -150,12 +152,15 @@ export class MsPartUse extends LitElement {
             </span>
           </label>
           <span class="actions">
-            <button class="part-pill cancel use-cancel" @click=${() => this._close()}>${t("cancel", L)}</button>
-            <button class="use-pill part-pill confirm" title=${t("part_use_hint", L)} .disabled=${this._busy} @click=${() => this._use()}>
+            <ha-button size="small" appearance="plain" variant="neutral" class="part-pill cancel use-cancel" @click=${() => this._close()}>${t("cancel", L)}</ha-button>
+            <ha-button size="small" appearance="accent" class="use-pill part-pill confirm" title=${t("part_use_hint", L)} .disabled=${this._busy} @click=${() => this._use()}>
               <ha-icon icon="mdi:check"></ha-icon>${t("part_use", L)}
-            </button>
+            </ha-button>
           </span>
         </div>
+        ${over
+          ? html`<div class="note over-stock" role="status">${t("part_over_stock", L).replace("{qty}", formatQty(stock, this.sparePart.unit, L))}</div>`
+          : nothing}
         ${this.notBooked ? html`<div class="note">${t("part_use_not_booked", L)}</div>` : nothing}
         ${this._error ? notice("error", this._error) : nothing}
       </div>
@@ -199,6 +204,9 @@ export class MsPartUse extends LitElement {
     }
     .use-field input {
       width: 96px;
+    }
+    .use-form .over-stock {
+      color: color-mix(in srgb, var(--warning-color, #ff9800) 55%, var(--primary-text-color, #212121));
     }
   `];
 }

@@ -17,6 +17,7 @@
 
 import { LitElement, html, css, nothing } from "lit";
 import { altGtinsList, altGtinsText } from "../helpers/part-codes";
+import { checkField } from "../helpers/check-field";
 import { expiryChipStyles, renderExpiryChip } from "../helpers/part-expiry";
 import { isPartLink } from "../helpers/url";
 import { property, state } from "lit/decorators.js";
@@ -38,6 +39,7 @@ import "./ms-part-quick-form";
 import type { QuickCommitDetail } from "./ms-part-quick-form";
 import { confirmAction } from "../helpers/confirm";
 import { notice } from "../helpers/notice";
+import { renderNotesMarkdown } from "../helpers/notes-markdown";
 import { typed } from "../helpers/typed-value";
 // #265: several parts ordered by e-mail in one message.
 import { isMailOrderPart, orderMails } from "../helpers/order-mail";
@@ -707,9 +709,8 @@ export class MaintenancePartsSection extends LitElement {
       <div class="part-row ${part.is_low ? "low" : ""} ${form !== nothing ? "form-open" : ""}">
         ${picking
           ? isMailOrderPart(part)
-            ? html`<input type="checkbox" class="mail-pick" .checked=${this._mailPick.has(part.id)}
-                title=${t("part_mail_pick", L)} aria-label=${t("part_mail_pick", L)}
-                @change=${(e: Event) => this._toggleMailPick(part, (e.target as HTMLInputElement).checked)} />`
+            ? checkField({ inputCls: "mail-pick", title: t("part_mail_pick", L), checked: this._mailPick.has(part.id),
+                onChange: (e: Event) => this._toggleMailPick(part, (e.target as HTMLInputElement).checked) }, nothing)
             : html`<span class="mail-pick"></span>`
           : nothing}
         <ha-icon class="part-icon" icon=${part.is_low ? "mdi:cart-arrow-down" : "mdi:package-variant-closed"}></ha-icon>
@@ -760,7 +761,7 @@ export class MaintenancePartsSection extends LitElement {
               ? html`<span class="loc"><ha-icon icon="mdi:map-marker-outline"></ha-icon>${part.storage_location}</span>`
               : nothing}
           </div>
-          ${part.notes ? html`<div class="part-notes">${part.notes}</div>` : nothing}
+          ${part.notes ? html`<div class="part-notes">${renderNotesMarkdown(part.notes)}</div>` : nothing}
         </div>
         <ha-icon-button
           title=${t("documents", L)}
@@ -894,16 +895,9 @@ export class MaintenancePartsSection extends LitElement {
             "restock_quantity",
             { type: "number" },
           )}
-          <label class="form-field checkbox">
-            <input
-              type="checkbox"
-              .checked=${f.auto_buy_task}
-              @change=${(e: Event) => {
-                this._editing = { ...f, auto_buy_task: (e.target as HTMLInputElement).checked };
-              }}
-            />
-            <span>${t("part_auto_buy", L)}</span>
-          </label>
+          ${checkField({ cls: "form-field checkbox", checked: f.auto_buy_task, onChange: (e: Event) => {
+            this._editing = { ...f, auto_buy_task: (e.target as HTMLInputElement).checked };
+          } }, html`<span>${t("part_auto_buy", L)}</span>`)}
           ${f.package_size.trim()
             ? html`<div class="form-hint">${t("part_package_hint", L)}</div>`
             : nothing}
@@ -924,6 +918,7 @@ export class MaintenancePartsSection extends LitElement {
               }}
             ></textarea>
           </label>
+          <div class="form-hint">${t("notes_markdown_hint", L)}</div>
         </div>
         ${f.id && !this.fleet && this.moveTargets.length
           ? html`
@@ -1387,6 +1382,7 @@ export class MaintenancePartsSection extends LitElement {
       overflow-wrap: anywhere;
       margin-top: 2px;
     }
+    .part-notes ha-markdown { white-space: normal; }
     .form-field.checkbox {
       flex-direction: row;
       align-items: center;

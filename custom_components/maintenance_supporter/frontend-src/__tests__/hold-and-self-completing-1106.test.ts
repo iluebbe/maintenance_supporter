@@ -64,7 +64,9 @@ describe("D#229 follow-up: a threshold and a date can hold until done", () => {
     expect(endChoice(el).map((r) => r.value)).to.deep.equal(["ok", "done", "hold"]);
     expect(endChoice(el).find((r) => r.checked)!.value).to.equal("done");
     expect(el.shadowRoot!.querySelector(".trigger-end .field-label")!.textContent).to.equal("When the value is back in range");
-    expect(el.shadowRoot!.textContent).to.not.contain("Auto-complete when the sensor recovers");
+    // Not the plain checkbox as well (the row of how it gets done names the choice).
+    const boxes = [...el.shadowRoot!.querySelectorAll("label, ha-checkbox")].map((b) => b.textContent!.trim());
+    expect(boxes).to.not.include("Auto-complete when the sensor recovers");
 
     const hold = endChoice(el).find((r) => r.value === "hold")!;
     hold.checked = true;

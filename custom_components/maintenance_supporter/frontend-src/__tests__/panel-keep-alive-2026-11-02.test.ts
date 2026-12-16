@@ -10,7 +10,7 @@
  *   - Grouped by area, person, group or object, every row was drawn.
  */
 
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 import { setViewport } from "@web/test-runner-commands";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 import { computeWindow, sectionWindow } from "../helpers/virtual-window.js";
@@ -258,6 +258,9 @@ describe("perf 2026-11-02: the object page is drawn once while idle", () => {
     const saved = w.requestIdleCallback;
     w.requestIdleCallback = (cb: () => void) => { queued.push(cb); };
     try {
+      // The real browser's own slice may have run just now: its copy goes
+      // with the next frame and would be counted below.
+      await waitUntil(() => hiddenHosts(el).length === 0, "no copy left from the mount");
       el._warmedUp = false;
       el._objectWarmedUp = false;
       // A slice the mount asked the real browser for may still be waiting

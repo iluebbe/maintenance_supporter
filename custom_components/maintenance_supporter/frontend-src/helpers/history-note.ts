@@ -10,7 +10,9 @@
  * one of them changes without this table.
  */
 
+import type { TemplateResult, nothing } from "lit";
 import { formatDate, formatNumber, t } from "../styles";
+import { hasMarkdown, notesPlainText, renderNotesMarkdown } from "./notes-markdown";
 
 const EXACT: Record<string, string> = {
   "Completed from dashboard button": "hist_note_button",
@@ -75,4 +77,18 @@ export function historyNoteText(notes: string | null | undefined, lang: string):
     }
   }
   return notes;
+}
+
+/** The note of a history entry where there is room for it: what somebody
+ *  typed is Markdown, as the notes of a task and an object are (D#320); a
+ *  note the backend wrote is its sentence. */
+export function renderHistoryNote(notes: string, lang: string): TemplateResult | typeof nothing | string {
+  const text = historyNoteText(notes, lang);
+  return text === notes && hasMarkdown(text) ? renderNotesMarkdown(text) : text;
+}
+
+/** The same note where there is one line for it: without the marks. */
+export function historyNoteLine(notes: string | null | undefined, lang: string): string {
+  const text = historyNoteText(notes, lang);
+  return text === notes ? notesPlainText(text) : text;
 }

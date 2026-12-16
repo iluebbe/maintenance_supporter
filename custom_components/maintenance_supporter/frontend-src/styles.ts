@@ -612,6 +612,19 @@ export function calendarSuffix(s: { offset?: number | null; months?: number[] | 
   return off + months;
 }
 
+/** The schedule as a labelled fact (the task page's tile, the quick actions,
+ *  the worksheet). Only a plain interval is called one: the "Buy …" task
+ *  said "Interval: 12/20/2026", its due date, which stands beside it as
+ *  *Next due* anyway (browser walkthrough 2026-12-12). */
+export function scheduleFact(task: RecurrenceLike, lang?: string): { label: string; value: string } {
+  const kind = task.schedule?.kind;
+  if (kind === "one_time" || (!kind && task.schedule_type === "one_time")) {
+    return { label: t("task_section_schedule", lang), value: t("one_time", lang) };
+  }
+  const plain = task.schedule_type !== "sensor_based" && (kind ? kind === "interval" : task.interval_days != null);
+  return { label: t(plain ? "interval" : "task_section_schedule", lang), value: formatRecurrence(task, lang) };
+}
+
 export function formatRecurrence(task: RecurrenceLike, lang?: string): string {
   const s = task.schedule;
   // A sensor-driven task is not "Manual": say so, and append the safety
@@ -953,7 +966,7 @@ export const sharedStyles = css`
     background: color-mix(in srgb, var(--primary-color) 10%, transparent);
   }
   .object-card.selectable { padding-left: 44px; }
-  .obj-bulk-check { position: absolute; top: 12px; left: 12px; z-index: 1; }
+  .obj-bulk-check { position: absolute; top: 15px; left: 12px; z-index: 1; }
   .obj-bulk-check input, .oc-bulk input { width: 17px; height: 17px; cursor: pointer; accent-color: var(--primary-color); }
   .oc-bulk { width: 28px; }
   .obj-bulk-bar { margin: 0 0 12px; }
@@ -1219,6 +1232,7 @@ export const sharedStyles = css`
   /* A note keeps its line breaks — what was done, one line each (#202) —
      and a long link wraps instead of widening the card. */
   .history-notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .history-notes ha-markdown { white-space: normal; }
 
   .history-details {
     display: flex;

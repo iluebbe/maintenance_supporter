@@ -30,6 +30,7 @@ from .const import (
 )
 from .helpers.aggregate import task_sensor_entity_id
 from .helpers.i18n import format_text, normalize_language
+from .helpers.plain_notes import notes_plain_text
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -256,7 +257,7 @@ def _detail_suffix(data: Mapping[str, Any]) -> str:
     if (duration := data.get("duration")) is not None:
         parts.append(f"{duration} min")
     if notes := data.get("notes"):
-        parts.append(str(notes))
+        parts.append(notes_plain_text(str(notes)))
     return f" — {', '.join(parts)}" if parts else ""
 
 

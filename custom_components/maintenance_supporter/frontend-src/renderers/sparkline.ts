@@ -23,6 +23,8 @@ import { fmtNum, fmtVal, px } from "./chart-utils";
 import { stampMs } from "../helpers/ha-time";
 import { compoundLogic, entityName, isIdleRule, primaryTriggerEntity, ruleSensors, triggerEntityIds, triggerUnit, type RuleSensor } from "../helpers/trigger-entities";
 import { conditionText } from "../helpers/task-rules";
+import { stateInWords } from "../helpers/state-text";
+import { idleDaysText } from "./progress";
 import "../components/trigger-chart";
 import type { ChartPoint, ChartEvent } from "../components/trigger-chart";
 import type { HomeAssistant, MaintenanceTask, TriggerConfig, StatisticsPoint } from "../types";
@@ -284,7 +286,7 @@ function renderSensorRow(s: RuleSensor, ctx: SparklineContext, task: Maintenance
         : html`<ha-icon class="sensor-badge" icon=${(so?.attributes?.icon as string | undefined) || "mdi:eye"}></ha-icon>`}
       <div class="sensor-info">
         <div class="sensor-name">${name}</div>
-        <div class="sensor-cond">${conditionText(s.cond, unit, L)}</div>
+        <div class="sensor-cond">${conditionText(s.cond, unit, L, (st) => stateInWords(hass, s.entityId, st, s.cond.attribute))}</div>
       </div>
       ${hasTrend(s.cond)
         ? renderSensorTrend(ctx.detailStatsData.get(s.entityId), s.cond, so ? parseFloat(String(s.cond.attribute ? so.attributes?.[s.cond.attribute] : so.state)) : null)
@@ -376,6 +378,10 @@ interface ProgressSpec {
   unit: string;
   /** Raw meter reading, when it differs from the progress (counters). */
   meter: number | null;
+  /** Both figures worded, where they are not plain numbers with a unit. */
+  text?: { progress: string; target: string };
+  /** What the figures count from: "" where the rule above says it. */
+  caption?: string;
 }
 
 function progressSpec(task: MaintenanceTask, unit: string, ctx: SparklineContext): ProgressSpec | null {
@@ -408,6 +414,13 @@ function progressSpec(task: MaintenanceTask, unit: string, ctx: SparklineContext
       const target = tc.trigger_runtime_hours;
       if (target == null || target <= 0) return null;
       return { progress: Math.max(0, cur), target, unit: "h", meter: null };
+    }
+    case "idle": {
+      // The days the sensor has been quiet, counted from its last change and
+      // not from the last completion ("no change for 7 days" stands above).
+      const target = tc.trigger_idle_days;
+      if (target == null || target <= 0) return null;
+      return { progress: Math.max(0, cur), target, unit: "", meter: null, text: idleDaysText(cur, target, ctx.lang), caption: "" };
     }
   }
   return null;
@@ -446,15 +459,15 @@ function renderProgress(spec: ProgressSpec, L: string) {
   return html`
     <div class="counter-progress">
       <div class="counter-progress-nums">
-        <span class="counter-progress-main">${fmtVal(spec.progress, "", L)}<span class="counter-progress-target"> / ${fmtVal(spec.target, spec.unit, L)}</span></span>
+        <span class="counter-progress-main">${spec.text?.progress ?? fmtVal(spec.progress, "", L)}<span class="counter-progress-target"> / ${spec.text?.target ?? fmtVal(spec.target, spec.unit, L)}</span></span>
         <span class="counter-progress-pct ${level}">${pct} %</span>
       </div>
       <div class="counter-progress-bar" role="progressbar" aria-valuenow=${pct} aria-valuemin="0" aria-valuemax="100">
         <div class="counter-progress-fill ${level}" style="width:${Math.min(100, pct)}%"></div>
       </div>
-      <div class="counter-progress-caption">
-        ${t("chart_since_service", L)}${spec.meter != null ? html` · ${t("current", L)}: ${fmtVal(spec.meter, spec.unit, L)}` : nothing}
-      </div>
+      ${spec.caption === "" ? nothing : html`<div class="counter-progress-caption">
+        ${spec.caption ?? t("chart_since_service", L)}${spec.meter != null ? html` · ${t("current", L)}: ${fmtVal(spec.meter, spec.unit, L)}` : nothing}
+      </div>`}
     </div>
   `;
 }
@@ -535,7 +548,7 @@ function timelineCondition(cond: TriggerConfig, ctx: SparklineContext): Timeline
   const ids = triggerEntityIds(cond);
   const unit = ids.length ? (ctx.hass?.states?.[ids[0]]?.attributes?.unit_of_measurement as string | undefined) ?? "" : "";
   const names = ids.map((id) => entityName(ctx.hass, id)).join(", ");
-  const what = conditionText(cond, unit, ctx.lang);
+  const what = conditionText(cond, unit, ctx.lang, ids.length ? (st) => stateInWords(ctx.hass, ids[0], st, cond.attribute) : undefined);
   return {
     label: names ? `${names}: ${what}` : what,
     entityIds: ids,

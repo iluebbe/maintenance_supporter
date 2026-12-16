@@ -467,12 +467,14 @@ export class MaintenanceDocumentsSection extends LitElement {
                 ?disabled=${this._busy}
                 @input=${(e: Event) => (this._linkDescription = (e.target as HTMLInputElement).value)}
               />
-              <button class="btn primary" ?disabled=${this._busy || !this._linkUrl.trim()} @click=${this._addLink}>
-                ${t("add", L)}
-              </button>
-              <button class="btn" ?disabled=${this._busy} @click=${() => (this._addingLink = false)}>
-                ${t("cancel", L)}
-              </button>
+              <span class="link-actions">
+                <ha-button size="small" appearance="plain" variant="neutral" class="cancel" .disabled=${this._busy} @click=${() => (this._addingLink = false)}>
+                  ${t("cancel", L)}
+                </ha-button>
+                <ha-button size="small" appearance="accent" class="confirm" .disabled=${this._busy || !this._linkUrl.trim()} @click=${this._addLink}>
+                  ${t("add", L)}
+                </ha-button>
+              </span>
             </div>
           `
         : nothing}
@@ -739,6 +741,7 @@ export class MaintenanceDocumentsSection extends LitElement {
     }
     .doc-row.editing { flex-wrap: wrap; }
     .edit-desc, .link-desc { flex: 1 1 100%; min-width: 0; }
+    .link-actions { display: flex; gap: 8px; margin-inline-start: auto; }
     .doc-row-actions { display: flex; gap: 4px; flex: none; }
     .icon-btn {
       display: inline-flex; align-items: center; justify-content: center;

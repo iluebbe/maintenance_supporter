@@ -683,6 +683,7 @@ export class MaintenanceCompleteDialog extends LitElement {
                   const base: TaskPartLink = pt.entry_id
                     ? { part_id: pt.id, quantity: 1, entry_id: pt.entry_id }
                     : { part_id: pt.id, quantity: 1 };
+                  const over = checked && typeof pt.stock === "number" && link.quantity > pt.stock;
                   return html`<div class="used-part-row">
                     ${checkField({ cls: "used-part-check", checked: checked, onChange: (e: Event) => {
                           const next = { ...this._usedParts };
@@ -714,7 +715,9 @@ export class MaintenanceCompleteDialog extends LitElement {
                             }
                           }} />`
                       : nothing}
-                  </div>`;
+                  </div>${over
+                    ? html`<div class="over-stock" role="status">${t("part_over_stock", L).replace("{qty}", formatQty(pt.stock!, pt.unit, L))}</div>`
+                    : nothing}`;
                 })}
               </div>`
             : this.consumesInfo.length
@@ -757,8 +760,8 @@ export class MaintenanceCompleteDialog extends LitElement {
           <label class="field">
             <span class="field-label">${this._demands("notes") ? t("notes_label", L) : t("notes_optional", L)}${this._req("notes")}</span>
             <!-- Several lines (#202): what was done, one line each. The
-                 history and the printouts keep the line breaks; they show
-                 notes as plain text, so no Markdown hint here. -->
+                 history draws Markdown (D#320) and the printouts keep the
+                 lines; no hint here, the dialog is short on purpose. -->
             <textarea class="field-input notes-input" rows="3"
               .value=${this._notes}
               @input=${(e: Event) => (this._notes = (e.target as HTMLTextAreaElement).value)}></textarea>
@@ -916,6 +919,9 @@ export class MaintenanceCompleteDialog extends LitElement {
     /* #99: editable per-completion parts selection */
     .used-parts { margin: 4px 0 8px; display: flex; flex-direction: column; gap: 4px; }
     .used-part-row { display: flex; align-items: center; gap: 8px; }
+    /* More than the stock holds may be right (a part nobody booked in): said,
+       not refused. Under the amount, at its right edge. */
+    .over-stock { font-size: 12px; line-height: 1.4; text-align: end; color: color-mix(in srgb, var(--warning-color, #ff9800) 55%, var(--primary-text-color, #212121)); }
     /* #216 consistency pass: the checklist rows' look (14 px, 18 px box). */
     .used-part-check {
       display: flex; align-items: center; gap: 8px; flex: 1;

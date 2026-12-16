@@ -346,7 +346,9 @@ export const panelStyles = css`
   /* Create, at the bottom right like Home Assistant's "Create automation". */
   .ms-fab-wrapper {
     position: fixed;
-    right: calc(16px + env(safe-area-inset-right, 0px));
+    /* beside a docked task at the list's right edge, not over the task
+       (sticky-pane-controller sets how far that is from the window's) */
+    right: calc(16px + var(--ms-fab-right, env(safe-area-inset-right, 0px)));
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     z-index: 5;
   }
@@ -403,7 +405,7 @@ export const panelStyles = css`
       var(--ms-object-track, minmax(100px, 180px))         /* object-name */
       minmax(120px, 1fr)           /* task-name */
       minmax(0, 220px)             /* task-sub (chips) */
-      100px                        /* type */
+      minmax(100px, max-content)   /* type: its widest name ("Benutzerdefiniert" is 107 px) */
       150px                        /* due-cell */
       auto;                        /* row-actions */
     column-gap: 12px;
@@ -489,7 +491,7 @@ export const panelStyles = css`
   }
 
   /* Bulk selection: a leading checkbox column while selecting. */
-  .task-table.bulk { grid-template-columns: auto auto var(--ms-object-track, minmax(100px, 180px)) minmax(120px, 1fr) minmax(0, 220px) 100px 150px auto; }
+  .task-table.bulk { grid-template-columns: auto auto var(--ms-object-track, minmax(100px, 180px)) minmax(120px, 1fr) minmax(0, 220px) minmax(100px, max-content) 150px auto; }
 
   /* Wide desktop (UX 2026-07): with a 1fr name column the slack landed
      BETWEEN the task name and its right-aligned chips — a ragged hole in
@@ -504,12 +506,12 @@ export const panelStyles = css`
         var(--ms-object-track, minmax(100px, 180px))       /* object-name */
         fit-content(400px)         /* task-name — hugs the longest name */
         minmax(120px, 1fr)         /* task-sub (chips) absorbs the slack */
-        100px                      /* type */
+        minmax(100px, max-content) /* type */
         150px                      /* due-cell */
         auto;                      /* row-actions */
     }
     .task-table.bulk {
-      grid-template-columns: auto auto var(--ms-object-track, minmax(100px, 180px)) fit-content(400px) minmax(120px, 1fr) 100px 150px auto;
+      grid-template-columns: auto auto var(--ms-object-track, minmax(100px, 180px)) fit-content(400px) minmax(120px, 1fr) minmax(100px, max-content) 150px auto;
     }
     /* The chips' 120 px floor: at 1440 px with the sidebar open the longest
        name took its full 400 px and left the area chip 88 px, cut mid-word
@@ -519,6 +521,9 @@ export const panelStyles = css`
     }
   }
   .bulk-check { display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  /* On the line of the badge next to it, which sits a little below the top of
+     its cell. The phone rows put the box beside the name instead (top: 0). */
+  .task-row > .bulk-check { position: relative; top: 3px; }
 
   /* Group-by sections: the OUTER .task-table owns the column tracks (every
      breakpoint's template above applies to it unchanged); each section card
@@ -547,12 +552,12 @@ export const panelStyles = css`
      the cells explicitly and keep their own four tracks. */
   @media (min-width: 769px) {
     .task-table.object-tasks {
-      grid-template-columns: auto minmax(120px, 1fr) minmax(0, 220px) 100px 150px auto;
+      grid-template-columns: auto minmax(120px, 1fr) minmax(0, 220px) minmax(100px, max-content) 150px auto;
     }
   }
   @media (min-width: 1200px) {
     .task-table.object-tasks {
-      grid-template-columns: auto fit-content(400px) minmax(0, 1fr) 100px 150px auto;
+      grid-template-columns: auto fit-content(400px) minmax(0, 1fr) minmax(100px, max-content) 150px auto;
     }
   }
 
@@ -566,6 +571,8 @@ export const panelStyles = css`
     align-items: start;
   }
   .split-list { min-width: 0; }
+  /* The last block: the page ends with it, the pane beside it. */
+  .ms-list-main:has(> .split-layout) { padding-bottom: 0; }
   /* Inside the split the list is ~60% wide — the type and chips columns are
      redundant there (the docked detail names the type, assignee and labels),
      and squeezed chips read as clutter. Drop both; the task name gets the
@@ -585,13 +592,13 @@ export const panelStyles = css`
      four lines beside all that space. */
   @media (min-width: 2400px) {
     .task-table {
-      grid-template-columns: auto var(--ms-object-track, fit-content(360px)) fit-content(520px) minmax(0, 440px) 100px 150px auto minmax(0, 1fr);
+      grid-template-columns: auto var(--ms-object-track, fit-content(360px)) fit-content(520px) minmax(0, 440px) minmax(100px, max-content) 150px auto minmax(0, 1fr);
     }
     .task-table.bulk {
-      grid-template-columns: auto auto var(--ms-object-track, fit-content(360px)) fit-content(520px) minmax(0, 440px) 100px 150px auto minmax(0, 1fr);
+      grid-template-columns: auto auto var(--ms-object-track, fit-content(360px)) fit-content(520px) minmax(0, 440px) minmax(100px, max-content) 150px auto minmax(0, 1fr);
     }
     .task-table.object-tasks {
-      grid-template-columns: auto fit-content(520px) minmax(0, 440px) 100px 150px auto minmax(0, 1fr);
+      grid-template-columns: auto fit-content(520px) minmax(0, 440px) minmax(100px, max-content) 150px auto minmax(0, 1fr);
     }
     .split-list .task-table { grid-template-columns: auto var(--ms-object-track, fit-content(360px)) fit-content(720px) 150px auto minmax(0, 1fr); }
     .split-list .task-table.bulk { grid-template-columns: auto auto var(--ms-object-track, fit-content(360px)) fit-content(720px) 150px auto minmax(0, 1fr); }
@@ -902,10 +909,22 @@ export const panelStyles = css`
     background: var(--secondary-background-color, rgba(127, 127, 127, 0.1));
     line-height: 1.4;
     /* A single chip wider than the squeezed track truncates instead of
-       bleeding into the next column. */
+       bleeding into the next column: its text, which ends in an ellipsis
+       (on the chip itself, a flex box, that did nothing: it was cut
+       mid-letter, and the icon gave way first). */
     max-width: 100%;
     overflow: hidden;
+  }
+  .sub-chip .chip-text {
+    min-width: 0;
+    overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .sub-chip .person-avatar,
+  .sub-chip .people-avatars,
+  .sub-chip ha-icon,
+  .sub-chip ha-svg-icon {
+    flex: none;
   }
   .sub-chip ha-icon,
   .sub-chip ha-svg-icon {
@@ -1080,10 +1099,16 @@ export const panelStyles = css`
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 8px 12px;
+    /* the object's dot, when the object starts a line (below) */
+    overflow-x: clip;
     flex: 1;
     min-width: 0;
   }
+  /* the gap spaces them; with their own margin a wrapped line began indented */
+  .task-header-title > .user-badge,
+  .task-header-title > .nfc-badge,
+  .task-header-title > .priority-badge { margin-left: 0; }
 
   .task-name-breadcrumb,
   .object-name-breadcrumb {
@@ -1102,9 +1127,15 @@ export const panelStyles = css`
     text-decoration: underline;
   }
 
-  .breadcrumb-separator {
+  /* "Task · Object": the dot hangs in the gap before the object. Where the
+     object starts a line it would stand at the line's edge, or alone at the
+     end of the one above (phone): there it falls outside and is clipped. */
+  .object-name-breadcrumb { position: relative; }
+  .object-name-breadcrumb::before {
+    content: "·";
+    position: absolute;
+    inset-inline-start: -8px;
     color: var(--secondary-text-color);
-    margin: 0 4px;
   }
 
   .status-chip {
@@ -2028,7 +2059,8 @@ export const panelStyles = css`
     accent-color: var(--primary-color);
     cursor: pointer;
   }
-  .checklist-preview-list li.checked label span {
+  .checklist-preview-list li.checked label span,
+  .checklist-preview-list li.checked ha-checkbox span {
     text-decoration: line-through;
     opacity: 0.6;
   }
@@ -2367,7 +2399,7 @@ export const panelStyles = css`
   }
   /* Bulk selection on a phone: the checkbox takes the badge column of the
      first row, the name group starts one track further right. */
-  :host([narrow]) .task-table.bulk .bulk-check { grid-column: 1; grid-row: 1; align-self: start; }
+  :host([narrow]) .task-table.bulk .bulk-check { grid-column: 1; grid-row: 1; align-self: start; top: 0; }
   :host([narrow]) .task-table.bulk .row-head { grid-column: 2 / -1; }
   :host([narrow]) .cell-badges {
     grid-column: 1;
@@ -2451,7 +2483,7 @@ export const panelStyles = css`
   :host([tight]:not([narrow])) .row-head { display: flex; grid-column: 1 / -1; grid-row: 1; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
   :host([tight]:not([narrow])) .cell.task-name { grid-column: 1 / -1; grid-row: 1; flex: 1 1 auto; min-width: 0; }
   :host([tight]:not([narrow])) .cell.object-name { order: 1; flex: 0 1 auto; max-width: 50%; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
-  :host([tight]:not([narrow])) .task-table.bulk .bulk-check { grid-column: 1; grid-row: 1; align-self: start; }
+  :host([tight]:not([narrow])) .task-table.bulk .bulk-check { grid-column: 1; grid-row: 1; align-self: start; top: 0; }
   :host([tight]:not([narrow])) .task-table.bulk .row-head { grid-column: 2 / -1; }
   :host([tight]:not([narrow])) .cell-badges { grid-column: 1; grid-row: 2; flex-direction: column; align-items: flex-start; gap: 4px; }
   :host([tight]:not([narrow])) .task-row .status-label { display: none; }
@@ -2476,6 +2508,11 @@ export const panelStyles = css`
     flex-wrap: wrap;
   }
   :host([narrow]) .task-sub-empty { display: none; }
+  /* A 320 px phone leaves 47 px between the badge and the due date: the
+     chips take a line of their own there. */
+  @media (max-width: 343px) {
+    :host([narrow]) .task-sub { grid-column: 1 / -1; grid-row: 3; }
+  }
   :host([narrow]) .mini-sparkline { display: none; }
   :host([narrow]) .trend-arrow { display: inline; }
   /* The due column is 84-100 px on a phone: "100 / 100 cycles" does not fit,
@@ -2643,7 +2680,7 @@ export const panelStyles = css`
     .row-head { display: flex; grid-column: 1 / -1; grid-row: 1; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
     .cell.task-name { grid-column: 1 / -1; grid-row: 1; flex: 1 1 auto; min-width: 0; }
     .cell.object-name { order: 1; flex: 0 1 auto; max-width: 50%; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
-    .task-table.bulk .bulk-check { grid-column: 1; grid-row: 1; align-self: start; }
+    .task-table.bulk .bulk-check { grid-column: 1; grid-row: 1; align-self: start; top: 0; }
     .task-table.bulk .row-head { grid-column: 2 / -1; }
     .cell-badges { grid-column: 1; grid-row: 2; flex-direction: column; align-items: flex-start; gap: 4px; }
     .task-row .status-label { display: none; }

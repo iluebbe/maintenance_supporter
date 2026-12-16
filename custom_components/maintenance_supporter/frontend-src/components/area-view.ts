@@ -45,7 +45,7 @@ import {
 } from "../helpers/area-history";
 import { buildAreaRecordHtml, type AreaRecordLabels } from "../helpers/area-record";
 import { haToday, stampDate } from "../helpers/ha-time";
-import { historyNoteText } from "../helpers/history-note";
+import { historyNoteLine, historyNoteText } from "../helpers/history-note";
 import { openHtmlInNewTab, preopenTab } from "../helpers/document-url";
 import "./ms-date-field";
 import type { HomeAssistant, MaintenanceObjectResponse } from "../types";
@@ -439,7 +439,7 @@ export class MaintenanceAreaView extends LitElement {
                 </thead>
                 <tbody>
                   ${shown.map((e) => {
-                    const notes = e.notes ? historyNoteText(e.notes, L) : "";
+                    const notes = historyNoteLine(e.notes, L);
                     return html`
                       <tr class="objects-table-row area-history-row" @click=${() => this._openTask(e.entryId, e.taskId)}>
                         <td title=${formatDateTime(e.timestamp, L)}>${formatDate(e.timestamp, L)}</td>

@@ -663,7 +663,7 @@ describe("a date typed wrong blocks Save: the other forms", () => {
     const root = el.shadowRoot!;
     const field = () => must(root.querySelector<MsDateField>(".inline-form ms-date-field"), "the form's date field");
     const confirm = async () => {
-      must(root.querySelector<HTMLElement>(".inline-form .btn.primary"), "the confirm button").click();
+      must(root.querySelector<HTMLElement>(".inline-form ha-button.confirm"), "the confirm button").click();
       await tick();
       await el.updateComplete;
     };

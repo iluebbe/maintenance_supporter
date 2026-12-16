@@ -128,7 +128,7 @@ describe("Adjust stock says what it does", () => {
     expect(sr.querySelector<HTMLInputElement>("input.qty")!.value, "one restock").to.equal("2");
     expect(sr.querySelector(".unit")!.textContent).to.equal("pcs");
     expect(sr.querySelector(".preview")!.textContent).to.equal("New stock: 7 pcs");
-    expect([...sr.querySelectorAll<HTMLElement>(".actions button")].map((b) => b.textContent!.trim())).to.deep.equal(["Cancel", "Adjust stock"]);
+    expect([...sr.querySelectorAll<HTMLElement>(".actions ha-button")].map((b) => b.textContent!.trim())).to.deep.equal(["Cancel", "Adjust stock"]);
 
     await type(form, "-1.5");
     expect(sr.querySelector(".preview")!.textContent, "down as well, fractions too").to.equal("New stock: 3.5 pcs");
@@ -200,7 +200,7 @@ describe("Ordered: an amount and a day, with their names", () => {
     expect(sr.querySelector(".f.amount > span")!.textContent).to.equal("Packages of 2 kg");
     expect(sr.querySelector<HTMLInputElement>("input.qty")!.value).to.equal("3");
     expect(sr.querySelector(".hint")!.textContent).to.contain("the buy reminder waits");
-    expect([...sr.querySelectorAll<HTMLElement>(".actions button")].map((b) => b.textContent!.trim())).to.deep.equal(["Cancel", "Record order"]);
+    expect([...sr.querySelectorAll<HTMLElement>(".actions ha-button")].map((b) => b.textContent!.trim())).to.deep.equal(["Cancel", "Record order"]);
     sr.querySelector<HTMLButtonElement>(".part-pill.confirm")!.click();
     await settle(el);
     expect(sent).to.deep.equal([{ type: "maintenance_supporter/part/order", entry_id: "e1", part_id: "p_salt", quantity: 3 }]);

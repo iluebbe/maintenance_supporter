@@ -132,10 +132,10 @@ export class MsPartQuickForm extends LitElement {
       </label>`;
     const buttons = html`
       <span class="actions">
-        <button class="part-pill cancel" @click=${() => this._cancel()}>${t("cancel", L)}</button>
-        <button class="part-pill confirm ${this.danger ? "danger" : ""}" .disabled=${this.busy} @click=${() => this._commit()}>
+        <ha-button size="small" appearance="plain" variant="neutral" class="part-pill cancel" @click=${() => this._cancel()}>${t("cancel", L)}</ha-button>
+        <ha-button size="small" appearance="accent" variant=${this.danger ? "danger" : "brand"} class="part-pill confirm" .disabled=${this.busy} @click=${() => this._commit()}>
           <ha-icon icon=${this.confirmIcon}></ha-icon>${this.confirmLabel}
-        </button>
+        </ha-button>
       </span>`;
     const said = html`
       ${this.preview && amount !== null ? html`<div class="note preview">${this.preview(amount)}</div>` : nothing}
@@ -190,10 +190,6 @@ export class MsPartQuickForm extends LitElement {
     }
     .preview {
       font-variant-numeric: tabular-nums;
-    }
-    .part-form .part-pill.confirm.danger {
-      background: var(--error-color, #db4437);
-      border-color: var(--error-color, #db4437);
     }
   `];
 }

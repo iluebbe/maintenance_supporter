@@ -154,7 +154,7 @@ try {
       await sec.updateComplete;
       sr(sec).querySelector('input[value="by_task"]').click();
       await sec.updateComplete;
-      const boxes = [...sr(sec).querySelectorAll(".print-options input[type=checkbox]")];
+      const boxes = [...sr(sec).querySelectorAll(".print-options :is(ha-checkbox, input[type=checkbox])")];
       const qr = boxes[boxes.length - 1];
       if (!qr.checked) qr.click();
       await sec.updateComplete;

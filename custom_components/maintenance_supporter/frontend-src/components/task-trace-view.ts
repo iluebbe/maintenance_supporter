@@ -33,6 +33,7 @@ import { downloadTextFile } from "../helpers/download";
 import { haToday } from "../helpers/ha-time";
 import { entityName, isStateRule, ruleSensors, triggerEntityIds, triggerUnit } from "../helpers/trigger-entities";
 import { renderHistoryEntry } from "../renderers/history";
+import { ruleStateWords, stateInWords } from "../helpers/state-text";
 import { taskRevision } from "../helpers/task-revision";
 
 const OLDER_PATH = "M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z";
@@ -119,6 +120,8 @@ export class MaintenanceTaskTrace extends LitElement {
         triggerUnit: triggerUnit(this.hass, this.task) || undefined,
         stateRule: isStateRule(this.task),
         entityName: (id) => entityName(this.hass, id),
+        stateWords: ruleStateWords(this.hass, this.task?.trigger_config),
+        entityStateWords: (id, state) => stateInWords(this.hass, id, state),
         sensors: triggerEntityIds(this.task?.trigger_config).length,
       });
       this._failed = false;
@@ -291,10 +294,11 @@ export class MaintenanceTaskTrace extends LitElement {
       </div>`;
   }
 
-  /** A recorded state as the sensor shows it: a number with its unit. */
+  /** A recorded state as the sensor shows it: a number with its unit, a
+   *  state in Home Assistant's words. */
   private _stateText(r: ActivityRow, L: string): string {
     const n = Number(r.state);
-    if (r.state === "" || !Number.isFinite(n)) return r.state;
+    if (r.state === "" || !Number.isFinite(n)) return stateInWords(this.hass, r.entityId, r.state);
     const unit = this.hass?.states?.[r.entityId]?.attributes?.unit_of_measurement;
     return withUnit(formatNumber(n, L, { maximumFractionDigits: 3 }), typeof unit === "string" ? unit : "", L);
   }

@@ -28,6 +28,7 @@ import { css, html, LitElement, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 
 import { t, ensureLocale, langOf } from "../styles";
+import { checkField } from "../helpers/check-field";
 import { runWs } from "../helpers/ws-run";
 import { focusModalShell, modalShellStyles, renderModalShell, shellIsHa } from "../helpers/modal-shell";
 import type { HomeAssistant } from "../types";
@@ -210,8 +211,7 @@ export class MaintenanceSuggestedSetupsDialog extends LitElement {
         <div class="hint">${t("reset_offers_hint", L)}</div>
         ${this._offers.map(
           (o) => html`
-            <label class="offer" data-task=${o.task_id}>
-              <input type="checkbox" class="offer-check" .checked=${this._offerTicks.has(offerKey(o))} @change=${() => this._toggleOffer(o)} />
+            ${checkField({ cls: "offer", inputCls: "offer-check", value: o.task_id, checked: this._offerTicks.has(offerKey(o)), onChange: () => this._toggleOffer(o) }, html`
               <span class="task-text">
                 <span>${o.task_name} · ${o.object_name}</span>
                 ${o.renamed ? html`<span class="offer-renamed">${t("reset_offers_renamed", L)}</span>` : nothing}
@@ -219,8 +219,7 @@ export class MaintenanceSuggestedSetupsDialog extends LitElement {
                 <span class="offer-after">
                   ${t("reset_offers_after", L).replace("{button}", o.button_name)}${o.button_disabled ? ` ${t("setups_reset_enable", L)}` : ""}
                 </span>
-              </span>
-            </label>
+              </span>`)}
           `,
         )}
         <div class="offers-actions">
@@ -365,12 +364,7 @@ export class MaintenanceSuggestedSetupsDialog extends LitElement {
                       const ticks = this._tasks.get(s.device_id) ?? new Set<string>();
                       return html`
                         <div class="row ${checked ? "" : "off"}" data-device=${s.device_id}>
-                          <input
-                            type="checkbox"
-                            class="device-check"
-                            .checked=${checked}
-                            @change=${() => this._toggle(s.device_id)}
-                          />
+                          ${checkField({ inputCls: "device-check", checked, title: s.device_name, onChange: () => this._toggle(s.device_id) }, nothing)}
                           <div class="row-main">
                             <div class="row-top">
                               <span class="row-name">${s.device_name}</span>
@@ -382,13 +376,7 @@ export class MaintenanceSuggestedSetupsDialog extends LitElement {
                                   <div class="task-list">
                                     ${s.tasks.map(
                                       (task) => html`
-                                        <label class="task" title=${task.entity_ids.join(", ")}>
-                                          <input
-                                            type="checkbox"
-                                            class="task-check"
-                                            .checked=${ticks.has(task.task_name)}
-                                            @change=${() => this._toggleTask(s.device_id, task.task_name)}
-                                          />
+                                        ${checkField({ cls: "task", inputCls: "task-check", title: task.entity_ids.join(", "), checked: ticks.has(task.task_name), onChange: () => this._toggleTask(s.device_id, task.task_name) }, html`
                                           <span class="task-text">
                                             <span>${task.task_name_localized || task.task_name}</span>
                                             ${task.covered_by
@@ -397,8 +385,7 @@ export class MaintenanceSuggestedSetupsDialog extends LitElement {
                                             ${task.reset
                                               ? html`<span class="reset">↻ ${t("setups_reset_line", L).replace("{button}", task.reset.name)}${task.reset.disabled ? ` ${t("setups_reset_enable", L)}` : ""}</span>`
                                               : nothing}
-                                          </span>
-                                        </label>
+                                          </span>`)}
                                         ${task.direction === "usage_delta" && ticks.has(task.task_name)
                                           ? html`
                                               <div class="baseline-field">

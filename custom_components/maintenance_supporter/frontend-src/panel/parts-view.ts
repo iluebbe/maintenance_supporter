@@ -207,7 +207,7 @@ function renderAllPartsUse(host: PartsViewHost, row: PartsOverviewRow, current: 
     ?current=${current}
     .hass=${host.hass}
     .entryId=${row.entry_id}
-    .sparePart=${{ id: row.part_id, unit: row.unit ?? undefined, package_size: row.package_size ?? undefined }}
+    .sparePart=${usablePart(row)}
   ></ms-part-use>`;
 }
 
@@ -220,6 +220,10 @@ function renderAllPartsBought(host: PartsViewHost, row: PartsOverviewRow, curren
     .entryId=${row.entry_id}
     .sparePart=${purchasablePart(row)}
   ></ms-part-purchase>`;
+}
+
+function usablePart(row: PartsOverviewRow) {
+  return { id: row.part_id, unit: row.unit ?? undefined, package_size: row.package_size ?? undefined, stock: row.stock ?? undefined };
 }
 
 function purchasablePart(row: PartsOverviewRow) {
@@ -255,7 +259,7 @@ function renderAllPartsForm(host: PartsViewHost, row: PartsOverviewRow, kind: Pa
           form-only
           .hass=${host.hass}
           .entryId=${row.entry_id}
-          .sparePart=${{ id: row.part_id, unit: row.unit ?? undefined, package_size: row.package_size ?? undefined }}
+          .sparePart=${usablePart(row)}
           ?notBooked=${onUse}
           @part-used=${() => afterPartBooked(host, false, mine)}
           @part-form-close=${() => closePartsForm(host, mine)}

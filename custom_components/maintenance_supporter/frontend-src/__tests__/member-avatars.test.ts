@@ -86,6 +86,23 @@ describe("settings-view member avatars (#169 follow-up)", () => {
   const updates = (sent: SentMessage[]) => sent.filter((m) => m.type === "maintenance_supporter/global/update").map((m) => (m.settings as Record<string, unknown>).member_display);
   const settle = async (el: MaintenanceSettingsView) => { await new Promise((r) => setTimeout(r, 20)); await el.updateComplete; };
 
+  it("keeps the columns of all members in line, whatever the length of a name", async () => {
+    const { el } = await mount({ "u-bob": { color: AVATAR_PALETTE[1] } });
+    const list = el.shadowRoot!.querySelector<HTMLElement>(".member-list")!;
+    const lefts = (selector: string) => new Set(rows(el).map((r) => Math.round(r.querySelector(selector)!.getBoundingClientRect().left)));
+    const [, second] = rows(el);
+    for (const name of ["Bob", "ha_echo_schwarz_susanne", "a-name-without-any-space-that-is-far-too-long-for-its-column"]) {
+      second.querySelector(".member-avatar-name")!.textContent = name;
+      for (const width of [900, 600, 288]) {
+        list.parentElement!.style.width = `${width}px`;
+        for (const selector of [".member-avatar-name", ".member-initials", ".member-palette"]) {
+          expect(lefts(selector).size, `${selector} at ${width} px beside "${name}"`).to.equal(1);
+        }
+        expect(list.scrollWidth, `nothing sticks out at ${width} px beside "${name}"`).to.be.at.most(list.clientWidth);
+      }
+    }
+  });
+
   it("lists every member with their resolved avatar and a placeholder of the default initials", async () => {
     const { el } = await mount();
     const r = rows(el);

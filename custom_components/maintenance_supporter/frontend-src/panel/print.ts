@@ -2,7 +2,7 @@
  * worksheet. Both open in a tab of their own. */
 
 import { taskRef } from "../helpers/reference";
-import { t, formatDate, formatRecurrence, formatCost } from "../styles";
+import { t, formatDate, formatRecurrence, formatCost, scheduleFact } from "../styles";
 import { openHtmlInNewTab, preopenTab, signApiPath } from "../helpers/document-url";
 import { buildObjectReportHtml, type ReportLabels } from "../helpers/report";
 import { buildTaskWorksheetHtml, type WorksheetExcerpt, type WorksheetLabels } from "../helpers/worksheet";
@@ -116,7 +116,7 @@ export async function printTaskWorksheet(host: PrintHost, entryId: string, taskI
       title: t("worksheet", L),
       object: t("object", L),
       type: t("maintenance_type", L),
-      interval: t("interval", L),
+      interval: scheduleFact(task, L).label,
       nextDue: t("next_due", L),
       lastDone: t("last_performed", L),
       priority: t("priority", L),
@@ -143,7 +143,7 @@ export async function printTaskWorksheet(host: PrintHost, entryId: string, taskI
     const html = buildTaskWorksheetHtml(
       task, obj.object.name, labels,
       (iso) => formatDate(iso, L),
-      (tk) => formatRecurrence(tk, L),
+      (tk) => scheduleFact(tk, L).value,
       qrView?.svg_data_uri || null,
       qrComplete?.svg_data_uri || null,
       excerpt,

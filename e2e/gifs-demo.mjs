@@ -1200,11 +1200,11 @@ const flowBulkEdit = async (p, mark) => {
       const panel = eval(`(${fnStr})`)();
       // Unassigned and not yet ticked: the new name is what the clip shows.
       const row = [...panel.shadowRoot.querySelectorAll(".task-row")].find((el) =>
-        el.querySelector("label.cell.bulk-check input") && !el.classList.contains("bulk-selected") &&
+        el.querySelector(".cell.bulk-check :is(ha-checkbox, input)") && !el.classList.contains("bulk-selected") &&
         !el.querySelector(".person-chip, .person-avatar, .user-chip"));
       if (!row) return "no unassigned row";
       row.scrollIntoView({ block: "center" });
-      row.querySelector("label.cell.bulk-check input").click();
+      row.querySelector(".cell.bulk-check :is(ha-checkbox, input)").click();
       return "ticked";
     }, panelOf.toString());
     log("  " + r);

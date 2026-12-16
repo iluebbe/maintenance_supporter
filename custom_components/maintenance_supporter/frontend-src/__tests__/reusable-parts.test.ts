@@ -156,7 +156,7 @@ describe("dispose of used ones (#218)", () => {
     expect(form.shadowRoot!.querySelector(".f.amount > span")!.textContent, "the amount says what it counts").to.equal("How many are gone for good");
     const confirm = form.shadowRoot!.querySelector<HTMLButtonElement>(".part-pill.confirm")!;
     expect(confirm.textContent!.trim()).to.equal("Dispose");
-    expect(confirm.classList.contains("danger"), "it takes something away for good").to.equal(true);
+    expect(confirm.getAttribute("variant") === "danger", "it takes something away for good").to.equal(true);
     expect(sent, "nothing booked by opening it").to.deep.equal([]);
 
     // Zero is no amount, and more than wait is none either: the form stays open and marks it.

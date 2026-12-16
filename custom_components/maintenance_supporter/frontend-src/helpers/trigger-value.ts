@@ -8,6 +8,7 @@
 import { formatNumber, t, withUnit } from "../styles";
 import { stampMs } from "./ha-time";
 import { spanText } from "./span-text";
+import type { StateWords } from "./state-text";
 import type { HistoryEntry } from "../types";
 
 export interface TriggerValueContext {
@@ -20,6 +21,9 @@ export interface TriggerValueContext {
    *  says which one fired: a rule on nine routers said "8.51 available"
    *  twice, for two of them. */
   entityName?: (entityId: string) => string;
+  /** A state in words (helpers/state-text `ruleStateWords`): the history
+   *  said "off → on". */
+  stateWords?: StateWords;
   /** How many sensors the rule watches (one needs no name). */
   sensors?: number;
   /** The task's history: an automatic completion says how long after the
@@ -89,8 +93,9 @@ export function triggerValueText(h: HistoryEntry, lang: string, ctx: TriggerValu
     if (latest && installed && latest !== installed) {
       return named(t("trigger_update_available", lang).split("{latest}").join(latest).split("{installed}").join(installed));
     }
-    const to = text(change.to);
-    const from = text(change.from);
+    const words = (s: string): string => (s && ctx.stateWords ? ctx.stateWords(text(change.entity), s) : s);
+    const to = words(text(change.to));
+    const from = words(text(change.from));
     if (to) return named(`${t("trigger_val", lang)}: ${from ? `${from} → ` : ""}${to}`);
   }
   if (ctx.stateRule || typeof h.trigger_value !== "number" || !Number.isFinite(h.trigger_value)) return "";

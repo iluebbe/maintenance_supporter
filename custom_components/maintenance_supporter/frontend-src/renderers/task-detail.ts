@@ -11,6 +11,7 @@
 
 import { html, nothing } from "lit";
 import { isSafeLink } from "../helpers/url";
+import { checkField } from "../helpers/check-field";
 import { menuIsHa, renderHaMenu, renderPopupMenu, type MenuEntry } from "../helpers/menu";
 import { renderNotesMarkdown } from "../helpers/notes-markdown";
 import { renderPeopleAvatars, type PersonDisplay } from "../helpers/person";
@@ -19,7 +20,8 @@ import { renderUpcomingTurns } from "../helpers/rotation-turns";
 import { quickCompleteOn } from "../helpers/quick-complete";
 import { isInertTask } from "../status-constants";
 import { entityName } from "../helpers/trigger-entities";
-import { t, formatDate, formatDayCount, formatNumber, formatRecurrence, formatCost, formatDuration } from "../styles";
+import { stateInWords } from "../helpers/state-text";
+import { t, formatDate, formatDayCount, formatNumber, formatCost, formatDuration, scheduleFact } from "../styles";
 import { renderRefChip } from "../helpers/reference";
 import { haTimeZone, ymdIn } from "../helpers/ha-time";
 import type { AdvancedFeatures, CompleteWhen, HomeAssistant, MaintenanceTask, ManualDocRef } from "../types";
@@ -139,8 +141,8 @@ export function renderUserBadge(
 
 /** D#229: "Done when Washer door changes to on", with D#240's options:
  *  "… for 5 min, also when not due". */
-export function completeWhenTitle(rule: CompleteWhen, entityName: string, L: string): string {
-  let title = t("complete_when_badge", L).replace("{entity}", entityName).replace("{state}", rule.to_state);
+export function completeWhenTitle(rule: CompleteWhen, entityName: string, L: string, state = rule.to_state): string {
+  let title = t("complete_when_badge", L).split("{entity}").join(entityName).split("{state}").join(state);
   if (rule.for_minutes) title += ` ${t("complete_when_badge_for", L).replace("{minutes}", String(rule.for_minutes))}`;
   if (rule.any_time) title += `, ${t("complete_when_badge_any_time", L)}`;
   return title;
@@ -187,7 +189,6 @@ function renderTaskHeader(task: MaintenanceTask, ctx: TaskDetailContext) {
       <div class="task-header-title">
         <span class="task-name-breadcrumb" @click=${() => ctx.showTaskView()}>${renderTaskTitle(task.name, task.next_event_titles, triggerDetailText(task, L))}</span>
         ${renderRefChip(ctx.taskRef ?? null, t("ref_number", L))}
-        <span class="breadcrumb-separator">·</span>
         <span class="object-name-breadcrumb" @click=${() => ctx.showObject()}>${ctx.objectName}</span>
         ${renderStatusBadge(task, L, "chip")}
         ${task.paused && task.paused_until ? html`<span class="postponed-badge paused-until" title="${t("task_paused", L)}">
@@ -206,6 +207,7 @@ function renderTaskHeader(task: MaintenanceTask, ctx: TaskDetailContext) {
               task.complete_when,
               entityName(ctx.hass, task.complete_when.entity_id),
               L,
+              stateInWords(ctx.hass, task.complete_when.entity_id, task.complete_when.to_state),
             )}"><ha-icon icon="mdi:check-circle-outline"></ha-icon></span>`
           : nothing}
         ${quickCompleteOn(task)
@@ -327,15 +329,7 @@ function renderChecklistCard(task: MaintenanceTask, ctx: TaskDetailContext) {
       <ol class="checklist-preview-list">
         ${items.map((item) => html`
           <li class=${progress[item] ? "checked" : ""}>
-            <label>
-              <input
-                type="checkbox"
-                .checked=${!!progress[item]}
-                @change=${(e: Event) =>
-                  ctx.setChecklistItem(item, (e.target as HTMLInputElement).checked)}
-              />
-              <span>${item}</span>
-            </label>
+            ${checkField({ checked: !!progress[item], onChange: (e: Event) => ctx.setChecklistItem(item, (e.target as HTMLInputElement).checked) }, html`<span>${item}</span>`)}
           </li>
         `)}
       </ol>
@@ -409,6 +403,7 @@ function renderKPIBar(task: MaintenanceTask, ctx: TaskDetailContext) {
     : task.next_due;
   const daysUntil = fromSensor ? dueDaysOf(task.trigger_current_value as number) : task.days_until_due;
   const warnWithin = fromSensor ? (tc?.trigger_days_before ?? 0) : task.warning_days;
+  const schedule = scheduleFact(task, L);
   const daysClass = daysUntil !== null && daysUntil !== undefined
     ? (daysUntil < 0 ? "overdue" : (daysUntil <= warnWithin ? "warning" : ""))
     : "";
@@ -439,8 +434,8 @@ function renderKPIBar(task: MaintenanceTask, ctx: TaskDetailContext) {
           : nothing}
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${t("interval", L)}</div>
-        <div class="kpi-value">${formatRecurrence(task, L)}</div>
+        <div class="kpi-label">${schedule.label}</div>
+        <div class="kpi-value">${schedule.value}</div>
         ${ctx.features.adaptive && task.suggested_interval && task.suggested_interval !== task.interval_days ? html`
           <div class="kpi-subtext">${t("recommended", L)}: ${task.suggested_interval}${task.interval_analysis?.confidence_interval_low != null ? ` (${task.interval_analysis.confidence_interval_low}–${task.interval_analysis.confidence_interval_high})` : ""}</div>
         ` : nothing}

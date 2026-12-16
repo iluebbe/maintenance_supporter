@@ -95,7 +95,7 @@ describe("documents: description + sort (#164)", () => {
     ldesc.value = "Vendor manual";
     ldesc.dispatchEvent(new Event("input"));
     await el.updateComplete;
-    el.shadowRoot!.querySelector<HTMLButtonElement>(".link-form .btn.primary")!.click();
+    el.shadowRoot!.querySelector<HTMLButtonElement>(".link-form .confirm")!.click();
     await new Promise((r) => setTimeout(r, 20));
     const add = sent.find((m) => m.type === "maintenance_supporter/documents/add_link");
     expect(add!.description).to.equal("Vendor manual");

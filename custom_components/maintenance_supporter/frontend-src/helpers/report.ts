@@ -7,6 +7,7 @@
 
 import type { MaintenanceObject, MaintenanceTask } from "../types";
 import { escapeHtml as esc } from "./html-escape";
+import { notesPrintText } from "./notes-markdown";
 
 export interface ReportLabels {
   title: string;
@@ -110,6 +111,6 @@ export function buildObjectReportHtml(
     <tbody>${rows || `<tr><td colspan="8">${esc(labels.none)}</td></tr>`}</tbody>
     <tfoot><tr><td colspan="7">${esc(labels.totalCost)}</td><td class="num">${esc(fmtCost(totalCost))}</td></tr></tfoot>
   </table>
-  ${obj.notes ? `<div class="notes"><strong>${esc(labels.notes)}:</strong>\n${esc(obj.notes)}</div>` : ""}
+  ${obj.notes ? `<div class="notes"><strong>${esc(labels.notes)}:</strong>\n${esc(notesPrintText(obj.notes))}</div>` : ""}
 </body></html>`;
 }

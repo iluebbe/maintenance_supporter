@@ -2,7 +2,8 @@
 
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import type { HomeAssistant, MaintenanceObject, MaintenanceObjectResponse } from "../types";
+import type { CreatedRef, HomeAssistant, MaintenanceObject, MaintenanceObjectResponse } from "../types";
+import { checkField } from "../helpers/check-field";
 
 /** What a device change did to the tasks' wiring (object/update + replace). */
 export interface DeviceSwap {
@@ -229,15 +230,8 @@ export class MaintenanceObjectDialog extends LitElement {
         }}
       ></ha-form>
       ${missing ? html`<div class="place-missing">${t("place_missing", L)}</div>` : nothing}
-      <label class="place-on-site ${this._place ? "" : "disabled"}">
-        <input
-          type="checkbox"
-          .checked=${this._remindOnSite}
-          ?disabled=${!this._place}
-          @change=${(e: Event) => (this._remindOnSite = (e.target as HTMLInputElement).checked)}
-        />
-        <span>${t("remind_on_site", L)}</span>
-      </label>
+      ${checkField({ cls: `place-on-site ${this._place ? "" : "disabled"}`, checked: this._remindOnSite, disabled: !this._place,
+        onChange: (e: Event) => (this._remindOnSite = (e.target as HTMLInputElement).checked) }, html`<span>${t("remind_on_site", L)}</span>`)}
       ${this._place ? html`<div class="place-hint">${t("remind_on_site_hint", L)}</div>` : nothing}
     `;
   }
@@ -287,7 +281,7 @@ export class MaintenanceObjectDialog extends LitElement {
       ...(this.placesEnabled ? { place: this._place || null, remind_on_site: !!this._place && this._remindOnSite } : {}),
       mirror_todo_entities: this._mirrorTodo,
     };
-    const res = await runWs<{ device_swap?: DeviceSwap }>(
+    const res = await runWs<{ device_swap?: DeviceSwap; entry_id?: string }>(
       this,
       this._entryId
         ? { type: "maintenance_supporter/object/update", entry_id: this._entryId, ...fields }
@@ -298,7 +292,8 @@ export class MaintenanceObjectDialog extends LitElement {
     this._open = false;
     // A changed device moved the tasks' sensor links along — the panel says
     // how many, and which could not be placed.
-    this.dispatchEvent(new CustomEvent("object-saved", { detail: { device_swap: res?.device_swap } }));
+    const created: CreatedRef | undefined = !this._entryId && res?.entry_id ? { entryId: res.entry_id, name: fields.name.trim() } : undefined;
+    this.dispatchEvent(new CustomEvent("object-saved", { detail: { device_swap: res?.device_swap, created } }));
   }
 
   /** Every object but this one and those inside it (the server refuses the

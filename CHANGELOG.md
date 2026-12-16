@@ -4,6 +4,47 @@ All notable changes to Maintenance Supporter are documented in this file.
 
 ## [Unreleased]
 
+### ✨ New
+
+- **Markdown in every note** (discussion #320, thanks pkolbus). The notes of a task and an object have
+  been Markdown since 2.67. Now the note of a completion in the task history and the notes of a spare
+  part are too: bold, lists, links and links into apps. Where there is only one line (the object's and
+  the area's history, the trace, the activity log, a spoken answer) the words stand without the marks,
+  the points of a list with commas between them. On printed pages the lines and lists stay, and a link
+  shows its address.
+- **The whole row opens the task.** In the task list and on the object's page only the name and the due
+  date could be clicked; a click anywhere else in the row did nothing. While you select several tasks, a
+  click on the row ticks it.
+- **What was just created can be opened.** After a new task or object a message names it, with *Open*. It
+  could be anywhere in a filtered or sorted list.
+- **A hint when more parts are used than the stock holds.** Completing a task and booking a part as used
+  say "Only 4 pcs in stock" below the amount. It is still saved: the stock may simply not be booked in yet.
+- **The task docked beside a list** closes with *Escape* (unless a dialog, a menu or the search is in front
+  of it, or you are typing). Deleting it keeps the list where it was instead of going to the object's page.
+  At the end of the page the docked task stays in view beside the groups and the document storage, and the
+  button for a new task lies over the list instead of over the docked task.
+
+### 🐛 Fixed
+
+- **States in words.** A sensor rule's row and the history showed stored states ("off → on"). They now use
+  Home Assistant's words for the entity, such as "OK → Problem" for a problem sensor.
+- The task editor said "By hand: Complete, a tag or voice" for a task its sensor rule completes. It now
+  names the rule's choice. The first group of the editor is called *Task* instead of *More details*, which
+  stood there three times.
+- A buy reminder's due date no longer stands under *Interval*. The task page, the quick actions and the
+  worksheet say *Interval* only for a schedule that repeats after a span, and *Schedule* for the others.
+- An idle rule shows how far it is ("2.3 / 7 days"), on the task page and in the task list.
+- The cost field in the history entry's dialog was squeezed to nothing on a phone.
+
+### 💅 Looks
+
+- Every checkbox and every *Cancel* beside a form is Home Assistant's now. Half of them were the
+  browser's.
+- Long names end in an ellipsis: the chips of a task row and the titles of the bottom sheets were cut off
+  in the middle of a letter. On very small phones the chips have a line of their own.
+- A long task type has room in its column, no separator dot stands alone in a task's head on a phone, and
+  the rows under *Settings › Member avatars* line up.
+
 ## [2.127.0] - 2026-12-16
 
 ### ⚠️ The classic look is gone

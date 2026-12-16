@@ -112,7 +112,7 @@ const toggled = await p.evaluate(({ finder }) => {
   const heads = [...sec.querySelectorAll(".tpl-group-head")];
   const hh = heads.find((h) => /Household|Haushalt/.test(h.textContent));
   if (!hh) return "no household head";
-  hh.querySelector('input[type="checkbox"]').click();
+  hh.querySelector('ha-checkbox, input[type="checkbox"]').click();
   return true;
 }, { finder: deepFindPanel });
 assert(toggled === true, `household toggle-all clicked (${toggled})`);
@@ -126,7 +126,7 @@ const undo = await p.evaluate(({ finder }) => {
   const sv = window.__panel.shadowRoot.querySelector("maintenance-settings-view");
   const sec = sv.shadowRoot.querySelector('[data-section="templates"]');
   const hh = [...sec.querySelectorAll(".tpl-group-head")].find((h) => /Household|Haushalt/.test(h.textContent));
-  hh.querySelector('input[type="checkbox"]').click();
+  hh.querySelector('ha-checkbox, input[type="checkbox"]').click();
   return true;
 }, { finder: deepFindPanel });
 assert(undo === true, "toggle-all clicked again");

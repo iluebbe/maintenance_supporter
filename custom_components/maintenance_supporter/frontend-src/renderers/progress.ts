@@ -12,7 +12,7 @@
  */
 
 import { html, nothing } from "lit";
-import { t, formatDate, formatDueDays, formatLastDone, formatNumber, withUnit } from "../styles";
+import { t, formatDate, formatDueDays, formatLastDone, formatNumber, formatUnit, withUnit } from "../styles";
 import { fmtVal, px } from "./chart-utils";
 import { cycleSpanDays, daysProgress } from "../helpers/interval";
 import { daysBetweenIso, stampMs } from "../helpers/ha-time";
@@ -116,6 +116,12 @@ export function glanceUnits(a: number, b: number, unit: string): { a: number; b:
   const g = GLANCE_UNITS[unit];
   if (!g || Math.max(Math.abs(a), Math.abs(b)) < g.from) return { a, b, unit };
   return { a: a / g.factor, b: b / g.factor, unit: g.unit };
+}
+
+/** An idle rule's days so far and its target, "2.3" and "7 days": the list
+ *  row and the task page's rule card say the same. */
+export function idleDaysText(quiet: number, target: number, lang?: string): { progress: string; target: string } {
+  return { progress: formatNumber(Math.max(0, quiet), lang, { maximumFractionDigits: 1 }), target: formatUnit(target, "day", lang ?? "en") };
 }
 
 export function renderTriggerProgress(row: TaskRow | MaintenanceTask, opts?: { trend?: TrendState | null; lang?: string }) {
@@ -224,6 +230,13 @@ export function renderTriggerProgress(row: TaskRow | MaintenanceTask, opts?: { t
     const lead = tc.trigger_days_before ?? 0;
     pct = val <= lead ? 100 : Math.max(0, 100 - ((val - lead) / 30) * 100);
     label = formatDueDays(dueDaysOf(val), opts?.lang);
+  } else if (triggerType === "idle") {
+    const target = tc.trigger_idle_days ?? 0;
+    const val = row.trigger_current_value ?? null;
+    if (val == null || target <= 0) return nothing;
+    pct = Math.min(100, Math.max(0, (val / target) * 100));
+    const words = idleDaysText(val, target, opts?.lang);
+    label = `${words.progress} / ${words.target}`;
   } else if (triggerType === "compound") {
     const logic = compoundLogic(tc);
     const condCount = tc.conditions?.length || 0;

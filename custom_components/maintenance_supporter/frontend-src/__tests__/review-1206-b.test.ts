@@ -643,7 +643,7 @@ describe("M22: quick changes of a list setting each start from the one before", 
     "todo.garden": { entity_id: "todo.garden", state: "0", attributes: { friendly_name: "Garden" } },
   };
   const listBox = (el: MaintenanceSettingsView, id: string): HTMLInputElement | null =>
-    el.shadowRoot!.querySelector<HTMLInputElement>(`.mirror-todo-default-list input[data-list="${id}"]`);
+    el.shadowRoot!.querySelector<HTMLInputElement>(`.mirror-todo-default-list input[value="${id}"]`);
 
   it("the to-do lists every task goes onto: two ticked in a row are both sent", async () => {
     const { el, writes } = await settingsView(DEFAULT_SETTINGS_RESPONSE, {}, LISTS);

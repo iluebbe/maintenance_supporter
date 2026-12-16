@@ -58,6 +58,19 @@ function rows(el: MaintenanceSettingsView): HTMLElement[] {
 }
 
 describe("settings-view per-person notification test", () => {
+  it("keeps the devices of all people in line, whatever the length of a name", async () => {
+    const { el } = await mount();
+    const list = el.shadowRoot!.querySelector<HTMLElement>(".notify-per-person")!;
+    rows(el)[1].querySelector(".notify-person-name")!.textContent = "ha_echo_schwarz_susanne";
+    for (const width of [900, 560]) {
+      list.style.width = `${width}px`;
+      for (const selector of [".notify-person-target", "button"]) {
+        const lefts = new Set(rows(el).map((r) => Math.round(r.querySelector(selector)!.getBoundingClientRect().left)));
+        expect(lefts.size, `${selector} at ${width} px`).to.equal(1);
+      }
+    }
+  });
+
   it("lists each member with the services they actually resolve to", async () => {
     const { el } = await mount();
     const r = rows(el);

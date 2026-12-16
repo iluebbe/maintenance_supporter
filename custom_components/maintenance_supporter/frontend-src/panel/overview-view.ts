@@ -234,6 +234,29 @@ function renderDashboard(host: OverviewHost) {
   const narrowedToNothing = rows.length === 0
     && (activeFilterCount > 0 || host._listSearch.trim() !== "")
     && host._objects.some((o) => o.tasks.length > 0);
+  // What follows the list. Beside a docked task it stays in the list's
+  // column: below both, it ended the pane's room, and the page went on
+  // without the task one was reading (browser walkthrough 2026-12-12).
+  const after = html`
+    ${!isOperator ? renderNewMenu(host, L, !host.embedded) : nothing}
+
+    ${host._features.groups && !isOperator ? renderGroupsSection(host) : nothing}
+    ${!isOperator
+      ? html`<maintenance-storage-section-card
+          .hass=${host.hass}
+          .objects=${host._objects}
+          @open-object=${(e: CustomEvent<{ entry_id?: string }>) => {
+            const eid = e.detail?.entry_id;
+            if (eid) host._showObject(eid);
+          }}
+        ></maintenance-storage-section-card>`
+      : nothing}
+    ${/* Room for the floating create button under the LAST block: it was
+         under the list, so at the end of the page the button lay on the
+         storage card below it (prod look 2026-11-23). */
+    !isOperator && !host.embedded ? html`<div class="ms-fab-space"></div>` : nothing}
+  `;
+  const splitShown = showSplit && rows.length > 0;
   const list = html`
     ${rows.length === 0
       ? html`
@@ -260,6 +283,7 @@ function renderDashboard(host: OverviewHost) {
                 <div class="split-layout">
                   <div class="split-list">
                     ${host._groupByMode === "none" ? renderTaskTable(host, rows) : renderGroupedTasks(host, rows, L)}
+                    ${after}
                   </div>
                   <div class="split-pane">
                     ${host._selectedEntryId && host._selectedTaskId && host._getTask(host._selectedEntryId, host._selectedTaskId)
@@ -283,23 +307,7 @@ function renderDashboard(host: OverviewHost) {
         ${hints}${list}
       </div>
     </div>
-    ${!isOperator ? renderNewMenu(host, L, !host.embedded) : nothing}
-
-    ${host._features.groups && !isOperator ? renderGroupsSection(host) : nothing}
-    ${!isOperator
-      ? html`<maintenance-storage-section-card
-          .hass=${host.hass}
-          .objects=${host._objects}
-          @open-object=${(e: CustomEvent<{ entry_id?: string }>) => {
-            const eid = e.detail?.entry_id;
-            if (eid) host._showObject(eid);
-          }}
-        ></maintenance-storage-section-card>`
-      : nothing}
-    ${/* Room for the floating create button under the LAST block: it was
-         under the list, so at the end of the page the button lay on the
-         storage card below it (prod look 2026-11-23). */
-    !isOperator && !host.embedded ? html`<div class="ms-fab-space"></div>` : nothing}
+    ${splitShown ? nothing : after}
   `;
 }
 
