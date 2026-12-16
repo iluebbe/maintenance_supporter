@@ -21,6 +21,7 @@
 // Env: MIGRATION_IMAGE (default ghcr.io/home-assistant/home-assistant:2026.10.4),
 // SOURCE_PORT / TARGET_PORT (8161 / 8162), ORDER=objects-first (default:
 // settings first), KEEP=1 (leave the containers for inspection).
+import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -174,7 +175,10 @@ async function importAll(dst, files) {
   const res = await r.json();
   if (!r.ok || res.error) throw new Error("archive import: " + JSON.stringify(res));
   log("imported:", JSON.stringify(res));
-  await new Promise((r) => setTimeout(r, 5000));
+  // Home Assistant saves its registries ten seconds after their last change.
+  // Stopped just then, the target once had no device registry on disk: let the
+  // save be over first.
+  await new Promise((r) => setTimeout(r, 14000));
 }
 
 function clearRunFolder() {
@@ -243,5 +247,11 @@ async function main() {
 
 main().catch((err) => {
   console.error("[migration] ERROR:", err.message);
+  // What Home Assistant had to say about it; the containers are still there.
+  for (const name of ["ms-migration-source", "ms-migration-target"]) {
+    if (name === EXTERNAL) continue;
+    const { stdout, stderr } = spawnSync("docker", ["logs", "--tail", "60", name], { encoding: "utf8" });
+    console.error(`[migration] last lines of ${name}:\n${stdout || ""}${stderr || ""}`);
+  }
   process.exit(2);
 });
