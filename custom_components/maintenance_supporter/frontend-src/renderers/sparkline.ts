@@ -18,21 +18,21 @@ import { alertRule, conditionCounts, conditionRule, isDiscreteThreshold, type Al
 import "../components/state-timeline";
 import "../components/runtime-bars";
 import type { TimelineCondition } from "../components/state-timeline";
-import { t, fireMoreInfo, formatDueDays, formatHold, formatNumber, formatUnit, withUnit } from "../styles";
+import { t, fireMoreInfo, withUnit } from "../styles";
 import { fmtNum, fmtVal, px } from "./chart-utils";
-import { dueDaysOf } from "./progress";
 import { stampMs } from "../helpers/ha-time";
 import { compoundLogic, entityName, isIdleRule, primaryTriggerEntity, ruleSensors, triggerEntityIds, triggerUnit, type RuleSensor } from "../helpers/trigger-entities";
-import { betaUi } from "../helpers/beta-ui";
 import { conditionText } from "../helpers/task-rules";
 import "../components/trigger-chart";
 import type { ChartPoint, ChartEvent } from "../components/trigger-chart";
 import type { HomeAssistant, MaintenanceTask, TriggerConfig, StatisticsPoint } from "../types";
 import { onActivationKey } from "../helpers/keyboard";
+import { stateList, type StatesValue } from "../helpers/state-list";
+import { taskRevision } from "../helpers/task-revision";
 
 export interface SparklineContext {
   lang: string;
-  /** The beta UI's sensor rows read the live states through it (HA's state
+  /** The sensor rows read the live states through it (HA's state
    *  formatting, the state badge, more-info). */
   hass?: HomeAssistant;
   detailStatsData: Map<string, StatisticsPoint[]>;
@@ -66,6 +66,17 @@ export function binaryLevel(state: string | null | undefined): 0 | 1 | null {
   return null;
 }
 
+/** One side of a state rule as a 0/1 level: null for any state, undefined
+ *  when its states cannot be said as one level (a state that is neither, or
+ *  several states on both levels). */
+function sideLevel(value: StatesValue): 0 | 1 | null | undefined {
+  const states = stateList(value);
+  if (!states.length) return null;
+  const levels = new Set(states.map((s) => binaryLevel(s)));
+  const [level] = levels;
+  return levels.size === 1 && level !== null ? level : undefined;
+}
+
 export interface StateChangeView {
   points: ChartPoint[];
   /** "alarm": single-shot latch (target 1 + a to-state) — 1 while the alert
@@ -93,15 +104,15 @@ export interface StateChangeView {
  *  Returns null when the from/to states cannot be expressed as 0/1. */
 export function stateChangeView(
   points: ChartPoint[],
-  tc: { trigger_from_state?: string | null; trigger_to_state?: string | null; trigger_target_changes?: number; trigger_for_minutes?: number },
+  tc: { trigger_from_state?: StatesValue; trigger_to_state?: StatesValue; trigger_target_changes?: number; trigger_for_minutes?: number },
   opts: { since: number | null; current: number | null; now?: number },
 ): StateChangeView | null {
   if (points.length < 2) return null;
   const now = opts.now ?? Date.now();
   const holdMs = Math.max(0, tc.trigger_for_minutes ?? 0) * 60000;
-  const fromLevel = tc.trigger_from_state ? binaryLevel(tc.trigger_from_state) : null;
-  const toLevel = tc.trigger_to_state ? binaryLevel(tc.trigger_to_state) : null;
-  if ((tc.trigger_from_state && fromLevel === null) || (tc.trigger_to_state && toLevel === null)) return null;
+  const fromLevel = sideLevel(tc.trigger_from_state);
+  const toLevel = sideLevel(tc.trigger_to_state);
+  if (fromLevel === undefined || toLevel === undefined) return null;
 
   // Collapse the doubled step points into held segments (start, level).
   const sorted = [...points].sort((a, b) => a.ts - b.ts);
@@ -169,85 +180,7 @@ export function filterOutliers(points: ChartPoint[]): ChartPoint[] {
 export function renderTriggerSection(task: MaintenanceTask, ctx: SparklineContext) {
   const tc = task.trigger_config;
   if (!tc) return nothing;
-  if (betaUi()) return renderSensorRule(task, ctx);
-  const L = ctx.lang;
-  const info = task.trigger_entity_info;
-  const infos = task.trigger_entity_infos;
-  const entityId = primaryTriggerEntity(tc) || "";
-  const friendlyName = info?.friendly_name || entityId || "—";
-  const entityIds = triggerEntityIds(tc);
-  const unit = info?.unit_of_measurement || "";
-  const currentVal = task.trigger_current_value;
-  const triggerType = tc.type || "threshold";
-  const isMultiEntity = entityIds.length > 1;
-  const spec = progressSpec(task, unit, ctx);
-
-  return html`
-    <h3>${t("trigger", L)}</h3>
-    <div class="trigger-card">
-      <div class="trigger-header">
-        <ha-icon icon="mdi:pulse" style="color: var(--primary-color); --mdc-icon-size: 20px;"></ha-icon>
-        <div>
-          ${isMultiEntity ? html`
-            <div class="trigger-entity-name">${entityIds.length} ${t("entities", L)} (${tc.entity_logic || "any"})</div>
-            <div class="trigger-entity-id">${entityIds.map((eid, i) => html`${i > 0 ? ", " : ""}<span class="entity-link" @click=${(ev: Event) => fireMoreInfo(ev, eid)}>${eid}</span>`)}${tc.attribute ? ` → ${tc.attribute}` : ""}</div>
-          ` : html`
-            <div class="trigger-entity-name">${friendlyName}</div>
-            <div class="trigger-entity-id">${entityId ? html`<span class="entity-link" @click=${(ev: Event) => fireMoreInfo(ev, entityId)}>${entityId}</span>` : ""}${tc.attribute ? ` → ${tc.attribute}` : ""}</div>
-          `}
-        </div>
-        <span class="status-badge ${task.trigger_active ? "triggered" : "ok"}" style="margin-left: auto;">
-          ${task.trigger_active ? t("triggered", L) : t("ok", L)}
-        </span>
-      </div>
-
-      ${spec
-        ? renderProgress(spec, L)
-        : currentVal !== null && currentVal !== undefined && !alertRule(tc)
-          ? html`
-              <div class="trigger-value-row">
-                <span class="trigger-current ${task.trigger_active ? "active" : ""}">${triggerType === "due_date" && typeof currentVal === "number" ? formatDueDays(dueDaysOf(currentVal), L) : isIdleRule(tc) && typeof currentVal === "number" ? formatUnit(Math.floor(currentVal * 10) / 10, "day", L) : typeof currentVal === "number" ? fmtVal(currentVal, "", L) : currentVal}</span>
-                ${unit && !isIdleRule(tc) ? html`<span class="trigger-unit">${unit}</span>` : nothing}
-              </div>
-            `
-          : nothing}
-
-      <div class="trigger-limits">
-        ${triggerType === "threshold" ? html`
-          ${tc.trigger_above != null ? html`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${t("threshold_above", L)}: ${withUnit(formatNumber(tc.trigger_above, L), unit, L)}</span>` : nothing}
-          ${tc.trigger_below != null ? html`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${t("threshold_below", L)}: ${withUnit(formatNumber(tc.trigger_below, L), unit, L)}</span>` : nothing}
-          ${tc.trigger_equals != null ? html`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> = ${withUnit(formatNumber(tc.trigger_equals, L), unit, L)}</span>` : nothing}
-          ${tc.trigger_not_equals != null ? html`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ≠ ${withUnit(formatNumber(tc.trigger_not_equals, L), unit, L)}</span>` : nothing}
-          ${tc.trigger_for_minutes ? html`<span class="trigger-limit-item"><span class="dot range" aria-hidden="true"></span> ${t("beta_rules_for", L).replace("{duration}", formatHold(tc.trigger_for_minutes, L))}</span>` : nothing}
-        ` : nothing}
-        ${triggerType === "state_change" ? html`
-          ${tc.trigger_target_changes != null ? html`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${t("target_changes", L)}: ${tc.trigger_target_changes}</span>` : nothing}
-        ` : nothing}
-        ${triggerType === "runtime" ? html`
-          ${tc.trigger_runtime_hours != null ? html`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${t("runtime_hours", L)}: ${tc.trigger_runtime_hours}h</span>` : nothing}
-        ` : nothing}
-        ${triggerType === "due_date" ? html`
-          <span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${t("days_before", L)}: ${tc.trigger_days_before ?? 0}</span>
-        ` : nothing}
-        ${triggerType === "compound" ? html`
-          <span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${t("compound_logic", L)}: ${compoundLogic(tc)}</span>
-          ${(tc.conditions || []).map((cond: any, i: number) => html`
-            <span class="trigger-limit-item"><span class="dot range" aria-hidden="true"></span> ${i + 1}. ${t(cond.type === "due_date" ? "trigger_type_due_date" : cond.type === "idle" ? "trigger_type_idle" : cond.type || "unknown", L)}: ${triggerEntityIds(cond).map((eid, j) => html`${j > 0 ? ", " : ""}<span class="entity-link" @click=${(ev: Event) => fireMoreInfo(ev, eid)}>${eid}</span>`)}</span>
-          `)}
-        ` : nothing}
-      </div>
-
-      ${infos && infos.length > 1 ? html`
-        <div class="trigger-entity-list">
-          ${infos.map(info => html`
-            <span class="trigger-entity-id">${info.friendly_name} (<span class="entity-link" @click=${(ev: Event) => fireMoreInfo(ev, info.entity_id)}>${info.entity_id}</span>)</span>
-          `)}
-        </div>
-      ` : nothing}
-
-      ${renderChart(task, unit, ctx)}
-    </div>
-  `;
+  return renderSensorRule(task, ctx);
 }
 
 // The rule's sensors live with the other trigger readers (the trace asks
@@ -361,13 +294,44 @@ function renderSensorRow(s: RuleSensor, ctx: SparklineContext, task: Maintenance
   `;
 }
 
-/** The beta UI's trigger section: the sensor rule as a Home Assistant card
+/** The trigger section: the sensor rule as a Home Assistant card
  *  — its title and state, one entities-card row per sensor (the condition
  *  under the name, HA's formatted state on the right, a tap for more-info),
  *  the progress where the rule counts, the chart, and "Show more" into HA's
  *  history of the rule's sensors, like the more-info dialog's. */
+/** A template rule on the task page: it watches no entity, so no sensor
+ *  rows, no chart and no way into a history. Its text as written, what it
+ *  says now (the rule's reading is 1 for true and 0 for false) and, while
+ *  it gives no answer, why: the rule then keeps the state the badge
+ *  shows. */
+function renderTemplateRule(task: MaintenanceTask, ctx: SparklineContext) {
+  const tc = task.trigger_config!;
+  const L = ctx.lang;
+  const problem = task.trigger_problem || "";
+  const value = task.trigger_current_value;
+  const verdict = value === 1 ? "trigger_template_true" : value === 0 ? "trigger_template_false" : "trigger_template_unknown";
+  return html`
+    <div class="trigger-card sensor-rule template-rule">
+      <div class="sensor-rule-head">
+        <div class="sensor-rule-title">
+          <span>${t("beta_sensor_rule", L)}</span>
+          <span class="sensor-rule-sub">${t("trigger_type_template", L)}</span>
+        </div>
+        <span class="status-badge ${task.trigger_active ? "triggered" : "ok"}">
+          ${task.trigger_active ? t("triggered", L) : t("ok", L)}
+        </span>
+      </div>
+      <pre class="template-rule-text">${tc.value_template ?? ""}</pre>
+      ${problem
+        ? html`<div class="template-rule-problem">${t("trigger_template_problem", L).split("{problem}").join(problem)}</div>`
+        : html`<div class="template-rule-verdict">${t(verdict, L)}</div>`}
+    </div>
+  `;
+}
+
 function renderSensorRule(task: MaintenanceTask, ctx: SparklineContext) {
   const tc = task.trigger_config!;
+  if (tc.type === "template") return renderTemplateRule(task, ctx);
   const L = ctx.lang;
   const sensors = ruleSensors(tc);
   const ids = [...new Set(sensors.map((s) => s.entityId))];
@@ -563,10 +527,7 @@ function renderStateTimeline(task: MaintenanceTask, rule: AlertRule, ctx: Sparkl
 
 /** What makes a self-loading chart load again: the trigger state or the
  *  history changed. */
-function revisionOf(task: MaintenanceTask): string {
-  const history = task.history || [];
-  return `${task.trigger_active ? 1 : 0}|${history.length}|${history[history.length - 1]?.timestamp ?? ""}`;
-}
+const revisionOf = taskRevision;
 
 /** One condition of an AND/OR rule as its line: its sensors by name and
  *  what it asks, the way the sensor rows above say it. */
@@ -677,11 +638,10 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
   // say so instead of letting the thin chart look broken.
   const statsFetchedEmpty =
     !!entityId && ctx.detailStatsData.has(entityId) && (ctx.detailStatsData.get(entityId)?.length ?? 0) < 2;
-  // The beta UI draws no line for a state change that has neither
-  // statistics nor recorder history: the values noted at completions are
-  // not the sensor (a straight 1 → 0 across a year); "Show more" opens HA's
-  // own history of it instead.
-  if (betaUi() && triggerType === "state_change" && statsFetchedEmpty && !(entityId && ctx.historyFallbackIds?.has(entityId))) return nothing;
+  // No line for a state change that has neither statistics nor recorder
+  // history: the values noted at completions are not the sensor (a straight
+  // 1 → 0 across a year); "Show more" opens HA's own history of it instead.
+  if (triggerType === "state_change" && statsFetchedEmpty && !(entityId && ctx.historyFallbackIds?.has(entityId))) return nothing;
 
   // The history fallback can span years; honor the selected window when enough
   // points remain (never crop below a drawable series).

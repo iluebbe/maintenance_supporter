@@ -8,6 +8,10 @@
  * config (multi + domain filter mirroring TRIGGER_PICKER_DOMAINS), prefill
  * from existing state, write picker output back to the dialog state, and the
  * old comma text field stays gone.
+ *
+ * The dialog shows one section at a time: the tests read the sensor rule's
+ * section (the row "trigger"), and the two that look for a field anywhere in
+ * the dialog go through every section.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -17,7 +21,7 @@ import {
   ENVIRONMENTAL_PICKER_DOMAINS,
   TRIGGER_PICKER_DOMAINS,
 } from "../helpers/trigger-domains";
-import { createMockHass } from "./_test-utils.js";
+import { createMockHass, openTaskSection, type TaskSection } from "./_test-utils.js";
 
 type HaFormLike = HTMLElement & {
   schema: Array<{ name: string; selector: Record<string, unknown> }>;
@@ -32,10 +36,25 @@ async function mountSensorBased(): Promise<MaintenanceTaskDialog> {
   el.openCreate("e1", []);
   await el.updateComplete;
   (el as any)._scheduleType = "sensor_based";
-  await el.updateComplete;
+  // Past the start screen, on the sensor rule's section.
+  await openTaskSection(el, "trigger");
   await new Promise((r) => setTimeout(r, 0));
   await el.updateComplete;
   return el;
+}
+
+const ALL_SECTIONS: TaskSection[] = ["task", "schedule", "trigger", "completion", "people", "notifications", "todo"];
+
+/** Every element matching `selector` in any section of the dialog, section by
+ *  section; leaves the dialog on the sensor rule's section again. */
+async function inEverySection<T>(el: MaintenanceTaskDialog, selector: string, read: (n: Element) => T): Promise<T[]> {
+  const out: T[] = [];
+  for (const section of ALL_SECTIONS) {
+    await openTaskSection(el, section);
+    out.push(...[...el.shadowRoot!.querySelectorAll(selector)].map(read));
+  }
+  await openTaskSection(el, "trigger");
+  return out;
 }
 
 const formByField = (el: MaintenanceTaskDialog, field: string): HaFormLike | undefined =>
@@ -140,8 +159,8 @@ describe("task-dialog entity pickers (#129)", () => {
         targetValue: "", deltaMode: false, fromState: "", toState: "", targetChanges: "", carry: {} },
     ];
     await el.updateComplete;
-    const labels = [...el.shadowRoot!.querySelectorAll("ms-textfield")]
-      .map((n) => n.getAttribute("label") || "");
+    const labels = await inEverySection(el, "ms-textfield", (n) => n.getAttribute("label") || "");
+    expect(labels.length, "the text fields of every section were read").to.be.greaterThan(8);
     expect(labels.some((l) => /comma/i.test(l)), "no comma-separated textfield left").to.equal(false);
   });
 
@@ -150,7 +169,7 @@ describe("task-dialog entity pickers (#129)", () => {
     (el as any)._triggerEntityIds = ["sensor.a", "sensor.b"];
     (el as any)._entityPickerFallback = true;
     await el.updateComplete;
-    expect(el.shadowRoot!.querySelector("ha-form.entity-picker-form")).to.equal(null);
+    expect((await inEverySection(el, "ha-form.entity-picker-form", (n) => n.localName)).length, "no picker in any section").to.equal(0);
     const comma = [...el.shadowRoot!.querySelectorAll("ms-textfield")]
       .find((n) => /comma/i.test(n.getAttribute("label") || ""));
     expect(comma, "comma textfield back").to.exist;
@@ -165,11 +184,15 @@ describe("task-dialog entity pickers (#129)", () => {
     await el.updateComplete;
     const stateForms = [...el.shadowRoot!.querySelectorAll<HaFormLike>("ha-form.state-picker-form")];
     expect(stateForms.length, "from + to state selectors").to.equal(2);
-    const sel = stateForms[0].schema[0].selector as { state: { entity_id: string } };
+    // Each side takes one state or several (#167 follow-up): Home
+    // Assistant's picker in its multiple mode, as the runtime's on-states.
+    const sel = stateForms[0].schema[0].selector as { state: { entity_id: string; multiple: boolean } };
     expect(sel.state.entity_id).to.equal("sensor.pump");
-    emitValue(stateForms[1], { s: "off" });
+    expect(sel.state.multiple).to.equal(true);
+    emitValue(stateForms[1], { s: ["off"] });
     await el.updateComplete;
     expect((el as any)._triggerToState).to.equal("off");
+    expect(stateForms[1].data.s).to.deep.equal(["off"]);
   });
 
   it("runtime on-states round-trips the comma string through a multiple state selector", async () => {
@@ -193,9 +216,11 @@ describe("task-dialog entity pickers (#129)", () => {
     const el = await mountSensorBased();
     (el as any)._triggerType = "state_change";
     await el.updateComplete;
-    expect(el.shadowRoot!.querySelector("ha-form.state-picker-form")).to.equal(null);
-    const labels = [...el.shadowRoot!.querySelectorAll("ms-textfield")].map((n) => n.getAttribute("label") || "");
-    expect(labels.some((l) => /from state/i.test(l)), "textfield fallback").to.equal(true);
+    expect(!!el.shadowRoot!.querySelector("ha-form.state-picker-form")).to.equal(false);
+    // The typed field for one state or several (components/ms-state-chips.ts).
+    const labels = [...el.shadowRoot!.querySelectorAll<HTMLElement & { label: string }>("ms-state-chips")].map((n) => n.label);
+    expect(labels.some((l) => /from state/i.test(l)), "typed fallback").to.equal(true);
+    expect(labels.some((l) => /to state/i.test(l)), "typed fallback").to.equal(true);
   });
 
   it("self-heals: zero-height pickers flip the fallback within ~2.5s (card-context safety net)", async function () {

@@ -591,3 +591,264 @@ part_dispose:
           max: 100000
           step: any
           mode: box
+
+snooze_task:
+  name: "Snooze reminders"
+  description: "Mute the reminders of a task for the snooze duration from the settings. The due date and the status stay as they are."
+  fields:
+    entity_id:
+      name: "Task"
+      description: "The sensor of one or more maintenance tasks."
+      required: true
+      selector:
+        entity:
+          domain: sensor
+          integration: maintenance_supporter
+          multiple: true
+
+postpone_task:
+  name: "Postpone task"
+  description: "Move the current due date of a task to a later day. The task's rhythm stays as it is, and the next completion ends the postponement."
+  fields:
+    entity_id:
+      name: "Task"
+      description: "The sensor of one or more maintenance tasks."
+      required: true
+      selector:
+        entity:
+          domain: sensor
+          integration: maintenance_supporter
+          multiple: true
+    until:
+      name: "New due date"
+      description: "The day the task is due instead. Not in the past and at most ten years ahead."
+      required: true
+      selector:
+        date:
+
+pause_task:
+  name: "Pause task"
+  description: "Freeze the schedule of a task, for something that is out of use for a while: it does not become due, its sensors are not watched and nothing notifies until it is resumed."
+  fields:
+    entity_id:
+      name: "Task"
+      description: "The sensor of one or more maintenance tasks."
+      required: true
+      selector:
+        entity:
+          domain: sensor
+          integration: maintenance_supporter
+          multiple: true
+    until:
+      name: "Resume on"
+      description: "The day the pause ends by itself. Without it the task stays paused until it is resumed."
+      selector:
+        date:
+
+resume_task:
+  name: "Resume task"
+  description: "End the pause of a task. A recurring task starts a fresh cycle from today."
+  fields:
+    entity_id:
+      name: "Task"
+      description: "The sensor of one or more maintenance tasks."
+      required: true
+      selector:
+        entity:
+          domain: sensor
+          integration: maintenance_supporter
+          multiple: true
+
+pause_object:
+  name: "Pause object"
+  description: "Freeze the schedules of an object and all its tasks, for example over the winter: nothing becomes due and nothing notifies until it is resumed."
+  fields:
+    entry_id:
+      name: "Object"
+      description: "The maintenance object."
+      required: true
+      selector:
+        config_entry:
+          integration: maintenance_supporter
+    until:
+      name: "Resume on"
+      description: "The day the pause ends by itself. Without it the object stays paused until it is resumed."
+      selector:
+        date:
+
+resume_object:
+  name: "Resume object"
+  description: "End the pause of an object. Its recurring tasks start a fresh cycle from today."
+  fields:
+    entry_id:
+      name: "Object"
+      description: "The maintenance object."
+      required: true
+      selector:
+        config_entry:
+          integration: maintenance_supporter
+
+set_vacation:
+  name: "Set vacation mode"
+  description: "Switch vacation mode on or off and set its dates. Notifications are paused during the period plus the buffer. Only the fields given are changed."
+  fields:
+    enabled:
+      name: "Vacation mode"
+      description: "Whether vacation mode is switched on."
+      selector:
+        boolean:
+    start:
+      name: "Start"
+      description: "The first day of the vacation."
+      selector:
+        date:
+    end:
+      name: "End"
+      description: "The last day of the vacation. Not before the start."
+      selector:
+        date:
+    buffer_days:
+      name: "Buffer (days)"
+      description: "How many days after the return notifications stay paused."
+      selector:
+        number:
+          min: 0
+          max: 14
+          mode: box
+
+update_object:
+  name: "Update object"
+  description: "Change the details of a maintenance object. Only the fields given are changed."
+  fields:
+    entry_id:
+      name: "Object"
+      description: "The maintenance object."
+      required: true
+      selector:
+        config_entry:
+          integration: maintenance_supporter
+    name:
+      name: "Name"
+      description: "Name of the object/device."
+      selector:
+        text:
+    area_id:
+      name: "Area"
+      description: "Area to assign the device to."
+      selector:
+        area:
+    manufacturer:
+      name: "Manufacturer"
+      description: "The manufacturer of the object."
+      selector:
+        text:
+    model:
+      name: "Model"
+      description: "The model name or number."
+      selector:
+        text:
+    serial_number:
+      name: "Serial number"
+      description: "The serial number of the object."
+      selector:
+        text:
+    installation_date:
+      name: "Installation date"
+      description: "When this object was installed or purchased."
+      selector:
+        date:
+    warranty_expiry:
+      name: "Warranty expiry"
+      description: "Warranty expiry date (used for asset tracking and reminders)."
+      selector:
+        date:
+    documentation_url:
+      name: "Documentation URL"
+      description: "Link to a manual or vendor page; an app link such as obsidian:// works too."
+      selector:
+        text:
+    notes:
+      name: "Notes"
+      description: "Free-form notes about the object — part numbers, procedures, settings reminders, etc."
+      selector:
+        text:
+          multiline: true
+
+delete_object:
+  name: "Delete object"
+  description: "Delete a maintenance object with all its tasks, spare parts, documents and history. This cannot be undone. Consider archiving it in the panel instead."
+  fields:
+    entry_id:
+      name: "Object"
+      description: "The maintenance object."
+      required: true
+      selector:
+        config_entry:
+          integration: maintenance_supporter
+
+part_order:
+  name: "Spare part ordered"
+  description: "A spare part was ordered and arrives later: the order is noted on the part and its buy reminder waits for the delivery. Booking the purchase, or completing the reminder, closes the order."
+  fields:
+    entity_id:
+      name: "Spare part"
+      description: "The stock sensor of one or more spare parts."
+      required: true
+      selector:
+        entity:
+          domain: sensor
+          integration: maintenance_supporter
+          multiple: true
+    quantity:
+      name: "Quantity"
+      description: "How many were ordered: packages when the part has a package size, else units. The part's restock amount when left out."
+      selector:
+        number:
+          min: 0.01
+          max: 100000
+          step: any
+          mode: box
+    expected_date:
+      name: "Expected on"
+      description: "The day the delivery is expected. The buy reminder waits until then."
+      selector:
+        date:
+    note:
+      name: "Note"
+      description: "A note on the order, such as the shop or the order number."
+      selector:
+        text:
+
+part_order_cancel:
+  name: "Cancel spare part order"
+  description: "The order fell through: the part is no longer on order, and its buy reminder is due again if the part is low."
+  fields:
+    entity_id:
+      name: "Spare part"
+      description: "The stock sensor of one or more spare parts."
+      required: true
+      selector:
+        entity:
+          domain: sensor
+          integration: maintenance_supporter
+          multiple: true
+
+list_objects:
+  name: "List objects"
+  description: "Return the maintenance objects (id, name, area, whether paused or archived, and how many of their tasks are due soon, overdue or triggered) for automations and scripts."
+
+list_parts:
+  name: "List spare parts"
+  description: "Return the spare parts (stock sensor, name, stock, whether low, an open order) for automations and scripts."
+  fields:
+    entry_id:
+      name: "Object"
+      description: "Only return the spare parts of this maintenance object."
+      selector:
+        config_entry:
+          integration: maintenance_supporter
+    low_only:
+      name: "Only low ones"
+      description: "Only return parts whose stock is at or below their reorder level."
+      selector:
+        boolean:

@@ -67,5 +67,8 @@ def test_unattended_sources_have_and_use_the_provenance_note() -> None:
 
 
 def test_coordinator_resolves_the_effective_source_once() -> None:
-    src = (_PACKAGE / "coordinator.py").read_text(encoding="utf-8")
+    # The coordinator is cut into coordinator*.py parts: once across all of them.
+    parts = sorted(_PACKAGE.glob("coordinator*.py"))
+    assert len(parts) >= 5, parts
+    src = "".join(path.read_text(encoding="utf-8") for path in parts)
     assert src.count('"auto_recovery" if auto else None') == 1

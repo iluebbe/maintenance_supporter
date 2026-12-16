@@ -6,6 +6,9 @@
  * shape is what the WS contract pins on the backend (test_completion_actions.py
  * + test_ws_roundtrip.py); these tests pin the UI side: gating, hydration of
  * existing values, and outgoing payload shape.
+ *
+ * Both sit in the dialog's Completion section, which the tests open (the
+ * dialog shows one section at a time, a new task its start screen first).
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -16,6 +19,7 @@ import {
   type SentMessage,
   type ServiceCall,
   createMockHass,
+  openTaskSection,
 } from "./_test-utils.js";
 
 // v1.3.1: minimal service registry so the schema-driven data form can
@@ -71,14 +75,15 @@ describe("task-dialog completion-actions sections", () => {
   it("hides both sections when feature flag is off", async () => {
     const { el } = await mountDialog({ completionActions: false });
     await el.openCreate("entry_x");
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
+    expect(el.shadowRoot!.querySelector(".rules-sidebar.open .completion-section"), "the completion section is open").to.exist;
     expect(caSections(el).length, "no .ca-section when gated off").to.equal(0);
   });
 
   it("renders the action section when the feature flag is on; Quick complete is its own switch (#233)", async () => {
     const { el } = await mountDialog({ completionActions: true });
     await el.openCreate("entry_x");
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
     const sections = caSections(el);
     expect(sections.length, "the action section; the prefill only once switched on").to.equal(1);
     expect(sections[0].querySelector("summary")?.textContent || "")
@@ -108,7 +113,7 @@ describe("task-dialog completion-actions sections", () => {
         feedback: "needed",
       },
     } as any);
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
 
     // v1.3.1: service field is now an <ha-service-picker> (not a textfield).
     const servicePicker = el.shadowRoot!
@@ -155,7 +160,7 @@ describe("task-dialog completion-actions sections", () => {
     await el.openCreate("entry_x");
     (el as any)._actionService = "light.toggle";
     (el as any)._actionTargetEntity = "light.workshop";
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
 
     const testBtn = el.shadowRoot!.querySelector<HTMLButtonElement>(
       "details.ca-section .ca-test-row button",
@@ -176,7 +181,7 @@ describe("task-dialog completion-actions sections", () => {
     await el.openCreate("entry_x");
     (el as any)._actionService = "button.press";
     (el as any)._actionTargetEntity = "input_button.foo";
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
 
     const testBtn = el.shadowRoot!.querySelector<HTMLButtonElement>(
       "details.ca-section .ca-test-row button",
@@ -206,7 +211,7 @@ describe("task-dialog completion-actions sections", () => {
     await el.openCreate("entry_x");
     (el as any)._actionService = "homeassistant.turn_on";
     (el as any)._actionTargetEntity = "light.kitchen";
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
 
     const testBtn = el.shadowRoot!.querySelector<HTMLButtonElement>(
       "details.ca-section .ca-test-row button",
@@ -222,7 +227,7 @@ describe("task-dialog completion-actions sections", () => {
     const { el } = await mountDialog({ completionActions: true });
     await el.openCreate("entry_x");
     (el as any)._actionService = "imaginary.nope"; // not in SERVICES_FIXTURE
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
     const testBtn = el.shadowRoot!.querySelector<HTMLButtonElement>(
       "details.ca-section .ca-test-row button",
     );
@@ -236,7 +241,7 @@ describe("task-dialog completion-actions sections", () => {
     const { el } = await mountDialog({ completionActions: true });
     await el.openCreate("entry_x");
     (el as any)._actionService = "light.toggle";
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
     const actionSection = caSections(el)[0]!;
     // Two ha-form elements expected: the entity picker (always) + the
     // data-form (only when service has a schema, like light.toggle does).
@@ -254,7 +259,7 @@ describe("task-dialog completion-actions sections", () => {
     const { el } = await mountDialog({ completionActions: true });
     await el.openCreate("entry_x");
     (el as any)._actionService = "button.press"; // services.button.press has no fields
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
     const actionSection = caSections(el)[0]!;
     // v2.3.x: there's now an entity-picker ha-form (always present) PLUS
     // the optional data-form ha-form (only when service has a schema).
@@ -273,7 +278,7 @@ describe("task-dialog completion-actions sections", () => {
   it("Test button is disabled when service is empty", async () => {
     const { el } = await mountDialog({ completionActions: true });
     await el.openCreate("entry_x");
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
     const btn = el.shadowRoot!.querySelector<HTMLButtonElement>(
       "details.ca-section .ca-test-row button",
     );

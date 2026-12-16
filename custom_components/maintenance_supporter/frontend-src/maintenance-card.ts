@@ -5,7 +5,7 @@ import { StatesRedrawGate } from "./helpers/hass-changes";
 import { fetchObjects, fetchStatistics } from "./helpers/objects-fetch";
 import { ObjectsFollower, firstObjects, liveObjects } from "./helpers/objects-hub";
 import { mergeSubscriptionEvent } from "./helpers/subscription-merge";
-import { taskIsFor, taskUserIds } from "./helpers/assignees";
+import { CURRENT_USER, taskIsFor, taskUserIds } from "./helpers/assignees";
 import { quickComplete, quickCompleteOn } from "./helpers/quick-complete";
 import { completesItself } from "./helpers/completes-itself";
 import { property, state } from "lit/decorators.js";
@@ -33,7 +33,7 @@ import { personOf, renderPeopleAvatars, type PersonDisplay } from "./helpers/per
 import { phaseLabel } from "./helpers/phases";
 import { renderTaskTitle, triggerDetailText } from "./helpers/event-titles";
 import { buildCompleteDialogArgs, fillAndOpenCompleteDialog } from "./helpers/complete-dialog-args";
-import { fetchSettingsOnce, FALLBACK_SETTINGS, rememberedRowActionStyle, type SettingsCache } from "./helpers/settings-cache";
+import { fetchSettingsOnce, FALLBACK_SETTINGS, type SettingsCache } from "./helpers/settings-cache";
 import { canWrite } from "./helpers/permissions";
 import { statusColor } from "./renderers/status";
 import { renderLastDone } from "./renderers/progress";
@@ -93,11 +93,6 @@ export class MaintenanceSupporterCard extends LitElement {
   }
 
   @state() private _config: CardConfig = { type: "custom:maintenance-supporter-card" };
-  /** #145: global "Task row actions" style, resolved once from the settings cache. */
-  /** Starts as this browser last saw it: the rows were drawn with labelled
-   *  buttons and changed to the household's icons ~150 ms later, on every
-   *  load of a dashboard (prod look 2026-11-23). */
-  @state() private _globalRowStyle = rememberedRowActionStyle();
   /** Household settings (feature switches gate the complete dialog, the
    *  write delegation gates the header's create buttons) — page cache. */
   @state() private _settings: SettingsCache = FALLBACK_SETTINGS;
@@ -185,13 +180,9 @@ export class MaintenanceSupporterCard extends LitElement {
    *  view: it is run again with the subscription's next list. */
   private _loadIncomplete = false;
 
-  /** #145: the household's row-action style (cached settings); the same
-   *  answer carries the feature switches + write delegation. */
+  /** The feature switches and the write delegation (cached settings). */
   private _readSettings(): void {
-    void fetchSettingsOnce(this.hass).then((s) => {
-      this._settings = s;
-      this._globalRowStyle = s.rowActionStyle;
-    }).catch(() => undefined);
+    void fetchSettingsOnce(this.hass).then((s) => { this._settings = s; }).catch(() => undefined);
   }
 
   connectedCallback(): void {
@@ -454,8 +445,14 @@ export class MaintenanceSupporterCard extends LitElement {
       filter_labels,
       filter_priority,
       filter_areas,
+      filter_users,
     } = this._config;
     const entityFilter = entity_ids?.length ? new Set(entity_ids) : null;
+    // People (#310): the ids as configured, with `current_user` standing for
+    // whoever is logged in on this screen, as it does in a saved view.
+    const userFilter = filter_users?.length
+      ? new Set(filter_users.map((id) => (id === CURRENT_USER ? (this.hass.user?.id ?? "") : id)).filter(Boolean))
+      : null;
     const hasDueRange =
       filter_due_min_days !== undefined || filter_due_max_days !== undefined;
     // Saved-view scope: unlike the panel (where applying a view REPLACES the
@@ -465,7 +462,7 @@ export class MaintenanceSupporterCard extends LitElement {
     // here (client-side), which the backend notification routing cannot do.
     const vf = this._viewFilters;
     const viewUser =
-      vf?.user_id === "current_user" ? (this.hass.user?.id ?? null) : (vf?.user_id ?? null);
+      vf?.user_id === CURRENT_USER ? (this.hass.user?.id ?? null) : (vf?.user_id ?? null);
 
     for (const obj of this._objects) {
       // A view's place (FE5-A4): object-level, like the panel's filter.
@@ -492,6 +489,8 @@ export class MaintenanceSupporterCard extends LitElement {
         // Priority (#134): OR over the configured levels; no explicit
         // priority on the task means "normal" (the model default).
         if (filter_priority?.length && !filter_priority.includes(task.priority || "normal")) continue;
+        // People (#310): the task is meant for at least one of them.
+        if (userFilter && !taskUserIds(task).some((id) => userFilter.has(id))) continue;
         // entity_ids: HA-native filter — match the task's sensor or
         // binary_sensor entity_id. Both fields come pre-resolved from the
         // backend WS response (see _build_task_summary in websocket/__init__.py).
@@ -613,9 +612,9 @@ export class MaintenanceSupporterCard extends LitElement {
     const L = this._lang;
     const title = this._config.title || t("maintenance", L);
     const showHeader = this._config.show_header !== false;
-    // #145: the card's own action_style wins; otherwise follow the household
-    // setting (any "buttons*" style → labelled HA button, "icons" → icon).
-    const useButtons = (this._config.action_style ?? (this._globalRowStyle === "icons" ? "icons" : "buttons")) === "buttons";
+    // #145 / #234: a card may show the round check or the open circle to
+    // tick off instead of the labelled button the task rows have.
+    const useButtons = this._config.action_style !== "icons";
     const showActions = this._config.show_actions !== false;
     // Creating objects/tasks is write tier — the panel's canWrite rule.
     // #234: its own switch (unset = show_actions), so a kitchen tablet can
@@ -886,7 +885,7 @@ export class MaintenanceSupporterCard extends LitElement {
         max-width: 22ch;
         padding: 1px 6px;
         border: 1px solid var(--divider-color, #e0e0e0);
-        border-radius: var(--ms-radius-10, 10px);
+        border-radius: var(--ha-border-radius-lg, 12px);
         background: none;
         color: var(--secondary-text-color);
         font: inherit;
@@ -926,7 +925,6 @@ export class MaintenanceSupporterCard extends LitElement {
            theme's blue here, so Complete had two colours on one screen. */
         color: var(--maint-ok-color, var(--success-color, #4caf50));
       }
-      /* DESIGN PROTOTYPE (#145): action_style: buttons — HA-native labelled button. */
       .complete-btn-text { --ha-button-font-size: 13px; flex: none; white-space: nowrap; }
       .complete-btn-text ha-svg-icon { --mdc-icon-size: 18px; }
       /* In the button's place on a task nothing may be done to (paused, off). */

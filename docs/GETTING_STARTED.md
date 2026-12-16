@@ -120,7 +120,7 @@ due when **a sensor says so**.
 
 **Suggested setups — one click for devices you already have.** Panel →
 **Add ▾ → Suggested setups** looks through your Home Assistant devices for
-the 289 integrations it knows — robot vacuums, mowers, printers, heating,
+the 290 integrations it knows — robot vacuums, mowers, printers, heating,
 water softeners, cars, wallboxes, purifiers … — and proposes their
 maintenance with the sensors **already wired**: "replace the filter when it
 is below 10 %", "clean the brush every 30 hours of cleaning". Tick what you
@@ -141,8 +141,11 @@ addition to) the calendar: *below / above a value* (filter airflow below
 60 %), *a counter* (every 15,000 km), *runtime* (every 200 pump hours), *a
 state change* (every 30 wash cycles), *a due date the device reports
 itself* (a purifier's *Filter change due*: the task falls due that day, or
-a few days before), several sensors at once, or AND/OR combinations. The
-task detail shows why it is due, with the live reading and its history.
+a few days before), *nothing happening for a while* (a hatch nobody
+opened for a week), several sensors at once, or AND/OR combinations. For
+everything else (two sensors compared with each other, a calculation) an
+administrator can write a *template* that is true while the work is due.
+The task detail shows why it is due, with the live reading and its history.
 
 ![Why is this task due?](images/gifs/sensor-trigger.gif)
 

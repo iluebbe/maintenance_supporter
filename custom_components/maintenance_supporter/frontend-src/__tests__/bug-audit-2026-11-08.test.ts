@@ -12,8 +12,8 @@
  * E8-3  The own notification texts and the Quick complete values folded
  *       shut when the last value was cleared while typing.
  * E8-6  The editor's calendar schedule line left out its shift.
- * C8-3  A card whose settings could not be read said "new look" but kept
- *       the classic one and labelled row buttons.
+ * C8-3  A card whose settings could not be read kept labelled row buttons
+ *       instead of the icons shown while nobody chose a style.
  *
  * E8-5 (Add a past completion on an inert task) is in
  * task-detail-renderer.test.ts, E8-8 (the legacy `operator`) in
@@ -25,9 +25,8 @@ import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import { scheduleSentence, type RuleDraft } from "../helpers/task-rules.js";
 import { emptyTypeFields } from "../helpers/trigger-fields.js";
-import { betaUi, setBetaUi } from "../helpers/beta-ui.js";
 import { fetchSettingsOnce, invalidateSettingsCache } from "../helpers/settings-cache.js";
-import { createMockHass, type CreateMockHassOptions, type SentMessage } from "./_test-utils.js";
+import { createMockHass, openTaskSection, type CreateMockHassOptions, type SentMessage } from "./_test-utils.js";
 
 interface Priv {
   _save(): Promise<void>;
@@ -46,10 +45,10 @@ interface Priv {
   _qcNotes: string;
 }
 
-async function mount(opts: CreateMockHassOptions & { beta?: boolean } = {}) {
+async function mount(opts: CreateMockHassOptions = {}) {
   const mock = createMockHass(opts);
   const el = await fixture<MaintenanceTaskDialog>(
-    html`<maintenance-task-dialog .hass=${mock.hass} .betaEditor=${opts.beta ?? true}></maintenance-task-dialog>`,
+    html`<maintenance-task-dialog .hass=${mock.hass}></maintenance-task-dialog>`,
   );
   return { el, p: el as unknown as Priv, root: () => el.shadowRoot!, ...mock };
 }
@@ -70,33 +69,28 @@ const saveButton = (root: ShadowRoot) =>
   [...root.querySelectorAll(".dialog-actions ha-button")].pop() as (HTMLElement & { disabled?: boolean }) | undefined;
 
 describe("W8-1: a time-based task needs its interval", () => {
-  for (const beta of [false, true]) {
-    it(`switching a manual task to time based seeds one, clearing it blocks Save (${beta ? "new look" : "classic"})`, async () => {
-      const { el, p, root, sent } = await edit({ schedule_type: "manual", interval_days: null }, { beta });
-      expect(p._intervalDays).to.equal("");
-      if (beta) {
-        await el.updateComplete;
-        (root().querySelector('.rule-row[data-row="schedule"] .rule-main') as HTMLElement).click();
-        await el.updateComplete;
-      }
-      const select = root().querySelector(".schedule-section select") as HTMLSelectElement | null;
-      expect(select !== null, "the schedule type select").to.be.true;
-      select!.value = "time_based";
-      select!.dispatchEvent(new Event("change"));
-      await el.updateComplete;
-      expect(p._scheduleType).to.equal("time_based");
-      expect(p._intervalDays).to.equal("30");
-      expect(root().querySelector(".interval-required") === null, "no hint with an interval").to.be.true;
-      expect(saveButton(root())?.disabled === true, "Save is open").to.be.false;
+  it("switching a manual task to time based seeds one, clearing it blocks Save", async () => {
+    const { el, p, root, sent } = await edit({ schedule_type: "manual", interval_days: null });
+    expect(p._intervalDays).to.equal("");
+    (root().querySelector('.rule-row[data-row="schedule"] .rule-main') as HTMLElement).click();
+    await el.updateComplete;
+    const select = root().querySelector(".schedule-section select") as HTMLSelectElement | null;
+    expect(select !== null, "the schedule type select").to.be.true;
+    select!.value = "time_based";
+    select!.dispatchEvent(new Event("change"));
+    await el.updateComplete;
+    expect(p._scheduleType).to.equal("time_based");
+    expect(p._intervalDays).to.equal("30");
+    expect(root().querySelector(".interval-required") === null, "no hint with an interval").to.be.true;
+    expect(saveButton(root())?.disabled === true, "Save is open").to.be.false;
 
-      p._intervalDays = "";
-      await el.updateComplete;
-      expect(root().querySelector(".interval-required")?.textContent?.trim()).to.equal("A time-based task needs an interval.");
-      expect(saveButton(root())?.disabled === true, "Save waits for the interval").to.be.true;
-      await p._save();
-      expect(saves(sent).length, "nothing sent").to.equal(0);
-    });
-  }
+    p._intervalDays = "";
+    await el.updateComplete;
+    expect(root().querySelector(".interval-required")?.textContent?.trim()).to.equal("A time-based task needs an interval.");
+    expect(saveButton(root())?.disabled === true, "Save waits for the interval").to.be.true;
+    await p._save();
+    expect(saves(sent).length, "nothing sent").to.equal(0);
+  });
 
   it("the Add rule choice still seeds it (one rule for both)", async () => {
     const { p } = await edit({ schedule_type: "manual", interval_days: null });
@@ -201,7 +195,8 @@ describe("E8-2: combining and splitting sensor rules keeps the first rule's own 
 
 describe("E8-3: a section does not fold shut while it is edited", () => {
   it("own notification texts: clearing the only text keeps the section open", async () => {
-    const { el, p, root } = await edit({ schedule_type: "time_based", interval_days: 30, notification_texts: { overdue: { title: "Descale now" } } }, { beta: false });
+    const { el, p, root } = await edit({ schedule_type: "time_based", interval_days: 30, notification_texts: { overdue: { title: "Descale now" } } });
+    await openTaskSection(el, "notifications");
     const details = () => root().querySelector("details.notify-texts") as HTMLDetailsElement | null;
     expect(details()?.open === true, "open on a task with a text").to.be.true;
     p._setNotifyText("overdue", "title", "");
@@ -210,7 +205,8 @@ describe("E8-3: a section does not fold shut while it is edited", () => {
   });
 
   it("Quick complete values: clearing the only value keeps the section open", async () => {
-    const { el, p, root } = await edit({ schedule_type: "time_based", interval_days: 30, quick_complete_defaults: { notes: "Descaled" } }, { beta: false });
+    const { el, p, root } = await edit({ schedule_type: "time_based", interval_days: 30, quick_complete_defaults: { notes: "Descaled" } });
+    await openTaskSection(el, "completion");
     const details = () => root().querySelector("details.quick-complete-values") as HTMLDetailsElement | null;
     expect(details()?.open === true, "open on a task with a prefill").to.be.true;
     p._qcNotes = "";
@@ -236,30 +232,17 @@ describe("E8-6: the calendar schedule line says its shift", () => {
   });
 });
 
-describe("C8-3: a failed settings read uses the new look, as the server's default", () => {
-  const win = window as unknown as Record<string, unknown>;
+describe("C8-3: a failed settings read works with the server's defaults", () => {
   const failing = () => ({
     connection: { sendMessagePromise: async () => { throw new Error("ws down"); } },
   }) as never;
 
-  afterEach(() => {
-    invalidateSettingsCache();
-    delete win.__msBetaUi;
-  });
+  afterEach(() => invalidateSettingsCache());
 
-  it("switches it on, with the row icons it shows while nobody chose a style", async () => {
+  it("shows the row buttons a household gets while nobody chose a style", async () => {
     invalidateSettingsCache();
-    delete win.__msBetaUi;
     const s = await fetchSettingsOnce(failing());
-    expect(s.features.beta_editor).to.equal(true);
-    expect(betaUi(), "the new look is on").to.be.true;
-    expect(s.rowActionStyle).to.equal("icons");
-  });
-
-  it("never over a look a read that worked set", async () => {
-    invalidateSettingsCache();
-    setBetaUi(false);
-    await fetchSettingsOnce(failing());
-    expect(betaUi(), "the classic look stays").to.be.false;
+    expect(s.rowActionStyle).to.equal("buttons_compact");
+    expect("beta_editor" in s.features, "no look switch among the features").to.be.false;
   });
 });

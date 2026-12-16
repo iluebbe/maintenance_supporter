@@ -1555,12 +1555,14 @@
  },
  "electrolux": {
   "urls": [
-   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux/catalogs/catalog_ap.py",
-   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux/catalogs/catalog_cr.py",
-   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux/catalogs/catalog_ac.py",
-   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux/sensor.py"
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/manifest.json",
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/catalogs/catalog_ap.py",
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/catalogs/catalog_cr.py",
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/catalogs/catalog_ac.py",
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/sensor.py"
   ],
   "strings": [
+   "\"domain\": \"electrolux\"",
    "\"FilterLife\": ElectroluxDevice(",
    "\"FilterLife_1\": ElectroluxDevice(",
    "\"FilterLife_2\": ElectroluxDevice(",
@@ -1571,6 +1573,30 @@
    "\"hepaFilterState\": ElectroluxDevice(",
    "\"hepaFilterReset\": ElectroluxDevice(",
    "value = value.title()"
+  ]
+ },
+ "electrolux_custom": {
+  "urls": [
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux_custom/manifest.json",
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux_custom/catalogs/catalog_ap.py",
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux_custom/catalogs/catalog_cr.py",
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux_custom/catalogs/catalog_ac.py",
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux_custom/sensor.py",
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/main/custom_components/electrolux_custom/entity.py"
+  ],
+  "strings": [
+   "\"domain\": \"electrolux_custom\"",
+   "\"FilterLife\": ElectroluxDevice(",
+   "\"FilterLife_1\": ElectroluxDevice(",
+   "\"FilterLife_2\": ElectroluxDevice(",
+   "\"waterFilterState\": ElectroluxDevice(",
+   "\"waterFilterStateReset\": ElectroluxDevice(",
+   "\"airFilterState\": ElectroluxDevice(",
+   "\"airFilterStateReset\": ElectroluxDevice(",
+   "\"hepaFilterState\": ElectroluxDevice(",
+   "\"hepaFilterReset\": ElectroluxDevice(",
+   "value = value.title()",
+   "self._attr_translation_key = _tk.strip(\"_\")"
   ]
  },
  "ge_home": {
@@ -2839,15 +2865,18 @@
  "daikin_onecta": {
   "urls": [
    "https://raw.githubusercontent.com/jwillemsen/daikin_onecta/master/custom_components/daikin_onecta/climate.py",
-   "https://raw.githubusercontent.com/jwillemsen/daikin_onecta/master/custom_components/daikin_onecta/entity_descriptions.py",
-   "https://raw.githubusercontent.com/jwillemsen/daikin_onecta/master/custom_components/daikin_onecta/entity.py",
-   "https://raw.githubusercontent.com/jwillemsen/daikin_onecta/master/custom_components/daikin_onecta/device.py"
+   "https://raw.githubusercontent.com/jwillemsen/daikin_onecta/master/custom_components/daikin_onecta/const.py",
+   "https://raw.githubusercontent.com/jwillemsen/daikin_onecta/master/custom_components/daikin_onecta/device.py",
+   "https://raw.githubusercontent.com/jwillemsen/daikin_onecta/master/custom_components/daikin_onecta/coordinator.py",
+   "https://raw.githubusercontent.com/jwillemsen/daikin_onecta/v5.0.4/custom_components/daikin_onecta/entity_descriptions.py"
   ],
   "strings": [
    "\"auto\": HVACMode.HEAT_COOL",
+   "translation_key=\"room_temperature\"",
    "translation_key=\"roomtemperature\"",
-   "info[\"model\"] = point.model",
-   "**gateway_device_info(self)"
+   "return gateway_point.model, gateway_point.serial, gateway_point.version",
+   "if len(gateway.management_points_by_type(\"climateControl\")) <= 1:",
+   "model, serial_number, sw_version = device.gateway_metadata"
   ]
  },
  "ambientika": {
@@ -2958,7 +2987,7 @@
    "https://raw.githubusercontent.com/jason0x43/hacs-hubitat/master/custom_components/hubitat/lock.py"
   ],
   "strings": [
-   "class HubitatLock(LockEntity"
+   "class HubitatLock(RestoreEntity, LockEntity"
   ]
  },
  "proxmoxve": {

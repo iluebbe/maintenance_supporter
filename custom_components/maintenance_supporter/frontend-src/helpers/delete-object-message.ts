@@ -19,8 +19,8 @@ interface PreviewHost {
   connection: { sendMessagePromise<T>(msg: Record<string, unknown>): Promise<T> };
 }
 
-export async function deleteObjectMessage(hass: PreviewHost, entryId: string | null | undefined, lang: string): Promise<string> {
-  const base = t("delete_object_confirm", lang);
+export async function deleteObjectMessage(hass: PreviewHost, entryId: string | null | undefined, name: string, lang: string): Promise<string> {
+  const base = t("delete_object_confirm", lang).replace("{name}", () => name);
   if (!entryId) return base;
   try {
     const res = await hass.connection.sendMessagePromise<{ parts_handover: PartsHandover | null }>({

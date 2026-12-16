@@ -15,6 +15,7 @@ from collections.abc import Mapping
 from typing import Any, Final
 
 from ..const import DEFAULT_WARNING_DAYS
+from .numbers import is_whole
 from .schedule import Schedule, normalize_task_storage
 
 FIELDS: Final = ("name", "notes", "recurrence", "warning_days")
@@ -44,7 +45,7 @@ def task_values(task: Mapping[str, Any]) -> dict[str, Any]:
         "name": str(task.get("name") or "").strip(),
         "notes": str(task.get("notes") or "").replace("\r\n", "\n").strip(),
         "recurrence": managed_schedule(stored.get("schedule")),
-        "warning_days": warning if isinstance(warning, int) and not isinstance(warning, bool) else DEFAULT_WARNING_DAYS,
+        "warning_days": warning if is_whole(warning) else DEFAULT_WARNING_DAYS,
     }
 
 

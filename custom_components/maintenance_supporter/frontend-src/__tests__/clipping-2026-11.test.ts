@@ -5,7 +5,7 @@
  *     Names may break anywhere now.
  *   - the filter pane beside the list AND the empty task pane left the list a
  *     third of 1920 px; the empty task pane steps aside until a task is
- *     picked (beta, below 2200 px of panel).
+ *     picked (below 2200 px of panel).
  *   - from 2400 px the object column grows past 180 px (a long object name
  *     took four lines beside all that space).
  *   - the second check that evening: the docked task's seven figures ran
@@ -16,7 +16,6 @@
 import { expect } from "@open-wc/testing";
 import { setViewport } from "@web/test-runner-commands";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
-import { setBetaUi } from "../helpers/beta-ui";
 
 for (const tag of ["ha-dropdown", "ha-dropdown-item", "wa-divider", "ha-adaptive-dialog", "ha-select", "ha-input", "ha-switch",
   "ha-checkbox", "ha-settings-row", "ha-expansion-panel", "ha-alert", "ha-tab-group", "ha-tab-group-tab"]) {
@@ -26,14 +25,14 @@ for (const tag of ["ha-dropdown", "ha-dropdown-item", "wa-divider", "ha-adaptive
 const WORD = "Kondensatablaufschlauchreinigungsintervallüberprüfung";
 const LONG_OBJECT = "Wärmepumpe Außeneinheit Garten Nordseite (Viessmann Vitocal 250-A AWO-E-AC 251.A13)";
 
-type Panel = HTMLElement & { updateComplete: Promise<unknown>; requestUpdate: () => void };
+type Panel = HTMLElement & { updateComplete: Promise<unknown> };
 
 async function settle(el: Panel) {
   await new Promise((r) => setTimeout(r, 60));
   await el.updateComplete;
 }
 
-async function list(width: number, beta: boolean, paneOpen = false, handlers: Parameters<typeof mountPanel>[1] = {}) {
+async function list(width: number, paneOpen = false, handlers: Parameters<typeof mountPanel>[1] = {}) {
   await setViewport({ width, height: 900 });
   localStorage.setItem("msp-overview-tab", "dashboard");
   if (paneOpen) localStorage.setItem("msp-filter-pane", "1");
@@ -42,8 +41,6 @@ async function list(width: number, beta: boolean, paneOpen = false, handlers: Pa
     obj("e2", [task({ name: "Descale" })], "Kettle"),
   ], handlers);
   const p = el as unknown as Panel;
-  setBetaUi(beta);
-  p.requestUpdate();
   await settle(p);
   return p;
 }
@@ -62,14 +59,13 @@ describe("clipping on the year's data (2026-11)", () => {
     localStorage.clear();
   });
   afterEach(async () => {
-    setBetaUi(false);
     localStorage.clear();
     await setViewport({ width: 800, height: 600 });
   });
 
-  for (const [width, beta, pane] of [[1440, true, true], [1920, true, false], [1440, false, false]] as const) {
-    it(`${width} px${beta ? " beta" : " classic"}${pane ? " with the filter pane" : ""}: the long word stays left of the due date`, async () => {
-      const p = await list(width, beta, pane);
+  for (const [width, pane] of [[1440, true], [1920, false], [1440, false]] as const) {
+    it(`${width} px${pane ? " with the filter pane" : ""}: the long word stays left of the due date`, async () => {
+      const p = await list(width, pane);
       const row = rowOf(p, WORD);
       const name = row.querySelector(".cell.task-name")!;
       const due = row.querySelector(".due-cell")!.getBoundingClientRect();
@@ -78,14 +74,14 @@ describe("clipping on the year's data (2026-11)", () => {
   }
 
   it("phone: the long word does not run over the object's name", async () => {
-    const p = await list(390, true);
+    const p = await list(390);
     const row = rowOf(p, WORD);
     const object = row.querySelector(".cell.object-name")!.getBoundingClientRect();
     expect(textRight(row.querySelector(".cell.task-name")!), "name ends left of the object").to.be.at.most(object.left + 1);
   });
 
   it("1920 with the filter pane: no empty task pane, a tapped task docks", async () => {
-    const p = await list(1920, true, true);
+    const p = await list(1920, true);
     expect(sr(p).querySelector(".ms-filter-pane") !== null, "pane open").to.equal(true);
     expect(sr(p).querySelector(".split-pane") === null, "no empty task pane beside it").to.equal(true);
     (rowOf(p, "Descale").querySelector(".cell.task-name") as HTMLElement).click();
@@ -108,8 +104,6 @@ describe("clipping on the year's data (2026-11)", () => {
       interval_days: 30, warning_days: 7, average_duration: 25,
     })], "Kettle")]);
     const p = el as unknown as Panel;
-    setBetaUi(true);
-    p.requestUpdate();
     await settle(p);
     (rowOf(p, "Descale").querySelector(".cell.task-name") as HTMLElement).click();
     await settle(p);
@@ -119,7 +113,7 @@ describe("clipping on the year's data (2026-11)", () => {
   });
 
   it("2560: the object column grows past 180 px for a long name", async () => {
-    const p = await list(2560, true);
+    const p = await list(2560);
     const objectCell = rowOf(p, WORD).querySelector(".cell.object-name")!.getBoundingClientRect();
     expect(objectCell.width).to.be.greaterThan(250);
   });
@@ -136,7 +130,7 @@ describe("clipping on the year's data (2026-11)", () => {
         }
       });
     }
-    const p = await list(390, true, false, {
+    const p = await list(390, false, {
       "maintenance_supporter/settings": () => ({ features: { groups: true } }),
       "maintenance_supporter/groups": () => ({ groups: { g1: { name: "Weekly chores", description: "", task_refs: [] } } }),
     });

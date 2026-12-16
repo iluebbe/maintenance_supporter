@@ -183,7 +183,7 @@ async def test_m20_the_trigger_form_does_not_bring_a_deleted_task_back(hass: Hom
 
     hass.config_entries.async_update_entry(obj, data={**obj.data, CONF_TASKS: {}})  # deleted elsewhere
     result = await configure(
-        result["flow_id"], user_input={CONF_TASK_WARNING_DAYS: 7, CONF_TRIGGER_TO_STATE: "finished", CONF_TRIGGER_TARGET_CHANGES: 1}
+        result["flow_id"], user_input={CONF_TASK_WARNING_DAYS: 7, CONF_TRIGGER_TO_STATE: ["finished"], CONF_TRIGGER_TARGET_CHANGES: 1}
     )
     assert result["type"] == FlowResultType.ABORT and result["reason"] == "task_gone", result
     assert obj.data[CONF_TASKS] == {}, "the task came back from the form"

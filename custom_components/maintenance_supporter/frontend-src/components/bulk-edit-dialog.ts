@@ -13,9 +13,9 @@ import { ROTATION_STRATEGIES, TASK_PRIORITIES } from "../helpers/task-choices";
 import { WARNING_DAYS_RANGE } from "../helpers/setting-ranges";
 import "./ms-textfield";
 import type { HAUser, HomeAssistant, TaskRow } from "../types";
-import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { checkField } from "../helpers/check-field";
 import { typed } from "../helpers/typed-value";
+import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
 
 export type BulkMode = "assign" | "labels" | "edit";
 export type BulkChanges = Record<string, unknown>;
@@ -220,8 +220,8 @@ export class MaintenanceBulkEditDialog extends LitElement {
     // The title is our own element: Home Assistant's dialog draws no
     // `heading` (the other dialogs here render theirs the same way).
     return html`
-      <ha-dialog open .headerTitle=${headerTitle(heading)} @closed=${() => this._finish(null)}>
-        ${titleLine(heading)}
+      <ha-dialog open .headerTitle=${headerTitleProp(heading)} .accessibleLabel=${accessibleLabelProp(heading)} @closed=${() => this._finish(null)}>
+        ${dialogTitleSlot(heading)}
         <div class="content">
           <div class="count">${t("bulk_n_selected", L).replace("{n}", String(this._count))}</div>
           ${this._mode === "assign" ? this._renderAssign(L) : this._mode === "labels" ? this._renderLabels(L) : this._renderEdit(L)}
@@ -235,7 +235,6 @@ export class MaintenanceBulkEditDialog extends LitElement {
   }
 
   static styles = css`
-    .dialog-title { font-size: 18px; font-weight: 500; padding-bottom: 12px; }
     .content {
       display: flex;
       flex-direction: column;

@@ -65,6 +65,7 @@ from ..const import (
 )
 from ..models.shapes import CompleteWhen, NotificationText, NotificationTexts
 from .completion_requirements import sanitize_required_completion_fields
+from .numbers import is_number, is_whole
 from .places import normalize_place
 from .reading_slots import sanitize_reading_slots
 from .rotation_turns import BY_WEEKDAY, pool_of, sanitize_weekday_assignees
@@ -141,7 +142,7 @@ def _cap_strings(d: dict[str, Any], limits: dict[str, int]) -> None:
         v = d.get(field)
         if v is None or isinstance(v, str):
             pass
-        elif isinstance(v, (int, float)) and not isinstance(v, bool):
+        elif is_number(v):
             v = d[field] = str(v)
         else:
             d.pop(field)
@@ -255,7 +256,7 @@ def cap_task_fields(task_data: dict[str, Any], *, keep_action_owner: bool = Fals
 
     ecd = task_data.get("earliest_completion_days")
     if ecd is not None:
-        if not isinstance(ecd, int) or isinstance(ecd, bool):
+        if not is_whole(ecd):
             task_data.pop("earliest_completion_days", None)
         else:
             lo, hi = EARLIEST_COMPLETION_RANGE
@@ -264,7 +265,7 @@ def cap_task_fields(task_data: dict[str, Any], *, keep_action_owner: bool = Fals
     # #170: a reference number is a positive int or nothing — junk from a
     # hand-edited backup must not poison the counters.
     ref = task_data.get("ref_no")
-    if ref is not None and (not isinstance(ref, int) or isinstance(ref, bool) or ref < 1):
+    if ref is not None and (not is_whole(ref) or ref < 1):
         task_data.pop("ref_no", None)
 
     cl = task_data.get("checklist")
@@ -439,7 +440,7 @@ def sanitize_complete_when(value: object) -> CompleteWhen | None:
     minutes = value.get("for_minutes")
     # An imported file can say infinity, which no int can hold (review
     # 2026-12-06, M20).
-    if isinstance(minutes, (int, float)) and not isinstance(minutes, bool) and math.isfinite(minutes) and minutes >= 1:
+    if is_number(minutes) and math.isfinite(minutes) and minutes >= 1:
         rule["for_minutes"] = min(int(minutes), COMPLETE_WHEN_FOR_MINUTES_RANGE[1])
     return rule
 
@@ -705,11 +706,11 @@ def cap_quick_complete_defaults_field(task_data: dict[str, Any]) -> None:
         cleaned["notes"] = notes[:MAX_TEXT_LENGTH]
 
     cost = defaults.get("cost")
-    if isinstance(cost, (int, float)) and not isinstance(cost, bool) and MIN_COST <= cost <= MAX_COST:
+    if is_number(cost) and MIN_COST <= cost <= MAX_COST:
         cleaned["cost"] = float(cost)
 
     duration = defaults.get("duration")
-    if isinstance(duration, int) and not isinstance(duration, bool) and 0 <= duration <= MAX_DURATION_MINUTES:
+    if is_whole(duration) and 0 <= duration <= MAX_DURATION_MINUTES:
         cleaned["duration"] = duration
 
     feedback = defaults.get("feedback")

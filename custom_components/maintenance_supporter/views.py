@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import io as _io
 import os
+import re
 from http import HTTPStatus
 from typing import cast
 from urllib.parse import quote
@@ -33,7 +34,9 @@ from .helpers.aggregate import is_object_entry, object_id_for_entry
 from .helpers.completion_requirements import MAX_UNATTACHED_PHOTOS_PER_OBJECT, unattached_photo_ids
 from .helpers.doc_archive import MAX_ARCHIVE_BYTES, ArchiveTooLarge, async_build_documents_archive_file, import_documents_archive
 from .helpers.documents import KIND_FILE, MAX_TAG_LEN, MAX_TAGS
+from .helpers.file_kind import GENERIC_TYPE, is_photo, settled_type
 from .helpers.permissions import user_can_write
+from .helpers.print_pages import print_pages, unpacked_page
 from .helpers.upload_form import UploadForm, UploadRefused, async_read_upload_form
 
 UPLOAD_URL = "/api/maintenance_supporter/document/upload"
@@ -41,6 +44,8 @@ SERVE_URL = "/api/maintenance_supporter/document/{doc_id}"
 EXCERPT_URL = "/api/maintenance_supporter/document/{doc_id}/excerpt"
 # Documents archive (ZIP with blobs) — the one export carrying file contents.
 DOCS_ARCHIVE_URL = "/api/maintenance_supporter/documents/archive"
+# A page to print, left by the panel for whoever cannot open a tab.
+PRINT_URL = "/api/maintenance_supporter/print/{page_id}"
 
 # The documents archive is streamed out in pieces of this size.
 _ARCHIVE_CHUNK_BYTES = 1024 * 1024
@@ -103,6 +108,10 @@ class DocumentUploadView(HomeAssistantView):
         a photo could otherwise not be completed by the household member who
         did the work (bug audit 2026-09-26): an image, tagged exactly
         ``photo``, under the same per-object caps.
+
+        What a file is, its first bytes say (helpers/file_kind), not the
+        type its sender names: a photo has to be a picture, and a file is
+        stored and served as what it is.
         """
         user = request["hass_user"]
         if user is None:
@@ -118,6 +127,18 @@ class DocumentUploadView(HomeAssistantView):
             if not may_write and not (content_type.startswith("image/") and form.getall("tags") == ["photo"]):
                 raise UploadRefused(HTTPStatus.FORBIDDEN, "Not authorized")
 
+        def _what_the_file_is(form: UploadForm) -> None:
+            """Asked when the file's first bytes are there. The type was
+            the sender's word alone: any file that called itself an image
+            passed as a photo, and a web page that called itself a PDF was
+            stored as one."""
+            kind = settled_type(form.content_type, form.head)
+            if not may_write and not is_photo(kind):
+                raise UploadRefused(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, "A photo has to be a picture")
+            # Somebody who may write may keep any file: one that is not
+            # what it says is kept as a plain download.
+            form.content_type = kind or GENERIC_TYPE
+
         # The form is read piece by piece: a text field is small or refused,
         # and the file is spooled only for a sender who may send one.
         # request.post() read all of it first, a text field held in memory up
@@ -125,7 +146,11 @@ class DocumentUploadView(HomeAssistantView):
         # H10).
         try:
             form = await async_read_upload_form(
-                self.hass, request, max_file_bytes=docmod.MAX_DOC_BYTES + _SPOOL_MARGIN_BYTES, before_file=_a_photo_at_most
+                self.hass,
+                request,
+                max_file_bytes=docmod.MAX_DOC_BYTES + _SPOOL_MARGIN_BYTES,
+                before_file=_a_photo_at_most,
+                after_head=_what_the_file_is,
             )
         except UploadRefused as err:
             return self.json_message(err.message, err.status)
@@ -418,6 +443,87 @@ class DocumentsArchiveView(HomeAssistantView):
             await form.async_close(self.hass)
 
 
+# What a host name in an address may consist of (a port, an IPv6 literal).
+_HOST_RE = re.compile(r"[A-Za-z0-9.\-:\[\]]{1,255}")
+
+
+def _print_page_policy(request: web.Request) -> str:
+    """The rights a printed page has: none.
+
+    The page is HTML that a signed-in user sent, served under Home
+    Assistant's own address. Served plainly, a script in it would run as
+    Home Assistant's own pages do, in the browser of whoever opens the link:
+    with their sign-in in reach. ``sandbox`` gives the page an origin of its
+    own and runs no script at all; ``default-src 'none'`` loads nothing but
+    what is named: the page's own styles, its QR codes (``data:``) and the
+    photos it shows, which are signed addresses of this server.
+
+    The server is named twice. ``'self'`` is the rule for it; a browser that
+    reads ``'self'`` as the page's own (sandboxed, empty) origin still finds
+    the address the request came to.
+    """
+    sources = ["'self'", "data:"]
+    host = request.host
+    if request.scheme in ("http", "https") and _HOST_RE.fullmatch(host):
+        sources.append(f"{request.scheme}://{host}")
+    return "; ".join(
+        (
+            # A link in the page (a manual, a part's shop) opens as a page
+            # of its own would, outside the sandbox.
+            "sandbox allow-popups allow-popups-to-escape-sandbox",
+            "default-src 'none'",
+            f"img-src {' '.join(sources)}",
+            "style-src 'unsafe-inline'",
+            "base-uri 'none'",
+            "form-action 'none'",
+            "frame-ancestors 'none'",
+        )
+    )
+
+
+class PrintPageView(HomeAssistantView):
+    """Serve a page the panel left to be printed (``helpers/print_pages``).
+
+    Reached through a signed address, like a document: the browser that
+    Home Assistant's iOS or macOS app hands the link to has no sign-in.
+    """
+
+    url = PRINT_URL
+    name = "api:maintenance_supporter:print"
+
+    def __init__(self, hass: HomeAssistant) -> None:
+        """Store the hass reference (the view outlives any single request)."""
+        self.hass = hass
+
+    async def get(self, request: web.Request, page_id: str) -> web.Response:
+        """The page, for the one who left it; 404 for anybody else, an
+        unknown id and a page whose time is over (no telling which)."""
+        user = request["hass_user"]
+        body = print_pages(self.hass).get(page_id, user.id)
+        if body is None:
+            return web.Response(status=HTTPStatus.NOT_FOUND)
+        # Kept packed and sent as it is kept: every browser takes gzip. A
+        # client that does not say so gets the text.
+        packing: dict[str, str] = {}
+        if "gzip" in request.headers.get(hdrs.ACCEPT_ENCODING, "").lower():
+            packing[hdrs.CONTENT_ENCODING] = "gzip"
+        else:
+            body = await self.hass.async_add_executor_job(unpacked_page, body)
+        return web.Response(
+            body=body,
+            headers={
+                **packing,
+                hdrs.CONTENT_TYPE: "text/html; charset=utf-8",
+                "Content-Security-Policy": _print_page_policy(request),
+                "X-Content-Type-Options": "nosniff",
+                # The address carries its signature: kept by no cache, and
+                # told to no site a link in the page leads to.
+                hdrs.CACHE_CONTROL: "no-store",
+                "Referrer-Policy": "no-referrer",
+            },
+        )
+
+
 def async_register_document_views(hass: HomeAssistant) -> None:
     """Register the upload + serve views on the HTTP component.
 
@@ -431,4 +537,5 @@ def async_register_document_views(hass: HomeAssistant) -> None:
     hass.http.register_view(DocumentServeView(hass))
     hass.http.register_view(DocumentExcerptView(hass))
     hass.http.register_view(DocumentsArchiveView(hass))
+    hass.http.register_view(PrintPageView(hass))
     hass.data[_VIEWS_REGISTERED_KEY] = True

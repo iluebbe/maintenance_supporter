@@ -42,6 +42,7 @@ import { renderWeibullSection } from "../renderers/weibull";
 import { renderPredictionSection } from "../renderers/prediction";
 import { renderRecommendationBars } from "../renderers/recommendation";
 import "./ms-date-field";
+import { focusInvalidDate } from "../helpers/date-fields";
 import "./ms-textfield";
 import {
   renderSeasonalCardCompact,
@@ -86,7 +87,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
   @state() private _features: AdvancedFeatures = {
     adaptive: false, seasonal: false, environmental: false,
     budget: false, groups: false, checklists: false, schedule_time: false,
-    completion_actions: false, places: false, beta_editor: false,
+    completion_actions: false, places: false,
   };
   @state() private _toast = "";
   private readonly _toastTimer = new ToastTimer();
@@ -319,8 +320,16 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
     }
   }
 
+  /** A date typed wrong stays in its field, in red: Reset and Postpone do
+   *  not go ahead with the date that stood there before. */
+  private _wrongDate(): boolean {
+    if (!focusInvalidDate(this.shadowRoot)) return false;
+    this._error = t("date_type_invalid", this._lang);
+    return true;
+  }
+
   private async _onResetConfirm(): Promise<void> {
-    if (!this._entryId || !this._taskId) return;
+    if (!this._entryId || !this._taskId || this._wrongDate()) return;
     const ok = await this._runWs({
       type: "maintenance_supporter/task/reset",
       entry_id: this._entryId,
@@ -337,7 +346,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
    *  (helpers/permissions HOUSEHOLD_ACTIONS) — the panel's ⋮ menu offered
    *  them, the dashboard's dialog did not (audit 2026-09-29). */
   private async _onPostponeConfirm(): Promise<void> {
-    if (!this._entryId || !this._taskId || !this._postponeDate) return;
+    if (!this._entryId || !this._taskId || this._wrongDate() || !this._postponeDate) return;
     const ok = await this._runWs({
       type: "maintenance_supporter/task/postpone",
       entry_id: this._entryId,
@@ -875,7 +884,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
     .actions.secondary-row ha-button { --ha-button-font-size: 13px; }
     .btn {
       padding: 8px 12px; font-size: 14px;
-      border-radius: var(--ms-radius-6, 6px); cursor: pointer;
+      border-radius: var(--ha-border-radius-md, 8px); cursor: pointer;
       border: 1px solid var(--divider-color);
       background: var(--secondary-background-color, transparent);
       color: var(--primary-text-color);
@@ -896,7 +905,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
     .btn ha-icon { --mdc-icon-size: 18px; }
     .inline-form { display: flex; flex-direction: column; gap: 8px; }
     .notes-body {
-      margin-top: 8px; padding: 8px; border-radius: var(--ms-radius-6, 6px);
+      margin-top: 8px; padding: 8px; border-radius: var(--ha-border-radius-md, 8px);
       background: var(--secondary-background-color);
       font-size: 13px; white-space: pre-wrap; word-break: break-word;
     }
@@ -912,7 +921,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
     .link ha-icon { --mdc-icon-size: 14px; }
     .loading { padding: 24px; text-align: center; color: var(--secondary-text-color); }
     .error {
-      padding: 8px; border-radius: var(--ms-radius-6, 6px);
+      padding: 8px; border-radius: var(--ha-border-radius-md, 8px);
       background: rgba(211,47,47,0.1);
       color: var(--error-color, #d32f2f); font-size: 13px;
     }
@@ -930,7 +939,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
     .stat {
       display: flex; flex-direction: column; gap: 2px;
       background: var(--secondary-background-color, rgba(255,255,255,0.04));
-      padding: 8px; border-radius: var(--ms-radius-6, 6px);
+      padding: 8px; border-radius: var(--ha-border-radius-md, 8px);
       align-items: center;
     }
     .stat-label { font-size: 11px; color: var(--secondary-text-color); text-transform: uppercase; letter-spacing: 0.5px; }
@@ -949,7 +958,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
        local. */
     .history-list { display: flex; flex-direction: column; max-height: 280px; overflow: auto; }
     .history-list .history-entry {
-      padding: 6px 8px; border-radius: var(--ms-radius-6, 6px); border-bottom: none; margin-bottom: 6px;
+      padding: 6px 8px; border-radius: var(--ha-border-radius-md, 8px); border-bottom: none; margin-bottom: 6px;
       background: var(--secondary-background-color, rgba(255,255,255,0.03));
     }
     .history-list .history-date { font-size: 11px; }
@@ -970,7 +979,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
       border-top: 1px solid var(--divider-color);
     }
     .toast {
-      padding: 8px 12px; border-radius: var(--ms-radius-6, 6px);
+      padding: 8px 12px; border-radius: var(--ha-border-radius-md, 8px);
       background: rgba(76, 175, 80, 0.15);
       color: var(--success-color, #4caf50); font-size: 13px; font-weight: 500;
     }

@@ -115,7 +115,7 @@
           "schedule_type": "Tipo di pianificazione",
           "custom_icon": "Icona attività",
           "go_back": "Indietro",
-          "reading_unit": "Unità di lettura (per attività di lettura, es. kWh)"
+          "reading_unit": "Unità di lettura (es. kWh, km)"
         },
         "data_description": {
           "name": "Un nome descrittivo per questa attività (es.: 'Pulizia filtro', 'Cambio olio').",
@@ -371,6 +371,27 @@
           "go_back": "Tornare alla selezione del tipo di trigger senza salvare."
         }
       },
+      "trigger_template": {
+        "title": "Regola con modello",
+        "description": "L'attività è da fare finché questo modello è vero. Il modello deve dare vero o falso, ad esempio:\n\n`{example}`\n\nUna regola con modello non osserva alcuna entità propria.",
+        "data": {
+          "value_template": "Modello",
+          "interval_days": "Intervallo di sicurezza",
+          "interval_unit": "Unità di intervallo",
+          "trigger_combinator": "Combina trigger e intervallo",
+          "warning_days": "Giorni di avviso prima della scadenza",
+          "go_back": "Indietro",
+          "auto_complete_on_recovery": "Completa automaticamente quando il sensore si ripristina"
+        },
+        "data_description": {
+          "value_template": "Un testo come on, un numero o un errore non è una risposta: l'attività resta allora com'è. Un falso non conta finché un'entità letta dal modello non è disponibile.",
+          "interval_days": "Intervallo di sicurezza temporale opzionale in aggiunta al trigger sensore.",
+          "interval_unit": "Unità dell'intervallo: giorni, settimane, mesi o anni. Mesi e anni seguono il calendario.",
+          "trigger_combinator": "Il primo (predefinito): il trigger o l'intervallo trascorso rende l'attività in scadenza. Entrambi richiesti: l'attività scade solo quando il trigger è scattato e l'intervallo è trascorso.",
+          "warning_days": "Numero di giorni prima della scadenza per mostrare un avviso.",
+          "go_back": "Tornare alla selezione del tipo di trigger senza salvare."
+        }
+      },
       "compound_logic": {
         "title": "Trigger composto",
         "description": "Scegli come combinare più condizioni.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Questo tag NFC è già collegato a un'altra attività.",
       "invalid_shopping_list_entity": "La lista della spesa deve essere un'entità to-do (todo.…).",
       "invalid_schedule": "La pianificazione è incompleta: scegli almeno un giorno della settimana (o un calendario per un'attività guidata dal calendario).",
-      "invalid_delta_target": "Nel conteggio dell'uso accumulato (modalità delta) il valore obiettivo deve essere maggiore di 0."
+      "invalid_delta_target": "Nel conteggio dell'uso accumulato (modalità delta) il valore obiettivo deve essere maggiore di 0.",
+      "template_missing": "Inserisci un modello. Un testo fisso non cambia mai, quindi non può essere una regola.",
+      "template_too_long": "Il modello è troppo lungo (al massimo {max} caratteri).",
+      "template_invalid": "Il modello non funziona: {reason}",
+      "template_not_boolean": "Il modello dà {result}, non vero o falso."
     },
     "abort": {
       "already_configured": "Questo oggetto di manutenzione è già configurato.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Liste di controllo",
           "advanced_schedule_time_visible": "Pianificazione oraria",
           "advanced_completion_actions_visible": "Azioni di completamento",
-          "advanced_places_visible": "Luoghi",
-          "advanced_beta_editor_visible": "Nuova interfaccia ed editor delle attività"
+          "advanced_places_visible": "Luoghi"
         },
         "data_description": {
           "advanced_adaptive_visible": "Mostra analisi EWA, Weibull e suggerimenti di intervallo per le attività.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Mostra liste di controllo per il completamento passo per passo delle attività.",
           "advanced_schedule_time_visible": "Consente alle attività di scadere a un'ora specifica anziché a mezzanotte.",
           "advanced_completion_actions_visible": "Azione HA per attività al completamento + QR completamento rapido con valori predefiniti.",
-          "advanced_places_visible": "Oggetti curati in un altro luogo (una zona di Home Assistant): promemoria solo quando qualcuno è lì e un messaggio all'arrivo.",
-          "advanced_beta_editor_visible": "I controlli di Home Assistant in tutto il pannello, le attività come regole come nell'editor delle automazioni e una traccia di ogni attività. Attivo per impostazione predefinita; disattivalo per l'interfaccia classica."
+          "advanced_places_visible": "Oggetti curati in un altro luogo (una zona di Home Assistant): promemoria solo quando qualcuno è lì e un messaggio all'arrivo."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Notifiche max al giorno",
           "notification_bundling_enabled": "Raggruppa notifiche",
           "notification_bundle_threshold": "Soglia di raggruppamento",
+          "notification_walk_enabled": "Dopo un pulsante, inviare l'attività successiva",
           "notification_title_style": "Stile del titolo di notifica",
           "notification_title_prefix": "Prefisso del titolo di notifica",
           "notification_language": "Lingua delle notifiche",
           "notify_completed": "Notifiche di completamento",
+          "notify_completed_people": "Nota di completamento per le persone dell'attività",
           "notify_event_only": "Attiva solo l'evento, non inviare nulla",
           "notify_extra_data": "Dati di notifica aggiuntivi (template)",
           "reminder_lead_days": "Promemoria aggiuntivi (giorni prima della scadenza)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Numero massimo di notifiche al giorno. Impostare a 0 per illimitato.",
           "notification_bundling_enabled": "Inviare una notifica riepilogativa quando più attività richiedono attenzione.",
           "notification_bundle_threshold": "Numero minimo di attività per attivare una notifica raggruppata.",
+          "notification_walk_enabled": "Dopo Completato, Salta o Posponi su un promemoria, il promemoria dell'attività successiva più urgente arriva subito invece che al proprio intervallo. Così l'elenco si scorre dal telefono. Le ore di silenzio, la modalità vacanza e il limite giornaliero restano validi.",
           "notification_title_style": "Cosa appare come TITOLO della notifica. Predefinito mantiene il testo per stato (es. «Manutenzione in ritardo!»). Nome oggetto / attività aiuta quando il telefono accumula le notifiche.",
           "notification_title_prefix": "Posto davanti al titolo di ogni notifica, con qualsiasi stile, ad es. il nome della casa quando il telefono riceve promemoria da più di un Home Assistant. Vuoto = nessun prefisso.",
           "notification_language": "La lingua di titoli, testi e pulsanti delle notifiche. Lingua di Home Assistant = come finora. Il pannello resta nella lingua di ogni persona.",
           "notify_completed": "Una nota per la famiglia quando un'attività viene completata, con il motivo (pannello, scansione QR/NFC, lista to-do, voce, ripristino del sensore…). \"Solo automatici\" annuncia solo i completamenti che nessuno ha fatto sul posto: ripristino del sensore, spunta nella lista della spesa, chiamata di servizio di un'automazione.",
+          "notify_completed_people": "Per un'attività con persone (una rotazione, \"Condivisa con\" o una persona responsabile): ricevono la nota di completamento anche sui propri telefoni. Con \"le altre persone\" viene escluso chi ha completato l'attività. Con \"tutte le persone\" chi ha completato l'attività riceve sempre la nota, anche se l'attività non è sua. Ore di silenzio, silenziamento dell'attività e limite giornaliero valgono come per il messaggio alla famiglia, e un completamento conta una volta. Nessun effetto finché le notifiche di completamento sono disattivate.",
           "notify_event_only": "Ogni notifica genera l'evento maintenance_supporter_notification. Con questa opzione la tua automazione gestisce l'intera consegna — intervalli di ripetizione, ore silenziose e limite giornaliero decidono ancora quando scatta l'evento.",
           "notify_extra_data": "JSON o YAML con Jinja, unito ai data di ogni chiamata notify (le tue chiavi vincono). Variabili: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Anticipi separati da virgole, ad es. 14, 3, 0 — un promemoria aggiuntivo viene inviato in ogni giorno corrispondente. Vuoto = disattivato.",
@@ -740,14 +767,14 @@
         "data": {
           "action_complete_enabled": "Mostra pulsante 'Completa'",
           "action_skip_enabled": "Mostra pulsante 'Salta'",
-          "action_snooze_enabled": "Mostra pulsante 'Posticipa'",
+          "action_snooze_enabled": "Mostra pulsante 'Posponi'",
           "snooze_duration_hours": "Durata posticipo (ore)"
         },
         "data_description": {
           "action_complete_enabled": "Aggiunge un pulsante per contrassegnare l'attività come completata direttamente dalla notifica.",
           "action_skip_enabled": "Aggiunge un pulsante per saltare il ciclo di manutenzione corrente dalla notifica.",
           "action_snooze_enabled": "Aggiunge un pulsante per posticipare il promemoria della notifica.",
-          "snooze_duration_hours": "Per quanto tempo posticipare le notifiche quando viene premuto il pulsante posticipa."
+          "snooze_duration_hours": "Per quanto tempo posticipare le notifiche quando viene premuto il pulsante Posponi."
         }
       },
       "budget_settings": {
@@ -845,7 +872,7 @@
           "nfc_tag_id": "ID tag NFC",
           "go_back": "Indietro",
           "interval_anchor": "Ancoraggio intervallo",
-          "reading_unit": "Unità di lettura (per attività di lettura, es. kWh)",
+          "reading_unit": "Unità di lettura (es. kWh, km)",
           "readings_text": "Letture (una per riga: Nome | Unità)",
           "season_months": "Finestra stagionale (mesi)",
           "ends_count": "Termina dopo (numero di volte)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Tipo di pianificazione",
           "custom_icon": "Icona attività",
           "go_back": "Indietro",
-          "reading_unit": "Unità di lettura (per attività di lettura, es. kWh)"
+          "reading_unit": "Unità di lettura (es. kWh, km)"
         },
         "data_description": {
           "name": "Un nome descrittivo per questa attività (es. 'Pulizia filtro', 'Cambio olio').",
@@ -1317,6 +1344,26 @@
           "warning_days": "Numero di giorni prima della scadenza per mostrare un avviso."
         }
       },
+      "opt_trigger_template": {
+        "title": "Regola con modello",
+        "description": "L'attività è da fare finché questo modello è vero. Il modello deve dare vero o falso, ad esempio:\n\n`{example}`\n\nUna regola con modello non osserva alcuna entità propria.",
+        "data": {
+          "value_template": "Modello",
+          "interval_days": "Intervallo di sicurezza",
+          "interval_unit": "Unità di intervallo",
+          "trigger_combinator": "Combina trigger e intervallo",
+          "warning_days": "Giorni di avviso prima della scadenza",
+          "go_back": "Indietro",
+          "auto_complete_on_recovery": "Completa automaticamente quando il sensore si ripristina"
+        },
+        "data_description": {
+          "value_template": "Un testo come on, un numero o un errore non è una risposta: l'attività resta allora com'è. Un falso non conta finché un'entità letta dal modello non è disponibile.",
+          "interval_days": "Intervallo di sicurezza basato sul tempo opzionale in aggiunta al trigger del sensore.",
+          "interval_unit": "Unità dell'intervallo: giorni, settimane, mesi o anni. Mesi e anni seguono il calendario.",
+          "trigger_combinator": "Il primo (predefinito): il trigger o l'intervallo trascorso rende l'attività in scadenza. Entrambi richiesti: l'attività scade solo quando il trigger è scattato e l'intervallo è trascorso.",
+          "warning_days": "Numero di giorni prima della scadenza per mostrare un avviso."
+        }
+      },
       "object_settings": {
         "title": "Impostazioni oggetto",
         "description": "Modifica dettagli dell'oggetto.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "Il link di ricerca deve essere un URL http(s) contenente {q}.",
       "invalid_schedule": "La pianificazione è incompleta: scegli almeno un giorno della settimana (o un calendario per un'attività guidata dal calendario).",
       "invalid_delta_target": "Nel conteggio dell'uso accumulato (modalità delta) il valore obiettivo deve essere maggiore di 0.",
-      "invalid_reminder_lead_days": "Inserisci giorni interi tra 0 e 365, separati da virgole (es. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Inserisci giorni interi tra 0 e 365, separati da virgole (es. 14, 3, 0).",
+      "template_missing": "Inserisci un modello. Un testo fisso non cambia mai, quindi non può essere una regola.",
+      "template_too_long": "Il modello è troppo lungo (al massimo {max} caratteri).",
+      "template_invalid": "Il modello non funziona: {reason}",
+      "template_not_boolean": "Il modello dà {result}, non vero o falso."
     },
     "abort": {
       "entity_unavailable": "L'entità selezionata non è disponibile al momento. Riprova quando segnala uno stato.",
@@ -1795,6 +1846,7 @@
         "runtime": "Tempo di funzionamento",
         "due_date": "Data di scadenza (indicata da un sensore)",
         "idle": "Inattività (nulla da giorni)",
+        "template": "Modello (vero o falso)",
         "compound": "Composto (Condizioni Multiple)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Tutti i completamenti"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Solo il servizio della famiglia",
+        "others": "Anche le altre persone dell'attività",
+        "everyone": "Anche tutte le persone dell'attività, e sempre chi l'ha completata"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Predefinito (titolo per stato)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Pulsanti (solo icone sul telefono)",
-        "buttons": "Pulsanti con testo",
-        "icons": "Icone (classico)"
+        "buttons": "Pulsanti con testo"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Quanti sono andati per sempre. Uno se omesso."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Posponi promemoria",
+      "description": "Silenzia i promemoria di un'attività per la durata del posticipo indicata nelle impostazioni. La data di scadenza e lo stato restano come sono.",
+      "fields": {
+        "entity_id": {
+          "name": "Attività",
+          "description": "Il sensore di una o più attività di manutenzione."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Posticipa attività",
+      "description": "Sposta la data di scadenza attuale di un'attività a un giorno successivo. Il ritmo dell'attività resta com'è, e il prossimo completamento conclude il posticipo.",
+      "fields": {
+        "entity_id": {
+          "name": "Attività",
+          "description": "Il sensore di una o più attività di manutenzione."
+        },
+        "until": {
+          "name": "Nuova data di scadenza",
+          "description": "Il giorno in cui l'attività scade al posto di quello previsto. Non nel passato e al massimo dieci anni più avanti."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Metti in pausa attività",
+      "description": "Blocca la pianificazione di un'attività, per qualcosa che resta inutilizzato per un po': non scade, i suoi sensori non vengono controllati e non arrivano notifiche finché non viene ripresa.",
+      "fields": {
+        "entity_id": {
+          "name": "Attività",
+          "description": "Il sensore di una o più attività di manutenzione."
+        },
+        "until": {
+          "name": "Riprendi il",
+          "description": "Il giorno in cui la pausa termina da sola. Senza questa data l'attività resta in pausa finché non viene ripresa."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Riprendi attività",
+      "description": "Termina la pausa di un'attività. Un'attività ricorrente inizia un nuovo ciclo da oggi.",
+      "fields": {
+        "entity_id": {
+          "name": "Attività",
+          "description": "Il sensore di una o più attività di manutenzione."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Metti in pausa oggetto",
+      "description": "Blocca le pianificazioni di un oggetto e di tutte le sue attività, per esempio durante l'inverno: nulla scade e non arrivano notifiche finché non viene ripreso.",
+      "fields": {
+        "entry_id": {
+          "name": "Oggetto",
+          "description": "L'oggetto di manutenzione."
+        },
+        "until": {
+          "name": "Riprendi il",
+          "description": "Il giorno in cui la pausa termina da sola. Senza questa data l'oggetto resta in pausa finché non viene ripreso."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Riprendi oggetto",
+      "description": "Termina la pausa di un oggetto. Le sue attività ricorrenti iniziano un nuovo ciclo da oggi.",
+      "fields": {
+        "entry_id": {
+          "name": "Oggetto",
+          "description": "L'oggetto di manutenzione."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Imposta modalità vacanza",
+      "description": "Attiva o disattiva la modalità vacanza e ne imposta le date. Le notifiche sono in pausa durante il periodo più il buffer. Cambiano solo i campi forniti.",
+      "fields": {
+        "enabled": {
+          "name": "Modalità vacanza",
+          "description": "Se la modalità vacanza è attiva."
+        },
+        "start": {
+          "name": "Inizio",
+          "description": "Il primo giorno della vacanza."
+        },
+        "end": {
+          "name": "Fine",
+          "description": "L'ultimo giorno della vacanza. Non prima dell'inizio."
+        },
+        "buffer_days": {
+          "name": "Buffer (giorni)",
+          "description": "Per quanti giorni dopo il rientro le notifiche restano in pausa."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Aggiorna oggetto",
+      "description": "Modifica i dettagli di un oggetto di manutenzione. Cambiano solo i campi forniti.",
+      "fields": {
+        "entry_id": {
+          "name": "Oggetto",
+          "description": "L'oggetto di manutenzione."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Nome dell'oggetto/dispositivo."
+        },
+        "area_id": {
+          "name": "Area",
+          "description": "Area a cui assegnare il dispositivo."
+        },
+        "manufacturer": {
+          "name": "Produttore",
+          "description": "Il produttore dell'oggetto."
+        },
+        "model": {
+          "name": "Modello",
+          "description": "Il nome o numero del modello."
+        },
+        "serial_number": {
+          "name": "Numero di serie",
+          "description": "Il numero di serie dell'oggetto."
+        },
+        "installation_date": {
+          "name": "Data di installazione",
+          "description": "Data di installazione o acquisto di questo oggetto."
+        },
+        "warranty_expiry": {
+          "name": "Scadenza garanzia",
+          "description": "Data di scadenza della garanzia (per il tracciamento dei beni e i promemoria)."
+        },
+        "documentation_url": {
+          "name": "URL documentazione",
+          "description": "Link a un manuale o alla pagina del produttore; va bene anche un link a un'app come obsidian://."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Note libere sull'oggetto — numeri di parti, procedure, promemoria impostazioni, ecc."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Elimina oggetto",
+      "description": "Elimina un oggetto di manutenzione con tutte le sue attività, i ricambi, i documenti e la cronologia. Non è annullabile. Valuta invece di archiviarlo dal pannello.",
+      "fields": {
+        "entry_id": {
+          "name": "Oggetto",
+          "description": "L'oggetto di manutenzione."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Ricambio ordinato",
+      "description": "Un ricambio è stato ordinato e arriverà più tardi: l'ordine viene annotato sul ricambio e il suo promemoria di acquisto attende la consegna. Registrare l'acquisto, o completare il promemoria, chiude l'ordine.",
+      "fields": {
+        "entity_id": {
+          "name": "Ricambio",
+          "description": "Il sensore di scorta di uno o più ricambi."
+        },
+        "quantity": {
+          "name": "Quantità",
+          "description": "Quanti ne sono stati ordinati: confezioni se il ricambio ha una dimensione della confezione, altrimenti unità. La quantità di riordino del ricambio se omesso."
+        },
+        "expected_date": {
+          "name": "Previsto il",
+          "description": "Il giorno in cui è prevista la consegna. Il promemoria di acquisto attende fino ad allora."
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Una nota sull'ordine, come il negozio o il numero d'ordine."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Annulla ordine del ricambio",
+      "description": "L'ordine è saltato: il ricambio non è più in ordine, e il suo promemoria di acquisto torna in scadenza se la scorta è bassa.",
+      "fields": {
+        "entity_id": {
+          "name": "Ricambio",
+          "description": "Il sensore di scorta di uno o più ricambi."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Elenca oggetti",
+      "description": "Restituisce gli oggetti di manutenzione (id, nome, area, se in pausa o archiviati, e quante delle loro attività sono in scadenza, scadute o attivate) per automazioni e script."
+    },
+    "list_parts": {
+      "name": "Elenca ricambi",
+      "description": "Restituisce i ricambi (sensore di scorta, nome, scorta, se bassa, un ordine aperto) per automazioni e script.",
+      "fields": {
+        "entry_id": {
+          "name": "Oggetto",
+          "description": "Restituisce solo i ricambi di questo oggetto di manutenzione."
+        },
+        "low_only": {
+          "name": "Solo quelli in esaurimento",
+          "description": "Restituisce solo i ricambi la cui scorta è pari o inferiore alla soglia di riordino."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} è un ricambio senza una scorta conteggiata."
+    },
+    "already_paused": {
+      "message": "Già in pausa."
+    },
+    "not_paused": {
+      "message": "Non in pausa."
+    },
+    "template_missing": {
+      "message": "Inserisci un modello. Un testo fisso non cambia mai, quindi non può essere una regola."
+    },
+    "template_too_long": {
+      "message": "Il modello è troppo lungo (al massimo {max} caratteri)."
+    },
+    "template_invalid": {
+      "message": "Il modello non funziona: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Il modello dà {result}, non vero o falso."
+    },
+    "template_admin_only": {
+      "message": "Solo un amministratore può aggiungere o modificare una regola con modello."
     }
   },
   "triggers": {

@@ -209,6 +209,12 @@ def rewrite_store(store: Any, old_id: str, new_id: str) -> bool:
     """
     changed = False
     compound_key = re.compile(r"_compound_(\d+)_" + re.escape(old_id))
+    # What a deleted fleet task left for its successor is keyed the same way.
+    kept_fleet = store.kept_fleet_state()
+    for key, per_battery in list(kept_fleet.items()):
+        if isinstance(per_battery, dict) and old_id in per_battery and new_id not in per_battery:
+            kept_fleet[key] = {(new_id if k == old_id else k): v for k, v in per_battery.items()}
+            changed = True
     for state in store.all_task_states().values():
         # The battery fleet's per-battery maps — the open low episode, the
         # log of past swaps the lifetime is learned from, the once-per-day

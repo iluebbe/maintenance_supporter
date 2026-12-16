@@ -47,6 +47,7 @@ from .helpers.entry_tasks import ArchivedObjectError, task_room
 from .helpers.global_options import global_option
 from .helpers.i18n import normalize_language
 from .helpers.issues import broken_part_link_issue_id
+from .helpers.numbers import is_number
 from .helpers.parts import (
     PART_EXPIRY_WARNING_DAYS,
     PART_REF_FIELD,
@@ -184,7 +185,7 @@ def ordered_packages(entry: ConfigEntry, task_data: Mapping[str, Any]) -> float 
     store = store_of(entry)
     order = store.get_part_order(part_id) if store is not None and part_id else None
     quantity = order.get("quantity") if order else None
-    return float(quantity) if isinstance(quantity, (int, float)) and not isinstance(quantity, bool) and quantity > 0 else None
+    return float(quantity) if is_number(quantity) and quantity > 0 else None
 
 
 def _order_expected(store: Any, part_id: str | None) -> date | None:

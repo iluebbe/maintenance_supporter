@@ -17,7 +17,7 @@ const TASKS = [
   { id: "t3", name: "Old pump", status: "ok", enabled: false, days_until_due: 4, type: "service" },
 ];
 
-function mockHass(rowActionStyle: string) {
+function mockHass() {
   return {
     language: "en",
     user: { id: "u1", name: "Tester", is_admin: true, is_owner: true },
@@ -25,7 +25,7 @@ function mockHass(rowActionStyle: string) {
     connection: {
       sendMessagePromise: async (msg: { type: string }) => {
         if (msg.type === "maintenance_supporter/objects") return { objects: [{ entry_id: "e1", object: { id: "e1", name: "Pool" }, tasks: TASKS }] };
-        if (msg.type === "maintenance_supporter/settings") return { general: { row_action_style: rowActionStyle } };
+        if (msg.type === "maintenance_supporter/settings") return { general: {} };
         return { overdue: 0, due_soon: 0, triggered: 0, ok: 0, total: 0 };
       },
       subscribeMessage: async () => () => {},
@@ -33,10 +33,10 @@ function mockHass(rowActionStyle: string) {
   };
 }
 
-async function mount(rowActionStyle: string) {
+async function mount(actionStyle: string) {
   const el = await fixture<MaintenanceSupporterCard>(html`<maintenance-supporter-card></maintenance-supporter-card>`);
-  el.setConfig({ type: "custom:maintenance-supporter-card", show_actions: true, show_documents: false, filter_status: [] } as never);
-  el.hass = mockHass(rowActionStyle) as never;
+  el.setConfig({ type: "custom:maintenance-supporter-card", show_actions: true, show_documents: false, filter_status: [], action_style: actionStyle } as never);
+  el.hass = mockHass() as never;
   await waitUntil(() => el.shadowRoot!.querySelectorAll(".task-name").length === 3, "card renders all three", { timeout: 2000 });
   await new Promise((r) => setTimeout(r, 40));
   await el.updateComplete;
@@ -52,7 +52,7 @@ function row(el: MaintenanceSupporterCard, name: string): HTMLElement {
 describe("card: no Complete on a paused or switched-off task", () => {
   beforeEach(() => __resetSettingsCacheForTests());
 
-  for (const style of ["icons", "buttons_compact"]) {
+  for (const style of ["icons", "buttons"]) {
     it(`${style}: the live task keeps its action, the others say why`, async () => {
       const el = await mount(style);
       const action = (r: HTMLElement) => r.querySelector(".complete-btn, .complete-btn-text");

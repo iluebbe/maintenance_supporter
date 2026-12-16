@@ -182,14 +182,16 @@ def test_one_list_of_the_triggers_that_end_by_themselves() -> None:
         DueDateTrigger,
         RuntimeTrigger,
         StateChangeTrigger,
+        TemplateTrigger,
         ThresholdTrigger,
     )
     from custom_components.maintenance_supporter.helpers.completes_itself import LEVEL_TRIGGER_TYPES, can_hold_until_done
 
-    classes = {"threshold": ThresholdTrigger, "counter": CounterTrigger, "state_change": StateChangeTrigger, "runtime": RuntimeTrigger, "due_date": DueDateTrigger, "compound": CompoundTrigger}
+    classes = {"threshold": ThresholdTrigger, "counter": CounterTrigger, "state_change": StateChangeTrigger, "runtime": RuntimeTrigger, "due_date": DueDateTrigger, "template": TemplateTrigger, "compound": CompoundTrigger}
     assert {kind for kind, cls in classes.items() if cls.holds_level} == LEVEL_TRIGGER_TYPES
     assert can_hold_until_done({"type": "threshold", "trigger_below": 10})
     assert can_hold_until_done({"type": "due_date"})
+    assert can_hold_until_done({"type": "template", "value_template": "{{ true }}"})
     assert can_hold_until_done({"type": "state_change", "trigger_to_state": "finished"})
     assert not can_hold_until_done({"type": "state_change"}), "any change: a counter, nothing to hold"
     assert not can_hold_until_done({"type": "state_change", "trigger_to_state": "on", "trigger_target_changes": 3})

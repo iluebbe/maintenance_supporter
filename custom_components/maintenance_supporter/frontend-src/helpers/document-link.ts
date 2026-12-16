@@ -28,8 +28,9 @@ export function documentLinkBar(): HTMLElement | null {
 }
 
 /** Offer `url` as a link; it is taken away after `ttlMs` (the life of the
- *  signature) at the latest. One bar: a second document replaces the first. */
-export function offerDocumentLink(url: string, lang: string, ttlMs: number): HTMLElement {
+ *  signature) at the latest. One bar: a second document replaces the first.
+ *  `textKey`: what the bar says (a page to print says where to print it). */
+export function offerDocumentLink(url: string, lang: string, ttlMs: number, textKey = "doc_open_no_tab"): HTMLElement {
   documentLinkBar()?.remove();
 
   const bar = document.createElement("div");
@@ -37,7 +38,7 @@ export function offerDocumentLink(url: string, lang: string, ttlMs: number): HTM
   bar.setAttribute("popover", "manual");
   bar.setAttribute("role", "dialog");
   const open = t("doc_open", lang);
-  const text = t("doc_open_no_tab", lang).replace("{open}", open);
+  const text = t(textKey, lang).replace("{open}", open);
   bar.setAttribute("aria-label", text);
   // Inline, and every box value of the browser's popover sheet named: the
   // bar shows as a fixed layer too where popovers are missing.

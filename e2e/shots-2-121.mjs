@@ -202,7 +202,7 @@ try {
     const obj = panel._objects.find((o) => o.entry_id === ids.tap);
     const dlg = panel.shadowRoot.querySelector("maintenance-task-dialog") || (await panel._ui("maintenance-task-dialog"));
     await dlg.openEdit(ids.tap, obj.tasks[0]);
-    // The new look shows a rule as a sentence; its fields open with the row.
+    // A rule shows as a sentence; its fields open with the row.
     await sleep(600);
     dlg._ruleSel = "trigger";
     for (let i = 0; i < 30 && !dlg.shadowRoot.querySelector(".hold-readable"); i++) await sleep(300);

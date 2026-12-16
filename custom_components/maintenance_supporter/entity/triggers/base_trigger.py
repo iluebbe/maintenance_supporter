@@ -248,10 +248,10 @@ class BaseTrigger(ABC):
                 value,
             )
 
-    def _track(self, coro: Coroutine[Any, Any, Any], *, cancel_on_close: bool = True) -> None:
+    def _track(self, coro: Coroutine[Any, Any, Any], *, cancel_on_close: bool = True, eager_start: bool = True) -> None:
         """Spawn a fire-and-forget task the trigger owns (cancelled at
         teardown unless it must land regardless — see the auto-complete)."""
-        self._retry_timer.track_task(coro, cancel_on_close=cancel_on_close)
+        self._retry_timer.track_task(coro, cancel_on_close=cancel_on_close, eager_start=eager_start)
 
     async def async_teardown(self) -> None:
         """Remove the trigger listener, the retry timer and owned tasks."""
@@ -377,14 +377,29 @@ class BaseTrigger(ABC):
         check = getattr(type(self._coordinator), "trigger_already_announced", None)
         return callable(check) and check(self._coordinator, self._task_id) is True
 
-    def _persist_soon(self, write: Callable[[], Coroutine[Any, Any, Any]]) -> None:
-        """Run a runtime write now while Home Assistant runs; while it boots
+    def _persist_soon(
+        self, write: Callable[[], Coroutine[Any, Any, Any]], *, must_land: bool = False, eager_start: bool = True
+    ) -> None:
+        """The one way a trigger writes its runtime values on its own.
+
+        Run the write now while Home Assistant runs; while it boots
         (integrations set up before it starts) once it has started; never
         while it shuts down — the task would be left unawaited. Gated on
         ``hass.is_running`` alone, the first readings after a restart were
         dropped, so a stale hold-window start survived them (bug audit
         2026-10-16, T2). Shutting down also passes ``not_running``, but no
-        start follows it."""
+        start follows it.
+
+        ``must_land`` is for a value whose loss undoes a completion (a
+        counter's new baseline: with the old one the task just done fires
+        again after a restart). Such a write runs in every core state and
+        a teardown does not cancel it; the entry often reloads right after
+        the completion that caused it. ``eager_start=False`` starts it on
+        the next loop pass, for a write issued in the middle of an
+        evaluation whose result the write's follow-up refresh must see."""
+        if must_land:
+            self._track(write(), cancel_on_close=False, eager_start=eager_start)
+            return
         if self.hass.is_running:
             self._track(write())
         elif self.hass.state is CoreState.not_running:
@@ -492,9 +507,10 @@ class BaseTrigger(ABC):
         # Add history entry for the trigger activation (with the transition a
         # state rule fired on: its value is only a count)
         change = self._trigger_change()
+        announced = self._announced_value(value)
         self._track(
             self._coordinator.async_add_trigger_history_entry(
-                self._task_id, trigger_value=value, **({"trigger_change": change} if change else {})
+                self._task_id, trigger_value=announced, **({"trigger_change": change} if change else {})
             )
         )
         self._coordinator.note_trigger_edge(self._task_id, recovered=self._recovered_since_reset)
@@ -508,7 +524,7 @@ class BaseTrigger(ABC):
                 **self._event_ids(),
                 "trigger_entity": self.entity_id,
                 "trigger_attribute": self.attribute,
-                "trigger_value": value,
+                "trigger_value": announced,
                 "trigger_type": self.config.get("type"),
             },
         )
@@ -547,7 +563,7 @@ class BaseTrigger(ABC):
             {
                 "trigger_entity": self.entity_id,
                 "trigger_attribute": self.attribute,
-                "trigger_value": value,
+                "trigger_value": self._announced_value(value),
                 "trigger_type": self.config.get("type"),
             },
             trace=self._cleared_detail(value),
@@ -590,6 +606,12 @@ class BaseTrigger(ABC):
                 self._coordinator.async_auto_complete_on_recovery(self._task_id, reading, **({"change": change} if change else {})),
                 cancel_on_close=False,
             )
+
+    def _announced_value(self, value: float) -> float | None:
+        """The value a firing and a recovery tell the history and the events:
+        the reading. A rule whose value is no reading (a template's true
+        or false) tells none."""
+        return value
 
     def _recovery_reading(self, value: float) -> float | None:
         """The reading a recovery records in its auto-completion note."""

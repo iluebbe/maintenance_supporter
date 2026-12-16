@@ -115,7 +115,7 @@
           "schedule_type": "Tipo de agendamento",
           "custom_icon": "Ícone da tarefa",
           "go_back": "Voltar",
-          "reading_unit": "Unidade de leitura (para tarefas de leitura, p. ex. kWh)"
+          "reading_unit": "Unidade de leitura (p. ex. kWh, km)"
         },
         "data_description": {
           "name": "Um nome descritivo para esta tarefa (ex.: 'Limpeza do Filtro', 'Mudança de Óleo').",
@@ -371,6 +371,27 @@
           "go_back": "Regressar à seleção do tipo de acionamento sem guardar."
         }
       },
+      "trigger_template": {
+        "title": "Regra de modelo",
+        "description": "A tarefa fica pendente enquanto este modelo for verdadeiro. O modelo tem de dar verdadeiro ou falso, por exemplo:\n\n`{example}`\n\nUma regra de modelo não observa nenhuma entidade própria.",
+        "data": {
+          "value_template": "Modelo",
+          "interval_days": "Intervalo de segurança",
+          "interval_unit": "Unidade de intervalo",
+          "trigger_combinator": "Combinar acionador e intervalo",
+          "warning_days": "Dias de aviso antes do vencimento",
+          "go_back": "Voltar",
+          "auto_complete_on_recovery": "Concluir automaticamente quando o sensor recuperar"
+        },
+        "data_description": {
+          "value_template": "Um texto como on, um número ou um erro não é uma resposta: a tarefa fica então como está. Um falso não conta enquanto uma entidade lida pelo modelo estiver indisponível.",
+          "interval_days": "Intervalo de segurança baseado no tempo opcional, em adição ao acionamento por sensor.",
+          "interval_unit": "Unidade do intervalo: dias, semanas, meses ou anos. Meses e anos seguem o calendário.",
+          "trigger_combinator": "O primeiro (predefinição): o acionador ou o intervalo decorrido torna a tarefa devida. Ambos exigidos: a tarefa só fica devida quando o acionador disparou e o intervalo decorreu.",
+          "warning_days": "Número de dias antes do vencimento para mostrar um aviso.",
+          "go_back": "Regressar à seleção do tipo de acionamento sem guardar."
+        }
+      },
       "compound_logic": {
         "title": "Acionamento Composto",
         "description": "Escolha como múltiplas condições devem ser combinadas.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Esta etiqueta NFC já está associada a outra tarefa.",
       "invalid_shopping_list_entity": "A lista de compras tem de ser uma entidade de tarefas (todo.…).",
       "invalid_schedule": "O agendamento está incompleto — escolha pelo menos um dia da semana (ou um calendário para uma tarefa orientada por calendário).",
-      "invalid_delta_target": "Ao contar a utilização acumulada (modo delta), o valor alvo tem de ser maior que 0."
+      "invalid_delta_target": "Ao contar a utilização acumulada (modo delta), o valor alvo tem de ser maior que 0.",
+      "template_missing": "Introduza um modelo. Um texto fixo nunca muda, por isso não pode ser uma regra.",
+      "template_too_long": "O modelo é demasiado longo (no máximo {max} caracteres).",
+      "template_invalid": "O modelo não funciona: {reason}",
+      "template_not_boolean": "O modelo dá {result}, e não verdadeiro ou falso."
     },
     "abort": {
       "already_configured": "Este objeto de manutenção já está configurado.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Listas de Verificação",
           "advanced_schedule_time_visible": "Agendamento por hora",
           "advanced_completion_actions_visible": "Ações de conclusão",
-          "advanced_places_visible": "Locais",
-          "advanced_beta_editor_visible": "Nova interface e editor de tarefas"
+          "advanced_places_visible": "Locais"
         },
         "data_description": {
           "advanced_adaptive_visible": "Mostrar análise EWA, Weibull e sugestões de intervalo para tarefas.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Mostrar listas de verificação de tarefas para conclusão passo a passo.",
           "advanced_schedule_time_visible": "Permite que tarefas vençam num horário específico em vez de meia-noite.",
           "advanced_completion_actions_visible": "Ação HA por tarefa ao concluir + QR de conclusão rápida com valores predefinidos.",
-          "advanced_places_visible": "Objetos mantidos noutro local (uma zona do Home Assistant): lembretes só quando alguém lá está e uma mensagem à chegada.",
-          "advanced_beta_editor_visible": "Os controlos do Home Assistant em todo o painel, as tarefas como regras como no editor de automatizações e um rastreio de cada tarefa. Ativo por predefinição; desative para a interface clássica."
+          "advanced_places_visible": "Objetos mantidos noutro local (uma zona do Home Assistant): lembretes só quando alguém lá está e uma mensagem à chegada."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Máximo de notificações por dia",
           "notification_bundling_enabled": "Agrupar notificações",
           "notification_bundle_threshold": "Limiar de agrupamento",
+          "notification_walk_enabled": "Enviar a tarefa seguinte depois de um botão",
           "notification_title_style": "Estilo do título da notificação",
           "notification_title_prefix": "Prefixo do título da notificação",
           "notification_language": "Idioma das notificações",
           "notify_completed": "Notificações de conclusão",
+          "notify_completed_people": "Aviso de conclusão para as pessoas da tarefa",
           "notify_event_only": "Disparar apenas o evento, não enviar nada",
           "notify_extra_data": "Dados de notificação adicionais (modelo)",
           "reminder_lead_days": "Lembretes adicionais (dias antes do vencimento)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Número máximo de notificações por dia. Defina como 0 para ilimitado.",
           "notification_bundling_enabled": "Enviar uma única notificação resumida quando múltiplas tarefas necessitam de atenção.",
           "notification_bundle_threshold": "Número mínimo de tarefas para acionar uma notificação agrupada.",
+          "notification_walk_enabled": "Depois de Concluída, Saltar ou Lembrar mais tarde num lembrete, o lembrete da tarefa seguinte mais urgente é enviado de imediato em vez de esperar pelo seu próprio intervalo. Assim a lista percorre-se a partir do telemóvel. As horas de silêncio, o modo de férias e o limite diário continuam a aplicar-se.",
           "notification_title_style": "O que aparece como TÍTULO da notificação. Padrão mantém o texto por status (ex. 'Manutenção atrasada!'). Nome do objeto / tarefa ajuda quando o telefone empilha notificações.",
           "notification_title_prefix": "Colocado antes do título de cada notificação, em qualquer estilo, p. ex. o nome da casa quando o telefone recebe lembretes de mais de um Home Assistant. Vazio = sem prefixo.",
           "notification_language": "O idioma dos títulos, textos e botões das notificações. Idioma do Home Assistant = como até agora. O painel mantém o idioma de cada pessoa.",
           "notify_completed": "Aviso para a casa quando uma tarefa é concluída, com o motivo (painel, leitura QR/NFC, lista de tarefas, voz, recuperação do sensor…). \"Só automáticas\" anuncia apenas as conclusões que ninguém fez no local: recuperação do sensor, item marcado na lista de compras, chamada de serviço de uma automação.",
+          "notify_completed_people": "Para uma tarefa com pessoas (uma rotação, \"Partilhada com\" ou uma pessoa responsável): recebem o aviso de conclusão também nos seus próprios telemóveis. Com \"as outras pessoas\", quem concluiu a tarefa fica de fora. Com \"todas as pessoas\", quem concluiu a tarefa recebe sempre o aviso, mesmo que a tarefa não seja sua. As horas de silêncio, o silenciar da tarefa e o limite diário aplicam-se como à mensagem da casa, e uma conclusão conta uma vez. Sem efeito enquanto as notificações de conclusão estiverem desligadas.",
           "notify_event_only": "Cada notificação dispara o evento maintenance_supporter_notification. Com esta opção a sua automação trata de toda a entrega — intervalos de repetição, horas de silêncio e limite diário continuam a decidir quando o evento dispara.",
           "notify_extra_data": "JSON ou YAML com Jinja, fundido nos data de cada chamada notify (as suas chaves prevalecem). Variáveis: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Antecedências separadas por vírgulas, p. ex. 14, 3, 0 — um lembrete adicional é enviado em cada dia correspondente. Vazio = desativado.",
@@ -740,14 +767,14 @@
         "data": {
           "action_complete_enabled": "Mostrar botão 'Concluir'",
           "action_skip_enabled": "Mostrar botão 'Saltar'",
-          "action_snooze_enabled": "Mostrar botão 'Adiar'",
+          "action_snooze_enabled": "Mostrar botão 'Lembrar mais tarde'",
           "snooze_duration_hours": "Duração do adiamento (horas)"
         },
         "data_description": {
           "action_complete_enabled": "Adiciona um botão para marcar a tarefa como concluída diretamente a partir da notificação.",
           "action_skip_enabled": "Adiciona um botão para saltar o ciclo de manutenção atual a partir da notificação.",
           "action_snooze_enabled": "Adiciona um botão para adiar o lembrete da notificação.",
-          "snooze_duration_hours": "Durante quanto tempo adiar as notificações quando o botão adiar é premido."
+          "snooze_duration_hours": "Durante quanto tempo adiar as notificações quando o botão «Lembrar mais tarde» é premido."
         }
       },
       "budget_settings": {
@@ -845,7 +872,7 @@
           "nfc_tag_id": "ID da etiqueta NFC",
           "go_back": "Voltar",
           "interval_anchor": "Âncora do intervalo",
-          "reading_unit": "Unidade de leitura (para tarefas de leitura, p. ex. kWh)",
+          "reading_unit": "Unidade de leitura (p. ex. kWh, km)",
           "readings_text": "Leituras (uma por linha: Nome | Unidade)",
           "season_months": "Janela sazonal (meses)",
           "ends_count": "Termina apos (numero de vezes)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Tipo de agendamento",
           "custom_icon": "Ícone da tarefa",
           "go_back": "Voltar",
-          "reading_unit": "Unidade de leitura (para tarefas de leitura, p. ex. kWh)"
+          "reading_unit": "Unidade de leitura (p. ex. kWh, km)"
         },
         "data_description": {
           "name": "Um nome descritivo para esta tarefa (ex.: 'Limpeza do Filtro', 'Mudança de Óleo').",
@@ -1317,6 +1344,26 @@
           "warning_days": "Número de dias antes do vencimento para mostrar um aviso."
         }
       },
+      "opt_trigger_template": {
+        "title": "Regra de modelo",
+        "description": "A tarefa fica pendente enquanto este modelo for verdadeiro. O modelo tem de dar verdadeiro ou falso, por exemplo:\n\n`{example}`\n\nUma regra de modelo não observa nenhuma entidade própria.",
+        "data": {
+          "value_template": "Modelo",
+          "interval_days": "Intervalo de segurança",
+          "interval_unit": "Unidade de intervalo",
+          "trigger_combinator": "Combinar acionador e intervalo",
+          "warning_days": "Dias de aviso antes do vencimento",
+          "go_back": "Voltar",
+          "auto_complete_on_recovery": "Concluir automaticamente quando o sensor recuperar"
+        },
+        "data_description": {
+          "value_template": "Um texto como on, um número ou um erro não é uma resposta: a tarefa fica então como está. Um falso não conta enquanto uma entidade lida pelo modelo estiver indisponível.",
+          "interval_days": "Intervalo de segurança baseado no tempo opcional, em adição ao acionamento por sensor.",
+          "interval_unit": "Unidade do intervalo: dias, semanas, meses ou anos. Meses e anos seguem o calendário.",
+          "trigger_combinator": "O primeiro (predefinição): o acionador ou o intervalo decorrido torna a tarefa devida. Ambos exigidos: a tarefa só fica devida quando o acionador disparou e o intervalo decorreu.",
+          "warning_days": "Número de dias antes do vencimento para mostrar um aviso."
+        }
+      },
       "object_settings": {
         "title": "Definições do Objeto",
         "description": "Edite os detalhes do objeto.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "A ligação de pesquisa tem de ser um URL http(s) com {q}.",
       "invalid_schedule": "O agendamento está incompleto — escolha pelo menos um dia da semana (ou um calendário para uma tarefa orientada por calendário).",
       "invalid_delta_target": "Ao contar a utilização acumulada (modo delta), o valor alvo tem de ser maior que 0.",
-      "invalid_reminder_lead_days": "Introduza dias inteiros entre 0 e 365, separados por vírgulas (p. ex. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Introduza dias inteiros entre 0 e 365, separados por vírgulas (p. ex. 14, 3, 0).",
+      "template_missing": "Introduza um modelo. Um texto fixo nunca muda, por isso não pode ser uma regra.",
+      "template_too_long": "O modelo é demasiado longo (no máximo {max} caracteres).",
+      "template_invalid": "O modelo não funciona: {reason}",
+      "template_not_boolean": "O modelo dá {result}, e não verdadeiro ou falso."
     },
     "abort": {
       "entity_unavailable": "A entidade selecionada não está disponível neste momento. Tente novamente quando comunicar um estado.",
@@ -1795,6 +1846,7 @@
         "runtime": "Tempo de Execução",
         "due_date": "Data de vencimento (indicada por um sensor)",
         "idle": "Inatividade (nada há dias)",
+        "template": "Modelo (verdadeiro ou falso)",
         "compound": "Composto (Múltiplas Condições)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Todas as conclusões"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Só o serviço da casa",
+        "others": "Também as outras pessoas da tarefa",
+        "everyone": "Também todas as pessoas da tarefa, e sempre quem a concluiu"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Padrão (título por status)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Botões (só ícones no telemóvel)",
-        "buttons": "Botões com texto",
-        "icons": "Ícones (clássico)"
+        "buttons": "Botões com texto"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Quantas se perderam de vez. Uma se omitido."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Adiar lembretes",
+      "description": "Silencia os lembretes de uma tarefa durante a duração do adiamento indicada nas definições. A data de vencimento e o estado ficam como estão.",
+      "fields": {
+        "entity_id": {
+          "name": "Tarefa",
+          "description": "O sensor de uma ou mais tarefas de manutenção."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Adiar tarefa",
+      "description": "Move a data de vencimento atual de uma tarefa para um dia posterior. O ritmo da tarefa fica como está, e a próxima conclusão termina o adiamento.",
+      "fields": {
+        "entity_id": {
+          "name": "Tarefa",
+          "description": "O sensor de uma ou mais tarefas de manutenção."
+        },
+        "until": {
+          "name": "Nova data de vencimento",
+          "description": "O dia em que a tarefa passa a vencer. Não no passado e, no máximo, dez anos à frente."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Pausar tarefa",
+      "description": "Congela o agendamento de uma tarefa, para algo que fica fora de uso durante algum tempo: não vence, os seus sensores não são vigiados e não há notificações até ser retomada.",
+      "fields": {
+        "entity_id": {
+          "name": "Tarefa",
+          "description": "O sensor de uma ou mais tarefas de manutenção."
+        },
+        "until": {
+          "name": "Retomar em",
+          "description": "O dia em que a pausa termina por si. Sem ele, a tarefa fica em pausa até ser retomada."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Retomar tarefa",
+      "description": "Termina a pausa de uma tarefa. Uma tarefa recorrente começa um novo ciclo a partir de hoje.",
+      "fields": {
+        "entity_id": {
+          "name": "Tarefa",
+          "description": "O sensor de uma ou mais tarefas de manutenção."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Pausar objeto",
+      "description": "Congela os agendamentos de um objeto e de todas as suas tarefas, por exemplo durante o inverno: nada vence e não há notificações até ser retomado.",
+      "fields": {
+        "entry_id": {
+          "name": "Objeto",
+          "description": "O objeto de manutenção."
+        },
+        "until": {
+          "name": "Retomar em",
+          "description": "O dia em que a pausa termina por si. Sem ele, o objeto fica em pausa até ser retomado."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Retomar objeto",
+      "description": "Termina a pausa de um objeto. As suas tarefas recorrentes começam um novo ciclo a partir de hoje.",
+      "fields": {
+        "entry_id": {
+          "name": "Objeto",
+          "description": "O objeto de manutenção."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Definir modo de férias",
+      "description": "Liga ou desliga o modo de férias e define as suas datas. As notificações ficam em pausa durante o período mais a margem. Apenas os campos fornecidos mudam.",
+      "fields": {
+        "enabled": {
+          "name": "Modo de férias",
+          "description": "Se o modo de férias está ligado."
+        },
+        "start": {
+          "name": "Início",
+          "description": "O primeiro dia das férias."
+        },
+        "end": {
+          "name": "Fim",
+          "description": "O último dia das férias. Não antes do início."
+        },
+        "buffer_days": {
+          "name": "Margem (dias)",
+          "description": "Quantos dias após o regresso as notificações continuam em pausa."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Atualizar objeto",
+      "description": "Altera os dados de um objeto de manutenção. Apenas os campos fornecidos mudam.",
+      "fields": {
+        "entry_id": {
+          "name": "Objeto",
+          "description": "O objeto de manutenção."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Nome do objeto/dispositivo."
+        },
+        "area_id": {
+          "name": "Área",
+          "description": "Área à qual atribuir o dispositivo."
+        },
+        "manufacturer": {
+          "name": "Fabricante",
+          "description": "O fabricante do objeto."
+        },
+        "model": {
+          "name": "Modelo",
+          "description": "O nome ou número do modelo."
+        },
+        "serial_number": {
+          "name": "Número de série",
+          "description": "O número de série do objeto."
+        },
+        "installation_date": {
+          "name": "Data de instalação",
+          "description": "Quando este objeto foi instalado ou adquirido."
+        },
+        "warranty_expiry": {
+          "name": "Validade da garantia",
+          "description": "Data de fim da garantia (para acompanhamento de ativos e lembretes)."
+        },
+        "documentation_url": {
+          "name": "URL de documentação",
+          "description": "Link para um manual ou página do fornecedor; também serve um link para uma aplicação como obsidian://."
+        },
+        "notes": {
+          "name": "Notas",
+          "description": "Notas livres sobre o objeto — números de peça, procedimentos, lembretes, etc."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Excluir objeto",
+      "description": "Exclui um objeto de manutenção com todas as suas tarefas, peças sobressalentes, documentos e histórico. Não pode ser desfeito. Considere arquivá-lo no painel.",
+      "fields": {
+        "entry_id": {
+          "name": "Objeto",
+          "description": "O objeto de manutenção."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Peça sobressalente encomendada",
+      "description": "Foi encomendada uma peça sobressalente que chega mais tarde: a encomenda fica anotada na peça e o seu lembrete de compra espera pela entrega. Registar a compra, ou concluir o lembrete, fecha a encomenda.",
+      "fields": {
+        "entity_id": {
+          "name": "Peça sobressalente",
+          "description": "O sensor de stock de uma ou mais peças sobressalentes."
+        },
+        "quantity": {
+          "name": "Quantidade",
+          "description": "Quantas foram encomendadas: embalagens se a peça tiver tamanho de embalagem, senão unidades. A quantidade de reposição da peça se omitido."
+        },
+        "expected_date": {
+          "name": "Prevista para",
+          "description": "O dia em que a entrega é esperada. O lembrete de compra espera até lá."
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Uma nota sobre a encomenda, como a loja ou o número da encomenda."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Cancelar encomenda de peça sobressalente",
+      "description": "A encomenda não se concretizou: a peça deixa de estar encomendada, e o seu lembrete de compra volta a vencer se o stock estiver baixo.",
+      "fields": {
+        "entity_id": {
+          "name": "Peça sobressalente",
+          "description": "O sensor de stock de uma ou mais peças sobressalentes."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Listar objetos",
+      "description": "Devolve os objetos de manutenção (id, nome, área, se estão em pausa ou arquivados, e quantas das suas tarefas estão próximas, atrasadas ou acionadas) para automações e scripts."
+    },
+    "list_parts": {
+      "name": "Listar peças sobressalentes",
+      "description": "Devolve as peças sobressalentes (sensor de stock, nome, stock, se está baixo, uma encomenda aberta) para automações e scripts.",
+      "fields": {
+        "entry_id": {
+          "name": "Objeto",
+          "description": "Devolve apenas as peças sobressalentes deste objeto de manutenção."
+        },
+        "low_only": {
+          "name": "Apenas com stock baixo",
+          "description": "Devolve apenas as peças cujo stock está no limite de reposição ou abaixo dele."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} é uma peça sobressalente sem stock contado."
+    },
+    "already_paused": {
+      "message": "Já está em pausa."
+    },
+    "not_paused": {
+      "message": "Não está em pausa."
+    },
+    "template_missing": {
+      "message": "Introduza um modelo. Um texto fixo nunca muda, por isso não pode ser uma regra."
+    },
+    "template_too_long": {
+      "message": "O modelo é demasiado longo (no máximo {max} caracteres)."
+    },
+    "template_invalid": {
+      "message": "O modelo não funciona: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "O modelo dá {result}, e não verdadeiro ou falso."
+    },
+    "template_admin_only": {
+      "message": "Só um administrador pode adicionar ou alterar uma regra de modelo."
     }
   },
   "triggers": {

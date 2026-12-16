@@ -53,7 +53,7 @@ NEUTRAL = {
 # Audited cognates: these values are genuinely identical in the listed
 # languages ("Filter"/"Service" in de/nl/da/nb/sv/fr, "Object" in nl).
 COGNATE_KEYS = {
-    "filter_label", "qr_print_filter", "service", "object",
+    "qr_print_filter", "service", "object",
     "on_complete_action_service",
     "entity.sensor.maintenance_task.state_attributes.maintenance_type.state.service",
     "selector.maintenance_type.options.service",

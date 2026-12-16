@@ -89,7 +89,7 @@ def test_the_action_hint_names_every_example_and_the_log_line(variant: str) -> N
 def test_the_list_filter_is_not_a_part() -> None:
     """Simplified Chinese: 过滤器 is the thing in a range hood."""
     chinese = _load(_FRONTEND_LOCALES / "zh.json")
-    assert chinese["filter_label"] == chinese["qr_print_filter"] == chinese["beta_filters"] == "筛选"
+    assert chinese["qr_print_filter"] == chinese["beta_filters"] == "筛选"
 
 
 def test_the_weibull_scale_is_a_scale() -> None:

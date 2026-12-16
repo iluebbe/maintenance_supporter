@@ -26,8 +26,10 @@ import { buildCompleteDialogArgs } from "../helpers/complete-dialog-args.js";
 import { renderHistoryEntry } from "../renderers/history.js";
 import { renderTaskDetail, type TaskDetailContext } from "../renderers/task-detail.js";
 import { invalidateSettingsCache } from "../helpers/settings-cache.js";
+import { historyCtx, type TaskDetailHost } from "../panel/task-detail-context.js";
+import { printTaskWorksheet, type PrintHost } from "../panel/print.js";
 import type { HistoryEntry, MaintenanceTask } from "../types";
-import { DEFAULT_SETTINGS_RESPONSE, createMockHass, type SentMessage } from "./_test-utils.js";
+import { DEFAULT_SETTINGS_RESPONSE, createMockHass, openTaskSection, type SentMessage } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, task as panelTask } from "./_panel-utils.js";
 
 const tick = (ms = 20) => new Promise((r) => setTimeout(r, ms));
@@ -369,7 +371,8 @@ describe("bug audit 2026-09-26 #2, tranche 4 (frontend)", () => {
           id: "t1", name: "Service", type: "custom", schedule_type: "time_based",
           interval_days: 30, warning_days: 7, enabled: true, ...taskOver,
         } as never);
-        await el.updateComplete;
+        // The parts a task consumes and its phases sit in the completion section.
+        await openTaskSection(el, "completion");
         return { el, sent };
       }
       const type = async (el: MaintenanceTaskDialog, input: HTMLInputElement, value: string) => {
@@ -480,10 +483,10 @@ describe("bug audit 2026-09-26 #2, tranche 4 (frontend)", () => {
       it("panel: the history context carries no openEdit for a read-only member", async () => {
         resetTaskSeq();
         const member = await mountPanel([obj("e1", [panelTask()])], {}, { user: MEMBER });
-        expect((member.el as unknown as { _historyCtx: () => { openEdit?: unknown } })._historyCtx().openEdit === undefined).to.equal(true);
+        expect(historyCtx(member.el as unknown as TaskDetailHost).openEdit === undefined).to.equal(true);
         resetTaskSeq();
         const admin = await mountPanel([obj("e1", [panelTask()])]);
-        expect(typeof (admin.el as unknown as { _historyCtx: () => { openEdit?: unknown } })._historyCtx().openEdit).to.equal("function");
+        expect(typeof historyCtx(admin.el as unknown as TaskDetailHost).openEdit).to.equal("function");
       });
     });
 
@@ -522,7 +525,7 @@ describe("bug audit 2026-09-26 #2, tranche 4 (frontend)", () => {
       (window as unknown as { open: unknown }).open = (url?: string) => { opened.push(url || ""); return tab; };
       let openedInClick: string[] = [];
       try {
-        const done = (el as unknown as { _printTaskWorksheet: (e: string, t: string) => Promise<void> })._printTaskWorksheet("e1", "t1");
+        const done = printTaskWorksheet(el as unknown as PrintHost, "e1", "t1");
         openedInClick = [...opened];
         await done; // inside the stub's lifetime — never a real popup
       } finally {

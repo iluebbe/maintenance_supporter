@@ -82,9 +82,17 @@ class AdoptBatch:
             return None
         return entry
 
-    async def persist_task(self, entry: ConfigEntry, task_data: dict[str, Any]) -> None:
+    async def persist_task(
+        self,
+        entry: ConfigEntry,
+        task_data: dict[str, Any],
+        *,
+        trigger_runtime: dict[str, dict[str, Any]] | None = None,
+    ) -> None:
         """Persist one adopted task and count it (the object reloads once, in
-        :meth:`finish`)."""
+        :meth:`finish`). ``trigger_runtime`` is what the task's rule starts
+        from, per entity (helpers.problem_sensors.adoption_runtime): the
+        reload's fresh rule reads it back like a restart does."""
         from ..helpers.entry_tasks import insert_new_task
 
         # Like every other create path: the creation day (the next-due
@@ -96,6 +104,8 @@ class AdoptBatch:
         task_data.setdefault("warning_days", get_default_warning_days(self.hass))
         store = insert_new_task(self.hass, entry, task_data)
         if store is not None:
+            for entity_id, runtime in (trigger_runtime or {}).items():
+                store.set_trigger_runtime(task_data["id"], entity_id, runtime)
             await store.async_save()
         self._touched.add(entry.entry_id)
         self.tasks_created += 1

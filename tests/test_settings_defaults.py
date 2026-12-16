@@ -21,8 +21,6 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.maintenance_supporter.const import (
     CONF_ADVANCED_BUDGET,
     CONF_NOTIFICATIONS_ENABLED,
-    CONF_ROW_ACTION_NOTICE,
-    CONF_ROW_ACTION_STYLE,
     DOMAIN,
     GLOBAL_UNIQUE_ID,
 )
@@ -31,7 +29,6 @@ from custom_components.maintenance_supporter.helpers.settings_registry import (
     SettingSpec,
     setting_default,
     settings_defaults,
-    shown_row_action_style,
 )
 from custom_components.maintenance_supporter.websocket.dashboard import _build_full_settings
 
@@ -68,6 +65,8 @@ def _flatten(d: dict[str, Any]) -> dict[str, Any]:
 
 def _sentinel(spec: SettingSpec) -> Any:
     """A value of the spec's type that no default equals."""
+    if spec.key == "row_action_style":
+        return "buttons"  # an unknown style is answered as the default
     if spec.py_type is bool:
         return not spec.default
     if spec.py_type is int:
@@ -144,9 +143,7 @@ async def test_options_flow_form_defaults_equal_the_registry(hass: HomeAssistant
     # non-default or the comparison below would be vacuous.
     hass.config_entries.async_update_entry(entry, options={**entry.options, **seeded})
     all_keys = {s.key for s in SETTING_SPECS}
-    # The 5→6 migration flags the one-time "new look" notice for existing
-    # installs (#145) — a documented non-default write, not a flow default.
-    excluded = set(seeded) | {CONF_ROW_ACTION_NOTICE}
+    excluded = set(seeded)
     stray = {k: v for k, v in entry.options.items() if k in all_keys and k not in excluded and v != setting_default(k)}
     assert not stray, f"setup stored non-default values: {stray}"
 
@@ -162,9 +159,7 @@ async def test_options_flow_form_defaults_equal_the_registry(hass: HomeAssistant
             if key not in registry_keys or not hasattr(marker, "default") or marker.default is vol.UNDEFINED:
                 continue
             seen.add(key)
-            # The row style shows what the rows show while nobody chose one:
-            # icons with the new look (BI7-A1), not the bare registry default.
-            expected = shown_row_action_style(entry.options) if key == CONF_ROW_ACTION_STYLE else setting_default(key)
+            expected = setting_default(key)
             # D#277: HA's select takes its options as strings, so the
             # weekend's days show as "5", "6" (stored as numbers).
             if key == "quiet_hours_weekend_days":
@@ -179,6 +174,7 @@ async def test_options_flow_form_defaults_equal_the_registry(hass: HomeAssistant
         "notify_due_soon_interval_hours",
         "quiet_hours_start",
         "notify_completed",
+        "notify_completed_people",
         "budget_alert_threshold",
         "operator_write_enabled",
         "home_type",

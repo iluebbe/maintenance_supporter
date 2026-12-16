@@ -269,6 +269,22 @@ def pop_stashed_config(hass: HomeAssistant, entity_id: str, *, consume: bool = T
     return None
 
 
+def adoption_runtime(hass: HomeAssistant, entity_id: str) -> dict[str, dict[str, Any]] | None:
+    """What an adopted sensor's rule starts from when its problem is on
+    already: the state before it, on record. The rule counts a change to
+    "on"; set up on a sensor that reads on, it saw none, and the task read OK
+    until the problem came back, while the dialog had listed the sensor as
+    active and promised a task that triggers while the problem is on. With
+    "off" on record the rule's first look counts the change (its hold
+    window, when one is set, starts then). None for a sensor that reads
+    anything else: nothing to count.
+    """
+    state = hass.states.get(entity_id)
+    if state is None or state.state != "on":
+        return None
+    return {entity_id: {"last_state": "off"}}
+
+
 def build_problem_task(entity_id: str, name: str, *, for_minutes: int = 0) -> dict[str, Any]:
     """The task payload for an adopted problem sensor: manual schedule (no
     calendar), triggered while the problem is on, auto-completed on recovery.

@@ -1,11 +1,8 @@
-/** The beta task editor with Home Assistant's own pickers, for real (no
- * value-changed shortcuts): every picker in a row's sidebar is opened by a
- * click, searched by typing, its option tapped — then the task is saved and
- * read back over WS. The sidebar is a scroll box: a picker list it clipped
- * would make that setting unreachable, a regression against the classic form.
- * Every check runs in the beta AND in the classic dialog (MODES), so a picker
- * that fails in both is Home Assistant's, one that fails in the beta only is
- * ours.
+/** The task editor (the rule rows) with Home Assistant's own pickers, for
+ * real (no value-changed shortcuts): every picker in a row's sidebar is opened
+ * by a click, searched by typing, its option tapped. Then the task is saved
+ * and read back over WS. The sidebar is a scroll box: a picker list it clipped
+ * would make that setting unreachable.
  *
  * Pickers: the trigger's entities, the environment sensor, "Done when" and
  * its state, the completion action and its target, the task and notification
@@ -15,7 +12,7 @@
  * Usage (restart playwright-server first, wedge prevention):
  *   HA_REST=http://127.0.0.1:8133 HA_BROWSER=http://ha-212:8123 HA_USER=demo HA_PASS=… \
  *     node e2e/live-beta-editor-pickers.mjs
- *   BROWSERS=chromium VIEWPORTS=desktop-1440 MODES=beta SHOTS_DIR=… KEEP=1
+ *   BROWSERS=chromium VIEWPORTS=desktop-1440 SHOTS_DIR=… KEEP=1
  */
 import { createRequire } from "module";
 import { hassTokensInit, loadToken, onboardOrLogin, watchdog, wsClient } from "./ws-client.mjs";
@@ -34,8 +31,7 @@ watchdog(Number(process.env.WATCHDOG_MS || 3_600_000), "beta editor picker check
 
 const VIEWPORTS = pickDevices(process.env.VIEWPORTS || "desktop-1440,phone-390");
 const BROWSERS = (process.env.BROWSERS || "chromium,webkit").split(",");
-const MODES = (process.env.MODES || "beta,classic").split(",");
-const ADVANCED = ["adaptive", "beta_editor", "checklists", "completion_actions", "environmental", "schedule_time", "seasonal"].map((k) => `advanced_${k}_visible`);
+const ADVANCED = ["adaptive", "checklists", "completion_actions", "environmental", "schedule_time", "seasonal"].map((k) => `advanced_${k}_visible`);
 
 const token = process.env.HA_USER
   ? await onboardOrLogin(REST, { user: process.env.HA_USER, pass: process.env.HA_PASS, cid: REST + "/" })
@@ -53,7 +49,8 @@ const NUM = first((s) => s.entity_id.startsWith("sensor.") && typeof s.attribute
 const ENV = first((s) => s.entity_id.startsWith("sensor.") && s.attributes.device_class === "temperature" && s.entity_id !== NUM) || NUM;
 const BIN = first((s) => s.entity_id.startsWith("binary_sensor.") && ["on", "off"].includes(s.state));
 const TODO = first((s) => s.entity_id.startsWith("todo.") && !s.entity_id.includes("maintenance"));
-const CAL = first((s) => s.entity_id.startsWith("calendar.") && !s.entity_id.includes("maintenance"));
+// Another integration's calendar where the instance has one, else any.
+const CAL = first((s) => s.entity_id.startsWith("calendar.") && !s.entity_id.includes("maintenance")) || first((s) => s.entity_id.startsWith("calendar."));
 const COUNTER = first((s) => s.entity_id.startsWith("counter."));
 const today = new Date();
 const TODAY = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
@@ -171,10 +168,8 @@ async function pickFrom(page, picker, query, optionRe) {
   return `no visible option ${optionRe}`;
 }
 
-async function runCombo(browserName, vp, mode) {
-  const combo = `${mode}/${browserName}/${vp.name}`;
-  const beta = mode === "beta";
-  await api.send({ type: `${D}/global/update`, settings: { advanced_beta_editor_visible: beta } });
+async function runCombo(browserName, vp) {
+  const combo = `${browserName}/${vp.name}`;
   const SENSOR = (await api.send({
     type: `${D}/task/create`, entry_id: OBJ, task_type: "cleaning", name: `Sensor picks ${combo}`,
     schedule_type: "sensor_based", interval_days: 60,
@@ -190,22 +185,22 @@ async function runCombo(browserName, vp, mode) {
     const page = await ctx.newPage();
     const panel = page.locator("maintenance-supporter-panel");
     const dlg = page.locator("maintenance-task-dialog");
+    // The task's ⋮ menu is Home Assistant's dropdown; Edit is its first item.
     const openEdit = async (taskId) => {
       await page.goto(`${HA}/maintenance-supporter?entry_id=${OBJ}&task_id=${taskId}`);
-      await panel.locator(".more-menu-wrapper ha-icon-button").first().waitFor({ timeout: 60_000 });
+      const more = panel.locator(".task-header-actions .more-menu-wrapper ha-icon-button").first();
+      await more.waitFor({ timeout: 60_000 });
       await sleep(2500);
-      await panel.locator(".more-menu-wrapper ha-icon-button").first().click();
+      await tap(more);
       await sleep(400);
-      await panel.locator(".popup-menu [role=menuitem]").first().click();
-      await dlg.locator(beta ? ".beta-content" : ".content").first().waitFor({ timeout: 20_000 });
+      await tap(panel.locator(".task-header-actions .more-menu-wrapper ha-dropdown ha-dropdown-item").first());
+      await dlg.locator(".beta-content").first().waitFor({ timeout: 20_000 });
       await sleep(1200);
     };
     const openRow = async (id) => {
-      if (beta) {
-        const main = dlg.locator(`.rule-row[data-row="${id}"] .rule-main`);
-        if ((await main.getAttribute("aria-expanded")) !== "true") await main.click();
-        await sleep(900);
-      }
+      const main = dlg.locator(`.rule-row[data-row="${id}"] .rule-main`);
+      if ((await main.getAttribute("aria-expanded")) !== "true") await main.click();
+      await sleep(900);
       // ha-form pickers by their schema field, for the locators below.
       await dlg.evaluate((d) => {
         for (const f of d.shadowRoot.querySelectorAll("ha-form")) {
@@ -214,8 +209,14 @@ async function runCombo(browserName, vp, mode) {
         }
       });
     };
-    // The open row's sidebar in the beta, the whole form in the classic dialog.
-    const side = (sel) => (beta ? dlg.locator(`.rules-sidebar.open ${sel}`) : dlg.locator(sel));
+    // The open row's sidebar.
+    const side = (sel) => dlg.locator(`.rules-sidebar.open ${sel}`);
+    /** A folded part (Home Assistant's ha-expansion-panel): opened by its
+     *  header, as a user does. */
+    const unfold = async (fold) => {
+      if (await fold.evaluate((d) => !!d.expanded)) return;
+      await tap(fold.locator("[slot=header]").first());
+    };
     const state = (key) => dlg.evaluate((d, k) => d[k], key);
     /** A picked value lands a moment later on a slow engine: poll. */
     const until = async (key, ok) => {
@@ -267,9 +268,8 @@ async function runCombo(browserName, vp, mode) {
       return p ?? (await until("_completeWhenState", (v) => v === "on"));
     });
     await check("completion action: the action", async () => {
-      // Folded away in both dialogs: open it as a user does.
-      const ca = side("details.ca-section").filter({ has: page.locator("ha-service-picker") });
-      if (!(await ca.evaluate((d) => d.open))) await ca.locator("summary").click();
+      // Folded away: open it as a user does.
+      await unfold(side(".ca-section").filter({ has: page.locator("ha-service-picker") }));
       await sleep(500);
       const p = await pickFrom(page, side("ha-service-picker ha-generic-picker, ha-service-picker ha-combo-box").first(), "counter reset", /Reset/);
       return p ?? (await until("_actionService", (v) => v === "counter.reset"));
@@ -281,8 +281,7 @@ async function runCombo(browserName, vp, mode) {
     });
     await openRow("task");
     await check("task: icon", async () => {
-      const details = side(".details-section");
-      if (!(await details.evaluate((d) => d.open))) await details.locator("summary").click();
+      await unfold(side(".details-section"));
       await sleep(400);
       // The list sorts by name, so an exact "mdi:wrench" sits far down a
       // virtualised list; any icon the search shows proves the picker.
@@ -294,7 +293,12 @@ async function runCombo(browserName, vp, mode) {
       const p = await pickFrom(page, side("ha-icon-picker.notify-icon-picker ha-generic-picker, ha-icon-picker.notify-icon-picker ha-combo-box").first(), "bell ring", /^\s*mdi:bell-ring\s*$|^\s*bell-ring\s*$/i);
       return p ?? (await until("_notifyIcon", (v) => v === "mdi:bell-ring"));
     });
-    await check("notifications: to-do list", async () => {
+    await check("to-do: list", async () => {
+      // The lists have a row of their own (2.125.0). Where default lists are
+      // set, the row asks first and shows the picker for "other lists".
+      await openRow("todo");
+      const own = side('.mirror-todo-option input[value="own"]');
+      if (await own.count()) { await own.check(); await sleep(500); await openRow("todo"); }
       const p = await pickFrom(page, side('ha-form[data-field="mirror_todo_entities"] ha-generic-picker').last(), name(TODO), new RegExp(name(TODO)));
       return p ?? (await until("_mirrorTodoEntities", (v) => (v || []).includes(TODO)));
     });
@@ -342,15 +346,27 @@ async function runCombo(browserName, vp, mode) {
     await openEdit(TIMED);
     await openRow("schedule");
     await check("schedule: calendar", async () => {
-      await side('select[aria-label="Schedule type"]').selectOption("calendar");
+      // The schedule type: Home Assistant's ha-select (through ms-ha-select,
+      // which keeps the options as its own <option> children), opened and
+      // the calendar option tapped.
+      const type = side("ms-ha-select").filter({ has: page.locator('option[value="calendar"]') }).first();
+      const label = await type.evaluate((el) => (el.querySelector('option[value="calendar"]').textContent || "").replace(/\s+/g, " ").trim());
+      if (!(await tap(type.locator("ha-select").first()))) return "the schedule type takes no tap";
+      await sleep(500);
+      const option = page.locator("ha-dropdown-item, ha-list-item, mwc-list-item, ha-md-select-option, wa-option, [role=option], ha-select-item")
+        .filter({ hasText: label }).filter({ visible: true }).first();
+      if (!(await option.count())) return `no option "${label}" in the schedule type`;
+      if (!(await tap(option))) return `the option "${label}" takes no tap`;
       await sleep(900);
+      const picked = await until("_scheduleType", (v) => v === "calendar");
+      if (picked) return `schedule type: ${picked}`;
       await openRow("schedule");
       const p = await pickFrom(page, side('ha-form[data-field="calendar_entity"] ha-generic-picker').first(), name(CAL), new RegExp(name(CAL)));
       return p ?? (await until("_calendarEntity", (v) => v === CAL));
     });
     await check("schedule: time of day", async () => {
-      const toggle = side(".schedule-time-toggle input");
-      if (!(await toggle.isChecked())) await tap(toggle);
+      const toggle = side(".schedule-time-toggle ha-checkbox");
+      if (!(await toggle.evaluate((b) => !!b.checked))) await tap(toggle);
       await sleep(700);
       const inputs = side(".schedule-section ms-date-field[kind=time] input");
       if ((await inputs.count()) < 2) return `time field has ${await inputs.count()} inputs`;
@@ -379,10 +395,8 @@ async function runCombo(browserName, vp, mode) {
   }
 }
 
-for (const mode of MODES) {
-  for (const browserName of BROWSERS) {
-    for (const vp of VIEWPORTS) await runCombo(browserName, vp, mode);
-  }
+for (const browserName of BROWSERS) {
+  for (const vp of VIEWPORTS) await runCombo(browserName, vp);
 }
 
 await api.send({ type: `${D}/global/update`, settings: Object.fromEntries(ADVANCED.map((k) => [k, !!before[k.replace(/^advanced_/, "").replace(/_visible$/, "")]])) });

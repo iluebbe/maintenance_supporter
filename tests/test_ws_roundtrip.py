@@ -724,9 +724,8 @@ _SETTING_SAMPLES: dict[str, Any] = {
     "panel_enabled": True,
     # Already trimmed + under the 50-char cap, so it round-trips unchanged.
     "panel_title": "Upkeep",
-    # #145: enum-validated style + the one-time notice flag.
-    "row_action_style": "icons",
-    "row_action_notice_pending": True,
+    # #145: enum-validated style.
+    "row_action_style": "buttons",
     "operator_write_enabled": True,
     "advanced_adaptive_visible": True,
     "advanced_seasonal_visible": True,
@@ -737,7 +736,6 @@ _SETTING_SAMPLES: dict[str, Any] = {
     "advanced_schedule_time_visible": True,
     "advanced_completion_actions_visible": True,
     "advanced_places_visible": True,
-    "advanced_beta_editor_visible": True,
     "notify_due_soon_enabled": False,
     "notify_due_soon_interval_hours": 36,
     "notify_overdue_enabled": False,
@@ -755,6 +753,7 @@ _SETTING_SAMPLES: dict[str, Any] = {
     "max_notifications_per_day": 12,
     "notification_bundling_enabled": True,
     "notification_bundle_threshold": 4,
+    "notification_walk_enabled": True,
     "notification_title_style": "object_name",
     # D#248: already trimmed, so the sanitiser keeps it as is.
     "notification_title_prefix": "Rental",
@@ -762,6 +761,8 @@ _SETTING_SAMPLES: dict[str, Any] = {
     "notification_language": "de",
     # #173 follow-up: completion notifications (off | automatic | all).
     "notify_completed": "automatic",
+    # D#298: who else hears of a completion (household | others | everyone).
+    "notify_completed_people": "others",
     "action_complete_enabled": True,
     "action_skip_enabled": True,
     "action_snooze_enabled": True,
@@ -844,7 +845,6 @@ async def test_every_allowlisted_setting_round_trips(hass: HomeAssistant, global
         "panel_enabled": settings["general"]["panel_enabled"],
         "panel_title": settings["general"]["panel_title"],
         "row_action_style": settings["general"]["row_action_style"],
-        "row_action_notice_pending": settings["general"]["row_action_notice_pending"],
         "operator_write_enabled": settings["operator_write_enabled"],
         **{
             f"advanced_{k}_visible": v
@@ -854,7 +854,6 @@ async def test_every_allowlisted_setting_round_trips(hass: HomeAssistant, global
         "advanced_schedule_time_visible": settings["features"]["schedule_time"],
         "advanced_completion_actions_visible": settings["features"]["completion_actions"],
         "advanced_places_visible": settings["features"]["places"],
-        "advanced_beta_editor_visible": settings["features"]["beta_editor"],
         "notify_due_soon_enabled": settings["notifications"]["due_soon_enabled"],
         "notify_due_soon_interval_hours": settings["notifications"]["due_soon_interval_hours"],
         "notify_overdue_enabled": settings["notifications"]["overdue_enabled"],
@@ -871,10 +870,12 @@ async def test_every_allowlisted_setting_round_trips(hass: HomeAssistant, global
         "max_notifications_per_day": settings["notifications"]["max_per_day"],
         "notification_bundling_enabled": settings["notifications"]["bundling_enabled"],
         "notification_bundle_threshold": settings["notifications"]["bundle_threshold"],
+        "notification_walk_enabled": settings["notifications"]["walk_enabled"],
         "notification_title_style": settings["notifications"]["title_style"],
         "notification_title_prefix": settings["notifications"]["title_prefix"],
         "notification_language": settings["notifications"]["language"],
         "notify_completed": settings["notifications"]["completed"],
+        "notify_completed_people": settings["notifications"]["completed_people"],
         "reminder_lead_days": settings["notifications"]["reminder_lead_days"],
         "notify_scope_view_id": settings["notifications"]["scope_view_id"],
         "notify_event_only": settings["notifications"]["event_only"],

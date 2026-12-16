@@ -1,0 +1,19 @@
+{
+  "type": "प्रकार",
+  "interval": "अंतराल",
+  "interval_days": "{days} दिन",
+  "cal_last": "अंतिम",
+  "cal_day": "दिन",
+  "last_performed": "अंतिम बार किया गया",
+  "due": "देय",
+  "never": "कभी नहीं",
+  "manually_triggered": "मैन्युअल रूप से शुरू किया गया रखरखाव कार्य",
+  "sensor_triggered": "{name} के लिए सेंसर ट्रिगर",
+  "cleaning": "सफाई",
+  "inspection": "निरीक्षण",
+  "replacement": "बदलना",
+  "calibration": "अंशांकन",
+  "service": "सर्विस",
+  "reading": "रीडिंग",
+  "custom": "कस्टम"
+}

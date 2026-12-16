@@ -38,7 +38,6 @@ import {
 } from "./helpers/calendar-bucket";
 import { haToday } from "./helpers/ha-time";
 import { calendarStyles } from "./calendar-styles";
-import { onBetaUiChange } from "./helpers/beta-ui";
 import { menuIsHa, renderHaMenu } from "./helpers/menu";
 import { syncLocaleFromHass, sharedStyles, currencySymbolOf, t, ensureLocale, isLocaleLoaded, setProfilePrefs, formatDueDays, formatInterval, formatWeekday, formatMonth, langOf, formatCost, syncCurrencyDecimals} from "./styles";
 import { registerCustomCard } from "./helpers/register-card";
@@ -184,26 +183,14 @@ export class MaintenanceCalendarCard extends LitElement {
     void this._loadPastHistories();
   };
 
-  /** The look decides how the filters are drawn (`menuIsHa`), and it is
-   *  known only once somebody on the page has read the settings: the card
-   *  left that to a task card or the panel, so on a view of its own the
-   *  filters stayed browser selects in the new look, and next to a task
-   *  card they changed a moment after they were drawn without this card
-   *  drawing again. It reads the settings with its first load and draws
-   *  again when the look changes (bug review 2026-12-05, F10-5). */
-  private _offBetaUi: (() => void) | null = null;
-
   connectedCallback(): void {
     super.connectedCallback();
     window.addEventListener("history-entry-saved", this._onHistorySaved);
-    this._offBetaUi = onBetaUiChange(() => this.requestUpdate());
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
     window.removeEventListener("history-entry-saved", this._onHistorySaved);
-    this._offBetaUi?.();
-    this._offBetaUi = null;
     this._follow.stop();
   }
 
@@ -264,8 +251,6 @@ export class MaintenanceCalendarCard extends LitElement {
   }
 
   private async _loadData(): Promise<void> {
-    // F10-5: the page's one settings read (cached), for the look.
-    void fetchSettingsOnce(this.hass);
     try {
       const [objResult, statsResult] = await Promise.all([
         // What the page has: the subscription's list, or the strategy's
@@ -589,7 +574,7 @@ export class MaintenanceCalendarCard extends LitElement {
 
   /** The two filters: a chip with Home Assistant's menu, as the task list
    *  has for Group by and Sort by; the browser's own select where HA's
-   *  dropdown is not there (the classic look, an older core). */
+   *  dropdown is not there (an older core). */
   private _renderUserFilter(L: string) {
     const choices = [{ value: "", label: t("all_users", L) }, { value: "current_user", label: t("my_tasks", L) }];
     const person = this._configuredPerson;

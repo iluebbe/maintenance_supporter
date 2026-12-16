@@ -115,7 +115,7 @@
           "schedule_type": "Planleggingstype",
           "custom_icon": "Oppgaveikon",
           "go_back": "Gå tilbake",
-          "reading_unit": "Avlesningsenhet (for avlesningsoppgaver, f.eks. kWh)"
+          "reading_unit": "Avlesningsenhet (f.eks. kWh, km)"
         },
         "data_description": {
           "name": "Et beskrivende navn for denne oppgaven (f.eks. «Filterrengjøring», «Oljeskift»).",
@@ -371,6 +371,27 @@
           "go_back": "Gå tilbake til valg av utløsertype uten å lagre."
         }
       },
+      "trigger_template": {
+        "title": "Malregel",
+        "description": "Oppgaven er forfalt så lenge denne malen er sann. Malen må gi sann eller usann, for eksempel:\n\n`{example}`\n\nEn malregel følger ingen egen entitet.",
+        "data": {
+          "value_template": "Mal",
+          "interval_days": "Sikkerhetsintervall",
+          "interval_unit": "Intervallenhet",
+          "trigger_combinator": "Kombiner utløser og intervall",
+          "warning_days": "Varseldager før forfall",
+          "go_back": "Gå tilbake",
+          "auto_complete_on_recovery": "Fullfør automatisk når sensoren normaliseres"
+        },
+        "data_description": {
+          "value_template": "En tekst som on, et tall eller en feil er ikke et svar: oppgaven blir da som den er. Usann teller ikke så lenge en entitet som malen leser, er utilgjengelig.",
+          "interval_days": "Valgfritt tidsbasert sikkerhetsintervall i tillegg til sensorutløseren.",
+          "interval_unit": "Enhet for intervallet: dager, uker, måneder eller år. Måneder og år følger kalenderen.",
+          "trigger_combinator": "Først oppfylt (standard): utløseren eller utløpt intervall gjør oppgaven forfalt. Begge kreves: oppgaven forfaller først når utløseren har utløst og intervallet er utløpt.",
+          "warning_days": "Antall dager før forfallsdato for å vise et varsel.",
+          "go_back": "Gå tilbake til valg av utløsertype uten å lagre."
+        }
+      },
       "compound_logic": {
         "title": "Sammensatt utløser",
         "description": "Velg hvordan flere betingelser skal kombineres.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Denne NFC-taggen er allerede koblet til en annen oppgave.",
       "invalid_shopping_list_entity": "Handlelisten må være en gjøremålsentitet (todo.…).",
       "invalid_schedule": "Tidsplanen er ufullstendig — velg minst én ukedag (eller en kalender for en kalenderstyrt oppgave).",
-      "invalid_delta_target": "Ved telling av akkumulert bruk (deltamodus) må målverdien være større enn 0."
+      "invalid_delta_target": "Ved telling av akkumulert bruk (deltamodus) må målverdien være større enn 0.",
+      "template_missing": "Skriv inn en mal. En fast tekst endrer seg aldri og kan derfor ikke være en regel.",
+      "template_too_long": "Malen er for lang (høyst {max} tegn).",
+      "template_invalid": "Malen virker ikke: {reason}",
+      "template_not_boolean": "Malen gir {result}, ikke sann eller usann."
     },
     "abort": {
       "already_configured": "Dette vedlikeholdsobjektet er allerede konfigurert.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Sjekklister",
           "advanced_schedule_time_visible": "Planlegging på klokkeslett",
           "advanced_completion_actions_visible": "Fullføringshandlinger",
-          "advanced_places_visible": "Steder",
-          "advanced_beta_editor_visible": "Nytt utseende og oppgaveredigerer"
+          "advanced_places_visible": "Steder"
         },
         "data_description": {
           "advanced_adaptive_visible": "Vis EWA, Weibull-analyse og intervallforslag for oppgaver.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Vis sjekklister for oppgaver for trinnvis fullføring.",
           "advanced_schedule_time_visible": "Tillat at oppgaver blir forfalt på et bestemt klokkeslett i stedet for ved midnatt.",
           "advanced_completion_actions_visible": "HA-handling per oppgave ved fullføring + hurtigfullføring med QR og forhåndsinnstilte verdier.",
-          "advanced_places_visible": "Objekter som vedlikeholdes et annet sted (en Home Assistant-sone): påminnelser bare når noen er der, og en melding ved ankomst.",
-          "advanced_beta_editor_visible": "Home Assistants egne kontroller i hele panelet, oppgaver som regler som i automasjonsredigereren og et spor for hver oppgave. På som standard; slå av for det klassiske utseendet."
+          "advanced_places_visible": "Objekter som vedlikeholdes et annet sted (en Home Assistant-sone): påminnelser bare når noen er der, og en melding ved ankomst."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Maks antall varsler per dag",
           "notification_bundling_enabled": "Samle varsler",
           "notification_bundle_threshold": "Terskel for samling",
+          "notification_walk_enabled": "Send neste oppgave etter en knapp",
           "notification_title_style": "Tittelstil for varsel",
           "notification_title_prefix": "Prefiks for varseltittel",
           "notification_language": "Språk for varsler",
           "notify_completed": "Varsler om fullføring",
+          "notify_completed_people": "Beskjed om fullføring til oppgavens personer",
           "notify_event_only": "Utløs bare hendelsen, send ingenting selv",
           "notify_extra_data": "Ekstra varslingsdata (mal)",
           "reminder_lead_days": "Ekstra påminnelser (dager før forfall)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Maksimalt antall varsler per dag. Sett til 0 for ubegrenset.",
           "notification_bundling_enabled": "Send ett enkelt oppsummeringsvarsel når flere oppgaver trenger oppmerksomhet.",
           "notification_bundle_threshold": "Minste antall oppgaver for å utløse et samlet varsel.",
+          "notification_walk_enabled": "Etter Fullfør, Hopp over eller Slumre på en påminnelse sendes påminnelsen for den neste mest presserende oppgaven med en gang i stedet for etter sitt eget intervall. Slik kan listen gås gjennom fra telefonen. Stilletimer, feriemodus og dagsgrensen gjelder fortsatt.",
           "notification_title_style": "Det som vises som varselets TITTEL. Standard beholder teksten per status (f.eks. «Vedlikehold forfalt!»). Objektnavn / Oppgavenavn hjelper når telefonvarsler stables.",
           "notification_title_prefix": "Settes foran tittelen på hvert varsel, uansett stil, f.eks. navnet på boligen når telefonen får påminnelser fra mer enn én Home Assistant. Tomt = ingen prefiks.",
           "notification_language": "Språket i varslenes titler, tekster og knapper. Home Assistants språk = som før. Panelet beholder hver persons eget språk.",
           "notify_completed": "En beskjed til husstanden når en oppgave er fullført, med årsaken (panel, QR-/NFC-skanning, gjøremålsliste, stemme, sensorgjenoppretting …). «Bare automatiske» melder bare fullføringer ingen gjorde på stedet: sensorgjenoppretting, avkrysning i handlelisten, et tjenestekall fra en automasjon.",
+          "notify_completed_people": "For en oppgave med personer (en rotasjon, «Delt med» eller en ansvarlig person): de får beskjeden om fullføring også på sine egne telefoner. Med «øvrige personer» hoppes den over som fullførte oppgaven. Med «alle» får den som fullførte oppgaven alltid beskjed, også når det ikke er vedkommendes egen oppgave. Stilletimer, oppgavens demping og dagsgrensen gjelder som for husstandens beskjed, og en fullføring teller én gang. Ingen virkning så lenge varsler om fullføring er av.",
           "notify_event_only": "Hvert varsel utløser hendelsen maintenance_supporter_notification. Med dette på står automasjonen din for hele leveringen — gjentakelsesintervaller, stille timer og dagsgrensen avgjør fortsatt når hendelsen kommer.",
           "notify_extra_data": "JSON eller YAML med Jinja, flettes inn i data i hvert notify-kall (dine nøkler vinner). Variabler: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Kommaseparerte varsler, f.eks. 14, 3, 0 — en ekstra påminnelse sendes på hver matchende dag. Tomt = av.",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC-tagg-ID",
           "go_back": "Gå tilbake",
           "interval_anchor": "Intervallanker",
-          "reading_unit": "Avlesningsenhet (for avlesningsoppgaver, f.eks. kWh)",
+          "reading_unit": "Avlesningsenhet (f.eks. kWh, km)",
           "readings_text": "Avlesninger (én per linje: Navn | Enhet)",
           "season_months": "Sesongvindu (maneder)",
           "ends_count": "Slutter etter (antall ganger)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Planleggingstype",
           "custom_icon": "Oppgaveikon",
           "go_back": "Gå tilbake",
-          "reading_unit": "Avlesningsenhet (for avlesningsoppgaver, f.eks. kWh)"
+          "reading_unit": "Avlesningsenhet (f.eks. kWh, km)"
         },
         "data_description": {
           "name": "Et beskrivende navn for denne oppgaven (f.eks. «Filterrengjøring», «Oljeskift»).",
@@ -1317,6 +1344,26 @@
           "warning_days": "Antall dager før forfallsdato for å vise et varsel."
         }
       },
+      "opt_trigger_template": {
+        "title": "Malregel",
+        "description": "Oppgaven er forfalt så lenge denne malen er sann. Malen må gi sann eller usann, for eksempel:\n\n`{example}`\n\nEn malregel følger ingen egen entitet.",
+        "data": {
+          "value_template": "Mal",
+          "interval_days": "Sikkerhetsintervall",
+          "interval_unit": "Intervallenhet",
+          "trigger_combinator": "Kombiner utløser og intervall",
+          "warning_days": "Varseldager før forfall",
+          "go_back": "Gå tilbake",
+          "auto_complete_on_recovery": "Fullfør automatisk når sensoren normaliseres"
+        },
+        "data_description": {
+          "value_template": "En tekst som on, et tall eller en feil er ikke et svar: oppgaven blir da som den er. Usann teller ikke så lenge en entitet som malen leser, er utilgjengelig.",
+          "interval_days": "Valgfritt tidsbasert sikkerhetsintervall i tillegg til sensorutløseren.",
+          "interval_unit": "Enhet for intervallet: dager, uker, måneder eller år. Måneder og år følger kalenderen.",
+          "trigger_combinator": "Først oppfylt (standard): utløseren eller utløpt intervall gjør oppgaven forfalt. Begge kreves: oppgaven forfaller først når utløseren har utløst og intervallet er utløpt.",
+          "warning_days": "Antall dager før forfallsdato for å vise et varsel."
+        }
+      },
       "object_settings": {
         "title": "Objektinnstillinger",
         "description": "Rediger objektdetaljer.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "Søkelenken må være en http(s)-URL som inneholder {q}.",
       "invalid_schedule": "Tidsplanen er ufullstendig — velg minst én ukedag (eller en kalender for en kalenderstyrt oppgave).",
       "invalid_delta_target": "Ved telling av akkumulert bruk (deltamodus) må målverdien være større enn 0.",
-      "invalid_reminder_lead_days": "Skriv inn hele dager mellom 0 og 365, adskilt med komma (f.eks. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Skriv inn hele dager mellom 0 og 365, adskilt med komma (f.eks. 14, 3, 0).",
+      "template_missing": "Skriv inn en mal. En fast tekst endrer seg aldri og kan derfor ikke være en regel.",
+      "template_too_long": "Malen er for lang (høyst {max} tegn).",
+      "template_invalid": "Malen virker ikke: {reason}",
+      "template_not_boolean": "Malen gir {result}, ikke sann eller usann."
     },
     "abort": {
       "entity_unavailable": "Den valgte entiteten er ikke tilgjengelig akkurat nå. Prøv igjen når den rapporterer en tilstand.",
@@ -1795,6 +1846,7 @@
         "runtime": "Driftstid",
         "due_date": "Forfallsdato (rapportert av en sensor)",
         "idle": "Inaktivitet (ingenting skjedd på dager)",
+        "template": "Mal (sann eller usann)",
         "compound": "Sammensatt (flere betingelser)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Alle fullføringer"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Bare husstandstjenesten",
+        "others": "Også oppgavens øvrige personer",
+        "everyone": "Også alle oppgavens personer, og alltid den som fullførte den"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Standard (tittel per status)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Knapper (bare ikoner på mobil)",
-        "buttons": "Knapper med tekst",
-        "icons": "Ikoner (klassisk)"
+        "buttons": "Knapper med tekst"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Hvor mange som er borte for godt. Én hvis utelatt."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Slumre påminnelser",
+      "description": "Demp påminnelsene for en oppgave i slumrevarigheten fra innstillingene. Forfallsdatoen og statusen forblir som de er.",
+      "fields": {
+        "entity_id": {
+          "name": "Oppgave",
+          "description": "Sensoren for én eller flere vedlikeholdsoppgaver."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Utsett oppgave",
+      "description": "Flytt den gjeldende forfallsdatoen for en oppgave til en senere dag. Oppgavens rytme forblir som den er, og neste fullføring avslutter utsettelsen.",
+      "fields": {
+        "entity_id": {
+          "name": "Oppgave",
+          "description": "Sensoren for én eller flere vedlikeholdsoppgaver."
+        },
+        "until": {
+          "name": "Ny forfallsdato",
+          "description": "Dagen oppgaven forfaller i stedet. Ikke i fortiden og høyst ti år frem."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Sett oppgave på pause",
+      "description": "Frys planen for en oppgave, for noe som er ute av bruk en stund: den forfaller ikke, sensorene overvåkes ikke, og ingenting varsles før den gjenopptas.",
+      "fields": {
+        "entity_id": {
+          "name": "Oppgave",
+          "description": "Sensoren for én eller flere vedlikeholdsoppgaver."
+        },
+        "until": {
+          "name": "Gjenoppta den",
+          "description": "Dagen pausen slutter av seg selv. Uten den forblir oppgaven på pause til den gjenopptas."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Gjenoppta oppgave",
+      "description": "Avslutt pausen for en oppgave. En gjentakende oppgave starter en ny syklus fra i dag.",
+      "fields": {
+        "entity_id": {
+          "name": "Oppgave",
+          "description": "Sensoren for én eller flere vedlikeholdsoppgaver."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Sett objekt på pause",
+      "description": "Frys planene for et objekt og alle oppgavene, for eksempel over vinteren: ingenting forfaller, og ingenting varsles før det gjenopptas.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vedlikeholdsobjektet."
+        },
+        "until": {
+          "name": "Gjenoppta den",
+          "description": "Dagen pausen slutter av seg selv. Uten den forblir objektet på pause til det gjenopptas."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Gjenoppta objekt",
+      "description": "Avslutt pausen for et objekt. De gjentakende oppgavene starter en ny syklus fra i dag.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vedlikeholdsobjektet."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Angi feriemodus",
+      "description": "Slå feriemodus på eller av, og angi datoene. Varsler er satt på pause i perioden pluss bufferen. Bare de angitte feltene endres.",
+      "fields": {
+        "enabled": {
+          "name": "Feriemodus",
+          "description": "Om feriemodus er slått på."
+        },
+        "start": {
+          "name": "Start",
+          "description": "Den første feriedagen."
+        },
+        "end": {
+          "name": "Slutt",
+          "description": "Den siste feriedagen. Ikke før starten."
+        },
+        "buffer_days": {
+          "name": "Buffer (dager)",
+          "description": "Hvor mange dager etter hjemkomsten varsler forblir på pause."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Oppdater objekt",
+      "description": "Endre opplysningene for et vedlikeholdsobjekt. Bare de angitte feltene endres.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vedlikeholdsobjektet."
+        },
+        "name": {
+          "name": "Navn",
+          "description": "Navn på objektet/enheten."
+        },
+        "area_id": {
+          "name": "Område",
+          "description": "Område enheten skal tildeles."
+        },
+        "manufacturer": {
+          "name": "Produsent",
+          "description": "Produsenten av objektet."
+        },
+        "model": {
+          "name": "Modell",
+          "description": "Modellnavnet eller -nummeret."
+        },
+        "serial_number": {
+          "name": "Serienummer",
+          "description": "Serienummeret til objektet."
+        },
+        "installation_date": {
+          "name": "Installasjonsdato",
+          "description": "Når dette objektet ble installert eller kjøpt."
+        },
+        "warranty_expiry": {
+          "name": "Garantiens utløp",
+          "description": "Garantiutløpsdato (brukes til aktivasporing og påminnelser)."
+        },
+        "documentation_url": {
+          "name": "Dokumentasjons-URL",
+          "description": "Lenke til en manual eller leverandørside; en app-lenke som obsidian:// fungerer også."
+        },
+        "notes": {
+          "name": "Notater",
+          "description": "Fritekstnotater om objektet – delenumre, prosedyrer, påminnelser om innstillinger osv."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Slett objekt",
+      "description": "Slett et vedlikeholdsobjekt med alle oppgaver, reservedeler, dokumenter og historikk. Dette kan ikke angres. Vurder heller å arkivere det i panelet.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vedlikeholdsobjektet."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Reservedel bestilt",
+      "description": "En reservedel ble bestilt og kommer senere: bestillingen noteres på delen, og kjøpspåminnelsen venter på leveringen. Når kjøpet føres, eller påminnelsen fullføres, lukkes bestillingen.",
+      "fields": {
+        "entity_id": {
+          "name": "Reservedel",
+          "description": "Lagersensoren for én eller flere reservedeler."
+        },
+        "quantity": {
+          "name": "Antall",
+          "description": "Hvor mange som ble bestilt: pakker hvis delen har en pakkestørrelse, ellers enheter. Delens påfyllingsmengde hvis det utelates."
+        },
+        "expected_date": {
+          "name": "Ventes den",
+          "description": "Dagen leveringen ventes. Kjøpspåminnelsen venter til da."
+        },
+        "note": {
+          "name": "Notat",
+          "description": "Et notat til bestillingen, for eksempel butikken eller ordrenummeret."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Avbryt bestilling av reservedel",
+      "description": "Bestillingen ble ikke noe av: delen er ikke lenger i bestilling, og kjøpspåminnelsen forfaller igjen hvis lageret er lavt.",
+      "fields": {
+        "entity_id": {
+          "name": "Reservedel",
+          "description": "Lagersensoren for én eller flere reservedeler."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "List opp objekter",
+      "description": "Returnerer vedlikeholdsobjektene (id, navn, område, om de er satt på pause eller arkivert, og hvor mange av oppgavene som forfaller snart, er forfalt eller utløst) for automatiseringer og skript."
+    },
+    "list_parts": {
+      "name": "List opp reservedeler",
+      "description": "Returnerer reservedelene (lagersensor, navn, lager, om det er lavt, en åpen bestilling) for automatiseringer og skript.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Returner bare reservedelene for dette vedlikeholdsobjektet."
+        },
+        "low_only": {
+          "name": "Bare lave",
+          "description": "Returner bare deler der lageret er på eller under bestillingsgrensen."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} er en reservedel uten et telt lager."
+    },
+    "already_paused": {
+      "message": "Allerede satt på pause."
+    },
+    "not_paused": {
+      "message": "Ikke satt på pause."
+    },
+    "template_missing": {
+      "message": "Skriv inn en mal. En fast tekst endrer seg aldri og kan derfor ikke være en regel."
+    },
+    "template_too_long": {
+      "message": "Malen er for lang (høyst {max} tegn)."
+    },
+    "template_invalid": {
+      "message": "Malen virker ikke: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Malen gir {result}, ikke sann eller usann."
+    },
+    "template_admin_only": {
+      "message": "Bare en administrator kan legge til eller endre en malregel."
     }
   },
   "triggers": {

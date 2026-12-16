@@ -7,7 +7,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountDialog(): Promise<{ el: MaintenanceTaskDialog; sent: SentMessage[] }> {
   const { hass, sent } = createMockHass({
@@ -44,7 +44,7 @@ describe("task-dialog to-do mirror field (D#183)", () => {
     const { el, sent } = await mountDialog();
     await el.openCreate("e");
     (el as any)._name = "Filter";
-    await el.updateComplete;
+    await openTaskSection(el, "todo");
     const field = el.shadowRoot!.querySelector(".mirror-todo-field");
     expect(field, "mirror field rendered").to.exist;
     const form = field!.querySelector("ha-form") as any;
@@ -84,7 +84,7 @@ describe("task-dialog to-do mirror field (D#183)", () => {
     const { el } = await mountDialog();
     (el as any).hass = { ...(el as any).hass, entities: { "todo.maintenance": { platform: "maintenance_supporter" }, "todo.family": { platform: "local_todo" } } };
     await el.openCreate("e");
-    await el.updateComplete;
+    await openTaskSection(el, "todo");
     const form = el.shadowRoot!.querySelector(".mirror-todo-field ha-form") as any;
     expect(form.schema[0].selector.entity.exclude_entities).to.deep.equal(["todo.maintenance"]);
     form.dispatchEvent(new CustomEvent("value-changed", {
@@ -99,9 +99,9 @@ describe("task-dialog to-do mirror field (D#183)", () => {
     const { el } = await mountDialog();
     await el.openCreate("e");
     (el as any)._entityPickerFallback = true;
-    await el.updateComplete;
+    await openTaskSection(el, "todo");
     const field = el.shadowRoot!.querySelector(".mirror-todo-field")!;
-    expect(field.querySelector("ha-form")).to.not.exist;
+    expect(!!field.querySelector("ha-form"), "no picker form").to.equal(false);
     const tf = field.querySelector("ms-textfield") as any;
     expect(tf, "text fallback rendered").to.exist;
     tf.value = "todo.family, todo.kids";

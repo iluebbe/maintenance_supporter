@@ -95,19 +95,16 @@ await shoot("saved-view.png", async ({ d }) => {
   const panel = window.__panel;
   const view = (panel._savedViews || []).find((v) => v.name === "Anna's tasks");
   if (view) panel._applyView(view.id);
-  // The new look (2.116) shows views and filters in the pane beside the list.
-  if (window.__msBetaUi && !panel._filterPaneOpen) panel._toggleFilterPane();
+  // Views and filters show in the pane beside the list (since 2.116).
+  if (!panel._filterPaneOpen) panel._toggleFilterPane();
   await panel.updateComplete;
 }, { verify: ({ d }) => {
   eval(d);
   const panel = window.__panel;
   if (!panel._activeViewId) return false;
-  // New look: the view and its person ticked in the filter pane.
+  // The view and its person ticked in the filter pane.
   const on = [...panel.shadowRoot.querySelectorAll(".ms-filter-pane .ms-pane-option.on .ms-pane-option-label")].map((x) => x.textContent.trim());
-  if (on.length) return on.includes("Anna's tasks") && on.includes("Anna");
-  // Classic: the person select must name the view's person, not stay blank.
-  const sel = [...panel.shadowRoot.querySelectorAll("select")].find((s) => s.querySelector('option[value="current_user"]'));
-  return sel?.selectedOptions[0]?.textContent.trim() === "Anna";
+  return on.includes("Anna's tasks") && on.includes("Anna");
 } });
 
 await shoot("vacation-settings.png", async ({ d }) => {

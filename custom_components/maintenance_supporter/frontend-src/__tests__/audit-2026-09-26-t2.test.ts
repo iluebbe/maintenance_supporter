@@ -49,7 +49,7 @@ import { STATUS_ICONS } from "../status-constants.js";
 import { describeWsError } from "../ws-errors.js";
 import { formatDate, t } from "../styles.js";
 import { render } from "lit";
-import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass, type SentMessage } from "./_test-utils.js";
+import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, captureToasts, createMockHass, dialogTitle, type SentMessage } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task as panelTask } from "./_panel-utils.js";
 
 const tick = (ms = 20) => new Promise((r) => setTimeout(r, ms));
@@ -358,10 +358,11 @@ describe("audit 2026-09-26 tranche 2", () => {
     const { el } = await mountPanel([obj("e1", [panelTask()])], {
       "maintenance_supporter/object/from_template": () => { throw refusal; },
     });
-    const panel = el as unknown as { _createFromTemplate: (id: string) => Promise<void>; _toastMessage: string };
-    await panel._createFromTemplate("dishwasher");
-    expect(panel._toastMessage).to.equal(describeWsError(refusal, "en"));
-    expect(panel._toastMessage).to.not.equal(t("action_error", "en"));
+    const panel = el as unknown as { _gallery: { create: (id: string) => Promise<void> } };
+    const toasts = captureToasts(el);
+    await panel._gallery.create("dishwasher");
+    expect(toasts.map((x) => x.message)).to.deep.equal([describeWsError(refusal, "en")]);
+    expect(toasts[0].message).to.not.equal(t("action_error", "en"));
   });
 
   // ── FE-A8: one vacation buffer range, both editors say so ───────────────
@@ -375,11 +376,13 @@ describe("audit 2026-09-26 tranche 2", () => {
       await el.updateComplete;
       const input = el.shadowRoot!.querySelector<HTMLInputElement>(".vacation-section .vac-grid input[type=number]")!;
       expect(input.max).to.equal(String(VACATION_BUFFER_DAYS_RANGE[1]));
+      const toasts = captureToasts(el);
       input.value = "20";
       input.dispatchEvent(new Event("change"));
       await tick();
       expect(sent.some((m) => m.type === "maintenance_supporter/vacation/update")).to.equal(false);
-      expect((el as unknown as { _toast: string })._toast).to.contain(String(VACATION_BUFFER_DAYS_RANGE[1]));
+      expect(toasts.length, "one toast").to.equal(1);
+      expect(toasts[0].message).to.contain(String(VACATION_BUFFER_DAYS_RANGE[1]));
       expect(input.value, "snaps back").to.equal("3");
     });
 
@@ -492,7 +495,10 @@ describe("audit 2026-09-26 tranche 2", () => {
     expect(src["helpers/delete-task.ts"]).to.contain('t("delete_task_confirm"');
     expect(src["maintenance-panel.ts"]).to.contain("askDeleteTask(");
     expect(src["components/task-quick-actions-dialog.ts"]).to.contain("askDeleteTask(");
-    expect(src["maintenance-panel.ts"]).to.not.contain('t("delete_task_confirm"');
+    // The panel is its shell and the modules in panel/.
+    const panelModules = Object.keys(src).filter((p) => p.startsWith("panel/"));
+    expect(panelModules.length, "the panel's modules are read").to.be.greaterThan(0);
+    for (const p of ["maintenance-panel.ts", ...panelModules]) expect(src[p], p).to.not.contain('t("delete_task_confirm"');
     expect(src["components/task-quick-actions-dialog.ts"]).to.not.contain('t("delete_task_confirm"');
   });
 
@@ -562,7 +568,10 @@ describe("audit 2026-09-26 tranche 2", () => {
       history.replaceState(null, "", window.location.pathname);
     });
 
-    it("the Complete QR opens the dialog as a scan (via_tag_scan)", async () => {
+    it("the Complete QR opens the dialog as a scan (via_tag_scan)", async function () {
+      // The first dialog of this file loads its modules here: up to 8 s beside
+      // three hundred other files, more than a test has by default.
+      this.timeout(15_000);
       history.replaceState(null, "", `${window.location.pathname}?entry_id=e1&task_id=t1&action=complete`);
       const { el } = await mountPanel([obj("e1", [panelTask({ name: "Scan Me", require_tag_scan: true })])]);
       let dlg: MaintenanceCompleteDialog | null = null;
@@ -579,7 +588,7 @@ describe("audit 2026-09-26 tranche 2", () => {
       const { el } = await mountPanel([obj("e1", [panelTask({ name: "Skippable" })])]);
       const confirmDlg = () => sr(el).querySelector<MaintenanceConfirmDialog>("maintenance-confirm-dialog");
       await waitUntil(() => confirmDlg()?.shadowRoot?.querySelector("ha-dialog"), "skip prompt open", { timeout: 3000 });
-      expect(confirmDlg()!.shadowRoot!.querySelector(".dialog-title")!.textContent).to.contain(t("skip", "en"));
+      expect(dialogTitle(confirmDlg()!.shadowRoot)).to.contain(t("skip", "en"));
     });
   });
 

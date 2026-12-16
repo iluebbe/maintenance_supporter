@@ -22,7 +22,7 @@ INTERVAL_UNITS = ("days", "weeks", "months", "years")
 #: How far a pattern is searched for its next date. A fifth weekday in one
 #: month comes round every five or six years, a fifth Sunday in February
 #: every twenty-eight: five years ahead found neither (review 2026-12-06, M18).
-MONTHS_AHEAD = 480
+MONTHS_AHEAD = 480  # pragma: no mutate (forty years; the exact bound means nothing)
 
 
 def parse_hhmm(value: Any) -> time | None:
@@ -276,7 +276,7 @@ def next_weekday_in_set(ref: date, weekdays: tuple[int, ...], *, inclusive: bool
     if not weekdays:
         return None
     start = ref if inclusive else ref + timedelta(days=1)
-    for offset in range(7):
+    for offset in range(7):  # pragma: no mutate (an eighth day is never looked at)
         candidate = start + timedelta(days=offset)
         if candidate.weekday() in weekdays:
             return candidate

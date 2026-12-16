@@ -13,6 +13,7 @@ from .due_date import DueDateTrigger
 from .idle import IDLE_LAST_VALUE_KEY, IDLE_SINCE_KEY, IdleTrigger
 from .runtime import RuntimeTrigger
 from .state_change import StateChangeTrigger
+from .template import TemplateTrigger
 from .threshold import ThresholdTrigger
 
 if TYPE_CHECKING:
@@ -205,6 +206,8 @@ def create_trigger(
         return DueDateTrigger(hass, entity, trigger_config)
     if trigger_type == TriggerType.IDLE:
         return IdleTrigger(hass, entity, trigger_config)
+    if trigger_type == TriggerType.TEMPLATE:
+        return TemplateTrigger(hass, entity, trigger_config)
     if trigger_type == TriggerType.COMPOUND:
         return CompoundTrigger(hass, entity, trigger_config)
 
@@ -226,6 +229,9 @@ def create_triggers(
     trigger_type = trigger_config.get("type", TriggerType.THRESHOLD)
     if trigger_type == TriggerType.COMPOUND:
         return [CompoundTrigger(hass, entity, trigger_config)]
+    # A template rule watches no entity of its own: one trigger, always.
+    if trigger_type == TriggerType.TEMPLATE:
+        return [TemplateTrigger(hass, entity, trigger_config)]
 
     entity_ids = normalize_entity_ids(trigger_config)
     if not entity_ids:
@@ -264,6 +270,7 @@ __all__ = [
     "IdleTrigger",
     "RuntimeTrigger",
     "StateChangeTrigger",
+    "TemplateTrigger",
     "ThresholdTrigger",
     "create_trigger",
     "create_triggers",

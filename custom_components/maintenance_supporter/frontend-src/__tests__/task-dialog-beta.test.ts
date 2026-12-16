@@ -1,11 +1,11 @@
 /**
- * The beta task editor (2026-10, advanced_beta_editor_visible): the task
- * dialog as rule rows with a sidebar, the "Add rule" picker (by type and by
- * the object's device), removing a rule, the start screen of a new task
- * (scratch, a template's task, a copy) — on the dialog's own state and save.
+ * The task editor (2026-10; the only form of the task dialog since 2.127.0):
+ * rule rows with a sidebar, the "Add rule" picker (by type and by the
+ * object's device), removing a rule, the start screen of a new task
+ * (scratch, a template's task, a copy), on the dialog's own state and save.
  *
- * Pins above all that the beta saves exactly what the classic form saves:
- * an unchanged task sends the same message in both modes.
+ * That looking through the rows changes nothing about the save is pinned in
+ * task-dialog-beta-parity.test.ts.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -34,11 +34,11 @@ interface Priv {
   _patchCondition(i: number, patch: Record<string, unknown>): void;
 }
 
-async function mount(opts: CreateMockHassOptions & { beta?: boolean; entities?: Record<string, unknown> } = {}) {
+async function mount(opts: CreateMockHassOptions & { entities?: Record<string, unknown> } = {}) {
   const mock = createMockHass(opts);
   if (opts.entities) (mock.hass as unknown as { entities: unknown }).entities = opts.entities;
   const el = await fixture<MaintenanceTaskDialog>(
-    html`<maintenance-task-dialog .hass=${mock.hass} .betaEditor=${opts.beta ?? true}></maintenance-task-dialog>`,
+    html`<maintenance-task-dialog .hass=${mock.hass}></maintenance-task-dialog>`,
   );
   return { el, p: el as unknown as Priv, root: () => el.shadowRoot!, ...mock };
 }
@@ -62,18 +62,12 @@ const click = async (el: MaintenanceTaskDialog, target: Element | null | undefin
 const lastSave = (sent: Array<{ type: string }>) =>
   [...sent].reverse().find((m) => m.type === "maintenance_supporter/task/update" || m.type === "maintenance_supporter/task/create") as Record<string, unknown> | undefined;
 
-describe("beta task editor: rows and sidebar", () => {
-  it("the classic form while the beta is off", async () => {
-    const { root } = await edit({ schedule_type: "time_based", interval_days: 30 }, { beta: false });
-    expect(root().querySelector(".rules-layout")).to.equal(null);
-    expect(root().querySelector(".content > section.schedule-section")).to.exist;
-  });
-
+describe("task editor: rows and sidebar", () => {
   it("one row per question, the sidebar empty until a row is picked", async () => {
     const { el, root } = await edit({ schedule_type: "time_based", interval_days: 30 });
     expect(rowIds(root())).to.deep.equal(["task", "schedule", "completion", "people", "notifications", "todo"]);
     expect(rowText(root(), "schedule")).to.equal("Every 30 days");
-    expect(root().querySelector(".rules-sidebar.open")).to.equal(null);
+    expect(!!root().querySelector(".rules-sidebar.open")).to.equal(false);
     expect(root().querySelector(".sidebar-hint")).to.exist;
 
     await click(el, root().querySelector('.rule-row[data-row="schedule"] .rule-main'));
@@ -90,7 +84,7 @@ describe("beta task editor: rows and sidebar", () => {
     expect(rowText(root(), "schedule")).to.equal("Every 45 days");
 
     await click(el, root().querySelector('.rule-row[data-row="schedule"] .rule-main'));
-    expect(root().querySelector(".rules-sidebar.open"), "the row again closes it").to.equal(null);
+    expect(!!root().querySelector(".rules-sidebar.open"), "the row again closes it").to.equal(false);
   });
 
   it("each row opens its own section", async () => {
@@ -109,7 +103,7 @@ describe("beta task editor: rows and sidebar", () => {
   });
 });
 
-describe("beta task editor: adding and removing rules", () => {
+describe("task editor: adding and removing rules", () => {
   it("a sensor rule on a time-based task keeps the interval as its safety interval", async () => {
     const { el, p, root } = await edit({ schedule_type: "time_based", interval_days: 30 });
     await click(el, root().querySelector(".rule-add"));
@@ -119,7 +113,7 @@ describe("beta task editor: adding and removing rules", () => {
     expect(p._triggerType).to.equal("counter");
     expect(p._intervalDays).to.equal("30");
     expect(rowIds(root())).to.include("trigger");
-    expect(rowText(root(), "schedule")).to.equal("Or every 30 days, whichever comes first");
+    expect(rowText(root(), "schedule")).to.equal("At the latest every 30 days");
     expect(root().querySelector(".rules-sidebar.open .trigger-section"), "the new rule opens").to.exist;
   });
 
@@ -165,19 +159,6 @@ describe("beta task editor: adding and removing rules", () => {
     expect(lastSave(sent)!.trigger_config).to.deep.equal({ entity_id: "sensor.a", entity_ids: ["sensor.a"], type: "threshold", trigger_above: 3, trigger_for_minutes: 0 });
   });
 
-  it("the classic compound editor keeps its one condition (unchanged)", async () => {
-    const { el, p, root } = await edit({
-      schedule_type: "sensor_based",
-      trigger_config: { type: "compound", compound_logic: "OR", conditions: [
-        { type: "threshold", entity_id: "sensor.a", entity_ids: ["sensor.a"], trigger_above: 3 },
-        { type: "state_change", entity_id: "binary_sensor.b", entity_ids: ["binary_sensor.b"], trigger_to_state: "on" },
-      ] },
-    }, { beta: false });
-    await click(el, root().querySelectorAll(".compound-condition .icon-btn")[1]);
-    expect(p._triggerType).to.equal("compound");
-    expect(p._compoundConditions.length).to.equal(1);
-  });
-
   it("a safety interval on a sensor task", async () => {
     const { el, p, root } = await edit({ schedule_type: "sensor_based", trigger_config: { type: "threshold", entity_id: "sensor.x", entity_ids: ["sensor.x"], trigger_above: 5 } });
     expect(rowText(root(), "schedule")).to.equal("Only when the sensor rule says so");
@@ -209,7 +190,7 @@ describe("beta task editor: adding and removing rules", () => {
     expect(rowText(root(), "schedule")).to.equal("Every 60 days");
     await click(el, root().querySelector('.rule-row[data-row="schedule"] .rule-remove'));
     expect(p._scheduleType).to.equal("manual");
-    expect(root().querySelector('.rule-row[data-row="schedule"] .rule-remove'), "nothing left to remove").to.equal(null);
+    expect(!!root().querySelector('.rule-row[data-row="schedule"] .rule-remove'), "nothing left to remove").to.equal(false);
   });
 
   it("removing a sensor task's safety interval keeps the sensor rule", async () => {
@@ -232,7 +213,7 @@ describe("beta task editor: adding and removing rules", () => {
   });
 });
 
-describe("beta task editor: suggestions from the object's device", () => {
+describe("task editor: suggestions from the object's device", () => {
   const OBJ = { "maintenance_supporter/objects": () => ({ objects: [{ entry_id: "e1", object: { name: "Washer", ha_device_id: "d1", area_id: null }, tasks: [] }] }) };
   const STATES = {
     "sensor.washes": { state: "412", attributes: { friendly_name: "Total washes", state_class: "total_increasing" } },
@@ -291,42 +272,14 @@ describe("beta task editor: suggestions from the object's device", () => {
   });
 });
 
-describe("beta task editor: the same save as the classic form", () => {
-  const FIXTURES: Array<Record<string, unknown>> = [
-    { schedule_type: "time_based", interval_days: 30, interval_unit: "days", last_performed: "2026-09-27" },
-    { schedule_type: "time_based", interval_days: 2, interval_unit: "weeks", interval_anchor: "planned", notes: "n", labels: ["a"] },
-    { schedule_type: "one_time", due_date: "2026-12-01" },
-    { schedule_type: "manual", complete_when: { entity_id: "binary_sensor.door", to_state: "on", for_minutes: 2 }, allow_skip: false },
-    { schedule_type: "sensor_based", interval_days: 90, trigger_config: { type: "counter", entity_id: "sensor.w", entity_ids: ["sensor.w"], trigger_target_value: 25, trigger_delta_mode: true, trigger_combinator: "all" } },
-    { schedule_type: "sensor_based", trigger_config: { type: "compound", compound_logic: "OR", conditions: [
-      { type: "threshold", entity_id: "sensor.a", entity_ids: ["sensor.a"], trigger_above: 3 },
-      { type: "state_change", entity_id: "binary_sensor.b", entity_ids: ["binary_sensor.b"], trigger_to_state: "on" },
-    ] } },
-    { schedule_type: "weekdays", schedule: { kind: "weekdays", weekdays: [0, 3] } },
-    { schedule_type: "time_based", interval_days: 30, assignee_pool: ["u1", "u2"], rotation_strategy: "round_robin", notify_enabled: false, mirror_todo_entities: ["todo.house"] },
-  ];
-
-  for (const [i, fx] of FIXTURES.entries()) {
-    it(`fixture ${i + 1}: ${fx.schedule_type}`, async () => {
-      const payloads: Array<Record<string, unknown>> = [];
-      for (const beta of [false, true]) {
-        const { p, sent } = await edit(fx, { beta });
-        await p._save();
-        payloads.push(lastSave(sent)!);
-      }
-      expect(payloads[1]).to.deep.equal(payloads[0]);
-    });
-  }
-});
-
-describe("beta task editor: a new task", () => {
+describe("task editor: a new task", () => {
   it("starts on the start screen; scratch opens the rules with the name", async () => {
     const { el, p, root, sent } = await mount();
     await el.openCreate("e1");
     await el.updateComplete;
     const items = [...root().querySelectorAll(".chooser-item")].map((n) => [...n.classList].find((c) => c !== "chooser-item"));
     expect(items).to.deep.equal(["chooser-scratch", "chooser-sensor", "chooser-template", "chooser-copy"]);
-    expect(root().querySelector(".dialog-actions ha-button:not([appearance])"), "no Save on the start screen").to.equal(null);
+    expect(!!root().querySelector(".dialog-actions ha-button:not([appearance])"), "no Save on the start screen").to.equal(false);
 
     await click(el, root().querySelector(".chooser-scratch"));
     expect(root().querySelector(".rules-sidebar.open ms-textfield[label='Task name']"), "the name first").to.exist;
@@ -399,17 +352,9 @@ describe("beta task editor: a new task", () => {
     expect((msg.trigger_config as Record<string, unknown>).trigger_target_value).to.equal(25);
     expect(msg.complete_when).to.deep.equal({ entity_id: "binary_sensor.door", to_state: "on" });
   });
-
-  it("the classic dialog opens a new task without the start screen", async () => {
-    const { el, root } = await mount({ beta: false });
-    await el.openCreate("e1");
-    await el.updateComplete;
-    expect(root().querySelector(".chooser")).to.equal(null);
-    expect(root().querySelector(".content > section.schedule-section")).to.exist;
-  });
 });
 
-describe("beta task editor: update entities and the sidebar's height (2026-11-04)", () => {
+describe("task editor: update entities and the sidebar's height (2026-11-04)", () => {
   it("a new state rule on an update entity starts off → on, recorded as done when it ends", async () => {
     const { el, p, sent } = await edit({ schedule_type: "time_based", interval_days: 30 });
     p._setSensorRule("state_change", "update.wallbox_firmware");
@@ -442,7 +387,7 @@ describe("beta task editor: update entities and the sidebar's height (2026-11-04
   });
 });
 
-describe("beta task editor: phone width", () => {
+describe("task editor: phone width", () => {
   afterEach(async () => {
     await setViewport({ width: 1280, height: 900 });
   });
@@ -459,12 +404,6 @@ describe("beta task editor: phone width", () => {
     await setViewport({ width: 1280, height: 900 });
     await el.updateComplete;
     expect(getComputedStyle(root().querySelector(".rules-sidebar")!).position, "beside the rows it may stick").to.equal("sticky");
-  });
-
-  it("the classic dialog scrolls as a whole on a phone held sideways too", async () => {
-    await setViewport({ width: 844, height: 390 });
-    const { root } = await edit({ schedule_type: "time_based", interval_days: 30 }, { beta: false });
-    expect(getComputedStyle(root().querySelector(".content")!).maxHeight).to.equal("none");
   });
 
   it("a long add picker in a short window keeps its tabs (found live on HA 2026.11)", async () => {

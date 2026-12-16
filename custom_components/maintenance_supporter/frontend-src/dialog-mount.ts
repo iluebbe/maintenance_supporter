@@ -138,12 +138,6 @@ function syncHass(el: HTMLElement & { hass?: HomeAssistant }): boolean {
  *  default warning days): see helpers/settings-cache.ts — one fetch per
  *  page, shared across bundles, invalidated by whoever writes global/update. */
 
-/** The household's row-action style for surfaces outside the panel (the
- *  Lovelace card follows it unless its own `action_style` is set). */
-export function getRowActionStyle(hass: HomeAssistant): Promise<string> {
-  return fetchSettingsOnce(hass).then((s) => s.rowActionStyle);
-}
-
 /** Test hook: the settings cache is page-wide (one fetch per page), which
  *  makes component tests with DIFFERENT settings share the first answer. */
 export function __resetSettingsCacheForTests(): void {
@@ -246,7 +240,6 @@ function applyTaskDialogSettings(dlg: MaintenanceTaskDialog, settings: SettingsC
   dlg.defaultWarningDays = settings.defaultWarningDays;
   dlg.mirrorTodoDefault = settings.mirrorTodoDefault;
   dlg.todoPersonLists = settings.todoPersonLists;
-  dlg.betaEditor = settings.features.beta_editor;
 }
 
 export function openEditTaskDialog(

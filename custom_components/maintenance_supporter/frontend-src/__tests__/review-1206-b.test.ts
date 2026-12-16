@@ -2,11 +2,11 @@
  * Review 2026-12-06 (an outside review of v2.126.0, each finding verified):
  * the frontend lane.
  *
- * H14  New look: the battery roster's 30-day history (sparklines, "record
+ * H14  The battery roster's 30-day history (sparklines, "record
  *      replacement") loaded only from the roster's toggle, and Home
  *      Assistant's expansion panel fires none for a panel that starts open.
- * H15  New look: a dropdown bound with `live` kept showing a pick the server
- *      refused.
+ * H15  Home Assistant's dropdown (ms-ha-select) bound with `live` kept
+ *      showing a pick the server refused.
  * H16  Closing the complete dialog or the history edit dialog while its save
  *      was running deleted the photos that save was attaching.
  * H17  The photo previews of a saved or cancelled dialog stayed in memory.
@@ -16,6 +16,11 @@
  *      refresh was out, and that older answer drew the old stock.
  * M22  Settings: the other list settings lost the first of two quick changes
  *      (the weekend's days and the people's lists were fixed on 2026-12-05).
+ *
+ * The H14 tests on Home Assistant's expansion panel and all of H15 are the
+ * last in this file: they register stand-ins for Home Assistant's elements,
+ * and a page cannot unregister one. Everything before them reads the plain
+ * markup the wrappers draw where an element is missing.
  */
 
 import { expect, fixture, html, waitUntil } from "@open-wc/testing";
@@ -33,7 +38,6 @@ import type { MsHaSelect } from "../components/ms-ha-select";
 import type { MaintenancePartsList, PartListRow } from "../components/parts-list";
 import type { MaintenanceSettingsView } from "../components/settings-view";
 import type { MaintenanceTaskDocuments } from "../components/task-documents";
-import { setBetaUi } from "../helpers/beta-ui.js";
 import { DEFAULT_OBJECTS_TABLE_COLUMNS, OBJECT_COLUMNS } from "../helpers/object-columns.js";
 import { AVATAR_PALETTE } from "../helpers/person.js";
 import { PhotoUploadController } from "../helpers/photo-upload-controller.js";
@@ -41,12 +45,12 @@ import { selectField } from "../helpers/select-field.js";
 import { invalidateSettingsCache } from "../helpers/settings-cache.js";
 import { createMockHass, DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, type SentMessage, type WsHandler } from "./_test-utils.js";
 
-// Home Assistant's components do not exist in the test runner: bare
-// stand-ins, used only while a test switches the new look on.
-if (!customElements.get("ha-expansion-panel")) {
-  customElements.define("ha-expansion-panel", class extends HTMLElement { expanded = false; });
+/** Home Assistant's components do not exist in the test runner: a bare
+ *  stand-in, registered by the tests at the end of this file. From then on
+ *  every wrapper in this page draws Home Assistant's element. */
+function standIn(tag: string, ctor: CustomElementConstructor = class extends HTMLElement {}): void {
+  if (!customElements.get(tag)) customElements.define(tag, ctor);
 }
-if (!customElements.get("ha-select")) customElements.define("ha-select", class extends HTMLElement {});
 
 const tick = (ms = 20) => new Promise((r) => setTimeout(r, ms));
 
@@ -59,7 +63,6 @@ function deferred<T>() {
 
 const ADMIN = { id: "u_admin", name: "Admin", is_admin: true };
 const REFUSED = { code: "not_allowed", message: "refused" };
-const NEW_LOOK = { ...DEFAULT_SETTINGS_RESPONSE, features: { ...DEFAULT_FEATURES, beta_editor: true } };
 
 const DISCARD = "maintenance_supporter/documents/discard_upload";
 const discards = (sent: SentMessage[]) => sent.filter((m) => m.type === DISCARD).map((m) => ({ entry_id: m.entry_id, doc_id: m.doc_id }));
@@ -83,93 +86,63 @@ function pickFiles(root: ParentNode, names: string[]): void {
 }
 
 afterEach(() => {
-  setBetaUi(false);
   localStorage.removeItem("msp-bf-roster-open");
 });
 
 // ─── H14: the roster's history ──────────────────────────────────────────
 
+const FLEET_HISTORY = "maintenance_supporter/battery_fleet/overview_history";
+const LOW = {
+  entity_id: "sensor.lock_battery_plus", device_name: "Front Lock",
+  battery_type: "AA", quantity: 2, level: 8, days_until: null,
+};
+const HEALTHY = {
+  entity_id: "sensor.vacuum_battery_plus", device_name: "Robot Vacuum",
+  battery_type: "Li-ion", quantity: 1, level: 96, days_until: null,
+};
+const FLEET_OVERVIEW = {
+  available: true, has_battery_notes: true, configured: true, task_ok: true, total: 2,
+  low: [LOW], soon: [],
+  all: [{ ...LOW, status: "low" }, { ...HEALTHY, status: "ok" }],
+  needs_now: { AA: 2 }, needs_soon: {}, types: ["AA", "Li-ion"], excluded: [],
+};
+
+async function fleet() {
+  invalidateSettingsCache();
+  const now = Math.floor(Date.now() / 1000);
+  const points = Array.from({ length: 30 }, (_, i) => [now - (30 - i) * 86400, 90 - i]);
+  const { hass, sent } = createMockHass({
+    handlers: {
+      "maintenance_supporter/battery_fleet/overview": () => FLEET_OVERVIEW,
+      [FLEET_HISTORY]: () => ({ series: { [HEALTHY.entity_id]: { points, threshold: 20 } } }),
+    },
+  });
+  (hass as unknown as { user: unknown }).user = ADMIN;
+  const el = await fixture<MaintenanceBatteryFleetSection>(
+    html`<maintenance-battery-fleet-section .hass=${hass}></maintenance-battery-fleet-section>`,
+  );
+  await waitUntil(() => el.shadowRoot!.querySelector(".bf-roster"), "the roster is drawn");
+  await tick(40);
+  await el.updateComplete;
+  const asked = (): number => sent.filter((m) => m.type === FLEET_HISTORY).length;
+  return { el, asked };
+}
+const sparks = (el: MaintenanceBatteryFleetSection): number => el.shadowRoot!.querySelectorAll(".bf-roster svg.bf-spark").length;
+
+// Where Home Assistant has no expansion panel the roster is a <details>,
+// which fires `toggle` on mount when it starts open.
 describe("H14: the battery roster's history loads when the roster is drawn open", () => {
-  const HISTORY = "maintenance_supporter/battery_fleet/overview_history";
-  const LOW = {
-    entity_id: "sensor.lock_battery_plus", device_name: "Front Lock",
-    battery_type: "AA", quantity: 2, level: 8, days_until: null,
-  };
-  const HEALTHY = {
-    entity_id: "sensor.vacuum_battery_plus", device_name: "Robot Vacuum",
-    battery_type: "Li-ion", quantity: 1, level: 96, days_until: null,
-  };
-  const OVERVIEW = {
-    available: true, has_battery_notes: true, configured: true, task_ok: true, total: 2,
-    low: [LOW], soon: [],
-    all: [{ ...LOW, status: "low" }, { ...HEALTHY, status: "ok" }],
-    needs_now: { AA: 2 }, needs_soon: {}, types: ["AA", "Li-ion"], excluded: [],
-  };
-
-  async function fleet(newLook: boolean) {
-    invalidateSettingsCache();
-    const now = Math.floor(Date.now() / 1000);
-    const points = Array.from({ length: 30 }, (_, i) => [now - (30 - i) * 86400, 90 - i]);
-    const { hass, sent } = createMockHass({
-      settingsResponse: newLook ? NEW_LOOK : DEFAULT_SETTINGS_RESPONSE,
-      handlers: {
-        "maintenance_supporter/battery_fleet/overview": () => OVERVIEW,
-        [HISTORY]: () => ({ series: { [HEALTHY.entity_id]: { points, threshold: 20 } } }),
-      },
-    });
-    (hass as unknown as { user: unknown }).user = ADMIN;
-    setBetaUi(newLook);
-    const el = await fixture<MaintenanceBatteryFleetSection>(
-      html`<maintenance-battery-fleet-section .hass=${hass}></maintenance-battery-fleet-section>`,
-    );
-    await waitUntil(() => el.shadowRoot!.querySelector(".bf-roster"), "the roster is drawn");
-    await tick(40);
-    await el.updateComplete;
-    const asked = (): number => sent.filter((m) => m.type === HISTORY).length;
-    return { el, asked };
-  }
-  const sparks = (el: MaintenanceBatteryFleetSection): number => el.shadowRoot!.querySelectorAll(".bf-roster svg.bf-spark").length;
-
-  it("the new look: an open roster has its sparklines without a fold and unfold, from one request", async () => {
-    const { el, asked } = await fleet(true);
-    const panel = el.shadowRoot!.querySelector<HTMLElement & { expanded: boolean }>("ha-expansion-panel.bf-roster");
-    expect(panel !== null, "the roster is Home Assistant's panel").to.equal(true);
-    expect(panel!.expanded, "open unless it was folded before").to.equal(true);
-    expect(asked(), "asked once, without a toggle").to.equal(1);
-    expect(sparks(el), "the sparkline is drawn").to.equal(1);
-
-    // Folded and unfolded by hand afterwards: nothing is asked again.
-    panel!.dispatchEvent(new CustomEvent("expanded-changed", { detail: { expanded: false } }));
-    panel!.dispatchEvent(new CustomEvent("expanded-changed", { detail: { expanded: true } }));
-    await tick();
-    expect(asked()).to.equal(1);
-  });
-
-  it("the new look: a roster remembered as folded asks nothing until it is unfolded", async () => {
-    localStorage.setItem("msp-bf-roster-open", "0");
-    const { el, asked } = await fleet(true);
-    const panel = el.shadowRoot!.querySelector<HTMLElement & { expanded: boolean }>("ha-expansion-panel.bf-roster")!;
-    expect(panel.expanded).to.equal(false);
-    expect(asked(), "a folded list needs no history").to.equal(0);
-
-    panel.dispatchEvent(new CustomEvent("expanded-changed", { detail: { expanded: true } }));
-    await tick();
-    await el.updateComplete;
-    expect(asked(), "unfolding loads it").to.equal(1);
-    expect(sparks(el)).to.equal(1);
-  });
-
-  it("classic: the open roster's own toggle on mount does not ask a second time", async () => {
-    const { el, asked } = await fleet(false);
+  it("the plain <details>: the open roster's own toggle on mount does not ask a second time", async () => {
+    const { el, asked } = await fleet();
     const details = el.shadowRoot!.querySelector<HTMLDetailsElement>("details.bf-roster")!;
     expect(details.open).to.equal(true);
     expect(asked(), "one request, whoever asked first").to.equal(1);
     expect(sparks(el)).to.equal(1);
   });
 
-  it("classic: a roster remembered as folded loads on unfolding", async () => {
+  it("the plain <details>: a roster remembered as folded loads on unfolding", async () => {
     localStorage.setItem("msp-bf-roster-open", "0");
-    const { el, asked } = await fleet(false);
+    const { el, asked } = await fleet();
     const details = el.shadowRoot!.querySelector<HTMLDetailsElement>("details.bf-roster")!;
     expect(details.open).to.equal(false);
     expect(asked()).to.equal(0);
@@ -180,71 +153,6 @@ describe("H14: the battery roster's history loads when the roster is drawn open"
     await el.updateComplete;
     expect(asked()).to.equal(1);
     expect(sparks(el)).to.equal(1);
-  });
-});
-
-// ─── H15: a refused pick in the new look ────────────────────────────────
-
-describe("H15: the new look's dropdown goes back to the stored value after a refusal", () => {
-  const OPTIONS = html`<option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option>`;
-
-  async function dropdown(live: boolean) {
-    setBetaUi(true);
-    const host = await fixture<HTMLElement>(html`<div></div>`);
-    // What a place draws while the stored value is "normal": the first
-    // draw, and again after a write the server refused.
-    const draw = (): void => { render(selectField({ value: "normal", live, onChange: () => undefined }, OPTIONS), host); };
-    draw();
-    const wrap = host.querySelector("ms-ha-select") as MsHaSelect;
-    await wrap.updateComplete;
-    const inner = wrap.shadowRoot!.querySelector("ha-select") as HTMLElement & { value?: string };
-    return { draw, wrap, inner };
-  }
-
-  it("bound with live: the next draw puts the stored value back", async () => {
-    const { draw, wrap, inner } = await dropdown(true);
-    expect(inner.value).to.equal("normal");
-    inner.dispatchEvent(new CustomEvent("selected", { detail: { value: "high" } }));
-    await wrap.updateComplete;
-    expect(wrap.value, "the pick shows").to.equal("high");
-
-    draw();
-    await wrap.updateComplete;
-    expect(wrap.value, "the refused pick is gone").to.equal("normal");
-    expect(inner.value, "and Home Assistant's select shows the stored value").to.equal("normal");
-  });
-
-  it("not bound with live: a draw leaves the pick alone, as the native select does", async () => {
-    const { draw, wrap } = await dropdown(false);
-    wrap.shadowRoot!.querySelector("ha-select")!.dispatchEvent(new CustomEvent("selected", { detail: { value: "high" } }));
-    await wrap.updateComplete;
-    draw();
-    await wrap.updateComplete;
-    expect(wrap.value).to.equal("high");
-  });
-
-  it("the settings page: a refused setting does not stay in its dropdown", async () => {
-    invalidateSettingsCache();
-    setBetaUi(true);
-    const { hass, sent } = createMockHass({
-      settingsResponse: NEW_LOOK,
-      handlers: { "maintenance_supporter/global/update": () => { throw REFUSED; } },
-    });
-    const el = await fixture<MaintenanceSettingsView>(
-      html`<maintenance-settings-view .hass=${hass} .features=${NEW_LOOK.features}></maintenance-settings-view>`,
-    );
-    await waitUntil(() => el.shadowRoot!.querySelector("ms-ha-select.currency-decimals"), "the settings are drawn in the new look");
-    const wrap = el.shadowRoot!.querySelector<MsHaSelect>("ms-ha-select.currency-decimals")!;
-    await wrap.updateComplete;
-    const inner = wrap.shadowRoot!.querySelector("ha-select") as HTMLElement & { value?: string };
-    expect(inner.value).to.equal("0");
-
-    inner.dispatchEvent(new CustomEvent("selected", { detail: { value: "2" } }));
-    expect(wrap.value).to.equal("2");
-    await waitUntil(() => sent.some((m) => m.type === "maintenance_supporter/global/update"), "the write went out");
-    await waitUntil(() => wrap.value === "0", "the refused value went back");
-    await wrap.updateComplete;
-    expect(inner.value).to.equal("0");
   });
 });
 
@@ -864,5 +772,104 @@ describe("M22: quick changes of a list setting each start from the one before", 
     writes[1].answer(withLifetimes({ CR2032: 24, AA: 9 }));
     await drawn(el);
     expect(monthsOf(el, "AA")).to.equal("9");
+  });
+});
+
+// ─── with Home Assistant's elements (last in the file on purpose) ───────
+
+describe("H14: the roster as Home Assistant's expansion panel has its history when it is drawn open", () => {
+  before(() => standIn("ha-expansion-panel", class extends HTMLElement { expanded = false; }));
+
+  it("an open roster has its sparklines without a fold and unfold, from one request", async () => {
+    const { el, asked } = await fleet();
+    const panel = el.shadowRoot!.querySelector<HTMLElement & { expanded: boolean }>("ha-expansion-panel.bf-roster");
+    expect(panel !== null, "the roster is Home Assistant's panel").to.equal(true);
+    expect(panel!.expanded, "open unless it was folded before").to.equal(true);
+    expect(asked(), "asked once, without a toggle").to.equal(1);
+    expect(sparks(el), "the sparkline is drawn").to.equal(1);
+
+    // Folded and unfolded by hand afterwards: nothing is asked again.
+    panel!.dispatchEvent(new CustomEvent("expanded-changed", { detail: { expanded: false } }));
+    panel!.dispatchEvent(new CustomEvent("expanded-changed", { detail: { expanded: true } }));
+    await tick();
+    expect(asked()).to.equal(1);
+  });
+
+  it("a roster remembered as folded asks nothing until it is unfolded", async () => {
+    localStorage.setItem("msp-bf-roster-open", "0");
+    const { el, asked } = await fleet();
+    const panel = el.shadowRoot!.querySelector<HTMLElement & { expanded: boolean }>("ha-expansion-panel.bf-roster")!;
+    expect(panel.expanded).to.equal(false);
+    expect(asked(), "a folded list needs no history").to.equal(0);
+
+    panel.dispatchEvent(new CustomEvent("expanded-changed", { detail: { expanded: true } }));
+    await tick();
+    await el.updateComplete;
+    expect(asked(), "unfolding loads it").to.equal(1);
+    expect(sparks(el)).to.equal(1);
+  });
+});
+
+// ─── H15: a refused pick in Home Assistant's dropdown ───────────────────
+
+describe("H15: Home Assistant's dropdown goes back to the stored value after a refusal", () => {
+  before(() => standIn("ha-select"));
+
+  const OPTIONS = html`<option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option>`;
+
+  async function dropdown(live: boolean) {
+    const host = await fixture<HTMLElement>(html`<div></div>`);
+    // What a place draws while the stored value is "normal": the first
+    // draw, and again after a write the server refused.
+    const draw = (): void => { render(selectField({ value: "normal", live, onChange: () => undefined }, OPTIONS), host); };
+    draw();
+    const wrap = host.querySelector("ms-ha-select") as MsHaSelect;
+    await wrap.updateComplete;
+    const inner = wrap.shadowRoot!.querySelector("ha-select") as HTMLElement & { value?: string };
+    return { draw, wrap, inner };
+  }
+
+  it("bound with live: the next draw puts the stored value back", async () => {
+    const { draw, wrap, inner } = await dropdown(true);
+    expect(inner.value).to.equal("normal");
+    inner.dispatchEvent(new CustomEvent("selected", { detail: { value: "high" } }));
+    await wrap.updateComplete;
+    expect(wrap.value, "the pick shows").to.equal("high");
+
+    draw();
+    await wrap.updateComplete;
+    expect(wrap.value, "the refused pick is gone").to.equal("normal");
+    expect(inner.value, "and Home Assistant's select shows the stored value").to.equal("normal");
+  });
+
+  it("not bound with live: a draw leaves the pick alone, as the native select does", async () => {
+    const { draw, wrap } = await dropdown(false);
+    wrap.shadowRoot!.querySelector("ha-select")!.dispatchEvent(new CustomEvent("selected", { detail: { value: "high" } }));
+    await wrap.updateComplete;
+    draw();
+    await wrap.updateComplete;
+    expect(wrap.value).to.equal("high");
+  });
+
+  it("the settings page: a refused setting does not stay in its dropdown", async () => {
+    invalidateSettingsCache();
+    const { hass, sent } = createMockHass({
+      handlers: { "maintenance_supporter/global/update": () => { throw REFUSED; } },
+    });
+    const el = await fixture<MaintenanceSettingsView>(
+      html`<maintenance-settings-view .hass=${hass} .features=${DEFAULT_FEATURES}></maintenance-settings-view>`,
+    );
+    await waitUntil(() => el.shadowRoot!.querySelector("ms-ha-select.currency-decimals"), "the settings are drawn with Home Assistant's dropdown");
+    const wrap = el.shadowRoot!.querySelector<MsHaSelect>("ms-ha-select.currency-decimals")!;
+    await wrap.updateComplete;
+    const inner = wrap.shadowRoot!.querySelector("ha-select") as HTMLElement & { value?: string };
+    expect(inner.value).to.equal("0");
+
+    inner.dispatchEvent(new CustomEvent("selected", { detail: { value: "2" } }));
+    expect(wrap.value).to.equal("2");
+    await waitUntil(() => sent.some((m) => m.type === "maintenance_supporter/global/update"), "the write went out");
+    await waitUntil(() => wrap.value === "0", "the refused value went back");
+    await wrap.updateComplete;
+    expect(inner.value).to.equal("0");
   });
 });

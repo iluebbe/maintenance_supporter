@@ -24,7 +24,6 @@ import "../components/settings-view.js";
 import type { MaintenanceCompleteDialog } from "../components/complete-dialog";
 import type { MaintenanceSettingsView } from "../components/settings-view";
 import { openCreateTaskDialog, openEditTaskDialog } from "../dialog-mount.js";
-import { setBetaUi } from "../helpers/beta-ui.js";
 import { AVATAR_PALETTE } from "../helpers/person.js";
 import { PhotoUploadController } from "../helpers/photo-upload-controller.js";
 import { invalidateSettingsCache } from "../helpers/settings-cache.js";
@@ -48,7 +47,6 @@ function deferred<T>() {
 const REFUSED = { code: "not_allowed", message: "refused" };
 
 afterEach(() => {
-  setBetaUi(false);
   invalidateSettingsCache();
   document.querySelectorAll("home-assistant, maintenance-task-dialog").forEach((el) => el.remove());
 });

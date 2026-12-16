@@ -1,0 +1,19 @@
+{
+  "type": "Typ",
+  "interval": "Intervall",
+  "interval_days": "{days} Tage",
+  "cal_last": "Letzter",
+  "cal_day": "Tag",
+  "last_performed": "Zuletzt durchgeführt",
+  "due": "Fällig",
+  "never": "Nie",
+  "manually_triggered": "Manuell ausgelöste Wartungsaufgabe",
+  "sensor_triggered": "Sensor-Trigger ausgelöst für {name}",
+  "cleaning": "Reinigung",
+  "inspection": "Inspektion",
+  "replacement": "Austausch",
+  "calibration": "Kalibrierung",
+  "service": "Service",
+  "reading": "Ablesung",
+  "custom": "Benutzerdefiniert"
+}

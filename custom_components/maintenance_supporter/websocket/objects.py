@@ -10,23 +10,14 @@ from uuid import uuid4
 import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr
 from homeassistant.util import dt as dt_util
 
 from ..const import (
     ARCHIVE_REASON_OBJECT,
     BATTERY_FLEET_OBJECT_FLAG,
     CONF_OBJECT,
-    CONF_OBJECT_AREA,
-    CONF_OBJECT_DOCUMENTATION_URL,
     CONF_OBJECT_INSTALLATION_DATE,
-    CONF_OBJECT_MANUFACTURER,
-    CONF_OBJECT_MIRROR_TODO,
-    CONF_OBJECT_MODEL,
     CONF_OBJECT_NAME,
-    CONF_OBJECT_NOTES,
-    CONF_OBJECT_PLACE,
-    CONF_OBJECT_REMIND_ON_SITE,
     CONF_OBJECT_SERIAL_NUMBER,
     CONF_OBJECT_WARRANTY_EXPIRY,
     CONF_TASKS,
@@ -39,42 +30,36 @@ from ..const import (
     MAX_TEXT_LENGTH,
     MAX_URL_LENGTH,
 )
+from ..domain import objects as domain_objects
+from ..domain.errors import DomainError
 from ..helpers import template_updates as tu
-from ..helpers import todo_mirror
 from ..helpers.aggregate import (
     get_coordinator_data,
     get_object_entries,
-    get_runtime_data,
     get_store,
-    is_object_entry,
-    name_or_title,
     object_id_for_entry,
 )
-from ..helpers.device_link import hand_on_children, is_maintenance_device
-from ..helpers.device_swap import move_tasks_to_device, old_device_ids, predecessor_device_ids
+from ..helpers.device_link import hand_on_children
+from ..helpers.device_swap import move_tasks_to_device, old_device_ids
 from ..helpers.entity_attributes import get_entity_attributes
-from ..helpers.entity_rename import migrate_object_unique_ids
-from ..helpers.global_options import cleanup_group_refs
 from ..helpers.i18n import request_language
 from ..helpers.object_create import async_create_object
-from ..helpers.object_names import name_changed_onto_taken, name_taken, unique_object_name
+from ..helpers.object_names import name_taken, unique_object_name
 from ..helpers.parts import PART_REF_FIELD, map_part_links
-from ..helpers.pause import build_resumed_entry_data, reanchor_recurring_task, wants_fresh_cycle
+from ..helpers.pause import reanchor_recurring_task, wants_fresh_cycle
 from ..helpers.permissions import require_write
-from ..helpers.sanitize import cap_object_fields, sanitize_mirror_todo_entities, strip_object_reference, strip_task_runtime_state
+from ..helpers.sanitize import strip_object_reference, strip_task_runtime_state
 from ..helpers.shared_parts import async_relink_history, borrowed_part_ids, pool_handover, relink_borrowers
 from ..helpers.task_origin import ORIGIN_KEY, task_origin
 from ..helpers.template_usage import OBJECT_TEMPLATE_ID
 from ..helpers.url_safety import is_safe_url
-from ..helpers.ws_errors import send_translated_error, send_unsafe_url_error
+from ..helpers.ws_errors import send_domain_error, send_translated_error, send_unsafe_url_error
 from ..parts_runtime import schedule_buy_task_reconcile
 from . import (
     ID_FIELD,
     _build_object_response,
     _get_object_entries,
     _load_object_entry,
-    _parse_iso_date,
-    _parse_pause_until,
 )
 
 # The optional object string fields are identical between object/create and
@@ -104,12 +89,11 @@ _OBJECT_STR_FIELD_SCHEMA: dict[Any, Any] = {
 def _object_mirror_lists(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: Mapping[str, Any]) -> list[str] | None:
     """#273: the object's to-do lists from ``msg``, cleaned like a task's
     (todo.* ids, deduped, capped); None after refusing one of our own lists."""
-    mirrors = sanitize_mirror_todo_entities(msg.get("mirror_todo_entities"))
-    error = todo_mirror.mirror_todo_error(hass, mirrors)
-    if error:
-        connection.send_error(msg["id"], "invalid_mirror_todo", error)
+    try:
+        return domain_objects.object_mirror_lists(hass, msg)
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
         return None
-    return mirrors
 
 
 def _carry_template_since(source: Mapping[str, Any], new_obj: dict[str, Any]) -> None:
@@ -170,14 +154,13 @@ def _remap_own_part_links(task: dict[str, Any], part_id_map: dict[str, str], own
 
 def _validate_object_dates(connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> bool:
     """False (after sending ``invalid_date``) when a present installation_date
-    / warranty_expiry (#67) is not ``YYYY-MM-DD`` — shared by create and update."""
-    for field in ("installation_date", "warranty_expiry"):
-        if msg.get(field):
-            parsed = _parse_iso_date(connection, msg["id"], msg[field], field=field)
-            if parsed is None:
-                return False
-            # Stored as YYYY-MM-DD: a compact "20261001" was kept as typed.
-            msg[field] = parsed.isoformat()
+    / warranty_expiry (#67) is not ``YYYY-MM-DD``; a good one is stored in
+    that form."""
+    try:
+        domain_objects.clean_object_dates(msg)
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
+        return False
     return True
 
 
@@ -189,62 +172,13 @@ def _validate_device_link(
     self_entry_id: str | None,
     stored: dict[str, Any] | None = None,
 ) -> bool:
-    """Validate ha_device_id / parent_entry_id; sends the WS error itself.
-
-    The parent chain is walked upwards so an A->B->A cycle (which would make
-    the via_device hierarchy unresolvable) is rejected at write time.
-
-    ``stored`` is the object being updated: a value it already holds was
-    checked when it was written and is not checked again. The edit dialog
-    re-sends both on every save, and an object whose parent had been deleted
-    could not be saved at all (``invalid_parent``, bug audit 2026-10-16, W3);
-    a parent that is gone by now is cleared instead.
-    """
-    stored = stored or {}
-    if (device_id := msg.get("ha_device_id")) and device_id != stored.get("ha_device_id"):
-        device = dr.async_get(hass).async_get(device_id)
-        if device is None:
-            connection.send_error(msg["id"], "invalid_device", f"No HA device {device_id!r}")
-            return False
-        # A device of our own domain is never a valid link target: it is this
-        # object's own maintenance device (or a sibling object's). The picker
-        # cannot exclude them, and ours carries the SAME NAME as the appliance
-        # — three prod objects spent months linked to their own doppelgänger
-        # before anyone noticed. For object hierarchy there is parent_entry_id.
-        if is_maintenance_device(hass, device):
-            connection.send_error(
-                msg["id"],
-                "self_link_device",
-                "That device belongs to Maintenance Supporter itself (the object's "
-                "maintenance twin, not the appliance) — pick the device owned by the "
-                "appliance's integration; it usually carries the same name",
-            )
-            return False
-
-    parent_id = msg.get("parent_entry_id")
-    if parent_id and parent_id == stored.get("parent_entry_id"):
-        if not is_object_entry(hass.config_entries.async_get_entry(parent_id)):
-            msg["parent_entry_id"] = None
-        return True
-    if parent_id:
-        parent = hass.config_entries.async_get_entry(parent_id)
-        if not is_object_entry(parent):
-            connection.send_error(msg["id"], "invalid_parent", f"No maintenance object {parent_id!r}")
-            return False
-        if self_entry_id is not None:
-            cursor: str | None = parent_id
-            for _ in range(20):
-                if cursor == self_entry_id:
-                    connection.send_error(
-                        msg["id"],
-                        "invalid_parent",
-                        "Parent chain would form a cycle",
-                    )
-                    return False
-                cur = hass.config_entries.async_get_entry(cursor) if cursor else None
-                cursor = (cur.data.get(CONF_OBJECT, {}) or {}).get("parent_entry_id") if cur else None
-                if not cursor:
-                    break
+    """Check ha_device_id / parent_entry_id (``domain.objects.check_device_link``
+    has the rules); sends the error itself."""
+    try:
+        domain_objects.check_device_link(hass, msg, self_entry_id=self_entry_id, stored=stored)
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
+        return False
     return True
 
 
@@ -404,134 +338,13 @@ async def ws_update_object(
     entry = _load_object_entry(hass, connection, msg)
     if entry is None:
         return
-
-    # Strip and validate name if provided
-    if "name" in msg:
-        msg["name"] = msg["name"].strip()
-        if not msg["name"]:
-            send_translated_error(connection, msg["id"], "invalid_input", "Name must not be empty", translation_key="name_empty")
-            return
-        # The same name rule as every create path (helpers.object_names): a
-        # rename onto another object's name went through, and the next
-        # create of that name — or a replace under it — failed confusingly
-        # (bug audit 2026-09-27). Only a CHANGED name is checked: the dialog
-        # re-sends the name on every save, and the successor of a replace
-        # legitimately shares its archived predecessor's name.
-        if name_changed_onto_taken(hass, entry, msg["name"]):
-            send_translated_error(connection, msg["id"], "invalid_input", "Another object already has this name", translation_key="object_name_taken")
-            return
-
-    # Strip manufacturer/model/serial_number
-    if msg.get("manufacturer"):
-        msg["manufacturer"] = msg["manufacturer"].strip() or None
-    if msg.get("model"):
-        msg["model"] = msg["model"].strip() or None
-    if msg.get("serial_number"):
-        msg["serial_number"] = msg["serial_number"].strip() or None
-
-    # Validate installation_date / warranty_expiry (#67) format if provided
-    if not _validate_object_dates(connection, msg):
+    changes = {key: value for key, value in msg.items() if key not in ("id", "type", "entry_id")}
+    try:
+        result = await domain_objects.async_update_object(hass, entry, changes, user_id=connection.user.id)
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
         return
-
-    # v1.4.0 (#43): documentation_url
-    if "documentation_url" in msg:
-        if msg["documentation_url"] is not None:
-            stripped = (msg["documentation_url"] or "").strip()
-            msg["documentation_url"] = stripped or None
-        if msg["documentation_url"] and not is_safe_url(msg["documentation_url"]):
-            send_unsafe_url_error(connection, msg["id"])
-            return
-
-    # v1.4.10 (#46): notes — strip but keep newlines, empty -> None
-    if "notes" in msg:
-        if msg["notes"] is not None:
-            stripped = msg["notes"].strip()
-            msg["notes"] = stripped or None
-
-    # 2.19: device link / parent hierarchy
-    if not _validate_device_link(hass, connection, msg, self_entry_id=entry.entry_id, stored=entry.data.get(CONF_OBJECT) or {}):
-        return
-
-    new_data = dict(entry.data)
-    obj = dict(new_data.get(CONF_OBJECT, {}))
-
-    if "name" in msg:
-        # Per-task unique_ids embed the object's name slug — migrate the
-        # entity registry on rename or the next reload orphans every entity.
-        migrate_object_unique_ids(hass, entry, obj.get(CONF_OBJECT_NAME), msg["name"])
-        obj[CONF_OBJECT_NAME] = msg["name"]
-    if "area_id" in msg:
-        obj[CONF_OBJECT_AREA] = msg["area_id"]
-    if "place" in msg:
-        obj[CONF_OBJECT_PLACE] = msg["place"]
-    if "remind_on_site" in msg:
-        obj[CONF_OBJECT_REMIND_ON_SITE] = msg["remind_on_site"]
-    mirror_changed = False
-    if "mirror_todo_entities" in msg:
-        mirrors = _object_mirror_lists(hass, connection, msg)
-        if mirrors is None:
-            return
-        mirror_changed = mirrors != (obj.get(CONF_OBJECT_MIRROR_TODO) or [])
-        if mirrors:
-            obj[CONF_OBJECT_MIRROR_TODO] = mirrors
-        else:
-            obj.pop(CONF_OBJECT_MIRROR_TODO, None)
-    if "manufacturer" in msg:
-        obj[CONF_OBJECT_MANUFACTURER] = msg["manufacturer"]
-    if "model" in msg:
-        obj[CONF_OBJECT_MODEL] = msg["model"]
-    if "serial_number" in msg:
-        obj[CONF_OBJECT_SERIAL_NUMBER] = msg["serial_number"]
-    if "installation_date" in msg:
-        obj[CONF_OBJECT_INSTALLATION_DATE] = msg["installation_date"]
-    if "warranty_expiry" in msg:
-        obj[CONF_OBJECT_WARRANTY_EXPIRY] = msg["warranty_expiry"]
-    if "documentation_url" in msg:
-        obj[CONF_OBJECT_DOCUMENTATION_URL] = msg["documentation_url"]
-    if "notes" in msg:
-        obj[CONF_OBJECT_NOTES] = msg["notes"]
-    # 2.19: entity->device attachment only changes on entity re-add, so a
-    # changed link/parent needs an entry reload (scheduled below).
-    device_link_changed = False
-    swap_report = None
-    new_device = msg.get("ha_device_id")
-    if new_device and new_device != obj.get("ha_device_id"):
-        # A new device for this object (the appliance was replaced, or
-        # re-paired and came back under a new id): its sensor triggers,
-        # completion actions and adopted-task fingerprints follow it.
-        tasks = dict(new_data.get(CONF_TASKS) or {})
-        away_from = old_device_ids(obj, tasks.values(), new_device) | predecessor_device_ids(hass, obj, new_device)
-        moved_tasks, swap_report = move_tasks_to_device(hass, tasks, away_from, new_device, user_id=connection.user.id)
-        new_data[CONF_TASKS] = moved_tasks
-    for key in ("ha_device_id", "parent_entry_id"):
-        if key in msg and msg[key] != obj.get(key):
-            obj[key] = msg[key]
-            device_link_changed = True
-
-    # Safety net: cap user strings on persist so this write path matches the
-    # create path (which caps via the config flow) and tasks (cap_task_fields).
-    cap_object_fields(obj)
-    new_data[CONF_OBJECT] = obj
-    title = name_or_title(obj, entry.title)
-    hass.config_entries.async_update_entry(entry, data=new_data, title=title)
-    if device_link_changed:
-        hass.config_entries.async_schedule_reload(entry.entry_id)
-    else:
-        # The other open panels and cards: their subscription pushes on a
-        # coordinator update, and this write is none — a rename showed there
-        # after the next 5-minute refresh (bug audit 2026-10-16, W5).
-        rd = get_runtime_data(hass, entry.entry_id)
-        if rd is not None and rd.coordinator is not None:
-            rd.coordinator.async_update_listeners()
-    if mirror_changed:
-        # #273: the tasks' rows move to the object's new lists on the next pass.
-        todo_mirror.schedule_rearm(hass)
-        todo_mirror.schedule_check(hass)
-
-    result: dict[str, Any] = {"success": True}
-    if swap_report is not None:
-        result["device_swap"] = swap_report.as_dict()
-    connection.send_result(msg["id"], result)
+    connection.send_result(msg["id"], {"success": True, **result})
 
 
 @websocket_api.websocket_command(
@@ -552,8 +365,7 @@ async def ws_delete_object(
     if entry is None:
         return
 
-    await hass.config_entries.async_remove(entry.entry_id)
-    cleanup_group_refs(hass, entry_id=entry.entry_id)
+    await domain_objects.async_delete_object(hass, entry)
     connection.send_result(msg["id"], {"success": True})
 
 
@@ -919,33 +731,12 @@ async def ws_pause_object(
     if entry is None:
         return
 
-    obj = dict(entry.data.get(CONF_OBJECT, {}))
-    if obj.get("archived_at") is not None:
-        send_translated_error(connection, msg["id"], "archived", "An archived object cannot be paused", translation_key="archived_cannot_pause")
+    try:
+        paused = await domain_objects.async_pause_object(hass, entry, msg.get("until"))
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
         return
-    if obj.get("paused_at") is not None:
-        connection.send_error(msg["id"], "already_paused", "Object already paused")
-        return
-
-    ok, until = _parse_pause_until(connection, msg["id"], msg.get("until"))
-    if not ok:
-        return
-
-    now_iso = dt_util.now().isoformat()
-    obj["paused_at"] = now_iso
-    obj["paused_until"] = until
-
-    new_data = dict(entry.data)
-    new_data[CONF_OBJECT] = obj
-    hass.config_entries.async_update_entry(entry, data=new_data)
-
-    # Reload so triggers tear down and every entity repaints as paused.
-    await hass.config_entries.async_reload(entry.entry_id)
-
-    connection.send_result(
-        msg["id"],
-        {"success": True, "paused_at": now_iso, "paused_until": until or None},
-    )
+    connection.send_result(msg["id"], {"success": True, **paused})
 
 
 @websocket_api.websocket_command(
@@ -976,19 +767,11 @@ async def ws_resume_object(
     if entry is None:
         return
 
-    obj = entry.data.get(CONF_OBJECT, {})
-    if obj.get("paused_at") is None:
-        connection.send_error(msg["id"], "not_paused", "Object is not paused")
+    try:
+        await domain_objects.async_resume_object(hass, entry, undo=bool(msg.get("undo")))
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
         return
-
-    store = get_store(hass, entry.entry_id)
-    new_data = build_resumed_entry_data(dict(entry.data), store, dt_util.now().date().isoformat(), fresh_cycle=not msg.get("undo"))
-    hass.config_entries.async_update_entry(entry, data=new_data)
-    if store is not None:
-        await store.async_save()
-
-    await hass.config_entries.async_reload(entry.entry_id)
-
     connection.send_result(msg["id"], {"success": True})
 
 

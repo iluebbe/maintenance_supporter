@@ -2,8 +2,9 @@
  * portrait and held sideways, iPads both ways, both sides of HA's 870 px
  * breakpoint, laptops, full HD, QHD and 4K — in Chromium and WebKit, in
  * English and German (Ukrainian and Hungarian, the longest labels, at the
- * narrowest phones). The beta task editor has its own sweep
- * (live-beta-editor-viewports.mjs); this one runs with the beta off.
+ * narrowest phones). The task editor's rows, sections, add picker and start
+ * screen have their own sweep (live-beta-editor-viewports.mjs); of the
+ * editor this one takes the form of a new task.
  *
  * Surfaces: the overview tabs (Today, Dashboard, Calendar, Settings), an
  * object page, a task page and its history, the task's ⋮ menu, the complete
@@ -53,8 +54,6 @@ const api = await wsClient(REST, token);
 const userLang = await languageSwitcher(api);
 
 // ── data: a long-named object and task with history, labels and a part ────
-const settingsBefore = await api.send({ type: `${D}/settings` });
-await api.send({ type: `${D}/global/update`, settings: { advanced_beta_editor_visible: false } });
 const NAME = "Screen sizes sweep heat pump outdoor unit behind the garage";
 const old = ((await api.send({ type: `${D}/objects` })).objects || []).find((o) => o.object?.name === NAME);
 if (old) await api.send({ type: `${D}/object/delete`, entry_id: old.entry_id });
@@ -78,7 +77,7 @@ for (const note of ["Fins were full of pollen, drain was blocked at the outlet",
 log(`setup: object ${OBJ}, task ${TASK}, part ${PART ?? "-"}`);
 
 // The scrolling / clipping boxes whose sideways overflow counts.
-const BOXES = [".content", ".palette-results", ".template-gallery-body", ".dialog", ".dialog-scroll"];
+const BOXES = [".content", ".palette-results", ".template-gallery-body", ".ha-shell-body", ".dialog-scroll", ".beta-content", ".rules-layout", ".rules-sidebar", ".sidebar-body"];
 const measure = (locator, vp) => measureAt(locator, vp, BOXES);
 const { results, failures, record, shot, errorShot, summary } = createReport({ shotsDir: SHOTS, log });
 
@@ -128,18 +127,19 @@ async function runCombo(browserName, vp, lang) {
     await sleep(400);
 
     // The template gallery.
-    await panel.evaluate((p) => p._openTemplateGallery());
+    await panel.evaluate((p) => p._gallery.show());
     await sleep(1800);
     const card = panel.locator(".template-card").first();
     await at("template gallery", panel, (await tapLands(card, "left")) ? [] : ["first template card not reachable at its left edge"]);
-    await panel.evaluate((p) => { p._templateGalleryOpen = false; });
+    await panel.evaluate((p) => { p._gallery.open = false; p._gallery.preview = null; });
     await sleep(400);
 
-    // The saved-views dialog (the hand-built modal frame).
+    // The saved-views dialog (the modal shell: Home Assistant's adaptive
+    // dialog around the shell's body).
     await panel.evaluate((p) => p._openSavedViewsDialog());
     await sleep(900);
     const views = page.locator("maintenance-saved-views-dialog");
-    await at("saved views", views, (await tapLands(views.locator(".dialog"), "left")) ? [] : ["saved views not reachable at its left edge"]);
+    await at("saved views", views, (await tapLands(views.locator(".ha-shell-body"), "left")) ? [] : ["saved views not reachable at its left edge"]);
     await page.keyboard.press("Escape");
     await sleep(400);
 
@@ -148,11 +148,16 @@ async function runCombo(browserName, vp, lang) {
     await sleep(2000);
     await at("object page", panel);
 
-    // The create dialog (classic: the beta is off for this sweep).
+    // The create dialog: a new task opens on the start screen (measured by
+    // live-beta-editor-viewports.mjs); "from scratch" leads to the form, the
+    // rule rows with the task's own section open.
     const add = panel.locator("ha-button").filter({ hasText: /^\s*\+/ }).first();
     await add.click();
     const tdlg = page.locator("maintenance-task-dialog");
-    await tdlg.locator(".content").first().waitFor({ timeout: 20_000 });
+    await tdlg.locator(".chooser-scratch").waitFor({ timeout: 20_000 });
+    await sleep(600);
+    await tdlg.locator(".chooser-scratch").click();
+    await tdlg.locator(".rules-sidebar.open").waitFor({ timeout: 20_000 });
     await sleep(1000);
     const tsave = tdlg.locator(".dialog-actions ha-button").last();
     await at("create dialog", tdlg, (await tapLands(tsave)) ? [] : ["Save not reachable by a tap"]);
@@ -169,13 +174,14 @@ async function runCombo(browserName, vp, lang) {
     await panel.evaluate((p) => { p._activeTab = "overview"; });
     await sleep(600);
 
-    // The task's ⋮ menu: inside the window, its last item reachable.
-    await panel.locator(".more-menu-wrapper ha-icon-button").first().click();
+    // The task's ⋮ menu (Home Assistant's dropdown): inside the window, its
+    // last item reachable. Escape closes it.
+    await panel.locator(".task-header-actions .more-menu-wrapper ha-icon-button").first().click();
     await sleep(500);
-    const menu = panel.locator(".popup-menu").first();
-    const lastItem = menu.locator("[role=menuitem]").last();
+    const menu = panel.locator(".task-header-actions .more-menu-wrapper ha-dropdown").first();
+    const lastItem = menu.locator("ha-dropdown-item").last();
     await at("task menu", panel, (await tapLands(lastItem)) ? [] : ["last menu item not reachable by a tap"], { menuOpen: true });
-    await panel.locator(".more-menu-wrapper ha-icon-button").first().click();
+    await page.keyboard.press("Escape");
     await sleep(400);
 
     // The complete dialog, with every field the task asks for.
@@ -207,7 +213,6 @@ for (const browserName of BROWSERS) {
 }
 
 // ── teardown ───────────────────────────────────────────────────────────────
-await api.send({ type: `${D}/global/update`, settings: { advanced_beta_editor_visible: !!settingsBefore.features?.beta_editor } });
 if (!process.env.KEEP) await api.send({ type: `${D}/object/delete`, entry_id: OBJ }).catch(() => {});
 await userLang.restore();
 api.close();

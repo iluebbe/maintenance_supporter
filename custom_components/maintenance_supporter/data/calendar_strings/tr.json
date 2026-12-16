@@ -1,0 +1,19 @@
+{
+  "type": "Tür",
+  "interval": "Aralık",
+  "interval_days": "{days} gün",
+  "cal_last": "Son",
+  "cal_day": "Gün",
+  "last_performed": "Son yapılma",
+  "due": "Vade",
+  "never": "Hiç",
+  "manually_triggered": "Elle tetiklenen bakım görevi",
+  "sensor_triggered": "{name} için sensör tetikleyicisi etkinleşti",
+  "cleaning": "Temizlik",
+  "inspection": "Kontrol",
+  "replacement": "Değişim",
+  "calibration": "Kalibrasyon",
+  "service": "Servis",
+  "reading": "Sayaç okuma",
+  "custom": "Özel"
+}

@@ -124,7 +124,7 @@ describe("wide task rows line up on their first text line", () => {
     }
   });
 
-  for (const style of ["buttons_compact", "icons"]) {
+  for (const style of ["buttons_compact", "buttons"]) {
     it(`the action buttons centre on the text line (${style})`, async () => {
       const { el, sr } = await mountWide();
       el._rowActionStyle = style;
@@ -132,7 +132,6 @@ describe("wide task rows line up on their first text line", () => {
       for (const name of NAMES) {
         const row = rowByName(sr, name);
         const actions = row.querySelector(".row-actions")!;
-        expect(actions.classList.contains("as-buttons"), `${style}: rendered in that style`).to.equal(style !== "icons");
         const btn = actions.firstElementChild!.getBoundingClientRect();
         const line = baseline(row.querySelector(".cell.type")!) - 5; // the middle of a 14 px line sits ~5 px above its baseline
         const mid = (btn.top + btn.bottom) / 2;
@@ -242,7 +241,10 @@ describe("the virtual table with rows of different heights", () => {
       // edges, not a spacer: the estimate keeps the window where we look.
       const box = content.getBoundingClientRect();
       const table = sr.querySelector(".task-table.virtual")!.getBoundingClientRect();
-      const vTop = Math.max(box.top, table.top), vBottom = Math.min(box.bottom, table.bottom);
+      // The table starts with its header row, which scrolls away with the
+      // list: while it is in view the rows begin under it.
+      const head = sr.querySelector(".task-table.virtual .task-head")!.getBoundingClientRect();
+      const vTop = Math.max(box.top, table.top, head.bottom), vBottom = Math.min(box.bottom, table.bottom);
       const rows = [...sr.querySelectorAll<HTMLElement>(".task-table .task-row:not(.virt-sizer)")].map((row) => row.getBoundingClientRect());
       expect(rows.some((rc) => rc.top <= vTop + 1 && rc.bottom >= vTop), `step ${steps}: a row at the top edge`).to.equal(true);
       expect(rows.some((rc) => rc.top <= vBottom && rc.bottom >= vBottom - 1), `step ${steps}: a row at the bottom edge`).to.equal(true);

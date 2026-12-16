@@ -85,7 +85,7 @@ export class MsCostInput extends LitElement {
         display: inline-flex;
         flex: none;
         border: 1px solid var(--divider-color);
-        border-radius: var(--ms-radius-6, 6px);
+        border-radius: var(--ha-border-radius-md, 8px);
         overflow: hidden;
       }
       .kind {

@@ -28,6 +28,7 @@ from ..helpers.integration_signatures import (
     build_setup_trigger,
     discover_integration_setups,
 )
+from ..helpers.numbers import not_bool_float
 from ..helpers.permissions import require_write
 from ..helpers.reset_wiring import apply_reset_action, reset_offers, wire_resets
 from ..helpers.task_origin import ORIGIN_KEY, integration_origin
@@ -108,7 +109,7 @@ _SELECTION_SCHEMA = vol.Schema(
         # an interval that already elapsed comes due immediately.
         vol.Optional("baselines"): {
             vol.All(str, vol.Length(max=MAX_NAME_LENGTH)): vol.All(
-                vol.Coerce(float), vol.Range(min=0)
+                not_bool_float, vol.Range(min=0)
             )
         },
     }

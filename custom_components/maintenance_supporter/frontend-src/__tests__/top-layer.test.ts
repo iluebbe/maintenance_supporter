@@ -97,7 +97,7 @@ describe("overlays in the top layer (HA 2026.11 sidebar)", () => {
     await el.updateComplete;
     expect(!!sr(el).querySelector(".palette-backdrop"), "Escape still closes it").to.equal(false);
 
-    await (el as unknown as { _openTemplateGallery(): Promise<void> })._openTemplateGallery();
+    await (el as unknown as { _gallery: { show(): Promise<void> } })._gallery.show();
     await el.updateComplete;
     const card = sr(el).querySelector(".template-card")!.getBoundingClientRect();
     expect(card.left, "the first card lies in the sidebar's strip").to.be.below(SIDEBAR_WIDTH);

@@ -115,7 +115,7 @@
           "schedule_type": "排程類型",
           "custom_icon": "任務圖示",
           "go_back": "返回",
-          "reading_unit": "讀數單位（用於讀數任務，如 kWh）"
+          "reading_unit": "讀數單位（如 kWh、km）"
         },
         "data_description": {
           "name": "此任務的描述性名稱（例如：『清潔過濾器』、『更換機油』）。",
@@ -371,6 +371,27 @@
           "go_back": "返回觸發類型選擇且不儲存。"
         }
       },
+      "trigger_template": {
+        "title": "模板規則",
+        "description": "此模板為真時，任務到期。模板必須給出真或假，例如：\n\n`{example}`\n\n模板規則不監視自己的實體。",
+        "data": {
+          "value_template": "模板",
+          "interval_days": "安全間隔數值",
+          "interval_unit": "安全間隔單位",
+          "trigger_combinator": "組合觸發器與間隔",
+          "warning_days": "提前預警天數",
+          "go_back": "返回",
+          "auto_complete_on_recovery": "感測器恢復時自動完成"
+        },
+        "data_description": {
+          "value_template": "像 on 這樣的文字、數字或錯誤都不算答案：此時任務維持原狀。只要模板讀取的某個實體無法使用，假就不算數。",
+          "interval_days": "除了感測器觸發外，選填的基於時間的維護安全間隔。",
+          "interval_unit": "間隔單位：天、週、月或年。月和年遵循曆法。",
+          "trigger_combinator": "先到者（預設）：觸發器或已過間隔使任務到期。兩者皆需：僅當觸發器已觸發且間隔已過時任務才到期。",
+          "warning_days": "到期日期前多少天顯示預警。",
+          "go_back": "返回觸發類型選擇且不儲存。"
+        }
+      },
       "compound_logic": {
         "title": "組合觸發器",
         "description": "選擇如何組合多個條件。",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "此 NFC 標籤已連結到另一項任務。",
       "invalid_shopping_list_entity": "購物清單必須是待辦實體（todo.…）。",
       "invalid_schedule": "排程不完整 — 請至少選擇一個星期幾（行事曆驅動的任務請選擇一個行事曆）。",
-      "invalid_delta_target": "統計累計用量時（增量模式），目標值必須大於 0。"
+      "invalid_delta_target": "統計累計用量時（增量模式），目標值必須大於 0。",
+      "template_missing": "請輸入模板。固定文字永遠不會變化，因此不能作為規則。",
+      "template_too_long": "模板太長（最多 {max} 個字元）。",
+      "template_invalid": "模板無法運作：{reason}",
+      "template_not_boolean": "模板給出的是 {result}，不是真或假。"
     },
     "abort": {
       "already_configured": "此維護項目已設定。",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "檢查清單",
           "advanced_schedule_time_visible": "具體時間排程",
           "advanced_completion_actions_visible": "完成動作",
-          "advanced_places_visible": "地點",
-          "advanced_beta_editor_visible": "新介面與任務編輯器"
+          "advanced_places_visible": "地點"
         },
         "data_description": {
           "advanced_adaptive_visible": "顯示 EWA、韋伯分析以及針對任務的間隔建議。",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "顯示任務檢查清單以進行逐步操作。",
           "advanced_schedule_time_visible": "允許任務在一天中的特定時間變為逾期，而非午夜。",
           "advanced_completion_actions_visible": "為每個任務設定完成時的 HA 動作 + 預先設定值的快速完成 QR 碼。",
-          "advanced_places_visible": "在其他地點（Home Assistant 區域）維護的物件：僅當有人在場時提醒，並在到達時傳送訊息。",
-          "advanced_beta_editor_visible": "整個面板使用 Home Assistant 自身的控制項，任務以規則形式呈現（如自動化編輯器），並為每個任務提供追蹤記錄。預設開啟；關閉後恢復經典介面。"
+          "advanced_places_visible": "在其他地點（Home Assistant 區域）維護的物件：僅當有人在場時提醒，並在到達時傳送訊息。"
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "每日最高通知次數",
           "notification_bundling_enabled": "合併通知",
           "notification_bundle_threshold": "合併閾值",
+          "notification_walk_enabled": "點按按鈕後傳送下一個任務",
           "notification_title_style": "通知標題樣式",
           "notification_title_prefix": "通知標題前綴",
           "notification_language": "通知語言",
           "notify_completed": "完成通知",
+          "notify_completed_people": "向任務成員傳送完成通知",
           "notify_event_only": "僅觸發事件，自己不傳送",
           "notify_extra_data": "額外通知資料（範本）",
           "reminder_lead_days": "額外提醒（到期前天數）",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "每天允許傳送的最大通知數量。設定為 0 表示不限制。",
           "notification_bundling_enabled": "當多項任務需要處理時，傳送一條彙總通知。",
           "notification_bundle_threshold": "觸發合併通知所需的最少任務數量。",
+          "notification_walk_enabled": "在提醒上點按完成、略過或稍後提醒後，下一個最緊急任務的提醒會立即傳送，而不必等到它自己的間隔。這樣可以在手機上逐一處理清單。靜默時段、度假模式和每日上限仍然有效。",
           "notification_title_style": "通知的標題顯示內容。預設保持狀態文字（如：『維護已逾期！』）。當手機通知堆疊時，『維護項目名稱 / 任務名稱』 更有幫助。",
           "notification_title_prefix": "加在每條通知標題的前面，適用於所有標題樣式，例如當手機收到多個 Home Assistant 的提醒時填寫住所名稱。留空 = 不加前綴。",
           "notification_language": "通知標題、內文和按鈕的語言。Home Assistant 的語言 = 與以前相同。面板仍使用每個人自己的語言。",
           "notify_completed": "任務完成時通知家庭成員，並附上原因（面板、QR 碼/NFC 掃描、待辦事項列表、語音、感測器恢復等）。「僅自動」只通報無人現場操作的完成：感測器恢復、購物清單勾選、自動化的服務呼叫。",
+          "notify_completed_people": "對於有成員的任務（輪換、「共同負責」或負責人）：成員也會在自己的手機上收到完成通知。選擇「其他成員」時，不傳給完成任務的人。選擇「所有成員」時，完成任務的人一律會收到，即使那不是自己的任務。勿擾時段、任務靜音和每日上限與家庭訊息一樣有效，一次完成只計一次。 完成通知關閉時不起作用。",
           "notify_event_only": "每條通知都會觸發事件 maintenance_supporter_notification。開啟後由你的自動化負責全部投遞——重複間隔、靜默時段和每日上限仍決定事件何時觸發。",
           "notify_extra_data": "含 Jinja 的 JSON 或 YAML，合併到每次 notify 呼叫的 data 中（你的鍵優先）。變數：kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message。",
           "reminder_lead_days": "逗號分隔的提前時間，例如 14, 3, 0 — 在每個符合的日期傳送一次額外提醒。留空 = 關閉。",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC 標籤 ID",
           "go_back": "返回",
           "interval_anchor": "排程錨點",
-          "reading_unit": "讀數單位（用於讀數任務，如 kWh）",
+          "reading_unit": "讀數單位（如 kWh、km）",
           "readings_text": "讀數（每行一個：名稱 | 單位）",
           "season_months": "季節窗口（月份）",
           "ends_count": "達到次數後結束",
@@ -1055,7 +1082,7 @@
           "schedule_type": "排程類型",
           "custom_icon": "任務圖示",
           "go_back": "返回",
-          "reading_unit": "讀數單位（用於讀數任務，如 kWh）"
+          "reading_unit": "讀數單位（如 kWh、km）"
         },
         "data_description": {
           "name": "此任務的描述性名稱（例如：『清潔過濾器』、『更換機油』）。",
@@ -1317,6 +1344,26 @@
           "warning_days": "到期日期前多少天顯示預警。"
         }
       },
+      "opt_trigger_template": {
+        "title": "模板規則",
+        "description": "此模板為真時，任務到期。模板必須給出真或假，例如：\n\n`{example}`\n\n模板規則不監視自己的實體。",
+        "data": {
+          "value_template": "模板",
+          "interval_days": "安全間隔數值",
+          "interval_unit": "安全間隔單位",
+          "trigger_combinator": "組合觸發器與間隔",
+          "warning_days": "提前預警天數",
+          "go_back": "返回",
+          "auto_complete_on_recovery": "感測器恢復時自動完成"
+        },
+        "data_description": {
+          "value_template": "像 on 這樣的文字、數字或錯誤都不算答案：此時任務維持原狀。只要模板讀取的某個實體無法使用，假就不算數。",
+          "interval_days": "除了感測器觸發外，選填的基於時間的維護安全間隔。",
+          "interval_unit": "間隔單位：天、週、月或年。月和年遵循曆法。",
+          "trigger_combinator": "先到者（預設）：觸發器或已過間隔使任務到期。兩者皆需：僅當觸發器已觸發且間隔已過時任務才到期。",
+          "warning_days": "到期日期前多少天顯示預警。"
+        }
+      },
       "object_settings": {
         "title": "維護項目設定",
         "description": "編輯維護項目詳情。",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "搜尋連結必須是包含 {q} 的 http(s) 網址。",
       "invalid_schedule": "排程不完整 — 請至少選擇一個星期幾（行事曆驅動的任務請選擇一個行事曆）。",
       "invalid_delta_target": "統計累計用量時（增量模式），目標值必須大於 0。",
-      "invalid_reminder_lead_days": "請輸入 0 到 365 之間的整數天數，用逗號分隔（例如 14, 3, 0）。"
+      "invalid_reminder_lead_days": "請輸入 0 到 365 之間的整數天數，用逗號分隔（例如 14, 3, 0）。",
+      "template_missing": "請輸入模板。固定文字永遠不會變化，因此不能作為規則。",
+      "template_too_long": "模板太長（最多 {max} 個字元）。",
+      "template_invalid": "模板無法運作：{reason}",
+      "template_not_boolean": "模板給出的是 {result}，不是真或假。"
     },
     "abort": {
       "entity_unavailable": "所選實體目前不可用。請在其報告狀態後重試。",
@@ -1795,6 +1846,7 @@
         "runtime": "執行時間",
         "due_date": "到期日期（由感測器報告）",
         "idle": "閒置（數天無變化）",
+        "template": "模板（真或假）",
         "compound": "組合觸發器 (多條件)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "所有完成"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "僅家庭通知服務",
+        "others": "也傳給任務的其他成員",
+        "everyone": "也傳給任務的所有成員，完成者一律會收到"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "預設 (顯示狀態標題)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "按鈕（手機上僅顯示圖示）",
-        "buttons": "帶文字的按鈕",
-        "icons": "圖示（經典）"
+        "buttons": "帶文字的按鈕"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "有多少永久報廢。留空則為一個。"
         }
       }
+    },
+    "snooze_task": {
+      "name": "稍後提醒",
+      "description": "在設定中的稍後提醒間隔內將任務的提醒靜音。到期日和狀態保持不變。",
+      "fields": {
+        "entity_id": {
+          "name": "任務",
+          "description": "一個或多個維護任務的感測器。"
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "延後任務",
+      "description": "將任務目前的到期日移到之後的某一天。任務的週期保持不變，下次完成後延後即結束。",
+      "fields": {
+        "entity_id": {
+          "name": "任務",
+          "description": "一個或多個維護任務的感測器。"
+        },
+        "until": {
+          "name": "新的到期日",
+          "description": "任務改為在這一天到期。不能是過去的日期，最多十年以後。"
+        }
+      }
+    },
+    "pause_task": {
+      "name": "暫停任務",
+      "description": "凍結任務的排程，適用於一段時間內不使用的東西：在恢復之前，任務不會到期，不監測其感測器，也不傳送通知。",
+      "fields": {
+        "entity_id": {
+          "name": "任務",
+          "description": "一個或多個維護任務的感測器。"
+        },
+        "until": {
+          "name": "恢復日期",
+          "description": "暫停自動結束的日期。不填則任務保持暫停，直到手動恢復。"
+        }
+      }
+    },
+    "resume_task": {
+      "name": "恢復任務",
+      "description": "結束任務的暫停。週期性任務從今天開始新的週期。",
+      "fields": {
+        "entity_id": {
+          "name": "任務",
+          "description": "一個或多個維護任務的感測器。"
+        }
+      }
+    },
+    "pause_object": {
+      "name": "暫停物件",
+      "description": "凍結物件及其所有任務的排程，例如整個冬季：在恢復之前，不會有任務到期，也不傳送通知。",
+      "fields": {
+        "entry_id": {
+          "name": "物件",
+          "description": "維護物件。"
+        },
+        "until": {
+          "name": "恢復日期",
+          "description": "暫停自動結束的日期。不填則物件保持暫停，直到手動恢復。"
+        }
+      }
+    },
+    "resume_object": {
+      "name": "恢復物件",
+      "description": "結束物件的暫停。其週期性任務從今天開始新的週期。",
+      "fields": {
+        "entry_id": {
+          "name": "物件",
+          "description": "維護物件。"
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "設定度假模式",
+      "description": "開啟或關閉度假模式並設定日期。在度假期間及緩衝期內暫停通知。僅更改提供的欄位。",
+      "fields": {
+        "enabled": {
+          "name": "度假模式",
+          "description": "度假模式是否開啟。"
+        },
+        "start": {
+          "name": "開始日期",
+          "description": "假期的第一天。"
+        },
+        "end": {
+          "name": "結束日期",
+          "description": "假期的最後一天。不能早於開始日期。"
+        },
+        "buffer_days": {
+          "name": "緩衝（天）",
+          "description": "返回後通知繼續暫停的天數。"
+        }
+      }
+    },
+    "update_object": {
+      "name": "更新物件",
+      "description": "更改維護物件的詳細資訊。僅更改提供的欄位。",
+      "fields": {
+        "entry_id": {
+          "name": "物件",
+          "description": "維護物件。"
+        },
+        "name": {
+          "name": "名稱",
+          "description": "物件/裝置的名稱。"
+        },
+        "area_id": {
+          "name": "分區",
+          "description": "裝置所屬的分區。"
+        },
+        "manufacturer": {
+          "name": "製造商",
+          "description": "該維護項目的製造商。"
+        },
+        "model": {
+          "name": "型號",
+          "description": "型號名稱或編號。"
+        },
+        "serial_number": {
+          "name": "序號",
+          "description": "該維護項目的序號。"
+        },
+        "installation_date": {
+          "name": "安裝日期",
+          "description": "該維護項目安裝或購買的日期。"
+        },
+        "warranty_expiry": {
+          "name": "保固到期",
+          "description": "保固到期日期（用於資產追蹤和提醒）。"
+        },
+        "documentation_url": {
+          "name": "文件 URL",
+          "description": "手冊或供應商頁面的連結；也可以使用 obsidian:// 這樣的應用程式連結。"
+        },
+        "notes": {
+          "name": "備註",
+          "description": "關於該維護項目的自由備註 —— 零件編號、操作步驟、設定提醒等。"
+        }
+      }
+    },
+    "delete_object": {
+      "name": "刪除物件",
+      "description": "刪除維護物件及其所有任務、備件、文件和歷史記錄。此操作無法復原。建議改為在面板中封存。",
+      "fields": {
+        "entry_id": {
+          "name": "物件",
+          "description": "維護物件。"
+        }
+      }
+    },
+    "part_order": {
+      "name": "已訂購備件",
+      "description": "備件已訂購，稍後送達：訂單記錄在備件上，其購買提醒等待到貨。記錄購買或完成提醒即可結束訂單。",
+      "fields": {
+        "entity_id": {
+          "name": "備件",
+          "description": "一個或多個備件的庫存感測器。"
+        },
+        "quantity": {
+          "name": "數量",
+          "description": "訂購數量：備件設有包裝規格時為包裝數，否則為單位數。留空則為備件的補貨數量。"
+        },
+        "expected_date": {
+          "name": "預計送達日期",
+          "description": "預計送達的日期。購買提醒會等到那一天。"
+        },
+        "note": {
+          "name": "備註",
+          "description": "訂單備註，例如商店或訂單編號。"
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "取消備件訂單",
+      "description": "訂單未能完成：備件不再處於訂購中，如果庫存不足，其購買提醒將再次到期。",
+      "fields": {
+        "entity_id": {
+          "name": "備件",
+          "description": "一個或多個備件的庫存感測器。"
+        }
+      }
+    },
+    "list_objects": {
+      "name": "列出物件",
+      "description": "回傳維護物件（id、名稱、分區、是否已暫停或已封存，以及其任務中即將到期、逾期或已觸發的數量）供自動化和腳本使用。"
+    },
+    "list_parts": {
+      "name": "列出備件",
+      "description": "回傳備件（庫存感測器、名稱、庫存、是否不足、未完成的訂單）供自動化和腳本使用。",
+      "fields": {
+        "entry_id": {
+          "name": "物件",
+          "description": "僅回傳此維護物件的備件。"
+        },
+        "low_only": {
+          "name": "僅庫存不足",
+          "description": "僅回傳庫存等於或低於補貨閾值的備件。"
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} 是沒有庫存計數的備件。"
+    },
+    "already_paused": {
+      "message": "已暫停。"
+    },
+    "not_paused": {
+      "message": "未暫停。"
+    },
+    "template_missing": {
+      "message": "請輸入模板。固定文字永遠不會變化，因此不能作為規則。"
+    },
+    "template_too_long": {
+      "message": "模板太長（最多 {max} 個字元）。"
+    },
+    "template_invalid": {
+      "message": "模板無法運作：{reason}"
+    },
+    "template_not_boolean": {
+      "message": "模板給出的是 {result}，不是真或假。"
+    },
+    "template_admin_only": {
+      "message": "只有管理員可以新增或變更模板規則。"
     }
   },
   "triggers": {

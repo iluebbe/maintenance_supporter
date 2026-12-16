@@ -1,0 +1,19 @@
+{
+  "type": "Typ",
+  "interval": "Interwał",
+  "interval_days": "{days} dni",
+  "cal_last": "Ostatni",
+  "cal_day": "Dzień",
+  "last_performed": "Ostatnio wykonano",
+  "due": "Termin",
+  "never": "Nigdy",
+  "manually_triggered": "Ręcznie wyzwolone zadanie konserwacji",
+  "sensor_triggered": "Wyzwolone czujnikiem dla {name}",
+  "cleaning": "Czyszczenie",
+  "inspection": "Przegląd",
+  "replacement": "Wymiana",
+  "calibration": "Kalibracja",
+  "service": "Serwis",
+  "reading": "Odczyt",
+  "custom": "Niestandardowe"
+}

@@ -7,7 +7,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountDialog(): Promise<{ el: MaintenanceTaskDialog; sent: SentMessage[] }> {
   const { hass, sent } = createMockHass({
@@ -74,7 +74,7 @@ describe("task-dialog auto-complete-on-recovery (#53)", () => {
     (el as any)._scheduleType = "sensor_based";
     (el as any)._triggerEntityId = "sensor.salt";
     (el as any)._triggerEntityIds = ["sensor.salt"];
-    await el.updateComplete;
+    await openTaskSection(el, "trigger");
     // A new trigger is a threshold, which ends by itself: recording the task
     // as done is one of the three ways out (D#229 follow-up).
     const done = el.shadowRoot!.querySelector<HTMLInputElement>('.trigger-end input[type="radio"][value="done"]');

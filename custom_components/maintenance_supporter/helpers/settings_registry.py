@@ -37,7 +37,6 @@ from ..const import (
     CONF_ACTION_SNOOZE_ENABLED,
     CONF_ADMIN_PANEL_USER_IDS,
     CONF_ADVANCED_ADAPTIVE,
-    CONF_ADVANCED_BETA_EDITOR,
     CONF_ADVANCED_BUDGET,
     CONF_ADVANCED_CHECKLISTS,
     CONF_ADVANCED_COMPLETION_ACTIONS,
@@ -73,8 +72,10 @@ from ..const import (
     CONF_NOTIFICATION_LANGUAGE,
     CONF_NOTIFICATION_TITLE_PREFIX,
     CONF_NOTIFICATION_TITLE_STYLE,
+    CONF_NOTIFICATION_WALK_ENABLED,
     CONF_NOTIFICATIONS_ENABLED,
     CONF_NOTIFY_COMPLETED,
+    CONF_NOTIFY_COMPLETED_PEOPLE,
     CONF_NOTIFY_DUE_SOON_ENABLED,
     CONF_NOTIFY_DUE_SOON_INTERVAL,
     CONF_NOTIFY_EVENT_ONLY,
@@ -100,7 +101,6 @@ from ..const import (
     CONF_QUIET_HOURS_WEEKEND_START,
     CONF_REF_NUMBERS_IN_LISTS,
     CONF_REMINDER_LEAD_DAYS,
-    CONF_ROW_ACTION_NOTICE,
     CONF_ROW_ACTION_STYLE,
     CONF_SHARED_DEVICE_USER_IDS,
     CONF_SHOPPING_LIST_ENTITY,
@@ -128,6 +128,7 @@ from ..const import (
     MAX_NOTIFY_EXTRA_DATA_LENGTH,
     MAX_PART_SEARCH_URL_TEMPLATE_LENGTH,
     NOTIFICATION_LANGUAGE_AUTO,
+    NOTIFY_COMPLETED_PEOPLE_HOUSEHOLD,
     ROW_ACTION_STYLES,
 )
 
@@ -178,11 +179,9 @@ SETTING_SPECS: tuple[SettingSpec, ...] = (
     SettingSpec(CONF_MIRROR_TODO_DEFAULT_ENTITIES, list, []),
     # #273: user id → that person's own to-do list (bespoke dict sanitiser).
     SettingSpec(CONF_TODO_PERSON_LISTS, dict, {}),
-    # #145: enum-validated by a bespoke rule (ROW_ACTION_STYLES); the notice
-    # flag is only ever cleared by the panel banner.
+    # #145: enum-validated by a bespoke rule (ROW_ACTION_STYLES).
     SettingSpec(CONF_ROW_ACTION_STYLE, str, DEFAULT_ROW_ACTION_STYLE, max_len=32),
     SettingSpec(CONF_REF_NUMBERS_IN_LISTS, bool, False),
-    SettingSpec(CONF_ROW_ACTION_NOTICE, bool, False),
     SettingSpec(CONF_PANEL_ENABLED, bool, DEFAULT_PANEL_ENABLED),
     # panel_title is trimmed+capped to MAX_PANEL_TITLE_LENGTH by a bespoke rule,
     # not a plain drop-if-too-long — so no max_len here.
@@ -197,9 +196,6 @@ SETTING_SPECS: tuple[SettingSpec, ...] = (
     SettingSpec(CONF_ADVANCED_SCHEDULE_TIME, bool, False),
     SettingSpec(CONF_ADVANCED_COMPLETION_ACTIONS, bool, False),
     SettingSpec(CONF_ADVANCED_PLACES, bool, False),
-    # The new look and task editor is the default (2026-11-01); the switch
-    # turns back to the classic one.
-    SettingSpec(CONF_ADVANCED_BETA_EDITOR, bool, True),
     # Governance (list elements sanitised by a bespoke rule in the handler)
     SettingSpec(CONF_ADMIN_PANEL_USER_IDS, list, []),
     SettingSpec(CONF_SHARED_DEVICE_USER_IDS, list, []),
@@ -236,6 +232,7 @@ SETTING_SPECS: tuple[SettingSpec, ...] = (
     SettingSpec(CONF_MAX_NOTIFICATIONS_PER_DAY, int, DEFAULT_MAX_NOTIFICATIONS_PER_DAY, int_range=(0, 1000)),
     SettingSpec(CONF_NOTIFICATION_BUNDLING_ENABLED, bool, False),
     SettingSpec(CONF_NOTIFICATION_BUNDLE_THRESHOLD, int, 2, int_range=(2, 20)),
+    SettingSpec(CONF_NOTIFICATION_WALK_ENABLED, bool, False),
     # title_style is enum-validated by a bespoke rule in the handler
     # (v1.4.0 / #44: "default" keeps the per-status titles).
     SettingSpec(CONF_NOTIFICATION_TITLE_STYLE, str, "default"),
@@ -247,6 +244,9 @@ SETTING_SPECS: tuple[SettingSpec, ...] = (
     SettingSpec(CONF_NOTIFICATION_LANGUAGE, str, NOTIFICATION_LANGUAGE_AUTO, max_len=8),
     # #173 follow-up: completion notifications off / automatic / all (enum-checked in dashboard.py).
     SettingSpec(CONF_NOTIFY_COMPLETED, str, "off", max_len=16),
+    # D#298: who else hears of a completion: household / others / everyone
+    # (enum-checked in settings_sanitize).
+    SettingSpec(CONF_NOTIFY_COMPLETED_PEOPLE, str, NOTIFY_COMPLETED_PEOPLE_HOUSEHOLD, max_len=16),
     SettingSpec(CONF_NOTIFY_SCOPE_VIEW_ID, str, "", max_len=64),
     # #165: your own notification rule
     SettingSpec(CONF_NOTIFY_EVENT_ONLY, bool, False),
@@ -290,15 +290,10 @@ def settings_defaults() -> dict[str, Any]:
 
 
 def shown_row_action_style(options: Mapping[str, Any]) -> str:
-    """How task rows show Complete / Skip now: the household's choice; while
-    nobody has chosen, icons with the new look, else the default. The twin of
-    the frontend's effectiveRowActionStyle (helpers/settings-cache.ts); the
-    options flow offered the bare default and stored it on every save, which
-    turned the new look's icons into buttons (DRY audit 2026-11-07, BI7-A1)."""
-    if CONF_ROW_ACTION_STYLE not in options and options.get(
-        CONF_ADVANCED_BETA_EDITOR, setting_default(CONF_ADVANCED_BETA_EDITOR)
-    ):
-        return "icons"
+    """How task rows show Complete / Skip: the household's choice, and the
+    default where nobody chose or a style is stored that is gone ("icons",
+    until 2.127.0). The twin of the frontend's shownRowActionStyle
+    (helpers/settings-cache.ts)."""
     style = options.get(CONF_ROW_ACTION_STYLE)
     return style if style in ROW_ACTION_STYLES else DEFAULT_ROW_ACTION_STYLE
 
@@ -306,6 +301,13 @@ def shown_row_action_style(options: Mapping[str, Any]) -> str:
 # ─── Derived views (single source → the tables the handler used to hand-keep) ─
 
 ALLOWED_SETTING_KEYS: dict[str, type | vol.Any] = {s.key: s.py_type for s in SETTING_SPECS}
+
+#: Keys that were settings once. An entry's options, a backup and a browser
+#: tab of an older version may still carry one: a read goes past it (it is
+#: in no table above), and a write that brings nothing else is answered like
+#: one that worked (websocket/dashboard.ws_update_global_settings), so the
+#: old tab shows no error for a switch that no longer exists.
+RETIRED_SETTING_KEYS: frozenset[str] = frozenset({"advanced_beta_editor_visible", "row_action_notice_pending"})
 INT_RANGES: dict[str, tuple[int, int]] = {s.key: s.int_range for s in SETTING_SPECS if s.int_range is not None}
 FLOAT_RANGES: dict[str, tuple[float, float]] = {s.key: s.float_range for s in SETTING_SPECS if s.float_range is not None}
 STR_MAX_LENGTHS: dict[str, int] = {s.key: s.max_len for s in SETTING_SPECS if s.max_len is not None}

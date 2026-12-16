@@ -28,6 +28,7 @@ from ..const import (
     DOMAIN,
     MAX_ID_LENGTH,
 )
+from ..domain.errors import DomainError, parse_day, pause_until
 from ..entity.triggers import normalize_entity_ids
 from ..helpers.aggregate import (
     get_object_entries,
@@ -42,6 +43,7 @@ from ..helpers.aggregate import object_slug as aggregate_object_slug
 from ..helpers.assignees import away_user_ids
 from ..helpers.global_options import get_global_entry, get_global_options
 from ..helpers.i18n import normalize_language
+from ..helpers.numbers import not_bool_float, strict_float
 from ..helpers.parts import MAX_CONSUME_QUANTITY, is_mailto_url, is_part_low, order_lines, resolve_shopping_url, short_for_tasks
 from ..helpers.phases import current_phase_summary
 from ..helpers.places import object_place, zone_name
@@ -49,7 +51,7 @@ from ..helpers.rotation_turns import TURNS_PER_PERSON, current_assignee, rotates
 from ..helpers.schedule import KIND_CALENDAR, Schedule, read_legacy_fields, upcoming_occurrences
 from ..helpers.task_fields import COMPACT_KEEPS_EMPTY
 from ..helpers.trigger_detail import trigger_detail
-from ..helpers.ws_errors import send_translated_error
+from ..helpers.ws_errors import send_domain_error
 from ..models.task_result import CoordinatorData, TaskResult
 
 _LOGGER = logging.getLogger(__name__)
@@ -68,7 +70,7 @@ ID_FIELD: Final[vol.All] = vol.All(str, vol.Length(max=MAX_ID_LENGTH))
 #: Wide numeric bounds: meters count high, temperatures go negative. Slot ids
 #: are checked against the task in the handler (unknown -> invalid_input).
 READING_VALUES_FIELD: Final[vol.Any] = vol.Any(
-    {str: vol.Any(vol.All(vol.Coerce(float), vol.Range(min=-1e12, max=1e12)), None)},
+    {str: vol.Any(vol.All(not_bool_float, vol.Range(min=-1e12, max=1e12)), None)},
     None,
 )
 
@@ -88,7 +90,7 @@ USED_PARTS_FIELD: Final[vol.Any] = vol.Any(
                     vol.Required("part_id"): ID_FIELD,
                     vol.Optional("entry_id"): ID_FIELD,
                     vol.Optional("quantity", default=1): vol.All(
-                        vol.Any(int, float), vol.Coerce(float), vol.Range(min=0.01, max=MAX_CONSUME_QUANTITY)
+                        strict_float, vol.Range(min=0.01, max=MAX_CONSUME_QUANTITY)
                     ),
                 }
             )
@@ -353,6 +355,8 @@ def _build_task_summary(
         "trigger_detail_numbers": detail_numbers or None,
         "trigger_current_value": ct.trigger_current_value,
         "trigger_entity_state": ct.trigger_entity_state,
+        # A template rule: why its template gives no verdict right now.
+        "trigger_problem": ct.trigger_problem,
         "trigger_current_delta": ct.trigger_current_delta,
         "trigger_baseline_value": ct.trigger_baseline_value,
         "times_performed": ct.times_performed,
@@ -680,15 +684,10 @@ def _parse_iso_date(
     object in setup-retry across restarts (bug audit 2026-09-27).
     """
     try:
-        parsed = date.fromisoformat(value)
-    except (TypeError, ValueError):
-        connection.send_error(msg_id, code, f"{field} must be a valid date (YYYY-MM-DD)")
+        return parse_day(value, field=field, code=code, not_future=not_future)
+    except DomainError as err:
+        send_domain_error(connection, msg_id, err)
         return None
-    if not_future:
-        if parsed > dt_util.now().date():
-            send_translated_error(connection, msg_id, "invalid_date", f"{field} must not be in the future", translation_key="date_in_future")
-            return None
-    return parsed
 
 
 def _parse_pause_until(connection: websocket_api.ActiveConnection, msg_id: Any, value: Any) -> tuple[bool, str | None]:
@@ -696,16 +695,11 @@ def _parse_pause_until(connection: websocket_api.ActiveConnection, msg_id: Any, 
     for none, ``(False, None)`` once a bad or past day was refused. The
     object pause and the task pause each spelled this out and stored the day
     as typed (DRY audit 2026-10-12)."""
-    if not value:
-        return True, None
-    until = _parse_iso_date(connection, msg_id, value, field="until")
-    if until is None:
+    try:
+        return True, pause_until(value)
+    except DomainError as err:
+        send_domain_error(connection, msg_id, err)
         return False, None
-
-    if until <= dt_util.now().date():
-        send_translated_error(connection, msg_id, "invalid_date", "until must be a future date", translation_key="until_in_past")
-        return False, None
-    return True, until.isoformat()
 
 
 # ---------------------------------------------------------------------------
@@ -821,6 +815,7 @@ def async_register_commands(hass: HomeAssistant) -> None:
         ws_restock_part,
         ws_update_part,
     )
+    from .print_pages import ws_stash_print_page
     from .problem_sensors import (
         ws_adopt_problem_sensors,
         ws_discover_problem_sensors,
@@ -972,6 +967,7 @@ def async_register_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_tasks_by_user)
     websocket_api.async_register_command(hass, ws_entity_attributes)
     websocket_api.async_register_command(hass, ws_list_tags)
+    websocket_api.async_register_command(hass, ws_stash_print_page)
     websocket_api.async_register_command(hass, ws_vacation_state)
     websocket_api.async_register_command(hass, ws_vacation_update)
     websocket_api.async_register_command(hass, ws_vacation_preview)

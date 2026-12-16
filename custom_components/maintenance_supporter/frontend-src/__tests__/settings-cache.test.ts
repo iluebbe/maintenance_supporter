@@ -10,7 +10,7 @@
  */
 
 import { expect } from "@open-wc/testing";
-import { fetchSettingsOnce, invalidateSettingsCache, UNREAD_SETTINGS } from "../helpers/settings-cache.js";
+import { fetchSettingsOnce, invalidateSettingsCache, FALLBACK_SETTINGS } from "../helpers/settings-cache.js";
 
 type Slot = { promise: Promise<unknown> | null };
 const win = window as unknown as { __msSettingsCache?: Slot };
@@ -32,10 +32,10 @@ describe("settings cache (page-wide)", () => {
   beforeEach(() => invalidateSettingsCache());
 
   it("fetches once and serves every later reader from the shared slot", async () => {
-    const { hass, calls } = hassWith(async () => ({ general: { row_action_style: "icons", default_warning_days: 3 } }));
+    const { hass, calls } = hassWith(async () => ({ general: { row_action_style: "buttons", default_warning_days: 3 } }));
     const first = await fetchSettingsOnce(hass);
     const second = await fetchSettingsOnce(hass);
-    expect(first.rowActionStyle).to.equal("icons");
+    expect(first.rowActionStyle).to.equal("buttons");
     expect(first.defaultWarningDays).to.equal(3);
     expect(second).to.equal(first);
     expect(calls()).to.equal(1);
@@ -48,15 +48,15 @@ describe("settings cache (page-wide)", () => {
     let fail = true;
     const { hass, calls } = hassWith(async () => {
       if (fail) throw new Error("ws down");
-      return { general: { row_action_style: "icons" } };
+      return { general: { row_action_style: "buttons" } };
     });
     const first = await fetchSettingsOnce(hass);
-    expect(first).to.equal(UNREAD_SETTINGS);
+    expect(first).to.equal(FALLBACK_SETTINGS);
     expect(win.__msSettingsCache?.promise === null, "rejection not retained").to.be.true;
 
     fail = false;
     const second = await fetchSettingsOnce(hass);
-    expect(second.rowActionStyle).to.equal("icons");
+    expect(second.rowActionStyle).to.equal("buttons");
     expect(calls()).to.equal(2);
   });
 
@@ -65,10 +65,10 @@ describe("settings cache (page-wide)", () => {
     const { hass, calls } = hassWith(async () => ({ general: { row_action_style: style } }));
     expect((await fetchSettingsOnce(hass)).rowActionStyle).to.equal("buttons_compact");
 
-    style = "icons";
+    style = "buttons";
     expect((await fetchSettingsOnce(hass)).rowActionStyle, "still the cached answer").to.equal("buttons_compact");
     invalidateSettingsCache();
-    expect((await fetchSettingsOnce(hass)).rowActionStyle).to.equal("icons");
+    expect((await fetchSettingsOnce(hass)).rowActionStyle).to.equal("buttons");
     expect(calls()).to.equal(2);
   });
 
@@ -79,12 +79,12 @@ describe("settings cache (page-wide)", () => {
     const pending = fetchSettingsOnce(slowHass);
 
     invalidateSettingsCache();
-    const { hass: freshHass } = hassWith(async () => ({ general: { row_action_style: "icons" } }));
+    const { hass: freshHass } = hassWith(async () => ({ general: { row_action_style: "buttons" } }));
     const fresh = fetchSettingsOnce(freshHass);
-    expect(await fresh).to.include({ rowActionStyle: "icons" });
+    expect(await fresh).to.include({ rowActionStyle: "buttons" });
 
     release!();
-    expect(await pending).to.equal(UNREAD_SETTINGS);
+    expect(await pending).to.equal(FALLBACK_SETTINGS);
     expect(win.__msSettingsCache?.promise === fresh, "the fresh promise survives").to.be.true;
   });
 });

@@ -58,7 +58,7 @@ describe("beta editor: schedule sentences", () => {
 
   it("a sensor-based task's schedule is its safety interval", () => {
     expect(scheduleSentence(draft({ scheduleType: "sensor_based", intervalDays: "" }), "en")).to.equal("Only when the sensor rule says so");
-    expect(scheduleSentence(draft({ scheduleType: "sensor_based" }), "en")).to.equal("Or every 30 days, whichever comes first");
+    expect(scheduleSentence(draft({ scheduleType: "sensor_based" }), "en")).to.equal("At the latest every 30 days");
     expect(scheduleSentence(draft({ scheduleType: "sensor_based", triggerCombinator: "all" }), "en")).to.equal("At the earliest after 30 days");
   });
 

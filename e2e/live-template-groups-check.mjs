@@ -140,7 +140,7 @@ assert(restored.templates.filter((t2) => t2.disabled).length === 0 ||
 await p.evaluate(({ finder }) => {
   eval(finder);
   window.__panel._overviewTab = "dashboard";
-  window.__panel._openTemplateGallery ? window.__panel._openTemplateGallery() : (window.__panel._templateGalleryOpen = true);
+  window.__panel._gallery.show();
 }, { finder: deepFindPanel });
 await p.waitForTimeout(2000);
 const picker = await p.evaluate(({ finder }) => {

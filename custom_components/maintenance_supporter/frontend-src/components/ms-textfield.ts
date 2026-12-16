@@ -26,7 +26,7 @@
 
 import { LitElement, html, css, nothing } from "lit";
 import { property } from "lit/decorators.js";
-import { betaWith } from "../helpers/beta-ui";
+import { haHas } from "../helpers/ha-has";
 import { typed } from "../helpers/typed-value";
 
 export class MsTextfield extends LitElement {
@@ -58,7 +58,7 @@ export class MsTextfield extends LitElement {
     );
   }
 
-  /** Beta UI: HA's ha-input fires its own composed `input` / `change`;
+  /** HA's ha-input fires its own composed `input` / `change`;
    *  ours replaces them, so a consumer hears one event with our value. */
   private _onHaInput(e: Event): void {
     e.stopPropagation();
@@ -67,9 +67,10 @@ export class MsTextfield extends LitElement {
   }
 
   render() {
-    // Beta UI: Home Assistant's own text field (label, hint and focus line
-    // as in HA's forms). It has no multi-line mode: notes keep ours.
-    if (!this.multiline && betaWith("ha-input")) {
+    // Home Assistant's own text field where it is registered (label, hint
+    // and focus line as in HA's forms). It has no multi-line mode: notes
+    // keep ours.
+    if (!this.multiline && haHas("ha-input")) {
       return html`
         <ha-input class="ha-field"
           .label=${this.label}
@@ -138,7 +139,7 @@ export class MsTextfield extends LitElement {
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color);
       border: 1px solid var(--divider-color, rgba(255,255,255,0.12));
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       font-family: inherit;
       width: 100%;
       box-sizing: border-box;
@@ -154,7 +155,7 @@ export class MsTextfield extends LitElement {
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color);
       border: 1px solid var(--divider-color, rgba(255,255,255,0.12));
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       font-family: inherit;
       width: 100%;
       box-sizing: border-box;

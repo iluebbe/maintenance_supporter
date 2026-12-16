@@ -15,20 +15,21 @@ from ..const import (
     CONF_TASKS,
     MAX_DATE_LENGTH,
 )
+from ..domain import tasks as domain_tasks
+from ..domain.errors import DomainError
 from ..helpers.aggregate import get_store, get_task_results, object_name
 from ..helpers.entry_tasks import write_task
 from ..helpers.pause import clear_cycle_modifiers, reanchor_recurring_task, wants_fresh_cycle
 from ..helpers.permissions import require_write
 from ..helpers.schedule import is_recurring
-from ..helpers.task_trace import get_trace, tracing_enabled
-from ..helpers.ws_errors import send_translated_error
+from ..helpers.task_trace import get_trace
+from ..helpers.ws_errors import send_domain_error, send_translated_error
 from . import (
     ID_FIELD,
     _build_task_summary,
     _get_merged_tasks,
     _get_object_entries,
     _load_object_task,
-    _parse_pause_until,
 )
 
 
@@ -109,27 +110,13 @@ async def ws_pause_task(
     ctx = _load_object_task(hass, connection, msg)
     if ctx is None:
         return
-    entry, _rd, task = ctx
-    task_id = msg["task_id"]
-    td = dict(task)
-    if td.get("archived_at") is not None:
-        send_translated_error(connection, msg["id"], "archived", "An archived task cannot be paused", translation_key="archived_task_cannot_pause")
+    entry, _rd, _task = ctx
+    try:
+        paused = await domain_tasks.async_pause_task(hass, entry, msg["task_id"], msg.get("until"))
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
         return
-    if td.get("paused_at") is not None:
-        connection.send_error(msg["id"], "already_paused", "Task already paused")
-        return
-
-    ok, until = _parse_pause_until(connection, msg["id"], msg.get("until"))
-    if not ok:
-        return
-
-    td["paused_at"] = dt_util.now().isoformat()
-    td["paused_until"] = until
-    write_task(hass, entry, task_id, td)
-    # Reload: a sensor task's triggers tear down (paused = inert) and every
-    # per-task entity repaints as paused.
-    await hass.config_entries.async_reload(entry.entry_id)
-    connection.send_result(msg["id"], {"success": True, "paused_at": td["paused_at"], "paused_until": td["paused_until"]})
+    connection.send_result(msg["id"], {"success": True, **paused})
 
 
 @websocket_api.websocket_command(
@@ -156,35 +143,12 @@ async def ws_resume_task(
     ctx = _load_object_task(hass, connection, msg)
     if ctx is None:
         return
-    entry, _rd, td = ctx
-    task_id = msg["task_id"]
-    if td.get("paused_at") is None:
-        connection.send_error(msg["id"], "not_paused", "Task is not paused")
+    entry, _rd, _task = ctx
+    try:
+        await domain_tasks.async_resume_task(hass, entry, msg["task_id"], undo=bool(msg.get("undo")))
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
         return
-
-    # The unarchive order: the Store anchor first (its save is the only
-    # await), then the static dict from a FRESH read, so a writer landing
-    # during the disk write cannot be reverted by a stale copy.
-    store = get_store(hass, entry.entry_id)
-    recurring = not msg.get("undo") and td.get("archived_at") is None and _is_recurring_schedule(td)
-    today_iso = dt_util.now().date().isoformat()
-    if recurring and store is not None:
-        reanchor_recurring_task(task_id, store=store, today_iso=today_iso)
-        await store.async_save()
-    fresh = entry.data.get(CONF_TASKS, {}).get(task_id)
-    if fresh is None:
-        connection.send_error(msg["id"], "not_found", "Task not found")
-        return
-    td = dict(fresh)
-    td.pop("paused_at", None)
-    td.pop("paused_until", None)
-    if recurring and store is None:
-        reanchor_recurring_task(task_id, store=None, today_iso=today_iso, task_data=td)
-    elif recurring:
-        # The Store holds the fresh anchor; scrub the static shadow too.
-        clear_cycle_modifiers(td)
-    write_task(hass, entry, task_id, td)
-    await hass.config_entries.async_reload(entry.entry_id)
     connection.send_result(msg["id"], {"success": True})
 
 
@@ -350,10 +314,11 @@ def ws_task_trace(
     connection: websocket_api.ActiveConnection,
     msg: dict[str, Any],
 ) -> None:
-    """The task's trace (2026-10 beta, read tier like ``task/history``):
-    its journal (helpers.task_trace) and its full history, which the panel
-    splits into due cycles. ``enabled`` says whether events are recorded
-    now; the history is there either way. ``created_at`` is the day the
+    """The task's trace (2026-10, read tier like ``task/history``): its
+    journal (helpers.task_trace) and its full history, which the panel
+    splits into due cycles. ``enabled`` is always true since 2.127.0 (the
+    trace is recorded on every install); a browser tab on an older bundle
+    still reads it. ``created_at`` is the day the
     task began: the state timeline knows the task's own record reaches back
     to it, where the recorder keeps a few days."""
     ctx = _load_object_task(hass, connection, msg, merged=True)
@@ -365,7 +330,9 @@ def ws_task_trace(
     connection.send_result(
         msg["id"],
         {
-            "enabled": tracing_enabled(hass),
+            # Always: the trace was tied to the new look until 2.127.0. A
+            # browser tab of an older version still reads the flag.
+            "enabled": True,
             "events": trace.events(msg["entry_id"], msg["task_id"]) if trace is not None else [],
             "history": task_data.get("history") or [],
             "created_at": created if isinstance(created, str) else None,

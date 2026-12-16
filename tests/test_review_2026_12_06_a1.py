@@ -74,7 +74,11 @@ class _Page:
     def __init__(self, text: str) -> None:
         self._text = text
 
-    def extract_text(self) -> str:
+    def get(self, _key: str) -> None:
+        """No drawing instructions to measure (the page is a stand-in)."""
+        return None
+
+    def extract_text(self, **_how: Any) -> str:
         return self._text
 
 

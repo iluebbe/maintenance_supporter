@@ -3,9 +3,10 @@
  *
  * Pins: the complete dialog tells its opener which task was completed and
  * whether the server remembered it for Undo; the helper turns task/undo's
- * answers into the right message; the dashboard card offers Undo through
- * Home Assistant's own toast and its action sends task/undo for exactly that
- * task; the history delete confirm names the parts that go back to stock.
+ * answers into the right message; the dashboard card and the panel offer
+ * Undo through Home Assistant's own toast and its action sends task/undo for
+ * exactly that task; the history delete confirm names the parts that go back
+ * to stock.
  */
 import { expect, fixture, html, oneEvent, waitUntil } from "@open-wc/testing";
 import "../components/complete-dialog.js";
@@ -16,7 +17,7 @@ import type { HistoryEntryDraft, MaintenanceHistoryEditDialog } from "../compone
 import type { MaintenanceSupporterCard } from "../maintenance-card";
 import type { MaintenanceConfirmDialog } from "../components/confirm-dialog";
 import { undoCompletion } from "../helpers/undo-completion";
-import { createMockHass, type SentMessage } from "./_test-utils.js";
+import { captureToasts, createMockHass, type SentMessage } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 async function completeDialog(answer: () => unknown) {
@@ -180,31 +181,42 @@ describe("history delete: the confirm names the parts that go back", () => {
   });
 });
 
-describe("panel: Undo in its own toast", () => {
+describe("panel: Undo through Home Assistant's toast", () => {
   beforeEach(() => resetTaskSeq());
 
   it("offers Undo after a completion from the dialog and sends task/undo for that task", async () => {
     const { el, sent } = await mountPanel([obj("e1", [task({ name: "Descale" })], "Kettle")], {
       "maintenance_supporter/task/undo": () => ({ success: true, action_ran: false }),
     });
+    const toasts = captureToasts(el);
     const dialog = sr(el).querySelector("maintenance-complete-dialog")!;
     dialog.dispatchEvent(
       new CustomEvent<TaskCompletedDetail>("task-completed", { detail: { entryId: "e1", taskId: "t42", taskName: "Descale", undo: true } }),
     );
-    await waitUntil(() => sr(el).querySelector(".toast-undo, .undo-button, .toast button"), "an Undo is offered", { timeout: 2000 });
-    expect(sr(el).textContent).to.contain("Completed: Descale");
-    sr(el).querySelector<HTMLElement>(".toast-undo, .undo-button, .toast button")!.click();
+    await waitUntil(() => toasts.length === 1, "an Undo is offered", { timeout: 2000 });
+    expect(toasts[0].message).to.equal("Completed: Descale");
+    expect(toasts[0].action!.text).to.equal("Undo");
+    // The panel draws no toast of its own beside Home Assistant's.
+    expect(!!sr(el).querySelector(".toast, .toast-undo"), "no toast in the panel").to.equal(false);
+    toasts[0].action!.action();
     await waitUntil(() => (sent as SentMessage[]).some((m) => m.type === "maintenance_supporter/task/undo"), "task/undo sent");
     expect((sent as SentMessage[]).find((m) => m.type === "maintenance_supporter/task/undo")).to.include({ entry_id: "e1", task_id: "t42" });
-    await waitUntil(() => (sr(el).textContent || "").includes("Completion undone"), "the outcome toast");
+    await waitUntil(() => toasts.length === 2, "the outcome toast");
+    expect(toasts[1].message).to.equal("Completion undone");
+    expect(toasts[1].action, "nothing more to undo").to.equal(undefined);
   });
 
   it("no Undo when the server did not remember the completion", async () => {
-    const { el } = await mountPanel([obj("e1", [task({ name: "Descale" })], "Kettle")]);
+    const { el, sent } = await mountPanel([obj("e1", [task({ name: "Descale" })], "Kettle")]);
+    const toasts = captureToasts(el);
+    const loads = () => (sent as SentMessage[]).filter((m) => m.type === "maintenance_supporter/objects").length;
+    const before = loads();
     sr(el).querySelector("maintenance-complete-dialog")!.dispatchEvent(
       new CustomEvent("task-completed", { detail: { entryId: "e1", taskId: "t42", taskName: "Descale", undo: false } }),
     );
+    // The completion was handled (the list is read again), and nothing is offered.
+    await waitUntil(() => loads() > before, "the panel reloads after the completion");
     await new Promise((r) => setTimeout(r, 80));
-    expect(sr(el).querySelector(".toast-undo, .undo-button")).to.equal(null);
+    expect(toasts).to.deep.equal([]);
   });
 });

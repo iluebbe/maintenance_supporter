@@ -263,15 +263,15 @@ describe("perf 2026-11-06: the card's first requests", () => {
         sendMessagePromise: async (msg: Msg) => {
           asked.push(msg);
           if (msg.lite && !lite) throw { code: "invalid_format", message: "extra keys not allowed @ data['lite']" };
-          return { general: { row_action_style: "icons", row_action_style_set: true } };
+          return { general: { row_action_style: "buttons" } };
         },
       },
     });
-    expect((await fetchSettingsOnce(hass(true) as never)).rowActionStyle).to.equal("icons");
+    expect((await fetchSettingsOnce(hass(true) as never)).rowActionStyle).to.equal("buttons");
     expect(asked).to.deep.equal([{ type: "maintenance_supporter/settings", lite: true }]);
     forgetShares();
     asked.length = 0;
-    expect((await fetchSettingsOnce(hass(false) as never)).rowActionStyle).to.equal("icons");
+    expect((await fetchSettingsOnce(hass(false) as never)).rowActionStyle).to.equal("buttons");
     expect(asked).to.deep.equal([
       { type: "maintenance_supporter/settings", lite: true },
       { type: "maintenance_supporter/settings" },

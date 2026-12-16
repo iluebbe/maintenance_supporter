@@ -50,9 +50,20 @@ def test_ts_unit_days_matches_backend_interval_units() -> None:
     )
 
 
+def _task_dialog_array(const_name: str) -> list[str]:
+    """A list of the task dialog's vocabulary: the element (components/task-dialog.ts)
+    and the modules it is split into (task-dialog/*.ts; the lists are in vocab.ts),
+    declared once."""
+    source = "\n".join(
+        [_read("components/task-dialog.ts"), *(p.read_text(encoding="utf-8") for p in sorted((_FRONTEND_SRC / "task-dialog").glob("*.ts")))]
+    )
+    assert len(re.findall(rf"\bconst {const_name}\s*=", source)) == 1, f"one {const_name} for the task dialog"
+    return _string_array(source, rf"\bconst {const_name}")
+
+
 def test_ts_calendar_kinds_matches_backend() -> None:
     """task-dialog.ts CALENDAR_KINDS == backend _CALENDAR_KINDS."""
-    ts_cal = set(_string_array(_read("components/task-dialog.ts"), "CALENDAR_KINDS"))
+    ts_cal = set(_task_dialog_array("CALENDAR_KINDS"))
     assert ts_cal == set(_CALENDAR_KINDS), (
         "CALENDAR_KINDS (task-dialog.ts) drifted from backend _CALENDAR_KINDS "
         f"(schedule.py): TS={sorted(ts_cal)} vs PY={sorted(_CALENDAR_KINDS)}"
@@ -66,7 +77,7 @@ def test_ts_schedule_type_keys_match_backend_vocab() -> None:
     (bridged by legacy_schedule_type), so the expected set is the flat
     ScheduleType enum plus the three nested calendar kinds.
     """
-    ts_keys = set(_string_array(_read("components/task-dialog.ts"), "SCHEDULE_TYPE_KEYS"))
+    ts_keys = set(_task_dialog_array("SCHEDULE_TYPE_KEYS"))
     expected = {s.value for s in ScheduleType} | set(_CALENDAR_KINDS)
     assert ts_keys == expected, (
         "SCHEDULE_TYPE_KEYS (task-dialog.ts) drifted from backend schedule vocab: "

@@ -12,7 +12,7 @@
  *      slower answer opened last; an older load of the panel landing last
  *      put the older data back.
  * F10-1 (bug review 2026-12-05), the tests it still lacked: the detail
- *      chart's guard and the classic look's value row for a rule on quiet
+ *      chart's guard and what the sensor rule card says for a rule on quiet
  *      days.
  */
 
@@ -30,7 +30,6 @@ import type { MaintenanceQrDialog } from "../components/qr-dialog";
 import type { MaintenanceSettingsView } from "../components/settings-view";
 import type { ChartPoint } from "../components/trigger-chart";
 import { openCreateTaskDialog, openEditTaskDialog } from "../dialog-mount.js";
-import { setBetaUi } from "../helpers/beta-ui.js";
 import { openHtmlInNewTab } from "../helpers/document-url.js";
 import { setLocale } from "../helpers/locale-core.js";
 import { invalidateSettingsCache } from "../helpers/settings-cache.js";
@@ -85,7 +84,6 @@ function haRoot(hass: unknown, shadow = false): HTMLElement {
 }
 
 afterEach(() => {
-  setBetaUi(false);
   document.querySelectorAll("home-assistant").forEach((el) => el.remove());
 });
 
@@ -166,10 +164,11 @@ describe("L7f: a page to print says so where no tab opens", () => {
   }
 
   it("the QR dialog: Print without a window says so in the dialog, and the codes stay", async () => {
+    // (The server of this test keeps no page to print: phase3-print-link
+    // has the case where it does.)
     const { el, print, note } = await qrDialog();
     await withWindowOpen(null, print);
-    await el.updateComplete;
-    expect(note()).to.equal(NO_TAB);
+    await waitUntil(() => note() === NO_TAB, "said in the dialog");
     expect(el.shadowRoot!.querySelectorAll("img.qr-image").length, "still there, with their downloads").to.equal(2);
     expect(el.shadowRoot!.querySelectorAll(".dl-btn").length).to.equal(2);
   });
@@ -177,8 +176,7 @@ describe("L7f: a page to print says so where no tab opens", () => {
   it("the QR dialog: with a window the sheet is written and nothing is said; a note from before goes", async () => {
     const { el, print, note } = await qrDialog();
     await withWindowOpen(null, print);
-    await el.updateComplete;
-    expect(note()).to.equal(NO_TAB);
+    await waitUntil(() => note() === NO_TAB, "said in the dialog");
 
     let written = "";
     const win = { document: { write: (s: string) => { written += s; }, close: () => undefined } };
@@ -802,7 +800,7 @@ describe("M27: an older load of the panel that lands last is not taken", () => {
 
 // ─── F10-1: the tests it lacked ─────────────────────────────────────────
 
-describe("F10-1: a rule on quiet days in the classic look's sensor card", () => {
+describe("F10-1: a rule on quiet days in the sensor rule card", () => {
   const DAY = 86400e3;
   const METER = "sensor.water_meter";
 
@@ -850,13 +848,18 @@ describe("F10-1: a rule on quiet days in the classic look's sensor card", () => 
     expect(chartValues(await card(sensorTask("idle", { history }), ctx([])))).to.deep.equal([7, 7.2, 2.37]);
   });
 
-  it("the value row says days, without the meter's unit", async () => {
+  // The card has no value row of its own (the one that read "2.37 m³" for
+  // the days of quiet went with the classic card): the sensor's row says the
+  // rule, and the days in it must not wear the meter's unit either.
+  it("the sensor row says days, without the meter's unit", async () => {
     const idle = await card(sensorTask("idle"), ctx(null));
-    expect(idle.querySelector(".trigger-current")!.textContent!.trim(), "rounded down to a tenth").to.equal("2.3 days");
-    expect(idle.querySelector(".trigger-unit") === null, "no m³ beside days").to.equal(true);
+    const rule = idle.querySelector(".sensor-row .sensor-cond")!.textContent!.trim();
+    expect(rule).to.equal("no change for 7 days");
+    expect(idle.querySelector(".trigger-card")!.textContent, "the days of quiet are no reading of the meter").to.not.match(/2[.,]3\d?\s*m³/);
 
     const threshold = await card(sensorTask("threshold"), ctx(null));
-    expect(threshold.querySelector(".trigger-current")!.textContent!.trim()).to.not.contain("day");
-    expect(threshold.querySelector(".trigger-unit")!.textContent!.trim(), "a threshold keeps the unit").to.equal("m³");
+    const limit = threshold.querySelector(".sensor-row .sensor-cond")!.textContent!.trim();
+    expect(limit).to.not.contain("day");
+    expect(limit, "a threshold keeps the unit").to.contain("m³");
   });
 });

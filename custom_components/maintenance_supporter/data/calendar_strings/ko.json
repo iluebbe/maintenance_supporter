@@ -1,0 +1,19 @@
+{
+  "type": "유형",
+  "interval": "주기",
+  "interval_days": "{days}일",
+  "cal_last": "마지막",
+  "cal_day": "일",
+  "last_performed": "마지막 수행",
+  "due": "예정일",
+  "never": "없음",
+  "manually_triggered": "수동으로 실행된 유지보수 작업",
+  "sensor_triggered": "{name} 센서 트리거 활성화됨",
+  "cleaning": "청소",
+  "inspection": "점검",
+  "replacement": "교체",
+  "calibration": "보정",
+  "service": "정비",
+  "reading": "검침",
+  "custom": "사용자 지정"
+}

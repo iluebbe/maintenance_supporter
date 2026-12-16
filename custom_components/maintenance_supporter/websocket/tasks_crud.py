@@ -90,6 +90,7 @@ from ..helpers.task_fields import (
 )
 from ..helpers.task_origin import ORIGIN_KEY
 from ..helpers.task_persist import TaskMoveRefused, async_delete_task, async_move_task, async_persist_task
+from ..helpers.template_rule import TranslatableError, writes_new_template
 from ..helpers.todo_mirror import mirror_todo_error
 from ..helpers.url_safety import is_safe_url
 from ..helpers.ws_errors import (
@@ -163,6 +164,51 @@ def _normalize_nfc_tag(
         if nfc_warn:
             warnings.append(nfc_warn)
     return nfc_val
+
+
+def _refuse_template_writer(
+    connection: websocket_api.ActiveConnection, msg_id: int, new_rule: Any, stored_rule: Any
+) -> bool:
+    """A template rule is an administrator's to write. Answers the refusal
+    and returns True when ``new_rule`` puts a new or changed template into
+    the task and the caller is no administrator.
+
+    A template reads every state in Home Assistant and is rendered from
+    then on, whoever looks at the task: more than the write tier hands an
+    operator (helpers/permissions.py), who edits tasks and nothing else.
+    Everything else about a task with a template rule stays theirs to
+    edit; the template then comes back as it was stored."""
+    if not writes_new_template(new_rule, stored_rule):
+        return False
+    user = connection.user
+    if user is not None and user.is_admin:
+        return False
+    send_translated_error(
+        connection,
+        msg_id,
+        "unauthorized",
+        "Only an administrator can add or change a template rule",
+        translation_key="template_admin_only",
+    )
+    return True
+
+
+def _send_trigger_errors(connection: websocket_api.ActiveConnection, msg_id: int, errors: list[str]) -> None:
+    """Refuse a rule with what the check found. A template's refusal is
+    answered with its translation (the dialog shows it at the template),
+    the others as the plain list they always were."""
+    first = errors[0]
+    if len(errors) == 1 and isinstance(first, TranslatableError):
+        send_translated_error(
+            connection,
+            msg_id,
+            "invalid_trigger_config",
+            str(first),
+            translation_key=first.translation_key,
+            translation_placeholders=first.placeholders or None,
+        )
+        return
+    connection.send_error(msg_id, "invalid_trigger_config", "; ".join(errors))
 
 
 def _refuse_archived_object(connection: websocket_api.ActiveConnection, msg: dict[str, Any], entry: ConfigEntry) -> bool:
@@ -517,13 +563,11 @@ async def ws_create_task(
     tc_errors: list[str] = []
     tc_warnings: list[str] = []
     if trigger_config is not None:
+        if _refuse_template_writer(connection, msg["id"], trigger_config, None):
+            return
         tc_errors, tc_warnings = _validate_trigger_config(hass, trigger_config)
         if tc_errors:
-            connection.send_error(
-                msg["id"],
-                "invalid_trigger_config",
-                "; ".join(tc_errors),
-            )
+            _send_trigger_errors(connection, msg["id"], tc_errors)
             return
         task_data["trigger_config"] = trigger_config
     if msg.get("notes") is not None:
@@ -711,13 +755,12 @@ async def ws_update_task(
     # Validate trigger_config if provided
     tc_warnings: list[str] = []
     if "trigger_config" in msg and msg["trigger_config"] is not None:
-        tc_errors, tc_warnings = _validate_trigger_config(hass, msg["trigger_config"])
+        stored_rule = stored_task.get("trigger_config")
+        if _refuse_template_writer(connection, msg["id"], msg["trigger_config"], stored_rule):
+            return
+        tc_errors, tc_warnings = _validate_trigger_config(hass, msg["trigger_config"], stored=stored_rule)
         if tc_errors:
-            connection.send_error(
-                msg["id"],
-                "invalid_trigger_config",
-                "; ".join(tc_errors),
-            )
+            _send_trigger_errors(connection, msg["id"], tc_errors)
             return
 
     # Validate entity_slug if provided

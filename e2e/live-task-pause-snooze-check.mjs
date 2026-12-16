@@ -10,7 +10,7 @@
  *  Everything it creates is deleted at the end.
  */
 import { chromium } from "@playwright/test";
-import { haLogin, watchdog, wsClient } from "./ws-client.mjs";
+import { haLogin, toastInit, watchdog, wsClient } from "./ws-client.mjs";
 
 const REST = process.env.HA_REST || "http://127.0.0.1:8131";
 const HA = process.env.HA_BROWSER || "http://ha-shots:8123";
@@ -58,6 +58,7 @@ try {
         hassUrl: ha, clientId: ha + "/", expires: Date.now() + 9e11, refresh_token: "",
       }));
     }, { tk: token, ha: HA });
+    await page.addInitScript(toastInit);
     await page.goto(`${HA}/maintenance-supporter?entry_id=${encodeURIComponent(objectId)}&task_id=${filter.task_id}`, { waitUntil: "domcontentloaded" });
     const panel = `(() => {
       const st = [document.documentElement]; let n = 0;
@@ -91,7 +92,7 @@ try {
       const buttons = d.shadowRoot.querySelectorAll(".dialog-actions ha-button");
       buttons[buttons.length - 1].click();
     })()`);
-    await page.waitForFunction(`(() => { const p = ${panel}; return /Task paused/.test(p._toastMessage || ""); })()`, null, { timeout: 15000 });
+    await page.waitForFunction(() => /Task paused/.test(window.__msToast?.message || ""), null, { timeout: 15000 });
     t = await task(objectId, filter.task_id);
     assert(t.status === "paused" && t.paused && t.paused_until === until, `the task is paused until ${until}`);
     const o = await task(objectId, other.task_id);
@@ -103,15 +104,15 @@ try {
 
     log("STEP resume");
     await page.evaluate(`(() => { const p = ${panel}; p._togglePauseTask(${JSON.stringify(objectId)}, ${JSON.stringify(filter.task_id)}, true); })()`);
-    await page.waitForFunction(`(() => { const p = ${panel}; return /Task resumed/.test(p._toastMessage || ""); })()`, null, { timeout: 15000 });
+    await page.waitForFunction(() => /Task resumed/.test(window.__msToast?.message || ""), null, { timeout: 15000 });
     t = await task(objectId, filter.task_id);
     assert(t.status === "ok" && !t.paused, `resumed (${t.status})`);
     assert(t.days_until_due === 21, `a fresh cycle: due in 21 days (${t.days_until_due})`);
 
     log("STEP snooze says for how long");
     await page.evaluate(`(() => { const p = ${panel}; p._snoozeTask(${JSON.stringify(objectId)}, ${JSON.stringify(other.task_id)}); })()`);
-    await page.waitForFunction(`(() => { const p = ${panel}; return /muted/.test(p._toastMessage || ""); })()`, null, { timeout: 15000 });
-    const toast = await page.evaluate(`(${panel})._toastMessage`);
+    await page.waitForFunction(() => /muted/.test(window.__msToast?.message || ""), null, { timeout: 15000 });
+    const toast = await page.evaluate(() => window.__msToast.message);
     assert(/Reminders muted for 4 hours — until /.test(toast), `the toast: "${toast}"`);
     await ctx.close();
   } finally {

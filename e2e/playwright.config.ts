@@ -33,5 +33,21 @@ export default defineConfig({
     launchOptions: { args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"] },
     ...(PW_WS ? { connectOptions: { wsEndpoint: PW_WS } } : {}),
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // "chromium" is the long-standing project (every spec but the dialogs, at
+  // Desktop Chrome's 1280 x 720). The two sized projects run the lifecycle
+  // and the central dialogs on a desktop and on a phone; name them with
+  // --project, as CI does.
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: /dialogs\.spec\.ts/ },
+    {
+      name: "desktop-1400",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1400, height: 900 } },
+      testMatch: /(lifecycle|dialogs)\.spec\.ts/,
+    },
+    {
+      name: "phone-390",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 }, hasTouch: true },
+      testMatch: /(lifecycle|dialogs)\.spec\.ts/,
+    },
+  ],
 });

@@ -115,7 +115,7 @@
           "schedule_type": "Planungsart",
           "custom_icon": "Aufgaben-Icon",
           "go_back": "Zurück",
-          "reading_unit": "Ableseeinheit (für Ablese-Aufgaben, z. B. kWh)"
+          "reading_unit": "Ableseeinheit (z. B. kWh, km)"
         },
         "data_description": {
           "name": "Ein beschreibender Name für diese Aufgabe (z.B. 'Filterreinigung', 'Ölwechsel').",
@@ -371,6 +371,27 @@
           "go_back": "Zurück zur Trigger-Typ-Auswahl ohne zu speichern."
         }
       },
+      "trigger_template": {
+        "title": "Template-Regel",
+        "description": "Die Aufgabe ist fällig, solange dieses Template wahr ist. Das Template muss wahr oder falsch ergeben, zum Beispiel:\n\n`{example}`\n\nEine Template-Regel beobachtet keine eigene Entität.",
+        "data": {
+          "value_template": "Template",
+          "interval_days": "Sicherheitsintervall",
+          "interval_unit": "Intervalleinheit",
+          "trigger_combinator": "Trigger und Intervall kombinieren",
+          "warning_days": "Warntage vor Fälligkeit",
+          "go_back": "Zurück",
+          "auto_complete_on_recovery": "Bei Sensor-Erholung automatisch abschließen"
+        },
+        "data_description": {
+          "value_template": "Ein Text wie on, eine Zahl oder ein Fehler ist keine Antwort: Die Aufgabe bleibt dann, wie sie ist. Ein Falsch zählt nicht, solange eine Entität, die das Template liest, nicht verfügbar ist.",
+          "interval_days": "Optionales zeitbasiertes Sicherheitsintervall zusätzlich zum Sensor-Trigger.",
+          "interval_unit": "Einheit für das Intervall: Tage, Wochen, Monate oder Jahre. Monate und Jahre folgen dem Kalender.",
+          "trigger_combinator": "Zuerst erfüllt (Standard): Trigger oder abgelaufenes Intervall macht die Aufgabe fällig. Beides erforderlich: Die Aufgabe wird erst fällig, wenn der Trigger ausgelöst hat und das Intervall abgelaufen ist.",
+          "warning_days": "Anzahl der Tage vor dem Fälligkeitsdatum, ab der eine Warnung angezeigt wird.",
+          "go_back": "Zurück zur Trigger-Typ-Auswahl ohne zu speichern."
+        }
+      },
       "compound_logic": {
         "title": "Kombinierter Trigger",
         "description": "Wählen Sie, wie mehrere Bedingungen kombiniert werden sollen.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Dieses NFC-Tag ist bereits mit einer anderen Aufgabe verknüpft.",
       "invalid_shopping_list_entity": "Die Einkaufsliste muss eine To-do-Entität sein (todo.…).",
       "invalid_schedule": "Der Zeitplan ist unvollständig – wähle mindestens einen Wochentag (oder einen Kalender für eine kalendergesteuerte Aufgabe).",
-      "invalid_delta_target": "Beim Zählen des Verbrauchs (Delta-Modus) muss der Zielwert größer als 0 sein."
+      "invalid_delta_target": "Beim Zählen des Verbrauchs (Delta-Modus) muss der Zielwert größer als 0 sein.",
+      "template_missing": "Geben Sie ein Template ein. Ein fester Text ändert sich nie und kann deshalb keine Regel sein.",
+      "template_too_long": "Das Template ist zu lang (höchstens {max} Zeichen).",
+      "template_invalid": "Das Template funktioniert nicht: {reason}",
+      "template_not_boolean": "Das Template ergibt {result}, nicht wahr oder falsch."
     },
     "abort": {
       "already_configured": "Dieses Wartungsobjekt ist bereits konfiguriert.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Checklisten",
           "advanced_schedule_time_visible": "Uhrzeit-Scheduling",
           "advanced_completion_actions_visible": "Completion-Actions",
-          "advanced_places_visible": "Orte",
-          "advanced_beta_editor_visible": "Neue Oberfläche und Aufgaben-Editor"
+          "advanced_places_visible": "Orte"
         },
         "data_description": {
           "advanced_adaptive_visible": "EWA-, Weibull-Analyse und Intervallvorschläge für Aufgaben anzeigen.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Aufgaben-Checklisten für schrittweise Erledigung anzeigen.",
           "advanced_schedule_time_visible": "Erlaubt Tasks, zu einer festen Uhrzeit fällig zu werden statt um Mitternacht.",
           "advanced_completion_actions_visible": "Pro Aufgabe HA-Action beim Abschluss konfigurieren + Quick-Complete-QR mit voreingestellten Werten.",
-          "advanced_places_visible": "Objekte an einem anderen Ort (eine Home-Assistant-Zone): Erinnerungen nur, wenn jemand dort ist, und eine Nachricht bei Ankunft.",
-          "advanced_beta_editor_visible": "Die Bausteine von Home Assistant im ganzen Panel, Aufgaben als Regeln wie im Automations-Editor und ein Trace jeder Aufgabe. Standardmäßig an; ausgeschaltet gibt es die klassische Oberfläche."
+          "advanced_places_visible": "Objekte an einem anderen Ort (eine Home-Assistant-Zone): Erinnerungen nur, wenn jemand dort ist, und eine Nachricht bei Ankunft."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Max. Benachrichtigungen pro Tag",
           "notification_bundling_enabled": "Benachrichtigungen bündeln",
           "notification_bundle_threshold": "Bündelungsschwelle",
+          "notification_walk_enabled": "Nach einem Knopf die nächste Aufgabe senden",
           "notification_title_style": "Format des Benachrichtigungs-Titels",
           "notification_title_prefix": "Präfix für den Benachrichtigungs-Titel",
           "notification_language": "Sprache der Benachrichtigungen",
           "notify_completed": "Erledigt-Benachrichtigungen",
+          "notify_completed_people": "Erledigt-Info an die Personen der Aufgabe",
           "notify_event_only": "Nur das Event auslösen, selbst nichts senden",
           "notify_extra_data": "Zusätzliche Benachrichtigungsdaten (Template)",
           "reminder_lead_days": "Zusätzliche Erinnerungen (Tage vor Fälligkeit)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Maximale Anzahl Benachrichtigungen pro Tag. 0 = unbegrenzt.",
           "notification_bundling_enabled": "Eine zusammengefasste Benachrichtigung senden, wenn mehrere Aufgaben Aufmerksamkeit erfordern.",
           "notification_bundle_threshold": "Mindestanzahl an Aufgaben, um eine gebündelte Benachrichtigung auszulösen.",
+          "notification_walk_enabled": "Nach Erledigt, Überspringen oder Schlummern auf einer Erinnerung kommt die Erinnerung der nächsten dringendsten Aufgabe sofort statt erst nach ihrem eigenen Intervall. So lässt sich die Liste vom Telefon aus abarbeiten. Ruhezeiten, Urlaubsmodus und das Tageslimit gelten weiter.",
           "notification_title_style": "Was als TITEL der Benachrichtigung erscheint. „Standard“ behält den Status-Text (z. B. „Wartung überfällig!“). Objekt- / Aufgabenname helfen, wenn das Smartphone Benachrichtigungen stapelt.",
           "notification_title_prefix": "Steht vor dem Titel jeder Benachrichtigung, bei jedem Format, z. B. der Name des Zuhauses, wenn das Smartphone Erinnerungen von mehr als einem Home Assistant bekommt. Leer = kein Präfix.",
           "notification_language": "Sprache von Titel, Text und Buttons der Benachrichtigungen. Sprache von Home Assistant = wie bisher. Das Panel bleibt in der Sprache jeder Person.",
           "notify_completed": "Haushalts-Info, wenn eine Aufgabe erledigt wurde, mit dem Grund (Panel, QR-/NFC-Scan, To-do-Liste, Sprache, Sensor-Erholung …). „Nur automatische“ meldet nur Erledigungen, die niemand vor Ort ausgelöst hat — Sensor-Erholung, Einkaufslisten-Abhaken, Service-Aufruf einer Automation.",
+          "notify_completed_people": "Für eine Aufgabe mit Personen (Rotation, „Geteilt mit“ oder verantwortliche Person): Sie bekommen die Erledigt-Info zusätzlich auf ihre eigenen Handys. Bei „die anderen Personen“ wird ausgelassen, wer die Aufgabe erledigt hat. Bei „alle Personen“ bekommt sie immer auch, wer die Aufgabe erledigt hat, selbst wenn es nicht die eigene ist. Ruhezeiten, die Stummschaltung der Aufgabe und das Tageslimit gelten wie für die Haushalts-Nachricht, und eine Erledigung zählt einmal. Ohne Wirkung, solange die Erledigt-Benachrichtigungen aus sind.",
           "notify_event_only": "Jede Benachrichtigung löst das Event maintenance_supporter_notification aus. Mit dieser Option übernimmt deine Automation die komplette Zustellung — Wiederholungsintervalle, Ruhezeiten und das Tageslimit bestimmen weiterhin, wann das Event kommt.",
           "notify_extra_data": "JSON oder YAML mit Jinja, wird in die data jedes notify-Aufrufs gemischt (deine Schlüssel gewinnen). Variablen: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Kommagetrennte Vorlaufzeiten, z. B. 14, 3, 0 — am jeweiligen Tag wird eine zusätzliche Erinnerung gesendet. Leer = aus.",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC-Tag-ID",
           "go_back": "Zurück",
           "interval_anchor": "Intervall-Anker",
-          "reading_unit": "Ableseeinheit (für Ablese-Aufgaben, z. B. kWh)",
+          "reading_unit": "Ableseeinheit (z. B. kWh, km)",
           "readings_text": "Ablesewerte (je Zeile: Name | Einheit)",
           "season_months": "Saisonfenster (Monate)",
           "ends_count": "Endet nach (Anzahl)",
@@ -947,7 +974,7 @@
           "schedule_type": "Planungsart",
           "custom_icon": "Aufgabensymbol",
           "go_back": "Zurück",
-          "reading_unit": "Ableseeinheit (für Ablese-Aufgaben, z. B. kWh)"
+          "reading_unit": "Ableseeinheit (z. B. kWh, km)"
         },
         "data_description": {
           "name": "Ein beschreibender Name für diese Aufgabe (z.B. 'Filterreinigung', 'Ölwechsel').",
@@ -1209,6 +1236,26 @@
           "warning_days": "Anzahl der Tage vor dem Fälligkeitsdatum für eine Warnung."
         }
       },
+      "opt_trigger_template": {
+        "title": "Template-Regel",
+        "description": "Die Aufgabe ist fällig, solange dieses Template wahr ist. Das Template muss wahr oder falsch ergeben, zum Beispiel:\n\n`{example}`\n\nEine Template-Regel beobachtet keine eigene Entität.",
+        "data": {
+          "value_template": "Template",
+          "interval_days": "Sicherheitsintervall",
+          "interval_unit": "Intervalleinheit",
+          "trigger_combinator": "Trigger und Intervall kombinieren",
+          "warning_days": "Warntage vor Fälligkeit",
+          "go_back": "Zurück",
+          "auto_complete_on_recovery": "Bei Sensor-Erholung automatisch abschließen"
+        },
+        "data_description": {
+          "value_template": "Ein Text wie on, eine Zahl oder ein Fehler ist keine Antwort: Die Aufgabe bleibt dann, wie sie ist. Ein Falsch zählt nicht, solange eine Entität, die das Template liest, nicht verfügbar ist.",
+          "interval_days": "Optionales zeitbasiertes Sicherheitsintervall zusätzlich zum Sensor-Auslöser.",
+          "interval_unit": "Einheit für das Intervall: Tage, Wochen, Monate oder Jahre. Monate und Jahre folgen dem Kalender.",
+          "trigger_combinator": "Zuerst erfüllt (Standard): Trigger oder abgelaufenes Intervall macht die Aufgabe fällig. Beides erforderlich: Die Aufgabe wird erst fällig, wenn der Trigger ausgelöst hat und das Intervall abgelaufen ist.",
+          "warning_days": "Anzahl der Tage vor dem Fälligkeitsdatum für eine Warnung."
+        }
+      },
       "compound_logic": {
         "title": "Kombinierter Trigger",
         "description": "Wählen Sie, wie mehrere Bedingungen kombiniert werden sollen.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "Der Suchlink muss eine http(s)-URL mit {q} sein.",
       "invalid_schedule": "Der Zeitplan ist unvollständig – wähle mindestens einen Wochentag (oder einen Kalender für eine kalendergesteuerte Aufgabe).",
       "invalid_delta_target": "Beim Zählen des Verbrauchs (Delta-Modus) muss der Zielwert größer als 0 sein.",
-      "invalid_reminder_lead_days": "Ganze Tage zwischen 0 und 365 eingeben, durch Kommas getrennt (z. B. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Ganze Tage zwischen 0 und 365 eingeben, durch Kommas getrennt (z. B. 14, 3, 0).",
+      "template_missing": "Geben Sie ein Template ein. Ein fester Text ändert sich nie und kann deshalb keine Regel sein.",
+      "template_too_long": "Das Template ist zu lang (höchstens {max} Zeichen).",
+      "template_invalid": "Das Template funktioniert nicht: {reason}",
+      "template_not_boolean": "Das Template ergibt {result}, nicht wahr oder falsch."
     },
     "abort": {
       "entity_unavailable": "Die ausgewählte Entität ist gerade nicht verfügbar. Versuche es erneut, sobald sie einen Zustand meldet.",
@@ -1795,6 +1846,7 @@
         "runtime": "Laufzeit",
         "due_date": "Fälligkeitsdatum (von einem Sensor gemeldet)",
         "idle": "Ruhe (tagelang nichts passiert)",
+        "template": "Template (wahr oder falsch)",
         "compound": "Kombiniert (Mehrere Bedingungen)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Alle Erledigungen"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Nur an den Haushalts-Dienst",
+        "others": "Auch an die anderen Personen der Aufgabe",
+        "everyone": "Auch an alle Personen der Aufgabe und immer an den, der sie erledigt hat"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Standard (Status-Titel)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Buttons (auf dem Handy nur Symbole)",
-        "buttons": "Buttons mit Text",
-        "icons": "Symbole (klassisch)"
+        "buttons": "Buttons mit Text"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Wie viele endgültig weg sind. Ohne Angabe eines."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Erinnerungen schlummern lassen",
+      "description": "Schaltet die Erinnerungen einer Aufgabe für die Schlummerdauer aus den Einstellungen stumm. Fälligkeitsdatum und Status bleiben, wie sie sind.",
+      "fields": {
+        "entity_id": {
+          "name": "Aufgabe",
+          "description": "Der Sensor einer oder mehrerer Wartungsaufgaben."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Aufgabe verschieben",
+      "description": "Verschiebt das aktuelle Fälligkeitsdatum einer Aufgabe auf einen späteren Tag. Der Rhythmus der Aufgabe bleibt, wie er ist, und die nächste Erledigung beendet die Verschiebung.",
+      "fields": {
+        "entity_id": {
+          "name": "Aufgabe",
+          "description": "Der Sensor einer oder mehrerer Wartungsaufgaben."
+        },
+        "until": {
+          "name": "Neues Fälligkeitsdatum",
+          "description": "Der Tag, an dem die Aufgabe stattdessen fällig ist. Nicht in der Vergangenheit und höchstens zehn Jahre voraus."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Aufgabe pausieren",
+      "description": "Friert den Zeitplan einer Aufgabe ein, für etwas, das eine Weile außer Betrieb ist: Sie wird nicht fällig, ihre Sensoren werden nicht beobachtet, und es gibt keine Benachrichtigungen, bis sie fortgesetzt wird.",
+      "fields": {
+        "entity_id": {
+          "name": "Aufgabe",
+          "description": "Der Sensor einer oder mehrerer Wartungsaufgaben."
+        },
+        "until": {
+          "name": "Fortsetzen am",
+          "description": "Der Tag, an dem die Pause von selbst endet. Ohne Angabe bleibt die Aufgabe pausiert, bis sie fortgesetzt wird."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Aufgabe fortsetzen",
+      "description": "Beendet die Pause einer Aufgabe. Eine wiederkehrende Aufgabe beginnt ab heute einen neuen Zyklus.",
+      "fields": {
+        "entity_id": {
+          "name": "Aufgabe",
+          "description": "Der Sensor einer oder mehrerer Wartungsaufgaben."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Objekt pausieren",
+      "description": "Friert die Zeitpläne eines Objekts und aller seiner Aufgaben ein, zum Beispiel über den Winter: Nichts wird fällig, und es gibt keine Benachrichtigungen, bis es fortgesetzt wird.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Das Wartungsobjekt."
+        },
+        "until": {
+          "name": "Fortsetzen am",
+          "description": "Der Tag, an dem die Pause von selbst endet. Ohne Angabe bleibt das Objekt pausiert, bis es fortgesetzt wird."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Objekt fortsetzen",
+      "description": "Beendet die Pause eines Objekts. Seine wiederkehrenden Aufgaben beginnen ab heute einen neuen Zyklus.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Das Wartungsobjekt."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Urlaubsmodus einstellen",
+      "description": "Schaltet den Urlaubsmodus ein oder aus und legt den Zeitraum fest. Benachrichtigungen sind während des Zeitraums und des Puffers pausiert. Nur die angegebenen Felder werden geändert.",
+      "fields": {
+        "enabled": {
+          "name": "Urlaubsmodus",
+          "description": "Ob der Urlaubsmodus eingeschaltet ist."
+        },
+        "start": {
+          "name": "Beginn",
+          "description": "Der erste Urlaubstag."
+        },
+        "end": {
+          "name": "Ende",
+          "description": "Der letzte Urlaubstag. Nicht vor dem Beginn."
+        },
+        "buffer_days": {
+          "name": "Puffer (Tage)",
+          "description": "Wie viele Tage nach der Rückkehr die Benachrichtigungen pausiert bleiben."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Objekt aktualisieren",
+      "description": "Ändert die Angaben eines Wartungsobjekts. Nur die angegebenen Felder werden geändert.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Das Wartungsobjekt."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name des Objekts/Geräts."
+        },
+        "area_id": {
+          "name": "Bereich",
+          "description": "Bereich, dem das Gerät zugeordnet wird."
+        },
+        "manufacturer": {
+          "name": "Hersteller",
+          "description": "Der Hersteller des Objekts."
+        },
+        "model": {
+          "name": "Modell",
+          "description": "Die Modellbezeichnung oder -nummer."
+        },
+        "serial_number": {
+          "name": "Seriennummer",
+          "description": "Die Seriennummer des Objekts."
+        },
+        "installation_date": {
+          "name": "Installationsdatum",
+          "description": "Wann dieses Objekt installiert oder gekauft wurde."
+        },
+        "warranty_expiry": {
+          "name": "Garantieablauf",
+          "description": "Garantieablaufdatum (für Bestandsverwaltung und Erinnerungen)."
+        },
+        "documentation_url": {
+          "name": "Dokumentations-URL",
+          "description": "Link zu einer Anleitung oder Herstellerseite; ein App-Link wie obsidian:// geht auch."
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": "Freie Notizen zum Objekt — Teilenummern, Verfahren, Einstellungs-Erinnerungen, etc."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Objekt löschen",
+      "description": "Löscht ein Wartungsobjekt mit allen Aufgaben, Ersatzteilen, Dokumenten und dem Verlauf. Das kann nicht rückgängig gemacht werden. Als Alternative lässt es sich im Panel archivieren.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Das Wartungsobjekt."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Ersatzteil bestellt",
+      "description": "Ein Ersatzteil wurde bestellt und kommt später: Die Bestellung wird am Teil vermerkt, und seine Kauf-Aufgabe wartet auf die Lieferung. Das Buchen des Kaufs oder das Erledigen der Kauf-Aufgabe schließt die Bestellung ab.",
+      "fields": {
+        "entity_id": {
+          "name": "Ersatzteil",
+          "description": "Der Bestandssensor eines oder mehrerer Ersatzteile."
+        },
+        "quantity": {
+          "name": "Menge",
+          "description": "Wie viele bestellt wurden: Packungen, wenn das Teil eine Packungsgröße hat, sonst Einheiten. Ohne Angabe die Nachkaufmenge des Teils."
+        },
+        "expected_date": {
+          "name": "Erwartet am",
+          "description": "Der Tag, an dem die Lieferung erwartet wird. Die Kauf-Aufgabe wartet bis dahin."
+        },
+        "note": {
+          "name": "Notiz",
+          "description": "Eine Notiz zur Bestellung, etwa der Laden oder die Bestellnummer."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Ersatzteil-Bestellung stornieren",
+      "description": "Die Bestellung kam nicht zustande: Das Teil ist nicht mehr bestellt, und seine Kauf-Aufgabe ist wieder fällig, wenn der Bestand niedrig ist.",
+      "fields": {
+        "entity_id": {
+          "name": "Ersatzteil",
+          "description": "Der Bestandssensor eines oder mehrerer Ersatzteile."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Objekte auflisten",
+      "description": "Gibt die Wartungsobjekte zurück (ID, Name, Bereich, ob pausiert oder archiviert und wie viele ihrer Aufgaben bald fällig, überfällig oder ausgelöst sind), für Automationen und Skripte."
+    },
+    "list_parts": {
+      "name": "Ersatzteile auflisten",
+      "description": "Gibt die Ersatzteile zurück (Bestandssensor, Name, Bestand, ob niedrig, eine offene Bestellung), für Automationen und Skripte.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Gibt nur die Ersatzteile dieses Wartungsobjekts zurück."
+        },
+        "low_only": {
+          "name": "Nur niedriger Bestand",
+          "description": "Gibt nur Teile zurück, deren Bestand auf oder unter der Nachkauf-Schwelle liegt."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} ist ein Ersatzteil ohne gezählten Bestand."
+    },
+    "already_paused": {
+      "message": "Bereits pausiert."
+    },
+    "not_paused": {
+      "message": "Nicht pausiert."
+    },
+    "template_missing": {
+      "message": "Geben Sie ein Template ein. Ein fester Text ändert sich nie und kann deshalb keine Regel sein."
+    },
+    "template_too_long": {
+      "message": "Das Template ist zu lang (höchstens {max} Zeichen)."
+    },
+    "template_invalid": {
+      "message": "Das Template funktioniert nicht: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Das Template ergibt {result}, nicht wahr oder falsch."
+    },
+    "template_admin_only": {
+      "message": "Nur ein Administrator kann eine Template-Regel anlegen oder ändern."
     }
   },
   "triggers": {

@@ -1,19 +1,19 @@
 /**
- * The beta overview as Home Assistant's list pages (Settings › Entities,
+ * The overview as Home Assistant's list pages (Settings › Entities,
  * 2026.11): one toolbar of chips (Filters, selection mode, a search over the
  * list, Group by, Sort by), the filters in a pane beside the list, a header
  * row that sorts, the create button at the bottom right. Before it, six HA
  * selects in two rows of 56 px, and the "All" choices read as empty fields
- * (2026-11-01). Classic keeps its filter bar.
+ * (2026-11-01).
  */
 
 import { expect } from "@open-wc/testing";
 import { setViewport } from "@web/test-runner-commands";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
-import { setBetaUi } from "../helpers/beta-ui";
 import "../components/ms-ha-select";
 
-// Home Assistant's elements the beta UI builds on, stubbed as beta-ui.test does.
+// Home Assistant's elements the panel builds on, stubbed: with ha-dropdown
+// registered, Group by and Sort by draw as chips with a menu.
 for (const tag of ["ha-dropdown", "ha-dropdown-item", "wa-divider", "ha-adaptive-dialog", "ha-select", "ha-input", "ha-switch",
   "ha-checkbox", "ha-settings-row", "ha-expansion-panel", "ha-alert", "ha-tab-group", "ha-tab-group-tab"]) {
   if (!customElements.get(tag)) customElements.define(tag, class extends HTMLElement {});
@@ -32,29 +32,25 @@ async function settle(el: Panel) {
   await el.updateComplete;
 }
 
-async function overview(beta = true) {
+async function overview() {
   const { el } = await mountPanel([
     obj("e1", [task({ name: "Clean the air filter", status: "overdue", days_until_due: -3 }), task({ name: "Annual service" })], "Heat pump"),
     obj("e2", [task({ name: "Descale", status: "due_soon", days_until_due: 4 })], "Washing machine"),
   ]);
   const panel = el as unknown as Panel;
-  // The household's switch, as the panel's settings would bring it.
-  setBetaUi(beta);
-  panel.requestUpdate();
   await settle(panel);
   return panel;
 }
 
 const names = (p: Panel) => [...sr(p).querySelectorAll(".task-table .task-row:not(.virt-sizer) .cell.task-name")].map((n) => n.textContent!.trim());
 
-describe("beta overview: Home Assistant's list page", () => {
+describe("overview: Home Assistant's list page", () => {
   beforeEach(() => {
     resetTaskSeq();
     localStorage.clear();
     localStorage.setItem("msp-overview-tab", "dashboard");
   });
   afterEach(async () => {
-    setBetaUi(false);
     localStorage.clear();
     await setViewport({ width: 800, height: 600 });
   });
@@ -128,12 +124,6 @@ describe("beta overview: Home Assistant's list page", () => {
     expect(p._sortMode).to.equal("task_name");
     expect(sr(p).querySelector(".task-head .th-task")!.getAttribute("aria-sort")).to.equal("ascending");
     expect(names(p)).to.deep.equal(["Annual service", "Clean the air filter", "Descale"]);
-  });
-
-  it("classic keeps its filter bar and no toolbar", async () => {
-    const p = await overview(false);
-    expect(sr(p).querySelector(".filter-bar") !== null).to.equal(true);
-    expect(sr(p).querySelector(".ms-toolbar, .task-head, .ms-fab-wrapper") === null).to.equal(true);
   });
 
   it("HA's select shows an \"All\" choice (value \"\") instead of an empty field", async () => {

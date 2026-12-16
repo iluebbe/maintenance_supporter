@@ -24,7 +24,6 @@ from .const import (
     CONF_ACTION_SNOOZE_ENABLED,
     CONF_ADMIN_PANEL_USER_IDS,
     CONF_ADVANCED_ADAPTIVE,
-    CONF_ADVANCED_BETA_EDITOR,
     CONF_ADVANCED_BUDGET,
     CONF_ADVANCED_CHECKLISTS,
     CONF_ADVANCED_COMPLETION_ACTIONS,
@@ -61,8 +60,10 @@ from .const import (
     CONF_NOTIFICATION_LANGUAGE,
     CONF_NOTIFICATION_TITLE_PREFIX,
     CONF_NOTIFICATION_TITLE_STYLE,
+    CONF_NOTIFICATION_WALK_ENABLED,
     CONF_NOTIFICATIONS_ENABLED,
     CONF_NOTIFY_COMPLETED,
+    CONF_NOTIFY_COMPLETED_PEOPLE,
     CONF_NOTIFY_DUE_SOON_ENABLED,
     CONF_NOTIFY_DUE_SOON_INTERVAL,
     CONF_NOTIFY_EVENT_ONLY,
@@ -106,6 +107,8 @@ from .const import (
     NOTIFICATION_LANGUAGE_AUTO,
     NOTIFICATION_LANGUAGE_NAMES,
     NOTIFY_COMPLETED_MODES,
+    NOTIFY_COMPLETED_PEOPLE_HOUSEHOLD,
+    NOTIFY_COMPLETED_PEOPLE_MODES,
     PARTS_COST_MODES,
     ROW_ACTION_STYLES,
     TIME_HHMMSS_PATTERN,
@@ -845,10 +848,6 @@ class GlobalOptionsFlow(OptionsFlow):
                         CONF_ADVANCED_PLACES,
                         default=self._opt(CONF_ADVANCED_PLACES),
                     ): selector.BooleanSelector(),
-                    vol.Optional(
-                        CONF_ADVANCED_BETA_EDITOR,
-                        default=self._opt(CONF_ADVANCED_BETA_EDITOR),
-                    ): selector.BooleanSelector(),
                 }
             ),
         )
@@ -962,13 +961,6 @@ class GlobalOptionsFlow(OptionsFlow):
                 columns = kept + [c for c in picked if c not in kept]
                 # The name column is not optional (the panel greys it out).
                 user_input[CONF_OBJECTS_TABLE_COLUMNS] = columns if "name" in columns else ["name", *columns]
-
-            # The form shows the style the rows have; while nobody has chosen
-            # one, saving it unchanged keeps it unchosen (the new look's icons).
-            if CONF_ROW_ACTION_STYLE not in self._current and user_input.get(
-                CONF_ROW_ACTION_STYLE
-            ) == shown_row_action_style(self._current):
-                user_input.pop(CONF_ROW_ACTION_STYLE, None)
 
             if not errors:
                 return self._save_and_return(user_input)
@@ -1322,6 +1314,12 @@ class GlobalOptionsFlow(OptionsFlow):
                             min=_BUNDLE_MIN, max=_BUNDLE_MAX, step=1, mode=selector.NumberSelectorMode.BOX
                         )
                     ),
+                    # After a reminder's button, the next task's reminder
+                    # at once (helpers/notification_walk).
+                    vol.Optional(
+                        CONF_NOTIFICATION_WALK_ENABLED,
+                        default=self._opt(CONF_NOTIFICATION_WALK_ENABLED),
+                    ): selector.BooleanSelector(),
                     # v1.4.0 (#44): notification title style
                     vol.Optional(
                         CONF_NOTIFICATION_TITLE_STYLE,
@@ -1369,6 +1367,21 @@ class GlobalOptionsFlow(OptionsFlow):
                             options=list(NOTIFY_COMPLETED_MODES),
                             mode=selector.SelectSelectorMode.DROPDOWN,
                             translation_key="notify_completed",
+                        )
+                    ),
+                    # D#298: who else hears of a completion besides the
+                    # household service. A stored value nobody knows shows
+                    # as the default: the select would refuse the form.
+                    vol.Optional(
+                        CONF_NOTIFY_COMPLETED_PEOPLE,
+                        default=self._opt(CONF_NOTIFY_COMPLETED_PEOPLE)
+                        if self._opt(CONF_NOTIFY_COMPLETED_PEOPLE) in NOTIFY_COMPLETED_PEOPLE_MODES
+                        else NOTIFY_COMPLETED_PEOPLE_HOUSEHOLD,
+                    ): selector.SelectSelector(
+                        selector.SelectSelectorConfig(
+                            options=list(NOTIFY_COMPLETED_PEOPLE_MODES),
+                            mode=selector.SelectSelectorMode.DROPDOWN,
+                            translation_key="notify_completed_people",
                         )
                     ),
                     # 2.80 (#165) / #173: your own notification rule — the same

@@ -48,6 +48,12 @@ class TaskResult:
     trigger_active: bool = False
     trigger_current_value: float | None = None
     trigger_entity_state: str = TriggerEntityState.AVAILABLE
+    # A template rule: why its template gives no verdict right now.
+    trigger_problem: str | None = None
+    # The local day the rule became active, while it is (#296): the date a
+    # to-do row carries for a task that has none of its own. None when the
+    # activation is not on record.
+    triggered_since: str | None = None
     # Counter in delta mode: the baseline and the progress since it.
     trigger_baseline_value: float | None = None
     trigger_current_delta: float | None = None

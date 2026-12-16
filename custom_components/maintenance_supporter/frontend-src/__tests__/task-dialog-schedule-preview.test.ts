@@ -10,7 +10,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountCreate(previewResponse: {
   occurrences: string[];
@@ -45,6 +45,7 @@ describe("task-dialog schedule preview (#83)", () => {
     (el as any)._nth = "2";
     (el as any)._nthWeekday = "5";
     (el as any)._seasonMonths = [1, 7];
+    await openTaskSection(el, "schedule");
     await settle(el);
 
     const req = sent.find((m) => m.type === "maintenance_supporter/schedule/preview") as any;
@@ -68,12 +69,15 @@ describe("task-dialog schedule preview (#83)", () => {
     (el as any)._intervalDays = "7";
     (el as any)._endsMode = "count";
     (el as any)._endsCount = "2";
+    await openTaskSection(el, "schedule");
     await settle(el);
     const box = el.shadowRoot!.querySelector(".schedule-preview");
     expect(box!.textContent).to.contain("series ends");
 
     (el as any)._scheduleType = "manual";
     await settle(el);
-    expect(el.shadowRoot!.querySelector(".schedule-preview")).to.equal(null);
+    // Still the schedule's section: the box is gone because of the kind.
+    expect(!!el.shadowRoot!.querySelector(".rules-sidebar.open .schedule-section"), "the schedule section is open").to.equal(true);
+    expect(!!el.shadowRoot!.querySelector(".schedule-preview"), "no preview for a manual schedule").to.equal(false);
   });
 });

@@ -325,7 +325,7 @@ async def test_repair_replace_then_restart_does_not_reissue(hass: HomeAssistant,
 
     old_issue = f"missing_trigger_{obj_entry.entry_id}_{TASK_ID_1}_sensor.f1_gone"
     with patch(
-        "custom_components.maintenance_supporter.coordinator.STARTUP_GRACE_PERIOD_SECONDS",
+        "custom_components.maintenance_supporter.coordinator_refresh.STARTUP_GRACE_PERIOD_SECONDS",
         0,
     ):
         for _ in range(MISSING_ENTITY_THRESHOLD_REFRESHES + 1):
@@ -355,7 +355,7 @@ async def test_repair_replace_then_restart_does_not_reissue(hass: HomeAssistant,
     await simulate_restart(hass, global_entry, obj_entry)
     coordinator = obj_entry.runtime_data.coordinator
     with patch(
-        "custom_components.maintenance_supporter.coordinator.STARTUP_GRACE_PERIOD_SECONDS",
+        "custom_components.maintenance_supporter.coordinator_refresh.STARTUP_GRACE_PERIOD_SECONDS",
         0,
     ):
         for _ in range(MISSING_ENTITY_THRESHOLD_REFRESHES + 1):
@@ -397,7 +397,7 @@ async def test_missing_trigger_entity_issue_clears_when_entity_returns(
 
     issue_id = f"missing_trigger_{obj_entry.entry_id}_{TASK_ID_1}_sensor.j1_source"
     with patch(
-        "custom_components.maintenance_supporter.coordinator.STARTUP_GRACE_PERIOD_SECONDS",
+        "custom_components.maintenance_supporter.coordinator_refresh.STARTUP_GRACE_PERIOD_SECONDS",
         0,
     ):
         for _ in range(MISSING_ENTITY_THRESHOLD_REFRESHES + 1):

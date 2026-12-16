@@ -2,14 +2,15 @@
  * #252: a task's own notification texts in the task dialog. Per kind a title
  * and a message; the save sends them cleaned, or null for the standard
  * texts. "Triggered" is offered where the task has a sensor rule. The rule
- * summary says so, and the trace names the kinds an edit touched.
+ * summary says so, and the trace names the kinds an edit touched. The texts
+ * sit in the dialog's Notifications section, which the dialog tests open.
  */
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import { cleanNotificationTexts, ownTextKinds } from "../helpers/notification-texts.js";
 import { changeValue } from "../helpers/task-trace.js";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 import type { NotificationTexts } from "../types.js";
 import cleaningVectors from "./fixtures/notification-texts-vectors.json";
 
@@ -64,6 +65,7 @@ describe("task dialog: own notification texts (#252)", () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e1", baseTask as never);
     await el.updateComplete;
+    await openTaskSection(el, "notifications");
     expect(kinds(el)).to.deep.equal(["due_soon", "due_today", "overdue", "completed"]);
     expect(el.shadowRoot!.querySelector(".notify-texts")!.textContent).to.contain("{task} {object} {days} {due}");
     await (el as unknown as Priv)._save();
@@ -75,6 +77,7 @@ describe("task dialog: own notification texts (#252)", () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e1", { ...baseTask, notification_texts: { due_soon: { title: "Bins tonight" } } } as never);
     await el.updateComplete;
+    await openTaskSection(el, "notifications");
     const title = el.shadowRoot!.querySelector<HTMLElement & { value: string }>('.notify-text[data-kind="due_soon"] .notify-text-title')!;
     expect(title.value).to.equal("Bins tonight");
     const block = el.shadowRoot!.querySelector(".notify-texts") as HTMLElement & { open?: boolean; expanded?: boolean };
@@ -96,6 +99,7 @@ describe("task dialog: own notification texts (#252)", () => {
       trigger_config: { type: "threshold", entity_id: "sensor.tank", trigger_below: 10 },
     } as never);
     await el.updateComplete;
+    await openTaskSection(el, "notifications");
     expect(kinds(el)).to.deep.equal(["due_soon", "due_today", "overdue", "triggered", "completed"]);
     expect(el.shadowRoot!.querySelector('.notify-text[data-kind="triggered"]')!.textContent).to.contain("{detail}");
   });

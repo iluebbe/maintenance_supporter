@@ -9,7 +9,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountDialog(adaptiveFeature = true): Promise<{ el: MaintenanceTaskDialog; sent: SentMessage[] }> {
   const { hass, sent } = createMockHass({
@@ -39,12 +39,20 @@ function adaptiveSectionShown(el: MaintenanceTaskDialog): boolean {
     .some((s) => /adaptive/i.test(s.textContent || ""));
 }
 
+/** The adaptive section sits at the foot of the schedule's section, and the
+ *  dialog draws one section at a time: open that one, and say so, so that
+ *  "no adaptive section" is read from a schedule that is in view. */
+async function openSchedule(el: MaintenanceTaskDialog): Promise<void> {
+  await openTaskSection(el, "schedule");
+  expect(!!el.shadowRoot!.querySelector(".rules-sidebar.open .schedule-section"), "the schedule section is open").to.be.true;
+}
+
 describe("task-dialog adaptive section (flow parity)", () => {
   it("renders the section and reveals tuning fields when enabled", async () => {
     const { el } = await mountDialog();
     await el.openCreate("e");
     (el as any)._scheduleType = "time_based";
-    await el.updateComplete;
+    await openSchedule(el);
     const sections = [...el.shadowRoot!.querySelectorAll("details.ca-section summary, details.adaptive-section summary")]
       .map((s) => s.textContent?.trim());
     expect(sections.some((s) => /adaptive/i.test(s || "")), "adaptive section present").to.be.true;
@@ -59,7 +67,7 @@ describe("task-dialog adaptive section (flow parity)", () => {
     const { el } = await mountDialog(false);
     await el.openCreate("e");
     (el as any)._scheduleType = "time_based";
-    await el.updateComplete;
+    await openSchedule(el);
     expect(adaptiveSectionShown(el)).to.be.false;
   });
 
@@ -70,7 +78,7 @@ describe("task-dialog adaptive section (flow parity)", () => {
       interval_days: 30, warning_days: 7, enabled: true,
       adaptive_config: { enabled: true, ewa_alpha: 0.3, min_interval_days: 7, max_interval_days: 90 },
     } as any);
-    await el.updateComplete;
+    await openSchedule(el);
     expect(adaptiveSectionShown(el)).to.be.true;
   });
 
@@ -78,7 +86,7 @@ describe("task-dialog adaptive section (flow parity)", () => {
     const { el } = await mountDialog();
     await el.openCreate("e");
     (el as any)._scheduleType = "manual";
-    await el.updateComplete;
+    await openSchedule(el);
     const sections = [...el.shadowRoot!.querySelectorAll("details.ca-section summary, details.adaptive-section summary")]
       .map((s) => s.textContent?.trim());
     expect(sections.some((s) => /adaptive/i.test(s || ""))).to.be.false;
@@ -188,7 +196,7 @@ describe("task-dialog compound condition attribute (flow parity)", () => {
         forMinutes: "0", targetValue: "", deltaMode: false, fromState: "", toState: "",
         targetChanges: "", runtimeHours: "", onStates: "", carry: {} },
     ];
-    await el.updateComplete;
+    await openTaskSection(el, "trigger");
     await new Promise((r) => setTimeout(r, 50)); // let the lazy fetch resolve
     await el.updateComplete;
     const row = el.shadowRoot!.querySelector(".compound-condition");

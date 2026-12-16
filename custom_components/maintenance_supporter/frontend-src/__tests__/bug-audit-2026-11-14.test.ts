@@ -250,44 +250,40 @@ describe("F9-3: \"On weekdays\" needs a day", () => {
   const saveButton = (root: ShadowRoot) =>
     [...root.querySelectorAll(".dialog-actions ha-button")].pop() as (HTMLElement & { disabled?: boolean }) | undefined;
 
-  for (const beta of [false, true]) {
-    it(`unticking the last day blocks Save and says why (${beta ? "new look" : "classic"})`, async () => {
-      const mock = createMockHass();
-      const el = await fixture<MaintenanceTaskDialog>(
-        html`<maintenance-task-dialog .hass=${mock.hass} .betaEditor=${beta}></maintenance-task-dialog>`,
-      );
-      const p = el as unknown as TaskDialogPriv;
-      const root = () => el.shadowRoot!;
-      await el.openEdit("e1", {
-        id: "t1", name: "Put the bins out", type: "custom", warning_days: 0, enabled: true,
-        schedule_type: "weekdays", schedule: { kind: "weekdays", weekdays: [1] },
-      } as never);
-      await el.updateComplete;
-      if (beta) {
-        (root().querySelector('.rule-row[data-row="schedule"] .rule-main') as HTMLElement).click();
-        await el.updateComplete;
-      }
-      expect(p._scheduleType).to.equal("weekdays");
-      expect(root().querySelector(".weekday-chip") !== null, "the day chips").to.be.true;
-      expect(root().querySelector(".weekdays-required") === null, "no hint with a day").to.be.true;
-      expect(saveButton(root())?.disabled === true, "Save is open").to.be.false;
+  it("unticking the last day blocks Save and says why", async () => {
+    const mock = createMockHass();
+    const el = await fixture<MaintenanceTaskDialog>(
+      html`<maintenance-task-dialog .hass=${mock.hass}></maintenance-task-dialog>`,
+    );
+    const p = el as unknown as TaskDialogPriv;
+    const root = () => el.shadowRoot!;
+    await el.openEdit("e1", {
+      id: "t1", name: "Put the bins out", type: "custom", warning_days: 0, enabled: true,
+      schedule_type: "weekdays", schedule: { kind: "weekdays", weekdays: [1] },
+    } as never);
+    await el.updateComplete;
+    (root().querySelector('.rule-row[data-row="schedule"] .rule-main') as HTMLElement).click();
+    await el.updateComplete;
+    expect(p._scheduleType).to.equal("weekdays");
+    expect(root().querySelector(".weekday-chip") !== null, "the day chips").to.be.true;
+    expect(root().querySelector(".weekdays-required") === null, "no hint with a day").to.be.true;
+    expect(saveButton(root())?.disabled === true, "Save is open").to.be.false;
 
-      p._toggleWeekday(1);
-      await el.updateComplete;
-      expect(p._weekdays).to.deep.equal([]);
-      expect(root().querySelector(".weekdays-required")?.textContent?.trim()).to.equal("Pick at least one weekday.");
-      expect(saveButton(root())?.disabled === true, "Save waits for a day").to.be.true;
-      await p._save();
-      expect(saves(mock.sent).length, "nothing sent").to.equal(0);
+    p._toggleWeekday(1);
+    await el.updateComplete;
+    expect(p._weekdays).to.deep.equal([]);
+    expect(root().querySelector(".weekdays-required")?.textContent?.trim()).to.equal("Pick at least one weekday.");
+    expect(saveButton(root())?.disabled === true, "Save waits for a day").to.be.true;
+    await p._save();
+    expect(saves(mock.sent).length, "nothing sent").to.equal(0);
 
-      p._toggleWeekday(3);
-      await el.updateComplete;
-      expect(root().querySelector(".weekdays-required") === null, "the hint goes with a day").to.be.true;
-      await p._save();
-      const sent = saves(mock.sent).pop() as Record<string, unknown>;
-      expect((sent.schedule as { weekdays: number[] }).weekdays).to.deep.equal([3]);
-    });
-  }
+    p._toggleWeekday(3);
+    await el.updateComplete;
+    expect(root().querySelector(".weekdays-required") === null, "the hint goes with a day").to.be.true;
+    await p._save();
+    const sent = saves(mock.sent).pop() as Record<string, unknown>;
+    expect((sent.schedule as { weekdays: number[] }).weekdays).to.deep.equal([3]);
+  });
 });
 
 // ─── F9-4: Complete in the quick actions ────────────────────────────────
@@ -399,7 +395,7 @@ describe("F9-5: a first load that failed is repeated once the server answers", (
     updateComplete: Promise<unknown>;
     _features: { checklists: boolean };
     _groups: Record<string, unknown>;
-    _initialLoadDone: boolean;
+    _links: { initialLoadDone: boolean };
     _objects: unknown[];
   };
 
@@ -414,7 +410,7 @@ describe("F9-5: a first load that failed is repeated once the server answers", (
     });
     const panel = el as unknown as PanelPriv;
     expect(panel._features.checklists, "the defaults after the failed load").to.be.false;
-    expect(panel._initialLoadDone, "nothing to follow a link on yet").to.be.false;
+    expect(panel._links.initialLoadDone, "nothing to follow a link on yet").to.be.false;
 
     up.now = true;
     const before = sent.filter((m) => m.type === "maintenance_supporter/settings").length;
@@ -423,7 +419,7 @@ describe("F9-5: a first load that failed is repeated once the server answers", (
     await waitUntil(() => panel._features.checklists === true, "the features are read again");
     expect(sent.filter((m) => m.type === "maintenance_supporter/settings").length).to.equal(before + 1);
     expect(Object.keys(panel._groups)).to.deep.equal(["g1"]);
-    expect(panel._initialLoadDone).to.be.true;
+    expect(panel._links.initialLoadDone).to.be.true;
 
     // Complete now: another snapshot asks for nothing.
     const settled = sent.filter((m) => m.type === "maintenance_supporter/settings").length;

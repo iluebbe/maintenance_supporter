@@ -115,7 +115,7 @@
           "schedule_type": "Schedule type",
           "custom_icon": "Task icon",
           "go_back": "Go back",
-          "reading_unit": "Reading unit (for reading tasks, e.g. kWh)"
+          "reading_unit": "Reading unit (e.g. kWh, km)"
         },
         "data_description": {
           "name": "A descriptive name for this task (e.g., 'Filter Cleaning', 'Oil Change').",
@@ -371,6 +371,27 @@
           "go_back": "Return to trigger type selection without saving."
         }
       },
+      "trigger_template": {
+        "title": "Template rule",
+        "description": "The task is due while this template is true. The template must give true or false, for example:\n\n`{example}`\n\nA template rule watches no entity of its own.",
+        "data": {
+          "value_template": "Template",
+          "interval_days": "Safety interval",
+          "interval_unit": "Interval unit",
+          "trigger_combinator": "Combine trigger and interval",
+          "warning_days": "Warning days before due",
+          "go_back": "Go back",
+          "auto_complete_on_recovery": "Auto-complete when the sensor recovers"
+        },
+        "data_description": {
+          "value_template": "A text such as on, a number or an error is no answer: the task then stays as it is. A false does not count while an entity the template reads is unavailable.",
+          "interval_days": "Optional time-based safety interval in addition to the sensor trigger.",
+          "interval_unit": "Unit for the interval: days, weeks, months or years. Months and years follow the calendar.",
+          "trigger_combinator": "Whichever first (default): trigger or elapsed interval makes the task due. Both required: the task only becomes due once the trigger fired and the interval elapsed.",
+          "warning_days": "Number of days before due date to show a warning.",
+          "go_back": "Return to trigger type selection without saving."
+        }
+      },
       "compound_logic": {
         "title": "Compound Trigger",
         "description": "Choose how multiple conditions should be combined.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "This NFC tag is already linked to another task.",
       "invalid_shopping_list_entity": "The shopping list must be a to-do entity (todo.…).",
       "invalid_schedule": "The schedule is incomplete — pick at least one weekday (or a calendar for a calendar-driven task).",
-      "invalid_delta_target": "When counting accumulated use (delta mode), the target value must be greater than 0."
+      "invalid_delta_target": "When counting accumulated use (delta mode), the target value must be greater than 0.",
+      "template_missing": "Enter a template. A fixed text never changes, so it cannot be a rule.",
+      "template_too_long": "The template is too long (at most {max} characters).",
+      "template_invalid": "The template does not work: {reason}",
+      "template_not_boolean": "The template gives {result}, not true or false."
     },
     "abort": {
       "already_configured": "This maintenance object is already configured.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Checklists",
           "advanced_schedule_time_visible": "Time-of-day scheduling",
           "advanced_completion_actions_visible": "Completion actions",
-          "advanced_places_visible": "Places",
-          "advanced_beta_editor_visible": "New look and task editor"
+          "advanced_places_visible": "Places"
         },
         "data_description": {
           "advanced_adaptive_visible": "Show EWA, Weibull analysis, and interval suggestions for tasks.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Show task checklists for step-by-step completion.",
           "advanced_schedule_time_visible": "Allow tasks to become overdue at a specific time of day instead of midnight.",
           "advanced_completion_actions_visible": "Per-task HA action on complete + quick-complete QR with pre-set values.",
-          "advanced_places_visible": "Objects maintained at another place (a Home Assistant zone): reminders only while somebody is there, and a message on arrival.",
-          "advanced_beta_editor_visible": "Home Assistant's own controls across the panel, tasks as rules like the automation editor, and a trace of each task. On by default; switch it off for the classic look."
+          "advanced_places_visible": "Objects maintained at another place (a Home Assistant zone): reminders only while somebody is there, and a message on arrival."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Max notifications per day",
           "notification_bundling_enabled": "Bundle notifications",
           "notification_bundle_threshold": "Bundle threshold",
+          "notification_walk_enabled": "Send the next task after a button",
           "notification_title_style": "Notification title style",
           "notification_title_prefix": "Notification title prefix",
           "notification_language": "Notification language",
           "notify_completed": "Completion notifications",
+          "notify_completed_people": "Completion news for the task's people",
           "notify_event_only": "Only fire the event, send nothing myself",
           "notify_extra_data": "Extra notification data (template)",
           "reminder_lead_days": "Extra reminders (days before due)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Maximum number of notifications per day. Set to 0 for unlimited.",
           "notification_bundling_enabled": "Send a single summary notification when multiple tasks need attention.",
           "notification_bundle_threshold": "Minimum number of tasks to trigger a bundled notification.",
+          "notification_walk_enabled": "After Complete, Skip or Snooze on a reminder, the reminder of the next most urgent task is sent right away instead of at its own interval, so the list can be worked through from the phone. Quiet hours, vacation mode and the daily limit still apply.",
           "notification_title_style": "What appears as the notification's TITLE. Default keeps the per-status text (e.g. 'Maintenance overdue!'). Object name / Task name help when phone notifications stack.",
           "notification_title_prefix": "Put in front of every notification's title, with every title style, e.g. the home's name when your phone gets reminders from more than one Home Assistant. Empty = no prefix.",
           "notification_language": "The language of the notifications' titles, messages and buttons. Home Assistant language = as before. The panel keeps each person's own language.",
           "notify_completed": "Household news when a task is completed, with the reason (panel, QR / NFC scan, to-do list, voice, sensor recovery …). \"Automatic only\" announces just the completions nobody made on the spot — sensor recovery, shopping-list check-off, an automation's service call.",
+          "notify_completed_people": "For a task with people (a rotation, \"Shared with\" or a responsible person): they also get the completion news on their own phones. With \"other people\", whoever completed the task is left out. With \"everyone\", whoever completed it always hears of it, also on a task that is not theirs. Quiet hours, the task's mute and the daily limit apply as for the household message, and a completion counts once. No effect while completion notifications are off.",
           "notify_event_only": "Every notification fires the event maintenance_supporter_notification. With this on, your automation is the whole delivery — repeat intervals, quiet hours and the daily cap still decide when the event fires.",
           "notify_extra_data": "JSON or YAML with Jinja, merged into every notify call's data (your keys win). Variables: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Comma-separated lead times, e.g. 14, 3, 0 — one extra reminder fires on each matching day. Empty = off.",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC tag ID",
           "go_back": "Go back",
           "interval_anchor": "Interval anchor",
-          "reading_unit": "Reading unit (for reading tasks, e.g. kWh)",
+          "reading_unit": "Reading unit (e.g. kWh, km)",
           "readings_text": "Readings (one per line: Name | Unit)",
           "season_months": "Seasonal window (months)",
           "ends_count": "Ends after (number of times)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Schedule type",
           "custom_icon": "Task icon",
           "go_back": "Go back",
-          "reading_unit": "Reading unit (for reading tasks, e.g. kWh)"
+          "reading_unit": "Reading unit (e.g. kWh, km)"
         },
         "data_description": {
           "name": "A descriptive name for this task (e.g., 'Filter Cleaning', 'Oil Change').",
@@ -1317,6 +1344,26 @@
           "warning_days": "Number of days before due date to show a warning."
         }
       },
+      "opt_trigger_template": {
+        "title": "Template rule",
+        "description": "The task is due while this template is true. The template must give true or false, for example:\n\n`{example}`\n\nA template rule watches no entity of its own.",
+        "data": {
+          "value_template": "Template",
+          "interval_days": "Safety interval",
+          "interval_unit": "Interval unit",
+          "trigger_combinator": "Combine trigger and interval",
+          "warning_days": "Warning days before due",
+          "go_back": "Go back",
+          "auto_complete_on_recovery": "Auto-complete when the sensor recovers"
+        },
+        "data_description": {
+          "value_template": "A text such as on, a number or an error is no answer: the task then stays as it is. A false does not count while an entity the template reads is unavailable.",
+          "interval_days": "Optional time-based safety interval in addition to the sensor trigger.",
+          "interval_unit": "Unit for the interval: days, weeks, months or years. Months and years follow the calendar.",
+          "trigger_combinator": "Whichever first (default): trigger or elapsed interval makes the task due. Both required: the task only becomes due once the trigger fired and the interval elapsed.",
+          "warning_days": "Number of days before due date to show a warning."
+        }
+      },
       "object_settings": {
         "title": "Object Settings",
         "description": "Edit object details.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "The search link must be an http(s) URL containing {q}.",
       "invalid_schedule": "The schedule is incomplete — pick at least one weekday (or a calendar for a calendar-driven task).",
       "invalid_delta_target": "When counting accumulated use (delta mode), the target value must be greater than 0.",
-      "invalid_reminder_lead_days": "Enter whole days between 0 and 365, separated by commas (e.g. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Enter whole days between 0 and 365, separated by commas (e.g. 14, 3, 0).",
+      "template_missing": "Enter a template. A fixed text never changes, so it cannot be a rule.",
+      "template_too_long": "The template is too long (at most {max} characters).",
+      "template_invalid": "The template does not work: {reason}",
+      "template_not_boolean": "The template gives {result}, not true or false."
     },
     "abort": {
       "entity_unavailable": "The selected entity is not available right now. Try again once it reports a state.",
@@ -1795,6 +1846,7 @@
         "runtime": "Runtime",
         "due_date": "Due date (reported by a sensor)",
         "idle": "Idle (nothing happened for days)",
+        "template": "Template (true or false)",
         "compound": "Compound (Multiple Conditions)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "All completions"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Household service only",
+        "others": "Also the task's other people",
+        "everyone": "Also everyone of the task, and always whoever completed it"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Default (per-status title)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Buttons (icons only on phones)",
-        "buttons": "Buttons with text",
-        "icons": "Icons (classic)"
+        "buttons": "Buttons with text"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "How many are gone for good. One when left out."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Snooze reminders",
+      "description": "Mute the reminders of a task for the snooze duration from the settings. The due date and the status stay as they are.",
+      "fields": {
+        "entity_id": {
+          "name": "Task",
+          "description": "The sensor of one or more maintenance tasks."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Postpone task",
+      "description": "Move the current due date of a task to a later day. The task's rhythm stays as it is, and the next completion ends the postponement.",
+      "fields": {
+        "entity_id": {
+          "name": "Task",
+          "description": "The sensor of one or more maintenance tasks."
+        },
+        "until": {
+          "name": "New due date",
+          "description": "The day the task is due instead. Not in the past and at most ten years ahead."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Pause task",
+      "description": "Freeze the schedule of a task, for something that is out of use for a while: it does not become due, its sensors are not watched and nothing notifies until it is resumed.",
+      "fields": {
+        "entity_id": {
+          "name": "Task",
+          "description": "The sensor of one or more maintenance tasks."
+        },
+        "until": {
+          "name": "Resume on",
+          "description": "The day the pause ends by itself. Without it the task stays paused until it is resumed."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Resume task",
+      "description": "End the pause of a task. A recurring task starts a fresh cycle from today.",
+      "fields": {
+        "entity_id": {
+          "name": "Task",
+          "description": "The sensor of one or more maintenance tasks."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Pause object",
+      "description": "Freeze the schedules of an object and all its tasks, for example over the winter: nothing becomes due and nothing notifies until it is resumed.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "The maintenance object."
+        },
+        "until": {
+          "name": "Resume on",
+          "description": "The day the pause ends by itself. Without it the object stays paused until it is resumed."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Resume object",
+      "description": "End the pause of an object. Its recurring tasks start a fresh cycle from today.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "The maintenance object."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Set vacation mode",
+      "description": "Switch vacation mode on or off and set its dates. Notifications are paused during the period plus the buffer. Only the fields given are changed.",
+      "fields": {
+        "enabled": {
+          "name": "Vacation mode",
+          "description": "Whether vacation mode is switched on."
+        },
+        "start": {
+          "name": "Start",
+          "description": "The first day of the vacation."
+        },
+        "end": {
+          "name": "End",
+          "description": "The last day of the vacation. Not before the start."
+        },
+        "buffer_days": {
+          "name": "Buffer (days)",
+          "description": "How many days after the return notifications stay paused."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Update object",
+      "description": "Change the details of a maintenance object. Only the fields given are changed.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "The maintenance object."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Name of the object/device."
+        },
+        "area_id": {
+          "name": "Area",
+          "description": "Area to assign the device to."
+        },
+        "manufacturer": {
+          "name": "Manufacturer",
+          "description": "The manufacturer of the object."
+        },
+        "model": {
+          "name": "Model",
+          "description": "The model name or number."
+        },
+        "serial_number": {
+          "name": "Serial number",
+          "description": "The serial number of the object."
+        },
+        "installation_date": {
+          "name": "Installation date",
+          "description": "When this object was installed or purchased."
+        },
+        "warranty_expiry": {
+          "name": "Warranty expiry",
+          "description": "Warranty expiry date (used for asset tracking and reminders)."
+        },
+        "documentation_url": {
+          "name": "Documentation URL",
+          "description": "Link to a manual or vendor page; an app link such as obsidian:// works too."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Free-form notes about the object — part numbers, procedures, settings reminders, etc."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Delete object",
+      "description": "Delete a maintenance object with all its tasks, spare parts, documents and history. This cannot be undone. Consider archiving it in the panel instead.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "The maintenance object."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Spare part ordered",
+      "description": "A spare part was ordered and arrives later: the order is noted on the part and its buy reminder waits for the delivery. Booking the purchase, or completing the reminder, closes the order.",
+      "fields": {
+        "entity_id": {
+          "name": "Spare part",
+          "description": "The stock sensor of one or more spare parts."
+        },
+        "quantity": {
+          "name": "Quantity",
+          "description": "How many were ordered: packages when the part has a package size, else units. The part's restock amount when left out."
+        },
+        "expected_date": {
+          "name": "Expected on",
+          "description": "The day the delivery is expected. The buy reminder waits until then."
+        },
+        "note": {
+          "name": "Note",
+          "description": "A note on the order, such as the shop or the order number."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Cancel spare part order",
+      "description": "The order fell through: the part is no longer on order, and its buy reminder is due again if the part is low.",
+      "fields": {
+        "entity_id": {
+          "name": "Spare part",
+          "description": "The stock sensor of one or more spare parts."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "List objects",
+      "description": "Return the maintenance objects (id, name, area, whether paused or archived, and how many of their tasks are due soon, overdue or triggered) for automations and scripts."
+    },
+    "list_parts": {
+      "name": "List spare parts",
+      "description": "Return the spare parts (stock sensor, name, stock, whether low, an open order) for automations and scripts.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "Only return the spare parts of this maintenance object."
+        },
+        "low_only": {
+          "name": "Only low ones",
+          "description": "Only return parts whose stock is at or below their reorder level."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} is a spare part without a counted stock."
+    },
+    "already_paused": {
+      "message": "Already paused."
+    },
+    "not_paused": {
+      "message": "Not paused."
+    },
+    "template_missing": {
+      "message": "Enter a template. A fixed text never changes, so it cannot be a rule."
+    },
+    "template_too_long": {
+      "message": "The template is too long (at most {max} characters)."
+    },
+    "template_invalid": {
+      "message": "The template does not work: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "The template gives {result}, not true or false."
+    },
+    "template_admin_only": {
+      "message": "Only an administrator can add or change a template rule."
     }
   },
   "triggers": {

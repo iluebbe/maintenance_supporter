@@ -256,7 +256,7 @@ describe("FE7-B1 / FE7-B5 in the editor", () => {
   async function editTask(task: Record<string, unknown>, states: Record<string, unknown> = {}, entities: Record<string, unknown> = {}) {
     const mock = createMockHass({ states });
     (mock.hass as unknown as { entities: unknown }).entities = entities;
-    const el = await fixture<MaintenanceTaskDialog>(html`<maintenance-task-dialog .hass=${mock.hass} .betaEditor=${true}></maintenance-task-dialog>`);
+    const el = await fixture<MaintenanceTaskDialog>(html`<maintenance-task-dialog .hass=${mock.hass}></maintenance-task-dialog>`);
     await el.openEdit("e1", { id: "t1", name: "Tank", type: "cleaning", warning_days: 7, enabled: true, ...task } as never);
     await el.updateComplete;
     return { el, root: el.shadowRoot!, sent: mock.sent };

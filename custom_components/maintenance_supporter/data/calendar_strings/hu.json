@@ -1,0 +1,19 @@
+{
+  "type": "Típus",
+  "interval": "Intervallum",
+  "interval_days": "{days} nap",
+  "cal_last": "Utolsó",
+  "cal_day": "Nap",
+  "last_performed": "Utoljára elvégezve",
+  "due": "Esedékes",
+  "never": "Soha",
+  "manually_triggered": "Kézzel indított karbantartási feladat",
+  "sensor_triggered": "Érzékelő-trigger aktiválódott: {name}",
+  "cleaning": "Tisztítás",
+  "inspection": "Ellenőrzés",
+  "replacement": "Csere",
+  "calibration": "Kalibrálás",
+  "service": "Szerviz",
+  "reading": "Leolvasás",
+  "custom": "Egyéni"
+}

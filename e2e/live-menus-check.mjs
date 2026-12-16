@@ -3,8 +3,11 @@
  *
  * Menus: the task's ⋮ menu, the object's ⋮ menu with its "Add sub-object"
  * menu, the "+ Add" menu, the select mode's ⋮ menu and the card's task
- * quick actions. Per item:
- *   - the menu lies inside the window and the item takes a tap;
+ * quick actions. The menus are Home Assistant's ha-dropdown (it places
+ * itself inside the window), the quick actions sit in ha-adaptive-dialog,
+ * the toast with Undo is Home Assistant's, and the sub-object choices are
+ * items of the object's menu. Per item:
+ *   - the item takes a tap;
  *   - tapping it does something: a dialog, a question, a top-layer window,
  *     a toast, a new browser window or a page change (nothing = FAIL);
  *   - what opened lies on top: its last button takes a tap (a window that
@@ -19,9 +22,6 @@
  *   HA_REST=http://127.0.0.1:8133 HA_BROWSER=http://ha-212:8123 HA_USER=demo HA_PASS=… \
  *     node e2e/live-menus-check.mjs
  *   BROWSERS=chromium VIEWPORTS=desktop-1440 SHOTS_DIR=… KEEP=1
- *   MODE=classic  the classic look (the switch off). Unset or MODE=beta is the
- *                 new look: HA's ha-dropdown menus, ha-adaptive-dialog, HA's
- *                 toast with Undo, the sub-object choices in the menu
  */
 import { createRequire } from "module";
 import { hassTokensInit, loadToken, onboardOrLogin, watchdog, wsClient } from "./ws-client.mjs";
@@ -40,7 +40,6 @@ watchdog(Number(process.env.WATCHDOG_MS || 7_200_000), "menus check");
 
 const VIEWPORTS = pickDevices(process.env.VIEWPORTS || "desktop-1440,ipad-air-landscape,phone-390");
 const BROWSERS = (process.env.BROWSERS || "chromium,webkit").split(",");
-const BETA = process.env.MODE !== "classic";
 const ADVANCED = ["adaptive", "checklists", "completion_actions", "schedule_time", "seasonal"].map((k) => `advanced_${k}_visible`);
 
 const token = process.env.HA_USER
@@ -48,7 +47,7 @@ const token = process.env.HA_USER
   : loadToken();
 const api = await wsClient(REST, token);
 const before = (await api.send({ type: `${D}/settings` })).features || {};
-await api.send({ type: `${D}/global/update`, settings: { ...Object.fromEntries(ADVANCED.map((k) => [k, true])), advanced_beta_editor_visible: BETA } });
+await api.send({ type: `${D}/global/update`, settings: Object.fromEntries(ADVANCED.map((k) => [k, true])) });
 
 // ── data ───────────────────────────────────────────────────────────────────
 const NAME = "Menu check washer";
@@ -108,7 +107,7 @@ async function tap(loc) {
 }
 
 /** What lies open on the page: top-layer dialogs and popovers by the
- *  element that owns them, and the panel's toast. */
+ *  element that owns them, and Home Assistant's toast. */
 const layers = (page) => page.evaluate(() => {
   const out = [];
   const owner = (n) => {
@@ -130,19 +129,17 @@ const layers = (page) => page.evaluate(() => {
   walk(document);
   const panel = document.querySelector("home-assistant")?.shadowRoot?.querySelector("home-assistant-main")?.shadowRoot
     ?.querySelector("ha-drawer partial-panel-resolver ha-panel-custom maintenance-supporter-panel");
-  // HA's toast (beta UI): ha-toast under <home-assistant>. Its host has no
-  // box and no text; the message is its labelText, shown while the inner
-  // .toast is visible.
-  let haToast = null;
+  // HA's toast: ha-toast under <home-assistant>. Its host has no box and
+  // no text; the message is its labelText, shown while the inner .toast
+  // is visible.
+  let toast = null;
   const findToast = (root) => {
     for (const el of root.querySelectorAll("*")) {
-      if (el.localName === "ha-toast" && el.labelText && el.shadowRoot?.querySelector(".toast.visible")) haToast = el.labelText;
+      if (el.localName === "ha-toast" && el.labelText && el.shadowRoot?.querySelector(".toast.visible")) toast = el.labelText;
       if (el.shadowRoot) findToast(el.shadowRoot);
     }
   };
   findToast(document);
-  const ours = panel?.shadowRoot?.querySelector(".toast");
-  const toast = ours ? ours.textContent : haToast;
   return { open: [...new Set(out)], toast: toast ? toast.trim().replace(/\s+/g, " ").slice(0, 60) : null, view: panel ? `${panel._view}:${panel._selectedTaskId || panel._selectedEntryId || ""}` : null };
 });
 
@@ -214,27 +211,16 @@ const formState = async (page, sel) => !(await page.locator(sel).count()) ? "" :
   return seen.join(",");
 }, null, { timeout: 2000 }).catch(() => "");
 
-/** Close what opened: Escape for dialogs (HA's and ours), the panel's own
- *  switches for its gallery. */
+/** Close what opened: Escape for dialogs (HA's and ours; a field with
+ *  focus may keep the first one, a date field leaving its typing mode),
+ *  the panel's own switches for its gallery. */
 async function closeAll(page) {
   for (let i = 0; i < 4; i++) {
     const l = await layers(page);
     const open = l.open.filter((o) => o !== "?");
     if (!open.length) return true;
     if (open.some((o) => o.startsWith("panel:template"))) {
-      await page.locator("maintenance-supporter-panel").evaluate((p) => { p._templateGalleryOpen = false; p._templatePreview = null; });
-    } else if (i >= 2) {
-      // A field with focus may keep Escape (a date field leaving its
-      // typing mode): a hand-built dialog closes on its backdrop too.
-      await page.evaluate(() => {
-        const walk = (root) => {
-          for (const el of root.querySelectorAll("*")) {
-            if (el.classList?.contains("backdrop") && el.closest?.(".modal-layer")) el.click();
-            if (el.shadowRoot) walk(el.shadowRoot);
-          }
-        };
-        walk(document);
-      });
+      await page.locator("maintenance-supporter-panel").evaluate((p) => { p._gallery.open = false; p._gallery.preview = null; });
     } else {
       await page.keyboard.press("Escape");
     }
@@ -272,8 +258,6 @@ async function runCombo(browserName, vp) {
         await open();
         const menu = page.locator(menuSel).first();
         await menu.waitFor({ timeout: 8000 });
-        const box = await menu.boundingBox();
-        const inWindow = BETA || (box && box.x >= -1 && box.x + box.width <= vp.width + 1);
         const it = menu.locator("ha-dropdown-item, [role=menuitem], ha-button, button").filter({ hasText: itemRe }).first();
         if (!(await it.count())) return record(combo, what, opts.optional ? null : "item not in the menu", opts.optional ? "not offered here" : "");
         if (!(await tapLands(it))) return record(combo, what, "the item takes no tap");
@@ -297,7 +281,7 @@ async function runCombo(browserName, vp) {
           if (lands === false) problem = `${o} opened but lies under something (its buttons take no tap)`;
         }
         if (toast && opts.toastUndo) {
-          const undo = BETA ? page.locator("ha-toast").locator("ha-button, mwc-button, button").filter({ hasText: /Undo/ }).first() : panel.locator(".toast .toast-undo");
+          const undo = page.locator("ha-toast").locator("ha-button, mwc-button, button").filter({ hasText: /Undo/ }).first();
           if (!(await undo.count())) problem = problem ?? "no Undo in the toast";
           else if (!(await tapLands(undo))) problem = problem ?? "the toast's Undo takes no tap";
           else {
@@ -315,7 +299,6 @@ async function runCombo(browserName, vp) {
         if (problem) await shot(page, what);
         if (win) await win.close().catch(() => {});
         if (!(await closeAll(page))) problem = problem ?? `could not close ${JSON.stringify((await layers(page)).open)}`;
-        if (!inWindow && !problem) note += `; menu ${Math.round(box.x)}..${Math.round(box.x + box.width)} past the window edge`;
         record(combo, what, problem, note);
       } catch (e) {
         await shot(page, what);
@@ -325,7 +308,7 @@ async function runCombo(browserName, vp) {
     };
 
     // ── the card's quick actions (first: the task is still overdue) ──
-    const QA = BETA ? "maintenance-task-quick-actions-dialog ha-adaptive-dialog .ha-shell-body" : "maintenance-task-quick-actions-dialog .dialog";
+    const QA = "maintenance-task-quick-actions-dialog ha-adaptive-dialog .ha-shell-body";
     const openQuick = async () => {
       await go(`/${DASH}`, () => page.locator("maintenance-supporter-card .task-item.clickable").filter({ hasText: TASK_NAME }).first());
       await tap(page.locator("maintenance-supporter-card .task-item.clickable").filter({ hasText: TASK_NAME }).first());
@@ -353,7 +336,7 @@ async function runCombo(browserName, vp) {
       await tap(panel.locator(".task-header-actions .more-menu-wrapper ha-icon-button"));
       await sleep(400);
     };
-    const TM = BETA ? "maintenance-supporter-panel .task-header-actions ha-dropdown" : "maintenance-supporter-panel .task-header-actions .popup-menu";
+    const TM = "maintenance-supporter-panel .task-header-actions ha-dropdown";
     await item("task menu", openTaskMenu, TM, /^\s*Edit\s*$/);
     await item("task menu", openTaskMenu, TM, /with details/i);
     await item("task menu", openTaskMenu, TM, /QR/);
@@ -375,7 +358,7 @@ async function runCombo(browserName, vp) {
         await tap(ok);
         await sleep(1500);
         if (!(await taskNow())?.paused) return "confirmed, but the task is not paused";
-        const undo = BETA ? page.locator("ha-toast").locator("ha-button, mwc-button, button").filter({ hasText: /Undo/ }).first() : panel.locator(".toast .toast-undo");
+        const undo = page.locator("ha-toast").locator("ha-button, mwc-button, button").filter({ hasText: /Undo/ }).first();
         if (!(await undo.count()) || !(await tapLands(undo))) return "paused, but the toast's Undo is not tappable";
         await tap(undo);
         await sleep(1500);
@@ -423,7 +406,7 @@ async function runCombo(browserName, vp) {
       await tap(panel.locator(".more-menu-wrapper ha-icon-button").first());
       await sleep(400);
     };
-    const OM = BETA ? "maintenance-supporter-panel .more-menu-wrapper ha-dropdown" : "maintenance-supporter-panel .more-menu-wrapper .popup-menu";
+    const OM = "maintenance-supporter-panel .more-menu-wrapper ha-dropdown";
     await item("object menu", openObjMenu, OM, /QR/);
     await item("object menu", openObjMenu, OM, /record|report|PDF/i);
     const objsBefore = ((await api.send({ type: `${D}/objects` })).objects || []).length;
@@ -447,21 +430,10 @@ async function runCombo(browserName, vp) {
     await item("object menu", openObjMenu, OM, /^\s*Delete\s*$/, {
       then: async () => (((await api.send({ type: `${D}/objects` })).objects || []).some((o) => o.entry_id === OBJ) ? null : "the object is gone although the question was only opened"),
     });
-    const openSubMenu = async () => {
-      await openObjMenu();
-      await tap(page.locator(OM).locator("[role=menuitem]").filter({ hasText: /sub-object/i }).first());
-      await sleep(500);
-    };
-    if (BETA) {
-      await item("object menu", openObjMenu, OM, /sub-object: (New|Create)/i);
-      await item("object menu", openObjMenu, OM, /sub-object: .*template/i);
-      await item("object menu", openObjMenu, OM, /sub-object: .*(Move|existing)/i, { optional: true });
-    } else {
-      const SM = "maintenance-supporter-panel .sub-object-menu";
-      await item("sub-object menu", openSubMenu, SM, /New|Create/i);
-      await item("sub-object menu", openSubMenu, SM, /template/i);
-      await item("sub-object menu", openSubMenu, SM, /Move|existing/i, { optional: true });
-    }
+    // The sub-object choices are items of the object's menu.
+    await item("object menu", openObjMenu, OM, /sub-object: (New|Create)/i);
+    await item("object menu", openObjMenu, OM, /sub-object: .*template/i);
+    await item("object menu", openObjMenu, OM, /sub-object: .*(Move|existing)/i, { optional: true });
 
     // ── the "+ Add" menu ──
     const openAddMenu = async () => {
@@ -469,7 +441,7 @@ async function runCombo(browserName, vp) {
       await tap(panel.locator(".new-menu-button").first());
       await sleep(400);
     };
-    const AM = BETA ? "maintenance-supporter-panel .new-menu-wrapper ha-dropdown" : "maintenance-supporter-panel .new-menu-popup";
+    const AM = "maintenance-supporter-panel .new-menu-wrapper ha-dropdown";
     await item("add menu", openAddMenu, AM, /New (Maintenance )?Task/i);
     await item("add menu", openAddMenu, AM, /object/i);
     await item("add menu", openAddMenu, AM, /template/i);
@@ -482,14 +454,12 @@ async function runCombo(browserName, vp) {
       await goOverview();
       await panel.evaluate((p) => { p._view = "overview"; p._setOverviewTab("dashboard"); });
       await sleep(900);
-      // On a phone the select toggle sits in the filter bar, folded away
-      // behind the Filters button.
-      if (await panel.locator(".filter-bar.collapsed").count()) {
-        await tap(panel.locator(".mobile-toggle").first());
-        await sleep(400);
-      }
-      // The new look: the selection chip in the list's toolbar (HA's list pages).
-      await tap(panel.locator(BETA ? ".ms-toolbar .ms-chip.icon-only" : ".bulk-toggle").first());
+      // A long list draws only the rows on screen, and a paused task sorts
+      // behind them: the search brings its row in, whatever the length.
+      await panel.locator(".ms-search input").first().fill(TASK_NAME);
+      await sleep(900);
+      // The selection chip in the list's toolbar (HA's list pages).
+      await tap(panel.locator(".ms-toolbar .ms-chip.icon-only").first());
       await sleep(600);
       const box = panel.locator(".task-row, tr, .row").filter({ hasText: TASK_NAME }).locator('input[type="checkbox"]').first();
       await tap(box);
@@ -497,7 +467,7 @@ async function runCombo(browserName, vp) {
       await tap(panel.locator(".bulk-more").first());
       await sleep(400);
     };
-    const BM = BETA ? "maintenance-supporter-panel .bulk-more-wrapper ha-dropdown" : "maintenance-supporter-panel .bulk-more-wrapper .popup-menu";
+    const BM = "maintenance-supporter-panel .bulk-more-wrapper ha-dropdown";
     await item("select menu", openBulkMenu, BM, /Move/);
     await item("select menu", openBulkMenu, BM, /Assign/i);
     await item("select menu", openBulkMenu, BM, /Label/i);
@@ -521,7 +491,7 @@ for (const browserName of BROWSERS) {
   for (const vp of VIEWPORTS) await runCombo(browserName, vp);
 }
 
-await api.send({ type: `${D}/global/update`, settings: { ...Object.fromEntries(ADVANCED.map((k) => [k, !!before[k.replace(/^advanced_/, "").replace(/_visible$/, "")]])), advanced_beta_editor_visible: !!before.beta_editor } });
+await api.send({ type: `${D}/global/update`, settings: Object.fromEntries(ADVANCED.map((k) => [k, !!before[k.replace(/^advanced_/, "").replace(/_visible$/, "")]])) });
 if (!process.env.KEEP) {
   await api.send({ type: `${D}/object/delete`, entry_id: OBJ }).catch(() => {});
   await api.send({ type: `${D}/object/delete`, entry_id: OBJ2 }).catch(() => {});
@@ -529,5 +499,5 @@ if (!process.env.KEEP) {
 api.close();
 log(`\n${results.length - failures.length}/${results.length} checks passed`);
 if (failures.length) log("FAILURES:\n  " + failures.join("\n  "));
-if (notes.length) log("NOTES:\n  " + notes.filter((n) => /past the window|not offered/.test(n)).join("\n  "));
+if (notes.length) log("NOTES:\n  " + notes.filter((n) => /not offered/.test(n)).join("\n  "));
 process.exit(failures.length ? 1 : 0);

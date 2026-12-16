@@ -53,6 +53,8 @@ export const WS_ERROR_CODE_KEYS: Record<string, string> = {
   invalid_user: "ws_err_invalid_user",
   invalid_view: "ws_err_invalid_view",
   limit_reached: "ws_err_limit_reached",
+  // print/stash: a page to print that is larger than the server keeps.
+  page_too_large: "print_page_too_large",
   no_defaults: "ws_err_no_defaults",
   no_phases: "ws_err_no_phases",
   no_url: "ws_err_no_url",

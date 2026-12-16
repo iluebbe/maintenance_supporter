@@ -146,7 +146,7 @@ async def test_a_completion_while_no_sensor_runs_the_triggers_ends_their_progres
     # The object reloads: its task sensor is gone (nobody hears the reset
     # signal), the new one is not added yet.
     host = coordinator._trigger_hosts.pop(TASK_ID_1)
-    monkeypatch.setattr("custom_components.maintenance_supporter.coordinator.async_dispatcher_send", MagicMock())
+    monkeypatch.setattr("custom_components.maintenance_supporter.coordinator_base.async_dispatcher_send", MagicMock())
     try:
         await coordinator.complete_maintenance(TASK_ID_1)
         assert store.get_trigger_runtime(TASK_ID_1) == {}, "the next trigger starts fresh, like a reset"

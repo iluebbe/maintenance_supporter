@@ -20,6 +20,8 @@ from .const import (
 from .entity.triggers import trigger_runtime_stale
 from .helpers.aggregate import store_of
 from .helpers.schedule import read_legacy_fields
+from .helpers.state_match import state_list
+from .helpers.template_rule import template_text
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -97,15 +99,20 @@ class TriggerStepsMixin(TriggerConfigMixin):
         elif ctype == TriggerType.STATE_CHANGE:
             if cond.get("trigger_target_changes") is not None:
                 parts.append(f"changes: {cond['trigger_target_changes']}")
-            if cond.get("trigger_from_state"):
-                parts.append(f"from: {cond['trigger_from_state']}")
-            if cond.get("trigger_to_state"):
-                parts.append(f"to: {cond['trigger_to_state']}")
+            # One state or several on each side (#167 follow-up).
+            from_states = state_list(cond.get("trigger_from_state"))
+            if from_states:
+                parts.append(f"from: {', '.join(from_states)}")
+            to_states = state_list(cond.get("trigger_to_state"))
+            if to_states:
+                parts.append(f"to: {', '.join(to_states)}")
         elif ctype == TriggerType.RUNTIME:
             if cond.get("trigger_runtime_hours") is not None:
                 parts.append(f"hours: {cond['trigger_runtime_hours']}")
         elif ctype == TriggerType.DUE_DATE:
             parts.append(f"days before: {cond.get('trigger_days_before', 0)}")
+        elif ctype == TriggerType.TEMPLATE:
+            parts.append(f"template: {template_text(cond) or '—'}")
         return parts
 
     @staticmethod
@@ -207,6 +214,11 @@ class TriggerStepsMixin(TriggerConfigMixin):
         }
         self._trigger_on_complete = self._save_edited_trigger
         self._on_cancel = self._show_task_action_menu
+        # A template rule has no entity to pick first: straight to its
+        # template. (Another kind of rule for this task: remove the
+        # trigger, then add one.)
+        if self._current_task["trigger_config"].get("type") == TriggerType.TEMPLATE:
+            return await self.async_step_opt_trigger_template()
         return await self.async_step_opt_sensor_select()
 
     @staticmethod
@@ -391,6 +403,7 @@ class TriggerStepsMixin(TriggerConfigMixin):
             due_date_step=self.async_step_opt_trigger_due_date,
             compound_step=self.async_step_opt_compound_logic,
             idle_step=self.async_step_opt_trigger_idle,
+            template_step=self.async_step_opt_trigger_template,
         )
 
     async def async_step_opt_trigger_threshold(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -438,6 +451,14 @@ class TriggerStepsMixin(TriggerConfigMixin):
         return await self._trigger_idle_config(
             user_input,
             step_id="opt_trigger_idle",
+            on_complete=self._trigger_on_complete,
+        )
+
+    async def async_step_opt_trigger_template(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Configure a template rule."""
+        return await self._trigger_template_config(
+            user_input,
+            step_id="opt_trigger_template",
             on_complete=self._trigger_on_complete,
         )
 

@@ -39,6 +39,7 @@ from .helpers.battery_lifetime import REPLACEMENT_LOG_KEY
 from .helpers.documents import doc_wire_dict
 from .helpers.global_options import get_global_options
 from .helpers.import_mapping import TASK_NAMES_KEY, settings_task_names
+from .helpers.numbers import is_whole
 from .helpers.schedule import Schedule, read_legacy_fields
 from .helpers.settings_registry import ALLOWED_SETTING_KEYS
 from .models.task_result import CoordinatorData, TaskResult
@@ -203,7 +204,7 @@ def _build_export_object(
             # handed out again the numbers of entries deleted before the
             # backup (bug audit 2026-10-16, F11). Store state, not merged.
             next_ref = (store.get_task_state(tid) if store is not None else {}).get("next_history_ref")
-            if isinstance(next_ref, int) and not isinstance(next_ref, bool) and next_ref > 1:
+            if is_whole(next_ref) and next_ref > 1:
                 task["next_history_ref"] = next_ref
 
         tasks.append(task)

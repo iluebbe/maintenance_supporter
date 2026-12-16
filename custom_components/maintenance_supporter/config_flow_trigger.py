@@ -62,10 +62,13 @@ from .const import (
     CONF_TRIGGER_TARGET_VALUE,
     CONF_TRIGGER_TO_STATE,
     CONF_TRIGGER_TYPE,
+    CONF_TRIGGER_VALUE_TEMPLATE,
     DEFAULT_ENTITY_LOGIC,
     IDLE_MODES,
     IDLE_NO_CHANGE,
     IDLE_UNAVAILABLE,
+    MAX_COMPLETE_WHEN_STATE_LENGTH,
+    MAX_TRIGGER_STATES,
     TRIGGER_FIELD_RANGES,
     TRIGGER_RUNTIME_HOURS_MAX,
     ScheduleType,
@@ -73,12 +76,15 @@ from .const import (
 )
 from .helpers.completes_itself import holds_until_done
 from .helpers.global_options import get_default_warning_days
+from .helpers.numbers import is_number
+from .helpers.state_match import state_list, stored_states
 from .helpers.task_fields import (
     COMPOUND_FLOW_CARRIED_TRIGGER_KEYS,
     INTERVAL_DAYS_RANGE,
     WARNING_DAYS_RANGE,
     carried_trigger_keys,
 )
+from .helpers.template_rule import MAX_VALUE_TEMPLATE_LENGTH, check_value_template, template_text
 from .helpers.trigger_fallback import threshold_limits_overlap
 
 # Domains allowed for trigger entity selection.
@@ -123,6 +129,11 @@ TRIGGER_ENTITY_DOMAINS = [
     "timer",
     "update",
 ]
+
+
+# The example the template step shows (a placeholder: braces in a
+# translated text would be read as one).
+TEMPLATE_RULE_EXAMPLE = "{{ states('sensor.filter_hours') | float(0) > 500 }}"
 
 
 def _apply_recovery_flag(tc: dict[str, Any], user_input: dict[str, Any]) -> None:
@@ -246,6 +257,15 @@ def _state_selector(entity_id: str | None, *, multiple: bool = False) -> Any:
     return selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.TEXT))
 
 
+def _states_selector(entity_id: str | None) -> Any:
+    """The From / To field of a state rule: one state or several (#167
+    follow-up). The entity's known states to pick from, or a text field per
+    state when no entity is available."""
+    if entity_id:
+        return selector.StateSelector(selector.StateSelectorConfig(entity_id=entity_id, multiple=True))
+    return selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.TEXT, multiple=True))
+
+
 def _delta_target_invalid(user_input: dict[str, Any]) -> bool:
     """A delta counter fires every N units of use — N must be positive.
 
@@ -286,7 +306,7 @@ def _stored_number(stored: Mapping[str, Any] | None, key: str, low: float | None
     with — ``None`` when absent, not a number or outside the field's range
     (a default the form would refuse to submit)."""
     value = (stored or {}).get(key)
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if not is_number(value):
         return None
     if (low is not None and value < low) or (high is not None and value > high):
         return None
@@ -384,12 +404,20 @@ def _idle_fields(stored: Mapping[str, Any] | None = None) -> dict[Any, Any]:
     }
 
 
-def _states_from_input(user_input: dict[str, Any]) -> tuple[str, str]:
+def _states_from_input(user_input: dict[str, Any]) -> tuple[str | list[str] | None, str | list[str] | None]:
     """(from, to) of a state-change submission, trimmed and lowercased — HA
-    states are lowercase, so "ON"/"OFF" must match the state machine."""
-    from_state = (user_input.get(CONF_TRIGGER_FROM_STATE) or "").strip().lower()
-    to_state = (user_input.get(CONF_TRIGGER_TO_STATE) or "").strip().lower()
-    return from_state, to_state
+    states are lowercase, so "ON"/"OFF" must match the state machine.
+
+    Each side as it is stored (helpers/state_match.py): one state as the
+    plain string, several as a list, none as ``None``. The limits are the WS
+    validation's: at most ``MAX_TRIGGER_STATES`` states, none longer than a
+    state can be."""
+
+    def side(key: str) -> str | list[str] | None:
+        states = [s.lower() for s in state_list(user_input.get(key)) if len(s) <= MAX_COMPLETE_WHEN_STATE_LENGTH]
+        return stored_states(states[:MAX_TRIGGER_STATES])
+
+    return side(CONF_TRIGGER_FROM_STATE), side(CONF_TRIGGER_TO_STATE)
 
 
 class TriggerConfigMixin:
@@ -664,6 +692,7 @@ class TriggerConfigMixin:
         due_date_step: Callable[[], Awaitable[ConfigFlowResult]],
         compound_step: Callable[[], Awaitable[ConfigFlowResult]] | None = None,
         idle_step: Callable[[], Awaitable[ConfigFlowResult]] | None = None,
+        template_step: Callable[[], Awaitable[ConfigFlowResult]] | None = None,
     ) -> ConfigFlowResult:
         """Core logic for trigger type selection."""
         if user_input is not None:
@@ -684,12 +713,20 @@ class TriggerConfigMixin:
                 return await due_date_step()
             if trigger_type == TriggerType.IDLE and idle_step:
                 return await idle_step()
+            if trigger_type == TriggerType.TEMPLATE and template_step:
+                return await template_step()
             if trigger_type == TriggerType.COMPOUND and compound_step:
                 return await compound_step()
             return await state_change_step()
 
-        # D#275: the idle kind only where the flow has its step.
-        trigger_options = [t.value for t in TriggerType if t != TriggerType.IDLE or idle_step is not None]
+        # D#275: the idle kind only where the flow has its step, and the
+        # template kind likewise.
+        without = {
+            kind
+            for kind, step in ((TriggerType.IDLE, idle_step), (TriggerType.TEMPLATE, template_step))
+            if step is None
+        }
+        trigger_options = [t.value for t in TriggerType if t not in without]
         stored_type = self._stored_trigger().get("type")
         type_default = stored_type if stored_type in trigger_options else TriggerType.THRESHOLD
 
@@ -877,8 +914,12 @@ class TriggerConfigMixin:
 
         stored = self._stored_trigger(TriggerType.STATE_CHANGE)
         schema_fields: dict[Any, Any] = {
-            vol.Optional(CONF_TRIGGER_FROM_STATE, **_suggested(stored.get(CONF_TRIGGER_FROM_STATE))): _state_selector(self._trigger_entity_id),
-            vol.Optional(CONF_TRIGGER_TO_STATE, **_suggested(stored.get(CONF_TRIGGER_TO_STATE))): _state_selector(self._trigger_entity_id),
+            vol.Optional(CONF_TRIGGER_FROM_STATE, **_suggested(state_list(stored.get(CONF_TRIGGER_FROM_STATE)) or None)): _states_selector(
+                self._trigger_entity_id
+            ),
+            vol.Optional(CONF_TRIGGER_TO_STATE, **_suggested(state_list(stored.get(CONF_TRIGGER_TO_STATE)) or None)): _states_selector(
+                self._trigger_entity_id
+            ),
             **_target_changes_field(stored),
             **_for_minutes_field(stored),
             **self._type_step_tail_fields(),
@@ -1000,6 +1041,59 @@ class TriggerConfigMixin:
                 "entity_id": self._trigger_entity_id or "",
                 "current_state": state.state if state is not None else "",
             },
+        )
+
+    async def _trigger_template_config(
+        self,
+        user_input: dict[str, Any] | None,
+        *,
+        step_id: str,
+        on_complete: Callable[[], ConfigFlowResult],
+    ) -> ConfigFlowResult:
+        """A template that gives true or false. It watches no entity: the
+        entity and the attribute the steps before asked for are dropped.
+        The template passes the one check every way of saving a rule uses
+        (helpers/template_rule.check_value_template)."""
+        errors: dict[str, str] = {}
+        placeholders = {
+            "example": TEMPLATE_RULE_EXAMPLE,
+            "max": str(MAX_VALUE_TEMPLATE_LENGTH),
+            "reason": "",
+            "result": "",
+        }
+        stored = self._stored_trigger(TriggerType.TEMPLATE)
+        shown = template_text(stored) or ""
+        if user_input is not None:
+            cancel = await self._mixin_check_go_back(user_input)
+            if cancel is not None:
+                return cancel
+            raw = user_input.get(CONF_TRIGGER_VALUE_TEMPLATE)
+            check = check_value_template(self.hass, raw, stored=template_text(stored))
+            if check.error is None:
+                prev = self._current_task.get("trigger_config") or {}
+                tc: dict[str, Any] = {"type": TriggerType.TEMPLATE, CONF_TRIGGER_VALUE_TEMPLATE: check.text}
+                # The panel's choice to hold until done has no field here.
+                if stored.get(CONF_TRIGGER_HOLD_UNTIL_DONE) or prev.get(CONF_TRIGGER_HOLD_UNTIL_DONE):
+                    tc[CONF_TRIGGER_HOLD_UNTIL_DONE] = True
+                self._current_task["trigger_config"] = tc
+                self._apply_type_step_tail(tc, user_input)
+                return on_complete()
+            errors[CONF_TRIGGER_VALUE_TEMPLATE] = check.error.translation_key
+            placeholders.update(check.error.placeholders)
+            shown = raw if isinstance(raw, str) else shown
+
+        tc_now = self._current_task.get("trigger_config") or {}
+        schema_dict: dict[Any, Any] = {
+            vol.Required(CONF_TRIGGER_VALUE_TEMPLATE, **_suggested(shown)): selector.TemplateSelector(),
+            # Without the any/all choice of several entities: there is none.
+            **_recovery_field(tc_now),
+            **_interval_warning_fields(self.hass, tc_now, self._current_task.get("_edit_defaults")),
+        }
+        return self.async_show_form(
+            step_id=step_id,
+            data_schema=vol.Schema(self._mixin_add_go_back(schema_dict)),
+            errors=errors,
+            description_placeholders=placeholders,
         )
 
     # ------------------------------------------------------------------
@@ -1138,8 +1232,11 @@ class TriggerConfigMixin:
                 return await due_date_step()
             return await state_change_step()
 
-        # A compound condition offers no idle kind here (the panel's does).
-        trigger_options = [t.value for t in TriggerType if t not in (TriggerType.COMPOUND, TriggerType.IDLE)]
+        # A compound condition offers no idle kind here (the panel's does),
+        # and a template is no condition of a compound anywhere.
+        trigger_options = [
+            t.value for t in TriggerType if t not in (TriggerType.COMPOUND, TriggerType.IDLE, TriggerType.TEMPLATE)
+        ]
 
         schema_dict: dict[Any, Any] = {
             vol.Required(CONF_TRIGGER_TYPE, default=TriggerType.THRESHOLD): selector.SelectSelector(
@@ -1246,8 +1343,8 @@ class TriggerConfigMixin:
         elif condition_type == TriggerType.STATE_CHANGE:
             cond_entity = cond.get("entity_id")
             schema_fields = {
-                vol.Optional(CONF_TRIGGER_FROM_STATE): _state_selector(cond_entity),
-                vol.Optional(CONF_TRIGGER_TO_STATE): _state_selector(cond_entity),
+                vol.Optional(CONF_TRIGGER_FROM_STATE): _states_selector(cond_entity),
+                vol.Optional(CONF_TRIGGER_TO_STATE): _states_selector(cond_entity),
                 **_target_changes_field(),
             }
         elif condition_type == TriggerType.RUNTIME:

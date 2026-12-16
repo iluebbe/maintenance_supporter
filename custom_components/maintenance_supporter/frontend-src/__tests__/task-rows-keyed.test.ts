@@ -66,13 +66,13 @@ describe("task rows keep their element", () => {
     const before = rowOf(el, "Bulk 012")!;
     expect(before !== undefined, "Bulk 012 in the first window").to.equal(true);
     const content = sr(el).querySelector<HTMLElement>(".content")!;
-    const startBefore = (el as unknown as { _virtStart: number })._virtStart;
-    for (let i = 0; i < 40 && (el as unknown as { _virtStart: number })._virtStart === startBefore; i++) {
+    const startBefore = (el as unknown as { _virt: { start: number } })._virt.start;
+    for (let i = 0; i < 40 && (el as unknown as { _virt: { start: number } })._virt.start === startBefore; i++) {
       content.scrollTop += 120;
       content.dispatchEvent(new Event("scroll"));
       await settle(p);
     }
-    expect((el as unknown as { _virtStart: number })._virtStart, "the window moved").to.be.greaterThan(startBefore);
+    expect((el as unknown as { _virt: { start: number } })._virt.start, "the window moved").to.be.greaterThan(startBefore);
     const after = rowOf(el, "Bulk 012");
     expect(after !== undefined, "Bulk 012 still in the window").to.equal(true);
     expect(after === before, "the same element").to.equal(true);

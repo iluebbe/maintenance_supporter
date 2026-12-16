@@ -12,7 +12,8 @@
  *        under them (and a week's last day in its tooltip) were formatted as
  *        instants in the browser's zone: a day off in another zone.
  * F10-5  A calendar card on a view of its own never learned the look: its
- *        filters stayed browser selects in the new look.
+ *        filters stayed browser selects in the new look. There is one look
+ *        now: the chips need nothing but Home Assistant's dropdown.
  * F10-6  With a person's id as its `user_filter` the calendar card's chip
  *        read "All users" over that person's dates.
  * F10-7  Settings: two quick taps on the weekend's day chips (or two people's
@@ -38,7 +39,6 @@ import type { MaintenanceSettingsView } from "../components/settings-view";
 import type { MaintenanceStateTimeline, TimelineCondition } from "../components/state-timeline";
 import { buildCalendarBuckets, buildPastBuckets, MAX_OCCURRENCES_PER_TASK } from "../helpers/calendar-bucket.js";
 import { addDaysIso, browserTimeZone, haToday, ymdIn } from "../helpers/ha-time.js";
-import { setBetaUi } from "../helpers/beta-ui.js";
 import { invalidateSettingsCache } from "../helpers/settings-cache.js";
 import { conditionCounts, conditionRule } from "../helpers/state-timeline.js";
 import { renderTriggerSection, type SparklineContext } from "../renderers/sparkline.js";
@@ -292,10 +292,63 @@ describe("F10-4: the runtime bars are labelled with Home Assistant's days", () =
   });
 });
 
-// ─── F10-5: the calendar card's filters in the new look ─────────────────
+// ─── F10-6 (first part): the person in the browser's select ─────────────
+// Before the tests that register Home Assistant's dropdown (an element
+// cannot be taken back): this is the card where that dropdown is missing.
 
-describe("F10-5: a calendar card on its own draws its filters in the household's look", () => {
-  const NEW_LOOK = { ...DEFAULT_SETTINGS_RESPONSE, features: { ...DEFAULT_SETTINGS_RESPONSE.features, beta_editor: true } };
+type PersonCalendarCard = HTMLElement & {
+  hass: unknown; updateComplete: Promise<unknown>; setConfig(c: Record<string, unknown>): void;
+};
+const calTask = (id: string, name: string, user: string) => ({
+  id, name, type: "custom", schedule_type: "time_based", interval_days: 400, warning_days: 7, status: "due_soon",
+  days_until_due: 1, next_due: addDaysIso(haToday(), 1), responsible_user_id: user, history: [], enabled: true,
+});
+const PERSON_OBJECTS = [{ entry_id: "e1", object: { id: "o1", name: "Home" }, tasks: [calTask("t1", "Water the plants", "ben"), calTask("t2", "Sort the mail", "anna")] }];
+const PEOPLE = { users: [{ id: "anna", name: "Anna" }, { id: "ben", name: "Ben" }] };
+
+/** A calendar card filtered to one person (`user_filter`), drawn with
+ *  Home Assistant's menus where its dropdown is registered and with the
+ *  browser's select where it is not. */
+async function personCalendar(people: () => unknown, userFilter = "ben"): Promise<PersonCalendarCard> {
+  const { hass } = createMockHass({
+    handlers: {
+      "maintenance_supporter/objects": () => ({ objects: PERSON_OBJECTS }),
+      "maintenance_supporter/users/list": people,
+    },
+  });
+  const host = await fixture<HTMLElement>(html`<div></div>`);
+  const card = host.appendChild(document.createElement("maintenance-supporter-calendar-card")) as PersonCalendarCard;
+  card.setConfig({ type: "custom:maintenance-supporter-calendar-card", user_filter: userFilter });
+  card.hass = { ...hass, states: {}, user: { id: "anna", is_admin: true } };
+  await waitUntil(() => card.shadowRoot!.querySelector(".cal-event"), "the calendar is drawn");
+  const menus = !!customElements.get("ha-dropdown");
+  await waitUntil(() => (card.shadowRoot!.querySelector("ha-dropdown") !== null) === menus, "with the filters Home Assistant has here");
+  return card;
+}
+
+function resetPersonCalendar(): void {
+  invalidateSettingsCache();
+  const host = window as unknown as Record<string, unknown>;
+  delete host.__msObjectsFetch;
+  delete host.__msStatisticsFetch;
+}
+
+describe("F10-6: without Home Assistant's dropdown the calendar card's select names the person", () => {
+  beforeEach(resetPersonCalendar);
+
+  it("the browser's select shows the person too", async () => {
+    expect(!!customElements.get("ha-dropdown"), "this test runs before the dropdown is registered").to.equal(false);
+    const card = await personCalendar(() => PEOPLE);
+    const select = card.shadowRoot!.querySelector<HTMLSelectElement>("select.cal-user-filter")!;
+    await waitUntil(() => select.selectedOptions[0]?.textContent?.trim() === "Ben", "the select names the person");
+    expect(select.value).to.equal("ben");
+    card.remove();
+  });
+});
+
+// ─── F10-5: the calendar card's filters are Home Assistant's menus ──────
+
+describe("F10-5: a calendar card draws its filters as Home Assistant's menus", () => {
   type CalendarCard = HTMLElement & {
     hass: unknown; objects?: unknown[]; updateComplete: Promise<unknown>; setConfig(c: Record<string, unknown>): void;
   };
@@ -308,28 +361,24 @@ describe("F10-5: a calendar card on its own draws its filters in the household's
   });
   beforeEach(() => {
     invalidateSettingsCache();
-    // Nobody on the page has read the settings yet.
-    delete (window as unknown as Record<string, unknown>).__msBetaUi;
   });
-  afterEach(() => setBetaUi(false));
 
   const chip = (card: CalendarCard): boolean => card.shadowRoot!.querySelector("ha-dropdown .cal-filter-chip") !== null;
   const select = (card: CalendarCard): boolean => card.shadowRoot!.querySelector("select.cal-user-filter") !== null;
 
-  it("reads the settings with its first load: Home Assistant's menus, no browser selects", async () => {
-    const { hass, sent } = createMockHass({ settingsResponse: NEW_LOOK });
+  it("on a view of its own: Home Assistant's menus, no browser selects", async () => {
+    const { hass } = createMockHass();
     const host = await fixture<HTMLElement>(html`<div></div>`);
     const card = host.appendChild(document.createElement("maintenance-supporter-calendar-card")) as CalendarCard;
     card.setConfig({ type: "custom:maintenance-supporter-calendar-card" });
     card.hass = { ...hass, states: {}, user: { id: "u1", is_admin: true } };
-    await waitUntil(() => sent.some((m) => m.type === "maintenance_supporter/settings"), "the card asks for the settings itself");
     await waitUntil(() => chip(card), "the filter is a chip with Home Assistant's menu");
     expect(select(card), "no browser select beside it").to.equal(false);
     card.remove();
   });
 
-  it("draws again when the look becomes known elsewhere on the page", async () => {
-    const { hass } = createMockHass({ settingsResponse: NEW_LOOK });
+  it("handed its objects (the panel's Calendar tab): the chips are there at the first draw, with nothing read", async () => {
+    const { hass, sent } = createMockHass();
     const host = await fixture<HTMLElement>(html`<div></div>`);
     const card = host.appendChild(document.createElement("maintenance-supporter-calendar-card")) as CalendarCard;
     card.setConfig({ type: "custom:maintenance-supporter-calendar-card" });
@@ -337,64 +386,27 @@ describe("F10-5: a calendar card on its own draws its filters in the household's
     card.objects = [];
     card.hass = { ...hass, states: {}, user: { id: "u1", is_admin: true } };
     await card.updateComplete;
+    expect(chip(card) && !select(card), "the chips, with no settings read to wait for").to.equal(true);
     await tick(20);
-    expect(select(card) && !chip(card), "the look is not known yet").to.equal(true);
-    setBetaUi(true); // the panel's (a task card's) settings read
-    await tick(0);
-    await card.updateComplete;
-    expect(chip(card) && !select(card), "the chips follow without another reason to draw").to.equal(true);
+    expect(sent.some((m) => m.type === "maintenance_supporter/settings"), "no settings read for a look").to.equal(false);
+    expect(chip(card) && !select(card)).to.equal(true);
     card.remove();
-    // A removed card no longer listens.
-    let drawn = 0;
-    (card as unknown as { requestUpdate: () => void }).requestUpdate = () => { drawn += 1; };
-    setBetaUi(false);
-    expect(drawn, "no redraw of a card that left the page").to.equal(0);
   });
 });
 
 // ─── F10-6: a person's id as the calendar card's user_filter ────────────
 
 describe("F10-6: a calendar card filtered to one person names that person", () => {
-  type CalendarCard = HTMLElement & {
-    hass: unknown; updateComplete: Promise<unknown>; setConfig(c: Record<string, unknown>): void;
-  };
-  const calTask = (id: string, name: string, user: string) => ({
-    id, name, type: "custom", schedule_type: "time_based", interval_days: 400, warning_days: 7, status: "due_soon",
-    days_until_due: 1, next_due: addDaysIso(haToday(), 1), responsible_user_id: user, history: [], enabled: true,
-  });
-  const objects = [{ entry_id: "e1", object: { id: "o1", name: "Home" }, tasks: [calTask("t1", "Water the plants", "ben"), calTask("t2", "Sort the mail", "anna")] }];
+  type CalendarCard = PersonCalendarCard;
 
   before(() => {
     for (const tag of ["ha-dropdown", "ha-dropdown-item", "wa-divider"]) {
       if (!customElements.get(tag)) customElements.define(tag, class extends HTMLElement {});
     }
   });
-  beforeEach(() => {
-    invalidateSettingsCache();
-    const host = window as unknown as Record<string, unknown>;
-    delete host.__msObjectsFetch;
-    delete host.__msStatisticsFetch;
-  });
-  afterEach(() => setBetaUi(false));
+  beforeEach(resetPersonCalendar);
 
-  const PEOPLE = { users: [{ id: "anna", name: "Anna" }, { id: "ben", name: "Ben" }] };
-
-  async function calendar(newLook: boolean, people: () => unknown, userFilter = "ben"): Promise<CalendarCard> {
-    const { hass } = createMockHass({
-      settingsResponse: { ...DEFAULT_SETTINGS_RESPONSE, features: { ...DEFAULT_SETTINGS_RESPONSE.features, beta_editor: newLook } },
-      handlers: {
-        "maintenance_supporter/objects": () => ({ objects }),
-        "maintenance_supporter/users/list": people,
-      },
-    });
-    const host = await fixture<HTMLElement>(html`<div></div>`);
-    const card = host.appendChild(document.createElement("maintenance-supporter-calendar-card")) as CalendarCard;
-    card.setConfig({ type: "custom:maintenance-supporter-calendar-card", user_filter: userFilter });
-    card.hass = { ...hass, states: {}, user: { id: "anna", is_admin: true } };
-    await waitUntil(() => card.shadowRoot!.querySelector(".cal-event"), "the calendar is drawn");
-    await waitUntil(() => (card.shadowRoot!.querySelector("ha-dropdown") !== null) === newLook, "in its look");
-    return card;
-  }
+  const calendar = personCalendar;
   const tasks = (card: CalendarCard): string[] => [...card.shadowRoot!.querySelectorAll(".cal-event-task")].map((n) => n.textContent!.trim());
   const chip = (card: CalendarCard): string => card.shadowRoot!.querySelector(".cal-filter-chip span")!.textContent!.trim();
   const items = (card: CalendarCard): Element[] => [...card.shadowRoot!.querySelectorAll("ha-dropdown.cal-filter-menu ha-dropdown-item")];
@@ -408,7 +420,7 @@ describe("F10-6: a calendar card filtered to one person names that person", () =
     // The second read of the people waits until the test answers it.
     let asked = 0;
     let answerLater: (v: unknown) => void = () => undefined;
-    const card = await calendar(true, () => (++asked === 1 ? PEOPLE : new Promise((resolve) => { answerLater = resolve; })));
+    const card = await calendar(() => (++asked === 1 ? PEOPLE : new Promise((resolve) => { answerLater = resolve; })));
     await waitUntil(() => chip(card) === "Ben", "the person's name once the people are read");
     expect(tasks(card), "Ben's dates").to.deep.equal(["Water the plants"]);
     expect(items(card).map((i) => i.textContent!.trim())).to.deep.equal(["All Users", "My Tasks", "Ben"]);
@@ -436,7 +448,7 @@ describe("F10-6: a calendar card filtered to one person names that person", () =
 
   it("a late answer for the person configured before does not take the name away", async () => {
     const answers: Array<(v: unknown) => void> = [];
-    const card = await calendar(true, () => new Promise((resolve) => { answers.push(resolve); }));
+    const card = await calendar(() => new Promise((resolve) => { answers.push(resolve); }));
     await waitUntil(() => answers.length === 1, "asked for Ben");
     card.setConfig({ type: "custom:maintenance-supporter-calendar-card", user_filter: "anna" });
     await waitUntil(() => answers.length === 2, "asked for Anna");
@@ -450,7 +462,7 @@ describe("F10-6: a calendar card filtered to one person names that person", () =
   });
 
   it("an account whose name cannot be read is one person, not all users", async () => {
-    const card = await calendar(true, () => { throw { code: "unknown_error", message: "no" }; });
+    const card = await calendar(() => { throw { code: "unknown_error", message: "no" }; });
     await tick(20);
     await card.updateComplete;
     expect(chip(card)).to.equal("One person");
@@ -460,21 +472,13 @@ describe("F10-6: a calendar card filtered to one person names that person", () =
 
   it("My tasks in the config stays one of the two choices and asks for nobody's name", async () => {
     let asked = 0;
-    const card = await calendar(true, () => { asked += 1; return PEOPLE; }, "current_user");
+    const card = await calendar(() => { asked += 1; return PEOPLE; }, "current_user");
     await tick(20);
     await card.updateComplete;
     expect(chip(card)).to.equal("My Tasks");
     expect(items(card).map((i) => i.textContent!.trim())).to.deep.equal(["All Users", "My Tasks"]);
     expect(tasks(card), "the viewer's dates").to.deep.equal(["Sort the mail"]);
     expect(asked, "no read of the people").to.equal(0);
-    card.remove();
-  });
-
-  it("the classic look's select shows the person too", async () => {
-    const card = await calendar(false, () => PEOPLE);
-    const select = card.shadowRoot!.querySelector<HTMLSelectElement>("select.cal-user-filter")!;
-    await waitUntil(() => select.selectedOptions[0]?.textContent?.trim() === "Ben", "the select names the person");
-    expect(select.value).to.equal("ben");
     card.remove();
   });
 });

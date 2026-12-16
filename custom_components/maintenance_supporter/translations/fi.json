@@ -115,7 +115,7 @@
           "schedule_type": "Aikataulutyyppi",
           "custom_icon": "Tehtävän kuvake",
           "go_back": "Palaa takaisin",
-          "reading_unit": "Lukeman yksikkö (lukematehtäville, esim. kWh)"
+          "reading_unit": "Lukeman yksikkö (esim. kWh, km)"
         },
         "data_description": {
           "name": "Kuvaava nimi tälle tehtävälle (esim. 'Suodattimen puhdistus', 'Öljynvaihto').",
@@ -371,6 +371,27 @@
           "go_back": "Palaa laukaisutyypin valintaan tallentamatta."
         }
       },
+      "trigger_template": {
+        "title": "Mallisääntö",
+        "description": "Tehtävä on erääntynyt niin kauan kuin tämä malli on tosi. Mallin täytyy antaa tosi tai epätosi, esimerkiksi:\n\n`{example}`\n\nMallisääntö ei seuraa mitään omaa entiteettiä.",
+        "data": {
+          "value_template": "Malli",
+          "interval_days": "Turva-aikaväli",
+          "interval_unit": "Aikavälin yksikkö",
+          "trigger_combinator": "Yhdistä laukaisin ja väli",
+          "warning_days": "Varoituspäivät ennen eräpäivää",
+          "go_back": "Palaa takaisin",
+          "auto_complete_on_recovery": "Suorita automaattisesti, kun anturi palautuu"
+        },
+        "data_description": {
+          "value_template": "Teksti kuten on, luku tai virhe ei ole vastaus: tehtävä pysyy silloin ennallaan. Epätosi ei kelpaa niin kauan kuin jokin mallin lukema entiteetti ei ole käytettävissä.",
+          "interval_days": "Valinnainen aikaperusteinen turva-aikaväli anturilaukaisun lisäksi.",
+          "interval_unit": "Aikavälin yksikkö: päivät, viikot, kuukaudet tai vuodet. Kuukaudet ja vuodet noudattavat kalenteria.",
+          "trigger_combinator": "Ensin täyttyvä (oletus): laukaisin tai kulunut väli erääntyy tehtävän. Molemmat vaaditaan: tehtävä erääntyy vasta, kun laukaisin on lauennut ja väli kulunut.",
+          "warning_days": "Montako päivää ennen eräpäivää varoitus näytetään.",
+          "go_back": "Palaa laukaisutyypin valintaan tallentamatta."
+        }
+      },
       "compound_logic": {
         "title": "Yhdistelmälaukaisin",
         "description": "Valitse, miten useat ehdot yhdistetään.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Tämä NFC-tunniste on jo liitetty toiseen tehtävään.",
       "invalid_shopping_list_entity": "Ostoslistan on oltava tehtäväentiteetti (todo.…).",
       "invalid_schedule": "Aikataulu on puutteellinen — valitse vähintään yksi viikonpäivä (tai kalenteri kalenteriohjatulle tehtävälle).",
-      "invalid_delta_target": "Kertyneen käytön laskennassa (delta-tila) tavoitearvon on oltava suurempi kuin 0."
+      "invalid_delta_target": "Kertyneen käytön laskennassa (delta-tila) tavoitearvon on oltava suurempi kuin 0.",
+      "template_missing": "Kirjoita malli. Kiinteä teksti ei koskaan muutu, joten se ei voi olla sääntö.",
+      "template_too_long": "Malli on liian pitkä (enintään {max} merkkiä).",
+      "template_invalid": "Malli ei toimi: {reason}",
+      "template_not_boolean": "Malli antaa tuloksen {result}, ei arvoa tosi tai epätosi."
     },
     "abort": {
       "already_configured": "Tämä huoltokohde on jo määritetty.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Tarkistuslistat",
           "advanced_schedule_time_visible": "Kellonaikaan perustuva aikataulutus",
           "advanced_completion_actions_visible": "Suoritustoiminnot",
-          "advanced_places_visible": "Paikat",
-          "advanced_beta_editor_visible": "Uusi ulkoasu ja tehtäväeditori"
+          "advanced_places_visible": "Paikat"
         },
         "data_description": {
           "advanced_adaptive_visible": "Näytä EWA-, Weibull-analyysi ja aikaväliehdotukset tehtäville.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Näytä tehtävien tarkistuslistat vaiheittaista suorittamista varten.",
           "advanced_schedule_time_visible": "Salli tehtävien erääntyminen tiettyyn kellonaikaan keskiyön sijaan.",
           "advanced_completion_actions_visible": "Tehtäväkohtainen HA-toiminto suorituksen yhteydessä + pikasuoritus-QR esiasetetuilla arvoilla.",
-          "advanced_places_visible": "Toisessa paikassa (Home Assistant -vyöhyke) huollettavat kohteet: muistutukset vain, kun joku on paikalla, ja viesti saavuttaessa.",
-          "advanced_beta_editor_visible": "Home Assistantin omat säätimet koko paneelissa, tehtävät sääntöinä kuten automaatioeditorissa ja jäljitys jokaisesta tehtävästä. Oletuksena päällä; poista käytöstä klassista ulkoasua varten."
+          "advanced_places_visible": "Toisessa paikassa (Home Assistant -vyöhyke) huollettavat kohteet: muistutukset vain, kun joku on paikalla, ja viesti saavuttaessa."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Enimmäismäärä ilmoituksia päivässä",
           "notification_bundling_enabled": "Niputa ilmoitukset",
           "notification_bundle_threshold": "Niputuksen kynnysarvo",
+          "notification_walk_enabled": "Lähetä seuraava tehtävä painikkeen jälkeen",
           "notification_title_style": "Ilmoituksen otsikon tyyli",
           "notification_title_prefix": "Ilmoituksen otsikon etuliite",
           "notification_language": "Ilmoitusten kieli",
           "notify_completed": "Ilmoitukset suorituksista",
+          "notify_completed_people": "Tieto suorituksesta tehtävän henkilöille",
           "notify_event_only": "Laukaise vain tapahtuma, älä lähetä mitään",
           "notify_extra_data": "Lisätiedot ilmoitukseen (malli)",
           "reminder_lead_days": "Lisämuistutukset (päivää ennen eräpäivää)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Ilmoitusten enimmäismäärä päivässä. Aseta arvoon 0 rajoittamattomille.",
           "notification_bundling_enabled": "Lähetä yksi yhteenvetoilmoitus, kun useat tehtävät vaativat huomiota.",
           "notification_bundle_threshold": "Tehtävien vähimmäismäärä, joka laukaisee niputetun ilmoituksen.",
+          "notification_walk_enabled": "Kun muistutuksessa valitaan Valmis, Ohita tai Torkku, seuraavan kiireellisimmän tehtävän muistutus lähetetään heti eikä vasta sen oman välin jälkeen. Näin listan voi käydä läpi puhelimella. Hiljaiset tunnit, lomatila ja päiväraja ovat edelleen voimassa.",
           "notification_title_style": "Mikä näkyy ilmoituksen OTSIKKONA. Oletus säilyttää tilakohtaisen tekstin (esim. 'Huolto myöhässä!'). Kohteen nimi / Tehtävän nimi auttavat, kun puhelinilmoitukset pinoutuvat.",
           "notification_title_prefix": "Lisätään jokaisen ilmoituksen otsikon eteen kaikilla tyyleillä, esim. kodin nimi, kun puhelin saa muistutuksia useammasta kuin yhdestä Home Assistantista. Tyhjä = ei etuliitettä.",
           "notification_language": "Ilmoitusten otsikoiden, tekstien ja painikkeiden kieli. Home Assistantin kieli = kuten ennen. Paneeli pysyy kunkin henkilön omalla kielellä.",
           "notify_completed": "Tieto taloudelle, kun tehtävä on suoritettu, syyn kera (paneeli, QR-/NFC-skannaus, tehtävälista, puhe, anturin palautuminen …). ”Vain automaattiset” ilmoittaa vain suoritukset, joita kukaan ei tehnyt paikan päällä: anturin palautuminen, ostoslistan rastitus, automaation palvelukutsu.",
+          "notify_completed_people": "Tehtävälle, jolla on henkilöitä (kierto, ”Jaettu” tai vastuuhenkilö): he saavat tiedon suorituksesta myös omiin puhelimiinsa. Valinnalla ”muut henkilöt” tehtävän suorittaja jätetään pois. Valinnalla ”kaikki” tehtävän suorittaja saa aina tiedon, vaikka tehtävä ei olisi hänen. Hiljaiset tunnit, tehtävän mykistys ja päiväraja pätevät kuten talouden viestille, ja yksi suoritus lasketaan kerran. Ei vaikutusta, kun ilmoitukset suorituksista ovat pois päältä.",
           "notify_event_only": "Jokainen ilmoitus laukaisee tapahtuman maintenance_supporter_notification. Tällä asetuksella automaatiosi hoitaa koko toimituksen — toistovälit, hiljaiset tunnit ja päiväraja määräävät yhä, milloin tapahtuma tulee.",
           "notify_extra_data": "JSON tai YAML Jinjalla, yhdistetään jokaisen notify-kutsun data-kenttään (omat avaimesi voittavat). Muuttujat: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Pilkuin erotellut ennakkoajat, esim. 14, 3, 0 — lisämuistutus lähetetään kunakin vastaavana päivänä. Tyhjä = pois.",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC-tunnisteen tunnus",
           "go_back": "Palaa takaisin",
           "interval_anchor": "Aikavälin ankkuri",
-          "reading_unit": "Lukeman yksikkö (lukematehtäville, esim. kWh)",
+          "reading_unit": "Lukeman yksikkö (esim. kWh, km)",
           "readings_text": "Lukemat (yksi riviä kohti: Nimi | Yksikkö)",
           "season_months": "Kausi-ikkuna (kuukaudet)",
           "ends_count": "Paattyy (kertamaaran) jalkeen",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Aikataulutyyppi",
           "custom_icon": "Tehtävän kuvake",
           "go_back": "Palaa takaisin",
-          "reading_unit": "Lukeman yksikkö (lukematehtäville, esim. kWh)"
+          "reading_unit": "Lukeman yksikkö (esim. kWh, km)"
         },
         "data_description": {
           "name": "Kuvaava nimi tälle tehtävälle (esim. 'Suodattimen puhdistus', 'Öljynvaihto').",
@@ -1317,6 +1344,26 @@
           "warning_days": "Montako päivää ennen eräpäivää varoitus näytetään."
         }
       },
+      "opt_trigger_template": {
+        "title": "Mallisääntö",
+        "description": "Tehtävä on erääntynyt niin kauan kuin tämä malli on tosi. Mallin täytyy antaa tosi tai epätosi, esimerkiksi:\n\n`{example}`\n\nMallisääntö ei seuraa mitään omaa entiteettiä.",
+        "data": {
+          "value_template": "Malli",
+          "interval_days": "Turva-aikaväli",
+          "interval_unit": "Aikavälin yksikkö",
+          "trigger_combinator": "Yhdistä laukaisin ja väli",
+          "warning_days": "Varoituspäivät ennen eräpäivää",
+          "go_back": "Palaa takaisin",
+          "auto_complete_on_recovery": "Suorita automaattisesti, kun anturi palautuu"
+        },
+        "data_description": {
+          "value_template": "Teksti kuten on, luku tai virhe ei ole vastaus: tehtävä pysyy silloin ennallaan. Epätosi ei kelpaa niin kauan kuin jokin mallin lukema entiteetti ei ole käytettävissä.",
+          "interval_days": "Valinnainen aikaperusteinen turva-aikaväli anturilaukaisun lisäksi.",
+          "interval_unit": "Aikavälin yksikkö: päivät, viikot, kuukaudet tai vuodet. Kuukaudet ja vuodet noudattavat kalenteria.",
+          "trigger_combinator": "Ensin täyttyvä (oletus): laukaisin tai kulunut väli erääntyy tehtävän. Molemmat vaaditaan: tehtävä erääntyy vasta, kun laukaisin on lauennut ja väli kulunut.",
+          "warning_days": "Montako päivää ennen eräpäivää varoitus näytetään."
+        }
+      },
       "object_settings": {
         "title": "Kohteen asetukset",
         "description": "Muokkaa kohteen tietoja.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "Hakulinkin on oltava http(s)-URL, joka sisältää {q}.",
       "invalid_schedule": "Aikataulu on puutteellinen — valitse vähintään yksi viikonpäivä (tai kalenteri kalenteriohjatulle tehtävälle).",
       "invalid_delta_target": "Kertyneen käytön laskennassa (delta-tila) tavoitearvon on oltava suurempi kuin 0.",
-      "invalid_reminder_lead_days": "Anna kokonaisia päiviä väliltä 0–365 pilkuin erotettuina (esim. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Anna kokonaisia päiviä väliltä 0–365 pilkuin erotettuina (esim. 14, 3, 0).",
+      "template_missing": "Kirjoita malli. Kiinteä teksti ei koskaan muutu, joten se ei voi olla sääntö.",
+      "template_too_long": "Malli on liian pitkä (enintään {max} merkkiä).",
+      "template_invalid": "Malli ei toimi: {reason}",
+      "template_not_boolean": "Malli antaa tuloksen {result}, ei arvoa tosi tai epätosi."
     },
     "abort": {
       "entity_unavailable": "Valittu entiteetti ei ole juuri nyt käytettävissä. Yritä uudelleen, kun se ilmoittaa tilan.",
@@ -1795,6 +1846,7 @@
         "runtime": "Käyntiaika",
         "due_date": "Eräpäivä (anturin ilmoittama)",
         "idle": "Toimettomuus (päiviä ilman tapahtumia)",
+        "template": "Malli (tosi tai epätosi)",
         "compound": "Yhdistelmä (useita ehtoja)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Kaikki suoritukset"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Vain talouden palvelu",
+        "others": "Myös tehtävän muut henkilöt",
+        "everyone": "Myös kaikki tehtävän henkilöt ja aina sen suorittaja"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Oletus (tilakohtainen otsikko)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Painikkeet (puhelimessa vain kuvakkeet)",
-        "buttons": "Painikkeet tekstillä",
-        "icons": "Kuvakkeet (perinteinen)"
+        "buttons": "Painikkeet tekstillä"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Montako on lopullisesti poissa. Yksi, jos jätetään tyhjäksi."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Torkuta muistutukset",
+      "description": "Mykistää tehtävän muistutukset asetuksissa määritetyn torkun keston ajaksi. Eräpäivä ja tila pysyvät ennallaan.",
+      "fields": {
+        "entity_id": {
+          "name": "Tehtävä",
+          "description": "Yhden tai useamman huoltotehtävän anturi."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Lykkää tehtävää",
+      "description": "Siirtää tehtävän nykyisen eräpäivän myöhempään päivään. Tehtävän rytmi pysyy ennallaan, ja seuraava suoritus päättää lykkäyksen.",
+      "fields": {
+        "entity_id": {
+          "name": "Tehtävä",
+          "description": "Yhden tai useamman huoltotehtävän anturi."
+        },
+        "until": {
+          "name": "Uusi eräpäivä",
+          "description": "Päivä, jona tehtävä sen sijaan erääntyy. Ei menneisyydessä ja enintään kymmenen vuoden päässä."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Keskeytä tehtävä",
+      "description": "Jäädyttää tehtävän aikataulun, kun jokin on jonkin aikaa poissa käytöstä: tehtävä ei eräänny, sen antureita ei seurata eikä mistään ilmoiteta, ennen kuin sitä jatketaan.",
+      "fields": {
+        "entity_id": {
+          "name": "Tehtävä",
+          "description": "Yhden tai useamman huoltotehtävän anturi."
+        },
+        "until": {
+          "name": "Jatkamispäivä",
+          "description": "Päivä, jona keskeytys päättyy itsestään. Ilman sitä tehtävä pysyy keskeytettynä, kunnes sitä jatketaan."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Jatka tehtävää",
+      "description": "Päättää tehtävän keskeytyksen. Toistuva tehtävä aloittaa uuden jakson tästä päivästä.",
+      "fields": {
+        "entity_id": {
+          "name": "Tehtävä",
+          "description": "Yhden tai useamman huoltotehtävän anturi."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Keskeytä kohde",
+      "description": "Jäädyttää kohteen ja kaikkien sen tehtävien aikataulut, esimerkiksi talven ajaksi: mikään ei eräänny eikä mistään ilmoiteta, ennen kuin kohdetta jatketaan.",
+      "fields": {
+        "entry_id": {
+          "name": "Kohde",
+          "description": "Huoltokohde."
+        },
+        "until": {
+          "name": "Jatkamispäivä",
+          "description": "Päivä, jona keskeytys päättyy itsestään. Ilman sitä kohde pysyy keskeytettynä, kunnes sitä jatketaan."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Jatka kohdetta",
+      "description": "Päättää kohteen keskeytyksen. Sen toistuvat tehtävät aloittavat uuden jakson tästä päivästä.",
+      "fields": {
+        "entry_id": {
+          "name": "Kohde",
+          "description": "Huoltokohde."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Aseta lomatila",
+      "description": "Kytkee lomatilan päälle tai pois ja asettaa sen päivämäärät. Ilmoitukset ovat tauolla loman ja puskurin ajan. Vain annetut kentät muuttuvat.",
+      "fields": {
+        "enabled": {
+          "name": "Lomatila",
+          "description": "Onko lomatila päällä."
+        },
+        "start": {
+          "name": "Alku",
+          "description": "Loman ensimmäinen päivä."
+        },
+        "end": {
+          "name": "Loppu",
+          "description": "Loman viimeinen päivä. Ei ennen alkua."
+        },
+        "buffer_days": {
+          "name": "Puskuri (päivää)",
+          "description": "Kuinka monta päivää paluun jälkeen ilmoitukset pysyvät tauolla."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Päivitä kohde",
+      "description": "Muuttaa huoltokohteen tietoja. Vain annetut kentät muuttuvat.",
+      "fields": {
+        "entry_id": {
+          "name": "Kohde",
+          "description": "Huoltokohde."
+        },
+        "name": {
+          "name": "Nimi",
+          "description": "Kohteen/laitteen nimi."
+        },
+        "area_id": {
+          "name": "Alue",
+          "description": "Alue, johon laite liitetään."
+        },
+        "manufacturer": {
+          "name": "Valmistaja",
+          "description": "Kohteen valmistaja."
+        },
+        "model": {
+          "name": "Malli",
+          "description": "Mallin nimi tai numero."
+        },
+        "serial_number": {
+          "name": "Sarjanumero",
+          "description": "Kohteen sarjanumero."
+        },
+        "installation_date": {
+          "name": "Asennuspäivä",
+          "description": "Milloin tämä kohde asennettiin tai ostettiin."
+        },
+        "warranty_expiry": {
+          "name": "Takuun päättyminen",
+          "description": "Takuun päättymispäivä (omaisuuden seurantaan ja muistutuksiin)."
+        },
+        "documentation_url": {
+          "name": "Dokumentaation URL-osoite",
+          "description": "Linkki käyttöohjeeseen tai valmistajan sivulle; myös sovelluslinkki, kuten obsidian://, käy."
+        },
+        "notes": {
+          "name": "Muistiinpanot",
+          "description": "Vapaamuotoiset muistiinpanot kohteesta – osanumerot, toimenpiteet, asetusmuistutukset jne."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Poista kohde",
+      "description": "Poistaa huoltokohteen ja kaikki sen tehtävät, varaosat, asiakirjat ja historian. Tätä ei voi kumota. Harkitse sen sijaan arkistointia paneelissa.",
+      "fields": {
+        "entry_id": {
+          "name": "Kohde",
+          "description": "Huoltokohde."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Varaosa tilattu",
+      "description": "Varaosa tilattiin ja se saapuu myöhemmin: tilaus merkitään osalle, ja sen ostomuistutus odottaa toimitusta. Oston kirjaaminen tai muistutuksen suorittaminen sulkee tilauksen.",
+      "fields": {
+        "entity_id": {
+          "name": "Varaosa",
+          "description": "Yhden tai useamman varaosan varastoanturi."
+        },
+        "quantity": {
+          "name": "Määrä",
+          "description": "Kuinka monta tilattiin: pakkauksia, jos osalla on pakkauskoko, muuten yksiköitä. Osan täydennysmäärä, jos jätetään pois."
+        },
+        "expected_date": {
+          "name": "Odotettu saapumispäivä",
+          "description": "Päivä, jona toimitusta odotetaan. Ostomuistutus odottaa siihen asti."
+        },
+        "note": {
+          "name": "Huomautus",
+          "description": "Tilausta koskeva huomautus, esimerkiksi kauppa tai tilausnumero."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Peru varaosatilaus",
+      "description": "Tilaus peruuntui: osa ei ole enää tilauksessa, ja sen ostomuistutus erääntyy uudelleen, jos varasto on vähissä.",
+      "fields": {
+        "entity_id": {
+          "name": "Varaosa",
+          "description": "Yhden tai useamman varaosan varastoanturi."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Listaa kohteet",
+      "description": "Palauttaa huoltokohteet (id, nimi, alue, onko keskeytetty tai arkistoitu ja kuinka moni niiden tehtävistä erääntyy pian, on myöhässä tai lauennut) automaatioille ja skripteille."
+    },
+    "list_parts": {
+      "name": "Listaa varaosat",
+      "description": "Palauttaa varaosat (varastoanturi, nimi, varasto, onko vähissä, avoin tilaus) automaatioille ja skripteille.",
+      "fields": {
+        "entry_id": {
+          "name": "Kohde",
+          "description": "Palauttaa vain tämän huoltokohteen varaosat."
+        },
+        "low_only": {
+          "name": "Vain vähissä olevat",
+          "description": "Palauttaa vain osat, joiden varasto on tilausrajalla tai sen alle."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} on varaosa, jolla ei ole laskettua varastoa."
+    },
+    "already_paused": {
+      "message": "On jo keskeytetty."
+    },
+    "not_paused": {
+      "message": "Ei keskeytetty."
+    },
+    "template_missing": {
+      "message": "Kirjoita malli. Kiinteä teksti ei koskaan muutu, joten se ei voi olla sääntö."
+    },
+    "template_too_long": {
+      "message": "Malli on liian pitkä (enintään {max} merkkiä)."
+    },
+    "template_invalid": {
+      "message": "Malli ei toimi: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Malli antaa tuloksen {result}, ei arvoa tosi tai epätosi."
+    },
+    "template_admin_only": {
+      "message": "Vain ylläpitäjä voi lisätä mallisäännön tai muuttaa sitä."
     }
   },
   "triggers": {

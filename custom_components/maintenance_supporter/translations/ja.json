@@ -115,7 +115,7 @@
           "schedule_type": "スケジュールの種類",
           "custom_icon": "タスクアイコン",
           "go_back": "戻る",
-          "reading_unit": "検針単位（検針タスク用、例: kWh）"
+          "reading_unit": "検針単位（例: kWh、km）"
         },
         "data_description": {
           "name": "このタスクの分かりやすい名前です (例: 「フィルター清掃」「オイル交換」)。",
@@ -371,6 +371,27 @@
           "go_back": "保存せずにトリガーの種類の選択に戻ります。"
         }
       },
+      "trigger_template": {
+        "title": "テンプレートルール",
+        "description": "このテンプレートが真のあいだ、タスクが期限になります。テンプレートは真か偽を返す必要があります。例：\n\n`{example}`\n\nテンプレートルールは独自のエンティティを監視しません。",
+        "data": {
+          "value_template": "テンプレート",
+          "interval_days": "安全間隔",
+          "interval_unit": "間隔の単位",
+          "trigger_combinator": "トリガーと間隔の組み合わせ",
+          "warning_days": "期限前の警告日数",
+          "go_back": "戻る",
+          "auto_complete_on_recovery": "センサー回復時に自動完了"
+        },
+        "data_description": {
+          "value_template": "on のような文字列、数値、エラーは答えになりません。その場合タスクはそのままです。テンプレートが読むエンティティが利用できないあいだ、偽は数えません。",
+          "interval_days": "センサートリガーに加えて使用する任意の時間ベースの安全間隔です。",
+          "interval_unit": "間隔の単位です: 日、週、月、年。月と年はカレンダーに従います。",
+          "trigger_combinator": "先に満たした方（既定）：トリガーまたは経過した間隔でタスクが期限になります。両方必須：トリガーが発動し、かつ間隔が経過して初めて期限になります。",
+          "warning_days": "期限の何日前から警告を表示するかの日数です。",
+          "go_back": "保存せずにトリガーの種類の選択に戻ります。"
+        }
+      },
       "compound_logic": {
         "title": "複合トリガー",
         "description": "複数の条件をどのように組み合わせるかを選択してください。",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "この NFC タグは既に別のタスクに関連付けられています。",
       "invalid_shopping_list_entity": "買い物リストはToDoエンティティ（todo.…）である必要があります。",
       "invalid_schedule": "スケジュールが不完全です — 少なくとも 1 つの曜日を選択してください（カレンダー連動のタスクではカレンダーを選択）。",
-      "invalid_delta_target": "累積使用量をカウントする場合（デルタモード）、目標値は 0 より大きくする必要があります。"
+      "invalid_delta_target": "累積使用量をカウントする場合（デルタモード）、目標値は 0 より大きくする必要があります。",
+      "template_missing": "テンプレートを入力してください。固定の文字列は変化しないため、ルールにできません。",
+      "template_too_long": "テンプレートが長すぎます（最大 {max} 文字）。",
+      "template_invalid": "テンプレートが動作しません：{reason}",
+      "template_not_boolean": "テンプレートの結果は {result} で、真でも偽でもありません。"
     },
     "abort": {
       "already_configured": "このメンテナンス対象は既に構成されています。",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "チェックリスト",
           "advanced_schedule_time_visible": "時刻指定スケジューリング",
           "advanced_completion_actions_visible": "完了時アクション",
-          "advanced_places_visible": "場所",
-          "advanced_beta_editor_visible": "新しい外観とタスクエディター"
+          "advanced_places_visible": "場所"
         },
         "data_description": {
           "advanced_adaptive_visible": "タスクの EWA、ワイブル分析、間隔の提案を表示します。",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "ステップごとの完了用のタスクチェックリストを表示します。",
           "advanced_schedule_time_visible": "タスクが深夜ではなく特定の時刻に期限切れになるようにします。",
           "advanced_completion_actions_visible": "タスクごとの完了時HAアクション＋事前設定値付きのクイック完了QR。",
-          "advanced_places_visible": "別の場所（Home Assistant のゾーン）で管理するオブジェクト：誰かがその場にいるときだけリマインドし、到着時に通知します。",
-          "advanced_beta_editor_visible": "パネル全体で Home Assistant 標準のコントロールを使用し、タスクをオートメーションエディターのようなルールで表示し、各タスクのトレースを記録します。既定でオン。オフにするとクラシック表示になります。"
+          "advanced_places_visible": "別の場所（Home Assistant のゾーン）で管理するオブジェクト：誰かがその場にいるときだけリマインドし、到着時に通知します。"
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "1 日あたりの最大通知数",
           "notification_bundling_enabled": "通知をまとめる",
           "notification_bundle_threshold": "まとめるしきい値",
+          "notification_walk_enabled": "ボタン操作のあとに次のタスクを送る",
           "notification_title_style": "通知タイトルのスタイル",
           "notification_title_prefix": "通知タイトルの接頭辞",
           "notification_language": "通知の言語",
           "notify_completed": "完了通知",
+          "notify_completed_people": "タスクのメンバーへの完了通知",
           "notify_event_only": "イベントのみ発火し、自分では送信しない",
           "notify_extra_data": "追加の通知データ（テンプレート）",
           "reminder_lead_days": "追加リマインダー（期日前の日数）",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "1 日あたりの最大通知数です。無制限にするには 0 に設定します。",
           "notification_bundling_enabled": "複数のタスクが注意を必要とするときに、1 件のまとめ通知を送信します。",
           "notification_bundle_threshold": "まとめ通知をトリガーするタスクの最小数です。",
+          "notification_walk_enabled": "リマインダーで「完了」「スキップ」「スヌーズ」を押すと、次に緊急度の高いタスクのリマインダーが、そのタスク自身の間隔を待たずにすぐ届きます。スマートフォンから一覧を順に片付けられます。通知停止時間、休暇モード、1日の上限は引き続き適用されます。",
           "notification_title_style": "通知のタイトルとして表示される内容です。既定ではステータスごとのテキスト (例: 「メンテナンスが期限切れです!」) を維持します。対象名 / タスク名は、スマートフォンの通知が積み重なるときに役立ちます。",
           "notification_title_prefix": "どのタイトルスタイルでも、すべての通知のタイトルの前に付けます。例えば、スマートフォンが複数の Home Assistant からリマインダーを受け取るときは住まいの名前を入れます。空欄 = 接頭辞なし。",
           "notification_language": "通知のタイトル、本文、ボタンの言語。Home Assistant の言語 = これまでどおり。パネルは各ユーザーの言語のままです。",
           "notify_completed": "タスクが完了したときに理由付きで家族に知らせます（パネル、QR/NFC スキャン、To-do リスト、音声、センサーの回復など）。「自動のみ」は、その場で誰も操作していない完了だけを通知します：センサーの回復、買い物リストのチェック、オートメーションのサービス呼び出し。",
+          "notify_completed_people": "メンバーのいるタスク（ローテーション、「共有相手」、または担当ユーザー）では、メンバー自身のスマートフォンにも完了通知が届きます。「ほかのメンバー」では、タスクを完了した本人は除かれます。「全メンバー」では、自分のタスクでない場合も、完了した本人に必ず届きます。静音時間、タスクのミュート、1 日の上限は家庭向けメッセージと同じく適用され、1 回の完了は 1 回として数えます。 完了通知がオフの間は効果がありません。",
           "notify_event_only": "すべての通知はイベント maintenance_supporter_notification を発火します。有効にすると配信はすべてあなたのオートメーションが担当します。繰り返し間隔・静音時間・1日の上限は引き続きイベントの発火タイミングを決めます。",
           "notify_extra_data": "Jinja 付きの JSON または YAML。各 notify 呼び出しの data にマージされます（あなたのキーが優先）。変数: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message。",
           "reminder_lead_days": "カンマ区切りのリードタイム。例：14, 3, 0 — 該当する各日に追加リマインダーが送信されます。空欄 = 無効。",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC タグ ID",
           "go_back": "戻る",
           "interval_anchor": "間隔の基準",
-          "reading_unit": "検針単位（検針タスク用、例: kWh）",
+          "reading_unit": "検針単位（例: kWh、km）",
           "readings_text": "検針項目（1行に1つ：名前 | 単位）",
           "season_months": "季節ウィンドウ（月）",
           "ends_count": "回数で終了",
@@ -1055,7 +1082,7 @@
           "schedule_type": "スケジュールの種類",
           "custom_icon": "タスクアイコン",
           "go_back": "戻る",
-          "reading_unit": "検針単位（検針タスク用、例: kWh）"
+          "reading_unit": "検針単位（例: kWh、km）"
         },
         "data_description": {
           "name": "このタスクの分かりやすい名前です (例: 「フィルター清掃」「オイル交換」)。",
@@ -1317,6 +1344,26 @@
           "warning_days": "期限の何日前から警告を表示するかの日数です。"
         }
       },
+      "opt_trigger_template": {
+        "title": "テンプレートルール",
+        "description": "このテンプレートが真のあいだ、タスクが期限になります。テンプレートは真か偽を返す必要があります。例：\n\n`{example}`\n\nテンプレートルールは独自のエンティティを監視しません。",
+        "data": {
+          "value_template": "テンプレート",
+          "interval_days": "安全間隔",
+          "interval_unit": "間隔の単位",
+          "trigger_combinator": "トリガーと間隔の組み合わせ",
+          "warning_days": "期限前の警告日数",
+          "go_back": "戻る",
+          "auto_complete_on_recovery": "センサー回復時に自動完了"
+        },
+        "data_description": {
+          "value_template": "on のような文字列、数値、エラーは答えになりません。その場合タスクはそのままです。テンプレートが読むエンティティが利用できないあいだ、偽は数えません。",
+          "interval_days": "センサートリガーに加えて使用する任意の時間ベースの安全間隔です。",
+          "interval_unit": "間隔の単位です: 日、週、月、年。月と年はカレンダーに従います。",
+          "trigger_combinator": "先に満たした方（既定）：トリガーまたは経過した間隔でタスクが期限になります。両方必須：トリガーが発動し、かつ間隔が経過して初めて期限になります。",
+          "warning_days": "期限の何日前から警告を表示するかの日数です。"
+        }
+      },
       "object_settings": {
         "title": "対象の設定",
         "description": "対象の詳細を編集します。",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "検索リンクは {q} を含む http(s) URL である必要があります。",
       "invalid_schedule": "スケジュールが不完全です — 少なくとも 1 つの曜日を選択してください（カレンダー連動のタスクではカレンダーを選択）。",
       "invalid_delta_target": "累積使用量をカウントする場合（デルタモード）、目標値は 0 より大きくする必要があります。",
-      "invalid_reminder_lead_days": "0〜365 の整数の日数をカンマ区切りで入力してください（例：14, 3, 0）。"
+      "invalid_reminder_lead_days": "0〜365 の整数の日数をカンマ区切りで入力してください（例：14, 3, 0）。",
+      "template_missing": "テンプレートを入力してください。固定の文字列は変化しないため、ルールにできません。",
+      "template_too_long": "テンプレートが長すぎます（最大 {max} 文字）。",
+      "template_invalid": "テンプレートが動作しません：{reason}",
+      "template_not_boolean": "テンプレートの結果は {result} で、真でも偽でもありません。"
     },
     "abort": {
       "entity_unavailable": "選択したエンティティは現在利用できません。状態が報告されたら再試行してください。",
@@ -1795,6 +1846,7 @@
         "runtime": "稼働時間",
         "due_date": "期日（センサーが報告）",
         "idle": "無変化（数日間なにも起きない）",
+        "template": "テンプレート（真または偽）",
         "compound": "複合 (複数条件)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "すべての完了"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "家庭用サービスのみ",
+        "others": "タスクのほかのメンバーにも",
+        "everyone": "タスクの全メンバーと、完了した本人には必ず"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "既定 (ステータスごとのタイトル)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "ボタン（スマートフォンではアイコンのみ）",
-        "buttons": "テキスト付きボタン",
-        "icons": "アイコン（従来）"
+        "buttons": "テキスト付きボタン"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "完全に使えなくなった数。省略すると1つ。"
         }
       }
+    },
+    "snooze_task": {
+      "name": "リマインダーをスヌーズ",
+      "description": "設定のスヌーズ時間のあいだ、タスクのリマインダーをミュートします。期日とステータスはそのままです。",
+      "fields": {
+        "entity_id": {
+          "name": "タスク",
+          "description": "1つ以上のメンテナンスタスクのセンサー。"
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "タスクを延期",
+      "description": "タスクの現在の期日を後の日に移します。タスクの周期はそのままで、次に完了すると延期は終わります。",
+      "fields": {
+        "entity_id": {
+          "name": "タスク",
+          "description": "1つ以上のメンテナンスタスクのセンサー。"
+        },
+        "until": {
+          "name": "新しい期日",
+          "description": "代わりにタスクの期日となる日。過去は不可、最長で10年先まで。"
+        }
+      }
+    },
+    "pause_task": {
+      "name": "タスクを一時停止",
+      "description": "しばらく使わないもののために、タスクのスケジュールを止めます。再開するまで、期日にならず、センサーは監視されず、通知もありません。",
+      "fields": {
+        "entity_id": {
+          "name": "タスク",
+          "description": "1つ以上のメンテナンスタスクのセンサー。"
+        },
+        "until": {
+          "name": "再開日",
+          "description": "一時停止が自動的に終わる日。指定しない場合、再開するまでタスクは一時停止のままです。"
+        }
+      }
+    },
+    "resume_task": {
+      "name": "タスクを再開",
+      "description": "タスクの一時停止を終了します。繰り返しタスクは今日から新しいサイクルを始めます。",
+      "fields": {
+        "entity_id": {
+          "name": "タスク",
+          "description": "1つ以上のメンテナンスタスクのセンサー。"
+        }
+      }
+    },
+    "pause_object": {
+      "name": "オブジェクトを一時停止",
+      "description": "冬のあいだなど、オブジェクトとそのすべてのタスクのスケジュールを止めます。再開するまで、何も期日にならず、通知もありません。",
+      "fields": {
+        "entry_id": {
+          "name": "オブジェクト",
+          "description": "メンテナンス対象。"
+        },
+        "until": {
+          "name": "再開日",
+          "description": "一時停止が自動的に終わる日。指定しない場合、再開するまでオブジェクトは一時停止のままです。"
+        }
+      }
+    },
+    "resume_object": {
+      "name": "オブジェクトを再開",
+      "description": "オブジェクトの一時停止を終了します。その繰り返しタスクは今日から新しいサイクルを始めます。",
+      "fields": {
+        "entry_id": {
+          "name": "オブジェクト",
+          "description": "メンテナンス対象。"
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "休暇モードを設定",
+      "description": "休暇モードをオンまたはオフにし、日付を設定します。休暇期間とバッファのあいだ、通知は停止されます。指定したフィールドのみが変更されます。",
+      "fields": {
+        "enabled": {
+          "name": "休暇モード",
+          "description": "休暇モードがオンかどうか。"
+        },
+        "start": {
+          "name": "開始",
+          "description": "休暇の最初の日。"
+        },
+        "end": {
+          "name": "終了",
+          "description": "休暇の最後の日。開始日より前は不可。"
+        },
+        "buffer_days": {
+          "name": "バッファ（日）",
+          "description": "帰宅後、通知を停止したままにする日数。"
+        }
+      }
+    },
+    "update_object": {
+      "name": "オブジェクトを更新",
+      "description": "メンテナンス対象の詳細を変更します。指定したフィールドのみが変更されます。",
+      "fields": {
+        "entry_id": {
+          "name": "オブジェクト",
+          "description": "メンテナンス対象。"
+        },
+        "name": {
+          "name": "名前",
+          "description": "オブジェクト／デバイスの名前。"
+        },
+        "area_id": {
+          "name": "エリア",
+          "description": "デバイスを割り当てるエリア。"
+        },
+        "manufacturer": {
+          "name": "メーカー",
+          "description": "対象のメーカーです。"
+        },
+        "model": {
+          "name": "モデル",
+          "description": "モデル名または型番です。"
+        },
+        "serial_number": {
+          "name": "シリアル番号",
+          "description": "対象のシリアル番号です。"
+        },
+        "installation_date": {
+          "name": "設置日",
+          "description": "この対象を設置または購入した日です。"
+        },
+        "warranty_expiry": {
+          "name": "保証期限",
+          "description": "保証期限日（資産管理とリマインダーに使用）。"
+        },
+        "documentation_url": {
+          "name": "ドキュメントの URL",
+          "description": "マニュアルまたはベンダーページへのリンク。obsidian:// のようなアプリへのリンクも使えます。"
+        },
+        "notes": {
+          "name": "メモ",
+          "description": "対象に関する自由形式のメモです。部品番号、手順、設定の覚え書きなど。"
+        }
+      }
+    },
+    "delete_object": {
+      "name": "オブジェクトを削除",
+      "description": "メンテナンス対象を、そのすべてのタスク、予備部品、ドキュメント、履歴ごと削除します。元に戻せません。代わりにパネルでのアーカイブを検討してください。",
+      "fields": {
+        "entry_id": {
+          "name": "オブジェクト",
+          "description": "メンテナンス対象。"
+        }
+      }
+    },
+    "part_order": {
+      "name": "予備部品を注文",
+      "description": "予備部品を注文し、後日届きます。注文は部品に記録され、その購入リマインダーは配達を待ちます。購入を記録するか、リマインダーを完了すると、注文は終了します。",
+      "fields": {
+        "entity_id": {
+          "name": "予備部品",
+          "description": "1つ以上の予備部品の在庫センサー。"
+        },
+        "quantity": {
+          "name": "数量",
+          "description": "注文した数：部品にパッケージサイズがあればパッケージ数、なければ単位数。省略すると部品の補充数量。"
+        },
+        "expected_date": {
+          "name": "到着予定日",
+          "description": "配達が予定されている日。購入リマインダーはその日まで待ちます。"
+        },
+        "note": {
+          "name": "メモ",
+          "description": "注文についてのメモ（店名や注文番号など）。"
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "予備部品の注文を取り消す",
+      "description": "注文が取りやめになりました。部品は注文中ではなくなり、在庫が少なければ購入リマインダーが再び期日になります。",
+      "fields": {
+        "entity_id": {
+          "name": "予備部品",
+          "description": "1つ以上の予備部品の在庫センサー。"
+        }
+      }
+    },
+    "list_objects": {
+      "name": "オブジェクト一覧",
+      "description": "オートメーションとスクリプト向けに、メンテナンス対象（id、名前、エリア、一時停止中またはアーカイブ済みかどうか、期限間近・期限超過・トリガー発生のタスク数）を返します。"
+    },
+    "list_parts": {
+      "name": "予備部品一覧",
+      "description": "オートメーションとスクリプト向けに、予備部品（在庫センサー、名前、在庫、在庫が少ないかどうか、未完了の注文）を返します。",
+      "fields": {
+        "entry_id": {
+          "name": "オブジェクト",
+          "description": "このメンテナンス対象の予備部品のみを返します。"
+        },
+        "low_only": {
+          "name": "在庫が少ないもののみ",
+          "description": "在庫が再注文しきい値以下の部品のみを返します。"
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} は在庫を数えていない予備部品です。"
+    },
+    "already_paused": {
+      "message": "すでに一時停止中です。"
+    },
+    "not_paused": {
+      "message": "一時停止されていません。"
+    },
+    "template_missing": {
+      "message": "テンプレートを入力してください。固定の文字列は変化しないため、ルールにできません。"
+    },
+    "template_too_long": {
+      "message": "テンプレートが長すぎます（最大 {max} 文字）。"
+    },
+    "template_invalid": {
+      "message": "テンプレートが動作しません：{reason}"
+    },
+    "template_not_boolean": {
+      "message": "テンプレートの結果は {result} で、真でも偽でもありません。"
+    },
+    "template_admin_only": {
+      "message": "テンプレートルールの追加や変更は管理者のみ可能です。"
     }
   },
   "triggers": {

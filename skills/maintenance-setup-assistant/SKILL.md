@@ -92,7 +92,7 @@ they do it better because their wiring is verified against each integration's
 source:
 
 1. `maintenance_supporter/integration_setups/discover` → `{setups:[…]}`. A
-   catalog of **289 integrations / 604 signatures** matched against the entity
+   catalog of **290 integrations / 607 signatures** matched against the entity
    registry: each hit is a device with concrete duties, the exact `entity_ids`,
    a `direction` and a default `threshold` — i.e. **triggers already chosen**.
    Adopt with `integration_setups/adopt` (it re-runs discovery server-side and
@@ -221,7 +221,9 @@ Documents feature. Do not fabricate model numbers or intervals.
 | Pump/HVAC/compressor wear | on/off entity | `runtime` | `trigger_runtime_hours` (+ `trigger_on_states`) |
 | "Cleaning cycle finished" event | state that flips | `state_change` | `trigger_from_state`/`trigger_to_state`, `trigger_target_changes` |
 | Device reports when it is due | timestamp/date sensor ("Filter change due") | `due_date` | `trigger_days_before` (+ the device's "done" button as completion action) |
+| Something that should happen and did not (a hatch not opened, a valve not moved) | any entity | `idle` | `trigger_idle_days` |
 | Any two of the above together | multiple sensors | `compound` | `compound_logic` + `conditions[]` (≥2, no nesting) |
+| Two sensors compared, a calculation, anything the types above cannot say | a Jinja template | `template` | `value_template` (must give true or false; admin only, not a compound condition) |
 | Consumable level low (ink, toner, filter %) | `%` sensor | `threshold` | `trigger_below` |
 | **Household batteries** | Battery Notes devices | *(none — use the Battery Fleet)* | `battery_fleet/setup`, not a task per battery |
 

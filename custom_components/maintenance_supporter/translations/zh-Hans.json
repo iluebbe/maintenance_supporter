@@ -115,7 +115,7 @@
           "schedule_type": "计划类型",
           "custom_icon": "任务图标",
           "go_back": "返回",
-          "reading_unit": "读数单位（用于读数任务，如 kWh）"
+          "reading_unit": "读数单位（如 kWh、km）"
         },
         "data_description": {
           "name": "此任务的描述性名称（例如：‘清洁过滤器’、‘更换机油’）。",
@@ -371,6 +371,27 @@
           "go_back": "返回触发类型选择且不保存。"
         }
       },
+      "trigger_template": {
+        "title": "模板规则",
+        "description": "此模板为真时，任务到期。模板必须给出真或假，例如：\n\n`{example}`\n\n模板规则不监视自己的实体。",
+        "data": {
+          "value_template": "模板",
+          "interval_days": "安全间隔数值",
+          "interval_unit": "安全间隔单位",
+          "trigger_combinator": "组合触发器与间隔",
+          "warning_days": "提前预警天数",
+          "go_back": "返回",
+          "auto_complete_on_recovery": "传感器恢复时自动完成"
+        },
+        "data_description": {
+          "value_template": "像 on 这样的文本、数字或错误都不算答案：此时任务保持原状。只要模板读取的某个实体不可用，假就不算数。",
+          "interval_days": "除了传感器触发外，可选的基于时间的维护安全间隔。",
+          "interval_unit": "间隔单位：天、周、月或年。月和年遵循历法。",
+          "trigger_combinator": "先到者（默认）：触发器或已过间隔使任务到期。两者皆需：仅当触发器已触发且间隔已过时任务才到期。",
+          "warning_days": "到期日期前多少天显示预警。",
+          "go_back": "返回触发类型选择且不保存。"
+        }
+      },
       "compound_logic": {
         "title": "组合触发器",
         "description": "选择如何组合多个条件。",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "此 NFC 标签已链接到另一项任务。",
       "invalid_shopping_list_entity": "购物清单必须是待办实体（todo.…）。",
       "invalid_schedule": "计划不完整 — 请至少选择一个星期几（日历驱动的任务请选择一个日历）。",
-      "invalid_delta_target": "统计累计用量时（增量模式），目标值必须大于 0。"
+      "invalid_delta_target": "统计累计用量时（增量模式），目标值必须大于 0。",
+      "template_missing": "请输入模板。固定文本永远不会变化，因此不能作为规则。",
+      "template_too_long": "模板太长（最多 {max} 个字符）。",
+      "template_invalid": "模板无法运行：{reason}",
+      "template_not_boolean": "模板给出的是 {result}，不是真或假。"
     },
     "abort": {
       "already_configured": "此维护项已配置。",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "检查清单",
           "advanced_schedule_time_visible": "具体时间调度",
           "advanced_completion_actions_visible": "完成动作",
-          "advanced_places_visible": "地点",
-          "advanced_beta_editor_visible": "新界面与任务编辑器"
+          "advanced_places_visible": "地点"
         },
         "data_description": {
           "advanced_adaptive_visible": "显示 EWA、韦伯分析以及针对任务的间隔建议。",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "显示任务检查清单以进行逐步操作。",
           "advanced_schedule_time_visible": "允许任务在一天中的特定时间变为超期，而非午夜。",
           "advanced_completion_actions_visible": "为每个任务配置完成时的 HA 动作 + 预设值的快速完成二维码。",
-          "advanced_places_visible": "在其他地点（Home Assistant 区域）维护的对象：仅当有人在场时提醒，并在到达时发送消息。",
-          "advanced_beta_editor_visible": "整个面板使用 Home Assistant 自身的控件，任务以规则形式呈现（如自动化编辑器），并为每个任务提供跟踪记录。默认开启；关闭后恢复经典界面。"
+          "advanced_places_visible": "在其他地点（Home Assistant 区域）维护的对象：仅当有人在场时提醒，并在到达时发送消息。"
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "每日最高通知次数",
           "notification_bundling_enabled": "合并通知",
           "notification_bundle_threshold": "合并阈值",
+          "notification_walk_enabled": "点按按钮后发送下一个任务",
           "notification_title_style": "通知标题样式",
           "notification_title_prefix": "通知标题前缀",
           "notification_language": "通知语言",
           "notify_completed": "完成通知",
+          "notify_completed_people": "向任务成员发送完成通知",
           "notify_event_only": "仅触发事件，自己不发送",
           "notify_extra_data": "额外通知数据（模板）",
           "reminder_lead_days": "额外提醒（到期前天数）",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "每天允许发送的最大通知数量。设置为 0 表示不限制。",
           "notification_bundling_enabled": "当多项任务需要处理时，发送一条汇总通知。",
           "notification_bundle_threshold": "触发合并通知所需的最少任务数量。",
+          "notification_walk_enabled": "在提醒上点按完成、跳过或稍后提醒后，下一个最紧急任务的提醒会立即发送，而不必等到它自己的间隔。这样可以在手机上逐个处理列表。静默时段、度假模式和每日上限仍然有效。",
           "notification_title_style": "通知的标题显示内容。默认保持状态文本（如：‘维护已超期！’）。当手机通知堆叠时，‘维护项名称 / 任务名称’ 更有帮助。",
           "notification_title_prefix": "加在每条通知标题的前面，适用于所有标题样式，例如当手机收到多个 Home Assistant 的提醒时填写住所名称。留空 = 不加前缀。",
           "notification_language": "通知标题、正文和按钮的语言。Home Assistant 的语言 = 与以前相同。面板仍使用每个人自己的语言。",
           "notify_completed": "任务完成时通知家庭成员，并附上原因（面板、二维码/NFC 扫描、待办清单、语音、传感器恢复等）。“仅自动”只通报无人现场操作的完成：传感器恢复、购物清单勾选、自动化的服务调用。",
+          "notify_completed_people": "对于有成员的任务（轮换、“共同负责”或负责人）：成员也会在自己的手机上收到完成通知。选择“其他成员”时，不发给完成任务的人。选择“所有成员”时，完成任务的人总会收到，即使那不是自己的任务。免打扰时段、任务静音和每日上限与家庭消息一样有效，一次完成只计一次。 完成通知关闭时不起作用。",
           "notify_event_only": "每条通知都会触发事件 maintenance_supporter_notification。开启后由你的自动化负责全部投递——重复间隔、静默时段和每日上限仍决定事件何时触发。",
           "notify_extra_data": "含 Jinja 的 JSON 或 YAML，合并到每次 notify 调用的 data 中（你的键优先）。变量：kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message。",
           "reminder_lead_days": "逗号分隔的提前时间，例如 14, 3, 0 — 在每个匹配的日期发送一次额外提醒。留空 = 关闭。",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC 标签 ID",
           "go_back": "返回",
           "interval_anchor": "计划锚点",
-          "reading_unit": "读数单位（用于读数任务，如 kWh）",
+          "reading_unit": "读数单位（如 kWh、km）",
           "readings_text": "读数（每行一个：名称 | 单位）",
           "season_months": "季节窗口（月份）",
           "ends_count": "达到次数后结束",
@@ -1055,7 +1082,7 @@
           "schedule_type": "计划类型",
           "custom_icon": "任务图标",
           "go_back": "返回",
-          "reading_unit": "读数单位（用于读数任务，如 kWh）"
+          "reading_unit": "读数单位（如 kWh、km）"
         },
         "data_description": {
           "name": "此任务的描述性名称（例如：‘清洁过滤器’、‘更换机油’）。",
@@ -1317,6 +1344,26 @@
           "warning_days": "到期日期前多少天显示预警。"
         }
       },
+      "opt_trigger_template": {
+        "title": "模板规则",
+        "description": "此模板为真时，任务到期。模板必须给出真或假，例如：\n\n`{example}`\n\n模板规则不监视自己的实体。",
+        "data": {
+          "value_template": "模板",
+          "interval_days": "安全间隔数值",
+          "interval_unit": "安全间隔单位",
+          "trigger_combinator": "组合触发器与间隔",
+          "warning_days": "提前预警天数",
+          "go_back": "返回",
+          "auto_complete_on_recovery": "传感器恢复时自动完成"
+        },
+        "data_description": {
+          "value_template": "像 on 这样的文本、数字或错误都不算答案：此时任务保持原状。只要模板读取的某个实体不可用，假就不算数。",
+          "interval_days": "除了传感器触发外，可选的基于时间的维护安全间隔。",
+          "interval_unit": "间隔单位：天、周、月或年。月和年遵循历法。",
+          "trigger_combinator": "先到者（默认）：触发器或已过间隔使任务到期。两者皆需：仅当触发器已触发且间隔已过时任务才到期。",
+          "warning_days": "到期日期前多少天显示预警。"
+        }
+      },
       "object_settings": {
         "title": "维护项设置",
         "description": "编辑维护项详情。",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "搜索链接必须是包含 {q} 的 http(s) 网址。",
       "invalid_schedule": "计划不完整 — 请至少选择一个星期几（日历驱动的任务请选择一个日历）。",
       "invalid_delta_target": "统计累计用量时（增量模式），目标值必须大于 0。",
-      "invalid_reminder_lead_days": "请输入 0 到 365 之间的整数天数，用逗号分隔（例如 14, 3, 0）。"
+      "invalid_reminder_lead_days": "请输入 0 到 365 之间的整数天数，用逗号分隔（例如 14, 3, 0）。",
+      "template_missing": "请输入模板。固定文本永远不会变化，因此不能作为规则。",
+      "template_too_long": "模板太长（最多 {max} 个字符）。",
+      "template_invalid": "模板无法运行：{reason}",
+      "template_not_boolean": "模板给出的是 {result}，不是真或假。"
     },
     "abort": {
       "entity_unavailable": "所选实体当前不可用。请在其报告状态后重试。",
@@ -1795,6 +1846,7 @@
         "runtime": "运行时间",
         "due_date": "到期日期（由传感器报告）",
         "idle": "闲置（数天无变化）",
+        "template": "模板（真或假）",
         "compound": "组合触发器 (多条件)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "所有完成"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "仅家庭通知服务",
+        "others": "也发给任务的其他成员",
+        "everyone": "也发给任务的所有成员，完成者总会收到"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "默认 (显示状态标题)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "按钮（手机上仅显示图标）",
-        "buttons": "带文字的按钮",
-        "icons": "图标（经典）"
+        "buttons": "带文字的按钮"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "有多少永久报废。留空则为一个。"
         }
       }
+    },
+    "snooze_task": {
+      "name": "稍后提醒",
+      "description": "在设置中的稍后提醒间隔内将任务的提醒静音。到期日和状态保持不变。",
+      "fields": {
+        "entity_id": {
+          "name": "任务",
+          "description": "一个或多个维护任务的传感器。"
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "推迟任务",
+      "description": "将任务当前的到期日移到之后的某一天。任务的周期保持不变，下次完成后推迟即结束。",
+      "fields": {
+        "entity_id": {
+          "name": "任务",
+          "description": "一个或多个维护任务的传感器。"
+        },
+        "until": {
+          "name": "新的到期日",
+          "description": "任务改为在这一天到期。不能是过去的日期，最多十年以后。"
+        }
+      }
+    },
+    "pause_task": {
+      "name": "暂停任务",
+      "description": "冻结任务的计划，适用于一段时间内不使用的东西：在恢复之前，任务不会到期，不监测其传感器，也不发送通知。",
+      "fields": {
+        "entity_id": {
+          "name": "任务",
+          "description": "一个或多个维护任务的传感器。"
+        },
+        "until": {
+          "name": "恢复日期",
+          "description": "暂停自动结束的日期。不填则任务保持暂停，直到手动恢复。"
+        }
+      }
+    },
+    "resume_task": {
+      "name": "恢复任务",
+      "description": "结束任务的暂停。周期性任务从今天开始新的周期。",
+      "fields": {
+        "entity_id": {
+          "name": "任务",
+          "description": "一个或多个维护任务的传感器。"
+        }
+      }
+    },
+    "pause_object": {
+      "name": "暂停对象",
+      "description": "冻结对象及其所有任务的计划，例如整个冬季：在恢复之前，不会有任务到期，也不发送通知。",
+      "fields": {
+        "entry_id": {
+          "name": "对象",
+          "description": "维护对象。"
+        },
+        "until": {
+          "name": "恢复日期",
+          "description": "暂停自动结束的日期。不填则对象保持暂停，直到手动恢复。"
+        }
+      }
+    },
+    "resume_object": {
+      "name": "恢复对象",
+      "description": "结束对象的暂停。其周期性任务从今天开始新的周期。",
+      "fields": {
+        "entry_id": {
+          "name": "对象",
+          "description": "维护对象。"
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "设置度假模式",
+      "description": "开启或关闭度假模式并设置日期。在度假期间及缓冲期内暂停通知。仅更改提供的字段。",
+      "fields": {
+        "enabled": {
+          "name": "度假模式",
+          "description": "度假模式是否开启。"
+        },
+        "start": {
+          "name": "开始日期",
+          "description": "假期的第一天。"
+        },
+        "end": {
+          "name": "结束日期",
+          "description": "假期的最后一天。不能早于开始日期。"
+        },
+        "buffer_days": {
+          "name": "缓冲（天）",
+          "description": "返回后通知继续暂停的天数。"
+        }
+      }
+    },
+    "update_object": {
+      "name": "更新对象",
+      "description": "更改维护对象的详细信息。仅更改提供的字段。",
+      "fields": {
+        "entry_id": {
+          "name": "对象",
+          "description": "维护对象。"
+        },
+        "name": {
+          "name": "名称",
+          "description": "对象/设备的名称。"
+        },
+        "area_id": {
+          "name": "区域",
+          "description": "设备所属的区域。"
+        },
+        "manufacturer": {
+          "name": "制造商",
+          "description": "该维护项的制造商。"
+        },
+        "model": {
+          "name": "型号",
+          "description": "型号名称或编号。"
+        },
+        "serial_number": {
+          "name": "序列号",
+          "description": "该维护项的序列号。"
+        },
+        "installation_date": {
+          "name": "安装日期",
+          "description": "该维护项安装或购买的日期。"
+        },
+        "warranty_expiry": {
+          "name": "保修到期",
+          "description": "保修到期日期（用于资产跟踪和提醒）。"
+        },
+        "documentation_url": {
+          "name": "文档 URL",
+          "description": "手册或供应商页面的链接；也可以使用 obsidian:// 这样的应用链接。"
+        },
+        "notes": {
+          "name": "备注",
+          "description": "关于该维护项的自由备注 —— 零件编号、操作步骤、设置提醒等。"
+        }
+      }
+    },
+    "delete_object": {
+      "name": "删除对象",
+      "description": "删除维护对象及其所有任务、备件、文档和历史记录。此操作无法撤销。建议改为在面板中归档。",
+      "fields": {
+        "entry_id": {
+          "name": "对象",
+          "description": "维护对象。"
+        }
+      }
+    },
+    "part_order": {
+      "name": "已订购备件",
+      "description": "备件已订购，稍后送达：订单记录在备件上，其购买提醒等待到货。记录购买或完成提醒即可结束订单。",
+      "fields": {
+        "entity_id": {
+          "name": "备件",
+          "description": "一个或多个备件的库存传感器。"
+        },
+        "quantity": {
+          "name": "数量",
+          "description": "订购数量：备件设有包装规格时为包装数，否则为单位数。留空则为备件的补货数量。"
+        },
+        "expected_date": {
+          "name": "预计送达日期",
+          "description": "预计送达的日期。购买提醒会等到那一天。"
+        },
+        "note": {
+          "name": "备注",
+          "description": "订单备注，例如商店或订单号。"
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "取消备件订单",
+      "description": "订单未能完成：备件不再处于订购中，如果库存不足，其购买提醒将再次到期。",
+      "fields": {
+        "entity_id": {
+          "name": "备件",
+          "description": "一个或多个备件的库存传感器。"
+        }
+      }
+    },
+    "list_objects": {
+      "name": "列出对象",
+      "description": "返回维护对象（id、名称、区域、是否已暂停或已归档，以及其任务中即将到期、逾期或已触发的数量）供自动化和脚本使用。"
+    },
+    "list_parts": {
+      "name": "列出备件",
+      "description": "返回备件（库存传感器、名称、库存、是否不足、未完成的订单）供自动化和脚本使用。",
+      "fields": {
+        "entry_id": {
+          "name": "对象",
+          "description": "仅返回此维护对象的备件。"
+        },
+        "low_only": {
+          "name": "仅库存不足",
+          "description": "仅返回库存等于或低于补货阈值的备件。"
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} 是没有库存计数的备件。"
+    },
+    "already_paused": {
+      "message": "已暂停。"
+    },
+    "not_paused": {
+      "message": "未暂停。"
+    },
+    "template_missing": {
+      "message": "请输入模板。固定文本永远不会变化，因此不能作为规则。"
+    },
+    "template_too_long": {
+      "message": "模板太长（最多 {max} 个字符）。"
+    },
+    "template_invalid": {
+      "message": "模板无法运行：{reason}"
+    },
+    "template_not_boolean": {
+      "message": "模板给出的是 {result}，不是真或假。"
+    },
+    "template_admin_only": {
+      "message": "只有管理员可以添加或更改模板规则。"
     }
   },
   "triggers": {

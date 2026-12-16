@@ -13,9 +13,7 @@ from homeassistant.util import dt as dt_util
 
 from ..const import (
     CONF_PARTS,
-    CONF_SNOOZE_DURATION_HOURS,
     CONF_TASKS,
-    DOMAIN,
     MAX_CHECKLIST_ITEM_LENGTH,
     MAX_CHECKLIST_ITEMS,
     MAX_COST,
@@ -24,21 +22,22 @@ from ..const import (
     MAX_TEXT_LENGTH,
     MAX_TIMESTAMP_LENGTH,
     MIN_COST,
-    NOTIFICATION_MANAGER_KEY,
 )
+from ..domain import tasks as domain_tasks
+from ..domain.errors import DomainError
 from ..helpers import voice_undo
 from ..helpers.aggregate import async_commit_store, object_id_for_entry, object_name
 from ..helpers.assignees import shared_user_ids
 from ..helpers.completion_photos import MAX_COMPLETION_PHOTOS, normalize_photo_doc_ids
 from ..helpers.completion_requirements import own_photo_doc_ids, quick_complete_on
 from ..helpers.dates import is_past_dated
-from ..helpers.global_options import global_option
+from ..helpers.numbers import not_bool_float, not_bool_int, strict_float
 from ..helpers.object_ready import async_wait_object_ready
 from ..helpers.parts import MAX_PART_STOCK, sanitize_consumes_parts, valid_expiry
 from ..helpers.phases import effective_field
 from ..helpers.reading_slots import resolve_reading_values
 from ..helpers.shared_parts import foreign_part_resolver
-from ..helpers.ws_errors import send_exception_error, send_translated_error
+from ..helpers.ws_errors import send_domain_error, send_exception_error
 from . import (
     ID_FIELD,
     READING_VALUES_FIELD,
@@ -70,8 +69,8 @@ def _refuse_too_early(connection: websocket_api.ActiveConnection, msg: dict[str,
         vol.Required("entry_id"): ID_FIELD,
         vol.Required("task_id"): ID_FIELD,
         vol.Optional("notes"): vol.Any(vol.All(str, vol.Length(max=MAX_TEXT_LENGTH)), None),
-        vol.Optional("cost"): vol.Any(vol.All(vol.Coerce(float), vol.Range(min=MIN_COST, max=MAX_COST)), None),
-        vol.Optional("duration"): vol.Any(vol.All(vol.Coerce(int), vol.Range(min=0, max=MAX_DURATION_MINUTES)), None),
+        vol.Optional("cost"): vol.Any(vol.All(not_bool_float, vol.Range(min=MIN_COST, max=MAX_COST)), None),
+        vol.Optional("duration"): vol.Any(vol.All(not_bool_int, vol.Range(min=0, max=MAX_DURATION_MINUTES)), None),
         # Restrict checklist_state to {string-key (≤500): bool, ...} with
         # a hard cap on entries. Without this, attackers (or bad clients)
         # could inflate the per-task history with arbitrarily large dicts.
@@ -100,13 +99,13 @@ def _refuse_too_early(connection: websocket_api.ActiveConnection, msg: dict[str,
         vol.Optional("photo_doc_id"): vol.Any(ID_FIELD, None),
         # Meter readings (v2.20, #83): the recorded value for `reading` tasks.
         # Wide numeric bounds — meters count high, temperatures go negative.
-        vol.Optional("reading_value"): vol.Any(vol.All(vol.Coerce(float), vol.Range(min=-1e12, max=1e12)), None),
+        vol.Optional("reading_value"): vol.Any(vol.All(not_bool_float, vol.Range(min=-1e12, max=1e12)), None),
         # #161 phase 2: {slot_id: value} for a task with reading slots; None
         # skips a meter this time (shared shape with the history edit).
         vol.Optional("reading_values"): READING_VALUES_FIELD,
         # Spare parts: on an auto-created "buy" task, how many units were
         # actually bought (dialog override of the part's restock_quantity).
-        vol.Optional("restock_quantity"): vol.Any(vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0.01, max=MAX_PART_STOCK)), None),
+        vol.Optional("restock_quantity"): vol.Any(vol.All(strict_float, vol.Range(min=0.01, max=MAX_PART_STOCK)), None),
         # #99: the parts actually used on THIS completion. An explicit list
         # (even an empty one) REPLACES the task's automatic consumes_parts
         # deduction; omitting the key keeps the automatic behaviour.
@@ -118,6 +117,9 @@ def _refuse_too_early(connection: websocket_api.ActiveConnection, msg: dict[str,
         # on duty keeps the turn. The completion dialog's two answers.
         vol.Optional("done_by"): vol.Any(ID_FIELD, None),
         vol.Optional("keep_turn"): vol.Any(bool, None),
+        # A row of the panel's bulk Complete: the mark its rows share, so
+        # the run's toast can take each of them back (task/undo).
+        vol.Optional("batch"): ID_FIELD,
     }
 )
 @websocket_api.async_response
@@ -257,7 +259,7 @@ async def ws_complete_task(
     if repeat_age is not None:
         connection.send_result(msg["id"], _already_recorded(repeat_age))
         return
-    undo = _remember_for_undo(hass, connection, _entry, slot_task, before)
+    undo = _remember_for_undo(hass, connection, _entry, slot_task, before, batch=msg.get("batch"))
     connection.send_result(msg["id"], {"success": True, "undo": undo})
 
 
@@ -341,17 +343,25 @@ def _undo_capture(hass: HomeAssistant, msg: dict[str, Any]) -> Any:
 
 
 def _remember_for_undo(
-    hass: HomeAssistant, connection: websocket_api.ActiveConnection, entry: Any, task: dict[str, Any], before: Any
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    entry: Any,
+    task: dict[str, Any],
+    before: Any,
+    *,
+    batch: str | None = None,
 ) -> bool:
     """Let whoever just completed take it back: the panel's and the card's
     toast offer Undo for ten minutes — one level per person, the same record
     their voice's "undo that" reaches (helpers/voice_undo). False when the
-    completion changed nothing (a double tap the guard swallowed): no Undo."""
+    completion changed nothing (a double tap the guard swallowed): no Undo.
+    ``batch``: a row of a bulk run, kept with the run's other rows as well."""
     return voice_undo.remember_as(
         hass,
         voice_undo.user_actor(connection.user.id if connection.user else None),
         "completed",
         before,
+        batch=batch,
         task=str(task.get("name") or ""),
         object=object_name(entry),
     )
@@ -362,6 +372,9 @@ def _remember_for_undo(
         vol.Required("type"): "maintenance_supporter/task/undo",
         vol.Required("entry_id"): ID_FIELD,
         vol.Required("task_id"): ID_FIELD,
+        # The bulk run this completion was a row of (task/complete's mark):
+        # reaches that row although the person's last action is another one.
+        vol.Optional("batch"): ID_FIELD,
     }
 )
 @websocket_api.async_response
@@ -375,13 +388,17 @@ async def ws_undo_completion(
     the learning and the parts stock; refuses when the person's last action
     was another task, the ten minutes are over, or the task changed since.
     What already happened outside stays: events, notifications, and a
-    completion action — the answer says when the task has one."""
+    completion action — the answer says when the task has one. With
+    ``batch`` the completion is a row of the caller's last bulk run."""
     # The object may be reloading (the completion's own buy reminder, an
     # edit): without its coordinator the task was not put back, the stock
     # was, and the answer said success (review 2026-12-06, H6).
     await async_wait_object_ready(hass, msg["entry_id"])
     who = voice_undo.user_actor(connection.user.id if connection.user else None)
-    record = voice_undo.peek_as(hass, who)
+    batch = msg.get("batch")
+    record = (
+        voice_undo.peek_batch(hass, who, batch, msg["entry_id"], msg["task_id"]) if batch else voice_undo.peek_as(hass, who)
+    )
     if (
         record is None
         or record.kind != "completed"
@@ -396,7 +413,7 @@ async def ws_undo_completion(
         # another try inside its ten minutes (review 2026-12-06, H6).
         connection.send_error(msg["id"], "not_loaded", "Object not loaded")
         return
-    voice_undo.pop_as(hass, who)
+    voice_undo.forget(hass, who, record)
     if not voice_undo.unchanged_since(hass, record):
         connection.send_error(msg["id"], "changed_since", "The task changed since the completion")
         return
@@ -586,15 +603,12 @@ async def ws_snooze_task(
     if _load_object_task(hass, connection, msg) is None:
         return
 
-    nm = hass.data.get(DOMAIN, {}).get(NOTIFICATION_MANAGER_KEY)
-    if nm is None:
-        send_translated_error(connection, msg["id"], "unavailable", "Notifications not configured", translation_key="notify_not_configured")
+    try:
+        snoozed = domain_tasks.snooze_task(hass, msg["entry_id"], msg["task_id"])
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
         return
-    until = nm.snooze_task(msg["entry_id"], msg["task_id"])
-    # #193: the panel names the duration — "Snoozed" alone left users
-    # wondering what happened and for how long.
-    hours = global_option(hass, CONF_SNOOZE_DURATION_HOURS)
-    connection.send_result(msg["id"], {"success": True, "hours": hours, "snoozed_until": until.isoformat()})
+    connection.send_result(msg["id"], {"success": True, **snoozed})
 
 
 @websocket_api.websocket_command(

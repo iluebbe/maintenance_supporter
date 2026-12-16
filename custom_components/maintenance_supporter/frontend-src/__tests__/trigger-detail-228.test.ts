@@ -12,7 +12,7 @@ import { render } from "lit";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import { renderTriggerDetail } from "../helpers/event-titles.js";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 // The dialog's private fields are driven directly, as the other dialog tests do.
@@ -59,6 +59,7 @@ describe("Show with the task (#228): the dialog", () => {
   it("offers the entity's attributes with their values now, and hydrates the choice", async () => {
     const { el } = await mountDialog();
     await el.openEdit("e", sensorTask({ detail_attribute: "low" }) as never);
+    await openTaskSection(el, "trigger");
     await settle(el);
     await settle(el);
     expect(el._triggerDetailAttribute).to.equal("low");
@@ -97,6 +98,7 @@ describe("Show with the task (#228): the dialog", () => {
         ],
       },
     } as never);
+    await openTaskSection(el, "trigger");
     await settle(el);
     await settle(el);
     const select = el.shadowRoot!.querySelector<HTMLSelectElement>(".detail-attribute-select")!;
@@ -110,8 +112,11 @@ describe("Show with the task (#228): the dialog", () => {
     const { el } = await mountDialog();
     await el.openCreate("e");
     el._scheduleType = "sensor_based";
+    await openTaskSection(el, "trigger");
     await settle(el);
-    expect(el.shadowRoot!.querySelector(".detail-attribute-select, .detail-attribute-input")).to.equal(null);
+    // The sensor rule's fields are in view, the entity's among them.
+    expect(!!el.shadowRoot!.querySelector(".rules-sidebar.open .trigger-section .entity-picker-form"), "the trigger section is open").to.equal(true);
+    expect(!!el.shadowRoot!.querySelector(".detail-attribute-select, .detail-attribute-input"), "no field yet").to.equal(false);
   });
 });
 

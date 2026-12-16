@@ -238,3 +238,12 @@ export async function ensureIntegration(rest, token, { settleMs = 5000 } = {}) {
   await new Promise((r) => setTimeout(r, settleMs));
   return true;
 }
+
+/** Init script: the last toast the page showed, in `window.__msToast`. The
+ *  panel hands its toasts to Home Assistant (`hass-notification`). */
+export const toastInit = () => {
+  window.addEventListener("hass-notification", (ev) => {
+    const d = ev.detail || {};
+    window.__msToast = { message: String(d.message || ""), undo: !!d.action };
+  });
+};

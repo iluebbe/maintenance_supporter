@@ -8,12 +8,16 @@ mirror targets (todo_mirror).
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from typing import Any
 
 from homeassistant.core import HomeAssistant, valid_entity_id
 
 from ..const import (
     CONF_TRIGGER_HOLD_UNTIL_DONE,
+    CONF_TRIGGER_VALUE_TEMPLATE,
+    MAX_COMPLETE_WHEN_STATE_LENGTH,
+    MAX_TRIGGER_STATES,
     TRIGGER_FIELD_RANGES,
     TRIGGER_RUNTIME_HOURS_MAX,
     UNAVAILABLE_STATES,
@@ -21,6 +25,8 @@ from ..const import (
 )
 from ..entity.triggers import normalize_entity_ids
 from ..helpers.completes_itself import holds_until_done
+from ..helpers.state_match import state_list, stored_states
+from ..helpers.template_rule import check_value_template, template_text
 from ..helpers.trigger_fallback import threshold_limits_overlap
 
 # ---------------------------------------------------------------------------
@@ -37,6 +43,7 @@ _TRIGGER_REQUIRED_FIELDS: dict[str, list[str]] = {
     "runtime": ["trigger_runtime_hours"],
     "due_date": [],  # trigger_days_before defaults to 0 = on the date itself
     "idle": ["trigger_idle_days"],  # D#275
+    "template": [],  # its template is checked by _validate_template_trigger
     "compound": [],  # conditions validated separately
 }
 
@@ -82,6 +89,15 @@ _TRIGGER_ALLOWED_KEYS: set[str] = {
     "detail_attribute",
 }
 
+# What a template rule stores: its template and the choices that need no
+# entity. Everything else (an entity, an attribute, another type's limits)
+# is dropped. ``value_template`` is not in the list above on purpose: on
+# any other type it is dropped as an unknown key, so a template is only
+# ever stored where it is checked.
+_TEMPLATE_RULE_KEYS: frozenset[str] = frozenset(
+    {"type", CONF_TRIGGER_VALUE_TEMPLATE, "auto_complete_on_recovery", "trigger_combinator", CONF_TRIGGER_HOLD_UNTIL_DONE}
+)
+
 # The longest attribute name a detail_attribute may hold.
 _MAX_DETAIL_ATTRIBUTE_LENGTH = 255
 
@@ -89,11 +105,18 @@ _MAX_DETAIL_ATTRIBUTE_LENGTH = 255
 def _validate_trigger_config(
     hass: HomeAssistant,
     trigger_config: dict[str, Any],
+    *,
+    stored: Mapping[str, Any] | None = None,
+    render: bool = True,
 ) -> tuple[list[str], list[str]]:
     """Validate trigger_config structure.
 
     Returns (errors, warnings).
     Accepts both ``entity_id`` (str) and ``entity_ids`` (list[str]).
+
+    ``stored`` is the rule the task has now (an edit) and ``render``
+    whether a template rule's template is tried out; both only matter to
+    a template rule (see ``check_value_template``).
     """
     errors: list[str] = []
     warnings: list[str] = []
@@ -106,6 +129,10 @@ def _validate_trigger_config(
     if not isinstance(trigger_type, str) or trigger_type not in _VALID_TRIGGER_TYPES:
         errors.append(f"Invalid trigger type '{trigger_type}'. Must be one of: {', '.join(sorted(_VALID_TRIGGER_TYPES))}")
         return errors, warnings
+
+    # --- A template: no entity, the template is the whole rule ---
+    if trigger_type == "template":
+        return _validate_template_trigger(hass, trigger_config, errors, stored=stored, render=render)
 
     _normalize_detail_attribute(trigger_config, errors)
 
@@ -191,30 +218,90 @@ def _validate_trigger_config(
     for key in unknown:
         del trigger_config[key]
 
-    # Coerce the recovery flag to a real bool (drop it when falsy so stored
-    # configs stay minimal — absence means off).
-    if "auto_complete_on_recovery" in trigger_config:
-        if trigger_config["auto_complete_on_recovery"]:
-            trigger_config["auto_complete_on_recovery"] = True
-        else:
-            del trigger_config["auto_complete_on_recovery"]
+    _normalize_recovery_flag(trigger_config)
 
     # Normalise state_change from/to: HA's state machine stores values lowercase
     # ("on"/"off"/"home"/...). Users typing "ON"/"OFF" expect a match — same
     # forgiving treatment as the runtime trigger, which lowercases trigger_on_states.
     if trigger_type == "state_change":
         for key in ("trigger_from_state", "trigger_to_state"):
-            val = trigger_config.get(key)
-            if isinstance(val, str):
-                stripped = val.strip().lower()
-                if stripped:
-                    trigger_config[key] = stripped
-                else:
-                    trigger_config.pop(key, None)
+            _normalize_states(trigger_config, key, errors)
 
     _normalize_hold_until_done(trigger_type, trigger_config, errors)
 
     return errors, warnings
+
+
+def _normalize_recovery_flag(trigger_config: dict[str, Any]) -> None:
+    """The recovery flag as a real True, or absent (off): stored configs
+    stay minimal."""
+    if "auto_complete_on_recovery" in trigger_config:
+        if trigger_config["auto_complete_on_recovery"]:
+            trigger_config["auto_complete_on_recovery"] = True
+        else:
+            del trigger_config["auto_complete_on_recovery"]
+
+
+def _validate_template_trigger(
+    hass: HomeAssistant,
+    trigger_config: dict[str, Any],
+    errors: list[str],
+    *,
+    stored: Mapping[str, Any] | None,
+    render: bool,
+) -> tuple[list[str], list[str]]:
+    """A template rule: its template (``check_value_template``, the one
+    check for every way a rule is saved) and the few choices that need no
+    entity. A template error comes back as a ``TranslatableError``, so the
+    WS commands can answer in the user's language.
+
+    A delay (``trigger_for_minutes``) is not built for templates: asked
+    for, it is refused instead of dropped, since the rule would fire at
+    once where a wait was wanted."""
+    minutes = trigger_config.get("trigger_for_minutes")
+    if minutes is not None and _coerce_number(minutes) != 0:
+        errors.append("trigger_config.trigger_for_minutes is not available for type 'template'")
+    check = check_value_template(hass, trigger_config.get(CONF_TRIGGER_VALUE_TEMPLATE), stored=template_text(stored), render=render)
+    if check.error is not None:
+        errors.append(check.error)
+    else:
+        trigger_config[CONF_TRIGGER_VALUE_TEMPLATE] = check.text
+    _validate_combinator(trigger_config, errors)
+    for key in set(trigger_config) - _TEMPLATE_RULE_KEYS:
+        del trigger_config[key]
+    _normalize_recovery_flag(trigger_config)
+    _normalize_hold_until_done("template", trigger_config, errors)
+    return errors, []
+
+
+def _normalize_states(trigger_config: dict[str, Any], key: str, errors: list[str]) -> None:
+    """One side of a state rule (#167 follow-up): a state or a list of them.
+
+    Each state is trimmed and lowercased as the single one always was; a
+    blank and a state named twice are left out. One state is stored as the
+    plain string (a rule stored before reads the same), several as the list
+    in the order entered, none (an empty string, an empty list) removes the
+    key: any state. Anything but strings, more than ``MAX_TRIGGER_STATES``
+    states and a state longer than a state can be are refused."""
+    raw = trigger_config.get(key)
+    if raw is None:
+        return
+    entries = [raw] if isinstance(raw, str) else raw
+    if not isinstance(entries, list) or not all(isinstance(entry, str) for entry in entries):
+        errors.append(f"trigger_config.{key} must be a state or a list of states")
+        return
+    states = [state.lower() for state in state_list(entries)]
+    if len(states) > MAX_TRIGGER_STATES:
+        errors.append(f"trigger_config.{key} takes at most {MAX_TRIGGER_STATES} states, got {len(states)}")
+        return
+    if any(len(state) > MAX_COMPLETE_WHEN_STATE_LENGTH for state in states):
+        errors.append(f"trigger_config.{key}: a state must be at most {MAX_COMPLETE_WHEN_STATE_LENGTH} characters")
+        return
+    stored = stored_states(states)
+    if stored is None:
+        del trigger_config[key]
+    else:
+        trigger_config[key] = stored
 
 
 def _normalize_hold_until_done(trigger_type: str, trigger_config: dict[str, Any], errors: list[str]) -> None:
@@ -436,6 +523,11 @@ def _validate_compound_trigger(
         cond_type = condition.get("type", "threshold")
         if cond_type == "compound":
             errors.append(f"Condition {idx}: nested compound triggers are not allowed")
+            continue
+        if cond_type == "template":
+            # Not built: a compound asks each condition for its entities
+            # and their readings, and a template has neither.
+            errors.append(f"Condition {idx}: a template cannot be a condition of a compound trigger; use it as the task's only rule")
             continue
         # D#229: holding is offered for a plain trigger only — the panel's
         # condition editor has no field for it and would drop it on the next

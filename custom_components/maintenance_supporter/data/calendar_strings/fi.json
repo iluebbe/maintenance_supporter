@@ -1,0 +1,19 @@
+{
+  "type": "Tyyppi",
+  "interval": "Väli",
+  "interval_days": "{days} päivää",
+  "cal_last": "Viimeisin",
+  "cal_day": "Päivä",
+  "last_performed": "Viimeksi suoritettu",
+  "due": "Erääntyy",
+  "never": "Ei koskaan",
+  "manually_triggered": "Manuaalisesti käynnistetty huoltotehtävä",
+  "sensor_triggered": "Anturin laukaisema: {name}",
+  "cleaning": "Puhdistus",
+  "inspection": "Tarkastus",
+  "replacement": "Vaihto",
+  "calibration": "Kalibrointi",
+  "service": "Huolto",
+  "reading": "Lukema",
+  "custom": "Mukautettu"
+}

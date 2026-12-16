@@ -5,15 +5,13 @@
  *  cache is version-stamped (a bundle update discards it), age-capped, and
  *  written back on every successful live load.
  *
- *  2026-11-01, the new look became the default: the entry remembers the look
- *  the list was painted in, so a revisit does not flash the classic list
- *  until the settings arrive.
+ *  There is one look: the skeleton is the list page from the first paint,
+ *  before the settings arrive, and the entry stores no look.
  */
 
 import { expect } from "@open-wc/testing";
 import { LS_KEYS } from "../helpers/storage-keys.js";
 import { BUNDLE_VERSION } from "../helpers/bundle-version.js";
-import { betaUi, setBetaUi } from "../helpers/beta-ui.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 function seedCache(over: Record<string, unknown> = {}) {
@@ -38,7 +36,6 @@ describe("skeleton from cache", () => {
   });
   afterEach(() => {
     localStorage.removeItem(LS_KEYS.objectsCache);
-    setBetaUi(false);
   });
 
   it("paints cached rows before the live payload arrives, then reconciles", async () => {
@@ -90,37 +87,30 @@ describe("skeleton from cache", () => {
     expect(entry.objects[0].object.name).to.equal("Fresh Pump");
   });
 
-  it("paints the skeleton in the look it was cached in, before the settings arrive", async () => {
-    setBetaUi(false);
-    seedCache({ beta: true });
+  it("paints the skeleton as the list page before the settings arrive, whatever look an entry names", async () => {
+    // An entry that still carries the retired look flag (here: the classic
+    // look) is drawn like any other.
+    seedCache({ beta: false });
     let resolveLive!: (v: unknown) => void;
     const live = new Promise((r) => { resolveLive = r; });
-    await mountPanel([], {
+    const { el } = await mountPanel([], {
       "maintenance_supporter/objects": () => live,
       "maintenance_supporter/settings": () => live,
     });
-    expect(betaUi(), "the new look from the cache").to.equal(true);
+    expect(rowNames(el)).to.include("Cached Task");
+    expect(!!sr(el).querySelector(".ms-list-layout .ms-toolbar"), "the list page's toolbar").to.equal(true);
+    expect(!!sr(el).querySelector(".filter-bar"), "no filter bar of the retired look").to.equal(false);
     resolveLive({ objects: [], features: { beta_editor: false } });
     await new Promise((r) => setTimeout(r, 30));
-    expect(betaUi(), "the live settings have the last word").to.equal(false);
+    await el.updateComplete;
+    expect(!!sr(el).querySelector(".ms-list-layout .ms-toolbar"), "and stays it, whatever the settings say of a look").to.equal(true);
   });
 
-  it("an entry from before the look was remembered leaves the look alone", async () => {
-    setBetaUi(false);
-    seedCache();
-    let resolveLive!: (v: unknown) => void;
-    const live = new Promise((r) => { resolveLive = r; });
-    await mountPanel([], { "maintenance_supporter/objects": () => live });
-    expect(betaUi()).to.equal(false);
-    resolveLive({ objects: [] });
-  });
-
-  it("writes the look of the live settings with the cache", async () => {
-    setBetaUi(false);
+  it("writes no look with the cache", async () => {
     await mountPanel([obj("e1", [task({ name: "Fresh Task" })], "Fresh Pump")], {
       "maintenance_supporter/settings": () => ({ features: { beta_editor: true } }),
     });
-    expect(JSON.parse(localStorage.getItem(LS_KEYS.objectsCache)!).beta).to.equal(true);
+    expect("beta" in JSON.parse(localStorage.getItem(LS_KEYS.objectsCache)!)).to.equal(false);
   });
 
   it("a corrupt cache entry is ignored, not fatal", async () => {

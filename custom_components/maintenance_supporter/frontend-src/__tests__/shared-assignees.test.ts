@@ -5,7 +5,8 @@
  * Discussion #110: a chore "Shared with" two people and no rotation matched
  * neither person's filter (and notified neither phone). Pins:
  *   - the rule: the responsible person, else everyone it is shared with
- *   - the panel's person filter offers and matches the people it is shared with
+ *   - the panel's person filter (a section of the filter pane) offers and
+ *     matches the people it is shared with
  *   - the calendar's user filter, upcoming and past
  *   - the card's "my tasks" saved view
  */
@@ -82,23 +83,34 @@ describe("panel: the person filter includes shared tasks", () => {
     );
     await new Promise((r) => setTimeout(r, 30));
     await el.updateComplete;
-    const userSelect = () =>
-      [...sr(el).querySelectorAll<HTMLSelectElement>("select")].find((s) => s.querySelector('option[value="current_user"]'))!;
-    // Ben is responsible for nothing, but the gutters are shared with him.
-    expect([...userSelect().options].map((o) => o.textContent!.trim()).slice(2)).to.deep.equal(["Ann", "Ben"]);
+    // The person filter is a section of the filter pane, behind the Filters chip.
+    sr(el).querySelector<HTMLElement>('.ms-toolbar .ms-chip[aria-expanded="false"]')!.click();
+    await el.updateComplete;
+    const label = (o: Element) => o.querySelector(".ms-pane-option-label")!.textContent!.trim();
+    const userOptions = () => {
+      const section = [...sr(el).querySelectorAll(".ms-filter-pane .ms-pane-section")]
+        .find((s) => s.querySelector(".ms-pane-section-head")!.textContent!.trim().startsWith("User"))!;
+      return [...section.querySelectorAll<HTMLElement>(".ms-pane-option")];
+    };
+    // "My Tasks" first, then the people. Ben is responsible for nothing, but
+    // the gutters are shared with him.
+    expect(userOptions().map(label)).to.deep.equal(["My Tasks", "Ann", "Ben"]);
 
-    const rowsFor = async (userId: string) => {
-      const sel = userSelect();
-      sel.value = userId;
-      sel.dispatchEvent(new Event("change"));
+    const rowsFor = async (name: string) => {
+      const option = userOptions().find((o) => label(o) === name)!;
+      option.click();
       await el.updateComplete;
+      expect(userOptions().filter((o) => o.getAttribute("aria-checked") === "true").map(label), "the one person ticked").to.deep.equal([name]);
       return [...sr(el).querySelectorAll(".task-name")].map((n) => n.textContent!.trim());
     };
-    const anns = await rowsFor("u-ann");
+    const all = [...sr(el).querySelectorAll(".task-name")].map((n) => n.textContent!.trim());
+    expect(all.some((r) => r.includes("Service boiler")), "unfiltered: every task").to.equal(true);
+    const anns = await rowsFor("Ann");
+    expect((el as unknown as { _filterUser: string | null })._filterUser).to.equal("u-ann");
     expect(anns.some((r) => r.includes("Clean gutters"))).to.equal(true);
     expect(anns.some((r) => r.includes("Descale kettle"))).to.equal(true);
     expect(anns.some((r) => r.includes("Service boiler"))).to.equal(false);
-    const bens = await rowsFor("u-ben");
+    const bens = await rowsFor("Ben");
     expect(bens.some((r) => r.includes("Clean gutters"))).to.equal(true);
     expect(bens.some((r) => r.includes("Descale kettle"))).to.equal(false);
   });
@@ -116,7 +128,9 @@ describe("panel: the person filter includes shared tasks", () => {
       { "maintenance_supporter/users/list": () => ({ users: [{ id: "u-ann", name: "Ann" }, { id: "u-ben", name: "Ben" }] }) },
     );
     await new Promise((r) => setTimeout(r, 30));
-    const groupSelect = [...sr(el).querySelectorAll<HTMLSelectElement>("select")].find((s) => s.querySelector('option[value="user"]'))!;
+    // Group by is a plain dropdown in the toolbar where ha-dropdown is not registered (as here).
+    const groupSelect = sr(el).querySelector<HTMLSelectElement>(".ms-toolbar .ms-toolbar-group select")!;
+    expect(!!groupSelect.querySelector('option[value="user"]'), "offers grouping by person").to.equal(true);
     groupSelect.value = "user";
     groupSelect.dispatchEvent(new Event("change"));
     await el.updateComplete;

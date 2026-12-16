@@ -5,14 +5,13 @@
  * select mode, the calendar, the card's quick actions, pausing and archiving
  * the object, a reload, and deleting it all again.
  *
- * In the new look (the default since 2026-11-01) also the overview as Home
- * Assistant's list page (the toolbar's search, the filter pane, Group by /
- * Sort by, the header row, the create button), the row icons, the double-tap
- * answer, F5 on task and object pages, the object page at 2560 (two columns,
- * a docked task), long names at 1920 and on a phone, the objects table, the
- * trace, the card with a paused task and the virtual rows of a large
- * household: 102 steps, run on the faketime year (HOUSEHOLD=large) with
- * HA_REST=http://127.0.0.1:8164.
+ * Then the overview as Home Assistant's list page (the toolbar's search, the
+ * filter pane, Group by / Sort by, the header row, the create button), the
+ * row icons, the double-tap answer, F5 on task and object pages, the object
+ * page at 2560 (two columns, a docked task), long names at 1920 and on a
+ * phone, the objects table, the trace, the card with a paused task and the
+ * virtual rows of a large household: 102 steps, run on the faketime year
+ * (HOUSEHOLD=large) with HA_REST=http://127.0.0.1:8164.
  *
  * Every step is clicked and typed (no component internals), then the stored
  * state is read back over the WebSocket API. Steps build on each other; when
@@ -23,8 +22,6 @@
  * Usage (restart playwright-server first, wedge prevention):
  *   HA_REST=http://127.0.0.1:8133 HA_BROWSER=http://ha-212:8123 HA_USER=demo HA_PASS=… \
  *     node e2e/live-lifecycle-clicks.mjs
- *   MODE=classic     the classic look (the switch off); unset or MODE=beta is
- *                    the new look (HA's controls, the rule-row task editor)
  *   BROWSER=webkit VIEWPORT=phone-390 SHOTS_DIR=… ONLY=12,13 KEEP=1
  */
 import { createRequire } from "module";
@@ -40,7 +37,6 @@ const pw = require("playwright");
 const REST = process.env.HA_REST || "http://127.0.0.1:8125";
 const HA = process.env.HA_BROWSER || "http://ha-maint:8123";
 const D = "maintenance_supporter";
-const BETA = process.env.MODE !== "classic";
 const BROWSER = process.env.BROWSER || "chromium";
 const VP = pickDevices(process.env.VIEWPORT || "desktop-1440")[0];
 const SHOTS = process.env.SHOTS_DIR || "";
@@ -56,7 +52,7 @@ const api = await wsClient(REST, token);
 const ws = (type, extra = {}) => api.send({ type: `${D}/${type}`, ...extra });
 const ADVANCED = ["checklists"].map((k) => `advanced_${k}_visible`);
 const before = (await ws("settings")).features || {};
-await ws("global/update", { settings: { ...Object.fromEntries(ADVANCED.map((k) => [k, true])), advanced_beta_editor_visible: BETA } });
+await ws("global/update", { settings: Object.fromEntries(ADVANCED.map((k) => [k, true])) });
 
 // "Today" as HA counts it, and dates around it.
 const TZ = (await fetch(`${REST}/api/config`, { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json())).time_zone;
@@ -68,7 +64,7 @@ const dayOffset = (n) => {
 };
 
 // ── names and the state the steps share ──────────────────────────────────────
-const RUN = `${BETA ? "B" : "C"}${Date.now().toString(36).slice(-4)}`;
+const RUN = `R${Date.now().toString(36).slice(-4)}`;
 const OBJ_NAME = `Lifecycle washer ${RUN}`;
 const SUB_NAME = `Lifecycle pump ${RUN}`;
 const T1 = "Clean the lint filter";
@@ -173,11 +169,11 @@ async function goOverview() {
   }
 }
 
-/** An item of a ⋮ / + menu: HA's ha-dropdown with the beta, our popup without. */
+/** An item of a ⋮ / + menu (Home Assistant's ha-dropdown). */
 async function menu(trigger, re) {
   await tap(trigger);
   await sleep(300);
-  const item = visible(page.locator(BETA ? "ha-dropdown-item" : ".popup-menu [role=menuitem], .new-menu-popup [role=menuitem]").filter({ hasText: re }));
+  const item = visible(page.locator("ha-dropdown-item").filter({ hasText: re }));
   await tap(item);
   await sleep(600);
 }
@@ -209,8 +205,9 @@ async function maybeAnswer(re) {
   if (await b.waitFor({ timeout: 3000 }).then(() => true, () => false)) await answer(re);
 }
 
-/** A dropdown: the native select, or HA's ha-select (beta) opened and its
- *  option tapped. `scope` holds exactly the one select meant. */
+/** A dropdown: HA's ha-select (through ms-ha-select) opened and its option
+ *  tapped, or a native select where a place still draws one. `scope` holds
+ *  exactly the one select meant. */
 async function choose(scope, optionText, label = null) {
   // ms-ha-select carries its label as a property, the native select as aria-label.
   const all = scope.locator("select, ms-ha-select");
@@ -230,7 +227,7 @@ async function choose(scope, optionText, label = null) {
   await sleep(400);
 }
 
-/** HA's toast (beta) or ours: its text, and its Undo. */
+/** Home Assistant's toast: its text, and its Undo. */
 async function toastText() {
   return page.evaluate(() => {
     let haToast = null;
@@ -241,10 +238,7 @@ async function toastText() {
       }
     };
     walk(document);
-    const p = document.querySelector("home-assistant")?.shadowRoot?.querySelector("home-assistant-main")?.shadowRoot
-      ?.querySelector("ha-drawer partial-panel-resolver ha-panel-custom maintenance-supporter-panel");
-    const ours = p?.shadowRoot?.querySelector(".toast")?.textContent;
-    return (ours || haToast || "").trim().replace(/\s+/g, " ");
+    return (haToast || "").trim().replace(/\s+/g, " ");
   });
 }
 async function waitToast(re, ms = 6000) {
@@ -258,43 +252,39 @@ async function waitToast(re, ms = 6000) {
   return `no toast matching ${re} (last: "${last}")`;
 }
 async function undoToast() {
-  const undo = BETA
-    ? visible(page.locator("ha-toast").locator("ha-button, mwc-button, button").filter({ hasText: /Undo/ }))
-    : panel.locator(".toast .toast-undo").first();
+  const undo = visible(page.locator("ha-toast").locator("ha-button, mwc-button, button").filter({ hasText: /Undo/ }));
   await tap(undo);
   await sleep(1500);
 }
 
-// ── the task dialog, in either look ──────────────────────────────────────────
+// ── the task dialog ──────────────────────────────────────────────────────────
 const taskDlg = () => page.locator("maintenance-task-dialog");
 async function taskField(label, value) {
   const f = taskDlg().locator(`ms-textfield[label="${label}"] input, ms-textfield[label="${label}"] textarea`).filter({ visible: true }).first();
   await f.fill(String(value), { timeout: 10_000 });
   await sleep(200);
 }
-/** Beta: open the row whose fields come next. Classic: one long form. */
+/** Open the rule row whose fields come next (one section at a time). */
 async function taskRow(id) {
-  if (!BETA) return;
   await tap(taskDlg().locator(`.rule-row[data-row="${id}"] .rule-main`).first());
   await sleep(400);
 }
 async function taskSave() {
   await tap(taskDlg().locator(".dialog-actions ha-button").filter({ hasText: /Save/ }).last());
-  for (let i = 0; i < 40 && (await taskDlg().locator(".beta-content, .content").count()); i++) await sleep(250);
+  for (let i = 0; i < 40 && (await taskDlg().locator(".beta-content").count()); i++) await sleep(250);
   await sleep(1200);
 }
-/** "+ Add Task" on the object page; the beta's start screen: from scratch. */
+/** "+ Add Task" on the object page; on the start screen: from scratch. */
 async function newTask() {
   await goObject();
   await tap(panel.locator(".detail-header ha-button").filter({ hasText: /Add Task/i }).first());
-  if (BETA) await tap(taskDlg().locator(".chooser-scratch").first());
-  else await taskDlg().locator(".content").first().waitFor({ timeout: 10_000 });
+  await tap(taskDlg().locator(".chooser-scratch").first());
   await sleep(500);
 }
 async function editTask(id, tid) {
   await goTask(id, tid);
   await taskMenu(/^\s*Edit\s*$/);
-  await taskDlg().locator(BETA ? ".beta-content" : ".content").first().waitFor({ timeout: 10_000 });
+  await taskDlg().locator(".beta-content").first().waitFor({ timeout: 10_000 });
   await sleep(500);
 }
 
@@ -436,28 +426,20 @@ step("add a task with a checklist of three steps", async () => {
     return eq("checklist", t.checklist, ["Drain", "Clean", "Refill"]);
   });
 }, needObject);
-step(BETA ? "add a task from a template's task (start screen)" : "add a task with notes and a type", async () => {
+step("add a task from a template's task (start screen)", async () => {
   const n = (await tasksOf(S.obj)).length;
-  if (BETA) {
-    await goObject();
-    await tap(panel.locator(".detail-header ha-button").filter({ hasText: /Add Task/i }).first());
-    await tap(taskDlg().locator(".chooser-template").first());
-    await sleep(1500);
-    await tap(taskDlg().locator(".template-task").first());
-    await sleep(500);
-  } else {
-    await newTask();
-    await taskField("Task name", "Inspect the door seal");
-    await taskField("Notes (optional)", "Look for cracks");
-    await choose(taskDlg(), "Inspection", "Maintenance type");
-  }
+  await goObject();
+  await tap(panel.locator(".detail-header ha-button").filter({ hasText: /Add Task/i }).first());
+  await tap(taskDlg().locator(".chooser-template").first());
+  await sleep(1500);
+  await tap(taskDlg().locator(".template-task").first());
+  await sleep(500);
   await taskSave();
   return until(async () => {
     const all = await tasksOf(S.obj);
     if (all.length !== n + 1) return `${all.length} tasks, expected ${n + 1}`;
     const t = all.find((x) => ![S.t1, S.t2, S.t3].includes(x.id));
     S.t4 = t?.id;
-    if (!BETA) return eq("notes", t?.notes, "Look for cracks") || eq("type", t?.type, "inspection");
     return t?.name ? null : "the new task has no name";
   });
 }, needObject);
@@ -505,7 +487,7 @@ step("complete from the row on the object page", async () => {
   const n = (await history(S.obj, S.t1)).filter((e) => e.type === "completed").length;
   await goObject();
   const row = panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first();
-  // The labelled button, or the icon (the beta's rows while nobody chose a style).
+  // The labelled button, or the icon (the rows while nobody chose a style).
   await tap(row.locator('ha-button[title="Complete"], [aria-label="Complete"], ha-icon-button.btn-complete').first());
   await completeIn({ notes: "From the row" });
   return until(async () => {
@@ -840,11 +822,7 @@ step("parts: delete the part (Home Assistant's dialog, red button)", async () =>
 // I. Structure: a sub-object, moving and copying a task
 step("add a sub-object from the object menu", async () => {
   await goObject();
-  if (BETA) await objectMenu(/sub-object: New Object/i);
-  else {
-    await objectMenu(/Add sub-object/i);
-    await tap(visible(panel.locator(".sub-object-menu [role=menuitem]").filter({ hasText: /New Object/i })));
-  }
+  await objectMenu(/sub-object: New Object/i);
   const d = page.locator("maintenance-object-dialog");
   await d.locator(".dialog-actions").waitFor({ timeout: 10_000 });
   await d.locator('ms-textfield[label="Name"] input').first().fill(SUB_NAME);
@@ -908,9 +886,8 @@ async function selectTwo() {
   await goOverview();
   await panel.evaluate((p) => { p._view = "overview"; p._setOverviewTab("dashboard"); });
   await sleep(900);
-  if (await panel.locator(".filter-bar.collapsed").count()) await tap(panel.locator(".mobile-toggle").first());
-  // Beta: the selection-mode chip of the toolbar (HA's list pages).
-  await tap(panel.locator(BETA ? ".ms-toolbar .ms-chip.icon-only" : ".bulk-toggle").first());
+  // The selection-mode chip of the toolbar (HA's list pages).
+  await tap(panel.locator(".ms-toolbar .ms-chip.icon-only").first());
   for (const name of [T1, T3]) {
     // A long list renders only what is on screen (virtual rows): scroll to
     // the task the way a user does.
@@ -941,7 +918,7 @@ async function selectTwo() {
 step("select mode: pause two tasks", async () => {
   await selectTwo();
   await tap(panel.locator(".bulk-more").first());
-  await tap(visible(page.locator(BETA ? "ha-dropdown-item" : ".bulk-more-wrapper .popup-menu [role=menuitem]").filter({ hasText: /Pause/ })));
+  await tap(visible(page.locator("ha-dropdown-item").filter({ hasText: /Pause/ })));
   await maybeAnswer(/Pause/);
   return until(async () => {
     const [a, b] = [await task(S.obj, S.t1), await task(S.obj, S.t3)];
@@ -952,7 +929,7 @@ step("select mode: resume them", async () => {
   for (const tid of [S.t1, S.t3]) if (!(await task(S.obj, tid))?.paused) await ws("task/pause", { entry_id: S.obj, task_id: tid });
   await selectTwo();
   await tap(panel.locator(".bulk-more").first());
-  await tap(visible(page.locator(BETA ? "ha-dropdown-item" : ".bulk-more-wrapper .popup-menu [role=menuitem]").filter({ hasText: /Resume/ })));
+  await tap(visible(page.locator("ha-dropdown-item").filter({ hasText: /Resume/ })));
   await maybeAnswer(/Resume/);
   return until(async () => {
     const [a, b] = [await task(S.obj, S.t1), await task(S.obj, S.t3)];
@@ -978,7 +955,7 @@ async function openCard(name) {
   const item = () => page.locator("maintenance-supporter-card .task-item.clickable").filter({ has: page.locator(".task-name", { hasText: exact(name) }) }).first();
   await go(`/${DASH}`, item);
   await tap(item());
-  const QA = BETA ? "maintenance-task-quick-actions-dialog ha-adaptive-dialog .ha-shell-body" : "maintenance-task-quick-actions-dialog .dialog";
+  const QA = "maintenance-task-quick-actions-dialog ha-adaptive-dialog .ha-shell-body";
   await page.locator(QA).first().waitFor({ timeout: 10_000 });
   await sleep(600);
   return page.locator("maintenance-task-quick-actions-dialog").first();
@@ -1019,15 +996,13 @@ step("card: skip an overdue task with a reason (recorded as missed)", async () =
   await sleep(1000);
 });
 
-// M. The beta overview as Home Assistant's list page, the wide layouts and
-// the fixes of 2026-11-01, on a large household (the faketime year). Beta
-// only: classic has none of it.
+// M. The overview as Home Assistant's list page, the wide layouts and the
+// fixes of 2026-11-01, on a large household (the faketime year).
 const LONG_WORD = "Kondensatablaufschlauchreinigungsintervallüberprüfung";
 const LONG_OBJECT = `Wärmepumpe Außeneinheit Garten Nordseite ${RUN} (Viessmann Vitocal 250-A AWO-E-AC 251.A13)`;
-const betaStep = (name, run, need = null) => { if (BETA) step(name, run, need); };
 // The header row and the objects table exist only on a wide panel (a phone
 // gets the cards): these run where they are drawn.
-const wideBetaStep = (name, run, need = null) => { if (BETA && VP.width > 870) step(name, run, need); };
+const wideStep = (name, run, need = null) => { if (VP.width > 870) step(name, run, need); };
 /** The dashboard tab with the toolbar, nothing filtered, no search. */
 async function goList() {
   await goOverview();
@@ -1088,19 +1063,19 @@ const needWord = async () => {
   await sleep(800);
 };
 
-betaStep("toolbar: the search finds a task by its name", async () => {
+step("toolbar: the search finds a task by its name", async () => {
   await goList();
   await search("lint filter");
   const names = await rowNames();
   return names.includes(T1) && names.every((n) => /lint filter/i.test(n) || n === T1) ? null : `rows: ${JSON.stringify(names.slice(0, 6))}`;
 }, needActive);
-betaStep("toolbar: the search finds the tasks of an object by its name", async () => {
+step("toolbar: the search finds the tasks of an object by its name", async () => {
   await goList();
   await search(OBJ_NAME);
   const names = await rowNames();
   return names.includes(T1) && names.length <= (await tasksOf(S.obj)).length ? null : `${names.length} rows for the object: ${JSON.stringify(names.slice(0, 6))}`;
 }, needActive);
-betaStep("toolbar: clearing the search brings every row back", async () => {
+step("toolbar: clearing the search brings every row back", async () => {
   await goList();
   const all = await panel.locator(".ms-search input").first().getAttribute("placeholder");
   await search("lint filter");
@@ -1110,14 +1085,14 @@ betaStep("toolbar: clearing the search brings every row back", async () => {
   const rows = await panel.locator(".task-table .task-row:not(.virt-sizer)").count();
   return after === "" && rows > 5 ? null : `search "${after}", ${rows} rows (placeholder ${all})`;
 }, needActive);
-betaStep("filter pane: Overdue shows overdue tasks only", async () => {
+step("filter pane: Overdue shows overdue tasks only", async () => {
   await goList();
   await paneOption("Status", "Overdue");
   const only = await statusRows(panel, "overdue");
   const n = await panel.locator(".task-table .task-row:not(.virt-sizer)").count();
   return only && n > 0 ? null : `${n} rows, all overdue: ${only}`;
 }, async () => { await needActive(); await ws("task/update", { entry_id: S.obj, task_id: S.t1, last_performed: dayOffset(-60) }); await sleep(800); });
-betaStep("filter pane: the chip counts the active filter, clear takes it off", async () => {
+step("filter pane: the chip counts the active filter, clear takes it off", async () => {
   await goList();
   await paneOption("Status", "Overdue");
   await closePane();
@@ -1128,33 +1103,33 @@ betaStep("filter pane: the chip counts the active filter, clear takes it off", a
   const status = await panel.evaluate((p) => p._filterStatus);
   return eq("badge", badge, "1") || eq("status after clear", status, "");
 }, needActive);
-betaStep("filter pane: priority High", async () => {
+step("filter pane: priority High", async () => {
   await goList();
   await paneOption("Priority", "High");
   const names = await rowNames();
   const highs = (await objects()).flatMap((o) => o.tasks).filter((tk) => tk.priority === "high" && !tk.archived).length;
   return names.includes(T1) && names.length <= highs ? null : `${names.length} rows (high: ${highs}), T1 ${names.includes(T1)}`;
 }, async () => { await needActive(); await ws("task/update", { entry_id: S.obj, task_id: S.t1, priority: "high" }); await sleep(800); });
-betaStep("filter pane: a label", async () => {
+step("filter pane: a label", async () => {
   await goList();
   await paneOption("Label", "monthly");
   const names = await rowNames();
   return names.includes(T1) ? null : `T1 missing under the label: ${JSON.stringify(names.slice(0, 5))}`;
 }, async () => { await needActive(); await ws("task/update", { entry_id: S.obj, task_id: S.t1, labels: ["filter", "monthly"] }); await sleep(800); });
-betaStep("filter pane: My tasks", async () => {
+step("filter pane: My tasks", async () => {
   await goList();
   await paneOption("User", "My Tasks");
   const user = await panel.evaluate((p) => p._filterUser);
   return eq("user filter", user, "current_user");
 }, needActive);
-betaStep("Group by Object puts the object's name over its tasks", async () => {
+step("Group by Object puts the object's name over its tasks", async () => {
   await goList();
   await chipMenu(0, "Object");
   const head = await panel.locator(".group-section-header").filter({ hasText: OBJ_NAME }).count();
   const chip = (await panel.locator(".ms-toolbar ha-dropdown").first().locator(".ms-chip").textContent())?.replace(/\s+/g, " ").trim();
   return head ? (/Object/.test(chip || "") ? null : `chip reads "${chip}"`) : "no group for the object";
 }, needActive);
-betaStep("Group by Area, then back to no grouping", async () => {
+step("Group by Area, then back to no grouping", async () => {
   await goList();
   await chipMenu(0, "Area");
   const areaGroups = await panel.locator(".group-section-header").count();
@@ -1162,14 +1137,14 @@ betaStep("Group by Area, then back to no grouping", async () => {
   const mode = await panel.evaluate((p) => p._groupByMode);
   return areaGroups > 0 ? eq("group mode", mode, "none") : "no area groups";
 }, needActive);
-betaStep("Sort by Task name orders the list by name", async () => {
+step("Sort by Task name orders the list by name", async () => {
   await goList();
   await chipMenu(1, "Task name");
   const names = await rowNames();
   const sorted = [...names].sort((a, b) => a.localeCompare(b));
   return eq("first rows", names.slice(0, 8), sorted.slice(0, 8));
 }, needActive);
-wideBetaStep("the header row sorts: Object, then Due date", async () => {
+wideStep("the header row sorts: Object, then Due date", async () => {
   await goList();
   await tap(panel.locator(".task-head .th-object").first());
   const byObject = await panel.evaluate((p) => p._sortMode);
@@ -1178,7 +1153,7 @@ wideBetaStep("the header row sorts: Object, then Due date", async () => {
   const arrow = await panel.locator(".task-head .th-due[aria-sort=ascending]").count();
   return eq("object sort", byObject, "object") || eq("due sort", byDue, "due_date") || eq("arrow on due", arrow, 1);
 }, needActive);
-betaStep("Add (bottom right) › New task opens the task editor", async () => {
+step("Add (bottom right) › New task opens the task editor", async () => {
   await goList();
   await menu(panel.locator(".ms-fab-wrapper .new-menu-button").first(), /New (Maintenance )?Task/i);
   const open = await taskDlg().locator(".chooser-scratch, .beta-content").first().waitFor({ timeout: 8000 }).then(() => true, () => false);
@@ -1186,7 +1161,7 @@ betaStep("Add (bottom right) › New task opens the task editor", async () => {
   await sleep(600);
   return open ? null : "the task editor did not open";
 });
-betaStep("Add (bottom right) › New object opens the object dialog", async () => {
+step("Add (bottom right) › New object opens the object dialog", async () => {
   await goList();
   await menu(panel.locator(".ms-fab-wrapper .new-menu-button").first(), /New Object/i);
   const d = page.locator("maintenance-object-dialog");
@@ -1195,26 +1170,27 @@ betaStep("Add (bottom right) › New object opens the object dialog", async () =
   await sleep(600);
   return open ? null : "the object dialog did not open";
 });
-betaStep("the rows carry icons for Complete and Skip (nobody chose a style)", async () => {
+step("the rows carry buttons for Complete and Skip (nobody chose a style)", async () => {
   await goObject();
   const row = panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first();
-  // The row's icons are plain buttons since 2.117.1 (.row-icon-btn: an
-  // ha-icon-button cost 2.7 ms each); the labelled style is ha-button.
-  const [icons, buttons] = await row.evaluate((r) => [r.querySelectorAll("button.row-icon-btn.btn-complete").length, r.querySelectorAll("ha-button").length]);
-  return icons === 1 && buttons === 0 ? null : `${icons} complete icons, ${buttons} labelled buttons`;
+  const [icons, buttons, named] = await row.evaluate((r) => {
+    const all = [...r.querySelectorAll(".row-actions ha-button")];
+    return [r.querySelectorAll("button.row-icon-btn").length, all.length, all.every((b) => b.textContent.trim() || b.getAttribute("aria-label"))];
+  });
+  return icons === 0 && buttons === 2 && named ? null : `${icons} icons, ${buttons} buttons, all named: ${named}`;
 }, needActive);
-betaStep("the row's ✓ icon completes", async () => {
+step("the row's Complete button completes", async () => {
   await guardGap(S.obj, S.t1);
   const n = (await history(S.obj, S.t1)).filter((e) => e.type === "completed").length;
   await goObject();
-  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first().locator("button.row-icon-btn.btn-complete").first());
-  await completeIn({ notes: "From the icon" });
+  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first().locator('.row-actions ha-button[variant="success"]').first());
+  await completeIn({ notes: "From the row" });
   return until(async () => {
     const h = (await history(S.obj, S.t1)).filter((e) => e.type === "completed");
     return h.length === n + 1 ? null : `${h.length} completions, expected ${n + 1}`;
   });
 }, needActive);
-betaStep("a second Complete within 30 s says it was already recorded", async () => {
+step("a second Complete within 30 s says it was already recorded", async () => {
   const n = (await history(S.obj, S.t1)).filter((e) => e.type === "completed").length;
   await goTask(S.obj, S.t1);
   await tap(panel.locator(".task-header-actions ha-button").filter({ hasText: /^\s*Complete\s*$/ }).first());
@@ -1229,17 +1205,17 @@ betaStep("a second Complete within 30 s says it was already recorded", async () 
   await ws("task/complete", { entry_id: S.obj, task_id: S.t1 });
   await sleep(800);
 });
-betaStep("the row's ⏭ icon skips", async () => {
+step("the row's Skip button skips", async () => {
   const n = (await history(S.obj, S.t2)).length;
   await goObject();
-  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T2 }).first().locator("button.row-icon-btn.btn-skip").first());
+  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T2 }).first().locator('.row-actions ha-button[variant="warning"]').first());
   await maybeAnswer(/Skip/);
   return until(async () => {
     const h = await history(S.obj, S.t2);
     return h.length === n + 1 && /skipped|missed/.test(h[h.length - 1].type) ? null : `history ${h.length}, expected ${n + 1}`;
   });
 }, needTask("t2", T2, { interval_days: 90 }));
-betaStep("F5 on a task page stays on the task", async () => {
+step("F5 on a task page stays on the task", async () => {
   await goTask(S.obj, S.t1);
   await page.reload();
   await panel.locator(".task-header-actions").first().waitFor({ timeout: 60_000 });
@@ -1247,7 +1223,7 @@ betaStep("F5 on a task page stays on the task", async () => {
   const [view, tid] = await panel.evaluate((p) => [p._view, p._selectedTaskId]);
   return eq("view after F5", [view, tid], ["task", S.t1]);
 }, needActive);
-betaStep("F5 on an object page stays on the object", async () => {
+step("F5 on an object page stays on the object", async () => {
   await goObject();
   await page.reload();
   await panel.locator(".detail-header h2").first().waitFor({ timeout: 60_000 });
@@ -1255,7 +1231,7 @@ betaStep("F5 on an object page stays on the object", async () => {
   const [view, eid] = await panel.evaluate((p) => [p._view, p._selectedEntryId]);
   return eq("view after F5", [view, eid], ["object", S.obj]);
 }, needObject);
-betaStep("Back from a task page returns to its object", async () => {
+step("Back from a task page returns to its object", async () => {
   await goObject();
   await tap(panel.locator(".object-tasks .task-row .cell.task-name").filter({ hasText: exact(T1) }).first());
   await panel.locator(".task-header-actions").first().waitFor({ timeout: 10_000 });
@@ -1264,13 +1240,13 @@ betaStep("Back from a task page returns to its object", async () => {
   const view = await panel.evaluate((p) => p._view);
   return eq("view after Back", view, "object");
 }, needActive);
-betaStep("2560: the object page in two columns, data on the right", () => atSize(2560, 1440, async () => {
+step("2560: the object page in two columns, data on the right", () => atSize(2560, 1440, async () => {
   await goObject();
   const cols = await panel.locator(".object-columns > .object-col").count();
   const right = (await panel.locator(".object-columns > .object-col").nth(1).textContent().catch(() => "")) || "";
   return cols === 2 && /Acme/.test(right) ? null : `${cols} columns, right: "${right.slice(0, 60)}"`;
 }), needObject);
-betaStep("2560: a task docks beside the object page", () => atSize(2560, 1440, async () => {
+step("2560: a task docks beside the object page", () => atSize(2560, 1440, async () => {
   await goObject();
   await tap(panel.locator(".object-tasks .task-row .cell.task-name").filter({ hasText: exact(T1) }).first());
   await sleep(1200);
@@ -1278,7 +1254,7 @@ betaStep("2560: a task docks beside the object page", () => atSize(2560, 1440, a
   const docked = (await panel.locator(".object-split .split-pane .task-name-breadcrumb").first().textContent().catch(() => "")) || "";
   return eq("view", view, "object") || eq("docked task", tid, S.t1) || (docked.includes(T1) ? null : `pane shows "${docked}"`);
 }), needActive);
-betaStep("2560: F5 keeps the docked task", () => atSize(2560, 1440, async () => {
+step("2560: F5 keeps the docked task", () => atSize(2560, 1440, async () => {
   await goObject();
   await tap(panel.locator(".object-tasks .task-row .cell.task-name").filter({ hasText: exact(T1) }).first());
   await sleep(1200);
@@ -1287,7 +1263,7 @@ betaStep("2560: F5 keeps the docked task", () => atSize(2560, 1440, async () => 
   const docked = (await panel.locator(".object-split .split-pane .task-name-breadcrumb").first().textContent()) || "";
   return docked.includes(T1) ? null : `pane shows "${docked}"`;
 }), needActive);
-betaStep("2560: complete from the docked task", () => atSize(2560, 1440, async () => {
+step("2560: complete from the docked task", () => atSize(2560, 1440, async () => {
   await guardGap(S.obj, S.t1);
   const n = (await history(S.obj, S.t1)).filter((e) => e.type === "completed").length;
   await goObject();
@@ -1300,7 +1276,7 @@ betaStep("2560: complete from the docked task", () => atSize(2560, 1440, async (
     return h.length === n + 1 && h[h.length - 1].notes === "Docked" ? null : `${h.length} completions, expected ${n + 1}`;
   });
 }), needActive);
-betaStep("2560: the overview docks a picked task and marks its row", () => atSize(2560, 1440, async () => {
+step("2560: the overview docks a picked task and marks its row", () => atSize(2560, 1440, async () => {
   await goList();
   await search("lint filter");
   await tap(panel.locator(".task-row .cell.task-name").filter({ hasText: exact(T1) }).first());
@@ -1309,7 +1285,7 @@ betaStep("2560: the overview docks a picked task and marks its row", () => atSiz
   const docked = (await panel.locator(".split-pane .task-name-breadcrumb").first().textContent().catch(() => "")) || "";
   return marked === 1 && docked.includes(T1) ? null : `marked ${marked}, pane "${docked}"`;
 }), needActive);
-betaStep("1920: with the filter pane open no empty task pane, a picked task docks", () => atSize(1920, 1080, async () => {
+step("1920: with the filter pane open no empty task pane, a picked task docks", () => atSize(1920, 1080, async () => {
   await goList();
   await panel.evaluate((p) => { p._selectedTaskId = null; });
   await openPane();
@@ -1321,7 +1297,7 @@ betaStep("1920: with the filter pane open no empty task pane, a picked task dock
   await closePane();
   return eq("empty task pane", empty, 0) || eq("docked after the pick", docked, 1);
 }), needActive);
-betaStep("1920: a 53-letter word stays left of the due date", () => atSize(1920, 1080, async () => {
+step("1920: a 53-letter word stays left of the due date", () => atSize(1920, 1080, async () => {
   await goList();
   await openPane();
   await search(LONG_WORD.slice(0, 12));
@@ -1337,7 +1313,7 @@ betaStep("1920: a 53-letter word stays left of the due date", () => atSize(1920,
   await closePane();
   return r;
 }), needWord);
-betaStep("phone: the long word does not run over the object's name", () => atSize(390, 844, async () => {
+step("phone: the long word does not run over the object's name", () => atSize(390, 844, async () => {
   await goList();
   await search(LONG_WORD.slice(0, 12));
   return panel.evaluate((p, w) => {
@@ -1351,7 +1327,7 @@ betaStep("phone: the long word does not run over the object's name", () => atSiz
     return hit ? "the name's text runs over the object's name" : null;
   }, LONG_WORD);
 }), needWord);
-betaStep("2560: a long object name gets a wider column", () => atSize(2560, 1440, async () => {
+step("2560: a long object name gets a wider column", () => atSize(2560, 1440, async () => {
   await goList();
   await search(LONG_WORD.slice(0, 12));
   const w = await panel.evaluate((p, w2) => {
@@ -1360,11 +1336,11 @@ betaStep("2560: a long object name gets a wider column", () => atSize(2560, 1440
   }, LONG_WORD);
   return w > 250 ? null : `object column ${Math.round(w)} px`;
 }), async () => { await needWord(); await ws("object/update", { entry_id: S.obj, name: LONG_OBJECT }).catch(() => {}); await sleep(1200); });
-betaStep("the object keeps its name after the stress test", async () => {
+step("the object keeps its name after the stress test", async () => {
   await ws("object/update", { entry_id: S.obj, name: OBJ_NAME });
   return until(async () => (((await objects()).find((o) => o.entry_id === S.obj)?.object?.name === OBJ_NAME) ? null : "rename back failed"));
 }, needObject);
-wideBetaStep("objects table: a column header sorts", async () => {
+wideStep("objects table: a column header sorts", async () => {
   await goList();
   await panel.evaluate((p) => { p._view = "all_objects"; p._objectViewMode = "table"; p._objectsTableColumns = ["name", "manufacturer", "notes", "task_count", "actions"]; });
   await sleep(1200);
@@ -1375,7 +1351,7 @@ wideBetaStep("objects table: a column header sorts", async () => {
   const desc = await panel.locator("th.oc-manufacturer").first().getAttribute("aria-sort");
   return eq("sort", sort, { key: "manufacturer", dir: "asc" }) || eq("aria", [aria, desc], ["ascending", "descending"]);
 }, needObject);
-wideBetaStep("objects table: notes read as text, not markdown", async () => {
+wideStep("objects table: notes read as text, not markdown", async () => {
   await goList();
   await panel.evaluate((p) => { p._view = "all_objects"; p._objectViewMode = "table"; p._objectsTableColumns = ["name", "notes"]; p._objTableSort = null; });
   await sleep(1200);
@@ -1386,21 +1362,21 @@ wideBetaStep("objects table: notes read as text, not markdown", async () => {
   }, OBJ_NAME);
   return eq("notes cell", cell, "Filter every year, see the manual");
 }, async () => { await needObject(); await ws("object/update", { entry_id: S.obj, notes: "**Filter** every year, see [the manual](https://example.com/m.pdf)" }); await sleep(1200); });
-wideBetaStep("objects table: the name column stays put", async () => {
+wideStep("objects table: the name column stays put", async () => {
   await goList();
   await panel.evaluate((p) => { p._view = "all_objects"; p._objectViewMode = "table"; p._objectsTableColumns = ["name", "manufacturer", "model", "serial_number", "notes"]; });
   await sleep(1200);
   const pos = await panel.evaluate((p) => getComputedStyle(p.shadowRoot.querySelector("td.oc-name")).position);
   return eq("name cell position", pos, "sticky");
 });
-betaStep("trace: this cycle's completion and the edit are listed", async () => {
+step("trace: this cycle's completion and the edit are listed", async () => {
   await goTask(S.obj, S.t1);
   await tap(panel.locator("ha-tab-group ha-tab, ha-tab-group-tab, ha-tab, .tab, [role=tab]").filter({ hasText: /^\s*Trace\s*$/ }).first());
   await sleep(1800);
   const text = await traceText();
   return /Completed|Task changed/.test(text) ? null : `trace reads "${text.replace(/\s+/g, " ").slice(0, 100)}"`;
 }, needActive);
-betaStep("trace: a changed interval is named as the dialog names it", async () => {
+step("trace: a changed interval is named as the dialog names it", async () => {
   await editTask(S.obj, S.t1);
   await taskRow("schedule");
   await taskField("Interval", 28);
@@ -1411,25 +1387,25 @@ betaStep("trace: a changed interval is named as the dialog names it", async () =
   const text = await traceText();
   return /Task changed: [^\n]*Interval/.test(text) && !/interval_days/.test(text) ? null : `trace reads "${text.replace(/\s+/g, " ").slice(0, 140)}"`;
 }, needActive);
-betaStep("the warning tile reads 1 day, not 1 days", async () => {
+step("the warning tile reads 1 day, not 1 days", async () => {
   await goTask(S.obj, S.t1);
   const tile = await panel.evaluate((p) => [...p.shadowRoot.querySelectorAll(".kpi-card")].map((k) => k.textContent.replace(/\s+/g, " ").trim()).find((s) => /WARNING/i.test(s)) ?? "");
   return /\b1 day\b/.test(tile) && !/1 days/.test(tile) ? null : `tile "${tile}"`;
 }, async () => { await needActive(); await ws("task/update", { entry_id: S.obj, task_id: S.t1, warning_days: 1 }); await sleep(1000); });
-betaStep("card: a paused task says Paused instead of Complete", async () => {
+step("card: a paused task says Paused instead of Complete", async () => {
   const item = () => page.locator("maintenance-supporter-card").nth(1).locator(".task-item").filter({ has: page.locator(".task-name", { hasText: exact(T3) }) }).first();
   await go(`/${DASH}`, item);
   const label = (await item().locator(".inert-label").textContent().catch(() => ""))?.trim();
   const complete = await item().locator(".complete-btn, .complete-btn-text").count();
   return eq("label", label, "Paused") || eq("complete actions", complete, 0);
 }, async () => { await needT3(); if (!(await task(S.obj, S.t3))?.paused) await ws("task/pause", { entry_id: S.obj, task_id: S.t3 }); await sleep(1000); });
-betaStep("card: resumed, the task has its Complete again", async () => {
+step("card: resumed, the task has its Complete again", async () => {
   const item = () => page.locator("maintenance-supporter-card").nth(1).locator(".task-item").filter({ has: page.locator(".task-name", { hasText: exact(T3) }) }).first();
   await go(`/${DASH}`, item);
   const complete = await item().locator(".complete-btn, .complete-btn-text").count();
   return eq("complete actions", complete, 1);
 }, async () => { await needT3(); if ((await task(S.obj, S.t3))?.paused) await ws("task/resume", { entry_id: S.obj, task_id: S.t3 }); await sleep(1000); });
-betaStep("the long list shows every row while scrolling (virtual rows)", async () => {
+step("the long list shows every row while scrolling (virtual rows)", async () => {
   await goList();
   const expected = await panel.evaluate((p) => p._rowsFiltered(true).length);
   if (expected < 120) return null; // a small household renders every row
@@ -1450,14 +1426,14 @@ betaStep("the long list shows every row while scrolling (virtual rows)", async (
   }
   return seen.size >= expected ? null : `${seen.size} of ${expected} rows were on screen`;
 }, needActive);
-betaStep("Today lists an overdue task of the household", async () => {
+step("Today lists an overdue task of the household", async () => {
   await goOverview();
   await tap(panel.locator("ha-tab-group ha-tab, ha-tab-group-tab, ha-tab, .tab, [role=tab]").filter({ hasText: /^\s*Today\s*$/ }).first());
   await sleep(1500);
   const text = await panel.evaluate((p) => p.shadowRoot.querySelector(".today-view, .content")?.textContent || "");
   return text.includes(T1) ? null : "the overdue task is not on Today";
 }, async () => { await needActive(); await ws("task/update", { entry_id: S.obj, task_id: S.t1, last_performed: dayOffset(-60) }); await sleep(1000); });
-betaStep("settings: Task row actions shows Icons while nobody chose", async () => {
+step("settings: Task row actions shows Icons while nobody chose", async () => {
   await goOverview();
   await tap(panel.locator("ha-tab-group ha-tab, ha-tab-group-tab, ha-tab, .tab, [role=tab]").filter({ hasText: /^\s*Settings\s*$/ }).first());
   await sleep(2000);
@@ -1469,7 +1445,7 @@ betaStep("settings: Task row actions shows Icons while nobody chose", async () =
   });
   return eq("row actions setting", shown, "icons");
 });
-betaStep("objects view: the sort dropdown is Home Assistant's", async () => {
+step("objects view: the sort dropdown is Home Assistant's", async () => {
   await goList();
   await panel.evaluate((p) => { p._view = "all_objects"; p._objectViewMode = "cards"; });
   await sleep(1200);
@@ -1477,14 +1453,14 @@ betaStep("objects view: the sort dropdown is Home Assistant's", async () => {
   const native = await panel.locator(".filter-bar select").count();
   return ha > 0 && native === 0 ? null : `${ha} HA selects, ${native} native`;
 });
-betaStep("the stats bar counts what the server counts", async () => {
+step("the stats bar counts what the server counts", async () => {
   await goList();
   const shown = await panel.evaluate((p) => [...p.shadowRoot.querySelectorAll(".stats-bar .stat-item")].map((s) => s.textContent.replace(/\s+/g, " ").trim()));
   const st = await ws("statistics");
   const overdue = shown.find((s) => /Overdue/.test(s)) || "";
   return overdue.startsWith(String(st.overdue)) ? null : `stats "${overdue}" vs server ${st.overdue}`;
 });
-betaStep("complete with a date in the past (yesterday)", async () => {
+step("complete with a date in the past (yesterday)", async () => {
   await guardGap(S.obj, S.t2);
   await goTask(S.obj, S.t2);
   await tap(panel.locator(".task-header-actions ha-button").filter({ hasText: /^\s*Complete\s*$/ }).first());
@@ -1502,19 +1478,19 @@ betaStep("complete with a date in the past (yesterday)", async () => {
     return h.some((e) => (e.timestamp || "").startsWith(dayOffset(-1))) ? null : `no completion dated ${dayOffset(-1)}`;
   });
 }, needTask("t2", T2, { interval_days: 90 }));
-betaStep("Undo from Home Assistant's toast after the row's ✓", async () => {
+step("Undo from Home Assistant's toast after the row's ✓", async () => {
   await guardGap(S.obj, S.t1);
   const n = (await history(S.obj, S.t1)).length;
   await goObject();
-  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first().locator("button.row-icon-btn.btn-complete").first());
-  await completeIn({ notes: "Undo the icon" });
+  await tap(panel.locator(".object-tasks .task-row").filter({ hasText: T1 }).first().locator('.row-actions ha-button[variant="success"]').first());
+  await completeIn({ notes: "Undo the row" });
   await undoToast();
   return until(async () => {
     const h = await history(S.obj, S.t1);
     return h.some((e) => e.notes === "Undo the icon") ? "the completion is still in the history" : eq("history length", h.length, n);
   });
 }, needActive);
-betaStep("the long-word task goes again", async () => {
+step("the long-word task goes again", async () => {
   await goTask(S.obj, S.word);
   await taskMenu(/^\s*Delete\s*$/);
   await answer(/Delete/);
@@ -1600,7 +1576,7 @@ step("the overview no longer lists anything of it", async () => {
 
 // ── run ──────────────────────────────────────────────────────────────────────
 const results = [];
-const combo = `${BETA ? "beta" : "classic"} ${BROWSER}/${VP.name}`;
+const combo = `${BROWSER}/${VP.name}`;
 log(`${combo}: ${steps.length} steps against ${HA}, run ${RUN}`);
 for (const [i, s] of steps.entries()) {
   const nr = i + 1;
@@ -1625,7 +1601,7 @@ for (const [i, s] of steps.entries()) {
 
 await ctx.close().catch(() => {});
 await browser.close().catch(() => {});
-await ws("global/update", { settings: { ...Object.fromEntries(ADVANCED.map((k) => [k, !!before[k.replace(/^advanced_/, "").replace(/_visible$/, "")]])), advanced_beta_editor_visible: !!before.beta_editor } });
+await ws("global/update", { settings: Object.fromEntries(ADVANCED.map((k) => [k, !!before[k.replace(/^advanced_/, "").replace(/_visible$/, "")]])) });
 if (!process.env.KEEP) {
   for (const o of ((await ws("objects")).objects || []).filter((o) => o.object?.name === OBJ_NAME || o.object?.name === SUB_NAME)) {
     await ws("object/delete", { entry_id: o.entry_id }).catch(() => {});

@@ -499,7 +499,7 @@ export class MaintenanceAdoptProblemSensorsDialog extends LitElement {
       gap: 10px;
       padding: 8px;
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       cursor: pointer;
     }
     .row input {
@@ -529,7 +529,7 @@ export class MaintenanceAdoptProblemSensorsDialog extends LitElement {
     .row-object { margin-top: 6px; }
     .row-object input {
       width: 100%; box-sizing: border-box; padding: 6px 8px; font: inherit;
-      border: 1px solid var(--divider-color); border-radius: var(--ms-radius-6, 6px);
+      border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-md, 8px);
       background: var(--card-background-color); color: var(--primary-text-color);
     }
     .adopt-object-hint { margin: 0 0 8px; }
@@ -575,7 +575,7 @@ export class MaintenanceAdoptProblemSensorsDialog extends LitElement {
     .chip {
       font-size: 11px;
       padding: 1px 8px;
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       white-space: nowrap;
     }
     .chip-active {

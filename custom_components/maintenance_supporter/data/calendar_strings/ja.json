@@ -1,0 +1,19 @@
+{
+  "type": "種類",
+  "interval": "間隔",
+  "interval_days": "{days}日",
+  "cal_last": "前回",
+  "cal_day": "日",
+  "last_performed": "前回実施",
+  "due": "期限",
+  "never": "なし",
+  "manually_triggered": "手動トリガーのメンテナンスタスク",
+  "sensor_triggered": "{name} のセンサートリガー",
+  "cleaning": "清掃",
+  "inspection": "点検",
+  "replacement": "交換",
+  "calibration": "校正",
+  "service": "サービス",
+  "reading": "検針",
+  "custom": "カスタム"
+}

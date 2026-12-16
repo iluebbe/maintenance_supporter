@@ -22,6 +22,19 @@ Combine a time-based schedule (7-day interval for manual pressure checks) with a
 
 Use a **state change trigger** monitoring a binary sensor that tracks wash cycles (on → off transitions). Set the target to 50 changes. Each completion resets the counter. A parallel time-based interval of 180 days ensures descaling happens even if the machine is used less frequently than expected.
 
+### Pool Filter: Backwash When the Pressure Drop Grows (2.127+)
+
+A clogging sand filter shows in the difference between the pressure before and after it, and no single sensor reports that difference. Give the task a sensor rule of the type **Template** and write the comparison yourself:
+
+```jinja
+{{ states('sensor.pool_filter_pressure_in') | float
+   - states('sensor.pool_filter_pressure_out') | float > 0.5 }}
+```
+
+The task is due while the difference is above 0.5 bar. With *Record the task as done* as the way the rule ends, the backwash completes it: the difference falls, the template turns false, and the completion is in the history. The two `float` filters have no default on purpose. While one of the sensors is unavailable the template fails instead of calculating with a 0, and a template without an answer changes nothing: the task neither becomes due nor completes because a sensor dropped out. The task page shows the template with its current answer, and the reason when there is none.
+
+Only an administrator can write the template. If you want the pressure difference in a history chart as well, create a template sensor helper for the difference and put an ordinary threshold rule on it instead.
+
 ### Waste Collection — Once per Calendar Event (2.89+)
 
 Point a task at the calendar your waste-collection integration (or an ICS subscription) exposes — or, for a handful of dates you know in advance, create a *Local Calendar* (Settings → Devices & services → Add integration → Local Calendar) and type them in: schedule type **Calendar entity**, pick `calendar.waste_collection`, optionally an offset of −1 day for "the evening before". The task comes due on each pickup date and, once completed, moves to the **next** pickup — it never re-fires for the collection you just handled, which is exactly what a state trigger on the calendar's sensor could not do. When one calendar carries every bin (Waste Collection Schedule's default), the task names the next pickup — *Put the bins out · Residual waste, Paper* — on the dashboard, in the notification and on the to-do list (2.92+), so one task covers all bins. The same pattern fits street-sweeping calendars, chimney-sweep appointments, or a shared family calendar with "change the pool filter" entries.
@@ -180,6 +193,71 @@ automation:
             Maintenance trigger fired: {{ trigger.event.data.trigger_entity }}
             is at {{ trigger.event.data.trigger_value }}
 ```
+
+### Pause for the season, order a part, switch the vacation on (2.127+)
+
+The actions behind the panel's other buttons take the same addresses as the
+ones above: a task by its sensor, a part by its stock sensor, an object by
+its `entry_id` (the object picker fills it in; `list_objects` returns it).
+
+```yaml
+# The pool is closed from November: freeze it and everything on it until April.
+- alias: "Pool: winter pause"
+  triggers:
+    - trigger: time
+      at: "08:00:00"
+  conditions:
+    - condition: template
+      value_template: "{{ now().month == 11 and now().day == 1 }}"
+  actions:
+    - action: maintenance_supporter.pause_object
+      data:
+        entry_id: 01JEXAMPLEPOOLENTRYID
+        until: "{{ (now().replace(year=now().year + 1, month=4, day=1)).date() }}"
+```
+
+```yaml
+# The shop confirmed the order: note it on the part, so its buy reminder waits.
+- action: maintenance_supporter.part_order
+  data:
+    entity_id: sensor.pool_chlorine_tablets_stock
+    quantity: 2
+    expected_date: "2027-03-12"
+    note: "Order 4711"
+```
+
+```yaml
+# Everyone has left: no reminders until someone is back, plus one day.
+- alias: "Vacation mode with the house"
+  triggers:
+    - trigger: state
+      entity_id: zone.home
+      to: "0"
+      for: "24:00:00"
+  actions:
+    - action: maintenance_supporter.set_vacation
+      data:
+        enabled: true
+        buffer_days: 1
+```
+
+```yaml
+# What is running low, as a morning message.
+- action: maintenance_supporter.list_parts
+  data:
+    low_only: true
+  response_variable: low
+- if: "{{ low.count > 0 }}"
+  then:
+    - action: notify.mobile_app_phone
+      data:
+        message: "Low: {{ low.parts | map(attribute='name') | join(', ') }}"
+```
+
+`postpone_task` moves one due date and leaves the rhythm alone;
+`snooze_task` only mutes the reminders for the snooze duration from the
+settings. Pausing, changing or deleting needs write access when a person
+makes the call, and `set_vacation` an admin.
 
 ### On-Complete Actions (1.3.0+) — close the loop with the device
 
@@ -757,15 +835,15 @@ title: Batteries   # optional; the card brings its own header if omitted
 ### A person's own dashboard: their tasks and their parts
 
 Two cards make a simple view for one member of the household (#294): the
-task card with a saved view on *My tasks*, and the parts card with the
+task card limited to the person looking at it, and the parts card with the
 objects they look after.
 
 ```yaml
 type: vertical-stack
 cards:
   - type: custom:maintenance-supporter-card
-    view_id: 0f3c9a1e          # a saved view whose person filter is "My tasks";
-                               # pick it under "Saved view" in the card editor
+    filter_users:              # "People" in the card editor (2.127+, #310)
+      - current_user           # whoever is looking; a user id pins one person
   - type: custom:maintenance-supporter-parts-card
     title: Supplies
     filter_objects:

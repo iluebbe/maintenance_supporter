@@ -115,7 +115,7 @@
           "schedule_type": "Typ harmonogramu",
           "custom_icon": "Ikona úkolu",
           "go_back": "Zpět",
-          "reading_unit": "Jednotka odečtu (pro odečtové úkoly, např. kWh)"
+          "reading_unit": "Jednotka odečtu (např. kWh, km)"
         },
         "data_description": {
           "name": "Popisný název tohoto úkolu (např. „Čištění filtru“, „Výměna oleje“).",
@@ -371,6 +371,27 @@
           "go_back": "Návrat k výběru typu spouště bez uložení."
         }
       },
+      "trigger_template": {
+        "title": "Pravidlo ze šablony",
+        "description": "Úkol je na řadě, dokud je tato šablona pravdivá. Šablona musí dát pravdu nebo nepravdu, například:\n\n`{example}`\n\nPravidlo ze šablony nesleduje žádnou vlastní entitu.",
+        "data": {
+          "value_template": "Šablona",
+          "interval_days": "Bezpečnostní interval",
+          "interval_unit": "Jednotka intervalu",
+          "trigger_combinator": "Kombinovat spouštěč a interval",
+          "warning_days": "Dny upozornění před termínem",
+          "go_back": "Zpět",
+          "auto_complete_on_recovery": "Automaticky dokončit při zotavení senzoru"
+        },
+        "data_description": {
+          "value_template": "Text jako on, číslo nebo chyba není odpověď: úkol pak zůstane, jak je. Nepravda se nepočítá, dokud je entita, kterou šablona čte, nedostupná.",
+          "interval_days": "Volitelný bezpečnostní interval založený na čase, navíc ke spouštěči senzoru.",
+          "interval_unit": "Jednotka intervalu: dny, týdny, měsíce nebo roky. Měsíce a roky se řídí kalendářem.",
+          "trigger_combinator": "Co nastane dřív (výchozí): spouštěč nebo uplynulý interval učiní úkol splatným. Obojí vyžadováno: úkol je splatný, až když spouštěč vystřelil a interval uplynul.",
+          "warning_days": "Počet dní před termínem pro zobrazení upozornění.",
+          "go_back": "Návrat k výběru typu spouště bez uložení."
+        }
+      },
       "compound_logic": {
         "title": "Složená spoušť",
         "description": "Vyberte, jak mají být kombinovány více podmínek.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Tento NFC tag je již spojen s jiným úkolem.",
       "invalid_shopping_list_entity": "Nákupní seznam musí být entita seznamu úkolů (todo.…).",
       "invalid_schedule": "Rozvrh je neúplný — vyberte alespoň jeden den v týdnu (nebo kalendář u úkolu řízeného kalendářem).",
-      "invalid_delta_target": "Při počítání přírůstku (režim delta) musí být cílová hodnota větší než 0."
+      "invalid_delta_target": "Při počítání přírůstku (režim delta) musí být cílová hodnota větší než 0.",
+      "template_missing": "Zadejte šablonu. Pevný text se nikdy nemění, takže nemůže být pravidlem.",
+      "template_too_long": "Šablona je příliš dlouhá (nejvýše {max} znaků).",
+      "template_invalid": "Šablona nefunguje: {reason}",
+      "template_not_boolean": "Šablona dává {result}, ne pravdu nebo nepravdu."
     },
     "abort": {
       "already_configured": "Tento objekt údržby je již nakonfigurován.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Kontrolní seznamy",
           "advanced_schedule_time_visible": "Harmonogram s denní dobou",
           "advanced_completion_actions_visible": "Akce při dokončení",
-          "advanced_places_visible": "Místa",
-          "advanced_beta_editor_visible": "Nový vzhled a editor úkolů"
+          "advanced_places_visible": "Místa"
         },
         "data_description": {
           "advanced_adaptive_visible": "Zobrazit EWA, analýzu Weibulla a návrhy intervalů pro úkoly.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Zobrazit kontrolní seznamy úkolů pro postupné dokončení.",
           "advanced_schedule_time_visible": "Povolit, aby úkoly byly po termínu v určitou denní dobu místo o půlnoci.",
           "advanced_completion_actions_visible": "Akce HA na úlohu při dokončení + QR rychlého dokončení s předvolenými hodnotami.",
-          "advanced_places_visible": "Objekty udržované na jiném místě (zóna Home Assistantu): připomínky jen když tam někdo je a zpráva při příjezdu.",
-          "advanced_beta_editor_visible": "Ovládací prvky Home Assistantu v celém panelu, úkoly jako pravidla jako v editoru automatizací a trasování každého úkolu. Ve výchozím stavu zapnuto; vypnutím se vrátíte ke klasickému vzhledu."
+          "advanced_places_visible": "Objekty udržované na jiném místě (zóna Home Assistantu): připomínky jen když tam někdo je a zpráva při příjezdu."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Max. oznámení za den",
           "notification_bundling_enabled": "Sdružit oznámení",
           "notification_bundle_threshold": "Práh sdružování",
+          "notification_walk_enabled": "Po stisku tlačítka poslat další úkol",
           "notification_title_style": "Styl titulku oznámení",
           "notification_title_prefix": "Předpona titulku oznámení",
           "notification_language": "Jazyk oznámení",
           "notify_completed": "Oznámení o dokončení",
+          "notify_completed_people": "Zpráva o dokončení pro osoby úkolu",
           "notify_event_only": "Pouze vyvolat událost, nic neodesílat",
           "notify_extra_data": "Další data oznámení (šablona)",
           "reminder_lead_days": "Další připomenutí (dny před termínem)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Maximální počet oznámení za den. Nastavte 0 pro neomezené.",
           "notification_bundling_enabled": "Odeslat jedno souhrnné oznámení, když více úkolů vyžaduje pozornost.",
           "notification_bundle_threshold": "Minimální počet úkolů pro spuštění sdruženého oznámení.",
+          "notification_walk_enabled": "Po Dokončit, Přeskočit nebo Připomenout později u připomínky přijde připomínka dalšího nejnaléhavějšího úkolu hned, ne až po vlastním intervalu. Seznam tak lze projít z telefonu. Tiché hodiny, režim dovolené a denní limit platí dál.",
           "notification_title_style": "Co se zobrazuje jako TITULEK oznámení. Výchozí zachovává text podle stavu (např. „Údržba po termínu!“). Název objektu / úkolu pomáhá, když telefon stohuje oznámení.",
           "notification_title_prefix": "Vkládá se před titulek každého oznámení v každém stylu, např. název domu, když telefon dostává připomínky z více než jednoho Home Assistantu. Prázdné = bez předpony.",
           "notification_language": "Jazyk nadpisů, textů a tlačítek oznámení. Jazyk Home Assistantu = jako dosud. Panel zůstává v jazyce každého uživatele.",
           "notify_completed": "Zpráva pro domácnost, když je úkol dokončen, s důvodem (panel, sken QR/NFC, seznam úkolů, hlas, zotavení senzoru…). „Jen automatická“ hlásí pouze dokončení, která nikdo neudělal na místě: zotavení senzoru, odškrtnutí v nákupním seznamu, volání služby automatizací.",
+          "notify_completed_people": "Pro úkol s osobami (rotace, „Sdíleno s“ nebo zodpovědná osoba): zprávu o dokončení dostanou také na své vlastní telefony. U volby „ostatní osoby“ se vynechá ten, kdo úkol dokončil. U volby „všechny osoby“ ji vždy dostane i ten, kdo úkol dokončil, i když to není jeho úkol. Tiché hodiny, ztlumení úkolu a denní limit platí jako u zprávy pro domácnost a jedno dokončení se počítá jednou. Bez účinku, dokud jsou oznámení o dokončení vypnutá.",
           "notify_event_only": "Každé oznámení vyvolá událost maintenance_supporter_notification. S touto volbou celé doručení zajišťuje vaše automatizace — intervaly opakování, tiché hodiny a denní limit stále rozhodují, kdy událost přijde.",
           "notify_extra_data": "JSON nebo YAML s Jinja, sloučí se do data každého volání notify (vaše klíče mají přednost). Proměnné: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Předstihy oddělené čárkami, např. 14, 3, 0 — v každý odpovídající den se odešle další připomenutí. Prázdné = vypnuto.",
@@ -740,14 +767,14 @@
         "data": {
           "action_complete_enabled": "Zobrazit tlačítko „Dokončit“",
           "action_skip_enabled": "Zobrazit tlačítko „Přeskočit“",
-          "action_snooze_enabled": "Zobrazit tlačítko „Odložit“",
+          "action_snooze_enabled": "Zobrazit tlačítko „Připomenout později“",
           "snooze_duration_hours": "Doba odložení (hodiny)"
         },
         "data_description": {
           "action_complete_enabled": "Přidá tlačítko pro označení úkolu jako dokončeného přímo z oznámení.",
           "action_skip_enabled": "Přidá tlačítko pro přeskočení aktuálního cyklu údržby z oznámení.",
           "action_snooze_enabled": "Přidá tlačítko pro odložení připomenutí.",
-          "snooze_duration_hours": "Jak dlouho odkládat oznámení po stisknutí Odložit."
+          "snooze_duration_hours": "Jak dlouho odkládat oznámení po stisknutí Připomenout později."
         }
       },
       "budget_settings": {
@@ -845,7 +872,7 @@
           "nfc_tag_id": "ID NFC tagu",
           "go_back": "Zpět",
           "interval_anchor": "Kotva intervalu",
-          "reading_unit": "Jednotka odečtu (pro odečtové úkoly, např. kWh)",
+          "reading_unit": "Jednotka odečtu (např. kWh, km)",
           "readings_text": "Odečty (jeden na řádek: Název | Jednotka)",
           "season_months": "Sezonni okno (mesice)",
           "ends_count": "Konci po (pocet opakovani)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Typ harmonogramu",
           "custom_icon": "Ikona úkolu",
           "go_back": "Zpět",
-          "reading_unit": "Jednotka odečtu (pro odečtové úkoly, např. kWh)"
+          "reading_unit": "Jednotka odečtu (např. kWh, km)"
         },
         "data_description": {
           "name": "Popisný název tohoto úkolu (např. „Čištění filtru“, „Výměna oleje“).",
@@ -1317,6 +1344,26 @@
           "warning_days": "Počet dní před termínem pro zobrazení upozornění."
         }
       },
+      "opt_trigger_template": {
+        "title": "Pravidlo ze šablony",
+        "description": "Úkol je na řadě, dokud je tato šablona pravdivá. Šablona musí dát pravdu nebo nepravdu, například:\n\n`{example}`\n\nPravidlo ze šablony nesleduje žádnou vlastní entitu.",
+        "data": {
+          "value_template": "Šablona",
+          "interval_days": "Bezpečnostní interval",
+          "interval_unit": "Jednotka intervalu",
+          "trigger_combinator": "Kombinovat spouštěč a interval",
+          "warning_days": "Dny upozornění před termínem",
+          "go_back": "Zpět",
+          "auto_complete_on_recovery": "Automaticky dokončit při zotavení senzoru"
+        },
+        "data_description": {
+          "value_template": "Text jako on, číslo nebo chyba není odpověď: úkol pak zůstane, jak je. Nepravda se nepočítá, dokud je entita, kterou šablona čte, nedostupná.",
+          "interval_days": "Volitelný bezpečnostní interval založený na čase, navíc ke spouštěči senzoru.",
+          "interval_unit": "Jednotka intervalu: dny, týdny, měsíce nebo roky. Měsíce a roky se řídí kalendářem.",
+          "trigger_combinator": "Co nastane dřív (výchozí): spouštěč nebo uplynulý interval učiní úkol splatným. Obojí vyžadováno: úkol je splatný, až když spouštěč vystřelil a interval uplynul.",
+          "warning_days": "Počet dní před termínem pro zobrazení upozornění."
+        }
+      },
       "object_settings": {
         "title": "Nastavení objektu",
         "description": "Upravte podrobnosti objektu.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "Odkaz pro vyhledávání musí být URL http(s) obsahující {q}.",
       "invalid_schedule": "Rozvrh je neúplný — vyberte alespoň jeden den v týdnu (nebo kalendář u úkolu řízeného kalendářem).",
       "invalid_delta_target": "Při počítání přírůstku (režim delta) musí být cílová hodnota větší než 0.",
-      "invalid_reminder_lead_days": "Zadejte celé dny od 0 do 365 oddělené čárkami (např. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Zadejte celé dny od 0 do 365 oddělené čárkami (např. 14, 3, 0).",
+      "template_missing": "Zadejte šablonu. Pevný text se nikdy nemění, takže nemůže být pravidlem.",
+      "template_too_long": "Šablona je příliš dlouhá (nejvýše {max} znaků).",
+      "template_invalid": "Šablona nefunguje: {reason}",
+      "template_not_boolean": "Šablona dává {result}, ne pravdu nebo nepravdu."
     },
     "abort": {
       "entity_unavailable": "Vybraná entita teď není dostupná. Zkuste to znovu, až bude hlásit stav.",
@@ -1795,6 +1846,7 @@
         "runtime": "Doba běhu",
         "due_date": "Datum splatnosti (hlásí senzor)",
         "idle": "Nečinnost (dny se nic neděje)",
+        "template": "Šablona (pravda nebo nepravda)",
         "compound": "Složený (více podmínek)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Všechna dokončení"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Jen služba domácnosti",
+        "others": "Také ostatní osoby úkolu",
+        "everyone": "Také všechny osoby úkolu a vždy ten, kdo ho dokončil"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Výchozí (titulek podle stavu)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Tlačítka (na telefonu jen ikony)",
-        "buttons": "Tlačítka s textem",
-        "icons": "Ikony (klasické)"
+        "buttons": "Tlačítka s textem"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Kolik je nadobro pryč. Bez zadání jeden."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Odložit připomínky",
+      "description": "Ztlumí připomínky úkolu na dobu odložení z nastavení. Termín i stav zůstávají beze změny.",
+      "fields": {
+        "entity_id": {
+          "name": "Úkol",
+          "description": "Senzor jednoho nebo více úkolů údržby."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Odložit úkol",
+      "description": "Přesune aktuální termín úkolu na pozdější den. Rytmus úkolu zůstává stejný a příští dokončení odložení ukončí.",
+      "fields": {
+        "entity_id": {
+          "name": "Úkol",
+          "description": "Senzor jednoho nebo více úkolů údržby."
+        },
+        "until": {
+          "name": "Nový termín",
+          "description": "Den, na který se termín úkolu přesune. Ne v minulosti a nejvýše deset let dopředu."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Pozastavit úkol",
+      "description": "Zmrazí plán úkolu, pro něco, co se nějakou dobu nepoužívá: termín nenastane, senzory úkolu se nesledují a nepřicházejí žádná oznámení, dokud úkol nebude obnoven.",
+      "fields": {
+        "entity_id": {
+          "name": "Úkol",
+          "description": "Senzor jednoho nebo více úkolů údržby."
+        },
+        "until": {
+          "name": "Pokračovat dne",
+          "description": "Den, kdy pozastavení skončí samo. Bez něj zůstane úkol pozastaven, dokud nebude obnoven."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Obnovit úkol",
+      "description": "Ukončí pozastavení úkolu. Opakovaný úkol začne ode dneška nový cyklus.",
+      "fields": {
+        "entity_id": {
+          "name": "Úkol",
+          "description": "Senzor jednoho nebo více úkolů údržby."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Pozastavit objekt",
+      "description": "Zmrazí plány objektu a všech jeho úkolů, například přes zimu: žádný termín nenastane a nepřicházejí žádná oznámení, dokud objekt nebude obnoven.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Objekt údržby."
+        },
+        "until": {
+          "name": "Pokračovat dne",
+          "description": "Den, kdy pozastavení skončí samo. Bez něj zůstane objekt pozastaven, dokud nebude obnoven."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Obnovit objekt",
+      "description": "Ukončí pozastavení objektu. Jeho opakované úkoly začnou ode dneška nový cyklus.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Objekt údržby."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Nastavit režim dovolené",
+      "description": "Zapne nebo vypne režim dovolené a nastaví jeho data. Oznámení jsou pozastavena po dobu dovolené a rezervy. Změní se pouze zadaná pole.",
+      "fields": {
+        "enabled": {
+          "name": "Režim dovolené",
+          "description": "Zda je režim dovolené zapnutý."
+        },
+        "start": {
+          "name": "Začátek",
+          "description": "První den dovolené."
+        },
+        "end": {
+          "name": "Konec",
+          "description": "Poslední den dovolené. Ne před začátkem."
+        },
+        "buffer_days": {
+          "name": "Rezerva (dnů)",
+          "description": "Kolik dní po návratu zůstanou oznámení pozastavena."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Aktualizovat objekt",
+      "description": "Změní údaje objektu údržby. Změní se pouze zadaná pole.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Objekt údržby."
+        },
+        "name": {
+          "name": "Název",
+          "description": "Název objektu/zařízení."
+        },
+        "area_id": {
+          "name": "Oblast",
+          "description": "Oblast, do které se zařízení přiřadí."
+        },
+        "manufacturer": {
+          "name": "Výrobce",
+          "description": "Výrobce objektu."
+        },
+        "model": {
+          "name": "Model",
+          "description": "Název nebo číslo modelu."
+        },
+        "serial_number": {
+          "name": "Sériové číslo",
+          "description": "Sériové číslo objektu."
+        },
+        "installation_date": {
+          "name": "Datum instalace",
+          "description": "Kdy byl objekt instalován nebo zakoupen."
+        },
+        "warranty_expiry": {
+          "name": "Konec záruky",
+          "description": "Datum konce záruky (pro evidenci majetku a připomenutí)."
+        },
+        "documentation_url": {
+          "name": "URL dokumentace",
+          "description": "Odkaz na návod nebo stránku výrobce; funguje i odkaz do aplikace, například obsidian://."
+        },
+        "notes": {
+          "name": "Poznámky",
+          "description": "Volné poznámky o objektu — čísla dílů, postupy, připomínky nastavení, atd."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Smazat objekt",
+      "description": "Smaže objekt údržby se všemi jeho úkoly, náhradními díly, dokumenty a historií. Nelze vrátit zpět. Zvažte místo toho archivaci v panelu.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Objekt údržby."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Náhradní díl objednán",
+      "description": "Náhradní díl byl objednán a dorazí později: objednávka se poznamená u dílu a jeho připomínka nákupu počká na doručení. Zaúčtování nákupu nebo dokončení připomínky objednávku uzavře.",
+      "fields": {
+        "entity_id": {
+          "name": "Náhradní díl",
+          "description": "Senzor zásoby jednoho nebo více náhradních dílů."
+        },
+        "quantity": {
+          "name": "Množství",
+          "description": "Kolik se objednalo: balení, pokud má díl velikost balení, jinak jednotky. Pokud vynecháte, množství k doplnění dílu."
+        },
+        "expected_date": {
+          "name": "Očekáváno dne",
+          "description": "Den, kdy se očekává doručení. Připomínka nákupu do té doby počká."
+        },
+        "note": {
+          "name": "Poznámka",
+          "description": "Poznámka k objednávce, například obchod nebo číslo objednávky."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Zrušit objednávku náhradního dílu",
+      "description": "Z objednávky sešlo: díl už není objednán a jeho připomínka nákupu je znovu aktuální, pokud je zásoba nízká.",
+      "fields": {
+        "entity_id": {
+          "name": "Náhradní díl",
+          "description": "Senzor zásoby jednoho nebo více náhradních dílů."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Vypsat objekty",
+      "description": "Vrátí objekty údržby (id, název, oblast, zda jsou pozastavené nebo archivované a kolik jejich úkolů má brzy termín, je po termínu nebo je spuštěno) pro automatizace a skripty."
+    },
+    "list_parts": {
+      "name": "Vypsat náhradní díly",
+      "description": "Vrátí náhradní díly (senzor zásoby, název, zásoba, zda je nízká, otevřená objednávka) pro automatizace a skripty.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vrátí pouze náhradní díly tohoto objektu údržby."
+        },
+        "low_only": {
+          "name": "Pouze docházející",
+          "description": "Vrátí pouze díly, jejichž zásoba je na prahu doobjednání nebo pod ním."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} je náhradní díl bez sledované zásoby."
+    },
+    "already_paused": {
+      "message": "Již pozastaveno."
+    },
+    "not_paused": {
+      "message": "Není pozastaveno."
+    },
+    "template_missing": {
+      "message": "Zadejte šablonu. Pevný text se nikdy nemění, takže nemůže být pravidlem."
+    },
+    "template_too_long": {
+      "message": "Šablona je příliš dlouhá (nejvýše {max} znaků)."
+    },
+    "template_invalid": {
+      "message": "Šablona nefunguje: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Šablona dává {result}, ne pravdu nebo nepravdu."
+    },
+    "template_admin_only": {
+      "message": "Pravidlo ze šablony může přidat nebo změnit jen správce."
     }
   },
   "triggers": {

@@ -2,6 +2,443 @@
 
 All notable changes to Maintenance Supporter are documented in this file.
 
+## [Unreleased]
+
+## [2.127.0] - 2026-12-16
+
+### ⚠️ The classic look is gone
+
+The new look and task editor has been the default since 2.116.0. This release removes the classic look
+and its switch (*New look and task editor* under *Settings › Advanced features* and in the
+integration's *Configure* dialog). Every install now shows what was called the new look. Tasks, history,
+settings and backups are untouched: only the interface changes.
+
+For a household that still had the classic look on, this is what is different after the update:
+
+- **The task dialog** is a list of rule rows (task, schedule, sensor rule, completion, people,
+  notifications, to-do lists) with the picked row's fields beside it, and a new task starts on a start
+  screen (from scratch, from a template, as a copy). The form with every section below the other is gone.
+- **The overview** is Home Assistant's list page: search, *Filters*, *Group by* and *Sort by* in a toolbar
+  above the table, the filters in a pane beside it, and the button for a new object or task at the
+  bottom right.
+- **Menus, dialogs, dropdowns, switches, folding sections and messages** are Home Assistant's own. A
+  dialog's title stands in its header, a dialog is a bottom sheet on a phone, and "Task completed" with
+  *Undo* comes as Home Assistant's message at the foot of the screen.
+- **Every task page has the *Trace* tab.** The classic look recorded no trace, so on such an install the
+  trace of a task starts with this update. The history is complete as before.
+- A template card opens the template's tasks to tick before anything is created.
+
+Nothing has to be done before or after the update. A browser tab that was open during the update shows
+the new look after a reload.
+
+### ✨ New
+
+- **An import can be checked first.** *Settings › Import* has a second button, *Check first*. It sends the
+  pasted CSV or backup through the importer with nothing written and shows what an import would do: how
+  many objects it would create, which it would leave out and why (a name that is taken, an entry without
+  a name), what it would drop or change inside an object (a rule on an entity that is not here, a date
+  that is none, a part link whose part is missing, documents over the limit) and whose task assignments
+  it would remove. The text stays in the field, to be corrected or imported. An import creates object
+  after object and cannot be taken back as a whole, so until now the list of what did not arrive came
+  when it was too late.
+- **Reports, the service booklet, worksheets and QR sheets print from the iOS and macOS apps.** The apps
+  give a page no window of its own, so the print buttons could only say that a new tab is needed. The
+  generated page now goes to Home Assistant for five minutes and the panel shows a link to it, which the
+  app opens in the system browser. The link works for the person who made the page, for those five
+  minutes. In a browser nothing changes.
+- **A rule can be a template.** A sensor rule compares one reading with a limit. For everything else (two
+  sensors compared with each other, a calculation, a reading together with the time of year) the rule's
+  type can now be *Template*: you write a Home Assistant template, and the task is due while it is true,
+  like a threshold while the value is past its limit. The template must give true or false, for example
+  `{{ states('sensor.filter_hours') | float(0) > 500 }}`. A text like `on`, a number or an error is no
+  answer: the rule then keeps its state, and the task page says why under the template. A new or changed
+  template is tried once when the task is saved and refused at its field when it gives no true or false.
+  A sensor the template reads that drops out never ends the rule and never records the task as done.
+  The choices of a threshold apply: record the task as done when the template is false again, or keep
+  the task until it is done. The task page shows the template and its current answer where other rules
+  show a chart; for a history chart, a template binary sensor (a helper) with an ordinary on/off rule
+  remains the way. Because a template can read every state in Home Assistant, only an administrator can
+  write or change one, also where other people may edit tasks; they can still edit everything else about
+  such a task. A template cannot be a condition of a compound rule. The type is in the task dialog, the
+  *Configure* dialog and the `task/create` and `task/update` commands, and it goes through export and
+  import.
+- **A state-change rule takes several From and To states (#167).** Each side of the rule took one state
+  or none. Now each takes up to eight, and any one of them counts: *from Off or Standby to Running*,
+  or *to Error or Stuck* on a robot with a dozen fault states. When only one side is filled in, a
+  change between two of its states does not count: the rule fires when the robot goes into its first
+  fault, stays quiet while it moves from one named fault to the next, and recovers when it has left
+  all of them. The same holds the other way round for several From states, where the rule clears once
+  the entity is back in any of them. A hold time (*for minutes*) keeps running through a change
+  between two To states. In the task dialog the two fields are Home Assistant's state picker with
+  several choices, or a typed list where no entity is picked (Enter adds a state, Backspace in the
+  empty field takes the last one away); the *Configure* dialog, the `task/create` and `task/update`
+  commands, compound conditions and an import take a list too. One state is stored as before, so
+  existing rules, exports and backups are unchanged, and a rule with one state per side behaves
+  exactly as it did.
+- **A task card for one person (#310).** The task card has a new filter, *People*: tick the people whose
+  tasks it shows, or *Whoever is looking at the card*, and one card on a shared dashboard shows everybody
+  their own tasks. A task counts for its responsible person, on a rotation for whoever's turn it is, and
+  with nobody responsible for everyone it is shared with. In YAML: `filter_users`, with `current_user` for
+  the person looking.
+- **The odometer at a service: a value on any kind of task (D#313).** A task that is not a *Reading* can
+  record a value when it is completed. *Completing it → Record a value on completion* in the task dialog
+  takes a unit for one value (km, h) or several named readings; the completion dialog then asks for them,
+  and the history shows each value with its unit and the difference to the one before. The value stays
+  optional. Before, only the options dialog and the `complete` action could set this up on such a task.
+- **A sensor task on a to-do list has a date while it is due (#296).** A task that only follows a sensor
+  has no due date, so on a CalDAV or other dated to-do list its item stood below every dated one. While
+  its rule is active the item now carries the day the rule became active, and a list sorted by date shows
+  it with the overdue items. The integration's own to-do list does the same.
+- **Task labels in templates (D#316).** The task sensor has a `labels` attribute: the task's labels as a
+  list, empty without any. A template picks tasks by label with
+  `selectattr('attributes.labels', 'contains', 'vacuum')`.
+- **The next task after a button.** With several tasks due, the phone shows a stack of reminders. With
+  *Send the next task after a button* (*Settings › Notifications*, off by default), a tap on Complete, Skip
+  or Snooze on a reminder brings the reminder of the next most urgent task right away instead of at its own
+  interval, so the list can be gone through from the phone. The next task is one of the same people;
+  overdue and triggered tasks come before the ones due soon. It is the task's ordinary reminder, so quiet
+  hours, the vacation, a snooze and the daily limit hold for it, and a tap on an outdated reminder starts
+  nothing.
+- **Thirteen more actions for automations.** What the panel's buttons do beyond completing can now be
+  called from an automation or a script: `snooze_task` and `postpone_task`; `pause_task`, `resume_task`,
+  `pause_object` and `resume_object` (a pause may carry the day it ends); `update_object` and
+  `delete_object`; `set_vacation`; `part_order` and `part_order_cancel`; and `list_objects` and
+  `list_parts`, which return what the other actions take as an address. A task is named by its sensor,
+  a part by its stock sensor, an object by the object picker. Each action runs the code its button
+  runs, so the same things are refused with the same words. A person who calls one is held to the
+  panel's rule for it (snoozing and postponing are open to everyone, the vacation needs an admin, the
+  rest needs write access); an automation is not. See
+  [Features](docs/FEATURES.md#services) and
+  [Examples](docs/EXAMPLES.md#pause-for-the-season-order-a-part-switch-the-vacation-on-2127).
+- **The people of a shared task can hear that it is done (discussion #298).** Completion notifications
+  went to the household service only, so on a task shared between several people the others never
+  learned that somebody had done it. *Settings › Notifications* has a new choice below *Completion
+  notifications*, *Completion news for the task's people*. *Also the task's other people* sends the
+  message to the own phones of everyone the task is shared with (on a rotation, everyone who takes
+  turns) and of its responsible person, and leaves out whoever completed it. *Also everyone of the
+  task, and always whoever completed it* tells that person too, also on a task that is not theirs: a
+  confirmation after an NFC scan, or a task's own text such as *Thank {person} for watering me* for
+  all of them. A completion that no person made (a sensor, an automation) leaves nobody out. A
+  deactivated account gets nothing, and a phone the household message reaches anyway gets it once.
+  Everything else is as for the household
+  message: the mode (off, automatic completions only, all), a task's *No notifications*, the view the
+  notifications are limited to, quiet hours and the daily limit, against which a completion counts
+  once however many phones it reaches. The notification event fires once per completion, and with
+  *Only fire the event* nothing is sent to the people either. No household service is needed: like
+  reminders, the message reaches the people's phones without one. The default is the household
+  service only, as before. The choice is also in the *Configure* dialog; the setting is
+  `notify_completed_people` (`household`, `others`, `everyone`, 2.127+), see
+  [Configuration](docs/CONFIGURATION.md).
+
+### ✨ Changed
+
+- **Complete and Skip in a task row are buttons for everybody.** Where nobody had chosen a style, the
+  rows showed two plain icons. The icons are gone from the list: the rows have buttons with their word,
+  and round ones without text in a phone's list. *Settings › General › Task row actions* keeps these
+  two choices (the word on phones too, or not); a household that had picked the icons gets the default.
+  A task card has the labelled button and its own choice in the card editor: the plain icon, and with it
+  the open circle to tick off of the *Simple list for a shared tablet*, stays there. The banner that
+  announced the buttons once is gone as well.
+- **A new task proposes the object you are looking at.** *New task* from the overview proposed the first
+  object of the list, also with a task of another object open beside it.
+- **Postpone and Snooze read as two things.** One moves the due date, the other mutes the reminders. In
+  German the menu had *Verschieben…* twice (the date, and to another object); it is *Termin
+  verschieben…* now. In Ukrainian, Russian, Czech, Spanish, Portuguese and Chinese both had the same
+  word somewhere, in French *Snooze* read like *Pause*. Snooze now says *remind later* there, in the
+  panel, on the phone's button and in the settings; in Hungarian, Italian and Brazilian Portuguese the
+  phone's button has the panel's word.
+- **Questions say what happens, and to what.** Deleting an object names it, *Reset* asks whether the
+  rhythm should start again from that date (it asked whether the task should be marked as done), the
+  button in the *Replace* dialog has no dots any more, and one of something has its own form ("Search 1
+  task", "1 task resumed").
+- **The document search no longer holds Home Assistant up on a large library.** Looking the words of a
+  search up in everything the documents contain ran inside Home Assistant's main loop. Measured with a
+  search of three words on a desktop processor: 4 ms with 5,000 indexed words, 40 ms with 50,000 and
+  230 ms with 200,000, and a small board is several times slower; the search runs while a person types.
+  It now runs beside the loop.
+- **A one-time task can have a sensor rule from the task dialog.** Adding a sensor rule to a task with a
+  date took the date's place. The date now stays: the task is due on that day, or when the rule says
+  so. Both are rows of the editor, and the list of rules says "replaces" only where something is
+  replaced. So far only the `add_task` and `update_task` actions and an import could make such a task.
+
+### 🐛 Fixed
+
+- **A task on a date from a sensor was due after 30 days.** A new task starts with an interval of 30
+  days, and a *Date* rule (an inspection date, an expiry date from an entity) kept it as its safety
+  interval: an inspection due next March was due in a month. Such a rule starts without an interval
+  now. One can still be set, and a task that has one keeps it.
+- **Italian: *gli pneumatici*.** The tire templates had the wrong article (#319, thanks @icovada).
+- **A part's unit in the forms.** The shelf said *Stk.* in German, the forms beside it *pcs*. All of them
+  say the word of the profile's language; what is stored is unchanged.
+- **The safety interval's line** in the list of rules began with "Or", also as the first line. It says
+  *At the latest every 30 days*.
+- **A date typed wrong was dropped without a word.** Typed into a date field, "31.02." or "next week"
+  stayed in the field in red, but *Save* stored the date that stood there before. Saving now stops at the
+  field: in the task dialog, the object dialog, Reset and Postpone, the vacation card, the forms of a
+  spare part, the completion dialog and the history export in the settings.
+- **Escape in a typed date** could store the half-typed date after all, or leave the field marked wrong
+  with nothing to correct.
+- **An upload is what its first bytes say, not what the browser says.** A file was stored under the type
+  the upload named. A page of HTML or an SVG sent as `image/png` was therefore a "photo", which matters
+  where only photos are allowed (a completion photo from a person without write permission). A picture
+  or a PDF is now recognised by its content; a file that names such a type without being one is stored
+  as a plain download, and is refused where a photo is required. Documents were never shown as web pages
+  from Home Assistant's address, so this closes a gap in the rule, not a way in.
+- **A crafted PDF could exhaust memory while its text was read.** A page's content was unpacked in full
+  before the limit on its text applied. A page is now read up to 4 MB of content and a document up to
+  32 MB; what lies beyond is not searched, and the reading of a page ends as soon as it has given more
+  text than is kept. Real manuals stay far below both (a 2.5 MB exploded drawing is read as before).
+- **Restoring a document archive could put more documents on an object than it may hold.** The ZIP
+  restore now applies the limit of 100 documents per object the JSON import applies, and says how many it
+  left out. Completion photos do not count, as everywhere else.
+- **An imported history entry could say it used more than it holds.** Two part links of one entry that
+  reach the same part (the part named once with its object and once without) become one link. The
+  entry's parts cost stayed the sum over both and went into every total that counts parts when they are
+  used. It is counted again from the links that are kept.
+- **Suggested setups on Daikin Onecta 6 and Electrolux Custom (#317).** Daikin Onecta 6 gave its room
+  climate a new key, so the filter-cleaning proposal was no longer made for an air conditioner set up on
+  that version; both spellings are known now. The Electrolux integration from HACS moved to the domain
+  `electrolux_custom` with 4.0: it has a catalog entry of its own (filter life of air purifiers, the
+  fridge's water and air filter, the air conditioner's HEPA filter), and the entry for `electrolux` stays
+  for older versions. Hubitat was checked again against its 0.13.0: nothing changed for its locks. The
+  catalog holds 290 integrations / 607 signatures.
+- **The battery fleet forgot what it had learned when its task was deleted.** The log of past swaps, from
+  which a battery's lifetime is learned, and the cells each battery holds were kept on the fleet's task.
+  Deleting the task deleted them, and the task the fleet made next started from the table values. Both
+  are now set aside when the task goes and handed to the next one.
+- **A refused change to an object could leave it half renamed.** A new name together with a to-do list
+  that is not one of Home Assistant's lists was refused, but the entity ids had already been moved to
+  the new name. Everything is checked before anything is written.
+- **A diagnostics download named who completed a task.** The history's user ids (who completed, and for
+  whom they stood in), the note on a part order, the title prefix of the notifications, the panel's own
+  title and the slug made from a task's name went out in the clear. They are redacted like everything
+  else a person typed or that names a person, and a test now fails for every stored field that is
+  neither redacted nor decided to be safe.
+- **A number field took `true`, "not a number" and infinity.** Sent through the WebSocket API or an
+  action, such a value could be stored where a number belongs. They are refused where they come in.
+- **On the narrowest phones, *Add part* stood past the edge of an object's page.** At 320 px (and on a
+  fold's cover screen) the button beside a long heading such as "Teile & Verbrauchsmaterial" was cut
+  off. There it now sits below the heading.
+- **More that stood past the edge on small screens**, found by a sweep over 26 screen sizes in two
+  browsers:
+  - *Settings*: the choice *Task row actions* reached past a phone's edge (in German up to 430 px
+    wide, in English at 320 px). On a phone it now goes under its label, where the whole text can be
+    read. At 320 px a button or a number field with a long label goes under the label too. In the
+    battery lifetimes the months field was wider than its column on a phone and covered the first
+    letter of *months* beside it.
+  - *Task list at 320 px*: in languages where "Completes itself" is a long phrase (German,
+    Ukrainian, Hungarian), *Skip* was cut off in every row. The phrase may now take two lines there.
+    On an object's page the same button was cut off in every language.
+  - *Complete*, *Edit object*, *QR code*, the confirmation and the seasonal-factors dialogs kept a
+    fixed minimum width, so on a 320 px phone their fields ran to the very edge and past it.
+  - *Saved views* at 320 px: *Save* stood past the edge. It now goes under the name field.
+  - *Task list in an 880 px window beside the sidebar*: in German the sort dropdown was cut off.
+    What does not fit goes to a second line.
+  - *Template gallery*: a long word in a template's name (German) stood past its card.
+  - *Dialog titles*: Home Assistant's dialog header cut a long title at the edge with nothing to
+    show for it. *Complete:* with a long task name lost its end on every phone (past some 50 letters
+    on a desktop too), and so did the Ukrainian *New task* title at 320 px. A long title now ends in
+    an ellipsis and shows the whole text on hover; a screen reader still hears all of it. The
+    quick-action sheets of a task and of an object keep Home Assistant's own title for now.
+- **Picking a date closed the task beside the list.** On a wide screen a task opens beside the
+  dashboard list. Picking a date for it in *Complete* or in *Record a past completion* closed that
+  pane and unmarked the row once Home Assistant's calendar closed, whether with *OK* or with
+  *Cancel*. The task stays open now. On an object's page the same step closed a section that had
+  just been opened.
+- **A search without a hit said there were no tasks.** With a search text or a filter that matched
+  nothing, the dashboard said "No maintenance tasks yet. Create an object to get started." It says
+  *No matches* now; the invitation is left for an installation that has no tasks.
+- **An empty history section on an object's page.** An object whose tasks had only fired their
+  sensor rule, with nothing completed or skipped yet, showed the arrow of its history section with
+  nothing under it. The section is left out until there is something to list.
+- **A task's key figures broke a word in two.** Beside the list on a wide screen the tile for the
+  interval was a few pixels too narrow for the German *Sensorbasiert*, which lost its last letter to
+  a second line. A tile is now at least 128 px wide; where seven no longer fit in a row, the rest
+  go to the next.
+- **An adopted problem sensor that was on already stayed OK.** *Adopt problem sensors* lists such a
+  sensor as active and promises a task that triggers while the problem is on. Adopted during the
+  problem, the task read OK until the problem had gone and come back. It triggers at once now, or
+  after its hold time when one is set. A state rule made by hand on a sensor that already reads its
+  target state still waits for the next change.
+- **Bulk *Complete* completed tasks that complete themselves, and had no way back.** A task its
+  sensor completes has no *Complete* in its row; ticked in selection mode, it was completed all the
+  same. Such tasks are now left out and the toast says how many. The toast also has *Undo*: it takes
+  back every completion of the run, within ten minutes like a single one.
+- **A menu ran past a phone's edge.** In German the longest entry of an object's menu made the menu
+  473 px wide on a 390 px phone: the entries ended out of sight and the page scrolled sideways.
+  Home Assistant's menus in the panel and on the cards now end at the window, and a long entry takes
+  two lines.
+- **The card editor's entity filter had no field.** *Filter by entities* showed its label and its
+  help text with nothing between them: the picker it asked for is not loaded in the dashboard
+  editor. It is Home Assistant's entity selector now.
+- **An open *Trace* tab kept showing the cycle before.** The tab read the task's record once, when
+  it opened. It reads again when the task triggers, ends or gets a history entry; an older cycle
+  that was paged to stays the one shown.
+- ***Postpone* closed without a word.** With no date the prompt closed and did nothing; with a date
+  in the past it closed, a toast said why, and the date was gone. Both are now said under the field,
+  and the prompt stays open with what was typed.
+- **Copying a task: archived ones were not marked.** *Copy an existing task* listed archived tasks,
+  and the tasks of archived objects, between the live ones with nothing to tell them apart. They are
+  marked *Archived* and listed last.
+- **An archived object's page did not say so** and offered *+ Add Task*. It says *Archived* under
+  the name, and the button is left out.
+- **Vacation dates and preview.** A new start after the old end was refused, and so was a new end
+  before the old start: the other date now follows, in one save. A preview that touches no task
+  said nothing; it says *0 tasks affected*. The preview's days read like dates elsewhere, not as
+  2026-12-14.
+
+### 🔧 Developer notes
+
+- **Dialog titles go through `helpers/dialog-title.ts`.** Every `<ha-dialog>` binds
+  `.headerTitle=${headerTitleProp(title)}` and `.accessibleLabel=${accessibleLabelProp(title)}` and has
+  `${dialogTitleSlot(title)}` as its first child: where Home Assistant's ha-dialog has `accessibleLabel`,
+  the title is our own element in the `headerTitle` slot (one line, ellipsis), elsewhere `headerTitle` as
+  before. `__tests__/dialog-title-ellipsis.test.ts` holds both states and sweeps the sources for a dialog
+  that binds `headerTitle` directly. `ha-adaptive-dialog` (`helpers/modal-shell.ts`) has no
+  `accessibleLabel` to hand on and keeps Home Assistant's title.
+- **`dry_run: true` on `csv/import` and `json/import`** runs the same handler with every write left out
+  and answers what the import would (`created`, `imported`, `errors`, `unmatched_users`,
+  `settings_applied`), plus `dry_run: true` and `problems`: one row per finding in the order of the file,
+  `{path, object, severity, reason}`. `path` counts from 0 as the file does and names the field where it
+  is known (`objects[3].tasks[1].trigger_config`, `objects[0].parts[2]`, `objects[4].object.name`);
+  `severity` is `error` for an object that would not be created and `warning` for one that would, with
+  something dropped. Planned objects carry ids `planned-N` that exist nowhere. A dry run and the import
+  of the same file are held to the same answer by `tests/test_import_dry_run.py` over the import fuzz
+  corpus and a whole backup. Three things it does not mirror: documents are counted against the limit
+  but not judged one by one, a to-do list of an object created earlier in the same file is not known as
+  ours yet, and the file's own new default for the warning days is not applied to the tasks it plans.
+- **`maintenance_supporter/print/stash`** (any signed-in user) takes a generated page, as text (`html`)
+  or packed by the panel (`gzip`: a gzip stream as base64), and answers `{page_id, expires_in}`. A page
+  is kept and sent packed, up to 2 MB packed and 16 MB unpacked: a QR code is 29 kB of drawing, so a
+  sheet of two hundred is six megabytes, more than a WebSocket message takes, and a tenth of that
+  packed. The panel packs where the browser has `CompressionStream` and does not send what would be
+  refused (`page_too_large`, with a text of its own).
+  `GET /api/maintenance_supporter/print/{page_id}` serves the page to that user through Home
+  Assistant's signed path, from memory, for 300 seconds (three pages per user, 8 MB in all, the oldest
+  make room). The answer carries `Content-Security-Policy: sandbox …; default-src 'none'`,
+  `nosniff`, `no-store` and `no-referrer`: the page runs no script and reaches nothing but its own images.
+  120 WebSocket commands.
+- `helpers/file_kind` (`sniff`, `settled_type`, `is_photo`) reads a file's kind from its first 1,024
+  bytes; `UploadForm.head` carries them. `helpers/print_pages.PrintPages` is the store behind the print
+  route. `helpers/new_object_payload` shapes an object, its tasks and parts for the flow step and for a
+  dry run alike. `document_text.scored_words(vocab, variants)` is the part of a search that runs in a
+  worker (`tests/test_document_search_latency.py`); `MAX_PAGE_CONTENT_BYTES`, `MAX_DOC_CONTENT_BYTES`.
+- The document archive's restore answers `documents_left_out` and `documents_cap`.
+  `async_import_documents(capped=…, cap_as_exported=…, left_out=…)`.
+- Frontend: `offerPrintLink(hass, html, lang)` and `withPrintHint` in `helpers/document-url.ts`;
+  `openHtmlInNewTab(html, tab, lang, hass)` falls back to it. New texts `settings_import_check_*`,
+  `settings_docs_import_left_out`, `print_open_no_tab`, `print_page_hint`, `print_page_too_large` in all
+  languages.
+- `helpers/date-fields.focusInvalidDate(root)` is what a form asks before it saves; `MsDateField.settle()`
+  takes an entry still being typed. The task dialog sends a kept date also as the nested
+  `schedule: {kind: "one_time", due_date}` (the flat date beside `sensor_based` holds only for a stored
+  one-time task); `ruleChoices` knows the date (`dueDate`).
+- **The look's switch is retired.** `advanced_beta_editor_visible` is no setting any more
+  (`settings_registry`: 77 settings). A value an install still stores stays in the entry's options and is
+  read past, so a downgrade finds the household's choice. `global/update` answers a write that carries
+  only this key with success and stores nothing (`RETIRED_SETTING_KEYS`), so a browser tab on an older
+  bundle gets no error; an import of an older backup drops the key, an export leaves it out.
+- **For tabs on an older bundle** the server still answers `features.beta_editor: true` in `settings` and
+  `enabled: true` in `task/trace`. The new bundle reads past both.
+- **The trace is recorded on every install** (`helpers/task_trace.tracing_enabled` is gone).
+- **Two row styles.** `ROW_ACTION_STYLES` is `buttons_compact` and `buttons`. `shown_row_action_style` and
+  the panel's `shownRowActionStyle(style)` read anything else, a stored `icons` included, as the default;
+  `global/update` refuses `icons`. The settings answer has neither `row_action_style_set` nor
+  `row_action_notice_pending` any more; a write of the flag from an open tab is answered as a success and
+  stores nothing. The migration to minor version 6 raises no flag.
+- `openCreate(entryId, objects, proposed)` of the task dialog takes the object to propose. `storedUnit(text,
+  lang)` in `styles.ts` is the way back from `unitLabel`. `deleteObjectMessage(hass, entryId, name, lang)`.
+  Eleven new `*_one` texts through `countText`. `tests/test_release_2127_texts.py` holds the wording rules
+  in all languages.
+- **Frontend:** `helpers/beta-ui.ts` is gone with `betaUi()`, `setBetaUi()`, `betaWith()`,
+  `onBetaUiChange()`, `headerTitle()`, `titleLine()`, `window.__msBetaUi`, the `ms-beta-ui-changed` event
+  and the `--ms-radius-*` properties (the radii are Home Assistant's `--ha-border-radius-*` directly).
+  `helpers/ha-has.haHas(tag)` is the one question left: each of the eight field wrappers (select,
+  folding section, checkbox, text field, modal frame, menu, notice, tab bar) draws Home Assistant's
+  element where it is registered and its own plain markup where it is not, in both states under test
+  (`field-wrappers-ha.test.ts`, `field-wrappers-fallback.test.ts`). The overview's *Group by* and
+  *Sort by* fall back to plain dropdowns the same way.
+- The task dialog has no `betaEditor` property; the panel and the settings have no toast of their own
+  (`haToast` only); `AdvancedFeatures` has no `beta_editor`; the texts `feat_beta_editor`,
+  `feat_beta_editor_desc` and `beta_trace_off` are gone from all languages, and so are eleven texts only
+  the classic filter bar and trigger card used (`all_labels`, `all_priorities`, `entities`,
+  `filter_label`, `filter_place_all`, `groupby_group`, `groupby_object`, `groupby_user`,
+  `threshold_above`, `threshold_below`, `views_none`). Internal names that say "beta" (`_betaStep`,
+  `beta_*` text keys, `task-dialog-beta.test.ts`) keep their names.
+- `e2e/live-beta-editor-viewports.mjs` runs again: it looked for the Trace tab and the task page's menu as
+  the classic look draws them. `layout-sweep-kit.inspect` no longer judges what is inside the shadow root of
+  one of Home Assistant's own components (its checkbox draws a 28 px control in a 16 px span). The other
+  scripted checks and screenshot scripts under `e2e/` no longer switch the look; `live-beta-editor-check`
+  and `-pickers` follow the dialog as it is since 2.125.0 (the to-do lists' own row, the choice of what
+  happens when a limit ends by itself). `live-menus-check` finds its task with the list's search before
+  it ticks it: a long list draws only the rows on screen, and a paused task sorts behind them.
+- **A browser test of the central dialogs** (`e2e/specs/dialogs.spec.ts`): the create menu, the object
+  dialog, a new task from the start screen to Save, and completing from a row with Home Assistant's toast
+  and Undo, by real clicks at 1400 px and at 390 px (the Playwright projects `desktop-1400` and
+  `phone-390`, which also run the lifecycle spec). In CI it is a second step of the `e2e-lifecycle` job
+  and blocks like the first, which is pinned to the `chromium` project.
+- **A change has one home below the surfaces.** The new `domain/` package holds object update, delete,
+  pause and resume, task pause and resume, and the vacation; the WebSocket handlers and the new actions
+  parse, check the caller and hand over. A refusal is a `DomainError` (a `ServiceValidationError` with
+  the WebSocket code): an action lets it propagate, a handler answers `send_domain_error`. The codes and
+  results of the commands are unchanged; `already_paused` and `not_paused` now carry a translation.
+- **The layers are a test** (`tests/test_architecture_layers.py`): a closed core that imports nothing
+  from Home Assistant but the clock, nothing below the surfaces imports a surface, and the surfaces do
+  not import each other. `docs/design/architecture.md` has the reasoning, `security.md` and
+  `frontend-architecture.md` beside it the permission tiers and the frontend's structure.
+- **No lock in the coordinator, on purpose.** A lifecycle method does not `await` between reading a
+  task's state and writing it, which `tests/test_task_mutations_atomic.py` checks in the source and
+  with completions run side by side. A lock over a completion's tail would deadlock two objects that
+  share a part pool.
+- **The panel, the task dialog and the settings page are split** into `frontend-src/panel/`,
+  `task-dialog/` and `settings/`: render functions and controllers, no new custom elements. Members
+  the modules use are no longer `private`. A render function sends nothing and writes no state: the
+  reads that sat in `render()` moved to `willUpdate`, and the parts list no longer edits a part in place.
+- **The coordinator is four modules.** `coordinator.py` (2,733 lines) is now the assembly of
+  `coordinator_base.py` (shared state), `coordinator_refresh.py` (the refresh), `coordinator_lifecycle.py`
+  (complete, skip, reset, postpone, restore) and `coordinator_triggers.py` (the bridge to the live
+  triggers). `MaintenanceCoordinator` and what `coordinator.py` exported are unchanged; a test that
+  patched a name inside `coordinator` (`time`, a constant) patches the part that uses it now. The parts
+  log under the old name. `tests/test_coordinator_split.py` holds the cut.
+- **The JSON import is a sequence of steps.** `ws_import_json` was one function of several hundred
+  lines; it is now a short sequence in `websocket/io.py` (read the file, settings, each object in
+  dependency order, finish, answer), and the steps are functions of their own in the new
+  `websocket/io_import.py` (object fields, parts, each task's fields, schedule and trigger, documents,
+  create or plan). What an import does, warns of and answers is unchanged:
+  `tests/test_import_decomposition.py` holds the answer, the order of the writes and the stored result
+  of one large backup, written against the code before the cut.
+- **What a reminder and a calendar event say is data now.** The texts of the notifications and of the
+  calendar moved out of two Python tables into one JSON file per language under
+  `data/notification_strings/` and `data/calendar_strings/`, read once at start through
+  `helpers/string_tables.StringTable`. A translation of these texts is a change to a JSON file.
+- **Tests that walk at random** (`tests/test_random_walks.py`): seeded sequences of complete, skip,
+  postpone, pause, resume, reset and stock bookings with time passing, checked after every step.
+- **The mutation runner is in CI.** For a pull request the job `mutation` runs the pure-logic modules it
+  changed and reports a score below 80 % without blocking (`scripts/mutation_check.py --changed-against
+  origin/master --min-score 80`). Once a week `.github/workflows/mutation.yaml` runs all nine modules,
+  which also covers what went to master directly. `--jobs N` runs N mutants side by side, each in a copy
+  of its own. What the first full run found untested is in `tests/test_mutation_boundaries.py` and
+  `tests/test_mutation_boundaries_schedule.py`.
+- **The screenshot and check scripts under `e2e/`** that still named parts of the panel from before it
+  was cut up name the new ones; `tests/test_e2e_scripts_follow_the_panel.py` fails for the next such name.
+- **Housekeeping:** ruff targets Python 3.14, the Python the oldest supported Home Assistant needs;
+  `playwright` is a development dependency of the frontend; `AUDIT.md` (a snapshot from July) moved to
+  `docs/archive/`; the scratch files of live checks under `e2e/` are ignored.
+- **`task/complete` and `task/undo` take an optional `batch`** (a mark of up to 64 characters). Rows
+  completed with one mark are kept as a run of their person: up to 500 rows, ten minutes, in memory,
+  and a new mark replaces the run. `task/undo` with the mark takes back the row of the task it names;
+  rows that drew on the same part go back newest first. Without the mark both commands behave as
+  before, one level per person (`helpers/voice_undo.py`, `tests/test_bulk_complete_undo.py`).
+- **A prompt can check its value before it closes:** `prompt({ submit })` of
+  `maintenance-confirm-dialog`. `submit(value)` answers with a text to keep the prompt open with
+  that text under the field, or with `null` to close.
+- **Home Assistant's menu and its width** (`haMenuStyles` in `styles.ts`): the menu caps itself with
+  `max-width: var(--auto-size-available-width) !important`, a variable its popup does not fill for
+  ha-dropdown. A rule on `::part(menu)` loses against that; the variable set on `ha-dropdown` works.
+  A shadow root that draws `renderHaMenu` and does not use `sharedStyles` has to include it.
+- **`helpers/task-revision.ts`** (`taskRevision`): what changes when a task triggers, ends or gets a
+  history entry. The sparkline cache and the Trace tab read it.
+
 ## [2.126.1] - 2026-12-07
 
 A bug-fix release after two reviews of 2.126.0: search in every script, reminders under the rotation by

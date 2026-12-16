@@ -439,10 +439,14 @@ def test_runtime_modules_write_tasks_through_the_chokepoint() -> None:
     ``entry_tasks.write_task`` — no hand-rolled ``new_data[CONF_TASKS] = …``
     for one task."""
     single_task_write = re.compile(r"new_tasks\[task_id\]\s*=\s*new_task\b|tasks_data\[task_id\]\s*=\s*task_dict\b")
-    for rel in ("coordinator.py", "repairs.py", "helpers/battery_fleet_setup.py"):
+    # The coordinator is cut into coordinator*.py parts: every one of them is read.
+    coordinator_parts = sorted(path.name for path in COMPONENT.glob("coordinator*.py"))
+    assert len(coordinator_parts) >= 5, coordinator_parts
+    for rel in (*coordinator_parts, "repairs.py", "helpers/battery_fleet_setup.py"):
         text = (COMPONENT / rel).read_text(encoding="utf-8")
         assert not single_task_write.search(text), f"{rel}: single-task write bypasses entry_tasks.write_task"
-    assert "_async_persist_tasks" not in (COMPONENT / "coordinator.py").read_text(encoding="utf-8")
+    for rel in coordinator_parts:
+        assert "_async_persist_tasks" not in (COMPONENT / rel).read_text(encoding="utf-8"), rel
 
 
 # ─── global options ──────────────────────────────────────────────────────

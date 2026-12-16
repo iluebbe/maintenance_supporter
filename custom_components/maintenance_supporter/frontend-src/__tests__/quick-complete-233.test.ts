@@ -3,8 +3,8 @@
  * kitchen tablet wanted chores closed without the dialog, which asked them
  * nothing; the quick-complete QR code did that, and nothing else.
  *
- * Pins: the task dialog's switch (saved as {} on without a prefill, null
- * off) and its hints; every Complete in the panel, on the card and in the
+ * Pins: the task dialog's switch (in its "Completing it" section; saved as
+ * {} on without a prefill, null off) and its hints; every Complete in the panel, on the card and in the
  * card's quick actions completes a Quick-complete task in one tap
  * (task/quick_complete, source panel) and opens the dialog when the server
  * says the task needs it; Complete with details… and a past completion
@@ -25,7 +25,8 @@ import type { MaintenanceBulkEditDialog } from "../components/bulk-edit-dialog";
 import type { MaintenanceSupporterCard } from "../maintenance-card";
 import { buildCompleteDialogArgs, fillAndOpenCompleteDialog } from "../helpers/complete-dialog-args";
 import { quickCompleteOn, quickCompleteValues } from "../helpers/quick-complete";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { renderRowActions, type TaskTableHost } from "../panel/task-table.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 type Priv = HTMLElement & { updateComplete: Promise<unknown>; [k: string]: any }; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -47,17 +48,20 @@ describe("#233: the switch", () => {
     const el = await fixture<Priv>(html`<maintenance-task-dialog .hass=${hass}></maintenance-task-dialog>`);
     await (el as unknown as MaintenanceTaskDialog).openEdit("e1", { ...base, required_completion_fields: ["photo"] } as never);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
     const box = () => el.shadowRoot!.querySelector<HTMLInputElement>(".quick-complete-switch input")!;
     expect(box().checked).to.equal(false);
-    expect(el.shadowRoot!.querySelector("details.quick-complete-values"), "no prefill while off").to.equal(null);
+    expect(!!el.shadowRoot!.querySelector("details.quick-complete-values"), "no prefill while off").to.equal(false);
     box().click();
     await el.updateComplete;
+    expect(!!el.shadowRoot!.querySelector("details.quick-complete-values"), "the prefill once on").to.equal(true);
     expect(el.shadowRoot!.querySelector(".quick-complete-note")!.textContent).to.contain("Photo");
     await el._save();
     const update = (sent as SentMessage[]).filter((m) => m.type === "maintenance_supporter/task/update").at(-1) as Record<string, unknown>;
     expect(update.quick_complete_defaults).to.deep.equal({});
     await (el as unknown as MaintenanceTaskDialog).openEdit("e1", { ...base, quick_complete_defaults: { cost: 3 } } as never);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
     expect(box().checked).to.equal(true);
     box().click();
     await el.updateComplete;
@@ -107,15 +111,14 @@ describe("#233: one tap in the panel", () => {
 
   it("marks a Quick-complete task with an open circle", async () => {
     const { el } = await panel();
-    el._rowActionStyle = "icons";
+    el.narrow = true;
     const host = document.createElement("div");
-    render(el._renderRowActions("en", () => undefined, undefined, false, true), host);
-    // The glyph is a path inside a plain button (no icon lookup and no
-    // ha-icon-button per row, perf 2026-11-02).
-    const pathOf = (sel: string) => (host.querySelector(`${sel} ha-svg-icon`) as HTMLElement & { path?: string }).path;
-    expect(pathOf(".btn-complete.quick")).to.equal(mdiCheckboxBlankCircleOutline);
-    render(el._renderRowActions("en", () => undefined, undefined, false, false), host);
-    expect(pathOf(".btn-complete")).to.equal(mdiCheck);
+    render(renderRowActions(el as unknown as TaskTableHost, "en", () => undefined, undefined, false, true), host);
+    // The glyph is a path (no icon lookup per row, perf 2026-11-02).
+    const glyph = () => (host.querySelector(".row-actions.compact ha-button[variant=success] ha-svg-icon") as HTMLElement & { path?: string }).path;
+    expect(glyph()).to.equal(mdiCheckboxBlankCircleOutline);
+    render(renderRowActions(el as unknown as TaskTableHost, "en", () => undefined, undefined, false, false), host);
+    expect(glyph()).to.equal(mdiCheck);
   });
 });
 

@@ -1,7 +1,8 @@
-/** A row of tabs: our `.tab-bar` of `.tab`s (classic), or with the beta UI
- *  Home Assistant's ha-tab-group (HA's indicator and keyboard; it fires
- *  `wa-tab-show` with `{ name }` — probed on 2026.7.2 … 2026.11). `trailing`
- *  sits at the row's end in both (the search button).
+/** A row of tabs: Home Assistant's ha-tab-group (HA's indicator and
+ *  keyboard; it fires `wa-tab-show` with `{ name }` — probed on 2026.7.2 …
+ *  2026.11), or, where HA has not registered it (helpers/ha-has), our
+ *  `.tab-bar` of `.tab`s. `trailing` sits at the row's end in both (the
+ *  search button).
  *
  *  Without its scroll arrows: to decide on them the group reads its width
  *  whenever it attaches, which laid out the whole page under construction:
@@ -10,7 +11,7 @@
  *  not fit still scroll sideways. */
 
 import { html, nothing, type TemplateResult } from "lit";
-import { betaWith } from "./beta-ui";
+import { haHas } from "./ha-has";
 
 export interface TabDef<K extends string> {
   key: K;
@@ -21,7 +22,7 @@ export interface TabDef<K extends string> {
 
 export function renderTabBar<K extends string>(tabs: Array<TabDef<K> | false | null | undefined>, active: K, select: (key: K) => void, trailing: unknown = nothing): TemplateResult {
   const list = tabs.filter((tab): tab is TabDef<K> => !!tab);
-  if (betaWith("ha-tab-group")) {
+  if (haHas("ha-tab-group")) {
     return html`
       <div class="tab-bar ha-tabs">
         <ha-tab-group without-scroll-controls .active=${active} @wa-tab-show=${(e: CustomEvent<{ name: string }>) => {

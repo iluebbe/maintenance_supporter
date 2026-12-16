@@ -21,7 +21,12 @@ try {
   await p.addInitScript(() => { try { history.replaceState(null, ""); } catch { /* ignore */ } });
   await p.addInitScript(hassTokensInit, { t: token, ha: HA });
   await p.goto(HA + "/maintenance-supporter", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await p.waitForTimeout(4000);
+  // The panel and its objects, however long a busy machine takes.
+  await p.waitForFunction(() => document
+    .querySelector("home-assistant")?.shadowRoot
+    ?.querySelector("home-assistant-main")?.shadowRoot
+    ?.querySelector("ha-drawer partial-panel-resolver ha-panel-custom maintenance-supporter-panel")?._objects?.length > 0, null, { timeout: 60000 });
+  await p.waitForTimeout(1500);
 
   const rect = await p.evaluate(async () => {
     const panel = document
@@ -29,8 +34,9 @@ try {
       ?.querySelector("home-assistant-main")?.shadowRoot
       ?.querySelector("ha-drawer partial-panel-resolver ha-panel-custom maintenance-supporter-panel");
     if (!panel?.shadowRoot) return { err: "panel not found" };
-    // Dialogs are lazy: _ui() mounts it on first use.
-    const dlg = panel.shadowRoot.querySelector("maintenance-task-dialog") || (await panel._ui("maintenance-task-dialog"));
+    // Dialogs are lazy: _ui() loads it on first use (the element stands in
+    // the page before that, without its methods).
+    const dlg = await panel._ui("maintenance-task-dialog");
     const objsResp = await panel.hass.connection.sendMessagePromise({ type: "maintenance_supporter/objects" });
     const entryId = objsResp.objects[0]?.entry_id;
     if (!entryId) return { err: "no objects" };
@@ -40,22 +46,22 @@ try {
     dlg._nth = "2";
     dlg._nthWeekday = "5"; // Saturday
     dlg._seasonMonths = [1, 7];
-    // The new look (2.116): past the start screen, the schedule rule's fields
-    // (and its preview) open in the sidebar.
-    if (dlg._betaStep !== undefined && window.__msBetaUi) {
-      dlg._betaStep = "form";
-      dlg._ruleSel = "schedule";
+    // Past the start screen, the schedule rule's fields (and its preview)
+    // open in the sidebar.
+    dlg._betaStep = "form";
+    dlg._ruleSel = "schedule";
+    await dlg.updateComplete;
+    let box = null; // after the debounce and the server's answer
+    for (let i = 0; i < 60 && !box?.textContent.trim(); i++) {
+      await new Promise((r) => setTimeout(r, 300));
+      box = dlg.shadowRoot.querySelector(".schedule-preview");
     }
-    await dlg.updateComplete;
-    await new Promise((r) => setTimeout(r, 700)); // debounce + WS roundtrip
-    await dlg.updateComplete;
-    const box = dlg.shadowRoot.querySelector(".schedule-preview");
     if (!box) return { err: "preview box missing" };
     box.scrollIntoView({ block: "center" });
     await new Promise((r) => setTimeout(r, 200));
     // The dialog is an <ha-dialog>; clip to its content area intersected
     // with the viewport (the content can be taller than the screen).
-    const c = (dlg.shadowRoot.querySelector(".beta-content") || dlg.shadowRoot.querySelector(".content")).getBoundingClientRect();
+    const c = dlg.shadowRoot.querySelector(".beta-content").getBoundingClientRect();
     const x = Math.max(0, c.x - 24), y = Math.max(0, c.y - 56);
     const width = Math.min(window.innerWidth - x, c.width + 48);
     const height = Math.min(window.innerHeight - y, c.height + 72);

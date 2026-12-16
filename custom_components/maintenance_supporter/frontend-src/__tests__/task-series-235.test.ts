@@ -6,14 +6,17 @@
  * Save, a refused save stays on its task, Cancel ends the series and a plain
  * openEdit is no series; the panel's Configure hands every created task it
  * finds to the dialog.
+ *
+ * The position stands under the title in Home Assistant's dialog header
+ * (`headerSubtitle`), and Configure is the action of Home Assistant's toast.
  */
 
 import { expect, fixture, html, waitUntil } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { MaintenanceTask } from "../types";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
-import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
+import { type SentMessage, captureToasts, createMockHass } from "./_test-utils.js";
+import { mountPanel, obj, resetTaskSeq, task } from "./_panel-utils.js";
 
 type Dialog = HTMLElement & {
   updateComplete: Promise<unknown>;
@@ -45,7 +48,9 @@ async function mountDialog(refuse: string[] = []): Promise<{ el: Dialog; sent: S
 }
 
 const text = (el: Element | null | undefined) => (el?.textContent || "").replace(/\s+/g, " ").trim();
-const position = (el: Dialog) => text(el.shadowRoot!.querySelector(".series-position"));
+/** "2 of 3" in the dialog's header; undefined when the dialog shows none. */
+const position = (el: Dialog) =>
+  (el.shadowRoot!.querySelector("ha-dialog") as (Element & { headerSubtitle?: string }) | null)?.headerSubtitle;
 const buttons = (el: Dialog) => [...el.shadowRoot!.querySelectorAll<HTMLElement>(".dialog-actions ha-button")];
 const updates = (sent: SentMessage[]) => sent.filter((m) => m.type === "maintenance_supporter/task/update");
 
@@ -76,6 +81,26 @@ describe("#235: the task dialog edits a series", () => {
     expect(el._series).to.deep.equal([]);
   });
 
+  it("the next task starts at the top of the dialog, not where the last one was left", async () => {
+    const { el } = await mountDialog();
+    await el.openEditSeries(ITEMS);
+    await el.updateComplete;
+    // A short dialog whose content scrolls, left scrolled down at Save.
+    const content = el.shadowRoot!.querySelector<HTMLElement>(".content")!;
+    content.style.maxHeight = "60px";
+    content.style.overflowY = "auto";
+    content.scrollTop = 500;
+    expect(content.scrollTop, "the content was scrolled").to.be.greaterThan(20);
+
+    buttons(el)[1].click();
+    await waitUntil(() => position(el) === "2 of 3", "Skip opens the second task");
+    await el.updateComplete;
+    await new Promise((r) => setTimeout(r, 20));
+    const now = el.shadowRoot!.querySelector<HTMLElement>(".content")!;
+    expect(now === content, "the dialog stayed open: the same scroll box").to.equal(true);
+    expect(now.scrollTop).to.equal(0);
+  });
+
   it("stays on a task whose save is refused", async () => {
     const { el, sent } = await mountDialog(["a"]);
     await el.openEditSeries(ITEMS);
@@ -99,7 +124,8 @@ describe("#235: the task dialog edits a series", () => {
 
     await el.openEdit("e1", ITEMS[1].task);
     await el.updateComplete;
-    expect(el.shadowRoot!.querySelector(".series-position")).to.equal(null);
+    expect(!!el.shadowRoot!.querySelector("ha-dialog"), "the dialog is open").to.equal(true);
+    expect(position(el), "no position in the header").to.equal(undefined);
     expect(buttons(el).map(text)).to.deep.equal(["Cancel", "Save"]);
   });
 
@@ -107,7 +133,8 @@ describe("#235: the task dialog edits a series", () => {
     const { el } = await mountDialog();
     await el.openEditSeries(ITEMS.slice(0, 1));
     await el.updateComplete;
-    expect(el.shadowRoot!.querySelector(".series-position")).to.equal(null);
+    expect(!!el.shadowRoot!.querySelector("ha-dialog"), "the dialog is open").to.equal(true);
+    expect(position(el), "no position in the header").to.equal(undefined);
     expect(buttons(el).map(text)).to.deep.equal(["Cancel", "Save"]);
   });
 });
@@ -125,6 +152,7 @@ describe("#235: Configure after adopting problem sensors", () => {
     proto.openEditSeries = async function (items: Array<{ entryId: string; task: { id: string } }>) {
       opened.push(items);
     } as never;
+    const toasts = captureToasts(el);
     try {
       await (el as unknown as { _onProblemSensorsAdopted(e: CustomEvent): Promise<void> })._onProblemSensorsAdopted(
         new CustomEvent("problem-sensors-adopted", {
@@ -140,7 +168,9 @@ describe("#235: Configure after adopting problem sensors", () => {
         }),
       );
       await el.updateComplete;
-      sr(el).querySelector<HTMLElement>(".toast-undo")!.click();
+      expect(toasts.length, "one toast").to.equal(1);
+      expect(toasts[0].action?.text).to.equal("Configure");
+      toasts[0].action!.action();
       // The first open fetches the panel's lazy dialog chunks (over 2 s cold).
       await waitUntil(() => opened.length === 1, "the series opens", { timeout: 10000 });
       expect(opened[0].map((i) => [i.entryId, i.task.id])).to.deep.equal([

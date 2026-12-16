@@ -25,7 +25,7 @@ import {
   partsForCompletion,
   resolvePartLink,
 } from "../helpers/shared-parts.js";
-import { createMockHass } from "./_test-utils.js";
+import { createMockHass, openTaskSection } from "./_test-utils.js";
 
 const VACUUM = "entry_vacuum";
 const SHELF = "entry_shelf";
@@ -205,7 +205,7 @@ describe("complete-dialog with a shared pool", () => {
   });
 });
 
-// ─── the task dialog's picker ───────────────────────────────────────────────
+// ─── the task dialog's picker (in its "Completing it" section) ──────────────
 
 async function mountTaskDialog() {
   const { hass, sent } = createMockHass({
@@ -242,10 +242,11 @@ describe("task-dialog shared-pool picker", () => {
     const { el } = await mountTaskDialog();
     await el.openEdit(VACUUM, { ...BASE_TASK } as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
 
     // Own parts stay the primary list, outside the disclosure.
     const details = el.shadowRoot!.querySelector<HTMLDetailsElement>("details.shared-pools")!;
-    expect(details, "shared-pool section rendered").to.exist;
+    expect(!!details, "shared-pool section rendered").to.equal(true);
     expect(details.querySelector("summary")!.textContent).to.contain("other objects");
     expect(details.querySelector(".shared-pool-owner")!.textContent!.trim()).to.equal("Shelf");
     expect(details.textContent).to.contain("Dust bags");
@@ -257,6 +258,7 @@ describe("task-dialog shared-pool picker", () => {
     const { el, sent } = await mountTaskDialog();
     await el.openEdit(VACUUM, { ...BASE_TASK } as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
 
     const boxes = checkboxes(el);
     // [0] = the object's own brush, [1] = the shelf's shared bag box.
@@ -281,6 +283,7 @@ describe("task-dialog shared-pool picker", () => {
     const { el, sent } = await mountTaskDialog();
     await el.openEdit(VACUUM, { ...BASE_TASK, consumes_parts: [FOREIGN_LINK] } as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
 
     const details = el.shadowRoot!.querySelector<HTMLDetailsElement>("details.shared-pools")!;
     expect(details.open, "an active shared link must not hide behind a collapsed section").to.be.true;
@@ -308,6 +311,7 @@ describe("task-dialog shared-pool picker", () => {
     `);
     await el.openEdit(VACUUM, { ...BASE_TASK } as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
 
     const boxes = checkboxes(el);
     expect(boxes.length, "only the shelf's box is offered").to.equal(1);

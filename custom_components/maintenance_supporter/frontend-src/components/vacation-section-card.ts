@@ -19,6 +19,7 @@ import { registerCustomCard } from "../helpers/register-card";
 import { runWs } from "../helpers/ws-run";
 import { VACATION_BUFFER_DAYS_RANGE } from "../helpers/setting-ranges";
 import { confirmAction } from "../helpers/confirm";
+import { focusInvalidDate } from "../helpers/date-fields";
 import { sectionCardSharedStyles } from "./section-card-shared-styles";
 import { vacationPhase, type VacationPhase } from "../helpers/vacation-phase";
 import "./ms-date-field";
@@ -133,6 +134,12 @@ export class MaintenanceVacationSectionCard extends LitElement {
 
   private async _save(): Promise<void> {
     if (!this._isAdmin) return;
+    // A date typed wrong stays in its field, in red: the trip is not saved
+    // with the date that stood there before.
+    if (focusInvalidDate(this.shadowRoot)) {
+      this._error = t("date_type_invalid", this._lang);
+      return;
+    }
     // Same range + message as the settings view (DRY audit 2026-09-26): an
     // out-of-range buffer is named up front instead of round-tripping into
     // a voluptuous error.
@@ -337,7 +344,7 @@ export class MaintenanceVacationSectionCard extends LitElement {
       padding: 6px 8px; font-size: 13px;
       background: var(--secondary-background-color, #2c2c2c);
       color: var(--primary-text-color);
-      border: 1px solid var(--divider-color); border-radius: var(--ms-radius-6, 6px);
+      border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-md, 8px);
       font-family: inherit;
     }
     .date-field input:disabled { opacity: 0.5; cursor: not-allowed; }

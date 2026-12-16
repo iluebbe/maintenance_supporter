@@ -196,8 +196,8 @@ async function shoot(name, prepare, { verify, clip } = {}) {
   }
 }
 
-/** Opens a task in the editor with one rule row selected (the new look shows
- *  a rule as a sentence; its fields render for the selected row only). */
+/** Opens a task in the editor with one rule row selected (a rule shows as
+ *  a sentence; its fields render for the selected row only). */
 const editorAt = (entryKey, taskKey, row, anchor) => `async ({ d, ids }) => {
   eval(d);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -270,18 +270,16 @@ try {
     await cal.updateComplete;
   }, {
     // The toolbar and the week: the daily task on Anna's four days.
-    clip: "() => { const sr = window.__calendar().shadowRoot; return [sr.querySelector('.cal-filters') || sr.querySelector('.cal-user-filter').parentElement, ...sr.querySelectorAll('.cal-day-row')]; }",
+    clip: "() => { const sr = window.__calendar().shadowRoot; return [sr.querySelector('.cal-filters'), ...sr.querySelectorAll('.cal-day-row')]; }",
     verify: ({ d }) => {
       eval(d);
       const cal = window.__calendar();
       const text = cal?.shadowRoot?.textContent || "";
       const n = text.split("Feed the cat").length - 1;
-      // The filter is a chip that names the choice in the new look (2.125.1),
-      // a dropdown in the classic one.
-      const select = cal?.shadowRoot?.querySelector("select.cal-user-filter");
+      // The filter is a chip that names the choice (2.125.1).
       const chips = [...(cal?.shadowRoot?.querySelectorAll(".cal-filter-chip") || [])].map((c) => c.textContent.replace(/\s+/g, " ").trim());
-      console.log("calendar:", !!cal, "filter", select ? select.selectedOptions?.[0]?.textContent : chips.join(" / "), "days", cal?._windowDays, "| Feed the cat on Anna's days:", n);
-      const mine = select ? select.value === "current_user" : chips.some((c) => /^my tasks$/i.test(c));
+      console.log("calendar:", !!cal, "filter", chips.join(" / "), "days", cal?._windowDays, "| Feed the cat on Anna's days:", n);
+      const mine = chips.some((c) => /^my tasks$/i.test(c));
       // Anna has four days of every week (Monday, Wednesday, Friday and
       // Sunday): all of them show, not only those among the task's next five dates.
       return n === 4 && mine;

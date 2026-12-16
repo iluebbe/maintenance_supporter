@@ -17,9 +17,10 @@ import { runWs } from "../helpers/ws-run";
 import { descendantIds, nests, objectPath } from "../helpers/object-tree";
 import "./ms-textfield";
 import "./ms-date-field";
-import { headerTitle, titleLine } from "../helpers/beta-ui";
+import { focusInvalidDate } from "../helpers/date-fields";
 import { notice } from "../helpers/notice";
 import { mirrorTargets, ownTodoLists } from "../helpers/mirror-lists";
+import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
 
 export class MaintenanceObjectDialog extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
@@ -176,8 +177,8 @@ export class MaintenanceObjectDialog extends LitElement {
     </label>`;
     const blocked = this._replaceDevice === "other" && !this._haDeviceId;
     return html`
-      <ha-dialog open .headerTitle=${headerTitle(t("replace_object", L))} @closed=${this._close}>
-        ${titleLine(t("replace_object", L))}
+      <ha-dialog open .headerTitle=${headerTitleProp(t("replace_object", L))} .accessibleLabel=${accessibleLabelProp(t("replace_object", L))} @closed=${this._close}>
+        ${dialogTitleSlot(t("replace_object", L))}
         <div class="content">
           ${this._error ? notice("error", this._error) : nothing}
           <div class="hint">${t("replace_object_prompt", L)}</div>
@@ -262,6 +263,12 @@ export class MaintenanceObjectDialog extends LitElement {
   private async _save(): Promise<void> {
     if (this._loading) return;  // synchronous re-entry guard (double-click)
     if (!this._name.trim()) return;
+    // A date typed wrong stays in its field, in red: the object is not saved
+    // with the date that stood there before.
+    if (focusInvalidDate(this.shadowRoot)) {
+      this._error = t("date_type_invalid", this._lang);
+      return;
+    }
     this._error = "";
     // One field set for create and update (the two payloads were copies).
     const fields = {
@@ -320,8 +327,8 @@ export class MaintenanceObjectDialog extends LitElement {
     const L = this._lang;
     const title = this._entryId ? t("edit_object", L) : t("new_object", L);
     return html`
-      <ha-dialog open .headerTitle=${headerTitle(title)} @closed=${this._close}>
-        ${titleLine(title)}
+      <ha-dialog open .headerTitle=${headerTitleProp(title)} .accessibleLabel=${accessibleLabelProp(title)} @closed=${this._close}>
+        ${dialogTitleSlot(title)}
         <div class="content">
           ${this._error ? notice("error", this._error) : nothing}
           <ms-textfield
@@ -454,16 +461,13 @@ export class MaintenanceObjectDialog extends LitElement {
     .place-missing {
       color: var(--warning-color, #c77700);
     }
-    .dialog-title {
-      font-size: 18px;
-      font-weight: 500;
-      padding-bottom: 12px;
-    }
     .content {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      min-width: 300px;
+      /* Never wider than a 320 px phone leaves beside the dialog's own
+         24 px on each side: the fixed floor cut the fields off there. */
+      min-width: min(300px, calc(100vw - 48px));
     }
     .dialog-actions {
       display: flex;
@@ -484,7 +488,7 @@ export class MaintenanceObjectDialog extends LitElement {
       padding: 8px 10px; font-size: 14px; font-family: inherit;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color);
-      border: 1px solid var(--divider-color); border-radius: var(--ms-radius-6, 6px);
+      border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-md, 8px);
       resize: vertical;
     }
     .textarea-field textarea:focus {
@@ -498,7 +502,7 @@ export class MaintenanceObjectDialog extends LitElement {
       padding: 8px 10px; font-size: 14px; font-family: inherit;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color);
-      border: 1px solid var(--divider-color); border-radius: var(--ms-radius-6, 6px);
+      border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-md, 8px);
     }
     .error {
       color: var(--error-color, #f44336);

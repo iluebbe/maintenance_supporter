@@ -64,6 +64,18 @@ export const HISTORY_RETENTION_CAP = 500;
  * object's story). Trigger noise (triggered / trigger_replaced) is not. */
 const LIFECYCLE_TYPES = new Set(["completed", "skipped", "reset", "missed"]);
 
+/** Whether a task can have a row in the object's record. A sensor rule
+ *  firing is history too, but not a row: an object whose tasks had only
+ *  fired drew the section's arrow with nothing under it (browser
+ *  walkthrough 2026-12-12). The list payload carries the last entries only
+ *  (`history_count` says how many exist), so a longer history may hold one. */
+export function mayHaveLifecycleHistory(task: { times_performed?: number; history?: ReadonlyArray<{ type: string }> | null; history_count?: number }): boolean {
+  const window = task.history ?? [];
+  return (task.times_performed || 0) > 0
+    || window.some((h) => LIFECYCLE_TYPES.has(h.type))
+    || (task.history_count ?? 0) > window.length;
+}
+
 /** The readings an entry recorded: per-slot snapshot (#161) or the scalar. */
 function entryReadings(h: HistoryEntry, unit: string | null | undefined): Array<{ id: string; name: string; value: number; unit: string }> {
   const slots = (h.reading_values || []) as ReadingValue[];

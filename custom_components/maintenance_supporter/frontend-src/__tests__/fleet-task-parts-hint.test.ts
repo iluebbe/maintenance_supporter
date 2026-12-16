@@ -1,13 +1,14 @@
 /**
  * #181: the battery fleet task has nothing to link — its quantities come from
  * Battery Notes per device. Editing it hides the parts picker and shows the
- * hint instead; an ordinary task keeps the picker.
+ * hint instead; an ordinary task keeps the picker. Both sit in the dialog's
+ * "Completing it" section, which the tests open.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { createMockHass } from "./_test-utils.js";
+import { createMockHass, openTaskSection } from "./_test-utils.js";
 
 const VACUUM = "entry_vacuum";
 const BRUSH = { id: "part_brush", name: "Side brush", unit: "pcs", stock: 2 };
@@ -46,8 +47,9 @@ describe("task-dialog: battery fleet task parts (#181)", () => {
     const el = await mountTaskDialog();
     await el.openEdit(VACUUM, { ...BASE_TASK, battery_fleet_task: true } as any);
     await settle(el);
-    expect(el.shadowRoot!.querySelector(".parts-fleet-hint"), "hint rendered").to.exist;
-    expect(el.shadowRoot!.querySelector(".consumes-row"), "no picker rows").to.equal(null);
+    await openTaskSection(el, "completion");
+    expect(!!el.shadowRoot!.querySelector(".completion-section .parts-fleet-hint"), "hint rendered").to.equal(true);
+    expect(!!el.shadowRoot!.querySelector(".consumes-row"), "no picker rows").to.equal(false);
   });
 
   it("keeps the picker for an ordinary task, also after a fleet task was edited", async () => {
@@ -56,10 +58,13 @@ describe("task-dialog: battery fleet task parts (#181)", () => {
     await settle(el);
     await el.openEdit(VACUUM, { ...BASE_TASK } as any);
     await settle(el);
-    expect(el.shadowRoot!.querySelector(".parts-fleet-hint")).to.equal(null);
-    expect(el.shadowRoot!.querySelector(".consumes-row"), "picker back").to.exist;
+    await openTaskSection(el, "completion");
+    expect(!!el.shadowRoot!.querySelector(".parts-fleet-hint")).to.equal(false);
+    expect(!!el.shadowRoot!.querySelector(".completion-section .consumes-row"), "picker back").to.equal(true);
     await el.openCreate(VACUUM);
     await settle(el);
-    expect(el.shadowRoot!.querySelector(".parts-fleet-hint"), "create never shows the hint").to.equal(null);
+    await openTaskSection(el, "completion");
+    expect(!!el.shadowRoot!.querySelector(".completion-section .consumes-row"), "create shows the picker").to.equal(true);
+    expect(!!el.shadowRoot!.querySelector(".parts-fleet-hint"), "create never shows the hint").to.equal(false);
   });
 });

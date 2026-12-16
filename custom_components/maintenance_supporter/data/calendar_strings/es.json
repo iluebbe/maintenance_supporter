@@ -1,0 +1,19 @@
+{
+  "type": "Tipo",
+  "interval": "Intervalo",
+  "interval_days": "{days} días",
+  "cal_last": "Último",
+  "cal_day": "Día",
+  "last_performed": "Última ejecución",
+  "due": "Vence",
+  "never": "Nunca",
+  "manually_triggered": "Tarea de mantenimiento activada manualmente",
+  "sensor_triggered": "Disparador de sensor activado para {name}",
+  "cleaning": "Limpieza",
+  "inspection": "Inspección",
+  "replacement": "Reemplazo",
+  "calibration": "Calibración",
+  "service": "Servicio",
+  "reading": "Lectura",
+  "custom": "Personalizado"
+}

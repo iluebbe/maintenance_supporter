@@ -586,8 +586,8 @@ async def test_sensor_state_change_flow(hass: HomeAssistant, global_config_entry
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         user_input={
-            CONF_TRIGGER_FROM_STATE: "off",
-            CONF_TRIGGER_TO_STATE: "on",
+            CONF_TRIGGER_FROM_STATE: ["off"],
+            CONF_TRIGGER_TO_STATE: ["on"],
             CONF_TRIGGER_TARGET_CHANGES: 10,
             CONF_TASK_WARNING_DAYS: 7,
         },
@@ -1942,8 +1942,8 @@ async def test_trigger_state_change_with_multi_entity_logic(
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         user_input={
-            CONF_TRIGGER_FROM_STATE: "off",
-            CONF_TRIGGER_TO_STATE: "on",
+            CONF_TRIGGER_FROM_STATE: ["off"],
+            CONF_TRIGGER_TO_STATE: ["on"],
             CONF_TRIGGER_TARGET_CHANGES: 3,
             CONF_TRIGGER_ENTITY_LOGIC: "any",
             CONF_TASK_WARNING_DAYS: 7,
@@ -2225,8 +2225,8 @@ async def test_compound_condition_state_change_flow(
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         user_input={
-            CONF_TRIGGER_FROM_STATE: "off",
-            CONF_TRIGGER_TO_STATE: "on",
+            CONF_TRIGGER_FROM_STATE: ["off"],
+            CONF_TRIGGER_TO_STATE: ["on"],
             CONF_TRIGGER_TARGET_CHANGES: 5,
         },
     )

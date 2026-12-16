@@ -1,21 +1,20 @@
 /**
- * The object page on a wide screen (beta, 2026-11-01). At 2560 and 4K it ran
+ * The object page on a wide screen (2026-11-01). At 2560 and 4K it ran
  * one column across the whole width and every task opened as a page of its
- * own. With the beta on:
+ * own. Now:
  *   - from 1500 px of panel a task docks on the right, the object page stays
  *     (the dashboard's master-detail), the row is marked, and a reload brings
  *     the docked task back
  *   - from 2200 px the page itself is two columns: sub-objects, tasks and
  *     history on the left, the object's data, documents and parts right
- * With the beta off nothing changes: the task opens as its page.
+ * Below 1500 px nothing docks: the task opens as its page.
  */
 
 import { expect } from "@open-wc/testing";
 import { setViewport } from "@web/test-runner-commands";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
-import { setBetaUi } from "../helpers/beta-ui";
 
-// Home Assistant's elements the beta UI builds on, stubbed as beta-ui.test does.
+// Home Assistant's elements the panel builds on, stubbed.
 for (const tag of ["ha-dropdown", "ha-dropdown-item", "wa-divider", "ha-adaptive-dialog", "ha-select", "ha-input", "ha-switch",
   "ha-checkbox", "ha-settings-row", "ha-expansion-panel", "ha-alert", "ha-tab-group", "ha-tab-group-tab"]) {
   if (!customElements.get(tag)) customElements.define(tag, class extends HTMLElement {});
@@ -25,7 +24,6 @@ const PAGE_PATH = window.location.pathname;
 
 type Panel = HTMLElement & {
   updateComplete: Promise<unknown>;
-  requestUpdate: () => void;
   _view: string;
   _selectedEntryId: string | null;
   _selectedTaskId: string | null;
@@ -37,14 +35,12 @@ async function settle(el: Panel) {
   await el.updateComplete;
 }
 
-async function objectPage(width: number, beta: boolean) {
+async function objectPage(width: number) {
   await setViewport({ width, height: 1000 });
   const base = obj("e1", [task({ name: "Clean the air filter" }), task({ name: "Annual service" })], "Heat pump");
   Object.assign(base.object, { manufacturer: "Vaillant", model: "aroTHERM" });
   const { el } = await mountPanel([base]);
   const panel = el as unknown as Panel;
-  // The household's switch, as the panel's settings would bring it.
-  setBetaUi(beta);
   panel._showObject("e1");
   await settle(panel);
   return panel;
@@ -55,20 +51,19 @@ const clickTask = async (panel: Panel, name: string) => {
   await settle(panel);
 };
 
-describe("object page on a wide screen (beta)", () => {
+describe("object page on a wide screen", () => {
   beforeEach(() => {
     resetTaskSeq();
     localStorage.clear();
   });
   afterEach(async () => {
-    setBetaUi(false);
     localStorage.clear();
     history.replaceState(null, "", PAGE_PATH);
     await setViewport({ width: 800, height: 600 });
   });
 
   it("1920: a task docks beside the object page, marked in the list", async () => {
-    const panel = await objectPage(1920, true);
+    const panel = await objectPage(1920);
     expect(sr(panel).querySelector(".object-split .split-pane-empty") !== null, "the pane waits for a task").to.equal(true);
     await clickTask(panel, "Annual service");
     expect(panel._view).to.equal("object");
@@ -81,7 +76,7 @@ describe("object page on a wide screen (beta)", () => {
   });
 
   it("the docked task's row keeps its cells in their tracks", async () => {
-    const panel = await objectPage(1920, true);
+    const panel = await objectPage(1920);
     const row = sr(panel).querySelector(".task-table.object-tasks .task-row")!;
     const name = row.querySelector(".cell.task-name")!.getBoundingClientRect();
     const due = row.querySelector(".due-cell")!.getBoundingClientRect();
@@ -91,7 +86,7 @@ describe("object page on a wide screen (beta)", () => {
   });
 
   it("2560: the page is two columns, the object's data on the right", async () => {
-    const panel = await objectPage(2560, true);
+    const panel = await objectPage(2560);
     const cols = sr(panel).querySelectorAll(".object-columns > .object-col");
     expect(cols.length).to.equal(2);
     expect(cols[0].querySelector(".task-table.object-tasks") !== null, "tasks on the left").to.equal(true);
@@ -104,15 +99,13 @@ describe("object page on a wide screen (beta)", () => {
     history.replaceState({ msp_view: "object", msp_entry: "e1", msp_task: "t2", msp_area: null }, "", PAGE_PATH);
     const { el } = await mountPanel([obj("e1", [task({ name: "Clean the air filter" }), task({ name: "Annual service" })], "Heat pump")]);
     const panel = el as unknown as Panel;
-    setBetaUi(true);
-    panel.requestUpdate();
     await settle(panel);
     expect(panel._view).to.equal("object");
     expect(sr(panel).querySelector(".object-split .split-pane .task-name-breadcrumb")?.textContent).to.contain("Annual service");
   });
 
-  it("without the beta the task opens as its page, as before", async () => {
-    const panel = await objectPage(2560, false);
+  it("below 1500 px the task opens as its page, as before", async () => {
+    const panel = await objectPage(1280);
     expect(sr(panel).querySelector(".object-split, .object-columns") === null).to.equal(true);
     await clickTask(panel, "Annual service");
     expect(panel._view).to.equal("task");

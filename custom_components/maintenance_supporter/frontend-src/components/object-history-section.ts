@@ -268,7 +268,7 @@ export class MaintenanceObjectHistorySection extends LitElement {
         data: { objectRef: objectRef(o), tasks: data.tasks, photos: data.photos, fmtNumber: (n) => formatNumber(n, L) },
       },
     );
-    openHtmlInNewTab(htmlDoc, tab, L);
+    openHtmlInNewTab(htmlDoc, tab, L, this.hass);
   }
 
   /** The print options panel (#170): layout + one switch per block. */
@@ -421,7 +421,7 @@ export class MaintenanceObjectHistorySection extends LitElement {
     .print-btn { margin-left: auto; }
     .print-btn ha-icon { --mdc-icon-size: 16px; margin-right: 4px; }
     .print-options {
-      border: 1px solid var(--divider-color); border-radius: var(--ms-radius-10, 10px); padding: 12px 14px; margin: 0 0 12px;
+      border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-lg, 12px); padding: 12px 14px; margin: 0 0 12px;
       background: var(--card-background-color); display: flex; flex-direction: column; gap: 10px; font-size: 13px;
     }
     .po-title { font-weight: 600; }
@@ -441,7 +441,7 @@ export class MaintenanceObjectHistorySection extends LitElement {
       background: var(--card-background-color, transparent);
       color: var(--primary-text-color);
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px); padding: 0 8px; font: inherit;
+      border-radius: var(--ha-border-radius-md, 8px); padding: 0 8px; font: inherit;
     }
     /* A select is as wide as its longest option: a long task name pushed the
        filter past a phone's edge (2026-10-31, 373 px in a 320 px section). */

@@ -12,8 +12,8 @@ import type {
   MaintenanceGroup,
   MaintenanceObjectResponse,
 } from "../types";
-import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { notice } from "../helpers/notice";
+import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
 
 export class MaintenanceGroupDialog extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
@@ -110,8 +110,8 @@ export class MaintenanceGroupDialog extends LitElement {
 
     // Our own title element: Home Assistant's dialog draws no `heading`.
     return html`
-      <ha-dialog open .headerTitle=${headerTitle(title)} @closed=${this._close}>
-        ${titleLine(title)}
+      <ha-dialog open .headerTitle=${headerTitleProp(title)} .accessibleLabel=${accessibleLabelProp(title)} @closed=${this._close}>
+        ${dialogTitleSlot(title)}
         <div class="content">
           ${this._error ? notice("error", this._error) : nothing}
           <ms-textfield
@@ -173,7 +173,6 @@ export class MaintenanceGroupDialog extends LitElement {
   }
 
   static styles = css`
-    .dialog-title { font-size: 18px; font-weight: 500; padding-bottom: 12px; }
     .content {
       display: flex;
       flex-direction: column;
@@ -210,7 +209,7 @@ export class MaintenanceGroupDialog extends LitElement {
     .objects { display: flex; flex-direction: column; gap: 8px; }
     .object-block {
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       padding: 8px;
     }
     .object-name {

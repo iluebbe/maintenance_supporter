@@ -27,6 +27,7 @@ from ..const import (
 )
 from ..helpers.aggregate import get_object_entries, get_store, is_object_entry, object_name, part_stock_unique_id
 from ..helpers.entry_tasks import write_tasks
+from ..helpers.numbers import not_bool_number, strict_float
 from ..helpers.parts import (
     MAX_PART_COST,
     MAX_PART_STOCK,
@@ -80,25 +81,25 @@ _PART_FIELDS_SCHEMA: VolDictType = {
     vol.Optional("product_url"): vol.Any(str, None),
     vol.Optional("notes"): vol.Any(str, None),
     vol.Optional("unit"): vol.Any(str, None),
-    vol.Optional("cost"): vol.Any(int, float, None),
+    vol.Optional("cost"): vol.Any(not_bool_number, None),
     # Decimal thresholds (#98: "0.5 cans") — the schema said int and refused
     # the 0.5 the panel sends, although normalize_part accepts it.
-    vol.Optional("reorder_threshold"): vol.Any(int, float, None),
-    vol.Optional("restock_quantity"): vol.Any(int, float, None),
-    vol.Optional("package_size"): vol.Any(int, float, None),
+    vol.Optional("reorder_threshold"): vol.Any(not_bool_number, None),
+    vol.Optional("restock_quantity"): vol.Any(not_bool_number, None),
+    vol.Optional("package_size"): vol.Any(not_bool_number, None),
     vol.Optional("auto_buy_task"): bool,
     vol.Optional("doc_id"): vol.Any(ID_FIELD, None),
     # #208: what readies a used one again (charge, sharpen, ...); None = used up.
     vol.Optional("reuse"): vol.Any(vol.In(REUSE_KINDS), None),
     # D#292: days a newly bought one keeps; None = it does not expire.
-    vol.Optional("shelf_life_days"): vol.Any(int, float, None),
+    vol.Optional("shelf_life_days"): vol.Any(not_bool_number, None),
     # #222: when this part counts as spending; None = the household setting.
     vol.Optional("cost_mode"): vol.Any(vol.In(PARTS_COST_MODES), None),
     # Initial / edited stock travels WITH the definition for dialog simplicity,
     # but is stored in the per-entry Store (dynamic), not entry.data — as does
     # the count of used ones waiting (#208).
-    vol.Optional("stock"): vol.Any(int, float, None),
-    vol.Optional("restoring"): vol.Any(vol.All(vol.Any(int, float), vol.Range(min=0, max=MAX_PART_STOCK)), None),
+    vol.Optional("stock"): vol.Any(not_bool_number, None),
+    vol.Optional("restoring"): vol.Any(vol.All(not_bool_number, vol.Range(min=0, max=MAX_PART_STOCK)), None),
 }
 
 
@@ -362,8 +363,8 @@ async def ws_move_part(
         vol.Required("part_id"): ID_FIELD,
         # Either a relative delta (may be negative for corrections) or an
         # absolute count — exactly one.
-        vol.Optional("delta"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=-MAX_PART_STOCK, max=MAX_PART_STOCK)),
-        vol.Optional("absolute"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0, max=MAX_PART_STOCK)),
+        vol.Optional("delta"): vol.All(strict_float, vol.Range(min=-MAX_PART_STOCK, max=MAX_PART_STOCK)),
+        vol.Optional("absolute"): vol.All(strict_float, vol.Range(min=0, max=MAX_PART_STOCK)),
     }
 )
 @require_write
@@ -400,7 +401,7 @@ async def ws_restock_part(
         vol.Required("entry_id"): ID_FIELD,
         vol.Required("part_id"): ID_FIELD,
         # How many were used; one when left out.
-        vol.Optional("quantity"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0, min_included=False, max=MAX_PART_STOCK)),
+        vol.Optional("quantity"): vol.All(strict_float, vol.Range(min=0, min_included=False, max=MAX_PART_STOCK)),
     }
 )
 @require_write
@@ -430,10 +431,10 @@ async def ws_part_use(
         vol.Required("part_id"): ID_FIELD,
         # What was bought: packages when the part has a package size, else
         # units; the part's restock amount when left out.
-        vol.Optional("quantity"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0, min_included=False, max=MAX_PART_STOCK)),
+        vol.Optional("quantity"): vol.All(strict_float, vol.Range(min=0, min_included=False, max=MAX_PART_STOCK)),
         # What was paid, each (per package) or in total; neither books none.
-        vol.Exclusive("unit_price", "price"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0, max=MAX_PART_COST)),
-        vol.Exclusive("cost", "price"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0, max=MAX_COST)),
+        vol.Exclusive("unit_price", "price"): vol.All(strict_float, vol.Range(min=0, max=MAX_PART_COST)),
+        vol.Exclusive("cost", "price"): vol.All(strict_float, vol.Range(min=0, max=MAX_COST)),
         # The day it was bought (a receipt from last week); today when left out.
         vol.Optional("date"): vol.Any(vol.All(str, vol.Length(max=MAX_DATE_LENGTH)), None),
         # D#292: the date on the package; without one the part's shelf life
@@ -498,7 +499,7 @@ async def ws_part_purchase(
         vol.Required("entry_id"): ID_FIELD,
         vol.Required("part_id"): ID_FIELD,
         # How many are ready again; all waiting ones when left out.
-        vol.Optional("quantity"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0, max=MAX_PART_STOCK)),
+        vol.Optional("quantity"): vol.All(strict_float, vol.Range(min=0, max=MAX_PART_STOCK)),
     }
 )
 @require_write
@@ -527,7 +528,7 @@ async def ws_part_ready_again(
         vol.Required("entry_id"): ID_FIELD,
         vol.Required("part_id"): ID_FIELD,
         # How many are gone for good; one when left out.
-        vol.Optional("quantity"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0, max=MAX_PART_STOCK)),
+        vol.Optional("quantity"): vol.All(strict_float, vol.Range(min=0, max=MAX_PART_STOCK)),
     }
 )
 @require_write
@@ -556,7 +557,7 @@ async def ws_part_dispose(
         vol.Required("entry_id"): ID_FIELD,
         vol.Required("part_id"): ID_FIELD,
         # Packages for a part bought in packages; the restock amount when left out.
-        vol.Optional("quantity"): vol.All(vol.Any(int, float), vol.Coerce(float), vol.Range(min=0.01, max=MAX_PART_STOCK)),
+        vol.Optional("quantity"): vol.All(strict_float, vol.Range(min=0.01, max=MAX_PART_STOCK)),
         # The delivery day (YYYY-MM-DD); the reminder waits until then.
         vol.Optional("expected_date"): vol.Any(vol.All(str, vol.Length(max=MAX_DATE_LENGTH)), None),
         vol.Optional("note"): vol.Any(vol.All(str, vol.Length(max=MAX_TEXT_LENGTH)), None),

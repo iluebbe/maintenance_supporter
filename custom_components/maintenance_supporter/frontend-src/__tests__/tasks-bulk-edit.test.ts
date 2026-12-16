@@ -11,16 +11,13 @@
 import { expect, fixture, html, waitUntil } from "@open-wc/testing";
 import "../components/bulk-edit-dialog.js";
 import type { MaintenanceBulkEditDialog } from "../components/bulk-edit-dialog";
-import { createMockHass } from "./_test-utils.js";
+import { captureToasts, createMockHass, dialogTitle } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 type Panel = HTMLElement & {
   updateComplete: Promise<unknown>;
-  _bulkMode: boolean;
-  _bulkSelected: Set<string>;
-  _objBulkMode: boolean;
+  _bulk: { mode: boolean; selected: Set<string>; objMode: boolean };
   _showAllObjects: () => void;
-  _undoAction?: (() => void) | null;
 };
 
 const USERS = [
@@ -47,9 +44,9 @@ describe("bulk edit dialog (D#199)", () => {
     const el = await dialog();
     const pending = el.open("assign", rows([[]]), USERS as never[]);
     await el.updateComplete;
-    // Our own title: Home Assistant's dialog draws no `heading` (the live
-    // docs shot came out without one).
-    expect(q(el, ".dialog-title").textContent!.trim()).to.equal("Assign");
+    // The title stands in Home Assistant's dialog header (`headerTitle`;
+    // the old `heading` drew nothing, the live docs shot came out without one).
+    expect(dialogTitle(el.shadowRoot)).to.equal("Assign");
     const select = q<HTMLSelectElement>(el, "select.person");
     expect([...select.options].map((o) => o.textContent?.trim())).to.deep.equal(["Unassigned", "Alice", "Bob"]);
     select.value = "u_alice";
@@ -93,7 +90,7 @@ describe("bulk edit dialog (D#199)", () => {
     const el = await dialog();
     const pending = el.open("edit", rows([[]]), []);
     await el.updateComplete;
-    expect(q(el, ".dialog-title").textContent!.trim()).to.equal("Edit");
+    expect(dialogTitle(el.shadowRoot)).to.equal("Edit");
     // Several tasks: the reminders row speaks in the plural.
     expect(el.shadowRoot!.textContent).to.include("No notifications for these tasks");
     expect(el.changes()).to.equal(null);
@@ -140,7 +137,8 @@ describe("selection bar: bulk edit, pause and area (D#199)", () => {
       },
     );
     const panel = el as unknown as Panel;
-    sr(panel).querySelector<HTMLElement>(".bulk-toggle")!.click();
+    // Selection mode: the toolbar's chip beside Filters.
+    sr(panel).querySelector<HTMLElement>(".ms-toolbar .ms-chip.icon-only")!.click();
     await panel.updateComplete;
     sr(panel).querySelector<HTMLInputElement>(".bulk-bar .bulk-selectall input")!.click();
     await panel.updateComplete;
@@ -153,6 +151,7 @@ describe("selection bar: bulk edit, pause and area (D#199)", () => {
 
   it("Labels… sends one tasks/update_many for every selected task and the undo sends back what it replaced", async () => {
     const { el, sent } = await selecting();
+    const toasts = captureToasts(el);
     const dlg = sr(el).querySelector("maintenance-bulk-edit-dialog") as unknown as MaintenanceBulkEditDialog;
     let asked: unknown[] = [];
     dlg.open = async (mode, picked) => { asked = [mode, picked.length]; return { labels_add: ["garden"], labels_remove: [] }; };
@@ -165,11 +164,13 @@ describe("selection bar: bulk edit, pause and area (D#199)", () => {
     expect(calls.length, "one call, not one per task").to.equal(1);
     expect((calls[0].items as unknown[]).length).to.equal(3);
     expect(calls[0].changes).to.deep.equal({ labels_add: ["garden"], labels_remove: [] });
-    expect(el._bulkMode, "selection ends").to.equal(false);
+    expect(el._bulk.mode, "selection ends").to.equal(false);
 
-    const undo = sr(el).querySelector<HTMLElement>(".toast-undo, .undo-button, .toast button");
-    expect(undo, "an undo is offered").to.exist;
-    undo!.click();
+    // The toast is Home Assistant's: the panel hands it the Undo to offer.
+    expect(toasts.length, "one toast").to.equal(1);
+    const undo = toasts[0].action;
+    expect(undo?.text, "an undo is offered").to.equal("Undo");
+    undo!.action();
     await settle(el);
     const undoCall = sent.filter((m) => m.type === "maintenance_supporter/tasks/update_many")[1];
     expect(undoCall.changes, "the undo carries per-task values only").to.equal(undefined);

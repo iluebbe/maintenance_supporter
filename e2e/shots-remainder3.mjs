@@ -209,10 +209,15 @@ log("SHOT battery-fleet.png");
 
 // object-report.png — the report opens as a popup page.
 const popupPromise = ctx.waitForEvent("page", { timeout: 30000 });
+// The object's ⋮ › Report, as a person opens it.
 await p.evaluate(({ finder, entryId }) => {
   eval(finder);
-  window.__panel._printObjectReport(entryId);
+  window.__panel._showObject(entryId);
 }, { finder: deepFindPanel, entryId: hvac.entry_id });
+await p.waitForTimeout(2500);
+await p.locator("maintenance-supporter-panel .more-menu-wrapper ha-icon-button").first().click();
+await p.waitForTimeout(1200);
+await p.locator("maintenance-supporter-panel .more-menu-wrapper ha-dropdown-item").filter({ hasText: /^\s*Report\s*$/ }).first().click();
 const report = await popupPromise;
 await report.waitForLoadState("load");
 await report.setViewportSize({ width: 1000, height: 1250 });

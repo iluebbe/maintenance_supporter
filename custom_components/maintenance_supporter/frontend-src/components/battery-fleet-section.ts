@@ -184,10 +184,10 @@ export class MaintenanceBatteryFleetSection extends LitElement {
       if (this._ov === null && !this._loading) this._load();
     }
     // The roster is drawn open: its history loads now. Home Assistant's
-    // ha-expansion-panel (the new look) fires no event for a panel that
-    // starts open, so the sparklines and the "record replacement" chips
-    // stayed away until the list was folded and unfolded by hand. The
-    // classic <details> does fire on mount, and finds the request made
+    // ha-expansion-panel fires no event for a panel that starts open, so
+    // the sparklines and the "record replacement" chips stayed away until
+    // the list was folded and unfolded by hand. The plain <details> (where
+    // HA's panel is missing) does fire on mount, and finds the request made
     // (review 2026-12-06, H14).
     if (!this._historyRequested && this._ov?.all?.length && this._rosterOpen()) void this._fetchHistory();
   }
@@ -531,9 +531,9 @@ export class MaintenanceBatteryFleetSection extends LitElement {
   private _toggleTypeFilter(type: string): void {
     this._typeFilter = this._typeFilter === type ? null : type;
     if (this._typeFilter !== null) {
-      // The filtered roster must be visible: a <details> (classic) or Home
-      // Assistant's ha-expansion-panel (the new look), which this lookup
-      // missed, so a chip filtered a folded list (2026-11-01).
+      // The filtered roster must be visible: Home Assistant's
+      // ha-expansion-panel, which this lookup missed, so a chip filtered a
+      // folded list (2026-11-01), or the plain <details> standing in for it.
       const roster = this.shadowRoot?.querySelector<HTMLElement & { expanded?: boolean }>(".bf-roster");
       if (roster instanceof HTMLDetailsElement) {
         if (!roster.open) roster.open = true; // fires toggle → history loads
@@ -869,7 +869,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
       container: bf-fleet / inline-size;
       background: var(--card-background-color, #fff);
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       padding: 14px 16px;
       margin: 12px 0;
       display: flex;
@@ -895,7 +895,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
     .bf-count {
       font-size: 13px;
       padding: 1px 9px;
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
     }
     .bf-count.bad {
       background: var(--error-color, #f44336);
@@ -1227,7 +1227,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
     .bf-type-chip {
       background: none;
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       padding: 1px 8px;
       margin: 0 4px 2px 0;
       font-size: 13px;
@@ -1352,7 +1352,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
     .bf-cells-actions { display: flex; justify-content: flex-end; gap: 8px; }
     .bf-cells-actions button {
       padding: 6px 12px;
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       border: 1px solid var(--divider-color);
       background: transparent;
       color: var(--primary-text-color);
@@ -1434,7 +1434,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
       font-size: 12px;
       color: var(--secondary-text-color);
       background: var(--secondary-background-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       padding: 1px 4px 1px 10px;
     }
     .bf-track-self {

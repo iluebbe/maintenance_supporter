@@ -3110,8 +3110,8 @@ class TestStateChangeLastStateFallback:
         trigger.hass = hass
         trigger.entity = entity
         trigger.entity_id = "switch.test"
-        trigger._from_state = "off"
-        trigger._to_state = "on"
+        trigger._from_states = frozenset({"off"})
+        trigger._to_states = frozenset({"on"})
         trigger._target_changes = 1
         trigger._change_count = 0
         trigger._triggered = False

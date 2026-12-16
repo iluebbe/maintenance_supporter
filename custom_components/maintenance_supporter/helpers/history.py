@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 from ..const import LIFECYCLE_HISTORY_TYPES, HistoryEntryType
 from .dates import local_date_from_iso, parse_iso_date, stamp_instant
+from .numbers import is_number
 
 if TYPE_CHECKING:
     # For types only: models/ loads MaintenanceTask, which imports this
@@ -59,7 +60,7 @@ def strict_amount(value: Any) -> float | None:
     it out (``budget.is_countable_cost`` was left without a caller; DRY audit
     2026-10-12). :func:`signed_amount` is the lenient twin a task's own
     totals read through."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if not is_number(value) or not math.isfinite(value):
         return None
     return float(value)
 

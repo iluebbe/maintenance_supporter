@@ -7,7 +7,7 @@
 import { expect } from "@open-wc/testing";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
-type Panel = HTMLElement & { updateComplete: Promise<unknown>; _showAllObjects: () => void; _objBulkMode: boolean; _view: string };
+type Panel = HTMLElement & { updateComplete: Promise<unknown>; _showAllObjects: () => void; _bulk: { objMode: boolean }; _view: string };
 
 async function openObjects() {
   const { el, sent } = await mountPanel(
@@ -47,7 +47,7 @@ describe("all-objects bulk select (#188)", () => {
     await settle(el);
     const deleted = sent.filter((m) => m.type === "maintenance_supporter/object/delete").map((m) => m.entry_id);
     expect(deleted).to.deep.equal(["e1", "e3"]);
-    expect(el._objBulkMode, "select mode ends after the action").to.equal(false);
+    expect(el._bulk.objMode, "select mode ends after the action").to.equal(false);
   });
 
   it("a declined confirm deletes nothing", async () => {
@@ -61,7 +61,7 @@ describe("all-objects bulk select (#188)", () => {
     sr(el).querySelector<HTMLElement>(".obj-bulk-delete")!.click();
     await settle(el);
     expect(sent.some((m) => m.type === "maintenance_supporter/object/delete")).to.equal(false);
-    expect(el._objBulkMode, "still selecting").to.equal(true);
+    expect(el._bulk.objMode, "still selecting").to.equal(true);
   });
 
   it("select all + archive sends object/archive for every listed object", async () => {

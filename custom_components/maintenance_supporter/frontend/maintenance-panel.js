@@ -1,138 +1,5 @@
-/*! maintenance_supporter frontend 2.126.1 */
-import{g as Va,j as Wa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-VLIZ3EJ7.js";import{a as Ln,b as Fn,c as Nn,d as qn,h as Kn}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-MVSFWGDP.js";import{a as da}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-DCMJTYO3.js";import{a as gr,b as ya,c as _r,d as fr,e as xa,g as fs,h as wa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-HYSRYEC5.js";import{c as Ti,h as Sa,m as Ta,q as Ci}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BF6QKKD5.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-57NZKK5E.js";import{b as br}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QKL7MLAQ.js";import{a as ye,b as $i,g as ka}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-X3VSCSUF.js";import{a as ur,b as ii,c as si}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BJJAP3DM.js";import{b as $a}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-N5PNOQTW.js";import{d as sa,e as hr,f as ra}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-H5DNCADK.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-ZTTR6RXE.js";import{a as na,b as oa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-VAWRLQZF.js";import{c as aa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-LBYPWAHN.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-HIBB45YI.js";import{a as hs}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RYUTU27E.js";import{a as R}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-3MIDADZR.js";import{A as La,B as Fa,C as Na,D as qa,E as Ba,a as Xt,b as re,c as Vi,d as We,e as Mn,f as M,g as De,h as he,i as ct,j as _a,k as ni,l as _s,m as Ie,n as fa,o as ai,p as oi,q as ba,r as va,s as Oa,t as Ot,u as Aa,v as Pa,w as Ma,x as Da,y as bs,z as Ha}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-Z4CJKRH3.js";import{a as Un,b as Vn,c as as,e as Xn,f as Qn}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-KE3VF4YG.js";import{a as ri}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-VD464HH2.js";import{a as ms}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JTDQBKVO.js";import{a as Dt,b as xe,c as ce,d as Vt,e as we,f as Si,g as Ae,h as Ze,i as de,j as Je}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-6BLRFQUT.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-B6GNFEXA.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-SNDSQJLB.js";import{b as Bn,i as Gn}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-IGYXUC2C.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-O5KESVJD.js";import{a as An,b as es,c as le,d as is,e as ki,f as ss}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-6VLUDI5S.js";import{b as wi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-S63DXP5W.js";import{a as Ct}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-ER66652X.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-ZT2N7IBK.js";import{a as Oe,c as Hn}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-CM7WIAOP.js";import{a as zn}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-C7R57ZWF.js";import{a as xi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-2U77VNHS.js";import{a as Ua}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-VCBVQXJS.js";import{a as sn,b as qt,c as Ue,d as rn}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-GJVHNHNZ.js";import{a as Zn,b as Jn,c as ta,d as ea,e as ia,f as ds,g as dr,h as Ei,i as pr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-DABFYT7Q.js";import{a as vt,c as en,d as mn,e as Ki,f as tr,g as gn,h as er,i as _n,j as fn,k as ir,l as sr,m as rr,n as bn,o as Gi,p as vn,q as ns,r as cr,s as ji,t as Pe,u as Wn,v as Ia,w as za,y as vs}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BTPVI6JL.js";import{a as pa,b as ke,d as ha,f as ua,g as ma,h as mr,i as ga,j as Me,k as gs}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-MAZAYPZJ.js";import{a as nn,b as Ui,c as an,d as Ve}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BMM75VZO.js";import{b as ti,c as os,d as Yn,e as ls,f as cs,g as pe}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-D3EUHYBA.js";import{a as ja,b as Ea,c as Ra,d as Ca}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-YI5I4437.js";import{b as us}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-DHU5SACK.js";import{a as la,b as ca}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-OA7Y6IPO.js";import{a as ei,b as ps}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-WVRPXNRG.js";import{a as L,b as rt,c as Y}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BYHM6ISQ.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-BJCYDW3N.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-B3CPQJWS.js";import{a as Wt}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-OUELVEX2.js";import{n as Ri}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-W6VKJVBF.js";import{a as pn,b as ge,c as _e,d as Js,e as hn,g as ne,h as fe,i as Re,j as fi,k as Wi,l as un}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-PDUUM3RH.js";import{a as pt}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-NWKOPFWJ.js";import{a as U,b as Dn,c as In,d as lr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-J2BMF3ZV.js";import{a as gt,b as or,e as rs,f as Xe,g as Qe,h as Pn}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-FUH6PUX6.js";import{a as dn,b as T,c as v}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-W4MWC5P7.js";import{$ as ar,A as bi,B as ae,C as $n,E as Xi,F as Qi,G as oe,H as yt,J as st,K as nr,M as Mt,N as Zi,O as Ke,P as ve,Q as Ce,S as mt,T as Bt,U as Sn,V as K,X as Qt,Y as Tn,Z as tt,_ as Rt,a as _,aa as vi,b as F,ba as q,ca as lt,e as l,ea as Zt,f as J,fa as Ji,g as mi,h as u,ha as jn,ia as En,j as gi,ja as yi,k as B,l as Zs,la as ts,m as on,ma as Rn,n as ln,na as Cn,p as G,pa as On,q as r,r as _i,s as kt,sa as Ut,t as cn,ta as Ge,u as Yi,v as yn,w as xn,x as wn,xa as Ye,y as be,z as kn}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-5MQNW7MI.js";var Al=["assignee_pool","required_completion_fields","checklist","labels","mirror_todo_entities","next_event_titles","upcoming_dates","upcoming_turns","history","readings"],Pl=["checklist_progress"],Ml=["tasks","parts"],Dl=["manual_docs","battery_fleet_excluded"];function vr(n,o,t=[]){for(let e of o)n[e]===void 0&&(n[e]=[]);for(let e of t)n[e]===void 0&&(n[e]={})}function Il(n){let o=n;vr(o,Ml),o.object&&typeof o.object=="object"&&vr(o.object,Dl);for(let t of o.tasks)vr(t,Al,Pl);return n}function Jt(n){for(let o of n)Il(o);return n}function Oi(n,o){if(o.objects)return o.objects;let t=o.delta||[],e=o.removed||[];if(!t.length&&!e.length)return null;let i=new Map(n.map(s=>[s.entry_id,s]));for(let s of t)i.set(s.entry_id,s);for(let s of e)i.delete(s);return[...i.values()]}function Ka(n,o){return o.objects&&Jt(o.objects),o.delta&&Jt(o.delta),Oi(n,o)}var Ga=(n,o,t)=>{let e=new Map;for(let i=o;i<=t;i++)e.set(n[i],i);return e},Ya=ge(class extends _e{constructor(n){if(super(n),n.type!==pn.CHILD)throw Error("repeat() can only be used in text expressions")}dt(n,o,t){let e;t===void 0?t=o:o!==void 0&&(e=o);let i=[],s=[],a=0;for(let c of n)i[a]=e?e(c,a):a,s[a]=t(c,a),a++;return{values:s,keys:i}}render(n,o,t){return this.dt(n,o,t).values}update(n,[o,t,e]){let i=fi(n),{values:s,keys:a}=this.dt(o,t,e);if(!Array.isArray(i))return this.ut=a,s;let c=this.ut??=[],d=[],h,p,g=0,m=i.length-1,f=0,y=s.length-1;for(;g<=m&&f<=y;)if(i[g]===null)g++;else if(i[m]===null)m--;else if(c[g]===a[f])d[f]=fe(i[g],s[f]),g++,f++;else if(c[m]===a[y])d[y]=fe(i[m],s[y]),m--,y--;else if(c[g]===a[y])d[y]=fe(i[g],s[y]),ne(n,d[y+1],i[g]),g++,y--;else if(c[m]===a[f])d[f]=fe(i[m],s[f]),ne(n,i[g],i[m]),m--,f++;else if(h===void 0&&(h=Ga(a,f,y),p=Ga(c,g,m)),h.has(c[g]))if(h.has(c[m])){let k=p.get(a[f]),x=k!==void 0?i[k]:null;if(x===null){let $=ne(n,i[g]);fe($,s[f]),d[f]=$}else d[f]=fe(x,s[f]),ne(n,i[g],x),i[k]=null;f++}else Wi(i[m]),m--;else Wi(i[g]),g++;for(;f<=y;){let k=ne(n,d[y+1]);fe(k,s[f]),d[f++]=k}for(;g<=m;){let k=i[g++];k!==null&&Wi(k)}return this.ut=a,Re(n,d),mi}});var zl={},Xa=ge(class extends _e{constructor(){super(...arguments),this.ot=zl}render(n,o){return o()}update(n,[o,t]){if(Array.isArray(o)){if(Array.isArray(this.ot)&&this.ot.length===o.length&&o.every((e,i)=>e===this.ot[i]))return mi}else if(this.ot===o)return mi;return this.ot=Array.isArray(o)?Array.from(o):o,this.render(o,t)}});var Qa=n=>hn(n)?n._$litType$.h:n.strings,yr=ge(class extends _e{constructor(n){super(n),this.et=new WeakMap}render(n){return[n]}update(n,[o]){let t=Js(this.it)?Qa(this.it):null,e=Js(o)?Qa(o):null;if(t!==null&&(e===null||t!==e)){let i=fi(n).pop(),s=this.et.get(t);if(s===void 0){let a=document.createDocumentFragment();s=gi(u,a),s.setConnected(!1),this.et.set(t,s)}Re(s,[i]),ne(s,void 0,i)}if(e!==null){if(t===null||t!==e){let i=this.et.get(e);if(i!==void 0){let s=fi(i).pop();un(n),ne(n,void 0,s),Re(n,[s])}}this.it=o}else this.it=void 0;return this.render(o)}});var ze=ge(class extends _e{constructor(){super(...arguments),this.key=u}render(n,o){return this.key=n,o}update(n,[o,t]){return o!==this.key&&(Re(n),this.key=o),t}});function Hl(n,o){let t=n,e=o;if(t===e||t.states===e.states)return!1;for(let i of new Set([...Object.keys(t),...Object.keys(e)]))if(i!=="states"&&t[i]!==e[i])return!1;return!0}var $e=class{constructor(o){this.host=o;this._timer=0;this._lastDraw=0;o.addController(this)}hold(o){if(!this.host.hasUpdated||o.size!==1||!o.has("hass"))return!1;let t=o.get("hass"),e=this.host.hass,i=1e3-(performance.now()-this._lastDraw);return!t||!e||i<=0||!Hl(t,e)?!1:(this._held??=t,this._timer||(this._timer=window.setTimeout(()=>{this._timer=0,this.host.requestUpdate()},i)),!0)}release(o){this._held&&(o.has("hass")||o.set("hass",this._held),this._held=void 0),this._timer&&(clearTimeout(this._timer),this._timer=0)}hostUpdated(){this._lastDraw=performance.now()}};var xr=["today","dashboard","calendar","settings"];var Ll=168*3600*1e3;function Za(){try{let n=rt(L.objectsCache);if(!n)return null;let o=JSON.parse(n);return o.v!==Zs||!Number.isFinite(o.at)||Date.now()-o.at>Ll||!Array.isArray(o.objects)||o.objects.length===0?null:{objects:o.objects,stats:o.stats??null,...typeof o.beta=="boolean"?{beta:o.beta}:{},...o.extras&&typeof o.extras=="object"?{extras:o.extras}:{}}}catch{return null}}function wr(n,o,t=gt(),e){if(!(!Array.isArray(n)||n.length===0))try{let i={v:Zs,at:Date.now(),objects:n,stats:o,beta:t,...e?{extras:e}:{}};Y(L.objectsCache,JSON.stringify(i))}catch{}}var Ja=[2e3,5e3,1e4,3e4];function ys(n,o,t,{onLost:e}={}){let i=!1,s=0,a=0,c=!1,d=null,h=0,p=null,g=()=>{p&&clearTimeout(p),p=null},m=()=>{a+=1,c=!1},f=()=>{if(i||d||c||n.connected===!1)return;g();let x=++a,$=s;c=!0,n.subscribeMessage(o,t,{resubscribe:!1}).then(b=>{if(x!==a){if($===s)try{b()}catch{}return}if(c=!1,i){try{b()}catch{}return}d=b,h=0},()=>{x===a&&(c=!1,!i&&(h+=1,p=setTimeout(f,Ja[Math.min(h,Ja.length)-1])))})},y=()=>{d||m(),f()},k=()=>{s+=1,d=null,m(),g(),e?.()};return n.addEventListener?.("ready",y),n.addEventListener?.("disconnected",k),f(),{retryNow:f,close(){if(i)return;i=!0,g(),n.removeEventListener?.("ready",y),n.removeEventListener?.("disconnected",k);let x=d;d=null;try{x?.()}catch{}}}}var Fl={days:1,weeks:7,months:30.4368,years:365.25};function xs(n,o){return!n||n<=0?0:n*(Fl[o||"days"]??1)}function ws(n){let o=xs(n.interval_days,n.interval_unit);return o>0?o:n.cycle_days!=null&&n.cycle_days>0?n.cycle_days:0}function ks(n,o,t,e){let i=e!=null&&Number.isFinite(e)?e:xs(n,t);if(i<=0||o==null)return{pct:0,overflow:!1};let s=(i-o)/i*100;return{pct:Math.max(0,Math.min(100,s)),overflow:s>100}}function to(n,o,t,e,i,s){let a=[[t.manufacturer,n.manufacturer],[t.model,n.model],[t.serial,n.serial_number],[t.installed,n.installation_date?e(n.installation_date):null],[t.warranty,n.warranty_expiry?e(n.warranty_expiry):null]].filter(([,h])=>!!h),c=o.map(h=>{let p=t.scheduleLabel(h);return`<tr>
-      <td>${R(h.name)}</td>
-      <td>${R(t.typeLabel(h.type))}</td>
-      <td>${R(t.statusLabel(h.status))}</td>
-      <td>${R(p)}</td>
-      <td>${R(h.last_performed?e(h.last_performed):t.none)}</td>
-      <td>${R(h.next_due?e(h.next_due):t.none)}</td>
-      <td class="num">${h.times_performed??0}</td>
-      <td class="num">${R(i(h.total_cost??0))}</td>
-    </tr>`}).join(""),d=o.reduce((h,p)=>h+(p.total_cost??0),0);return`<!DOCTYPE html><html><head><meta charset="utf-8">
-<meta name="color-scheme" content="light">
-<title>${R(t.title)} \u2014 ${R(n.name)}</title>
-<style>
-  /* This is a PRINTABLE sheet, not part of the app's theme: it opens as a
-     blob in whatever viewer the OS supplies. In the Companion app that is a
-     WebView, and a WebView on a dark-themed phone paints a DARK default
-     canvas \u2014 against which the dark body text below disappeared completely,
-     leaving only the pale row borders showing as stripes. Declaring the
-     scheme AND painting the background keeps the sheet identical everywhere,
-     and matches what comes out of a printer. */
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body { font: 13px/1.5 -apple-system, Segoe UI, Roboto, sans-serif; color: #1a1a1a; background: #fff; margin: 32px; }
-  h1 { font-size: 22px; margin: 0 0 2px; }
-  .sub { color: #666; margin: 0 0 20px; }
-  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 24px; margin-bottom: 20px; }
-  .meta div { border-bottom: 1px solid #eee; padding: 4px 0; }
-  .meta .k { color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
-  h2 { font-size: 15px; margin: 24px 0 8px; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
-  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #888; border-bottom: 2px solid #ccc; }
-  td.num, th.num { text-align: right; }
-  tfoot td { font-weight: 600; border-top: 2px solid #ccc; border-bottom: none; }
-  .notes { margin-top: 16px; white-space: pre-wrap; color: #333; }
-  @media print { body { margin: 0; } @page { margin: 16mm; } }
-</style></head><body>
-  <h1>${R(n.name)}</h1>
-  <p class="sub">${R(t.title)} \xB7 ${R(t.generated)}: ${R(e(s))}</p>
-  ${a.length?`<div class="meta">${a.map(([h,p])=>`<div><div class="k">${R(h)}</div>${R(p)}</div>`).join("")}</div>`:""}
-  <h2>${R(t.tasksHeading)} (${o.length})</h2>
-  <table>
-    <thead><tr>
-      <th>${R(t.colTask)}</th><th>${R(t.colType)}</th><th>${R(t.colStatus)}</th>
-      <th>${R(t.colSchedule)}</th><th>${R(t.colLastDone)}</th><th>${R(t.colNextDue)}</th>
-      <th class="num">${R(t.colTimes)}</th><th class="num">${R(t.colCost)}</th>
-    </tr></thead>
-    <tbody>${c||`<tr><td colspan="8">${R(t.none)}</td></tr>`}</tbody>
-    <tfoot><tr><td colspan="7">${R(t.totalCost)}</td><td class="num">${R(i(d))}</td></tr></tfoot>
-  </table>
-  ${n.notes?`<div class="notes"><strong>${R(t.notes)}:</strong>
-${R(n.notes)}</div>`:""}
-</body></html>`}var Nl=60;function kr(n,o=yt()){if(!n)return{kind:"none",days:null,date:null};let t=Zi(o,n);return Number.isFinite(t)?t<0?{kind:"expired",days:t,date:n}:t<=Nl?{kind:"expiring",days:t,date:n}:{kind:"valid",days:t,date:n}:{kind:"none",days:null,date:null}}function ql(n,o){let t=Date.parse(n);return Number.isNaN(t)?n.slice(0,10):o(oe(t,Qi()))}function eo(n,o,t,e,i,s,a,c,d,h=[],p=null){let g=[[t.object,R(o)],[t.type,R(t.typeLabel(n.type))],[t.interval,R(i(n))],[t.nextDue,n.next_due?R(e(n.next_due)):"\u2014"],[t.lastDone,n.last_performed?R(e(n.last_performed)):R(t.never)]];n.priority&&n.priority!=="normal"&&g.push([t.priority,R(t.priorityLabel(n.priority))]);let m=(n.checklist||[]).map(y=>`<li><span class="box"></span>${R(y)}</li>`).join(""),f=(y,k)=>y?`<figure class="qr"><img src="${y}" alt="" /><figcaption>${R(k)}</figcaption></figure>`:"";return`<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="color-scheme" content="light">
-<title>${R(n.name)} \u2014 ${R(t.title)}</title>
-<style>
-  /* A work sheet is meant to be printed or read as a sheet, so it must not
-     inherit the phone's dark theme: the Companion app opens it in a WebView
-     that paints a dark canvas, and this dark text would vanish against it.
-     See the same note in report.ts. */
-  :root { color-scheme: light; }
-  @page { size: A4; margin: 14mm; }
-  * { box-sizing: border-box; }
-  body { font: 13px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; color: #111; background: #fff; margin: 0; }
-  header { display: flex; justify-content: space-between; align-items: flex-start;
-           border-bottom: 3px solid #111; padding-bottom: 8px; margin-bottom: 12px; }
-  h1 { font-size: 22px; margin: 0 0 2px; }
-  h1 .ref { font-size: 12px; font-weight: 500; color: #555; border: 1px solid #ccc; border-radius: 5px; padding: 1px 6px; vertical-align: middle; font-variant-numeric: tabular-nums; }
-  .obj { font-size: 14px; color: #444; }
-  .qr-row { display: flex; gap: 18px; }
-  .qr { margin: 0; text-align: center; }
-  .qr img { width: 88px; height: 88px; display: block; }
-  .qr figcaption { font-size: 9px; color: #555; max-width: 96px; }
-  table.meta { border-collapse: collapse; margin-bottom: 12px; }
-  table.meta td { padding: 2px 14px 2px 0; vertical-align: top; }
-  table.meta td:first-child { color: #555; white-space: nowrap; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;
-       border-bottom: 1px solid #bbb; padding-bottom: 2px; margin: 14px 0 6px; }
-  ul.check { list-style: none; padding: 0; margin: 0; }
-  ul.check li { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; font-size: 14px; }
-  .box { width: 14px; height: 14px; border: 1.6px solid #111; border-radius: 2px;
-         flex: 0 0 auto; margin-top: 2px; }
-  .notes { white-space: pre-wrap; }
-  .excerpt a { color: #0b57d0; word-break: break-all; }
-  .excerpt-pages { display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 4mm; }
-  .excerpt-pages canvas { width: calc(50% - 2mm); height: auto;
-    border: 0.4px solid #ccc; break-inside: avoid; }
-  footer { position: fixed; bottom: 0; left: 0; right: 0; font-size: 9px; color: #888;
-           border-top: 1px solid #ddd; padding-top: 3px; }
-  @media screen { body { max-width: 800px; margin: 24px auto; padding: 0 16px; } }
-</style></head>
-<body>
-  <header>
-    <div>
-      <h1>${R(n.name)}${p?` <span class="ref">#${R(p)}</span>`:""}</h1>
-      <div class="obj">${R(o)}</div>
-    </div>
-    <div class="qr-row">
-      ${f(s,t.scanView)}
-      ${f(a,t.scanComplete)}
-    </div>
-  </header>
-  <table class="meta">
-    ${g.map(([y,k])=>`<tr><td>${R(y)}</td><td>${k}</td></tr>`).join("")}
-  </table>
-  ${m?`<h2>${R(t.checklist)}</h2><ul class="check">${m}</ul>`:""}
-  ${h.length?`<h2>${R(t.parts)}</h2><ul class="check">${h.map(y=>`<li><span class="box"></span>${R(y)}</li>`).join("")}</ul>`:""}
-  ${n.notes?`<h2>${R(t.notes)}</h2><div class="notes">${R(n.notes)}</div>`:""}
-  ${c?`<h2>${R(t.manualExcerpt)}</h2>
-    <div class="excerpt">${R(c.title)} \u2014 ${R(t.pages)} ${c.startPage}\u2013${c.endPage}:
-      <a href="${R(c.url)}" target="_blank" rel="noopener">PDF</a>
-    </div>
-    <div id="excerpt-pages" class="excerpt-pages"></div>
-    ${c.vendorBase?`<script type="module">
-      // Render the excerpt pages inline (downscaled, two per row) so the
-      // whole work sheet prints as ONE document. The link above stays as
-      // the fallback if pdf.js or the fetch fails.
-      try {
-        const pdfjs = await import(${JSON.stringify(c.vendorBase+"/pdf.min.mjs")});
-        pdfjs.GlobalWorkerOptions.workerSrc = ${JSON.stringify(c.vendorBase+"/pdf.worker.min.mjs")};
-        const doc = await pdfjs.getDocument({ url: ${JSON.stringify(c.url)} }).promise;
-        const host = document.getElementById("excerpt-pages");
-        for (let n = 1; n <= doc.numPages; n++) {
-          const page = await doc.getPage(n);
-          const viewport = page.getViewport({ scale: 1.4 }); // crisp at ~50% print width
-          const canvas = document.createElement("canvas");
-          canvas.width = viewport.width; canvas.height = viewport.height;
-          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-          host.appendChild(canvas);
-        }
-      } catch (e) { console.warn("excerpt inline render failed", e); }
-    <\/script>`:""}`:""}
-  <footer>${R(o)} \xB7 ${R(n.name)} \xB7 ${R(t.printedOn)} ${R(ql(d,e))}</footer>
-</body></html>`}var Se=["manual","warranty","invoice","spare_parts","photo","other"],$s={manual:"mdi:book-open-variant",warranty:"mdi:shield-check",invoice:"mdi:receipt-text-outline",spare_parts:"mdi:cog-outline",photo:"mdi:image-outline",other:"mdi:file-document-outline"};function xt(n){return n.title||n.filename||n.url||""}function li(n){return(n.tags||[]).find(o=>Se.includes(o))??"other"}function io(n){return(n.tags||[]).includes("photo")}var so=F`
+/*! maintenance_supporter frontend 2.127.0 */
+import{f as ko,i as $o}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-WN2K36JJ.js";import{a as Wt,b as na,c as sa,d as aa,e as oa,i as So}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-EXDN2D77.js";import{a as Ra}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-PI4VAAGC.js";import{a as kr,b as Ba,c as Pn,d as $r,e as Ua,g as Sr,h as Va}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BSTG6A2C.js";import{a as Tr,j as et,o as Ka,t as Ga,u as Di}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-6AFPVMKT.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-NZNFN7EH.js";import{b as Xa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-4JDPZ6TQ.js";import{a as We,b as Ci,g as Wa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JL4OHO3K.js";import{a as Rn,b as ai,c as oi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-N6GRVENZ.js";import{b as Ya}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-WMRTQAHE.js";import{d as _a,e as gr,f as fa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-LFKMOATH.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-73CIX7SQ.js";import{a as ba,b as ya}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-2T77J4XP.js";import{c as va}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-UPLJ42IH.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-A2GWMXVL.js";import{a as fr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-VMKAPP2K.js";import{A as fo,B as bo,C as vo,D as yo,E as xo,a as Ae,b as Fe,c as Qi,d as Ct,e as Js,f as D,g as It,h as ht,i as me,j as La,k as di,l as wr,m as Ht,n as Fa,o as pi,p as ui,q as Na,r as qa,s as to,t as Pe,u as io,v as ro,w as no,x as so,y as Er,z as _o}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-XYH6SIU5.js";import{a as la,b as ca,c as dr,e as ma,f as ga}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-GUK2AL3H.js";import{a as li}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-GOLGPSAO.js";import{a as xr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JXXCBT6Z.js";import{a as He,b as Dt,c as At,d as Ze,e as wt,f as Ri,g as Pi,h as ei,i as Je,j as ti}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-5CIRXKWV.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-SBDDN4ZO.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-HYCI5CDT.js";import{f as pa,j as ua}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-MCRFIPUJ.js";import{a as vr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-6P44XNK4.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-TXX6JVTX.js";import{a as Re}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-POIOH3NL.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-U2QBHXPZ.js";import{a as dt,c as ra}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-VGQPAWGL.js";import{a as ia}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RAVSK6PI.js";import{a as Qt,c as O,d as Zs,e as ar,f as Qe,g as or,h as Oi,j as lr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-234OG2AK.js";import{b as Ei}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-LF2Q6R7X.js";import{a as wo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-7KGHWKYU.js";import{a as ka,b as Ke,c as si,d as $a}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-GRT3BTXM.js";import{a as Sa,b as Ta,c as ja,d as Ea,e as Oa,f as Ca,g as yr,h as Fn,i as hi,j as Cr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-OOMDIICH.js";import{a as de,c as Es,d as Zt,e as pt,f as da,g as jr,h as Mn,i as ao,j as Dn,k as oo,l as lo,m as An,n as co,o as po,p as In,q as Hn,r as zn,s as uo,t as Ln,u as ho,v as mo,w as go,y as Or}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-UU2VUN6K.js";import{a as Pa,b as kt,d as Ma,f as Da,g as Aa,h as Ia,i as Ha,j as ci,k as za}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-UA4ZI5JU.js";import{a as Os,b as Xi,c as Cs,d as Vt}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-NOTUXKNY.js";import{b as Jt,c as pr,d as ha,e as ur,f as hr,g as ut}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-SUDD6YVI.js";import{a as Qa,b as Za,c as Ja,d as eo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-Q2MDCZUD.js";import{b as br}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-DYNBOCM6.js";import{a as xa,b as wa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-UD5BPON6.js";import{a as Mt,b as mr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BW7UXZAE.js";import{a as z,b as ie,c as X}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-2OB2LCJO.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-DSNYESZ7.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-XIH5O2GB.js";import{a as Ne}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-73Y7VPUG.js";import{n as Mi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-7MNGR353.js";import{a as As,b as ft,c as bt,d as On,e as Is,g as at,h as vt,i as Rt,j as $i,k as Zi,l as Hs}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-KDFT6M7S.js";import{a as he}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-7TMQSFJO.js";import{a as U,b as ea,c as ta,d as cr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BLWOSO6Z.js";import{a as ii,b as ri,c as ni}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-J6YTJX4Q.js";import{a as _r}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-XCVH4I4Y.js";import{a as Ds,b as S,c as v}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-C2HPVKAC.js";import{$ as Ce,A as Si,Aa as Qs,B as Ue,Ba as Xt,C as qs,E as er,F as tr,G as lt,H as _e,J as se,K as Cn,M as Ie,N as ir,O as Kt,P as yt,Q as Pt,S as G,T as ct,W as Y,Y as Gt,Z as Bs,_ as Q,a as _,aa as Yt,b as N,ba as Us,ca as rr,da as Ti,e as l,ea as F,f as te,fa as ce,g as xi,h as u,ha as xt,ia as nr,j as wi,k as B,ka as Vs,l as En,la as Ws,m as Rs,ma as ji,n as Ps,oa as sr,p as K,pa as Ks,q as a,qa as Gs,r as ki,s as xe,sa as Ys,t as Ms,u as Ji,v as zs,va as Ve,w as Ls,wa as Xs,x as Fs,y as ot,z as Ns}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-O5LG5SDO.js";var Ic=["assignee_pool","required_completion_fields","checklist","labels","mirror_todo_entities","next_event_titles","upcoming_dates","upcoming_turns","history","readings"],Hc=["checklist_progress"],zc=["tasks","parts"],Lc=["manual_docs","battery_fleet_excluded"];function Nn(i,n,e=[]){for(let t of n)i[t]===void 0&&(i[t]=[]);for(let t of e)i[t]===void 0&&(i[t]={})}function Fc(i){let n=i;Nn(n,zc),n.object&&typeof n.object=="object"&&Nn(n.object,Lc);for(let e of n.tasks)Nn(e,Ic,Hc);return i}function tt(i){for(let n of i)Fc(n);return i}function Ai(i,n){if(n.objects)return n.objects;let e=n.delta||[],t=n.removed||[];if(!e.length&&!t.length)return null;let r=new Map(i.map(s=>[s.entry_id,s]));for(let s of e)r.set(s.entry_id,s);for(let s of t)r.delete(s);return[...r.values()]}function To(i,n){return n.objects&&tt(n.objects),n.delta&&tt(n.delta),Ai(i,n)}var jo=i=>Is(i)?i._$litType$.h:i.strings,Rr=ft(class extends bt{constructor(i){super(i),this.et=new WeakMap}render(i){return[i]}update(i,[n]){let e=On(this.it)?jo(this.it):null,t=On(n)?jo(n):null;if(e!==null&&(t===null||e!==t)){let r=$i(i).pop(),s=this.et.get(e);if(s===void 0){let o=document.createDocumentFragment();s=wi(u,o),s.setConnected(!1),this.et.set(e,s)}Rt(s,[r]),at(s,void 0,r)}if(t!==null){if(e===null||e!==t){let r=this.et.get(t);if(r!==void 0){let s=$i(r).pop();Hs(i),at(i,void 0,s),Rt(i,[s])}}this.it=n}else this.it=void 0;return this.render(n)}});var Nc=168*3600*1e3;function Eo(){try{let i=ie(z.objectsCache);if(!i)return null;let n=JSON.parse(i);return n.v!==En||!Number.isFinite(n.at)||Date.now()-n.at>Nc||!Array.isArray(n.objects)||n.objects.length===0?null:{objects:n.objects,stats:n.stats??null,...n.extras&&typeof n.extras=="object"?{extras:n.extras}:{}}}catch{return null}}function qn(i,n,e){if(!(!Array.isArray(i)||i.length===0))try{let t={v:En,at:Date.now(),objects:i,stats:n,...e?{extras:e}:{}};X(z.objectsCache,JSON.stringify(t))}catch{}}var Oo=[2e3,5e3,1e4,3e4];function Pr(i,n,e,{onLost:t}={}){let r=!1,s=0,o=0,c=!1,d=null,p=0,h=null,m=()=>{h&&clearTimeout(h),h=null},g=()=>{o+=1,c=!1},f=()=>{if(r||d||c||i.connected===!1)return;m();let j=++o,k=s;c=!0,i.subscribeMessage(n,e,{resubscribe:!1}).then(b=>{if(j!==o){if(k===s)try{b()}catch{}return}if(c=!1,r){try{b()}catch{}return}d=b,p=0},()=>{j===o&&(c=!1,!r&&(p+=1,h=setTimeout(f,Oo[Math.min(p,Oo.length)-1])))})},y=()=>{d||g(),f()},w=()=>{s+=1,d=null,g(),m(),t?.()};return i.addEventListener?.("ready",y),i.addEventListener?.("disconnected",w),f(),{retryNow:f,close(){if(r)return;r=!0,m(),i.removeEventListener?.("ready",y),i.removeEventListener?.("disconnected",w);let j=d;d=null;try{j?.()}catch{}}}}var Co=N`
   /* #170: reference chips in front of list names. */
   .task-name .ref-chip, .today-task .ref-chip, .object-card-name .ref-chip, .objects-table-name .ref-chip { margin-right: 6px; }
 
@@ -210,31 +77,6 @@ ${R(n.notes)}</div>`:""}
     gap: 8px;
   }
 
-  /* Narrow-viewport disclosure (UX 2026-07): the collapsed class is only
-     ever set when the host is narrow — desktop always renders inline. */
-  .filter-bar.collapsed {
-    display: none;
-  }
-
-  .mobile-controls {
-    display: flex;
-    gap: 8px;
-    padding: 8px 0 0;
-  }
-
-  .mobile-controls .mobile-toggle,
-  .mobile-controls .new-menu-wrapper {
-    flex: 1;
-  }
-
-  .mobile-controls .new-menu-wrapper .new-menu-button {
-    width: 100%;
-  }
-
-  .mobile-controls .mobile-toggle.active {
-    --ha-button-background: var(--primary-color);
-  }
-
   /* #125: the one "New" menu that replaced the six-button actions bar. */
   .new-menu-wrapper {
     position: relative;
@@ -296,20 +138,7 @@ ${R(n.notes)}</div>`:""}
     padding-left: 2px;
   }
 
-  /* Saved-views "save" icon-button sits in the select row: size it to the
-     select (36px) so its icon centres on the select, not 6px above it.
-     HA ≥2025.11 sizes ha-icon-button via --ha-icon-button-size (the old
-     --mdc-icon-button-size is a no-op there); older cores the other way
-     round, so declare both. */
-  .views-save-btn {
-    --ha-icon-button-size: 36px;
-    --mdc-icon-button-size: 36px;
-    --mdc-icon-size: 20px;
-    color: var(--secondary-text-color);
-    margin: 0 -2px 0 -4px;
-  }
-
-  /* ── Beta overview as Home Assistant's list pages (Settings › Entities,
+  /* ── The overview as Home Assistant's list pages (Settings › Entities,
      2026.11, measured): a 56-px toolbar of 32-px chips with a 10-px radius,
      12-px labels and 16-px gaps; the filter pane beside the list, 250 px,
      its head as tall as the toolbar; the table's header row; the create
@@ -519,13 +348,30 @@ ${R(n.notes)}</div>`:""}
     z-index: 5;
   }
   .ms-fab { box-shadow: var(--ha-box-shadow-l, 0 4px 12px rgba(0, 0, 0, 0.24)); border-radius: 16px; }
+  /* Where Home Assistant's dropdown is missing the create menu is our own
+     popup. From the button in the window's corner it opens upwards and
+     ends at the button's right edge: below the button is outside the
+     window (and on a phone the popup's left edge went with the button's). */
+  .ms-fab-wrapper .popup-menu,
+  :host([narrow]) .ms-fab-wrapper .popup-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
   :host([narrow]) .ms-toolbar { flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+  /* A tight panel that is not narrow (an 880 px window beside the sidebar):
+     in German the sort dropdown stood past the edge. What does not fit goes
+     to a second line; where everything fits nothing changes. */
+  :host([tight]:not([narrow])) .ms-toolbar { flex-wrap: wrap; row-gap: 8px; padding: 8px 0; }
   :host([narrow]) .ms-search { order: 5; flex-basis: 100%; }
   :host([narrow]) .ms-list-layout.with-pane { grid-template-columns: minmax(0, 1fr); }
   :host([narrow]) .ms-filter-pane { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--divider-color); }
   :host([narrow]) .ms-list-layout.with-pane .ms-list-main { padding-left: 0; }
 
-  /* Beta: Home Assistant's select, its label inside — as wide as the native
+  /* Home Assistant's select, its label inside — as wide as the native
      one reads (the floor below), wrapping like it. */
   .filter-bar ms-ha-select { display: block; min-width: 160px; }
   :host([narrow]) .filter-bar ms-ha-select { min-width: 0; width: 100%; }
@@ -586,13 +432,6 @@ ${R(n.notes)}</div>`:""}
        line. The label is the taller item, so this does not move it inside
        the pill. */
     :host(:not([narrow]):not([tight])) .task-row .status-label { align-self: baseline; }
-    /* Icon-only actions have no text, so they would hang off their bottom
-       edge. A zero-width character in their vertical middle gives the pair
-       a baseline, and the buttons centre on the text line. */
-    :host(:not([narrow]):not([tight])) .row-actions:not(.as-buttons)::before {
-      content: "\\200b";
-      margin-inline-end: -2px;
-    }
   }
 
   /* Virtualized task table (large installs): only the scroll window of rows
@@ -755,14 +594,14 @@ ${R(n.notes)}</div>`:""}
     .split-list .task-table.bulk { grid-template-columns: auto auto var(--ms-object-track, fit-content(360px)) fit-content(720px) 150px auto minmax(0, 1fr); }
   }
 
-  /* The object page as master-detail (beta, from 1500 px): its task list has
+  /* The object page as master-detail (from 1500 px): its task list has
      no object column, so inside the split it is badges, name, due date and
      buttons (the shared split template would shift every cell one track). */
   .split-list .task-table.object-tasks { grid-template-columns: auto minmax(120px, 1fr) 150px auto; }
   @media (min-width: 2400px) {
     .split-list .task-table.object-tasks { grid-template-columns: auto fit-content(720px) 150px auto minmax(0, 1fr); }
   }
-  /* From 2200 px of panel (beta): the work on the left (sub-objects, tasks,
+  /* From 2200 px of panel: the work on the left (sub-objects, tasks,
      history), what the object is and has on the right (its data, documents,
      parts), side by side instead of one long column. */
   .object-columns {
@@ -776,14 +615,9 @@ ${R(n.notes)}</div>`:""}
     padding: 12px 16px;
     margin-bottom: 16px;
     border: 1px solid var(--divider-color);
-    border-radius: var(--ms-radius-10, 12px);
+    border-radius: var(--ha-border-radius-lg, 12px);
   }
   .object-meta .meta:first-child { margin-top: 0; }
-  /* Grouped list: the section cards carry a 12px vertical margin that does
-     not collapse inside the grid, so the first card sat 12px below the
-     pane's top edge and the two cards read as misaligned. Level them. */
-  .split-list .task-table.grouped > .group-section:first-child,
-  .split-list .task-table.grouped > .virt-sizer:first-child + .group-section { margin-top: 0; }
   /* The pane never scrolls on its own: it is as tall as the detail and
      docks scroll-aware (helpers/sticky-pane sets top/margin-top inline) —
      top edge while scrolling up, bottom edge while scrolling down, so a
@@ -829,7 +663,7 @@ ${R(n.notes)}</div>`:""}
   /* Collapsible analysis sections on the task-detail overview tab. The header
      owns the title, so the wrapped card's own title row is hidden to avoid
      showing it twice. */
-  .collapsible { margin: 8px 0; border: 1px solid var(--divider-color); border-radius: var(--ms-radius-10, 10px); overflow: hidden; }
+  .collapsible { margin: 8px 0; border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-lg, 12px); overflow: hidden; }
   .collapsible-head {
     display: flex; align-items: center; gap: 8px; width: 100%;
     font: inherit; font-weight: 600; font-size: 14px; text-align: left;
@@ -888,7 +722,6 @@ ${R(n.notes)}</div>`:""}
   /* The row actions are the shared _renderRowActions markup (Complete only,
      no Skip on Today); .row-actions carries the icon/button sizing. */
   .today-row .row-actions { flex: none; }
-  .today-row .btn-complete { color: var(--success-color, #4caf50); }
   :host([narrow]) .today-row .row-actions.as-buttons ha-button,
   :host([tight]) .today-row .row-actions.as-buttons ha-button { min-width: 0; --ha-button-height: 36px; }
   .today-empty {
@@ -928,7 +761,7 @@ ${R(n.notes)}</div>`:""}
   .palette-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .palette-label { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .palette-sub { margin-left: auto; color: var(--secondary-text-color); font-size: 12.5px; flex: none; padding-left: 10px; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .palette-page { flex: none; font-size: 11.5px; padding: 1px 7px; border-radius: var(--ms-radius-10, 10px); background: color-mix(in srgb, var(--primary-color) 14%, transparent); color: var(--primary-color); }
+  .palette-page { flex: none; font-size: 11.5px; padding: 1px 7px; border-radius: var(--ha-border-radius-lg, 12px); background: color-mix(in srgb, var(--primary-color) 14%, transparent); color: var(--primary-color); }
   .palette-snippet { font-size: 12.5px; color: var(--secondary-text-color); margin-top: 2px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .palette-group { padding: 10px 16px 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--secondary-text-color); }
   .palette-group + .palette-item { border-top: none; }
@@ -957,19 +790,21 @@ ${R(n.notes)}</div>`:""}
   .template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
   .template-card {
     display: flex; flex-direction: column; gap: 4px; text-align: left; cursor: pointer;
-    padding: 12px 14px; border: 1px solid var(--divider-color); border-radius: var(--ms-radius-10, 10px);
+    padding: 12px 14px; border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-lg, 12px);
     background: var(--card-background-color); font: inherit; color: var(--primary-text-color);
   }
   .template-card:hover { border-color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 6%, transparent); }
   .template-card[disabled] { opacity: .5; pointer-events: none; }
-  .template-card-name { font-weight: 600; font-size: 14px; }
+  /* A long word ("Geschirrspülmaschine") breaks instead of standing past
+     its card. */
+  .template-card-name { font-weight: 600; font-size: 14px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
   .template-card-count { font-size: 12px; color: var(--secondary-text-color); }
   /* v2.93: recommendations from the home profile. */
   .template-cat.recommended .template-cat-head { color: var(--primary-color); }
   .template-cat-hint { font-size: 12px; color: var(--secondary-text-color); margin: -4px 0 8px; }
   .template-card-reasons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
   .template-card-reason {
-    font-size: 11px; padding: 1px 6px; border-radius: var(--ms-radius-10, 10px);
+    font-size: 11px; padding: 1px 6px; border-radius: var(--ha-border-radius-lg, 12px);
     background: color-mix(in srgb, var(--primary-color) 12%, transparent); color: var(--primary-text-color);
   }
   .template-card.not-typical { opacity: .6; }
@@ -1060,7 +895,7 @@ ${R(n.notes)}</div>`:""}
     gap: 4px;
     white-space: nowrap;
     padding: 2px 8px;
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     background: var(--secondary-background-color, rgba(127, 127, 127, 0.1));
     line-height: 1.4;
     /* A single chip wider than the squeezed track truncates instead of
@@ -1100,16 +935,8 @@ ${R(n.notes)}</div>`:""}
     --ha-icon-button-size: 32px;
     --mdc-icon-size: 20px;
   }
-  .row-actions ha-icon-button,
-  .row-actions .row-icon-btn {
-    --ha-icon-button-size: 44px;
-    --mdc-icon-button-size: 44px;
-    --mdc-icon-size: 26px;
-  }
-
-  /* DESIGN PROTOTYPE (#145 wish 1): labelled, colour-coded action buttons
-     instead of bare icons. Complete = filled success pill, Skip = outlined
-     warning (orange) pill; both keep the icon as a leading glyph. */
+  /* #145: Complete = filled success pill, Skip = outlined warning (orange)
+     pill; both keep the icon as a leading glyph. */
   .row-actions.as-buttons { gap: 4px; }
   .row-actions.as-buttons ha-button {
     --ha-button-font-size: 13px;
@@ -1338,7 +1165,7 @@ ${R(n.notes)}</div>`:""}
   .warranty-chip {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 12px;
     font-weight: 500;
     white-space: nowrap;
@@ -1419,7 +1246,7 @@ ${R(n.notes)}</div>`:""}
     margin: 1px 4px 1px 0;
     padding: 1px 8px;
     border: 1px solid var(--divider-color);
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 12px;
     color: var(--secondary-text-color);
   }
@@ -1548,7 +1375,7 @@ ${R(n.notes)}</div>`:""}
   }
   .doc-badge {
     display: inline-flex; align-items: center; gap: 2px; vertical-align: middle;
-    margin-left: 8px; padding: 1px 7px 1px 5px; border-radius: var(--ms-radius-10, 10px);
+    margin-left: 8px; padding: 1px 7px 1px 5px; border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 12px; font-weight: 600;
     background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
     color: var(--secondary-text-color, #888);
@@ -1565,6 +1392,13 @@ ${R(n.notes)}</div>`:""}
     color: var(--info-color, #2196f3); font-weight: 500;
   }
   .paused-meta ha-icon { --mdc-icon-size: 16px; }
+  /* An archived object's page said nowhere that it is archived, and went on
+     offering "+ Task", which the server refuses there. */
+  .archived-meta {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--secondary-text-color); font-weight: 500;
+  }
+  .archived-meta ha-icon { --mdc-icon-size: 16px; }
   /* 2026-10 places: the object's place on its detail page. */
   .place-meta {
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
@@ -1595,7 +1429,7 @@ ${R(n.notes)}</div>`:""}
   .area-sort ha-icon { --mdc-icon-size: 14px; }
   .area-row-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color); margin-right: 8px; vertical-align: middle; }
   .area-count {
-    display: inline-block; min-width: 20px; padding: 0 7px; border-radius: var(--ms-radius-10, 10px);
+    display: inline-block; min-width: 20px; padding: 0 7px; border-radius: var(--ha-border-radius-lg, 12px);
     text-align: center; font-size: 12px; font-weight: 600;
     background: var(--secondary-background-color); color: var(--secondary-text-color);
   }
@@ -1746,7 +1580,7 @@ ${R(n.notes)}</div>`:""}
     margin-left: 8px;
     background: var(--secondary-background-color, #e8e8e8);
     color: var(--secondary-text-color);
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 11px;
     font-weight: 500;
   }
@@ -1864,7 +1698,7 @@ ${R(n.notes)}</div>`:""}
     border-bottom: 2px solid var(--divider-color);
     margin-bottom: 16px;
   }
-  /* Beta UI: HA's ha-tab-group draws its own track and indicator. */
+  /* HA's ha-tab-group draws its own track and indicator. */
   .tab-bar.ha-tabs {
     align-items: center;
     border-bottom: 0;
@@ -1910,10 +1744,13 @@ ${R(n.notes)}</div>`:""}
   /* As many cards in a row as fit, the rest in the next: seven in one row on
      a full page, two rows in a docked task beside the list (seven fixed
      columns ran 5 px past a 635 px pane at 1920 with the filter pane open,
-     clip check 2026-11-01). */
+     clip check 2026-11-01). A tile is at least as wide as its longest
+     one-word value needs: at 112 px the German "Sensorbasiert" (100 px of
+     text in 96 px of tile) lost its last letter to a second line (browser
+     walkthrough 2026-12-12). */
   .kpi-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
     /* The tiles of one line share three rows (label, value, note), so a
        label that wraps ("ZULETZT DURCHGEFÜHRT") takes its second line in
        every tile and the values stay on one line: its own value sat 13 px
@@ -2556,6 +2393,11 @@ ${R(n.notes)}</div>`:""}
     grid-column: 4;
     grid-row: 2;
   }
+  /* The word that stands in for the buttons (D#250) may take two lines on
+     a phone. On one line "Erledigt sich selbst" was wider than both buttons,
+     and the shared track pushed every row of a 320 px list past the edge
+     (size sweep 2026-12-10). Where there is room it stays on one line. */
+  :host([narrow]) .row-actions .self-completing { white-space: normal; text-align: right; line-height: 1.25; padding: 0 2px; }
   /* Prototype: on phones the two labelled pills stack, so the row keeps its
      deterministic column X-positions and neither label gets truncated. */
   /* Labelled buttons stack when the row cannot hold them side by side:
@@ -2571,7 +2413,7 @@ ${R(n.notes)}</div>`:""}
   :host([tight]) .row-actions.as-buttons ha-button { --ha-button-font-size: 12px; }
   /* buttons_compact: the labelled buttons collapse to two icon-only
      ha-buttons side by side (solid green Complete, outlined orange Skip) —
-     the colour carries the meaning, the row keeps the icon-era height.
+     the colour carries the meaning, the row keeps its height.
      --wa-form-control-padding-inline is the wa-button inset HA's ha-button
      forwards (16 px default -> a 58 px pill around a 20 px glyph). */
   :host([narrow]) .row-actions.as-buttons.compact,
@@ -2648,6 +2490,14 @@ ${R(n.notes)}</div>`:""}
       column-gap: 6px;
     }
     :host([narrow]) .task-row { padding: 12px 8px; }
+  }
+  /* The narrowest phones (320 px): an object's own task list stands 24 px
+     in from the page's edge, and the 64 px floor of the chips' track pushed
+     Skip past it. The chips wrap, so their track may get narrower. */
+  @media (max-width: 343px) {
+    :host([narrow]) .task-table {
+      grid-template-columns: auto minmax(40px, 1fr) 84px auto;
+    }
   }
 
   :host([narrow]) .detail-header {
@@ -2819,51 +2669,11 @@ ${R(n.notes)}</div>`:""}
 
   /* ha-button handles variant="danger" natively */
 
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--error-color, #f44336);
-    color: #fff;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-size: 14px;
-    z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0,0,0,.3);
-    animation: toast-in .3s ease;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  /* 2.95: confirmations are neutral like HA's own toasts; red is for errors. */
-  .toast.info { background: var(--ms-toast-info-bg, #323232); }
-  .toast-undo {
-    font: inherit; font-weight: 600; color: #fff; cursor: pointer;
-    background: transparent; border: 1px solid rgba(255,255,255,.6);
-    border-radius: var(--ms-radius-6, 6px); padding: 4px 12px; text-transform: uppercase; font-size: 12.5px;
-  }
-  .toast-undo:hover { background: rgba(255,255,255,.15); }
-  @keyframes toast-in {
-    from { opacity: 0; transform: translateX(-50%) translateY(16px); }
-    to { opacity: 1; transform: translateX(-50%) translateY(0); }
-  }
   @keyframes backdrop-in {
     from { opacity: 0; }
     to { opacity: 1; }
   }
-`;function Lt(){return rs("ha-dropdown")}var ro=n=>n.filter(o=>!!o);function He(n,o,t=""){return l`
-    <div class="popup-menu${t?" "+t:""}" role="menu" @keydown=${sn} @click=${e=>e.stopPropagation()}>
-      ${ro(n).map(e=>e==="divider"?l`<div class="popup-menu-divider"></div>`:l`<div role="menuitem" tabindex="0" class="popup-menu-item${e.cls?" "+e.cls:""}${e.danger?" danger":""}${e.selected?" selected":""}"
-            @click=${()=>{o(),e.action()}}>${e.icon?l`<ha-icon icon=${e.icon}></ha-icon> `:u}${e.label}</div>`)}
-    </div>`}function It(n,o,t={}){let e=ro(o);return l`
-    <ha-dropdown class=${t.cls??""} placement=${t.placement??"bottom-end"}
-      @wa-select=${i=>{let s=i.detail?.item,a=e[Number(s?.value??s?.getAttribute("value"))];a&&a!=="divider"&&a.action()}}>
-      ${n}
-      ${e.map((i,s)=>i==="divider"?l`<wa-divider></wa-divider>`:l`<ha-dropdown-item value=${String(s)} class=${`${i.cls??""}${i.selected?" selected":""}`} variant=${i.danger?"danger":"default"}>
-            ${i.icon?l`<ha-icon slot="icon" icon=${i.icon}></ha-icon>`:u}${i.label}
-          </ha-dropdown-item>`)}
-    </ha-dropdown>`}var no=300*1e3,Bl=30,Ss=14;function $r(n,o,t,e){return`${n}:${o}:${t}:${e?"counter":"level"}`}var Ts=class{constructor(o){this._cache=new Map;this._pending=new Map;this.historyFallbackIds=new Set;this._hass=o}updateHass(o){this._hass=o}async getDetailStats(o,t,e=Bl){return this._getStats(o,e<=35?"hour":"day",e,t)}async getMiniStats(o,t){return this._getStats(o,"day",Ss,t)}async getBatchMiniStats(o){let t=new Map,e=[];for(let d of o){let h=$r(d.entityId,"day",Ss,d.isCounter),p=this._cache.get(h);p&&Date.now()-p.fetchedAt<no?t.set(Je(d.entityId,d.isCounter),p.points):e.push(d)}if(e.length===0)return t;let i=e.filter(d=>d.isCounter).map(d=>d.entityId),s=e.filter(d=>!d.isCounter).map(d=>d.entityId),a=new Date(Date.now()-Ss*24*60*60*1e3).toISOString(),c=[];return i.length>0&&c.push(this._fetchBatch(i,"day",a,["state","sum","change"],!0,t)),s.length>0&&c.push(this._fetchBatch(s,"day",a,["mean","min","max"],!1,t)),await Promise.all(c),t}clearCache(){this._cache.clear(),this._pending.clear()}async _getStats(o,t,e,i){let s=$r(o,t,e,i),a=this._cache.get(s);if(a&&Date.now()-a.fetchedAt<no)return a.points;if(this._pending.has(s))return this._pending.get(s);let c=this._fetchAndNormalize(o,t,e,i,s);this._pending.set(s,c);try{return await c}finally{this._pending.delete(s)}}async _fetchAndNormalize(o,t,e,i,s){let a=new Date(Date.now()-e*24*60*60*1e3).toISOString(),c=i?["state","sum","change"]:["mean","min","max"];try{let h=(await this._hass.connection.sendMessagePromise({type:"recorder/statistics_during_period",start_time:a,statistic_ids:[o],period:t,types:c}))[o]||[],p=this._normalizeRows(h,i);if(p.length<2){let g=await this._fetchHistoryFallback(o,a);g.length>=2?(p=g,this.historyFallbackIds.add(o)):this.historyFallbackIds.delete(o)}else this.historyFallbackIds.delete(o);return this._cache.set(s,{entityId:o,fetchedAt:Date.now(),period:t,points:p}),p}catch(d){return console.warn(`[maintenance-supporter] Failed to fetch statistics for ${o}:`,d),[]}}async _fetchHistoryFallback(o,t){try{let i=(await this._hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:t,end_time:new Date().toISOString(),entity_ids:[o],minimal_response:!0,no_attributes:!0}))?.[o]||[];if(i.length>1e3){let c=Math.ceil(i.length/500);i=i.filter((d,h)=>h%c===0||h===i.length-1)}let s=[],a=null;for(let c of i){let d=c.s??c.state;if(d==null||d==="unknown"||d==="unavailable")continue;let h;if(d==="on"||d==="open"||d==="true")h=1;else if(d==="off"||d==="closed"||d==="false")h=0;else if(h=parseFloat(d),!Number.isFinite(h))continue;let p=c.lu??c.last_updated??c.last_changed,g=typeof p=="number"?p*1e3:p!=null?Date.parse(p):NaN;Number.isFinite(g)&&(a!=null&&a!==h&&s.push({ts:g,val:a}),s.push({ts:g,val:h}),a=h)}return s.sort((c,d)=>c.ts-d.ts),s.length&&a!=null&&s.push({ts:Date.now(),val:a}),s}catch(e){return console.warn(`[maintenance-supporter] History fallback failed for ${o}:`,e),[]}}async _fetchBatch(o,t,e,i,s,a){try{let c=await this._hass.connection.sendMessagePromise({type:"recorder/statistics_during_period",start_time:e,statistic_ids:o,period:t,types:i});for(let d of o){let h=c[d]||[],p=this._normalizeRows(h,s);a.set(Je(d,s),p),this._cache.set($r(d,t,Ss,s),{entityId:d,fetchedAt:Date.now(),period:t,points:p})}}catch(c){console.warn("[maintenance-supporter] Batch statistics fetch failed:",c)}}_normalizeRows(o,t){let e=[];for(let i of o){let s=null;if(t?s=i.state??null:s=i.mean??null,s===null)continue;let a={ts:i.start,val:s};t||(i.min!=null&&(a.min=i.min),i.max!=null&&(a.max=i.max)),e.push(a)}return e.sort((i,s)=>i.ts-s.ts),e}};function te(n,o){let t=n??0;return t<1024?`${t} B`:t<1024*1024?`${K(t/1024,o,1)} KB`:`${K(t/(1024*1024),o,1)} MB`}var js=8,Sr=["newest","oldest","title","category"];function Tr(n){return Sr.includes(n??"")?n:"newest"}function ao(n,o){let t=new Intl.Collator(void 0,{numeric:!0,sensitivity:"base"}),e=c=>xt(c).trim(),i=(c,d)=>t.compare(e(c),e(d)),s=c=>c.kind==="weblink"?Se.length+1:Se.indexOf(li(c)),a=[...n];switch(o){case"oldest":return a.sort((c,d)=>(c.added_at||"").localeCompare(d.added_at||""));case"title":return a.sort(i);case"category":return a.sort((c,d)=>s(c)-s(d)||i(c,d));default:return a.sort((c,d)=>(d.added_at||"").localeCompare(c.added_at||""))}}function Es(n,o){let t=Ui(o);if(!t.length)return n;let e=[];for(let i of n){let s=Ve(t,[{text:i.title,weight:3},{text:i.filename,weight:2},{text:(i.tags||[]).join(" "),weight:2},{text:i.description,weight:2},{text:i.url,weight:1}]);s>0&&e.push({doc:i,score:s})}return e.sort((i,s)=>s.score-i.score).map(i=>i.doc)}var Ul=6e4,X=class extends B{constructor(){super(...arguments);this.canWrite=!1;this._docs=[];this._filter="";this._loaded=!1;this._busy=!1;this._error="";this._hint="";this._addingLink=!1;this._linkUrl="";this._linkTitle="";this._category="manual";this._thumbs={};this._lightboxUrl="";this._lightboxDoc="";this._resigned=new Map;this._editingId="";this._editTitle="";this._editCategory="manual";this._editDescription="";this._linkDescription="";this._sort=Tr(rt(L.docSort));this._dragOver=!1;this._loadedFor=null;this._loadSeq=0;this._localeReady=!1;this._labelKeydown=qt(t=>t.currentTarget.querySelector("input")?.click());this._singlePick=na()}_isImage(t){return t.kind==="file"&&(t.mime||"").startsWith("image/")}async _sign(t){return es(this.hass,t.id)}get _lang(){return G(this.hass)}updated(t){if(super.updated(t),this.hass&&!this._localeReady&&(this._localeReady=!0,kt(this._lang).then(()=>this.requestUpdate())),this.hass&&this.entryId&&this._loadedFor!==this.entryId){let e=this._loadedFor!==null;this._loadedFor=this.entryId,e&&this._resetForObject(),this._load()}}_resetForObject(){this._docs=[],this._loaded=!1,this._thumbs={},this._filter="",this._error="",this._hint="",this._addingLink=!1,this._linkUrl="",this._linkTitle="",this._linkDescription="",this._editingId="",this._lightboxUrl=""}async _load(){let t=this.entryId,e=++this._loadSeq,i=()=>e!==this._loadSeq||t!==this.entryId,s="",a=await U(this,{type:"maintenance_supporter/documents/list",entry_id:t},{onError:c=>{s=c}});if(!i()){if(this._loaded=!0,a===void 0){this._error=s;return}this._docs=a?.documents||[],this._error="",this._thumbs={},this._loadThumbs(i)}}async _write(t,e,i){this._error="",await U(this,t,{busy:s=>{this._busy=s},fallbackKey:i,reload:async()=>{e?.(),await this._load()},onError:s=>{this._error=s}})}async _signed(t){await U(this,t,{onError:e=>{this._error=e}})}async _loadThumbs(t=()=>!1){await Promise.all(this._docs.filter(e=>this._isImage(e)).map(async e=>{try{let i=await this._sign(e);if(t())return;this._thumbs={...this._thumbs,[e.id]:i}}catch{}}))}async _resign(t,e){let i=this._docs.find(a=>a.id===t);if(!i||!e)return;let s=this._resigned.get(t);if(s?.from!==e){if(s&&Date.now()-s.at<Ul){this._thumbs[t]===e&&(this._thumbs=Object.fromEntries(Object.entries(this._thumbs).filter(([a])=>a!==t)));return}this._resigned.set(t,{from:e,at:Date.now()});try{let a=await this._sign(i);this._thumbs[t]===e&&(this._thumbs={...this._thumbs,[t]:a}),this._lightboxUrl===e&&(this._lightboxUrl=a)}catch{}}}_category_of(t){return li(t)}_onFileInput(t){let e=t.target,i=Array.from(e.files??[]);i.length&&this._uploadFiles(i),e.value=""}_onDrop(t){if(t.preventDefault(),this._dragOver=!1,!this.canWrite||this._busy)return;let e=Array.from(t.dataTransfer?.files??[]);e.length&&this._uploadFiles(e)}_onDragOver(t){this.canWrite&&(t.preventDefault(),this._dragOver=!0)}_onDragLeave(t){let e=t.relatedTarget;(!e||!t.currentTarget.contains(e))&&(this._dragOver=!1)}async _uploadFiles(t,e){let i=e??this._category,s=this.entryId;this._busy=!0,this._error="",this._hint="";let a=0,c=0,d=[];try{for(let h of t){let p;try{p=await aa(this.hass,s,h,[i])}catch(g){let m=g instanceof Error&&g.message==="doc_too_large"?"doc_too_large":"doc_upload_failed";d.push(`${h.name}: ${r(m,this._lang)}`);continue}p.duplicate_in_object?c++:p.deduped&&a++}if(s!==this.entryId)return;c?this._hint=r("doc_dup_in_object",this._lang):a&&(this._hint=r("doc_deduped",this._lang)),await this._load()}finally{d.length&&s===this.entryId&&(this._error=d.join(" \xB7 ")),this._busy=!1}}async _download(t){await this._signed(()=>is(this.hass,t.id,t.filename||t.title||"document"))}async _preview(t){if(this._isImage(t)){this._lightboxDoc=t.id;let e=this._thumbs[t.id];e?this._lightboxUrl=e:await this._signed(async()=>{this._lightboxUrl=await this._sign(t)});return}await this._signed(()=>le(this.hass,t.id))}_openDoc(t){t.kind==="file"?this._preview(t):vt(t.url)&&window.open(t.url,"_blank","noopener")}_startEdit(t){this._editingId=t.id,this._editTitle=t.title||"",this._editCategory=this._category_of(t),this._editDescription=t.description||"",this._addingLink=!1,this._error=""}_cancelEdit(){this._editingId=""}_setSort(t){this._sort=Tr(t),Y(L.docSort,this._sort)}async _saveEdit(t){let e=(t.tags||[]).filter(s=>!Se.includes(s)),i=t.kind==="file"?[this._editCategory,...e]:t.tags??[];await this._write({type:"maintenance_supporter/documents/update",doc_id:t.id,title:this._editTitle.trim()||t.filename||t.url||"",tags:i,description:this._editDescription.trim()},()=>{this._editingId=""})}async _delete(t){let e=xt(t);await us(this.hass,{title:r("delete",this._lang),message:r("doc_delete_confirm",this._lang).replace("{name}",e),confirmText:r("delete",this._lang),danger:!0})&&await this._write({type:"maintenance_supporter/documents/delete",doc_id:t.id})}async _addLink(){let t=this._linkUrl.trim();if(!t)return;let e=this.entryId;await this._write({type:"maintenance_supporter/documents/add_link",entry_id:e,url:t,title:this._linkTitle.trim()||null,description:this._linkDescription.trim()||null},()=>{this._linkUrl="",this._linkTitle="",this._linkDescription="",this._addingLink=!1},"doc_link_not_allowed")}render(){let t=this._lang;return l`
+`;var Ro=300*1e3,qc=30,Mr=14;function Bn(i,n,e,t){return`${i}:${n}:${e}:${t?"counter":"level"}`}var Dr=class{constructor(n){this._cache=new Map;this._pending=new Map;this.historyFallbackIds=new Set;this._hass=n}updateHass(n){this._hass=n}async getDetailStats(n,e,t=qc){return this._getStats(n,t<=35?"hour":"day",t,e)}async getMiniStats(n,e){return this._getStats(n,"day",Mr,e)}async getBatchMiniStats(n){let e=new Map,t=[];for(let d of n){let p=Bn(d.entityId,"day",Mr,d.isCounter),h=this._cache.get(p);h&&Date.now()-h.fetchedAt<Ro?e.set(ti(d.entityId,d.isCounter),h.points):t.push(d)}if(t.length===0)return e;let r=t.filter(d=>d.isCounter).map(d=>d.entityId),s=t.filter(d=>!d.isCounter).map(d=>d.entityId),o=new Date(Date.now()-Mr*24*60*60*1e3).toISOString(),c=[];return r.length>0&&c.push(this._fetchBatch(r,"day",o,["state","sum","change"],!0,e)),s.length>0&&c.push(this._fetchBatch(s,"day",o,["mean","min","max"],!1,e)),await Promise.all(c),e}clearCache(){this._cache.clear(),this._pending.clear()}async _getStats(n,e,t,r){let s=Bn(n,e,t,r),o=this._cache.get(s);if(o&&Date.now()-o.fetchedAt<Ro)return o.points;if(this._pending.has(s))return this._pending.get(s);let c=this._fetchAndNormalize(n,e,t,r,s);this._pending.set(s,c);try{return await c}finally{this._pending.delete(s)}}async _fetchAndNormalize(n,e,t,r,s){let o=new Date(Date.now()-t*24*60*60*1e3).toISOString(),c=r?["state","sum","change"]:["mean","min","max"];try{let p=(await this._hass.connection.sendMessagePromise({type:"recorder/statistics_during_period",start_time:o,statistic_ids:[n],period:e,types:c}))[n]||[],h=this._normalizeRows(p,r);if(h.length<2){let m=await this._fetchHistoryFallback(n,o);m.length>=2?(h=m,this.historyFallbackIds.add(n)):this.historyFallbackIds.delete(n)}else this.historyFallbackIds.delete(n);return this._cache.set(s,{entityId:n,fetchedAt:Date.now(),period:e,points:h}),h}catch(d){return console.warn(`[maintenance-supporter] Failed to fetch statistics for ${n}:`,d),[]}}async _fetchHistoryFallback(n,e){try{let r=(await this._hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:e,end_time:new Date().toISOString(),entity_ids:[n],minimal_response:!0,no_attributes:!0}))?.[n]||[];if(r.length>1e3){let c=Math.ceil(r.length/500);r=r.filter((d,p)=>p%c===0||p===r.length-1)}let s=[],o=null;for(let c of r){let d=c.s??c.state;if(d==null||d==="unknown"||d==="unavailable")continue;let p;if(d==="on"||d==="open"||d==="true")p=1;else if(d==="off"||d==="closed"||d==="false")p=0;else if(p=parseFloat(d),!Number.isFinite(p))continue;let h=c.lu??c.last_updated??c.last_changed,m=typeof h=="number"?h*1e3:h!=null?Date.parse(h):NaN;Number.isFinite(m)&&(o!=null&&o!==p&&s.push({ts:m,val:o}),s.push({ts:m,val:p}),o=p)}return s.sort((c,d)=>c.ts-d.ts),s.length&&o!=null&&s.push({ts:Date.now(),val:o}),s}catch(t){return console.warn(`[maintenance-supporter] History fallback failed for ${n}:`,t),[]}}async _fetchBatch(n,e,t,r,s,o){try{let c=await this._hass.connection.sendMessagePromise({type:"recorder/statistics_during_period",start_time:t,statistic_ids:n,period:e,types:r});for(let d of n){let p=c[d]||[],h=this._normalizeRows(p,s);o.set(ti(d,s),h),this._cache.set(Bn(d,e,Mr,s),{entityId:d,fetchedAt:Date.now(),period:e,points:h})}}catch(c){console.warn("[maintenance-supporter] Batch statistics fetch failed:",c)}}_normalizeRows(n,e){let t=[];for(let r of n){let s=null;if(e?s=r.state??null:s=r.mean??null,s===null)continue;let o={ts:r.start,val:s};e||(r.min!=null&&(o.min=r.min),r.max!=null&&(o.max=r.max)),t.push(o)}return t.sort((r,s)=>r.ts-s.ts),t}};function it(i,n){let e=i??0;return e<1024?`${e} B`:e<1024*1024?`${Y(e/1024,n,1)} KB`:`${Y(e/(1024*1024),n,1)} MB`}var $t=["manual","warranty","invoice","spare_parts","photo","other"],Ar={manual:"mdi:book-open-variant",warranty:"mdi:shield-check",invoice:"mdi:receipt-text-outline",spare_parts:"mdi:cog-outline",photo:"mdi:image-outline",other:"mdi:file-document-outline"};function fe(i){return i.title||i.filename||i.url||""}function mi(i){return(i.tags||[]).find(n=>$t.includes(n))??"other"}function Po(i){return(i.tags||[]).includes("photo")}var Ir=8,Un=["newest","oldest","title","category"];function Vn(i){return Un.includes(i??"")?i:"newest"}function Mo(i,n){let e=new Intl.Collator(void 0,{numeric:!0,sensitivity:"base"}),t=c=>fe(c).trim(),r=(c,d)=>e.compare(t(c),t(d)),s=c=>c.kind==="weblink"?$t.length+1:$t.indexOf(mi(c)),o=[...i];switch(n){case"oldest":return o.sort((c,d)=>(c.added_at||"").localeCompare(d.added_at||""));case"title":return o.sort(r);case"category":return o.sort((c,d)=>s(c)-s(d)||r(c,d));default:return o.sort((c,d)=>(d.added_at||"").localeCompare(c.added_at||""))}}function Hr(i,n){let e=Xi(n);if(!e.length)return i;let t=[];for(let r of i){let s=Vt(e,[{text:r.title,weight:3},{text:r.filename,weight:2},{text:(r.tags||[]).join(" "),weight:2},{text:r.description,weight:2},{text:r.url,weight:1}]);s>0&&t.push({doc:r,score:s})}return t.sort((r,s)=>s.score-r.score).map(r=>r.doc)}var Bc=6e4,Z=class extends B{constructor(){super(...arguments);this.canWrite=!1;this._docs=[];this._filter="";this._loaded=!1;this._busy=!1;this._error="";this._hint="";this._addingLink=!1;this._linkUrl="";this._linkTitle="";this._category="manual";this._thumbs={};this._lightboxUrl="";this._lightboxDoc="";this._resigned=new Map;this._editingId="";this._editTitle="";this._editCategory="manual";this._editDescription="";this._linkDescription="";this._sort=Vn(ie(z.docSort));this._dragOver=!1;this._loadedFor=null;this._loadSeq=0;this._localeReady=!1;this._labelKeydown=Ke(e=>e.currentTarget.querySelector("input")?.click());this._singlePick=ba()}_isImage(e){return e.kind==="file"&&(e.mime||"").startsWith("image/")}async _sign(e){return ar(this.hass,e.id)}get _lang(){return K(this.hass)}updated(e){if(super.updated(e),this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate())),this.hass&&this.entryId&&this._loadedFor!==this.entryId){let t=this._loadedFor!==null;this._loadedFor=this.entryId,t&&this._resetForObject(),this._load()}}_resetForObject(){this._docs=[],this._loaded=!1,this._thumbs={},this._filter="",this._error="",this._hint="",this._addingLink=!1,this._linkUrl="",this._linkTitle="",this._linkDescription="",this._editingId="",this._lightboxUrl=""}async _load(){let e=this.entryId,t=++this._loadSeq,r=()=>t!==this._loadSeq||e!==this.entryId,s="",o=await U(this,{type:"maintenance_supporter/documents/list",entry_id:e},{onError:c=>{s=c}});if(!r()){if(this._loaded=!0,o===void 0){this._error=s;return}this._docs=o?.documents||[],this._error="",this._thumbs={},this._loadThumbs(r)}}async _write(e,t,r){this._error="",await U(this,e,{busy:s=>{this._busy=s},fallbackKey:r,reload:async()=>{t?.(),await this._load()},onError:s=>{this._error=s}})}async _signed(e){await U(this,e,{onError:t=>{this._error=t}})}async _loadThumbs(e=()=>!1){await Promise.all(this._docs.filter(t=>this._isImage(t)).map(async t=>{try{let r=await this._sign(t);if(e())return;this._thumbs={...this._thumbs,[t.id]:r}}catch{}}))}async _resign(e,t){let r=this._docs.find(o=>o.id===e);if(!r||!t)return;let s=this._resigned.get(e);if(s?.from!==t){if(s&&Date.now()-s.at<Bc){this._thumbs[e]===t&&(this._thumbs=Object.fromEntries(Object.entries(this._thumbs).filter(([o])=>o!==e)));return}this._resigned.set(e,{from:t,at:Date.now()});try{let o=await this._sign(r);this._thumbs[e]===t&&(this._thumbs={...this._thumbs,[e]:o}),this._lightboxUrl===t&&(this._lightboxUrl=o)}catch{}}}_category_of(e){return mi(e)}_onFileInput(e){let t=e.target,r=Array.from(t.files??[]);r.length&&this._uploadFiles(r),t.value=""}_onDrop(e){if(e.preventDefault(),this._dragOver=!1,!this.canWrite||this._busy)return;let t=Array.from(e.dataTransfer?.files??[]);t.length&&this._uploadFiles(t)}_onDragOver(e){this.canWrite&&(e.preventDefault(),this._dragOver=!0)}_onDragLeave(e){let t=e.relatedTarget;(!t||!e.currentTarget.contains(t))&&(this._dragOver=!1)}async _uploadFiles(e,t){let r=t??this._category,s=this.entryId;this._busy=!0,this._error="",this._hint="";let o=0,c=0,d=[];try{for(let p of e){let h;try{h=await va(this.hass,s,p,[r])}catch(m){let g=m instanceof Error&&m.message==="doc_too_large"?"doc_too_large":"doc_upload_failed";d.push(`${p.name}: ${a(g,this._lang)}`);continue}h.duplicate_in_object?c++:h.deduped&&o++}if(s!==this.entryId)return;c?this._hint=a("doc_dup_in_object",this._lang):o&&(this._hint=a("doc_deduped",this._lang)),await this._load()}finally{d.length&&s===this.entryId&&(this._error=d.join(" \xB7 ")),this._busy=!1}}async _download(e){await this._signed(()=>or(this.hass,e.id,e.filename||e.title||"document"))}async _preview(e){if(this._isImage(e)){this._lightboxDoc=e.id;let t=this._thumbs[e.id];t?this._lightboxUrl=t:await this._signed(async()=>{this._lightboxUrl=await this._sign(e)});return}await this._signed(()=>Qe(this.hass,e.id))}_openDoc(e){e.kind==="file"?this._preview(e):de(e.url)&&window.open(e.url,"_blank","noopener")}_startEdit(e){this._editingId=e.id,this._editTitle=e.title||"",this._editCategory=this._category_of(e),this._editDescription=e.description||"",this._addingLink=!1,this._error=""}_cancelEdit(){this._editingId=""}_setSort(e){this._sort=Vn(e),X(z.docSort,this._sort)}async _saveEdit(e){let t=(e.tags||[]).filter(s=>!$t.includes(s)),r=e.kind==="file"?[this._editCategory,...t]:e.tags??[];await this._write({type:"maintenance_supporter/documents/update",doc_id:e.id,title:this._editTitle.trim()||e.filename||e.url||"",tags:r,description:this._editDescription.trim()},()=>{this._editingId=""})}async _delete(e){let t=fe(e);await br(this.hass,{title:a("delete",this._lang),message:a("doc_delete_confirm",this._lang).replace("{name}",t),confirmText:a("delete",this._lang),danger:!0})&&await this._write({type:"maintenance_supporter/documents/delete",doc_id:e.id})}async _addLink(){let e=this._linkUrl.trim();if(!e)return;let t=this.entryId;await this._write({type:"maintenance_supporter/documents/add_link",entry_id:t,url:e,title:this._linkTitle.trim()||null,description:this._linkDescription.trim()||null},()=>{this._linkUrl="",this._linkTitle="",this._linkDescription="",this._addingLink=!1},"doc_link_not_allowed")}render(){let e=this._lang;return l`
       <div
         class="doc-zone ${this._dragOver?"drag-over":""}"
         @dragover=${this._onDragOver}
@@ -2871,19 +2681,19 @@ ${R(n.notes)}</div>`:""}
         @drop=${this._onDrop}
       >
         ${this._dragOver&&this.canWrite?l`<div class="drop-overlay">
-              <ha-icon icon="mdi:tray-arrow-down"></ha-icon> ${r("doc_drop_hint",t)}
+              <ha-icon icon="mdi:tray-arrow-down"></ha-icon> ${a("doc_drop_hint",e)}
             </div>`:u}
       <div class="doc-header">
-        <h3>${r("documents",t)} (${this._docs.length})</h3>
+        <h3>${a("documents",e)} (${this._docs.length})</h3>
         ${this.canWrite?l`
               <div class="doc-actions">
                 <select
                   class="cat-select"
                   .value=${this._category}
                   ?disabled=${this._busy}
-                  @change=${e=>this._category=e.target.value}
+                  @change=${t=>this._category=t.target.value}
                 >
-                  ${Se.map(e=>l`<option value=${e}>${r(`doc_cat_${e}`,t)}</option>`)}
+                  ${$t.map(t=>l`<option value=${t}>${a(`doc_cat_${t}`,e)}</option>`)}
                 </select>
                 <label
                   class="btn primary ${this._busy?"disabled":""}"
@@ -2892,14 +2702,14 @@ ${R(n.notes)}</div>`:""}
                   @keydown=${this._labelKeydown}
                 >
                   <ha-icon icon="mdi:upload"></ha-icon>
-                  ${this._busy?r("doc_uploading",t):r("doc_upload",t)}
+                  ${this._busy?a("doc_uploading",e):a("doc_upload",e)}
                   <input type="file" ?multiple=${!this._singlePick} hidden ?disabled=${this._busy} @change=${this._onFileInput} />
                 </label>
-                <ms-photo-picker compact .showGallery=${!1} .lang=${t} .disabled=${this._busy}
-                  @files-picked=${e=>this._uploadFiles(e.detail.files,"photo")}
+                <ms-photo-picker compact .showGallery=${!1} .lang=${e} .disabled=${this._busy}
+                  @files-picked=${t=>this._uploadFiles(t.detail.files,"photo")}
                 ></ms-photo-picker>
                 <button class="btn" ?disabled=${this._busy} @click=${()=>this._addingLink=!this._addingLink}>
-                  <ha-icon icon="mdi:link-variant"></ha-icon> ${r("doc_add_link",t)}
+                  <ha-icon icon="mdi:link-variant"></ha-icon> ${a("doc_add_link",e)}
                 </button>
               </div>
             `:u}
@@ -2912,139 +2722,139 @@ ${R(n.notes)}</div>`:""}
             <div class="link-form">
               <input
                 type="url"
-                placeholder=${r("doc_link_url",t)}
+                placeholder=${a("doc_link_url",e)}
                 .value=${this._linkUrl}
                 ?disabled=${this._busy}
-                @input=${e=>this._linkUrl=e.target.value}
+                @input=${t=>this._linkUrl=t.target.value}
               />
               <input
                 type="text"
-                placeholder=${r("doc_link_title",t)}
+                placeholder=${a("doc_link_title",e)}
                 .value=${this._linkTitle}
                 ?disabled=${this._busy}
-                @input=${e=>this._linkTitle=e.target.value}
+                @input=${t=>this._linkTitle=t.target.value}
               />
               <input
                 type="text"
                 class="link-desc"
-                placeholder=${r("doc_description",t)}
+                placeholder=${a("doc_description",e)}
                 .value=${this._linkDescription}
                 ?disabled=${this._busy}
-                @input=${e=>this._linkDescription=e.target.value}
+                @input=${t=>this._linkDescription=t.target.value}
               />
               <button class="btn primary" ?disabled=${this._busy||!this._linkUrl.trim()} @click=${this._addLink}>
-                ${r("add",t)}
+                ${a("add",e)}
               </button>
               <button class="btn" ?disabled=${this._busy} @click=${()=>this._addingLink=!1}>
-                ${r("cancel",t)}
+                ${a("cancel",e)}
               </button>
             </div>
           `:u}
 
       ${this._loaded&&this._docs.length>=2?l`<div class="doc-tools">
             <ha-icon icon="mdi:sort"></ha-icon>
-            <select class="sort-select" aria-label=${r("doc_sort",t)} .value=${this._sort}
-              @change=${e=>this._setSort(e.target.value)}>
-              ${Sr.map(e=>l`<option value=${e} ?selected=${e===this._sort}>${r(`doc_sort_${e}`,t)}</option>`)}
+            <select class="sort-select" aria-label=${a("doc_sort",e)} .value=${this._sort}
+              @change=${t=>this._setSort(t.target.value)}>
+              ${Un.map(t=>l`<option value=${t} ?selected=${t===this._sort}>${a(`doc_sort_${t}`,e)}</option>`)}
             </select>
           </div>`:u}
-      ${this._loaded&&this._docs.length>=js?l`<div class="doc-filter">
+      ${this._loaded&&this._docs.length>=Ir?l`<div class="doc-filter">
             <ha-icon icon="mdi:magnify"></ha-icon>
-            <input type="search" aria-label=${r("doc_search",t)} placeholder=${r("doc_search",t)}
-              .value=${this._filter} @input=${e=>this._filter=e.target.value} />
+            <input type="search" aria-label=${a("doc_search",e)} placeholder=${a("doc_search",e)}
+              .value=${this._filter} @input=${t=>this._filter=t.target.value} />
           </div>`:u}
-      ${this._loaded?this._docs.length===0?l`<div class="doc-empty">${r("documents_empty",t)}</div>`:(()=>{let e=this._filter.trim()?Es(this._docs,this._filter):ao(this._docs,this._sort);return e.length===0?l`<div class="doc-empty">${r("doc_search_none",t)}</div>`:l`<div class="doc-list">${e.map(i=>this._renderDoc(i,t))}</div>`})():l`<div class="doc-empty">${r("loading",t)}</div>`}
+      ${this._loaded?this._docs.length===0?l`<div class="doc-empty">${a("documents_empty",e)}</div>`:(()=>{let t=this._filter.trim()?Hr(this._docs,this._filter):Mo(this._docs,this._sort);return t.length===0?l`<div class="doc-empty">${a("doc_search_none",e)}</div>`:l`<div class="doc-list">${t.map(r=>this._renderDoc(r,e))}</div>`})():l`<div class="doc-empty">${a("loading",e)}</div>`}
 
-      ${this._lightboxUrl?l`<div class="lightbox top-layer" popover="manual" ${ei} @click=${()=>this._lightboxUrl=""}>
-            <img class="lightbox-img" src=${this._lightboxUrl} @click=${e=>e.stopPropagation()}
+      ${this._lightboxUrl?l`<div class="lightbox top-layer" popover="manual" ${Mt} @click=${()=>this._lightboxUrl=""}>
+            <img class="lightbox-img" src=${this._lightboxUrl} @click=${t=>t.stopPropagation()}
               @error=${()=>this._resign(this._lightboxDoc,this._lightboxUrl)} />
-            <button class="lightbox-close" title=${r("doc_close",t)} @click=${()=>this._lightboxUrl=""}>
+            <button class="lightbox-close" title=${a("doc_close",e)} @click=${()=>this._lightboxUrl=""}>
               <ha-icon icon="mdi:close"></ha-icon>
             </button>
           </div>`:u}
       </div>
-    `}_renderDoc(t,e){if(this._editingId===t.id)return this._renderEdit(t,e);let i=t.kind==="file",s=this._category_of(t),a=i?`${r(`doc_cat_${s}`,e)} \xB7 ${te(t.size,e)}`:r("doc_link_badge",e),c=this._thumbs[t.id];return l`
+    `}_renderDoc(e,t){if(this._editingId===e.id)return this._renderEdit(e,t);let r=e.kind==="file",s=this._category_of(e),o=r?`${a(`doc_cat_${s}`,t)} \xB7 ${it(e.size,t)}`:a("doc_link_badge",t),c=this._thumbs[e.id];return l`
       <div class="doc-row">
-        ${i&&c?l`<img
+        ${r&&c?l`<img
               class="doc-thumb"
               src=${c}
-              alt=${t.title||""}
-              title=${r("doc_open",e)}
-              @click=${()=>this._preview(t)}
-              @error=${()=>this._resign(t.id,c)}
+              alt=${e.title||""}
+              title=${a("doc_open",t)}
+              @click=${()=>this._preview(e)}
+              @error=${()=>this._resign(e.id,c)}
             />`:l`<ha-icon
-              class="doc-icon ${i?"clickable":""}"
-              icon=${i?$s[s]:"mdi:link-variant"}
-              @click=${()=>i&&this._preview(t)}
+              class="doc-icon ${r?"clickable":""}"
+              icon=${r?Ar[s]:"mdi:link-variant"}
+              @click=${()=>r&&this._preview(e)}
             ></ha-icon>`}
         <div
           class="doc-info"
           role="button"
           tabindex="0"
-          title=${r("doc_open",e)}
-          @click=${()=>this._openDoc(t)}
-          @keydown=${qt(()=>this._openDoc(t))}
+          title=${a("doc_open",t)}
+          @click=${()=>this._openDoc(e)}
+          @keydown=${Ke(()=>this._openDoc(e))}
         >
-          <div class="doc-title">${xt(t)}</div>
-          <div class="doc-meta">${a}</div>
-          ${t.description?l`<div class="doc-desc">${t.description}</div>`:u}
+          <div class="doc-title">${fe(e)}</div>
+          <div class="doc-meta">${o}</div>
+          ${e.description?l`<div class="doc-desc">${e.description}</div>`:u}
         </div>
         <div class="doc-row-actions">
-          ${i?l`
-                <button class="icon-btn" title=${r("doc_open",e)} @click=${()=>this._preview(t)}>
+          ${r?l`
+                <button class="icon-btn" title=${a("doc_open",t)} @click=${()=>this._preview(e)}>
                   <ha-icon icon="mdi:eye-outline"></ha-icon>
                 </button>
-                <button class="icon-btn" title=${r("doc_download",e)} @click=${()=>this._download(t)}>
+                <button class="icon-btn" title=${a("doc_download",t)} @click=${()=>this._download(e)}>
                   <ha-icon icon="mdi:download"></ha-icon>
                 </button>`:l`<a
                 class="icon-btn"
-                href=${vt(t.url)?t.url:"#"}
+                href=${de(e.url)?e.url:"#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                title=${r("doc_open",e)}
+                title=${a("doc_open",t)}
               ><ha-icon icon="mdi:open-in-new"></ha-icon></a>`}
           ${this.canWrite?l`
-                <button class="icon-btn" title=${r("edit",e)} ?disabled=${this._busy} @click=${()=>this._startEdit(t)}>
+                <button class="icon-btn" title=${a("edit",t)} ?disabled=${this._busy} @click=${()=>this._startEdit(e)}>
                   <ha-icon icon="mdi:pencil"></ha-icon>
                 </button>
-                <button class="icon-btn danger" title=${r("delete",e)} ?disabled=${this._busy} @click=${()=>this._delete(t)}>
+                <button class="icon-btn danger" title=${a("delete",t)} ?disabled=${this._busy} @click=${()=>this._delete(e)}>
                   <ha-icon icon="mdi:delete"></ha-icon>
                 </button>`:u}
         </div>
       </div>
-    `}_renderEdit(t,e){let i=t.kind==="file";return l`
+    `}_renderEdit(e,t){let r=e.kind==="file";return l`
       <div class="doc-row editing">
         <input
           class="edit-title"
           type="text"
-          placeholder=${r("doc_link_title",e)}
+          placeholder=${a("doc_link_title",t)}
           .value=${this._editTitle}
           ?disabled=${this._busy}
           @input=${s=>this._editTitle=s.target.value}
         />
-        ${i?l`<select
+        ${r?l`<select
               class="cat-select"
               ?disabled=${this._busy}
               @change=${s=>this._editCategory=s.target.value}
             >
-              ${Se.map(s=>l`<option value=${s} ?selected=${s===this._editCategory}>${r(`doc_cat_${s}`,e)}</option>`)}
+              ${$t.map(s=>l`<option value=${s} ?selected=${s===this._editCategory}>${a(`doc_cat_${s}`,t)}</option>`)}
             </select>`:u}
         <input
           class="edit-desc"
           type="text"
-          placeholder=${r("doc_description",e)}
+          placeholder=${a("doc_description",t)}
           .value=${this._editDescription}
           ?disabled=${this._busy}
           @input=${s=>this._editDescription=s.target.value}
         />
-        <button class="icon-btn" title=${r("save",e)} ?disabled=${this._busy||!this._editTitle.trim()} @click=${()=>this._saveEdit(t)}>
+        <button class="icon-btn" title=${a("save",t)} ?disabled=${this._busy||!this._editTitle.trim()} @click=${()=>this._saveEdit(e)}>
           <ha-icon icon="mdi:check"></ha-icon>
         </button>
-        <button class="icon-btn" title=${r("cancel",e)} ?disabled=${this._busy} @click=${this._cancelEdit}>
+        <button class="icon-btn" title=${a("cancel",t)} ?disabled=${this._busy} @click=${this._cancelEdit}>
           <ha-icon icon="mdi:close"></ha-icon>
         </button>
       </div>
-    `}};X.styles=[oa,ps,F`
+    `}};Z.styles=[ya,mr,N`
     :host { display: block; margin: 8px 0 4px; }
     .doc-zone { position: relative; }
     .doc-zone.drag-over {
@@ -3061,7 +2871,7 @@ ${R(n.notes)}</div>`:""}
     /* The camera picker (ms-photo-picker, light DOM) wears the toolbar's
        .btn look instead of the dialogs' dashed tile. */
     .doc-actions .photo-pick {
-      padding: 6px 10px; gap: 6px; border-style: solid; border-radius: var(--ms-radius-6, 6px);
+      padding: 6px 10px; gap: 6px; border-style: solid; border-radius: var(--ha-border-radius-md, 8px);
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border-color: var(--divider-color);
     }
@@ -3074,13 +2884,13 @@ ${R(n.notes)}</div>`:""}
     h3 { margin: 8px 0; font-size: 16px; }
     .doc-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .cat-select {
-      padding: 6px 8px; border-radius: var(--ms-radius-6, 6px); font: inherit;
+      padding: 6px 8px; border-radius: var(--ha-border-radius-md, 8px); font: inherit;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
     .btn {
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      padding: 6px 12px; border-radius: var(--ms-radius-6, 6px); font: inherit; font-size: 13px;
+      padding: 6px 12px; border-radius: var(--ha-border-radius-md, 8px); font: inherit; font-size: 13px;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
@@ -3092,7 +2902,7 @@ ${R(n.notes)}</div>`:""}
     .btn ha-icon { --mdc-icon-size: 18px; }
     .link-form { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
     .link-form input {
-      flex: 1 1 180px; padding: 6px 10px; border-radius: var(--ms-radius-6, 6px); font: inherit;
+      flex: 1 1 180px; padding: 6px 10px; border-radius: var(--ha-border-radius-md, 8px); font: inherit;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
@@ -3103,7 +2913,7 @@ ${R(n.notes)}</div>`:""}
     .doc-filter { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px; }
     .doc-filter ha-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color, #888); }
     .doc-filter input {
-      flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: var(--ms-radius-6, 6px);
+      flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: var(--ha-border-radius-md, 8px);
       border: 1px solid var(--divider-color); background: var(--card-background-color, #fff);
       color: var(--primary-text-color);
     }
@@ -3116,14 +2926,14 @@ ${R(n.notes)}</div>`:""}
     }
     .doc-row.editing { gap: 8px; }
     .edit-title {
-      flex: 1; min-width: 0; padding: 6px 10px; border-radius: var(--ms-radius-6, 6px); font: inherit;
+      flex: 1; min-width: 0; padding: 6px 10px; border-radius: var(--ha-border-radius-md, 8px); font: inherit;
       background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
     .doc-icon { color: var(--primary-color); --mdc-icon-size: 24px; flex: none; }
     .doc-icon.clickable { cursor: pointer; }
     .doc-thumb {
-      width: 40px; height: 40px; object-fit: cover; border-radius: var(--ms-radius-6, 6px); flex: none;
+      width: 40px; height: 40px; object-fit: cover; border-radius: var(--ha-border-radius-md, 8px); flex: none;
       cursor: pointer; border: 1px solid var(--divider-color);
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
     }
@@ -3143,7 +2953,7 @@ ${R(n.notes)}</div>`:""}
       background: rgba(0, 0, 0, 0.5); color: #fff;
     }
     .lightbox-close ha-icon { --mdc-icon-size: 26px; }
-    .doc-info { flex: 1; min-width: 0; cursor: pointer; border-radius: var(--ms-radius-6, 6px); }
+    .doc-info { flex: 1; min-width: 0; cursor: pointer; border-radius: var(--ha-border-radius-md, 8px); }
     .doc-info:hover .doc-title { text-decoration: underline; }
     .doc-info:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
     .doc-title { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3152,7 +2962,7 @@ ${R(n.notes)}</div>`:""}
     .doc-tools { display: flex; align-items: center; gap: 6px; margin: 6px 0 2px; color: var(--secondary-text-color, #888); }
     .doc-tools ha-icon { --mdc-icon-size: 18px; }
     .sort-select {
-      padding: 4px 6px; border-radius: var(--ms-radius-6, 6px); font: inherit; font-size: 13px;
+      padding: 4px 6px; border-radius: var(--ha-border-radius-md, 8px); font: inherit; font-size: 13px;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
@@ -3169,50 +2979,61 @@ ${R(n.notes)}</div>`:""}
     .icon-btn.danger { color: var(--error-color, #f44336); }
     .icon-btn[disabled] { opacity: 0.4; pointer-events: none; }
     .icon-btn ha-icon { --mdc-icon-size: 20px; }
-  `],_([T({attribute:!1})],X.prototype,"hass",2),_([T({attribute:!1})],X.prototype,"entryId",2),_([T({type:Boolean})],X.prototype,"canWrite",2),_([v()],X.prototype,"_docs",2),_([v()],X.prototype,"_filter",2),_([v()],X.prototype,"_loaded",2),_([v()],X.prototype,"_busy",2),_([v()],X.prototype,"_error",2),_([v()],X.prototype,"_hint",2),_([v()],X.prototype,"_addingLink",2),_([v()],X.prototype,"_linkUrl",2),_([v()],X.prototype,"_linkTitle",2),_([v()],X.prototype,"_category",2),_([v()],X.prototype,"_thumbs",2),_([v()],X.prototype,"_lightboxUrl",2),_([v()],X.prototype,"_editingId",2),_([v()],X.prototype,"_editTitle",2),_([v()],X.prototype,"_editCategory",2),_([v()],X.prototype,"_editDescription",2),_([v()],X.prototype,"_linkDescription",2),_([v()],X.prototype,"_sort",2),_([v()],X.prototype,"_dragOver",2);customElements.get("maintenance-documents-section")||customElements.define("maintenance-documents-section",X);var Vl=new Set([8,12,13,14]),oo=n=>n.normalize("NFKC");function Ai(n){let o=(n??"").replace(/[\s-]/g,"");if(!/^\p{Nd}+$/u.test(o))return null;let t=oo(o);if(!/^\d+$/.test(t)||!Vl.has(t.length))return null;let e=0;for(let i=t.length-2,s=2;i>=0;i--,s++)e+=Number(t[i])*(s%2===0?3:1);return(10-e%10)%10===Number(t[t.length-1])?t:null}function lo(n){return n.padStart(14,"0")}function Wl(n){let o=[n.gtin,...n.alt_gtins??[]].filter(t=>typeof t=="string"&&t!=="");return[...new Set(o.map(t=>lo(oo(t))))]}function co(n){return(n??[]).join(", ")}function po(n){return n.split(/[,;\n]+/).map(o=>o.trim()).filter(Boolean)}function Rs(n,o,t){let e=o.trim();if(!e)return{rows:[...n],code:null};let i=e.toLocaleLowerCase().split(/\s+/).filter(Boolean),s=c=>n.filter(d=>{let h=[...t(d),...c?[d.gtin,...d.alt_gtins??[]]:[]].filter(Boolean).join(" ").toLocaleLowerCase();return i.every(p=>h.includes(p))}),a=Ai(e);if(a){let c=lo(a),d=n.filter(p=>Wl(p).includes(c));if(d.length)return{rows:d,code:a};let h=s(!1);return h.length?{rows:h,code:null}:{rows:[],code:a}}return{rows:s(!0),code:null}}function Cs(n,o,t){return r(`part_waiting_${n}`,t).replace("{count}",K(o,t))}var Tt=class extends B{constructor(){super(...arguments);this.canWrite=!1;this._docs=[];this._loaded=!1;this._busy=!1;this._error="";this._attachId="";this._filter="";this._loadedKey="";this._localeReady=!1;this._loadSeq=0}get _lang(){return G(this.hass)}get _refId(){return this.partId||this.taskId||""}get _linkField(){return this.partId?"part_ids":"task_ids"}_movedOn(){return!!this.hass&&!!this.entryId&&!!this._refId&&this._loadedKey!==`${this.entryId}|${this._refId}`}willUpdate(t){super.willUpdate(t),this._movedOn()&&(this._docs=[],this._loaded=!1,this._attachId="",this._filter="",this._error="")}updated(t){super.updated(t),this.hass&&!this._localeReady&&(this._localeReady=!0,kt(this._lang).then(()=>this.requestUpdate())),this._movedOn()&&(this._loadedKey=`${this.entryId}|${this._refId}`,this._load())}async _load(){let t=++this._loadSeq,e="",i=await U(this,{type:"maintenance_supporter/documents/list",entry_id:this.entryId},{onError:s=>{e=s}});if(t===this._loadSeq){if(e&&(this._error=e),this._loaded=!0,i===void 0){this._docs=[];return}this._docs=i?.documents||[],this._error=""}}async _update(t){this._error="",await U(this,{type:"maintenance_supporter/documents/update",...t},{busy:e=>{this._busy=e},reload:()=>this._load(),onError:e=>{this._error=e}})}async _signed(t){await U(this,t,{onError:e=>{this._error=e}})}_links(t){return t[this._linkField]||[]}_linked(){return this._docs.filter(t=>this._links(t).includes(this._refId))}_available(){return this._docs.filter(t=>!this._links(t).includes(this._refId))}async _setLinks(t,e){await this._update({doc_id:t.id,[this._linkField]:e})}_link(){let t=this._docs.find(e=>e.id===this._attachId);t&&(this._attachId="",this._setLinks(t,[...this._links(t),this._refId]))}_unlink(t){this._setLinks(t,this._links(t).filter(e=>e!==this._refId))}_isPdf(t){return t.mime==="application/pdf"||(t.filename||"").toLowerCase().endsWith(".pdf")}_pageFor(t){return this._isPdf(t)&&this.taskId?t.task_pages?.[this.taskId]:void 0}async _open(t){if(t.kind==="weblink"){vt(t.url)&&window.open(t.url,"_blank","noopener");return}let e=this._pageFor(t);await this._signed(()=>le(this.hass,t.id,e?`#page=${e}`:""))}async _setPage(t,e){this.taskId&&await this._update({doc_id:t.id,task_pages:{[this.taskId]:e}})}async _download(t){await this._signed(()=>is(this.hass,t.id,t.filename||t.title||"document"))}render(){if(!this._loaded)return u;let t=this._lang;if(this._docs.length===0)return this._error?l`<div class="task-docs">
-            <h3><ha-icon icon="mdi:paperclip"></ha-icon> ${r("documents",t)}</h3>
+  `],_([S({attribute:!1})],Z.prototype,"hass",2),_([S({attribute:!1})],Z.prototype,"entryId",2),_([S({type:Boolean})],Z.prototype,"canWrite",2),_([v()],Z.prototype,"_docs",2),_([v()],Z.prototype,"_filter",2),_([v()],Z.prototype,"_loaded",2),_([v()],Z.prototype,"_busy",2),_([v()],Z.prototype,"_error",2),_([v()],Z.prototype,"_hint",2),_([v()],Z.prototype,"_addingLink",2),_([v()],Z.prototype,"_linkUrl",2),_([v()],Z.prototype,"_linkTitle",2),_([v()],Z.prototype,"_category",2),_([v()],Z.prototype,"_thumbs",2),_([v()],Z.prototype,"_lightboxUrl",2),_([v()],Z.prototype,"_editingId",2),_([v()],Z.prototype,"_editTitle",2),_([v()],Z.prototype,"_editCategory",2),_([v()],Z.prototype,"_editDescription",2),_([v()],Z.prototype,"_linkDescription",2),_([v()],Z.prototype,"_sort",2),_([v()],Z.prototype,"_dragOver",2);customElements.get("maintenance-documents-section")||customElements.define("maintenance-documents-section",Z);var Uc=new Set([8,12,13,14]),Do=i=>i.normalize("NFKC");function Ii(i){let n=(i??"").replace(/[\s-]/g,"");if(!/^\p{Nd}+$/u.test(n))return null;let e=Do(n);if(!/^\d+$/.test(e)||!Uc.has(e.length))return null;let t=0;for(let r=e.length-2,s=2;r>=0;r--,s++)t+=Number(e[r])*(s%2===0?3:1);return(10-t%10)%10===Number(e[e.length-1])?e:null}function Ao(i){return i.padStart(14,"0")}function Vc(i){let n=[i.gtin,...i.alt_gtins??[]].filter(e=>typeof e=="string"&&e!=="");return[...new Set(n.map(e=>Ao(Do(e))))]}function Io(i){return(i??[]).join(", ")}function Ho(i){return i.split(/[,;\n]+/).map(n=>n.trim()).filter(Boolean)}function zr(i,n,e){let t=n.trim();if(!t)return{rows:[...i],code:null};let r=t.toLocaleLowerCase().split(/\s+/).filter(Boolean),s=c=>i.filter(d=>{let p=[...e(d),...c?[d.gtin,...d.alt_gtins??[]]:[]].filter(Boolean).join(" ").toLocaleLowerCase();return r.every(h=>p.includes(h))}),o=Ii(t);if(o){let c=Ao(o),d=i.filter(h=>Vc(h).includes(c));if(d.length)return{rows:d,code:o};let p=s(!1);return p.length?{rows:p,code:null}:{rows:[],code:o}}return{rows:s(!0),code:null}}var St=ft(class extends bt{constructor(){super(...arguments),this.key=u}render(i,n){return this.key=i,n}update(i,[n,e]){return n!==this.key&&(Rt(i),this.key=n),e}});function Lr(i,n,e){return a(`part_waiting_${i}`,e).replace("{count}",Y(n,e))}function Te(){return _r("ha-dropdown")}var zo=i=>i.filter(n=>!!n);function mt(i,n,e=""){return l`
+    <div class="popup-menu${e?" "+e:""}" role="menu" @keydown=${ka} @click=${t=>t.stopPropagation()}>
+      ${zo(i).map(t=>t==="divider"?l`<div class="popup-menu-divider"></div>`:l`<div role="menuitem" tabindex="0" class="popup-menu-item${t.cls?" "+t.cls:""}${t.danger?" danger":""}${t.selected?" selected":""}"
+            @click=${()=>{n(),t.action()}}>${t.icon?l`<ha-icon icon=${t.icon}></ha-icon> `:u}${t.label}</div>`)}
+    </div>`}function we(i,n,e={}){let t=zo(n);return l`
+    <ha-dropdown class=${e.cls??""} placement=${e.placement??"bottom-end"}
+      @wa-select=${r=>{let s=r.detail?.item,o=t[Number(s?.value??s?.getAttribute("value"))];o&&o!=="divider"&&o.action()}}>
+      ${i}
+      ${t.map((r,s)=>r==="divider"?l`<wa-divider></wa-divider>`:l`<ha-dropdown-item value=${String(s)} class=${`${r.cls??""}${r.selected?" selected":""}`} variant=${r.danger?"danger":"default"}>
+            ${r.icon?l`<ha-icon slot="icon" icon=${r.icon}></ha-icon>`:u}${r.label}
+          </ha-dropdown-item>`)}
+    </ha-dropdown>`}var je=class extends B{constructor(){super(...arguments);this.canWrite=!1;this._docs=[];this._loaded=!1;this._busy=!1;this._error="";this._attachId="";this._filter="";this._loadedKey="";this._localeReady=!1;this._loadSeq=0}get _lang(){return K(this.hass)}get _refId(){return this.partId||this.taskId||""}get _linkField(){return this.partId?"part_ids":"task_ids"}_movedOn(){return!!this.hass&&!!this.entryId&&!!this._refId&&this._loadedKey!==`${this.entryId}|${this._refId}`}willUpdate(e){super.willUpdate(e),this._movedOn()&&(this._docs=[],this._loaded=!1,this._attachId="",this._filter="",this._error="")}updated(e){super.updated(e),this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate())),this._movedOn()&&(this._loadedKey=`${this.entryId}|${this._refId}`,this._load())}async _load(){let e=++this._loadSeq,t="",r=await U(this,{type:"maintenance_supporter/documents/list",entry_id:this.entryId},{onError:s=>{t=s}});if(e===this._loadSeq){if(t&&(this._error=t),this._loaded=!0,r===void 0){this._docs=[];return}this._docs=r?.documents||[],this._error=""}}async _update(e){this._error="",await U(this,{type:"maintenance_supporter/documents/update",...e},{busy:t=>{this._busy=t},reload:()=>this._load(),onError:t=>{this._error=t}})}async _signed(e){await U(this,e,{onError:t=>{this._error=t}})}_links(e){return e[this._linkField]||[]}_linked(){return this._docs.filter(e=>this._links(e).includes(this._refId))}_available(){return this._docs.filter(e=>!this._links(e).includes(this._refId))}async _setLinks(e,t){await this._update({doc_id:e.id,[this._linkField]:t})}_link(){let e=this._docs.find(t=>t.id===this._attachId);e&&(this._attachId="",this._setLinks(e,[...this._links(e),this._refId]))}_unlink(e){this._setLinks(e,this._links(e).filter(t=>t!==this._refId))}_isPdf(e){return e.mime==="application/pdf"||(e.filename||"").toLowerCase().endsWith(".pdf")}_pageFor(e){return this._isPdf(e)&&this.taskId?e.task_pages?.[this.taskId]:void 0}async _open(e){if(e.kind==="weblink"){de(e.url)&&window.open(e.url,"_blank","noopener");return}let t=this._pageFor(e);await this._signed(()=>Qe(this.hass,e.id,t?`#page=${t}`:""))}async _setPage(e,t){this.taskId&&await this._update({doc_id:e.id,task_pages:{[this.taskId]:t}})}async _download(e){await this._signed(()=>or(this.hass,e.id,e.filename||e.title||"document"))}render(){if(!this._loaded)return u;let e=this._lang;if(this._docs.length===0)return this._error?l`<div class="task-docs">
+            <h3><ha-icon icon="mdi:paperclip"></ha-icon> ${a("documents",e)}</h3>
             <div class="tdoc-error">${this._error}</div>
-          </div>`:u;let e=this._linked(),i=this._available();return l`
+          </div>`:u;let t=this._linked(),r=this._available();return l`
       <div class="task-docs">
-        <h3><ha-icon icon="mdi:paperclip"></ha-icon> ${r("documents",t)} (${e.length})</h3>
+        <h3><ha-icon icon="mdi:paperclip"></ha-icon> ${a("documents",e)} (${t.length})</h3>
         ${this._error?l`<div class="tdoc-error">${this._error}</div>`:u}
-        ${e.length>=js?l`<div class="doc-filter">
+        ${t.length>=Ir?l`<div class="doc-filter">
               <ha-icon icon="mdi:magnify"></ha-icon>
-              <input type="search" aria-label=${r("doc_search",t)} placeholder=${r("doc_search",t)}
+              <input type="search" aria-label=${a("doc_search",e)} placeholder=${a("doc_search",e)}
                 .value=${this._filter} @input=${s=>this._filter=s.target.value} />
             </div>`:u}
-        ${e.length===0?l`<div class="tdoc-empty">${r(this.partId?"doc_part_none":"doc_task_none",t)}</div>`:(()=>{let s=Es(e,this._filter);return s.length===0?l`<div class="tdoc-empty">${r("doc_search_none",t)}</div>`:l`<div class="tdoc-list">${s.map(a=>this._renderRow(a,t))}</div>`})()}
-        ${this.canWrite&&i.length?Lt()?l`<div class="tdoc-attach">${It(l`<button class="tdoc-btn" slot="trigger" type="button" ?disabled=${this._busy}>
-                <ha-icon icon="mdi:link-variant-plus"></ha-icon> ${r("doc_link_existing",t)}
-              </button>`,i.map(s=>({label:xt(s),action:()=>{this._attachId=s.id,this._link()}})),{placement:"bottom-start"})}</div>`:l`<div class="tdoc-attach">
+        ${t.length===0?l`<div class="tdoc-empty">${a(this.partId?"doc_part_none":"doc_task_none",e)}</div>`:(()=>{let s=Hr(t,this._filter);return s.length===0?l`<div class="tdoc-empty">${a("doc_search_none",e)}</div>`:l`<div class="tdoc-list">${s.map(o=>this._renderRow(o,e))}</div>`})()}
+        ${this.canWrite&&r.length?Te()?l`<div class="tdoc-attach">${we(l`<button class="tdoc-btn" slot="trigger" type="button" ?disabled=${this._busy}>
+                <ha-icon icon="mdi:link-variant-plus"></ha-icon> ${a("doc_link_existing",e)}
+              </button>`,r.map(s=>({label:fe(s),action:()=>{this._attachId=s.id,this._link()}})),{placement:"bottom-start"})}</div>`:l`<div class="tdoc-attach">
               <select
                 class="tdoc-select"
                 ?disabled=${this._busy}
                 @change=${s=>this._attachId=s.target.value}
               >
-                <option value="" ?selected=${!this._attachId}>${r("doc_link_existing",t)}</option>
-                ${i.map(s=>l`<option value=${s.id} ?selected=${s.id===this._attachId}>${xt(s)}</option>`)}
+                <option value="" ?selected=${!this._attachId}>${a("doc_link_existing",e)}</option>
+                ${r.map(s=>l`<option value=${s.id} ?selected=${s.id===this._attachId}>${fe(s)}</option>`)}
               </select>
               <button class="tdoc-btn" ?disabled=${this._busy||!this._attachId} @click=${this._link}>
-                <ha-icon icon="mdi:link-variant-plus"></ha-icon> ${r("doc_attach",t)}
+                <ha-icon icon="mdi:link-variant-plus"></ha-icon> ${a("doc_attach",e)}
               </button>
             </div>`:u}
       </div>
-    `}_renderRow(t,e){let i=t.kind==="file",s=this._isPdf(t),a=this._pageFor(t),c=li(t),d=i?te(t.size,e):r("doc_link_badge",e);return l`
+    `}_renderRow(e,t){let r=e.kind==="file",s=this._isPdf(e),o=this._pageFor(e),c=mi(e),d=r?it(e.size,t):a("doc_link_badge",t);return l`
       <div class="tdoc-row">
-        <ha-icon class="tdoc-icon" icon=${i?$s[c]:"mdi:link-variant"}></ha-icon>
+        <ha-icon class="tdoc-icon" icon=${r?Ar[c]:"mdi:link-variant"}></ha-icon>
         <div
           class="tdoc-info"
           role="button"
           tabindex="0"
-          title=${a?`${r("doc_open",e)} \xB7 ${r("doc_page",e)} ${a}`:r("doc_open",e)}
-          @click=${()=>this._open(t)}
-          @keydown=${qt(()=>{this._open(t)})}
+          title=${o?`${a("doc_open",t)} \xB7 ${a("doc_page",t)} ${o}`:a("doc_open",t)}
+          @click=${()=>this._open(e)}
+          @keydown=${Ke(()=>{this._open(e)})}
         >
-          <div class="tdoc-title">${xt(t)}</div>
-          ${t.description?l`<div class="tdoc-desc">${t.description}</div>`:u}
+          <div class="tdoc-title">${fe(e)}</div>
+          ${e.description?l`<div class="tdoc-desc">${e.description}</div>`:u}
           <div class="tdoc-meta">
-            ${d}${a?l` · <span class="tdoc-pagetag">${r("doc_page",e)} ${a}</span>`:u}
+            ${d}${o?l` · <span class="tdoc-pagetag">${a("doc_page",t)} ${o}</span>`:u}
           </div>
         </div>
         ${this.canWrite&&s&&this.taskId?l`<input
@@ -3220,24 +3041,25 @@ ${R(n.notes)}</div>`:""}
               type="number"
               min="1"
               inputmode="numeric"
-              aria-label=${r("doc_page",e)}
-              title=${r("doc_page",e)}
-              placeholder=${r("doc_page",e)}
-              .value=${Ct(a?String(a):"")}
+              aria-label=${a("doc_page",t)}
+              title=${a("doc_page",t)}
+              placeholder=${a("doc_page",t)}
+              .value=${Re(o?String(o):"")}
               ?disabled=${this._busy}
-              @change=${h=>{let p=parseInt(h.target.value,10);this._setPage(t,Number.isFinite(p)&&p>=1?p:0)}}
+              @change=${p=>{let h=parseInt(p.target.value,10);this._setPage(e,Number.isFinite(h)&&h>=1?h:0)}}
             />`:u}
-        <button class="icon-btn" title=${r("doc_open",e)} @click=${()=>this._open(t)}>
-          <ha-icon icon=${i?"mdi:eye-outline":"mdi:open-in-new"}></ha-icon>
+        <button class="icon-btn" title=${a("doc_open",t)} @click=${()=>this._open(e)}>
+          <ha-icon icon=${r?"mdi:eye-outline":"mdi:open-in-new"}></ha-icon>
         </button>
-        ${i?l`<button class="icon-btn" title=${r("doc_download",e)} @click=${()=>this._download(t)}>
+        ${r?l`<button class="icon-btn" title=${a("doc_download",t)} @click=${()=>this._download(e)}>
               <ha-icon icon="mdi:download"></ha-icon>
             </button>`:u}
-        ${this.canWrite?l`<button class="icon-btn" title=${r("doc_unlink",e)} ?disabled=${this._busy} @click=${()=>this._unlink(t)}>
+        ${this.canWrite?l`<button class="icon-btn" title=${a("doc_unlink",t)} ?disabled=${this._busy} @click=${()=>this._unlink(e)}>
               <ha-icon icon="mdi:link-variant-off"></ha-icon>
             </button>`:u}
       </div>
-    `}};Tt.styles=F`
+    `}};je.styles=N`
+    ${Qs}
     :host { display: block; }
     .task-docs { margin-top: 20px; }
     h3 {
@@ -3251,7 +3073,7 @@ ${R(n.notes)}</div>`:""}
     .doc-filter { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px; }
     .doc-filter ha-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color, #888); }
     .doc-filter input {
-      flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: var(--ms-radius-6, 6px);
+      flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: var(--ha-border-radius-md, 8px);
       border: 1px solid var(--divider-color); background: var(--card-background-color, #fff);
       color: var(--primary-text-color);
     }
@@ -3261,7 +3083,7 @@ ${R(n.notes)}</div>`:""}
       border: 1px solid var(--divider-color); border-radius: 8px;
     }
     .tdoc-icon { color: var(--primary-color); --mdc-icon-size: 22px; flex: none; }
-    .tdoc-info { flex: 1; min-width: 0; cursor: pointer; border-radius: var(--ms-radius-6, 6px); }
+    .tdoc-info { flex: 1; min-width: 0; cursor: pointer; border-radius: var(--ha-border-radius-md, 8px); }
     .tdoc-info:hover .tdoc-title { text-decoration: underline; }
     .tdoc-info:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
     .tdoc-title { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3269,7 +3091,7 @@ ${R(n.notes)}</div>`:""}
     .tdoc-desc { font-size: 12px; color: var(--secondary-text-color, #888); white-space: pre-line; }
     .tdoc-pagetag { color: var(--primary-color); font-weight: 500; }
     .tdoc-page {
-      flex: none; width: 76px; padding: 5px 8px; border-radius: var(--ms-radius-6, 6px); font: inherit; font-size: 13px;
+      flex: none; width: 76px; padding: 5px 8px; border-radius: var(--ha-border-radius-md, 8px); font: inherit; font-size: 13px;
       background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
@@ -3284,19 +3106,19 @@ ${R(n.notes)}</div>`:""}
     .icon-btn ha-icon { --mdc-icon-size: 20px; }
     .tdoc-attach { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
     .tdoc-select {
-      flex: 1; min-width: 160px; padding: 6px 10px; border-radius: var(--ms-radius-6, 6px); font: inherit;
+      flex: 1; min-width: 160px; padding: 6px 10px; border-radius: var(--ha-border-radius-md, 8px); font: inherit;
       background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
     .tdoc-btn {
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      padding: 6px 12px; border-radius: var(--ms-radius-6, 6px); font: inherit; font-size: 13px;
+      padding: 6px 12px; border-radius: var(--ha-border-radius-md, 8px); font: inherit; font-size: 13px;
       background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
     .tdoc-btn ha-icon { --mdc-icon-size: 18px; }
     .tdoc-btn[disabled] { opacity: 0.5; pointer-events: none; }
-  `,_([T({attribute:!1})],Tt.prototype,"hass",2),_([T({attribute:!1})],Tt.prototype,"entryId",2),_([T({attribute:!1})],Tt.prototype,"taskId",2),_([T({attribute:!1})],Tt.prototype,"partId",2),_([T({type:Boolean})],Tt.prototype,"canWrite",2),_([v()],Tt.prototype,"_docs",2),_([v()],Tt.prototype,"_loaded",2),_([v()],Tt.prototype,"_busy",2),_([v()],Tt.prototype,"_error",2),_([v()],Tt.prototype,"_attachId",2),_([v()],Tt.prototype,"_filter",2);customElements.get("maintenance-task-documents")||customElements.define("maintenance-task-documents",Tt);var ci=F`
+  `,_([S({attribute:!1})],je.prototype,"hass",2),_([S({attribute:!1})],je.prototype,"entryId",2),_([S({attribute:!1})],je.prototype,"taskId",2),_([S({attribute:!1})],je.prototype,"partId",2),_([S({type:Boolean})],je.prototype,"canWrite",2),_([v()],je.prototype,"_docs",2),_([v()],je.prototype,"_loaded",2),_([v()],je.prototype,"_busy",2),_([v()],je.prototype,"_error",2),_([v()],je.prototype,"_attachId",2),_([v()],je.prototype,"_filter",2);customElements.get("maintenance-task-documents")||customElements.define("maintenance-task-documents",je);var gi=N`
   .part-pill {
     display: inline-flex;
     align-items: center;
@@ -3328,7 +3150,7 @@ ${R(n.notes)}</div>`:""}
     color: var(--primary-color);
     background: color-mix(in srgb, var(--primary-color) 10%, transparent);
   }
-`,di=F`
+`,_i=N`
   .part-form {
     display: flex;
     flex-direction: column;
@@ -3440,11 +3262,11 @@ ${R(n.notes)}</div>`:""}
     opacity: 0.6;
     cursor: default;
   }
-`;function Kl(n){let o=n.package_size;return typeof o=="number"&&Number.isFinite(o)&&o>0?o:1}var jt=class extends B{constructor(){super();this.notBooked=!1;this.formOnly=!1;this.current=!1;this._open=!1;this._qty="";this._invalid=!1;this._busy=!1;this._error="";this.addEventListener("click",t=>t.stopPropagation())}get _lang(){return G(this.hass)}firstUpdated(){this.formOnly&&this._start()}focus(){this.shadowRoot?.querySelector("button, input")?.focus()}_askHost(){this.dispatchEvent(new CustomEvent("part-form-open",{detail:{kind:"use"},bubbles:!0,composed:!0}))}_start(){this._qty=String(Kl(this.sparePart)),this._invalid=!1,this._error="",this._open=!0,this.updateComplete.then(()=>this.shadowRoot?.querySelector("input")?.select())}_close(){this._open=!1,this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}async _use(){if(this._busy)return;let t=parseFloat(this._qty);if(!Number.isFinite(t)||t<=0){this._invalid=!0;return}this._invalid=!1;let e=await U(this,{type:"maintenance_supporter/part/use",entry_id:this.entryId,part_id:this.sparePart.id,quantity:t},{busy:i=>{this._busy=i},onError:i=>{this._error=i}});e!==void 0&&(this.dispatchEvent(new CustomEvent("part-used",{detail:{partId:this.sparePart.id,stock:e?.stock??0,restoring:e?.restoring??0},bubbles:!0,composed:!0})),this._close())}render(){let t=this._lang;return this.formOnly?this._open?l`
+`;function Wc(i){let n=i.package_size;return typeof n=="number"&&Number.isFinite(n)&&n>0?n:1}var Ee=class extends B{constructor(){super();this.notBooked=!1;this.formOnly=!1;this.current=!1;this._open=!1;this._qty="";this._invalid=!1;this._busy=!1;this._error="";this.addEventListener("click",e=>e.stopPropagation())}get _lang(){return K(this.hass)}firstUpdated(){this.formOnly&&this._start()}focus(){this.shadowRoot?.querySelector("button, input")?.focus()}_askHost(){this.dispatchEvent(new CustomEvent("part-form-open",{detail:{kind:"use"},bubbles:!0,composed:!0}))}_start(){this._qty=String(Wc(this.sparePart)),this._invalid=!1,this._error="",this._open=!0,this.updateComplete.then(()=>this.shadowRoot?.querySelector("input")?.select())}_close(){this._open=!1,this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}async _use(){if(this._busy)return;let e=parseFloat(this._qty);if(!Number.isFinite(e)||e<=0){this._invalid=!0;return}this._invalid=!1;let t=await U(this,{type:"maintenance_supporter/part/use",entry_id:this.entryId,part_id:this.sparePart.id,quantity:e},{busy:r=>{this._busy=r},onError:r=>{this._error=r}});t!==void 0&&(this.dispatchEvent(new CustomEvent("part-used",{detail:{partId:this.sparePart.id,stock:t?.stock??0,restoring:t?.restoring??0},bubbles:!0,composed:!0})),this._close())}render(){let e=this._lang;return this.formOnly?this._open?l`
       <div class="part-form use-form">
         <div class="foot">
           <label class="amount">
-            <span class="f-label">${r("part_use_how_many",t)}</span>
+            <span class="f-label">${a("part_use_how_many",e)}</span>
             <span class="use-field">
               <input
                 class=${this._invalid?"invalid":""}
@@ -3452,28 +3274,28 @@ ${R(n.notes)}</div>`:""}
                 min="0"
                 step="any"
                 inputmode="decimal"
-                .value=${Ct(this._qty)}
-                @input=${e=>this._qty=e.target.value}
-                @keydown=${Ue(()=>{this._use()},()=>this._close())}
+                .value=${Re(this._qty)}
+                @input=${t=>this._qty=t.target.value}
+                @keydown=${si(()=>{this._use()},()=>this._close())}
               />
-              ${this.sparePart.unit?l`<span class="unit">${this.sparePart.unit}</span>`:u}
+              ${this.sparePart.unit?l`<span class="unit">${Yt(this.sparePart.unit,e)}</span>`:u}
             </span>
           </label>
           <span class="actions">
-            <button class="part-pill cancel use-cancel" @click=${()=>this._close()}>${r("cancel",t)}</button>
-            <button class="use-pill part-pill confirm" title=${r("part_use_hint",t)} .disabled=${this._busy} @click=${()=>this._use()}>
-              <ha-icon icon="mdi:check"></ha-icon>${r("part_use",t)}
+            <button class="part-pill cancel use-cancel" @click=${()=>this._close()}>${a("cancel",e)}</button>
+            <button class="use-pill part-pill confirm" title=${a("part_use_hint",e)} .disabled=${this._busy} @click=${()=>this._use()}>
+              <ha-icon icon="mdi:check"></ha-icon>${a("part_use",e)}
             </button>
           </span>
         </div>
-        ${this.notBooked?l`<div class="note">${r("part_use_not_booked",t)}</div>`:u}
-        ${this._error?pt("error",this._error):u}
+        ${this.notBooked?l`<div class="note">${a("part_use_not_booked",e)}</div>`:u}
+        ${this._error?he("error",this._error):u}
       </div>
-    `:u:l`<button class="use-pill part-pill" title=${r("part_use_hint",t)}
+    `:u:l`<button class="use-pill part-pill" title=${a("part_use_hint",e)}
         aria-expanded=${this.current?"true":"false"}
         @click=${()=>this._askHost()}>
-        <ha-icon icon="mdi:package-variant-minus"></ha-icon>${r("part_use",t)}
-      </button>`}};jt.styles=[ci,di,F`
+        <ha-icon icon="mdi:package-variant-minus"></ha-icon>${a("part_use",e)}
+      </button>`}};Ee.styles=[gi,_i,N`
     :host {
       display: inline-flex;
       max-width: 100%;
@@ -3511,70 +3333,70 @@ ${R(n.notes)}</div>`:""}
     .use-field input {
       width: 96px;
     }
-  `],_([T({attribute:!1})],jt.prototype,"hass",2),_([T({attribute:!1})],jt.prototype,"entryId",2),_([T({attribute:!1})],jt.prototype,"sparePart",2),_([T({type:Boolean})],jt.prototype,"notBooked",2),_([T({type:Boolean,attribute:"form-only",reflect:!0})],jt.prototype,"formOnly",2),_([T({type:Boolean,reflect:!0})],jt.prototype,"current",2),_([v()],jt.prototype,"_open",2),_([v()],jt.prototype,"_qty",2),_([v()],jt.prototype,"_invalid",2),_([v()],jt.prototype,"_busy",2),_([v()],jt.prototype,"_error",2);customElements.get("ms-part-use")||customElements.define("ms-part-use",jt);function Gl(n){return ls(n)}var Le=n=>n.trim()===""?NaN:parseFloat(n),et=class extends B{constructor(){super();this.currencySymbol="\u20AC";this.onUse=!1;this.formOnly=!1;this.current=!1;this._open=!1;this._qty="";this._price="";this._total="";this._date="";this._dateShown=!1;this._expires="";this._expiresShown=!1;this._expiresAuto=!1;this._notes="";this._notesShown=!1;this._invalid="";this._busy=!1;this._error="";this.addEventListener("click",t=>t.stopPropagation())}get _lang(){return G(this.hass)}firstUpdated(){this.formOnly&&this._start()}focus(){this.shadowRoot?.querySelector("button, input")?.focus()}_askHost(){this.dispatchEvent(new CustomEvent("part-form-open",{detail:{kind:"buy"},bubbles:!0,composed:!0}))}_start(){let t=this.sparePart;this._qty=String(Gl(t)),this._price=typeof t.cost=="number"?String(t.cost):"",this._total="",this._followPrice(),this._date=yt(),this._dateShown=!1,this._expires=t.reuse?"":ur(this._date,t.shelf_life_days),this._expiresAuto=this._expires!=="",this._expiresShown=this._expires!=="",this._notes="",this._notesShown=!1,this._invalid="",this._error="",this._open=!0,this.updateComplete.then(()=>this.shadowRoot?.querySelector("input.qty")?.select())}_close(){this._open=!1,this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}_followPrice(){let t=Le(this._qty),e=Le(this._price);Number.isFinite(t)&&Number.isFinite(e)?this._total=String(os(t*e)):this._price.trim()===""&&(this._total="")}_followTotal(){let t=Le(this._qty),e=Le(this._total);Number.isFinite(t)&&t>0&&Number.isFinite(e)?this._price=String(os(e/t)):this._total.trim()===""&&(this._price="")}async _record(){if(this._busy)return;let t=Le(this._qty),e=Le(this._total);if(!Number.isFinite(t)||t<=0){this._invalid="qty";return}if(this._total.trim()!==""&&(!Number.isFinite(e)||e<0)){this._invalid="total";return}let i=[...this.shadowRoot?.querySelectorAll("ms-date-field")??[]].find(c=>c.invalid);if(i){i.focus();return}if(this._expires&&this._expires<(this._date||yt())){this._invalid="expires",this._error=r("part_expires_too_early",this._lang);return}this._invalid="";let s={type:"maintenance_supporter/part/purchase",entry_id:this.entryId,part_id:this.sparePart.id,quantity:t};this._total.trim()!==""&&(s.cost=os(e)),this._date&&this._date!==yt()&&(s.date=this._date),this._expires?s.expires=this._expires:!this.sparePart.reuse&&this.sparePart.shelf_life_days&&(s.expires=null),this._notes.trim()&&(s.notes=this._notes.trim());let a=await U(this,s,{busy:c=>{this._busy=c},onError:c=>{this._error=c}});a!==void 0&&(this.dispatchEvent(new CustomEvent("part-bought",{detail:{partId:this.sparePart.id,stock:a?.stock??0},bubbles:!0,composed:!0})),this._close())}_keys(t){t.target?.tagName==="INPUT"&&Ue(()=>{this._record()},()=>this._close())(t)}_add(t){t==="date"?this._dateShown=!0:t==="expires"?this._expiresShown=!0:this._notesShown=!0;let e=t==="notes"?"input.notes-input":`.f.${t==="date"?"bought-on":"expires"} ms-date-field`;this.updateComplete.then(()=>{let i=this.shadowRoot?.querySelector(e);(i?.shadowRoot?.querySelector("input")??i)?.focus()})}render(){let t=this._lang;if(!this.formOnly)return l`<button class="buy-pill part-pill" title=${r("part_bought_hint",t)}
+  `],_([S({attribute:!1})],Ee.prototype,"hass",2),_([S({attribute:!1})],Ee.prototype,"entryId",2),_([S({attribute:!1})],Ee.prototype,"sparePart",2),_([S({type:Boolean})],Ee.prototype,"notBooked",2),_([S({type:Boolean,attribute:"form-only",reflect:!0})],Ee.prototype,"formOnly",2),_([S({type:Boolean,reflect:!0})],Ee.prototype,"current",2),_([v()],Ee.prototype,"_open",2),_([v()],Ee.prototype,"_qty",2),_([v()],Ee.prototype,"_invalid",2),_([v()],Ee.prototype,"_busy",2),_([v()],Ee.prototype,"_error",2);customElements.get("ms-part-use")||customElements.define("ms-part-use",Ee);function Kc(i){return ur(i)}var zt=i=>i.trim()===""?NaN:parseFloat(i),re=class extends B{constructor(){super();this.currencySymbol="\u20AC";this.onUse=!1;this.formOnly=!1;this.current=!1;this._open=!1;this._qty="";this._price="";this._total="";this._date="";this._dateShown=!1;this._expires="";this._expiresShown=!1;this._expiresAuto=!1;this._notes="";this._notesShown=!1;this._invalid="";this._busy=!1;this._error="";this.addEventListener("click",e=>e.stopPropagation())}get _lang(){return K(this.hass)}firstUpdated(){this.formOnly&&this._start()}focus(){this.shadowRoot?.querySelector("button, input")?.focus()}_askHost(){this.dispatchEvent(new CustomEvent("part-form-open",{detail:{kind:"buy"},bubbles:!0,composed:!0}))}_start(){let e=this.sparePart;this._qty=String(Kc(e)),this._price=typeof e.cost=="number"?String(e.cost):"",this._total="",this._followPrice(),this._date=_e(),this._dateShown=!1,this._expires=e.reuse?"":Rn(this._date,e.shelf_life_days),this._expiresAuto=this._expires!=="",this._expiresShown=this._expires!=="",this._notes="",this._notesShown=!1,this._invalid="",this._error="",this._open=!0,this.updateComplete.then(()=>this.shadowRoot?.querySelector("input.qty")?.select())}_close(){this._open=!1,this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}_followPrice(){let e=zt(this._qty),t=zt(this._price);Number.isFinite(e)&&Number.isFinite(t)?this._total=String(pr(e*t)):this._price.trim()===""&&(this._total="")}_followTotal(){let e=zt(this._qty),t=zt(this._total);Number.isFinite(e)&&e>0&&Number.isFinite(t)?this._price=String(pr(t/e)):this._total.trim()===""&&(this._price="")}async _record(){if(this._busy)return;let e=zt(this._qty),t=zt(this._total);if(!Number.isFinite(e)||e<=0){this._invalid="qty";return}if(this._total.trim()!==""&&(!Number.isFinite(t)||t<0)){this._invalid="total";return}if(vr(this.shadowRoot))return;if(this._expires&&this._expires<(this._date||_e())){this._invalid="expires",this._error=a("part_expires_too_early",this._lang);return}this._invalid="";let r={type:"maintenance_supporter/part/purchase",entry_id:this.entryId,part_id:this.sparePart.id,quantity:e};this._total.trim()!==""&&(r.cost=pr(t)),this._date&&this._date!==_e()&&(r.date=this._date),this._expires?r.expires=this._expires:!this.sparePart.reuse&&this.sparePart.shelf_life_days&&(r.expires=null),this._notes.trim()&&(r.notes=this._notes.trim());let s=await U(this,r,{busy:o=>{this._busy=o},onError:o=>{this._error=o}});s!==void 0&&(this.dispatchEvent(new CustomEvent("part-bought",{detail:{partId:this.sparePart.id,stock:s?.stock??0},bubbles:!0,composed:!0})),this._close())}_keys(e){e.target?.tagName==="INPUT"&&si(()=>{this._record()},()=>this._close())(e)}_add(e){e==="date"?this._dateShown=!0:e==="expires"?this._expiresShown=!0:this._notesShown=!0;let t=e==="notes"?"input.notes-input":`.f.${e==="date"?"bought-on":"expires"} ms-date-field`;this.updateComplete.then(()=>{let r=this.shadowRoot?.querySelector(t);(r?.shadowRoot?.querySelector("input")??r)?.focus()})}render(){let e=this._lang;if(!this.formOnly)return l`<button class="buy-pill part-pill" title=${a("part_bought_hint",e)}
         aria-expanded=${this.current?"true":"false"}
         @click=${()=>this._askHost()}>
-        <ha-icon icon="mdi:cart-plus"></ha-icon>${r("part_bought",t)}
-      </button>`;if(!this._open)return u;let e=this.sparePart,i=typeof e.package_size=="number"&&e.package_size>0?e.package_size:null,s=Le(this._qty),a=this.currencySymbol,c=!e.reuse,d=[];return this._dateShown||d.push(["date","mdi:calendar-edit",r("part_bought_other_day",t)]),c&&!this._expiresShown&&d.push(["expires","mdi:timer-sand",r("part_expires_add",t)]),this._notesShown||d.push(["notes","mdi:note-plus-outline",r("part_bought_add_note",t)]),l`
-      <div class="part-form buy-form" @keydown=${h=>this._keys(h)}>
+        <ha-icon icon="mdi:cart-plus"></ha-icon>${a("part_bought",e)}
+      </button>`;if(!this._open)return u;let t=this.sparePart,r=typeof t.package_size=="number"&&t.package_size>0?t.package_size:null,s=zt(this._qty),o=this.currencySymbol,c=!t.reuse,d=[];return this._dateShown||d.push(["date","mdi:calendar-edit",a("part_bought_other_day",e)]),c&&!this._expiresShown&&d.push(["expires","mdi:timer-sand",a("part_expires_add",e)]),this._notesShown||d.push(["notes","mdi:note-plus-outline",a("part_bought_add_note",e)]),l`
+      <div class="part-form buy-form" @keydown=${p=>this._keys(p)}>
         <div class="grid amounts">
           <label class="f">
-            <span>${i?r("part_bought_packages",t).replace("{size}",Rt(i,e.unit,t)):r("part_bought_quantity",t)}</span>
+            <span>${r?a("part_bought_packages",e).replace("{size}",Ce(r,t.unit,e)):a("part_bought_quantity",e)}</span>
             <input class="qty ${this._invalid==="qty"?"invalid":""}" type="number" min="0" step="any" inputmode="decimal"
-              .value=${Ct(this._qty)}
-              @input=${h=>{this._qty=h.target.value,this._followPrice()}} />
+              .value=${Re(this._qty)}
+              @input=${p=>{this._qty=p.target.value,this._followPrice()}} />
           </label>
           <label class="f">
-            <span>${i?r("part_bought_price_package",t):r("part_bought_price_each",t)} (${a})</span>
+            <span>${r?a("part_bought_price_package",e):a("part_bought_price_each",e)} (${o})</span>
             <input class="price" type="number" min="0" step="0.01" inputmode="decimal"
-              .value=${Ct(this._price)}
-              @input=${h=>{this._price=h.target.value,this._followPrice()}} />
+              .value=${Re(this._price)}
+              @input=${p=>{this._price=p.target.value,this._followPrice()}} />
           </label>
           <label class="f">
-            <span>${r("part_bought_total",t)} (${a})</span>
+            <span>${a("part_bought_total",e)} (${o})</span>
             <input class="total ${this._invalid==="total"?"invalid":""}" type="number" min="0" step="0.01" inputmode="decimal"
-              .value=${Ct(this._total)}
-              @input=${h=>{this._total=h.target.value,this._followTotal()}} />
+              .value=${Re(this._total)}
+              @input=${p=>{this._total=p.target.value,this._followTotal()}} />
           </label>
         </div>
         ${this._dateShown||c&&this._expiresShown?l`<div class="grid dates">
               ${this._dateShown?l`<div class="f date bought-on">
-                    <span>${r("part_bought_date",t)}</span>
-                    <ms-date-field compact kind="date" .hass=${this.hass} .lang=${t} .value=${this._date}
-                      @value-changed=${h=>{this._date=h.detail.value||yt(),this._expiresAuto&&(this._expires=ur(this._date,e.shelf_life_days))}}></ms-date-field>
+                    <span>${a("part_bought_date",e)}</span>
+                    <ms-date-field compact kind="date" .hass=${this.hass} .lang=${e} .value=${this._date}
+                      @value-changed=${p=>{this._date=p.detail.value||_e(),this._expiresAuto&&(this._expires=Rn(this._date,t.shelf_life_days))}}></ms-date-field>
                   </div>`:u}
               ${c&&this._expiresShown?l`<div class="f date expires">
-                    <span>${r("part_expires",t)}</span>
-                    <ms-date-field compact month-end clearable kind="date" .hass=${this.hass} .lang=${t} .value=${this._expires}
-                      @value-changed=${h=>{this._expires=h.detail.value||"",this._expiresAuto=!1,this._invalid==="expires"&&(this._invalid="",this._error="")}}></ms-date-field>
+                    <span>${a("part_expires",e)}</span>
+                    <ms-date-field compact month-end clearable kind="date" .hass=${this.hass} .lang=${e} .value=${this._expires}
+                      @value-changed=${p=>{this._expires=p.detail.value||"",this._expiresAuto=!1,this._invalid==="expires"&&(this._invalid="",this._error="")}}></ms-date-field>
                   </div>`:u}
             </div>`:u}
         ${this._notesShown?l`<label class="f notes">
-              <span>${r("notes_label",t)}</span>
-              <input class="notes-input" type="text" maxlength="2000" placeholder=${r("part_bought_note",t)}
+              <span>${a("notes_label",e)}</span>
+              <input class="notes-input" type="text" maxlength="2000" placeholder=${a("part_bought_note",e)}
                 .value=${this._notes}
-                @input=${h=>this._notes=h.target.value} />
+                @input=${p=>this._notes=p.target.value} />
             </label>`:u}
         ${d.length?l`<div class="more">
-              ${d.map(([h,p,g])=>l`<button type="button" class="add" data-add=${h} @click=${()=>this._add(h)}>
-                <ha-icon icon=${p}></ha-icon>${g}
+              ${d.map(([p,h,m])=>l`<button type="button" class="add" data-add=${p} @click=${()=>this._add(p)}>
+                <ha-icon icon=${h}></ha-icon>${m}
               </button>`)}
             </div>`:u}
-        ${this.onUse?l`<div class="note">${r("part_bought_on_use",t)}</div>`:u}
-        ${this._error?pt("error",this._error):u}
+        ${this.onUse?l`<div class="note">${a("part_bought_on_use",e)}</div>`:u}
+        ${this._error?he("error",this._error):u}
         <div class="foot">
           <span class="adds">
-            ${Number.isFinite(s)&&s>0?r("part_bought_adds",t).replace("{qty}",Rt(cs(e,s),e.unit,t)):u}
+            ${Number.isFinite(s)&&s>0?a("part_bought_adds",e).replace("{qty}",Ce(hr(t,s),t.unit,e)):u}
           </span>
           <span class="actions">
-            <button class="part-pill cancel" @click=${()=>this._close()}>${r("cancel",t)}</button>
+            <button class="part-pill cancel" @click=${()=>this._close()}>${a("cancel",e)}</button>
             <button class="buy-pill part-pill confirm" .disabled=${this._busy} @click=${()=>this._record()}>
-              <ha-icon icon="mdi:check"></ha-icon>${r("part_bought_confirm",t)}
+              <ha-icon icon="mdi:check"></ha-icon>${a("part_bought_confirm",e)}
             </button>
           </span>
         </div>
       </div>
-    `}};et.styles=[ci,di,F`
+    `}};re.styles=[gi,_i,N`
     :host {
       display: inline-flex;
       max-width: 100%;
@@ -3594,7 +3416,7 @@ ${R(n.notes)}</div>`:""}
     .grid.dates {
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     }
-  `],_([T({attribute:!1})],et.prototype,"hass",2),_([T({attribute:!1})],et.prototype,"entryId",2),_([T({attribute:!1})],et.prototype,"sparePart",2),_([T({attribute:!1})],et.prototype,"currencySymbol",2),_([T({type:Boolean})],et.prototype,"onUse",2),_([T({type:Boolean,attribute:"form-only",reflect:!0})],et.prototype,"formOnly",2),_([T({type:Boolean,reflect:!0})],et.prototype,"current",2),_([v()],et.prototype,"_open",2),_([v()],et.prototype,"_qty",2),_([v()],et.prototype,"_price",2),_([v()],et.prototype,"_total",2),_([v()],et.prototype,"_date",2),_([v()],et.prototype,"_dateShown",2),_([v()],et.prototype,"_expires",2),_([v()],et.prototype,"_expiresShown",2),_([v()],et.prototype,"_notes",2),_([v()],et.prototype,"_notesShown",2),_([v()],et.prototype,"_invalid",2),_([v()],et.prototype,"_busy",2),_([v()],et.prototype,"_error",2);customElements.get("ms-part-purchase")||customElements.define("ms-part-purchase",et);var at=class extends B{constructor(){super();this.lang="en";this.label="";this.value="1";this.unit="";this.max=null;this.dateLabel="";this.confirmLabel="";this.confirmIcon="mdi:check";this.danger=!1;this.hint="";this.check=t=>t>0;this.busy=!1;this.error="";this._qty="";this._date="";this._invalid=!1;this.addEventListener("click",t=>t.stopPropagation())}firstUpdated(){this._qty=this.value;let t=this.shadowRoot?.querySelector("input.qty");t&&(t.value=this.value,t.select())}focus(){this.shadowRoot?.querySelector("input.qty")?.focus()}_amount(){let t=this._qty.trim()===""?NaN:Number(this._qty);return!Number.isFinite(t)||!this.check(t)||this.max!==null&&t>this.max?null:t}_commit(){if(this.busy)return;let t=this._amount();if(this._invalid=t===null,t===null)return;let e=this.shadowRoot?.querySelector("ms-date-field");if(e?.invalid){e.focus();return}this.dispatchEvent(new CustomEvent("quick-commit",{detail:{amount:t,date:this._date},bubbles:!0,composed:!0}))}_cancel(){this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}_keys(t){t.target?.tagName==="INPUT"&&(t.key==="Enter"?this._commit():t.key==="Escape"&&this._cancel())}render(){let t=this.lang,e=this._amount(),i=l`
+  `],_([S({attribute:!1})],re.prototype,"hass",2),_([S({attribute:!1})],re.prototype,"entryId",2),_([S({attribute:!1})],re.prototype,"sparePart",2),_([S({attribute:!1})],re.prototype,"currencySymbol",2),_([S({type:Boolean})],re.prototype,"onUse",2),_([S({type:Boolean,attribute:"form-only",reflect:!0})],re.prototype,"formOnly",2),_([S({type:Boolean,reflect:!0})],re.prototype,"current",2),_([v()],re.prototype,"_open",2),_([v()],re.prototype,"_qty",2),_([v()],re.prototype,"_price",2),_([v()],re.prototype,"_total",2),_([v()],re.prototype,"_date",2),_([v()],re.prototype,"_dateShown",2),_([v()],re.prototype,"_expires",2),_([v()],re.prototype,"_expiresShown",2),_([v()],re.prototype,"_notes",2),_([v()],re.prototype,"_notesShown",2),_([v()],re.prototype,"_invalid",2),_([v()],re.prototype,"_busy",2),_([v()],re.prototype,"_error",2);customElements.get("ms-part-purchase")||customElements.define("ms-part-purchase",re);var oe=class extends B{constructor(){super();this.lang="en";this.label="";this.value="1";this.unit="";this.max=null;this.dateLabel="";this.confirmLabel="";this.confirmIcon="mdi:check";this.danger=!1;this.hint="";this.check=e=>e>0;this.busy=!1;this.error="";this._qty="";this._date="";this._invalid=!1;this.addEventListener("click",e=>e.stopPropagation())}firstUpdated(){this._qty=this.value;let e=this.shadowRoot?.querySelector("input.qty");e&&(e.value=this.value,e.select())}focus(){this.shadowRoot?.querySelector("input.qty")?.focus()}_amount(){let e=this._qty.trim()===""?NaN:Number(this._qty);return!Number.isFinite(e)||!this.check(e)||this.max!==null&&e>this.max?null:e}_commit(){if(this.busy)return;let e=this._amount();this._invalid=e===null,e!==null&&(vr(this.shadowRoot)||this.dispatchEvent(new CustomEvent("quick-commit",{detail:{amount:e,date:this._date},bubbles:!0,composed:!0})))}_cancel(){this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}_keys(e){e.target?.tagName==="INPUT"&&(e.key==="Enter"?this._commit():e.key==="Escape"&&this._cancel())}render(){let e=this.lang,t=this._amount(),r=l`
       <label class="f amount">
         <span>${this.label}</span>
         <span class="amount-line">
@@ -3606,32 +3428,32 @@ ${R(n.notes)}</div>`:""}
             max=${this.max??u}
             @input=${c=>{this._qty=c.target.value,this._invalid=!1}}
           />
-          ${this.unit?l`<span class="unit">${this.unit}</span>`:u}
+          ${this.unit?l`<span class="unit">${Yt(this.unit,e)}</span>`:u}
         </span>
       </label>`,s=l`
       <span class="actions">
-        <button class="part-pill cancel" @click=${()=>this._cancel()}>${r("cancel",t)}</button>
+        <button class="part-pill cancel" @click=${()=>this._cancel()}>${a("cancel",e)}</button>
         <button class="part-pill confirm ${this.danger?"danger":""}" .disabled=${this.busy} @click=${()=>this._commit()}>
           <ha-icon icon=${this.confirmIcon}></ha-icon>${this.confirmLabel}
         </button>
-      </span>`,a=l`
-      ${this.preview&&e!==null?l`<div class="note preview">${this.preview(e)}</div>`:u}
+      </span>`,o=l`
+      ${this.preview&&t!==null?l`<div class="note preview">${this.preview(t)}</div>`:u}
       ${this.hint?l`<div class="note hint">${this.hint}</div>`:u}
-      ${this.error?pt("error",this.error):u}`;return l`
+      ${this.error?he("error",this.error):u}`;return l`
       <div class="part-form quick-form ${this.dateLabel?"dated":"plain"}" @keydown=${c=>this._keys(c)}>
         ${this.dateLabel?l`<div class="grid fields">
-                ${i}
+                ${r}
                 <div class="f date">
                   <span>${this.dateLabel}</span>
-                  <ms-date-field compact clearable kind="date" .hass=${this.hass} .lang=${t} .value=${this._date}
+                  <ms-date-field compact clearable kind="date" .hass=${this.hass} .lang=${e} .value=${this._date}
                     @value-changed=${c=>this._date=c.detail.value||""}></ms-date-field>
                 </div>
               </div>
-              ${a}
-              <div class="foot"><span></span>${s}</div>`:l`<div class="foot">${i}${s}</div>
-              ${a}`}
+              ${o}
+              <div class="foot"><span></span>${s}</div>`:l`<div class="foot">${r}${s}</div>
+              ${o}`}
       </div>
-    `}};at.styles=[ci,di,F`
+    `}};oe.styles=[gi,_i,N`
     :host {
       display: block;
       width: 100%;
@@ -3666,309 +3488,309 @@ ${R(n.notes)}</div>`:""}
       background: var(--error-color, #db4437);
       border-color: var(--error-color, #db4437);
     }
-  `],_([T({attribute:!1})],at.prototype,"hass",2),_([T()],at.prototype,"lang",2),_([T()],at.prototype,"label",2),_([T()],at.prototype,"value",2),_([T()],at.prototype,"unit",2),_([T({attribute:!1})],at.prototype,"max",2),_([T({attribute:"date-label"})],at.prototype,"dateLabel",2),_([T({attribute:"confirm-label"})],at.prototype,"confirmLabel",2),_([T({attribute:"confirm-icon"})],at.prototype,"confirmIcon",2),_([T({type:Boolean})],at.prototype,"danger",2),_([T()],at.prototype,"hint",2),_([T({attribute:!1})],at.prototype,"check",2),_([T({attribute:!1})],at.prototype,"preview",2),_([T({type:Boolean})],at.prototype,"busy",2),_([T()],at.prototype,"error",2),_([v()],at.prototype,"_qty",2),_([v()],at.prototype,"_date",2),_([v()],at.prototype,"_invalid",2);customElements.get("ms-part-quick-form")||customElements.define("ms-part-quick-form",at);var ho=/^mailto:([^?\s]+@[^?\s]+)(?:\?(.*))?$/i,Os=n=>{try{return decodeURIComponent(n)}catch{return n}};function uo(n){let o=ho.exec((n??"").trim());return o?Os(o[1]):null}function Yl(n){return(ho.exec(n.trim())?.[2]??"").split("&").filter(Boolean).map(t=>{let e=t.indexOf("=");return e<0?[Os(t).toLowerCase(),""]:[Os(t.slice(0,e)).toLowerCase(),Os(t.slice(e+1))]})}function As(n){return!!uo(n.product_url)&&!!n.order_lines?.length}function mo(n){let o=new Map;for(let t of n){if(!As(t))continue;let e=uo(t.product_url),i=e.toLowerCase(),s=o.get(i)??{address:e,link:t.product_url,parts:[]};s.parts.push(t),o.set(i,s)}return[...o.values()].map(({address:t,link:e,parts:i})=>{let s=Yl(e),a=s.find(([g])=>g==="subject")?.[1]||i.map(g=>g.name).join(", "),c=s.find(([g])=>g==="body")?.[1],d=i.map(g=>g.order_lines.join(`
+  `],_([S({attribute:!1})],oe.prototype,"hass",2),_([S()],oe.prototype,"lang",2),_([S()],oe.prototype,"label",2),_([S()],oe.prototype,"value",2),_([S()],oe.prototype,"unit",2),_([S({attribute:!1})],oe.prototype,"max",2),_([S({attribute:"date-label"})],oe.prototype,"dateLabel",2),_([S({attribute:"confirm-label"})],oe.prototype,"confirmLabel",2),_([S({attribute:"confirm-icon"})],oe.prototype,"confirmIcon",2),_([S({type:Boolean})],oe.prototype,"danger",2),_([S()],oe.prototype,"hint",2),_([S({attribute:!1})],oe.prototype,"check",2),_([S({attribute:!1})],oe.prototype,"preview",2),_([S({type:Boolean})],oe.prototype,"busy",2),_([S()],oe.prototype,"error",2),_([v()],oe.prototype,"_qty",2),_([v()],oe.prototype,"_date",2),_([v()],oe.prototype,"_invalid",2);customElements.get("ms-part-quick-form")||customElements.define("ms-part-quick-form",oe);var Lo=/^mailto:([^?\s]+@[^?\s]+)(?:\?(.*))?$/i,Fr=i=>{try{return decodeURIComponent(i)}catch{return i}};function Fo(i){let n=Lo.exec((i??"").trim());return n?Fr(n[1]):null}function Gc(i){return(Lo.exec(i.trim())?.[2]??"").split("&").filter(Boolean).map(e=>{let t=e.indexOf("=");return t<0?[Fr(e).toLowerCase(),""]:[Fr(e.slice(0,t)).toLowerCase(),Fr(e.slice(t+1))]})}function Nr(i){return!!Fo(i.product_url)&&!!i.order_lines?.length}function No(i){let n=new Map;for(let e of i){if(!Nr(e))continue;let t=Fo(e.product_url),r=t.toLowerCase(),s=n.get(r)??{address:t,link:e.product_url,parts:[]};s.parts.push(e),n.set(r,s)}return[...n.values()].map(({address:e,link:t,parts:r})=>{let s=Gc(t),o=s.find(([m])=>m==="subject")?.[1]||r.map(m=>m.name).join(", "),c=s.find(([m])=>m==="body")?.[1],d=r.map(m=>m.order_lines.join(`
 `)).join(`
 
-`),p=[["subject",a],...s.filter(([g])=>g!=="subject"&&g!=="body"),["body",c?`${c}
+`),h=[["subject",o],...s.filter(([m])=>m!=="subject"&&m!=="body"),["body",c?`${c}
 
-${d}`:d]].map(([g,m])=>`${encodeURIComponent(g)}=${encodeURIComponent(m)}`).join("&");return{address:t,url:`mailto:${t}?${p}`,partIds:i.map(g=>g.id)}})}var Xl=["charge","sharpen","clean","dry","refill","restore"],Ql=500,Zl={name:"",vendor:"",mpn:"",gtin:"",alt_gtins:"",storage_location:"",product_url:"",unit:"",cost:"",stock:"",reuse:"",restoring:"",shelf_life_days:"",cost_mode:"",reorder_threshold:"",restock_quantity:"",package_size:"",auto_buy_task:!0,notes:""},ht=class extends B{constructor(){super(...arguments);this.parts=[];this.canWrite=!1;this.currencySymbol="\u20AC";this.partsCostMode="purchase";this.fleet=!1;this.moveTargets=[];this._editing=null;this._opened=null;this._busy=!1;this._error="";this._formFor=null;this._docsFor=null;this._moveTo="";this._mailPick=new Set}get _lang(){return G(this.hass)}connectedCallback(){super.connectedCallback(),kt(this._lang).then(()=>this.requestUpdate())}willUpdate(t){super.willUpdate(t);let e=this._editing?.id;t.has("parts")&&e&&!this.parts.some(i=>i.id===e)&&(this._editing=null,this._moveTo=""),!(!t.has("entryId")||t.get("entryId")===void 0)&&(this._editing=null,this._opened=null,this._moveTo="",this._formFor=null,this._docsFor=null,this._mailPick=new Set,this._error="")}get _mailParts(){let t=this.parts.filter(e=>As(e));return t.length>=2?t:[]}_toggleMailPick(t,e){let i=new Set(this._mailPick);e?i.add(t.id):i.delete(t.id),this._mailPick=i}_renderMailBar(t){let e=this._lang,i=mo(t.filter(s=>this._mailPick.has(s.id)));return i.length?l`
+${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join("&");return{address:e,url:`mailto:${e}?${h}`,partIds:r.map(m=>m.id)}})}var Yc=["charge","sharpen","clean","dry","refill","restore"],Xc=500,Qc={name:"",vendor:"",mpn:"",gtin:"",alt_gtins:"",storage_location:"",product_url:"",unit:"",cost:"",stock:"",reuse:"",restoring:"",shelf_life_days:"",cost_mode:"",reorder_threshold:"",restock_quantity:"",package_size:"",auto_buy_task:!0,notes:""},pe=class extends B{constructor(){super(...arguments);this.parts=[];this.canWrite=!1;this.currencySymbol="\u20AC";this.partsCostMode="purchase";this.fleet=!1;this.moveTargets=[];this._editing=null;this._opened=null;this._busy=!1;this._error="";this._formFor=null;this._docsFor=null;this._moveTo="";this._mailPick=new Set;this._booked=new Map;this._shown=[];this._sourceOf=new WeakMap}get _lang(){return K(this.hass)}connectedCallback(){super.connectedCallback(),xe(this._lang).then(()=>this.requestUpdate())}willUpdate(e){super.willUpdate(e),(!this.hasUpdated||e.has("parts")||e.has("_booked"))&&this._layBooked();let t=this._editing?.id;e.has("parts")&&t&&!this.parts.some(r=>r.id===t)&&(this._editing=null,this._moveTo=""),!(!e.has("entryId")||e.get("entryId")===void 0)&&(this._editing=null,this._opened=null,this._moveTo="",this._formFor=null,this._docsFor=null,this._mailPick=new Set,this._error="")}_layBooked(){let e=this._booked;if(e.size){let t=new Set(this.parts),r=new Map([...e].filter(([,s])=>t.has(s.of)));r.size!==e.size&&(this._booked=e=r)}this._shown=e.size?this.parts.map(t=>{let r=e.get(t.id);if(!r)return t;let s={...t,...r.patch};return this._sourceOf.set(s,t),s}):this.parts}_book(e,t){let r=this._sourceOf.get(e)??e;if(!this.parts.includes(r))return;let s=this._booked.get(r.id),o=new Map(this._booked);o.set(r.id,{of:r,patch:{...s?.of===r?s.patch:{},...t}}),this._booked=o}get _mailParts(){let e=this._shown.filter(t=>Nr(t));return e.length>=2?e:[]}_toggleMailPick(e,t){let r=new Set(this._mailPick);t?r.add(e.id):r.delete(e.id),this._mailPick=r}_renderMailBar(e){let t=this._lang,r=No(e.filter(s=>this._mailPick.has(s.id)));return r.length?l`
       <div class="mail-bar">
-        ${i.map(s=>l`<a class="mail-order" href=${s.url} target="_blank" rel="noopener noreferrer"
-            @click=${()=>setTimeout(()=>{let a=new Set(this._mailPick);for(let c of s.partIds)a.delete(c);this._mailPick=a})}
-            ><ha-icon icon="mdi:email-fast-outline"></ha-icon>${r("part_mail_order",e).replace("{n}",K(s.partIds.length,e,0)).replace("{address}",s.address)}</a>`)}
-        <ha-icon-button class="mail-clear" title=${r("part_mail_clear",e)} @click=${()=>this._mailPick=new Set}
+        ${r.map(s=>l`<a class="mail-order" href=${s.url} target="_blank" rel="noopener noreferrer"
+            @click=${()=>setTimeout(()=>{let o=new Set(this._mailPick);for(let c of s.partIds)o.delete(c);this._mailPick=o})}
+            ><ha-icon icon="mdi:email-fast-outline"></ha-icon>${a("part_mail_order",t).replace("{n}",Y(s.partIds.length,t,0)).replace("{address}",s.address)}</a>`)}
+        <ha-icon-button class="mail-clear" title=${a("part_mail_clear",t)} @click=${()=>this._mailPick=new Set}
           ><ha-icon icon="mdi:close"></ha-icon
         ></ha-icon-button>
       </div>
-    `:u}_notifyChanged(){this.dispatchEvent(new CustomEvent("parts-changed",{bubbles:!0,composed:!0}))}_send(t){return this._error="",U(this,t,{busy:e=>{this._busy=e},onError:e=>{this._error=e}})}_openAdd(){this._editing={...Zl},this._opened=null,this._moveTo="",this._formFor=null,this._error="",this._revealEditForm()}async _move(){let t=this._editing;this._busy||!t?.id||!this._moveTo||await this._send({type:"maintenance_supporter/part/move",entry_id:this.entryId,part_id:t.id,target_entry_id:this._moveTo})===void 0||(this._editing=null,this._moveTo="",this._notifyChanged())}_openEdit(t){this._editing={id:t.id,name:t.name,vendor:t.vendor||"",mpn:t.mpn||"",gtin:t.gtin||"",alt_gtins:co(t.alt_gtins),storage_location:t.storage_location||"",product_url:t.product_url||"",unit:t.unit||"",cost:t.cost!=null?String(t.cost):"",stock:t.stock!=null?String(t.stock):"",reuse:t.reuse||"",restoring:t.restoring?String(t.restoring):"",shelf_life_days:t.shelf_life_days!=null?String(t.shelf_life_days):"",cost_mode:t.cost_mode||"",reorder_threshold:t.reorder_threshold!=null?String(t.reorder_threshold):"",restock_quantity:t.restock_quantity!=null?String(t.restock_quantity):"",package_size:t.package_size!=null?String(t.package_size):"",auto_buy_task:!!t.auto_buy_task,notes:t.notes||""},this._opened={...this._editing},this._moveTo="",this._formFor=null,this._error="",this._revealEditForm()}_formValue(t){let e=i=>i.trim()===""?null:Number(i);return{entry_id:this.entryId,name:t.name.trim(),vendor:t.vendor.trim()||null,mpn:t.mpn.trim()||null,gtin:t.gtin.trim()||null,alt_gtins:po(t.alt_gtins),storage_location:t.storage_location.trim()||null,product_url:t.product_url.trim()||null,unit:t.unit.trim()||null,cost:e(t.cost),stock:e(t.stock),reuse:t.reuse||null,...t.reuse?{restoring:e(t.restoring)??0}:{},shelf_life_days:t.reuse?null:e(t.shelf_life_days),...this.fleet?{}:{cost_mode:t.cost_mode||null},reorder_threshold:e(t.reorder_threshold),restock_quantity:e(t.restock_quantity),package_size:e(t.package_size),auto_buy_task:t.auto_buy_task,notes:t.notes.trim()||null}}async _save(){let t=this._editing;if(this._busy||!t||!t.name.trim())return;let e=this._formValue(t),i=this._opened;t.id&&i&&(t.stock===i.stock&&delete e.stock,t.restoring===i.restoring&&t.reuse===i.reuse&&delete e.restoring);let s=t.id?"maintenance_supporter/part/update":"maintenance_supporter/part/create";await this._send(t.id?{type:s,part_id:t.id,...e}:{type:s,...e})!==void 0&&(this._editing=null,this._notifyChanged())}async _delete(t){!await us(this.hass,{title:r("delete",this._lang),message:r("part_delete_confirm",this._lang).replace("{name}",t.name),confirmText:r("delete",this._lang),danger:!0})||await this._send({type:"maintenance_supporter/part/delete",entry_id:this.entryId,part_id:t.id})===void 0||(this._editing?.id===t.id&&(this._editing=null,this._moveTo=""),this._notifyChanged())}async _restock(t,e){if(this._busy)return;let i=await this._send({type:"maintenance_supporter/part/restock",entry_id:this.entryId,part_id:t.id,delta:e});i!==void 0&&(this._closePartForm(t.id,"adjust"),t.stock=i?.stock,this.requestUpdate(),this._notifyChanged())}async _readyAgain(t){if(this._busy)return;let e=await this._send({type:"maintenance_supporter/part/ready_again",entry_id:this.entryId,part_id:t.id});e&&(t.stock=e.stock,t.restoring=e.restoring,this.requestUpdate(),this._notifyChanged())}async _dispose(t,e){if(this._busy)return;let i=await this._send({type:"maintenance_supporter/part/dispose",entry_id:this.entryId,part_id:t.id,quantity:e});i!==void 0&&(this._closePartForm(t.id,"dispose"),i&&(t.stock=i.stock,t.restoring=i.restoring,this.requestUpdate(),this._notifyChanged()))}_onUsed(t,e){t.stock=e.stock,t.restoring=e.restoring,this.requestUpdate(),this._notifyChanged()}_renderUse(t){return!this.canWrite||!(typeof t.stock=="number"&&t.stock>0)?u:l`<ms-part-use
-      ?current=${this._formFor?.id===t.id&&this._formFor.kind==="use"}
-      data-form-trigger=${`${t.id}|use`}
+    `:u}_notifyChanged(){this.dispatchEvent(new CustomEvent("parts-changed",{bubbles:!0,composed:!0}))}_send(e){return this._error="",U(this,e,{busy:t=>{this._busy=t},onError:t=>{this._error=t}})}_openAdd(){this._editing={...Qc},this._opened=null,this._moveTo="",this._formFor=null,this._error="",this._revealEditForm()}async _move(){let e=this._editing;this._busy||!e?.id||!this._moveTo||await this._send({type:"maintenance_supporter/part/move",entry_id:this.entryId,part_id:e.id,target_entry_id:this._moveTo})===void 0||(this._editing=null,this._moveTo="",this._notifyChanged())}_openEdit(e){this._editing={id:e.id,name:e.name,vendor:e.vendor||"",mpn:e.mpn||"",gtin:e.gtin||"",alt_gtins:Io(e.alt_gtins),storage_location:e.storage_location||"",product_url:e.product_url||"",unit:Yt(e.unit,this._lang)||"",cost:e.cost!=null?String(e.cost):"",stock:e.stock!=null?String(e.stock):"",reuse:e.reuse||"",restoring:e.restoring?String(e.restoring):"",shelf_life_days:e.shelf_life_days!=null?String(e.shelf_life_days):"",cost_mode:e.cost_mode||"",reorder_threshold:e.reorder_threshold!=null?String(e.reorder_threshold):"",restock_quantity:e.restock_quantity!=null?String(e.restock_quantity):"",package_size:e.package_size!=null?String(e.package_size):"",auto_buy_task:!!e.auto_buy_task,notes:e.notes||""},this._opened={...this._editing},this._moveTo="",this._formFor=null,this._error="",this._revealEditForm()}_formValue(e){let t=r=>r.trim()===""?null:Number(r);return{entry_id:this.entryId,name:e.name.trim(),vendor:e.vendor.trim()||null,mpn:e.mpn.trim()||null,gtin:e.gtin.trim()||null,alt_gtins:Ho(e.alt_gtins),storage_location:e.storage_location.trim()||null,product_url:e.product_url.trim()||null,unit:Us(e.unit,this._lang),cost:t(e.cost),stock:t(e.stock),reuse:e.reuse||null,...e.reuse?{restoring:t(e.restoring)??0}:{},shelf_life_days:e.reuse?null:t(e.shelf_life_days),...this.fleet?{}:{cost_mode:e.cost_mode||null},reorder_threshold:t(e.reorder_threshold),restock_quantity:t(e.restock_quantity),package_size:t(e.package_size),auto_buy_task:e.auto_buy_task,notes:e.notes.trim()||null}}async _save(){let e=this._editing;if(this._busy||!e||!e.name.trim())return;let t=this._formValue(e),r=this._opened;e.id&&r&&(e.stock===r.stock&&delete t.stock,e.restoring===r.restoring&&e.reuse===r.reuse&&delete t.restoring);let s=e.id?"maintenance_supporter/part/update":"maintenance_supporter/part/create";await this._send(e.id?{type:s,part_id:e.id,...t}:{type:s,...t})!==void 0&&(this._editing=null,this._notifyChanged())}async _delete(e){!await br(this.hass,{title:a("delete",this._lang),message:a("part_delete_confirm",this._lang).replace("{name}",e.name),confirmText:a("delete",this._lang),danger:!0})||await this._send({type:"maintenance_supporter/part/delete",entry_id:this.entryId,part_id:e.id})===void 0||(this._editing?.id===e.id&&(this._editing=null,this._moveTo=""),this._notifyChanged())}async _restock(e,t){if(this._busy)return;let r=await this._send({type:"maintenance_supporter/part/restock",entry_id:this.entryId,part_id:e.id,delta:t});r!==void 0&&(this._closePartForm(e.id,"adjust"),this._book(e,{stock:r?.stock}),this._notifyChanged())}async _readyAgain(e){if(this._busy)return;let t=await this._send({type:"maintenance_supporter/part/ready_again",entry_id:this.entryId,part_id:e.id});t&&(this._book(e,{stock:t.stock,restoring:t.restoring}),this._notifyChanged())}async _dispose(e,t){if(this._busy)return;let r=await this._send({type:"maintenance_supporter/part/dispose",entry_id:this.entryId,part_id:e.id,quantity:t});r!==void 0&&(this._closePartForm(e.id,"dispose"),r&&(this._book(e,{stock:r.stock,restoring:r.restoring}),this._notifyChanged()))}_onUsed(e,t){this._book(e,{stock:t.stock,restoring:t.restoring}),this._notifyChanged()}_renderUse(e){return!this.canWrite||!(typeof e.stock=="number"&&e.stock>0)?u:l`<ms-part-use
+      ?current=${this._formFor?.id===e.id&&this._formFor.kind==="use"}
+      data-form-trigger=${`${e.id}|use`}
       .hass=${this.hass}
       .entryId=${this.entryId}
-      .sparePart=${t}
-    ></ms-part-use>`}_renderPartForm(t){if(!this.canWrite||this._formFor?.id!==t.id)return u;let e=this._lang,i=this._formFor.kind,s=ti(t,this.partsCostMode,this.fleet)==="use",a=()=>this._closePartForm(t.id,i),c=typeof t.package_size=="number"&&t.package_size>0?t.package_size:null,d=typeof t.stock=="number"?t.stock:0,h;return i==="use"?h=l`<ms-part-use
+      .sparePart=${e}
+    ></ms-part-use>`}_renderPartForm(e){if(!this.canWrite||this._formFor?.id!==e.id)return u;let t=this._lang,r=this._formFor.kind,s=Jt(e,this.partsCostMode,this.fleet)==="use",o=()=>this._closePartForm(e.id,r),c=typeof e.package_size=="number"&&e.package_size>0?e.package_size:null,d=typeof e.stock=="number"?e.stock:0,p;return r==="use"?p=l`<ms-part-use
         form-only
         .hass=${this.hass}
         .entryId=${this.entryId}
-        .sparePart=${t}
+        .sparePart=${e}
         ?notBooked=${s}
-        @part-used=${p=>this._onUsed(t,p.detail)}
-        @part-form-close=${a}
-      ></ms-part-use>`:i==="buy"?h=l`<ms-part-purchase
+        @part-used=${h=>this._onUsed(e,h.detail)}
+        @part-form-close=${o}
+      ></ms-part-use>`:r==="buy"?p=l`<ms-part-purchase
         form-only
         .hass=${this.hass}
         .entryId=${this.entryId}
-        .sparePart=${t.on_order?{...t,restock_quantity:t.on_order.quantity}:t}
+        .sparePart=${e.on_order?{...e,restock_quantity:e.on_order.quantity}:e}
         .currencySymbol=${this.currencySymbol}
         ?onUse=${s}
-        @part-bought=${p=>this._onBought(t,p.detail)}
-        @part-form-close=${a}
-      ></ms-part-purchase>`:i==="order"?h=l`<ms-part-quick-form
+        @part-bought=${h=>this._onBought(e,h.detail)}
+        @part-form-close=${o}
+      ></ms-part-purchase>`:r==="order"?p=l`<ms-part-quick-form
         data-kind="order"
         .hass=${this.hass}
-        .lang=${e}
-        .label=${c?r("part_bought_packages",e).replace("{size}",Rt(c,t.unit,e)):r("part_order_qty",e)}
-        .value=${String(ls(t))}
-        .dateLabel=${r("part_order_date",e)}
-        .hint=${r("part_order_hint",e)}
-        .confirmLabel=${r("part_order_confirm",e)}
+        .lang=${t}
+        .label=${c?a("part_bought_packages",t).replace("{size}",Ce(c,e.unit,t)):a("part_order_qty",t)}
+        .value=${String(ur(e))}
+        .dateLabel=${a("part_order_date",t)}
+        .hint=${a("part_order_hint",t)}
+        .confirmLabel=${a("part_order_confirm",t)}
         confirm-icon="mdi:truck-check-outline"
         .busy=${this._busy}
         .error=${this._error}
-        @quick-commit=${p=>this._order(t,p.detail.amount,p.detail.date)}
-        @part-form-close=${a}
-      ></ms-part-quick-form>`:i==="dispose"?h=l`<ms-part-quick-form
+        @quick-commit=${h=>this._order(e,h.detail.amount,h.detail.date)}
+        @part-form-close=${o}
+      ></ms-part-quick-form>`:r==="dispose"?p=l`<ms-part-quick-form
         data-kind="dispose"
         danger
-        .lang=${e}
-        .label=${r("part_dispose_how_many",e)}
+        .lang=${t}
+        .label=${a("part_dispose_how_many",t)}
         .value=${"1"}
-        .unit=${t.unit||""}
-        .max=${t.restoring??0}
-        .hint=${r("part_dispose_hint",e)}
-        .confirmLabel=${r("part_dispose",e)}
+        .unit=${e.unit||""}
+        .max=${e.restoring??0}
+        .hint=${a("part_dispose_hint",t)}
+        .confirmLabel=${a("part_dispose",t)}
         confirm-icon="mdi:trash-can-outline"
         .busy=${this._busy}
         .error=${this._error}
-        @quick-commit=${p=>this._dispose(t,p.detail.amount)}
-        @part-form-close=${a}
-      ></ms-part-quick-form>`:h=l`<ms-part-quick-form
+        @quick-commit=${h=>this._dispose(e,h.detail.amount)}
+        @part-form-close=${o}
+      ></ms-part-quick-form>`:p=l`<ms-part-quick-form
         data-kind="adjust"
-        .lang=${e}
-        .label=${r("part_adjust_by",e)}
-        .value=${String(cs(t))}
-        .unit=${t.unit||""}
-        .check=${p=>p!==0}
-        .preview=${p=>r("part_adjust_new",e).replace("{qty}",Rt(Math.max(0,Math.round((d+p)*1e6)/1e6),t.unit,e))}
-        .confirmLabel=${r("part_restock",e)}
+        .lang=${t}
+        .label=${a("part_adjust_by",t)}
+        .value=${String(hr(e))}
+        .unit=${e.unit||""}
+        .check=${h=>h!==0}
+        .preview=${h=>a("part_adjust_new",t).replace("{qty}",Ce(Math.max(0,Math.round((d+h)*1e6)/1e6),e.unit,t))}
+        .confirmLabel=${a("part_restock",t)}
         .busy=${this._busy}
         .error=${this._error}
-        @quick-commit=${p=>this._restock(t,p.detail.amount)}
-        @part-form-close=${a}
-      ></ms-part-quick-form>`,l`<div class="part-do-form">${ze(`${t.id}|${i}`,h)}</div>`}get _errorInForm(){let t=this._formFor?.kind;return!!this._editing||t==="order"||t==="dispose"||t==="adjust"}_closePartForm(t,e){let i=this._formFor;if(!i||i.id!==t||i.kind!==e)return;this._formFor=null;let s=`${i.id}|${i.kind}`;this.updateComplete.then(()=>[...this.shadowRoot?.querySelectorAll("[data-form-trigger]")??[]].find(a=>a.dataset.formTrigger===s)?.focus())}_togglePartForm(t,e){let i=this._formFor?.id===t.id&&this._formFor.kind===e;this._formFor=i?null:{id:t.id,kind:e},this._error="",!i&&this.updateComplete.then(()=>this.shadowRoot?.querySelector(".part-do-form")?.scrollIntoView({block:"nearest"}))}_revealEditForm(){this.updateComplete.then(()=>{let t=this.shadowRoot?.querySelector(".part-form");t?.scrollIntoView({block:"nearest"}),t?.querySelector("input")?.focus({preventScroll:!0})})}_onBought(t,e){t.stock=e.stock,this.requestUpdate(),this._notifyChanged()}_renderBought(t){return!this.canWrite||typeof t.stock!="number"?u:l`<ms-part-purchase
-      ?current=${this._formFor?.id===t.id&&this._formFor.kind==="buy"}
-      data-form-trigger=${`${t.id}|buy`}
+        @quick-commit=${h=>this._restock(e,h.detail.amount)}
+        @part-form-close=${o}
+      ></ms-part-quick-form>`,l`<div class="part-do-form">${St(`${e.id}|${r}`,p)}</div>`}get _errorInForm(){let e=this._formFor?.kind;return!!this._editing||e==="order"||e==="dispose"||e==="adjust"}_closePartForm(e,t){let r=this._formFor;if(!r||r.id!==e||r.kind!==t)return;this._formFor=null;let s=`${r.id}|${r.kind}`;this.updateComplete.then(()=>[...this.shadowRoot?.querySelectorAll("[data-form-trigger]")??[]].find(o=>o.dataset.formTrigger===s)?.focus())}_togglePartForm(e,t){let r=this._formFor?.id===e.id&&this._formFor.kind===t;this._formFor=r?null:{id:e.id,kind:t},this._error="",!r&&this.updateComplete.then(()=>this.shadowRoot?.querySelector(".part-do-form")?.scrollIntoView({block:"nearest"}))}_revealEditForm(){this.updateComplete.then(()=>{let e=this.shadowRoot?.querySelector(".part-form");e?.scrollIntoView({block:"nearest"}),e?.querySelector("input")?.focus({preventScroll:!0})})}_onBought(e,t){this._book(e,{stock:t.stock}),this._notifyChanged()}_renderBought(e){return!this.canWrite||typeof e.stock!="number"?u:l`<ms-part-purchase
+      ?current=${this._formFor?.id===e.id&&this._formFor.kind==="buy"}
+      data-form-trigger=${`${e.id}|buy`}
       .hass=${this.hass}
       .entryId=${this.entryId}
-      .sparePart=${t}
-    ></ms-part-purchase>`}_renderDispose(t,e){let i=this._formFor?.id===t.id&&this._formFor.kind==="dispose";return l`<button class="ready-again dispose ${i?"current":""}" title=${r("part_dispose_hint",e)}
-      aria-expanded=${i?"true":"false"} data-form-trigger=${`${t.id}|dispose`} .disabled=${this._busy}
-      @click=${()=>this._togglePartForm(t,"dispose")}>
-      <ha-icon icon="mdi:trash-can-outline"></ha-icon>${r("part_dispose",e)}
-    </button>`}async _order(t,e,i){if(this._busy)return;let s=await this._send({type:"maintenance_supporter/part/order",entry_id:this.entryId,part_id:t.id,quantity:e,...i?{expected_date:i}:{}});s!==void 0&&(this._closePartForm(t.id,"order"),t.on_order=s?.on_order??{quantity:e,expected:i||null},this.requestUpdate(),this._notifyChanged())}async _cancelOrder(t){this._busy||await this._send({type:"maintenance_supporter/part/order_cancel",entry_id:this.entryId,part_id:t.id})===void 0||(t.on_order=null,this.requestUpdate(),this._notifyChanged())}_renderOrder(t,e){let i=t.on_order;if(i){let a=K(i.quantity,e),c=i.expected?r("part_ordered_arrives",e).replace("{qty}",a).replace("{date}",q(i.expected,e)):r("part_ordered",e).replace("{qty}",a);return l`<div class="part-waiting part-order">
-        <span class="waiting-badge order-badge" title=${r("part_order_hint",e)}
+      .sparePart=${e}
+    ></ms-part-purchase>`}_renderDispose(e,t){let r=this._formFor?.id===e.id&&this._formFor.kind==="dispose";return l`<button class="ready-again dispose ${r?"current":""}" title=${a("part_dispose_hint",t)}
+      aria-expanded=${r?"true":"false"} data-form-trigger=${`${e.id}|dispose`} .disabled=${this._busy}
+      @click=${()=>this._togglePartForm(e,"dispose")}>
+      <ha-icon icon="mdi:trash-can-outline"></ha-icon>${a("part_dispose",t)}
+    </button>`}async _order(e,t,r){if(this._busy)return;let s=await this._send({type:"maintenance_supporter/part/order",entry_id:this.entryId,part_id:e.id,quantity:t,...r?{expected_date:r}:{}});s!==void 0&&(this._closePartForm(e.id,"order"),this._book(e,{on_order:s?.on_order??{quantity:t,expected:r||null}}),this._notifyChanged())}async _cancelOrder(e){this._busy||await this._send({type:"maintenance_supporter/part/order_cancel",entry_id:this.entryId,part_id:e.id})===void 0||(this._book(e,{on_order:null}),this._notifyChanged())}_renderOrder(e,t){let r=e.on_order;if(r){let o=Y(r.quantity,t),c=r.expected?a("part_ordered_arrives",t).replace("{qty}",o).replace("{date}",F(r.expected,t)):a("part_ordered",t).replace("{qty}",o);return l`<div class="part-waiting part-order">
+        <span class="waiting-badge order-badge" title=${a("part_order_hint",t)}
           ><ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${c}</span
         >
-        ${this.canWrite?l`<button class="ready-again dispose order-cancel" .disabled=${this._busy} @click=${()=>this._cancelOrder(t)}>
-              <ha-icon icon="mdi:close"></ha-icon>${r("part_order_cancel",e)}
+        ${this.canWrite?l`<button class="ready-again dispose order-cancel" .disabled=${this._busy} @click=${()=>this._cancelOrder(e)}>
+              <ha-icon icon="mdi:close"></ha-icon>${a("part_order_cancel",t)}
             </button>`:u}
-      </div>`}if(!this.canWrite||this.fleet)return u;let s=this._formFor?.id===t.id&&this._formFor.kind==="order";return l`<div class="part-waiting part-order">
-      <button class="ready-again dispose order-open ${s?"current":""}" title=${r("part_order_hint",e)}
-        aria-expanded=${s?"true":"false"} data-form-trigger=${`${t.id}|order`} .disabled=${this._busy}
-        @click=${()=>this._togglePartForm(t,"order")}>
-        <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${r("part_order_btn",e)}
+      </div>`}if(!this.canWrite||this.fleet)return u;let s=this._formFor?.id===e.id&&this._formFor.kind==="order";return l`<div class="part-waiting part-order">
+      <button class="ready-again dispose order-open ${s?"current":""}" title=${a("part_order_hint",t)}
+        aria-expanded=${s?"true":"false"} data-form-trigger=${`${e.id}|order`} .disabled=${this._busy}
+        @click=${()=>this._togglePartForm(e,"order")}>
+        <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${a("part_order_btn",t)}
       </button>
-    </div>`}_identLine(t){let e=t.alt_gtins?.length?` +${t.alt_gtins.length}`:"";return[t.vendor,t.mpn?`MPN: ${t.mpn}`:"",t.gtin?`GTIN: ${t.gtin}${e}`:""].filter(Boolean).join(" \xB7 ")}_renderRow(t,e=!1){let i=this._lang,s=t.stock!==null&&t.stock!==void 0,a=this._identLine(t),c=this._docsFor===t.id,d=this._renderUse(t),h=this._renderBought(t),p=this._renderOrder(t,i),g=this._renderPartForm(t);return l`
-      <div class="part-row ${t.is_low?"low":""} ${g!==u?"form-open":""}">
-        ${e?As(t)?l`<input type="checkbox" class="mail-pick" .checked=${this._mailPick.has(t.id)}
-                title=${r("part_mail_pick",i)} aria-label=${r("part_mail_pick",i)}
-                @change=${m=>this._toggleMailPick(t,m.target.checked)} />`:l`<span class="mail-pick"></span>`:u}
-        <ha-icon class="part-icon" icon=${t.is_low?"mdi:cart-arrow-down":"mdi:package-variant-closed"}></ha-icon>
+    </div>`}_identLine(e){let t=e.alt_gtins?.length?` +${e.alt_gtins.length}`:"";return[e.vendor,e.mpn?`MPN: ${e.mpn}`:"",e.gtin?`GTIN: ${e.gtin}${t}`:""].filter(Boolean).join(" \xB7 ")}_renderRow(e,t=!1){let r=this._lang,s=e.stock!==null&&e.stock!==void 0,o=this._identLine(e),c=this._docsFor===e.id,d=this._renderUse(e),p=this._renderBought(e),h=this._renderOrder(e,r),m=this._renderPartForm(e);return l`
+      <div class="part-row ${e.is_low?"low":""} ${m!==u?"form-open":""}">
+        ${t?Nr(e)?l`<input type="checkbox" class="mail-pick" .checked=${this._mailPick.has(e.id)}
+                title=${a("part_mail_pick",r)} aria-label=${a("part_mail_pick",r)}
+                @change=${g=>this._toggleMailPick(e,g.target.checked)} />`:l`<span class="mail-pick"></span>`:u}
+        <ha-icon class="part-icon" icon=${e.is_low?"mdi:cart-arrow-down":"mdi:package-variant-closed"}></ha-icon>
         <div class="part-main">
           <div class="part-name">
-            ${en(t.shopping_url)?l`<a href=${t.shopping_url} target="_blank" rel="noopener noreferrer">${t.name}</a>`:t.name}
-            ${s?l`<span class="stock-badge ${t.is_low?"low":""}"
-                  >${Rt(t.stock,t.unit,i)}${t.reorder_threshold!=null?l`<span class="threshold">/${K(t.reorder_threshold,i)}</span>`:u}</span
+            ${Es(e.shopping_url)?l`<a href=${e.shopping_url} target="_blank" rel="noopener noreferrer">${e.name}</a>`:e.name}
+            ${s?l`<span class="stock-badge ${e.is_low?"low":""}"
+                  >${Ce(e.stock,e.unit,r)}${e.reorder_threshold!=null?l`<span class="threshold">/${Y(e.reorder_threshold,r)}</span>`:u}</span
                 >`:u}
-            ${s?ii(t.batches,t.unit,i):u}
+            ${s?ai(e.batches,e.unit,r):u}
           </div>
-          ${s&&t.reuse&&(t.restoring??0)>0?l`<div class="part-waiting">
-                <span class="waiting-badge">${Cs(t.reuse,t.restoring,i)}</span>
-                ${this.canWrite?l`<button class="ready-again" title=${r("part_ready_again_hint",i)} .disabled=${this._busy}
-                        @click=${()=>this._readyAgain(t)}>
-                        <ha-icon icon="mdi:check"></ha-icon>${r(`part_reuse_${t.reuse}`,i)}
+          ${s&&e.reuse&&(e.restoring??0)>0?l`<div class="part-waiting">
+                <span class="waiting-badge">${Lr(e.reuse,e.restoring,r)}</span>
+                ${this.canWrite?l`<button class="ready-again" title=${a("part_ready_again_hint",r)} .disabled=${this._busy}
+                        @click=${()=>this._readyAgain(e)}>
+                        <ha-icon icon="mdi:check"></ha-icon>${a(`part_reuse_${e.reuse}`,r)}
                       </button>
-                      ${this._renderDispose(t,i)}`:u}
+                      ${this._renderDispose(e,r)}`:u}
               </div>`:u}
-          ${(t.short_for??[]).map(m=>l`<div class="part-short-for">
-              <ha-icon icon="mdi:timer-sand-complete"></ha-icon>${r("part_short_for_task",i).replace("{task}",m.task_name).replace("{date}",q(m.due,i)).replace("{usable}",Rt(m.usable,t.unit,i)).replace("{needed}",Rt(m.needed,t.unit,i))}
+          ${(e.short_for??[]).map(g=>l`<div class="part-short-for">
+              <ha-icon icon="mdi:timer-sand-complete"></ha-icon>${a("part_short_for_task",r).replace("{task}",g.task_name).replace("{date}",F(g.due,r)).replace("{usable}",Ce(g.usable,e.unit,r)).replace("{needed}",Ce(g.needed,e.unit,r))}
             </div>`)}
-          ${d!==u||h!==u||p!==u?l`<div class="part-do"
-                @part-form-open=${m=>this._togglePartForm(t,m.detail.kind)}
-              >${d}${h}${p}</div>`:u}
-          ${g}
+          ${d!==u||p!==u||h!==u?l`<div class="part-do"
+                @part-form-open=${g=>this._togglePartForm(e,g.detail.kind)}
+              >${d}${p}${h}</div>`:u}
+          ${m}
           <div class="part-meta">
-            ${a?l`<span>${a}</span>`:u}
-            ${t.storage_location?l`<span class="loc"><ha-icon icon="mdi:map-marker-outline"></ha-icon>${t.storage_location}</span>`:u}
+            ${o?l`<span>${o}</span>`:u}
+            ${e.storage_location?l`<span class="loc"><ha-icon icon="mdi:map-marker-outline"></ha-icon>${e.storage_location}</span>`:u}
           </div>
-          ${t.notes?l`<div class="part-notes">${t.notes}</div>`:u}
+          ${e.notes?l`<div class="part-notes">${e.notes}</div>`:u}
         </div>
         <ha-icon-button
-          title=${r("documents",i)}
+          title=${a("documents",r)}
           class=${c?"docs-open":""}
-          @click=${()=>this._docsFor=c?null:t.id}
+          @click=${()=>this._docsFor=c?null:e.id}
           ><ha-icon icon="mdi:paperclip"></ha-icon
         ></ha-icon-button>
         ${this.canWrite?l`
               <ha-icon-button
-                title=${r("part_restock",i)}
-                class=${this._formFor?.id===t.id&&this._formFor.kind==="adjust"?"docs-open":""}
-                data-form-trigger=${`${t.id}|adjust`}
+                title=${a("part_restock",r)}
+                class=${this._formFor?.id===e.id&&this._formFor.kind==="adjust"?"docs-open":""}
+                data-form-trigger=${`${e.id}|adjust`}
                 .disabled=${this._busy}
-                @click=${()=>this._togglePartForm(t,"adjust")}
+                @click=${()=>this._togglePartForm(e,"adjust")}
                 ><ha-icon icon="mdi:plus-minus-variant"></ha-icon
               ></ha-icon-button>
-              <ha-icon-button title=${r("edit",i)} .disabled=${this._busy} @click=${()=>this._openEdit(t)}
+              <ha-icon-button title=${a("edit",r)} .disabled=${this._busy} @click=${()=>this._openEdit(e)}
                 ><ha-icon icon="mdi:pencil"></ha-icon
               ></ha-icon-button>
-              <ha-icon-button title=${r("delete",i)} .disabled=${this._busy} @click=${()=>this._delete(t)}
+              <ha-icon-button title=${a("delete",r)} .disabled=${this._busy} @click=${()=>this._delete(e)}
                 ><ha-icon icon="mdi:delete-outline"></ha-icon
               ></ha-icon-button>
             `:u}
       </div>
-      ${this._editing?.id===t.id?l`<div class="part-edit">${this._renderForm()}</div>`:u}
+      ${this._editing?.id===e.id?l`<div class="part-edit">${this._renderForm()}</div>`:u}
       ${c?l`<div class="part-docs">
             <maintenance-task-documents
               .hass=${this.hass}
               .entryId=${this.entryId}
-              .partId=${t.id}
+              .partId=${e.id}
               .canWrite=${this.canWrite}
             ></maintenance-task-documents>
           </div>`:u}
-    `}_field(t,e,i={}){let s=this._editing;return l`
-      <label class="form-field ${i.wide?"wide":""}">
-        <span>${t}</span>
+    `}_field(e,t,r={}){let s=this._editing;return l`
+      <label class="form-field ${r.wide?"wide":""}">
+        <span>${e}</span>
         <input
-          type=${i.type||"text"}
-          .value=${Ct(String(s[e]??""))}
-          placeholder=${i.placeholder||""}
-          @input=${a=>{this._editing[e]=a.target.value,this.requestUpdate()}}
+          type=${r.type||"text"}
+          .value=${Re(String(s[t]??""))}
+          placeholder=${r.placeholder||""}
+          @input=${o=>{this._editing[t]=o.target.value,this.requestUpdate()}}
         />
       </label>
-    `}_renderCostMode(t){let e=this._editing,i=s=>r(s==="use"?"settings_parts_cost_use":"settings_parts_cost_purchase",t);return l`
+    `}_renderCostMode(e){let t=this._editing,r=s=>a(s==="use"?"settings_parts_cost_use":"settings_parts_cost_purchase",e);return l`
       <label class="form-field span-2">
-        <span>${r("part_cost_mode",t)}</span>
+        <span>${a("part_cost_mode",e)}</span>
         <select
           class="cost-mode-select"
-          .value=${e.cost_mode}
+          .value=${t.cost_mode}
           @change=${s=>{this._editing={...this._editing,cost_mode:s.target.value}}}
         >
-          <option value="" ?selected=${!e.cost_mode}>${r("part_cost_mode_house",t).replace("{mode}",i(this.partsCostMode))}</option>
-          <option value="purchase" ?selected=${e.cost_mode==="purchase"}>${i("purchase")}</option>
-          <option value="use" ?selected=${e.cost_mode==="use"}>${i("use")}</option>
+          <option value="" ?selected=${!t.cost_mode}>${a("part_cost_mode_house",e).replace("{mode}",r(this.partsCostMode))}</option>
+          <option value="purchase" ?selected=${t.cost_mode==="purchase"}>${r("purchase")}</option>
+          <option value="use" ?selected=${t.cost_mode==="use"}>${r("use")}</option>
         </select>
       </label>
-      <div class="form-hint">${r("part_cost_mode_hint",t)}</div>
-    `}_renderForm(){let t=this._lang,e=this._editing;return l`
+      <div class="form-hint">${a("part_cost_mode_hint",e)}</div>
+    `}_renderForm(){let e=this._lang,t=this._editing;return l`
       <div class="part-form">
         <div class="form-grid form-group group-what">
-          <div class="form-group-title">${r("part_group_what",t)}</div>
-          ${this._field(r("part_name",t),"name")}
-          ${this._field(r("part_vendor",t),"vendor")}
+          <div class="form-group-title">${a("part_group_what",e)}</div>
+          ${this._field(a("part_name",e),"name")}
+          ${this._field(a("part_vendor",e),"vendor")}
           ${this._field("MPN","mpn")}
           ${this._field("GTIN / EAN","gtin",{placeholder:"4006381333931"})}
-          ${this._field(r("part_alt_gtins",t),"alt_gtins",{placeholder:"036000291452, 5012345678900",wide:!0})}
-          <div class="form-hint">${r("part_alt_gtins_hint",t)}</div>
-          ${this._field(r("part_storage_location",t),"storage_location")}
-          ${this._field(r("part_product_url",t),"product_url",{placeholder:"https://\u2026 / mailto:\u2026"})}
+          ${this._field(a("part_alt_gtins",e),"alt_gtins",{placeholder:"036000291452, 5012345678900",wide:!0})}
+          <div class="form-hint">${a("part_alt_gtins_hint",e)}</div>
+          ${this._field(a("part_storage_location",e),"storage_location")}
+          ${this._field(a("part_product_url",e),"product_url",{placeholder:"https://\u2026 / mailto:\u2026"})}
         </div>
         <div class="form-grid form-group group-stock">
-          <div class="form-group-title">${r("part_group_stock",t)}</div>
-          ${this._field(r("part_stock",t),"stock",{type:"number"})}
-          ${this._field(r("part_unit",t),"unit")}
-          ${this._field(r("part_reorder_threshold",t),"reorder_threshold",{type:"number"})}
+          <div class="form-group-title">${a("part_group_stock",e)}</div>
+          ${this._field(a("part_stock",e),"stock",{type:"number"})}
+          ${this._field(a("part_unit",e),"unit")}
+          ${this._field(a("part_reorder_threshold",e),"reorder_threshold",{type:"number"})}
           <label class="form-field row-start">
-            <span>${r("part_reuse",t)}</span>
+            <span>${a("part_reuse",e)}</span>
             <select
               class="reuse-select"
-              .value=${e.reuse}
-              @change=${i=>{this._editing={...this._editing,reuse:i.target.value}}}
+              .value=${t.reuse}
+              @change=${r=>{this._editing={...this._editing,reuse:r.target.value}}}
             >
-              <option value="" ?selected=${!e.reuse}>${r("part_reuse_none",t)}</option>
-              ${Xl.map(i=>l`<option value=${i} ?selected=${e.reuse===i}>${r(`part_reuse_${i}`,t)}</option>`)}
+              <option value="" ?selected=${!t.reuse}>${a("part_reuse_none",e)}</option>
+              ${Yc.map(r=>l`<option value=${r} ?selected=${t.reuse===r}>${a(`part_reuse_${r}`,e)}</option>`)}
             </select>
           </label>
-          ${e.reuse?this._field(r("part_restoring",t),"restoring",{type:"number"}):u}
-          ${e.reuse?l`<div class="form-hint">${r("part_reuse_hint",t)}</div>`:u}
-          ${e.reuse?u:this._field(r("part_shelf_life",t),"shelf_life_days",{type:"number"})}
-          ${e.reuse?u:l`<div class="form-hint">${r("part_shelf_life_hint",t)}</div>`}
+          ${t.reuse?this._field(a("part_restoring",e),"restoring",{type:"number"}):u}
+          ${t.reuse?l`<div class="form-hint">${a("part_reuse_hint",e)}</div>`:u}
+          ${t.reuse?u:this._field(a("part_shelf_life",e),"shelf_life_days",{type:"number"})}
+          ${t.reuse?u:l`<div class="form-hint">${a("part_shelf_life_hint",e)}</div>`}
         </div>
         <div class="form-grid form-group group-buying">
-          <div class="form-group-title">${r("part_group_buying",t)}</div>
-          ${this._field(r("part_cost",t),"cost",{type:"number"})}
-          ${this._field(r("part_package_size",t),"package_size",{type:"number"})}
-          ${this._field(e.package_size.trim()?r("part_restock_packages",t):r("part_restock_quantity",t),"restock_quantity",{type:"number"})}
+          <div class="form-group-title">${a("part_group_buying",e)}</div>
+          ${this._field(a("part_cost",e),"cost",{type:"number"})}
+          ${this._field(a("part_package_size",e),"package_size",{type:"number"})}
+          ${this._field(t.package_size.trim()?a("part_restock_packages",e):a("part_restock_quantity",e),"restock_quantity",{type:"number"})}
           <label class="form-field checkbox">
             <input
               type="checkbox"
-              .checked=${e.auto_buy_task}
-              @change=${i=>{this._editing={...e,auto_buy_task:i.target.checked}}}
+              .checked=${t.auto_buy_task}
+              @change=${r=>{this._editing={...t,auto_buy_task:r.target.checked}}}
             />
-            <span>${r("part_auto_buy",t)}</span>
+            <span>${a("part_auto_buy",e)}</span>
           </label>
-          ${e.package_size.trim()?l`<div class="form-hint">${r("part_package_hint",t)}</div>`:u}
-          ${this.fleet?u:this._renderCostMode(t)}
+          ${t.package_size.trim()?l`<div class="form-hint">${a("part_package_hint",e)}</div>`:u}
+          ${this.fleet?u:this._renderCostMode(e)}
         </div>
         <div class="form-grid form-group group-notes">
           <!-- Documented and searched since the parts feature, but the form
                never had a field — only the API and imports could set it
                (audit 2026-09-28). -->
           <label class="form-field notes">
-            <span>${r("notes_label",t)}</span>
+            <span>${a("notes_label",e)}</span>
             <textarea
               rows="2"
-              maxlength=${Ql}
-              .value=${e.notes}
-              @input=${i=>{this._editing={...this._editing,notes:i.target.value}}}
+              maxlength=${Xc}
+              .value=${t.notes}
+              @input=${r=>{this._editing={...this._editing,notes:r.target.value}}}
             ></textarea>
           </label>
         </div>
-        ${e.id&&!this.fleet&&this.moveTargets.length?l`
+        ${t.id&&!this.fleet&&this.moveTargets.length?l`
               <div class="part-move">
                 <label class="form-field">
-                  <span>${r("part_move_label",t)}</span>
+                  <span>${a("part_move_label",e)}</span>
                   <select
                     class="move-select"
                     .value=${this._moveTo}
-                    @change=${i=>{this._moveTo=i.target.value}}
+                    @change=${r=>{this._moveTo=r.target.value}}
                   >
-                    <option value="" ?selected=${!this._moveTo}>${r("part_move_choose",t)}</option>
-                    ${this.moveTargets.map(i=>l`<option value=${i.entry_id} ?selected=${this._moveTo===i.entry_id}>${i.name}</option>`)}
+                    <option value="" ?selected=${!this._moveTo}>${a("part_move_choose",e)}</option>
+                    ${this.moveTargets.map(r=>l`<option value=${r.entry_id} ?selected=${this._moveTo===r.entry_id}>${r.name}</option>`)}
                   </select>
                 </label>
                 <ha-button class="move-btn" appearance="plain" .disabled=${this._busy||!this._moveTo} @click=${()=>this._move()}
-                  >${r("part_move_btn",t)}</ha-button
+                  >${a("part_move_btn",e)}</ha-button
                 >
-                <div class="form-hint">${r("part_move_hint",t)}</div>
+                <div class="form-hint">${a("part_move_hint",e)}</div>
               </div>
             `:u}
-        ${this._error?pt("error",this._error):u}
+        ${this._error?he("error",this._error):u}
         <div class="form-actions">
-          <ha-button appearance="plain" @click=${()=>this._editing=null}>${r("cancel",t)}</ha-button>
-          <ha-button .disabled=${this._busy||!e.name.trim()} @click=${()=>this._save()}
-            >${r("save",t)}</ha-button
+          <ha-button appearance="plain" @click=${()=>this._editing=null}>${a("cancel",e)}</ha-button>
+          <ha-button .disabled=${this._busy||!t.name.trim()} @click=${()=>this._save()}
+            >${a("save",e)}</ha-button
           >
         </div>
       </div>
-    `}_inventoryValue(){let t=0,e=!1;for(let i of this.parts){let s=Yn(i),a=typeof i.stock=="number"?i.stock:null;s!==null&&a!==null&&(t+=s*a,e=!0)}return e?t:null}render(){let t=this._lang;if(!this.parts.length&&!this.canWrite)return u;let e=this._mailParts;return l`
+    `}_inventoryValue(){let e=0,t=!1;for(let r of this._shown){let s=ha(r),o=typeof r.stock=="number"?r.stock:null;s!==null&&o!==null&&(e+=s*o,t=!0)}return t?e:null}render(){let e=this._lang;if(!this.parts.length&&!this.canWrite)return u;let t=this._mailParts;return l`
       <div class="section-head">
         <h3>
           <ha-icon icon="mdi:package-variant"></ha-icon>
-          ${r("parts_section",t)} (${this.parts.length})
-          ${this._inventoryValue()!==null?l`<span class="inventory-value" title=${r("parts_inventory_value",t)}
-                >${r("parts_inventory_value",t)}:
-                ${tt(this._inventoryValue(),this.currencySymbol,t)}</span>`:u}
+          ${a("parts_section",e)} (${this.parts.length})
+          ${this._inventoryValue()!==null?l`<span class="inventory-value" title=${a("parts_inventory_value",e)}
+                >${a("parts_inventory_value",e)}:
+                ${Q(this._inventoryValue(),this.currencySymbol,e)}</span>`:u}
         </h3>
         ${this.canWrite&&!this._editing?l`<ha-button appearance="plain" @click=${()=>this._openAdd()}>
-              <ha-icon icon="mdi:plus"></ha-icon> ${r("part_add",t)}
+              <ha-icon icon="mdi:plus"></ha-icon> ${a("part_add",e)}
             </ha-button>`:u}
       </div>
-      ${this._error&&!this._errorInForm?pt("error",this._error):u}
+      ${this._error&&!this._errorInForm?he("error",this._error):u}
       ${this._editing&&!this._editing.id?this._renderForm():u}
-      ${this._renderMailBar(e)}
-      ${this.parts.map(i=>this._renderRow(i,e.length>0))}
-    `}};ht.styles=F`
-    ${si}
+      ${this._renderMailBar(t)}
+      ${this._shown.map(r=>this._renderRow(r,t.length>0))}
+    `}};pe.styles=N`
+    ${oi}
     /* D#292: too little of it will be good when a task is due */
     .part-short-for {
       display: flex;
@@ -4072,6 +3894,14 @@ ${d}`:d]].map(([g,m])=>`${encodeURIComponent(g)}=${encodeURIComponent(m)}`).join
       flex: none;
       white-space: nowrap;
     }
+    /* The narrowest phones (320 px, a fold's cover): the button below the
+       title. Beside a long title ("Teile & Verbrauchsmaterial") it stood
+       past the edge of the page. */
+    @container (max-width: 310px) {
+      .section-head {
+        flex-wrap: wrap;
+      }
+    }
     /* A phone: the value of the shelf below its title instead of beside it,
        where the title broke into three lines. */
     @container (max-width: 520px) {
@@ -4144,7 +3974,7 @@ ${d}`:d]].map(([g,m])=>`${encodeURIComponent(g)}=${encodeURIComponent(m)}`).join
     .stock-badge {
       font-size: 12px;
       padding: 1px 8px;
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       background: var(--secondary-background-color);
     }
     .stock-badge.low {
@@ -4174,7 +4004,7 @@ ${d}`:d]].map(([g,m])=>`${encodeURIComponent(g)}=${encodeURIComponent(m)}`).join
     .waiting-badge {
       font-size: 12px;
       padding: 1px 8px;
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       background: var(--secondary-background-color, #eee);
       color: var(--primary-text-color);
     }
@@ -4382,31 +4212,31 @@ ${d}`:d]].map(([g,m])=>`${encodeURIComponent(g)}=${encodeURIComponent(m)}`).join
       font-size: 13px;
       margin: 4px 0;
     }
-  `,_([T({attribute:!1})],ht.prototype,"hass",2),_([T({attribute:!1})],ht.prototype,"entryId",2),_([T({attribute:!1})],ht.prototype,"parts",2),_([T({type:Boolean})],ht.prototype,"canWrite",2),_([T({attribute:!1})],ht.prototype,"currencySymbol",2),_([T({attribute:!1})],ht.prototype,"partsCostMode",2),_([T({type:Boolean})],ht.prototype,"fleet",2),_([T({attribute:!1})],ht.prototype,"moveTargets",2),_([v()],ht.prototype,"_editing",2),_([v()],ht.prototype,"_busy",2),_([v()],ht.prototype,"_error",2),_([v()],ht.prototype,"_formFor",2),_([v()],ht.prototype,"_docsFor",2),_([v()],ht.prototype,"_moveTo",2),_([v()],ht.prototype,"_mailPick",2);customElements.get("maintenance-parts-section")||customElements.define("maintenance-parts-section",ht);var Ps={readings:!0,parts:!0,photos:!0,documents:!0,checklist:!0,notes:!0,costs:!0,person:!0,refs:!0,qr:!1,bare:!0,docDescriptions:!0};function Jl(n){return!!(n.notes&&n.notes.trim()||n.cost!=null||n.duration!=null||n.readings.length||n.parts.length||n.photoIds.length||n.checklist)}var tc=6;function go(n,o,t,e,i,s,a,c={}){let d=c.options??{layout:"chronological",include:Ps},h=d.include,p=c.data??{objectRef:null,tasks:[],photos:{},fmtNumber:O=>String(O)},g=o.filter(O=>O.type==="completed"&&(h.bare!==!1||Jl(O))),{totalCost:m}=ds(g),f=O=>h.refs&&p.objectRef&&O.taskRefNo!=null&&O.refNo!=null?`${p.objectRef}.${O.taskRefNo}-${O.refNo}`:null,y=O=>h.refs&&p.objectRef&&O.taskRefNo!=null?`${p.objectRef}.${O.taskRefNo}`:null,k=[[t.refNumber,h.refs&&p.objectRef?`#${p.objectRef}`:null],[t.manufacturer,n.manufacturer],[t.model,n.model],[t.serial,n.serial_number],[t.installed,n.installation_date?e(n.installation_date):null]].filter(([,O])=>O).map(([O,S])=>`<div class="meta-row"><span>${R(O)}</span><strong>${R(S)}</strong></div>`).join(""),x=O=>{let S=[];if(h.readings&&O.readings.length){let H=O.readings.map(N=>{let W=`${p.fmtNumber(N.value)}${N.unit?` ${R(N.unit)}`:""}`,Q=N.delta!=null?` <span class="delta">(${N.delta>=0?"+":"\u2212"}${p.fmtNumber(Math.abs(N.delta))})</span>`:"";return`${N.name?`${R(N.name)}: `:""}${W}${Q}`});S.push(`<div class="fact"><span class="k">${R(t.readings)}</span>${H.join(" \xB7 ")}</div>`)}if(h.parts&&O.parts.length&&S.push(`<div class="fact"><span class="k">${R(t.parts)}</span>${O.parts.map(H=>`${R(H.name)} \xD7 ${p.fmtNumber(H.quantity)}`).join(", ")}</div>`),h.checklist&&O.checklist&&S.push(`<div class="fact"><span class="k">${R(t.checklist)}</span>${O.checklist.done}/${O.checklist.total}</div>`),h.photos&&O.photoIds.length){let H=O.photoIds.slice(0,tc),N=H.map(Q=>{let it=p.photos[Q],P=it?.name||Q.slice(0,8);return it?.url?`<figure class="photo"><img src="${R(it.url)}" alt="" /><figcaption>${R(P)}</figcaption></figure>`:`<figure class="photo"><figcaption>${R(P)}</figcaption></figure>`}),W=O.photoIds.length>H.length?`<span class="more">+${O.photoIds.length-H.length}</span>`:"";S.push(`<div class="fact"><span class="k">${R(t.photos)}</span><div class="photos">${N.join("")}${W}</div></div>`)}return S.length?`<div class="details">${S.join("")}</div>`:""},$=O=>[h.notes?O.notes:null,h.person&&O.completedBy?`${t.completedBy}: ${O.completedBy}`:null].filter(Boolean).join(" \xB7 "),b=O=>h.costs?`<td class="num">${O.cost!=null?R(s(O.cost)):R(t.none)}</td>
-        <td class="num">${O.duration!=null?R(i(O.duration)):R(t.none)}</td>`:"",j=O=>O?`<span class="ref">#${R(O)}</span>`:"",w=h.costs?5:3,A=O=>`<thead><tr>
-    <th>${R(t.colDate)}</th>
-    ${O?`<th>${R(t.colTask)}</th>`:"<th></th>"}
-    ${h.costs?`<th class="num">${R(t.colCost)}</th><th class="num">${R(t.colDuration)}</th>`:""}
-    <th>${R(t.colNotes)}</th>
-  </tr></thead>`,D=(O,S)=>{let H=$(O),N=x(O),W=S?R(O.phaseName?`${O.taskName} \xB7 ${O.phaseName}`:O.taskName):R(O.phaseName||"");return`<tr class="entry">
-        <td class="nowrap">${R(e(O.timestamp))}${j(f(O))}</td>
-        <td>${S?`${W} ${j(y(O))}`:W}</td>
-        ${b(O)}
-        <td class="notes">${R(H)||(N?"":R(t.none))}</td>
-      </tr>${N?`<tr class="entry-details"><td colspan="${w}" class="details-cell">${N}</td></tr>`:""}`},E;if(d.layout==="by_task"){let O=new Map(p.tasks.map(N=>[N.id,N])),S=[...p.tasks.map(N=>N.id)];for(let N of g)S.includes(N.taskId)||S.push(N.taskId);E=`${S.map(N=>{let W=g.filter(ot=>ot.taskId===N);if(!W.length)return"";let Q=O.get(N),it=Q?.name||W[0].taskName,P=h.refs?Q?.ref??y(W[0]):null,Z=h.documents&&Q?.documents.length?`<div class="fact"><span class="k">${R(t.documents)}</span>${Q.documents.map(ot=>`${R(ot.title)}${ot.page?` (${R(t.page(ot.page))})`:""}${h.docDescriptions!==!1&&ot.description?` \u2014 <span class="doc-desc">${R(ot.description)}</span>`:""}`).join(", ")}</div>`:"",ft=h.qr&&Q?.qrDataUri?`<figure class="qr"><img src="${R(Q.qrDataUri)}" alt="" /><figcaption>${R(t.scanHint)}</figcaption></figure>`:"",Nt=W.reduce((ot,I)=>ot+(I.cost??0),0);return`<section class="task">
+  `,_([S({attribute:!1})],pe.prototype,"hass",2),_([S({attribute:!1})],pe.prototype,"entryId",2),_([S({attribute:!1})],pe.prototype,"parts",2),_([S({type:Boolean})],pe.prototype,"canWrite",2),_([S({attribute:!1})],pe.prototype,"currencySymbol",2),_([S({attribute:!1})],pe.prototype,"partsCostMode",2),_([S({type:Boolean})],pe.prototype,"fleet",2),_([S({attribute:!1})],pe.prototype,"moveTargets",2),_([v()],pe.prototype,"_editing",2),_([v()],pe.prototype,"_busy",2),_([v()],pe.prototype,"_error",2),_([v()],pe.prototype,"_formFor",2),_([v()],pe.prototype,"_docsFor",2),_([v()],pe.prototype,"_moveTo",2),_([v()],pe.prototype,"_mailPick",2),_([v()],pe.prototype,"_booked",2);customElements.get("maintenance-parts-section")||customElements.define("maintenance-parts-section",pe);var qr={readings:!0,parts:!0,photos:!0,documents:!0,checklist:!0,notes:!0,costs:!0,person:!0,refs:!0,qr:!1,bare:!0,docDescriptions:!0};function Zc(i){return!!(i.notes&&i.notes.trim()||i.cost!=null||i.duration!=null||i.readings.length||i.parts.length||i.photoIds.length||i.checklist)}var Jc=6;function qo(i,n,e,t,r,s,o,c={}){let d=c.options??{layout:"chronological",include:qr},p=d.include,h=c.data??{objectRef:null,tasks:[],photos:{},fmtNumber:C=>String(C)},m=n.filter(C=>C.type==="completed"&&(p.bare!==!1||Zc(C))),{totalCost:g}=yr(m),f=C=>p.refs&&h.objectRef&&C.taskRefNo!=null&&C.refNo!=null?`${h.objectRef}.${C.taskRefNo}-${C.refNo}`:null,y=C=>p.refs&&h.objectRef&&C.taskRefNo!=null?`${h.objectRef}.${C.taskRefNo}`:null,w=[[e.refNumber,p.refs&&h.objectRef?`#${h.objectRef}`:null],[e.manufacturer,i.manufacturer],[e.model,i.model],[e.serial,i.serial_number],[e.installed,i.installation_date?t(i.installation_date):null]].filter(([,C])=>C).map(([C,$])=>`<div class="meta-row"><span>${O(C)}</span><strong>${O($)}</strong></div>`).join(""),j=C=>{let $=[];if(p.readings&&C.readings.length){let L=C.readings.map(q=>{let W=`${h.fmtNumber(q.value)}${q.unit?` ${O(q.unit)}`:""}`,J=q.delta!=null?` <span class="delta">(${q.delta>=0?"+":"\u2212"}${h.fmtNumber(Math.abs(q.delta))})</span>`:"";return`${q.name?`${O(q.name)}: `:""}${W}${J}`});$.push(`<div class="fact"><span class="k">${O(e.readings)}</span>${L.join(" \xB7 ")}</div>`)}if(p.parts&&C.parts.length&&$.push(`<div class="fact"><span class="k">${O(e.parts)}</span>${C.parts.map(L=>`${O(L.name)} \xD7 ${h.fmtNumber(L.quantity)}`).join(", ")}</div>`),p.checklist&&C.checklist&&$.push(`<div class="fact"><span class="k">${O(e.checklist)}</span>${C.checklist.done}/${C.checklist.total}</div>`),p.photos&&C.photoIds.length){let L=C.photoIds.slice(0,Jc),q=L.map(J=>{let ne=h.photos[J],M=ne?.name||J.slice(0,8);return ne?.url?`<figure class="photo"><img src="${O(ne.url)}" alt="" /><figcaption>${O(M)}</figcaption></figure>`:`<figure class="photo"><figcaption>${O(M)}</figcaption></figure>`}),W=C.photoIds.length>L.length?`<span class="more">+${C.photoIds.length-L.length}</span>`:"";$.push(`<div class="fact"><span class="k">${O(e.photos)}</span><div class="photos">${q.join("")}${W}</div></div>`)}return $.length?`<div class="details">${$.join("")}</div>`:""},k=C=>[p.notes?C.notes:null,p.person&&C.completedBy?`${e.completedBy}: ${C.completedBy}`:null].filter(Boolean).join(" \xB7 "),b=C=>p.costs?`<td class="num">${C.cost!=null?O(s(C.cost)):O(e.none)}</td>
+        <td class="num">${C.duration!=null?O(r(C.duration)):O(e.none)}</td>`:"",E=C=>C?`<span class="ref">#${O(C)}</span>`:"",x=p.costs?5:3,P=C=>`<thead><tr>
+    <th>${O(e.colDate)}</th>
+    ${C?`<th>${O(e.colTask)}</th>`:"<th></th>"}
+    ${p.costs?`<th class="num">${O(e.colCost)}</th><th class="num">${O(e.colDuration)}</th>`:""}
+    <th>${O(e.colNotes)}</th>
+  </tr></thead>`,T=(C,$)=>{let L=k(C),q=j(C),W=$?O(C.phaseName?`${C.taskName} \xB7 ${C.phaseName}`:C.taskName):O(C.phaseName||"");return`<tr class="entry">
+        <td class="nowrap">${O(t(C.timestamp))}${E(f(C))}</td>
+        <td>${$?`${W} ${E(y(C))}`:W}</td>
+        ${b(C)}
+        <td class="notes">${O(L)||(q?"":O(e.none))}</td>
+      </tr>${q?`<tr class="entry-details"><td colspan="${x}" class="details-cell">${q}</td></tr>`:""}`},I;if(d.layout==="by_task"){let C=new Map(h.tasks.map(q=>[q.id,q])),$=[...h.tasks.map(q=>q.id)];for(let q of m)$.includes(q.taskId)||$.push(q.taskId);I=`${$.map(q=>{let W=m.filter(le=>le.taskId===q);if(!W.length)return"";let J=C.get(q),ne=J?.name||W[0].taskName,M=p.refs?J?.ref??y(W[0]):null,ee=p.documents&&J?.documents.length?`<div class="fact"><span class="k">${O(e.documents)}</span>${J.documents.map(le=>`${O(le.title)}${le.page?` (${O(e.page(le.page))})`:""}${p.docDescriptions!==!1&&le.description?` \u2014 <span class="doc-desc">${O(le.description)}</span>`:""}`).join(", ")}</div>`:"",ve=p.qr&&J?.qrDataUri?`<figure class="qr"><img src="${O(J.qrDataUri)}" alt="" /><figcaption>${O(e.scanHint)}</figcaption></figure>`:"",Be=W.reduce((le,A)=>le+(A.cost??0),0);return`<section class="task">
   <div class="task-head">
     <div class="task-title">
-      <h2>${R(it)} ${j(P)}</h2>
-      ${Q?.schedule?`<div class="schedule">${R(Q.schedule)}</div>`:""}
-      ${Z}
-      <div class="task-count">${R(t.entriesLabel(W.length))}${h.costs&&Nt!==0?` \xB7 ${R(s(Nt))}`:""}</div>
+      <h2>${O(ne)} ${E(M)}</h2>
+      ${J?.schedule?`<div class="schedule">${O(J.schedule)}</div>`:""}
+      ${ee}
+      <div class="task-count">${O(e.entriesLabel(W.length))}${p.costs&&Be!==0?` \xB7 ${O(s(Be))}`:""}</div>
     </div>
-    ${ft}
+    ${ve}
   </div>
   <table>
-    ${A(!1)}
+    ${P(!1)}
     <tbody>
-${W.map(ot=>D(ot,!1)).join(`
+${W.map(le=>T(le,!1)).join(`
 `)}
     </tbody>
   </table>
@@ -4414,25 +4244,25 @@ ${W.map(ot=>D(ot,!1)).join(`
 `)}
 <table class="total">
   <tfoot><tr>
-    <td>${R(t.totalLabel)}</td>
-    <td class="num">${h.costs?R(s(m)):""}</td>
+    <td>${O(e.totalLabel)}</td>
+    <td class="num">${p.costs?O(s(g)):""}</td>
   </tr></tfoot>
-</table>`}else E=`<table>
-  ${A(!0)}
+</table>`}else I=`<table>
+  ${P(!0)}
   <tbody>
-${g.map(O=>D(O,!0)).join(`
+${m.map(C=>T(C,!0)).join(`
 `)}
   </tbody>
   <tfoot><tr>
-    <td colspan="2">${R(t.totalLabel)}</td>
-    ${h.costs?`<td class="num">${R(s(m))}</td><td colspan="2"></td>`:"<td></td>"}
+    <td colspan="2">${O(e.totalLabel)}</td>
+    ${p.costs?`<td class="num">${O(s(g))}</td><td colspan="2"></td>`:"<td></td>"}
   </tr></tfoot>
 </table>`;return`<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
-<title>${R(t.title)} \u2014 ${R(n.name)}</title>
+<title>${O(e.title)} \u2014 ${O(i.name)}</title>
 <style>
   /* Printable sheet: it opens as a blob in whatever viewer the OS supplies
      (Companion = WebView, dark phones paint a dark default canvas), so the
@@ -4480,64 +4310,64 @@ ${g.map(O=>D(O,!0)).join(`
 </style>
 </head>
 <body>
-<h1>${R(t.title)} \u2014 ${R(n.name)}</h1>
-<p class="sub">${R(t.generated)} ${R(e(a))} \xB7 ${R(t.entriesLabel(g.length))}</p>
-${k?`<div class="meta">${k}</div>`:""}
-${E}
-${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
+<h1>${O(e.title)} \u2014 ${O(i.name)}</h1>
+<p class="sub">${O(e.generated)} ${O(t(o))} \xB7 ${O(e.entriesLabel(m.length))}</p>
+${w?`<div class="meta">${w}</div>`:""}
+${I}
+${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
 </body>
-</html>`}var ec=60,_t=class extends B{constructor(){super(...arguments);this.entryId="";this.object=null;this.tasks=[];this.currencySymbol="\u20AC";this.userName=()=>null;this._filterTask="";this._from="";this._to="";this._expanded=!1;this._printOpen=!1;this._printLayout="chronological";this._printInclude={...Ps};this._printing=!1;this._loadedFor=null;this._histories=new da(this);this._localeReady=!1}connectedCallback(){super.connectedCallback();try{let t=JSON.parse(rt(L.printOptions)||"null");(t?.layout==="by_task"||t?.layout==="chronological")&&(this._printLayout=t.layout),t?.include&&typeof t.include=="object"&&(this._printInclude={...Ps,...t.include})}catch{}}_savePrintOptions(){Y(L.printOptions,JSON.stringify({layout:this._printLayout,include:this._printInclude}))}_toggleInclude(t,e){this._printInclude={...this._printInclude,[t]:e},this._savePrintOptions()}get _lang(){return G(this.hass)}willUpdate(t){super.willUpdate(t),this.entryId&&this._loadedFor!==this.entryId&&(this._loadedFor=this.entryId,this._filterTask="",this._from="",this._to=""),this.entryId&&(t.has("entryId")||t.has("tasks")||t.has("hass")&&t.get("hass")===void 0)&&this._histories.sync(this.hass,this.tasks.map(e=>({entryId:this.entryId,task:e})))}updated(t){super.updated(t),!this._localeReady&&this.hass&&(this._localeReady=!0,kt(this._lang).then(()=>this.requestUpdate()))}get _entries(){return ea(this.tasks.map(t=>({id:t.id,name:t.name,history:this._histories.historyOf(this.entryId,t),ref_no:t.ref_no,reading_unit:t.reading_unit})))}get _capped(){return this.tasks.some(t=>this._histories.historyOf(this.entryId,t).length>=Zn)}_openTask(t){this.dispatchEvent(new CustomEvent("open-task",{detail:{taskId:t},bubbles:!0,composed:!0}))}async _bookletData(t){let e=this._printInclude,i=this._lang,s=[];if(e.documents||e.photos)try{s=(await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/documents/list",entry_id:this.entryId})).documents||[]}catch{s=[]}let a=new Map;e.qr&&this._printLayout==="by_task"&&await Promise.all(this.tasks.map(async h=>{try{let p=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/qr/generate",entry_id:this.entryId,task_id:h.id,url_mode:"server",action:"view"});p.svg_data_uri&&a.set(h.id,p.svg_data_uri)}catch{}}));let c=this.tasks.map(h=>({id:h.id,name:h.name,ref:re(this.object,h),schedule:Ut(h,i)||null,documents:s.filter(p=>(p.task_ids||[]).includes(h.id)&&!io(p)).map(p=>({title:xt(p),page:p.task_pages?.[h.id]??null,description:p.description||null})),qrDataUri:a.get(h.id)??null})),d={};if(e.photos){let h=[...new Set(t.filter(g=>g.type==="completed").flatMap(g=>g.photoIds))].slice(0,ec),p=new Map(s.map(g=>[g.id,g]));await Promise.all(h.map(async g=>{let m=p.get(g),f=m&&xt(m)||g.slice(0,8);try{d[g]={name:f,url:new URL(await es(this.hass,g),window.location.origin).href}}catch{d[g]={name:f,url:null}}}))}return{tasks:c,photos:d}}_filteredEntries(){return ia(this._entries,{taskId:this._filterTask||null,from:this._from||null,to:this._to||null})}async _print(){let t=this._lang,e=this.object;if(!e||this._printing)return;let i=ss();this._printing=!0;let s,a;try{await this._histories.settled(),s=this._filteredEntries(),a=await this._bookletData(s)}catch(p){throw i?.close(),p}finally{this._printing=!1}this._printOpen=!1;let c={title:r("service_record_title",t),generated:r("report_generated",t),manufacturer:r("manufacturer",t),model:r("model",t),serial:r("serial_number_label",t),installed:r("installed",t),colDate:r("date",t),colTask:r("task_name",t),colCost:r("cost",t),colDuration:r("duration",t),colNotes:r("notes_label",t),completedBy:r("completed_by",t),totalLabel:r("report_total_cost",t),entriesLabel:p=>`${p} ${r("service_record_entries",t)}`,capNote:r("object_history_cap_note",t),none:"\u2014",readings:r("print_inc_readings",t),parts:r("print_inc_parts",t),photos:r("print_inc_photos",t),documents:r("print_inc_documents",t),checklist:r("print_inc_checklist",t),refNumber:r("ref_number",t),scanHint:r("report_scan_hint",t),page:p=>r("search_page",t).replace("{page}",String(p))},d=s.map(p=>({...p,completedBy:ta(p,g=>this.userName(g),t),notes:p.notes?ri(p.notes,t):null})),h=go(e,d,c,p=>p?q(p,t):"",p=>yi(p,t),p=>tt(p,this.currencySymbol,t),new Date().toISOString(),{capped:this._capped,options:{layout:this._printLayout,include:this._printInclude},data:{objectRef:Xt(e),tasks:a.tasks,photos:a.photos,fmtNumber:p=>K(p,t)}});ki(h,i,t)}_renderPrintOptions(){let t=this._lang,e=this._printInclude,i=(a,c,d=!1)=>l`
+</html>`}var ed=60,be=class extends B{constructor(){super(...arguments);this.entryId="";this.object=null;this.tasks=[];this.currencySymbol="\u20AC";this.userName=()=>null;this._filterTask="";this._from="";this._to="";this._expanded=!1;this._printOpen=!1;this._printLayout="chronological";this._printInclude={...qr};this._printing=!1;this._loadedFor=null;this._histories=new Ra(this);this._localeReady=!1}connectedCallback(){super.connectedCallback();try{let e=JSON.parse(ie(z.printOptions)||"null");(e?.layout==="by_task"||e?.layout==="chronological")&&(this._printLayout=e.layout),e?.include&&typeof e.include=="object"&&(this._printInclude={...qr,...e.include})}catch{}}_savePrintOptions(){X(z.printOptions,JSON.stringify({layout:this._printLayout,include:this._printInclude}))}_toggleInclude(e,t){this._printInclude={...this._printInclude,[e]:t},this._savePrintOptions()}get _lang(){return K(this.hass)}willUpdate(e){super.willUpdate(e),this.entryId&&this._loadedFor!==this.entryId&&(this._loadedFor=this.entryId,this._filterTask="",this._from="",this._to=""),this.entryId&&(e.has("entryId")||e.has("tasks")||e.has("hass")&&e.get("hass")===void 0)&&this._histories.sync(this.hass,this.tasks.map(t=>({entryId:this.entryId,task:t})))}updated(e){super.updated(e),!this._localeReady&&this.hass&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate()))}get _entries(){return Oa(this.tasks.map(e=>({id:e.id,name:e.name,history:this._histories.historyOf(this.entryId,e),ref_no:e.ref_no,reading_unit:e.reading_unit})))}get _capped(){return this.tasks.some(e=>this._histories.historyOf(this.entryId,e).length>=Sa)}_openTask(e){this.dispatchEvent(new CustomEvent("open-task",{detail:{taskId:e},bubbles:!0,composed:!0}))}async _bookletData(e){let t=this._printInclude,r=this._lang,s=[];if(t.documents||t.photos)try{s=(await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/documents/list",entry_id:this.entryId})).documents||[]}catch{s=[]}let o=new Map;t.qr&&this._printLayout==="by_task"&&await Promise.all(this.tasks.map(async p=>{try{let h=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/qr/generate",entry_id:this.entryId,task_id:p.id,url_mode:"server",action:"view"});h.svg_data_uri&&o.set(p.id,h.svg_data_uri)}catch{}}));let c=this.tasks.map(p=>({id:p.id,name:p.name,ref:Fe(this.object,p),schedule:Ve(p,r)||null,documents:s.filter(h=>(h.task_ids||[]).includes(p.id)&&!Po(h)).map(h=>({title:fe(h),page:h.task_pages?.[p.id]??null,description:h.description||null})),qrDataUri:o.get(p.id)??null})),d={};if(t.photos){let p=[...new Set(e.filter(m=>m.type==="completed").flatMap(m=>m.photoIds))].slice(0,ed),h=new Map(s.map(m=>[m.id,m]));await Promise.all(p.map(async m=>{let g=h.get(m),f=g&&fe(g)||m.slice(0,8);try{d[m]={name:f,url:new URL(await ar(this.hass,m),window.location.origin).href}}catch{d[m]={name:f,url:null}}}))}return{tasks:c,photos:d}}_filteredEntries(){return Ca(this._entries,{taskId:this._filterTask||null,from:this._from||null,to:this._to||null})}async _print(){let e=this._lang,t=this.object;if(!t||this._printing)return;let r=lr();this._printing=!0;let s,o;try{await this._histories.settled(),s=this._filteredEntries(),o=await this._bookletData(s)}catch(h){throw r?.close(),h}finally{this._printing=!1}this._printOpen=!1;let c={title:a("service_record_title",e),generated:a("report_generated",e),manufacturer:a("manufacturer",e),model:a("model",e),serial:a("serial_number_label",e),installed:a("installed",e),colDate:a("date",e),colTask:a("task_name",e),colCost:a("cost",e),colDuration:a("duration",e),colNotes:a("notes_label",e),completedBy:a("completed_by",e),totalLabel:a("report_total_cost",e),entriesLabel:h=>`${h} ${a("service_record_entries",e)}`,capNote:a("object_history_cap_note",e),none:"\u2014",readings:a("print_inc_readings",e),parts:a("print_inc_parts",e),photos:a("print_inc_photos",e),documents:a("print_inc_documents",e),checklist:a("print_inc_checklist",e),refNumber:a("ref_number",e),scanHint:a("report_scan_hint",e),page:h=>a("search_page",e).replace("{page}",String(h))},d=s.map(h=>({...h,completedBy:Ea(h,m=>this.userName(m),e),notes:h.notes?li(h.notes,e):null})),p=qo(t,d,c,h=>h?F(h,e):"",h=>ji(h,e),h=>Q(h,this.currencySymbol,e),new Date().toISOString(),{capped:this._capped,options:{layout:this._printLayout,include:this._printInclude},data:{objectRef:Ae(t),tasks:o.tasks,photos:o.photos,fmtNumber:h=>Y(h,e)}});Oi(p,r,e,this.hass)}_renderPrintOptions(){let e=this._lang,t=this._printInclude,r=(o,c,d=!1)=>l`
       <label class="opt ${d?"disabled":""}">
-        <input type="checkbox" .checked=${e[a]} ?disabled=${d}
-          @change=${h=>this._toggleInclude(a,h.target.checked)} />
-        <span>${r(c,t)}</span>
+        <input type="checkbox" .checked=${t[o]} ?disabled=${d}
+          @change=${p=>this._toggleInclude(o,p.target.checked)} />
+        <span>${a(c,e)}</span>
       </label>`,s=this._printLayout==="by_task";return l`
-      <div class="print-options" role="dialog" aria-label=${r("print_options_title",t)}>
-        <div class="po-title">${r("print_options_title",t)}</div>
+      <div class="print-options" role="dialog" aria-label=${a("print_options_title",e)}>
+        <div class="po-title">${a("print_options_title",e)}</div>
         <div class="po-group">
-          <span class="po-label">${r("print_layout",t)}</span>
+          <span class="po-label">${a("print_layout",e)}</span>
           <label class="opt"><input type="radio" name="layout" value="chronological" .checked=${!s}
-            @change=${()=>{this._printLayout="chronological",this._savePrintOptions()}} /><span>${r("print_layout_chronological",t)}</span></label>
+            @change=${()=>{this._printLayout="chronological",this._savePrintOptions()}} /><span>${a("print_layout_chronological",e)}</span></label>
           <label class="opt"><input type="radio" name="layout" value="by_task" .checked=${s}
-            @change=${()=>{this._printLayout="by_task",this._savePrintOptions()}} /><span>${r("print_layout_by_task",t)}</span></label>
+            @change=${()=>{this._printLayout="by_task",this._savePrintOptions()}} /><span>${a("print_layout_by_task",e)}</span></label>
         </div>
         <div class="po-group">
-          <span class="po-label">${r("print_include",t)}</span>
-          ${i("readings","print_inc_readings")}
-          ${i("parts","print_inc_parts")}
-          ${i("photos","print_inc_photos")}
-          ${i("checklist","print_inc_checklist")}
-          ${i("notes","print_inc_notes")}
-          ${i("costs","print_inc_costs")}
-          ${i("person","print_inc_person")}
-          ${i("refs","print_inc_refs")}
-          ${i("bare","print_inc_bare")}
-          ${i("documents","print_inc_documents",!s)}
-          ${i("docDescriptions","print_inc_doc_desc",!s)}
-          ${i("qr","print_inc_qr",!s)}
+          <span class="po-label">${a("print_include",e)}</span>
+          ${r("readings","print_inc_readings")}
+          ${r("parts","print_inc_parts")}
+          ${r("photos","print_inc_photos")}
+          ${r("checklist","print_inc_checklist")}
+          ${r("notes","print_inc_notes")}
+          ${r("costs","print_inc_costs")}
+          ${r("person","print_inc_person")}
+          ${r("refs","print_inc_refs")}
+          ${r("bare","print_inc_bare")}
+          ${r("documents","print_inc_documents",!s)}
+          ${r("docDescriptions","print_inc_doc_desc",!s)}
+          ${r("qr","print_inc_qr",!s)}
         </div>
         <div class="po-actions">
-          <ha-button appearance="plain" @click=${()=>{this._printOpen=!1}}>${r("cancel",t)}</ha-button>
+          <ha-button appearance="plain" @click=${()=>{this._printOpen=!1}}>${a("cancel",e)}</ha-button>
           <ha-button appearance="filled" class="po-print" .disabled=${this._printing} @click=${()=>this._print()}>
-            ${this._printing?r("loading",t):r("print_button",t)}
+            ${this._printing?a("loading",e):a("print_button",e)}
           </ha-button>
         </div>
-      </div>`}render(){let t=this._lang;if(!this._entries.length&&!this._histories.loading)return u;let i=this._filteredEntries(),{completed:s,totalCost:a}=ds(i),c=this._expanded?i:i.slice(0,15);return l`
+      </div>`}render(){let e=this._lang;if(!this._entries.length&&!this._histories.loading)return u;let r=this._filteredEntries(),{completed:s,totalCost:o}=yr(r),c=this._expanded?r:r.slice(0,15);return l`
       <div class="section">
         <h3>
-          ${r("object_history_section",t)}
-          <span class="count">${i.length}</span>
-          ${this._histories.loading?l`<span class="loading-hint">${r("loading",t)}</span>`:u}
+          ${a("object_history_section",e)}
+          <span class="count">${r.length}</span>
+          ${this._histories.loading?l`<span class="loading-hint">${a("loading",e)}</span>`:u}
           <ha-button appearance="plain" class="print-btn" @click=${()=>{this._printOpen=!this._printOpen}}>
             <ha-icon icon="mdi:printer-outline"></ha-icon>
-            ${r("service_record_print",t)}
+            ${a("service_record_print",e)}
           </ha-button>
         </h3>
         ${this._printOpen?this._renderPrintOptions():u}
 
         <div class="filters">
           <select .value=${this._filterTask} @change=${d=>{this._filterTask=d.target.value}}>
-            <option value="">${r("object_history_all_tasks",t)}</option>
+            <option value="">${a("object_history_all_tasks",e)}</option>
             ${this.tasks.map(d=>l`<option value=${d.id} ?selected=${d.id===this._filterTask}>${d.name}</option>`)}
           </select>
           <!-- One-line date fields. Home Assistant's own field is 84 px with
@@ -4551,8 +4381,8 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
             kind="date"
             clearable
             .hass=${this.hass}
-            .lang=${t}
-            .label=${r("date_from",t)}
+            .lang=${e}
+            .label=${a("date_from",e)}
             .value=${this._from}
             @value-changed=${d=>{this._from=d.detail.value}}
           ></ms-date-field>
@@ -4561,41 +4391,41 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
             kind="date"
             clearable
             .hass=${this.hass}
-            .lang=${t}
-            .label=${r("date_to",t)}
+            .lang=${e}
+            .label=${a("date_to",e)}
             .value=${this._to}
             @value-changed=${d=>{this._to=d.detail.value}}
           ></ms-date-field>
         </div>
 
-        ${i.length===0?l`<p class="empty">${r("object_history_empty",t)}</p>`:l`
+        ${r.length===0?l`<p class="empty">${a("object_history_empty",e)}</p>`:l`
               <div class="rows">
                 ${c.map(d=>l`
                   <div class="row">
-                    <span class="date" title=${lt(d.timestamp,t)}>${q(d.timestamp,t)}</span>
-                    <span class="type type-${d.type}" style="--type-color: ${xn(d.type)}">${r(d.type,t)}</span>
+                    <span class="date" title=${ce(d.timestamp,e)}>${F(d.timestamp,e)}</span>
+                    <span class="type type-${d.type}" style="--type-color: ${Ls(d.type)}">${a(d.type,e)}</span>
                     <button class="task-link" @click=${()=>this._openTask(d.taskId)}>${d.taskName}${d.phaseName?` \xB7 ${d.phaseName}`:""}</button>
                     <span class="facts">
-                      ${d.cost!=null?l`<span>${Tn(d.cost,this.currencySymbol,t)}</span>`:u}
-                      ${d.partsCost!=null?l`<span class="parts-cost" title=${r(d.partsCounted?"history_parts_counted_hint":"history_parts_info_hint",t)}>${r(d.partsCounted?"history_parts_counted":"history_parts_info",t).replace("{amount}",tt(d.partsCost,this.currencySymbol,t))}</span>`:u}
-                      ${d.purchaseCost!=null?l`<span class="parts-cost">${r("history_purchase_stock",t).replace("{amount}",tt(d.purchaseCost,this.currencySymbol,t))}</span>`:u}
-                      ${d.duration!=null?l`<span>${yi(d.duration,t)}</span>`:u}
+                      ${d.cost!=null?l`<span>${Bs(d.cost,this.currencySymbol,e)}</span>`:u}
+                      ${d.partsCost!=null?l`<span class="parts-cost" title=${a(d.partsCounted?"history_parts_counted_hint":"history_parts_info_hint",e)}>${a(d.partsCounted?"history_parts_counted":"history_parts_info",e).replace("{amount}",Q(d.partsCost,this.currencySymbol,e))}</span>`:u}
+                      ${d.purchaseCost!=null?l`<span class="parts-cost">${a("history_purchase_stock",e).replace("{amount}",Q(d.purchaseCost,this.currencySymbol,e))}</span>`:u}
+                      ${d.duration!=null?l`<span>${ji(d.duration,e)}</span>`:u}
                     </span>
-                    ${d.notes?l`<span class="notes" title=${ri(d.notes,t)}>${ri(d.notes,t)}</span>`:u}
+                    ${d.notes?l`<span class="notes" title=${li(d.notes,e)}>${li(d.notes,e)}</span>`:u}
                   </div>
                 `)}
               </div>
-              ${i.length>c.length?l`<ha-button appearance="plain" class="more" @click=${()=>{this._expanded=!0}}>
-                    ${r("show_all",t)} (${i.length})
+              ${r.length>c.length?l`<ha-button appearance="plain" class="more" @click=${()=>{this._expanded=!0}}>
+                    ${a("show_all",e)} (${r.length})
                   </ha-button>`:u}
               <div class="totals">
-                ${s} ${r("service_record_entries",t)} · ${r("report_total_cost",t)}:
-                <strong>${tt(a,this.currencySymbol,t)}</strong>
+                ${s} ${a("service_record_entries",e)} · ${a("report_total_cost",e)}:
+                <strong>${Q(o,this.currencySymbol,e)}</strong>
               </div>
-              ${this._capped?l`<p class="cap-note">${r("object_history_cap_note",t)}</p>`:u}
+              ${this._capped?l`<p class="cap-note">${a("object_history_cap_note",e)}</p>`:u}
             `}
       </div>
-    `}};_t.styles=F`
+    `}};be.styles=N`
     .section { margin-top: 28px; }
     h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
     .count {
@@ -4606,7 +4436,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .print-btn { margin-left: auto; }
     .print-btn ha-icon { --mdc-icon-size: 16px; margin-right: 4px; }
     .print-options {
-      border: 1px solid var(--divider-color); border-radius: var(--ms-radius-10, 10px); padding: 12px 14px; margin: 0 0 12px;
+      border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-lg, 12px); padding: 12px 14px; margin: 0 0 12px;
       background: var(--card-background-color); display: flex; flex-direction: column; gap: 10px; font-size: 13px;
     }
     .po-title { font-weight: 600; }
@@ -4626,7 +4456,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       background: var(--card-background-color, transparent);
       color: var(--primary-text-color);
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px); padding: 0 8px; font: inherit;
+      border-radius: var(--ha-border-radius-md, 8px); padding: 0 8px; font: inherit;
     }
     /* A select is as wide as its longest option: a long task name pushed the
        filter past a phone's edge (2026-10-31, 373 px in a 320 px section). */
@@ -4688,50 +4518,50 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     @media (max-width: 640px) {
       .notes { padding-left: 0; }
     }
-  `,_([T({attribute:!1})],_t.prototype,"hass",2),_([T()],_t.prototype,"entryId",2),_([T({attribute:!1})],_t.prototype,"object",2),_([T({attribute:!1})],_t.prototype,"tasks",2),_([T()],_t.prototype,"currencySymbol",2),_([T({attribute:!1})],_t.prototype,"userName",2),_([v()],_t.prototype,"_filterTask",2),_([v()],_t.prototype,"_from",2),_([v()],_t.prototype,"_to",2),_([v()],_t.prototype,"_expanded",2),_([v()],_t.prototype,"_printOpen",2),_([v()],_t.prototype,"_printLayout",2),_([v()],_t.prototype,"_printInclude",2),_([v()],_t.prototype,"_printing",2);customElements.get("maintenance-object-history-section")||customElements.define("maintenance-object-history-section",_t);var ic={name:"name",notes:"notes_label",recurrence:"task_section_schedule",warning_days:"warning_days"},Ms=n=>`${n.task_id}|${n.field}`,Ds=n=>`new|${n.key}`;function _o(n,o){let t=Ut({schedule:n??null},o),e=n?.season_months||[];return e.length?`${t} \xB7 ${[...e].sort((i,s)=>i-s).map(i=>ts(i-1,o,"short")).join(", ")}`:t}var Kt=class extends B{constructor(){super(...arguments);this.entryId="";this._updates=null;this._open=!1;this._busy=!1;this._error="";this._picked=new Set}get _lang(){return G(this.hass)}updated(t){t.has("entryId")&&this._load()}async _load(){let t=this.entryId;if(this._updates=null,!(!t||!this.hass))try{let e=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/template_updates",entry_id:t,language:this.hass.language});this.entryId===t&&(this._updates=e)}catch{}}get _count(){return this._updates?this._updates.changes.length+this._updates.new_tasks.length:0}_openDialog(){let t=this._updates;t&&(this._picked=new Set([...t.changes.filter(e=>!e.conflict).map(Ms),...t.new_tasks.map(Ds)]),this._error="",this._open=!0)}_toggle(t,e){let i=new Set(this._picked);e?i.add(t):i.delete(t),this._picked=i}async _apply(){let t=this._updates;!t||await U(this,{type:"maintenance_supporter/template_updates/apply",entry_id:this.entryId,changes:t.changes.map(i=>({task_id:i.task_id,field:i.field,accept:this._picked.has(Ms(i))})),new_tasks:t.new_tasks.map(i=>({key:i.key,accept:this._picked.has(Ds(i))}))},{busy:i=>{this._busy=i},fallbackKey:"save_error",onError:i=>{this._error=i}})===void 0||(this._open=!1,wi(this,r("template_updates_done",this._lang)),this.dispatchEvent(new CustomEvent("template-updates-applied",{bubbles:!0,composed:!0})),await this._load())}_value(t,e){let i=this._lang;return t==="recurrence"?_o(e,i):t==="warning_days"?Bt(Number(e),"day",i):typeof e=="string"&&e?e:t==="notes"?r("template_updates_no_notes",i):"\u2014"}_renderChange(t){let e=this._lang;return Wt({cls:`tpl-change${t.conflict?" conflict":""}`,checked:this._picked.has(Ms(t)),onChange:i=>this._toggle(Ms(t),i.target.checked)},l`<span class="tpl-change-text">
-      <span class="tpl-field">${r(ic[t.field],e)}</span>
-      <span class="tpl-values ${t.field}">
-        <span class="tpl-before">${this._value(t.field,t.before)}</span>
+  `,_([S({attribute:!1})],be.prototype,"hass",2),_([S()],be.prototype,"entryId",2),_([S({attribute:!1})],be.prototype,"object",2),_([S({attribute:!1})],be.prototype,"tasks",2),_([S()],be.prototype,"currencySymbol",2),_([S({attribute:!1})],be.prototype,"userName",2),_([v()],be.prototype,"_filterTask",2),_([v()],be.prototype,"_from",2),_([v()],be.prototype,"_to",2),_([v()],be.prototype,"_expanded",2),_([v()],be.prototype,"_printOpen",2),_([v()],be.prototype,"_printLayout",2),_([v()],be.prototype,"_printInclude",2),_([v()],be.prototype,"_printing",2);customElements.get("maintenance-object-history-section")||customElements.define("maintenance-object-history-section",be);var td={name:"name",notes:"notes_label",recurrence:"task_section_schedule",warning_days:"warning_days"},Br=i=>`${i.task_id}|${i.field}`,Ur=i=>`new|${i.key}`;function Bo(i,n){let e=Ve({schedule:i??null},n),t=i?.season_months||[];return t.length?`${e} \xB7 ${[...t].sort((r,s)=>r-s).map(r=>sr(r-1,n,"short")).join(", ")}`:e}var Ge=class extends B{constructor(){super(...arguments);this.entryId="";this._updates=null;this._open=!1;this._busy=!1;this._error="";this._picked=new Set}get _lang(){return K(this.hass)}updated(e){e.has("entryId")&&this._load()}async _load(){let e=this.entryId;if(this._updates=null,!(!e||!this.hass))try{let t=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/template_updates",entry_id:e,language:this.hass.language});this.entryId===e&&(this._updates=t)}catch{}}get _count(){return this._updates?this._updates.changes.length+this._updates.new_tasks.length:0}_openDialog(){let e=this._updates;e&&(this._picked=new Set([...e.changes.filter(t=>!t.conflict).map(Br),...e.new_tasks.map(Ur)]),this._error="",this._open=!0)}_toggle(e,t){let r=new Set(this._picked);t?r.add(e):r.delete(e),this._picked=r}async _apply(){let e=this._updates;!e||await U(this,{type:"maintenance_supporter/template_updates/apply",entry_id:this.entryId,changes:e.changes.map(r=>({task_id:r.task_id,field:r.field,accept:this._picked.has(Br(r))})),new_tasks:e.new_tasks.map(r=>({key:r.key,accept:this._picked.has(Ur(r))}))},{busy:r=>{this._busy=r},fallbackKey:"save_error",onError:r=>{this._error=r}})===void 0||(this._open=!1,Ei(this,a("template_updates_done",this._lang)),this.dispatchEvent(new CustomEvent("template-updates-applied",{bubbles:!0,composed:!0})),await this._load())}_value(e,t){let r=this._lang;return e==="recurrence"?Bo(t,r):e==="warning_days"?ct(Number(t),"day",r):typeof t=="string"&&t?t:e==="notes"?a("template_updates_no_notes",r):"\u2014"}_renderChange(e){let t=this._lang;return Ne({cls:`tpl-change${e.conflict?" conflict":""}`,checked:this._picked.has(Br(e)),onChange:r=>this._toggle(Br(e),r.target.checked)},l`<span class="tpl-change-text">
+      <span class="tpl-field">${a(td[e.field],t)}</span>
+      <span class="tpl-values ${e.field}">
+        <span class="tpl-before">${this._value(e.field,e.before)}</span>
         <span class="tpl-arrow" aria-hidden="true">→</span>
-        <span class="tpl-after">${this._value(t.field,t.after)}</span>
+        <span class="tpl-after">${this._value(e.field,e.after)}</span>
       </span>
-      ${t.conflict?l`<span class="tpl-conflict">${r("template_updates_conflict",e)}</span>`:u}
-    </span>`)}_renderDialog(){let t=this._updates;if(!this._open||!t)return u;let e=this._lang,i=new Map;for(let a of t.changes)i.set(a.task_id,[...i.get(a.task_id)||[],a]);let s=r("template_updates_title",e);return l`
-      <ha-dialog open .headerTitle=${Xe(s)} @closed=${()=>{this._open=!1}}>
-        ${Qe(s)}
+      ${e.conflict?l`<span class="tpl-conflict">${a("template_updates_conflict",t)}</span>`:u}
+    </span>`)}_renderDialog(){let e=this._updates;if(!this._open||!e)return u;let t=this._lang,r=new Map;for(let o of e.changes)r.set(o.task_id,[...r.get(o.task_id)||[],o]);let s=a("template_updates_title",t);return l`
+      <ha-dialog open .headerTitle=${ii(s)} .accessibleLabel=${ri(s)} @closed=${()=>{this._open=!1}}>
+        ${ni(s)}
         <div class="content">
-          <p class="hint">${r("template_updates_hint",e)}</p>
-          ${this._error?pt("error",this._error):u}
-          ${[...i.values()].map(a=>l`
+          <p class="hint">${a("template_updates_hint",t)}</p>
+          ${this._error?he("error",this._error):u}
+          ${[...r.values()].map(o=>l`
             <div class="tpl-task">
-              <div class="tpl-task-name">${a[0].task_name}</div>
-              ${a.map(c=>this._renderChange(c))}
+              <div class="tpl-task-name">${o[0].task_name}</div>
+              ${o.map(c=>this._renderChange(c))}
             </div>`)}
-          ${t.new_tasks.length?l`
+          ${e.new_tasks.length?l`
             <div class="tpl-task tpl-new">
-              <div class="tpl-task-name">${r("template_updates_new_tasks",e)}</div>
-              ${t.new_tasks.map(a=>Wt({cls:"tpl-change tpl-new-task",checked:this._picked.has(Ds(a)),onChange:c=>this._toggle(Ds(a),c.target.checked)},l`<span class="tpl-change-text">
-                <span class="tpl-new-name">${a.name}</span>
-                <span class="tpl-values">${_o(a.schedule,e)}</span>
+              <div class="tpl-task-name">${a("template_updates_new_tasks",t)}</div>
+              ${e.new_tasks.map(o=>Ne({cls:"tpl-change tpl-new-task",checked:this._picked.has(Ur(o)),onChange:c=>this._toggle(Ur(o),c.target.checked)},l`<span class="tpl-change-text">
+                <span class="tpl-new-name">${o.name}</span>
+                <span class="tpl-values">${Bo(o.schedule,t)}</span>
               </span>`))}
             </div>`:u}
         </div>
         <div class="dialog-actions">
           <div class="spacer"></div>
-          <ha-button appearance="plain" @click=${()=>{this._open=!1}}>${r("template_updates_later",e)}</ha-button>
+          <ha-button appearance="plain" @click=${()=>{this._open=!1}}>${a("template_updates_later",t)}</ha-button>
           <ha-button class="tpl-apply" @click=${()=>{this._apply()}} .disabled=${this._busy}>
-            ${this._busy?r("saving",e):r("apply_suggestion",e)}
+            ${this._busy?a("saving",t):a("apply_suggestion",t)}
           </ha-button>
         </div>
       </ha-dialog>
-    `}render(){let t=this._updates,e=this._count;if(!t||!e)return u;let i=this._lang,s=mt("template_updates_banner","template_updates_banner_one",e,i).replace("{template}",t.template_name||"");return l`
+    `}render(){let e=this._updates,t=this._count;if(!e||!t)return u;let r=this._lang,s=G("template_updates_banner","template_updates_banner_one",t,r).replace("{template}",e.template_name||"");return l`
       <div class="tpl-banner" role="status">
         <ha-icon icon="mdi:file-replace-outline"></ha-icon>
         <span class="tpl-banner-text">${s}</span>
-        <ha-button appearance="plain" class="tpl-review" @click=${()=>this._openDialog()}>${r("template_updates_review",i)}</ha-button>
+        <ha-button appearance="plain" class="tpl-review" @click=${()=>this._openDialog()}>${a("template_updates_review",r)}</ha-button>
       </div>
       ${this._renderDialog()}
-    `}};Kt.styles=F`
+    `}};Ge.styles=N`
     :host { display: block; }
     .tpl-banner {
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -4742,7 +4572,6 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     }
     .tpl-banner ha-icon { color: var(--primary-color); --mdc-icon-size: 20px; flex: none; }
     .tpl-banner-text { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
-    .dialog-title { font-size: 18px; font-weight: 500; padding-bottom: 12px; }
     .content { min-width: min(320px, 100%); max-width: 560px; }
     .hint { color: var(--secondary-text-color); font-size: 13px; margin: 0 0 12px; }
     .tpl-task { margin: 0 0 14px; }
@@ -4757,222 +4586,222 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .tpl-conflict { font-size: 12px; color: var(--warning-color, #ff9800); }
     .dialog-actions { display: flex; align-items: center; gap: 8px; padding-top: 16px; }
     .spacer { flex: 1; }
-  `,_([T({attribute:!1})],Kt.prototype,"hass",2),_([T({attribute:!1})],Kt.prototype,"entryId",2),_([v()],Kt.prototype,"_updates",2),_([v()],Kt.prototype,"_open",2),_([v()],Kt.prototype,"_busy",2),_([v()],Kt.prototype,"_error",2),_([v()],Kt.prototype,"_picked",2);customElements.get("maintenance-template-updates")||customElements.define("maintenance-template-updates",Kt);var sc={entity:{domain:["sensor","binary_sensor"]}},ut=class ut extends B{constructor(){super(...arguments);this.flat=!1;this._ov=null;this._loading=!1;this._marking=!1;this._choosing=null;this._error="";this._disposeFor=null;this._disposeQty="1";this._disposeInvalid=!1;this._history=null;this._rosterSort=ut._storedSort();this._typeFilter=null;this._recorded=[];this._access=pa;this._historyRequested=!1;this._localeReady=!1;this._markAll=async()=>{await this._mark(void 0)};this._repair=async()=>{await this._act({type:"maintenance_supporter/battery_fleet/setup",language:this._lang})};this._loadHistory=async t=>{Y(L.batteryRosterOpen,t?"1":"0"),t&&await this._fetchHistory()}}get _lang(){return G(this.hass)}get _canWrite(){return ke(this.hass?.user,this._access)}connectedCallback(){super.connectedCallback(),this.hass&&this._load()}updated(t){ve(this,t),t.has("hass")&&this.hass&&!this._localeReady&&(this._localeReady=!0,kt(this._lang).then(()=>this.requestUpdate()),Me(this.hass).then(e=>{this._access=e.access}),this._ov===null&&!this._loading&&this._load()),!this._historyRequested&&this._ov?.all?.length&&this._rosterOpen()&&this._fetchHistory()}async _load(){this._error="";let t=await U(this,{type:"maintenance_supporter/battery_fleet/overview"},{busy:e=>{this._loading=e},onError:e=>{this._error=e}});t!==void 0&&(this._ov=t)}async _act(t,e){return this._marking?!1:(this._error="",await U(this,t,{busy:s=>{this._marking=s},reload:async()=>{e?.(),await this._load()},onError:s=>{this._error=s}})!==void 0)}async _dispose(t,e){let i=rn(this._disposeQty);this._disposeInvalid=i===null,i!==null&&await this._act({type:"maintenance_supporter/part/dispose",entry_id:t,part_id:e,quantity:i})&&(this._disposeFor=null)}_renderDispose(t,e,i){return this._disposeFor!==e.part_id?l`<button class="bf-charged bf-dispose" title=${r("part_dispose_hint",i)} .disabled=${this._marking}
-        @click=${()=>{this._disposeFor=e.part_id,this._disposeQty="1",this._disposeInvalid=!1}}><ha-icon icon="mdi:trash-can-outline"></ha-icon>${r("part_dispose",i)}</button>`:l`<input
+  `,_([S({attribute:!1})],Ge.prototype,"hass",2),_([S({attribute:!1})],Ge.prototype,"entryId",2),_([v()],Ge.prototype,"_updates",2),_([v()],Ge.prototype,"_open",2),_([v()],Ge.prototype,"_busy",2),_([v()],Ge.prototype,"_error",2),_([v()],Ge.prototype,"_picked",2);customElements.get("maintenance-template-updates")||customElements.define("maintenance-template-updates",Ge);var id={entity:{domain:["sensor","binary_sensor"]}},ge=class ge extends B{constructor(){super(...arguments);this.flat=!1;this._ov=null;this._loading=!1;this._marking=!1;this._choosing=null;this._error="";this._disposeFor=null;this._disposeQty="1";this._disposeInvalid=!1;this._history=null;this._rosterSort=ge._storedSort();this._typeFilter=null;this._recorded=[];this._access=Pa;this._historyRequested=!1;this._localeReady=!1;this._markAll=async()=>{await this._mark(void 0)};this._repair=async()=>{await this._act({type:"maintenance_supporter/battery_fleet/setup",language:this._lang})};this._loadHistory=async e=>{X(z.batteryRosterOpen,e?"1":"0"),e&&await this._fetchHistory()}}get _lang(){return K(this.hass)}get _canWrite(){return kt(this.hass?.user,this._access)}connectedCallback(){super.connectedCallback(),this.hass&&this._load()}updated(e){yt(this,e),e.has("hass")&&this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate()),ci(this.hass).then(t=>{this._access=t.access}),this._ov===null&&!this._loading&&this._load()),!this._historyRequested&&this._ov?.all?.length&&this._rosterOpen()&&this._fetchHistory()}async _load(){this._error="";let e=await U(this,{type:"maintenance_supporter/battery_fleet/overview"},{busy:t=>{this._loading=t},onError:t=>{this._error=t}});e!==void 0&&(this._ov=e)}async _act(e,t){return this._marking?!1:(this._error="",await U(this,e,{busy:s=>{this._marking=s},reload:async()=>{t?.(),await this._load()},onError:s=>{this._error=s}})!==void 0)}async _dispose(e,t){let r=$a(this._disposeQty);this._disposeInvalid=r===null,r!==null&&await this._act({type:"maintenance_supporter/part/dispose",entry_id:e,part_id:t,quantity:r})&&(this._disposeFor=null)}_renderDispose(e,t,r){return this._disposeFor!==t.part_id?l`<button class="bf-charged bf-dispose" title=${a("part_dispose_hint",r)} .disabled=${this._marking}
+        @click=${()=>{this._disposeFor=t.part_id,this._disposeQty="1",this._disposeInvalid=!1}}><ha-icon icon="mdi:trash-can-outline"></ha-icon>${a("part_dispose",r)}</button>`:l`<input
         class="bf-dispose-qty${this._disposeInvalid?" invalid":""}"
         type="number"
         min="1"
-        max=${String(e.restoring)}
-        .value=${Ct(this._disposeQty)}
-        aria-label=${r("part_dispose_how_many",i)}
-        title=${r("part_dispose_how_many",i)}
+        max=${String(t.restoring)}
+        .value=${Re(this._disposeQty)}
+        aria-label=${a("part_dispose_how_many",r)}
+        title=${a("part_dispose_how_many",r)}
         @input=${s=>this._disposeQty=s.target.value}
-        @keydown=${Ue(()=>{this._dispose(t,e.part_id)},()=>this._disposeFor=null)}
-      /><button class="bf-charged bf-dispose confirm" title=${r("part_dispose_hint",i)} .disabled=${this._marking}
-        @click=${()=>this._dispose(t,e.part_id)}><ha-icon icon="mdi:check"></ha-icon>${r("part_dispose",i)}</button
-      ><button class="bf-charged bf-dispose" title=${r("cancel",i)} @click=${()=>this._disposeFor=null}
+        @keydown=${si(()=>{this._dispose(e,t.part_id)},()=>this._disposeFor=null)}
+      /><button class="bf-charged bf-dispose confirm" title=${a("part_dispose_hint",r)} .disabled=${this._marking}
+        @click=${()=>this._dispose(e,t.part_id)}><ha-icon icon="mdi:check"></ha-icon>${a("part_dispose",r)}</button
+      ><button class="bf-charged bf-dispose" title=${a("cancel",r)} @click=${()=>this._disposeFor=null}
         ><ha-icon icon="mdi:close"></ha-icon
-      ></button>`}_markOne(t,e){if(t.cell_choices&&t.cell_choices.length>1){this._choosing={entityId:t.entity_id,list:e,selected:t.cells_installed||t.cell_choices[0].type};return}this._mark([t.entity_id])}async _confirmCells(){let t=this._choosing;t&&(this._choosing=null,await this._act({type:"maintenance_supporter/battery_fleet/mark_replaced",entity_ids:[t.entityId],cells:{[t.entityId]:t.selected}}))}_renderCellChooser(t,e,i){let s=this._choosing;return!s||s.entityId!==t.entity_id||s.list!==e||!t.cell_choices?u:l`
-      <div class="bf-cells" role="group" aria-label=${r("battery_fleet_cells_question",i)}>
-        <div class="bf-cells-q">${r("battery_fleet_cells_question",i)}</div>
-        ${t.cell_choices.map(a=>l`
+      ></button>`}_markOne(e,t){if(e.cell_choices&&e.cell_choices.length>1){this._choosing={entityId:e.entity_id,list:t,selected:e.cells_installed||e.cell_choices[0].type};return}this._mark([e.entity_id])}async _confirmCells(){let e=this._choosing;e&&(this._choosing=null,await this._act({type:"maintenance_supporter/battery_fleet/mark_replaced",entity_ids:[e.entityId],cells:{[e.entityId]:e.selected}}))}_renderCellChooser(e,t,r){let s=this._choosing;return!s||s.entityId!==e.entity_id||s.list!==t||!e.cell_choices?u:l`
+      <div class="bf-cells" role="group" aria-label=${a("battery_fleet_cells_question",r)}>
+        <div class="bf-cells-q">${a("battery_fleet_cells_question",r)}</div>
+        ${e.cell_choices.map(o=>l`
           <label class="bf-cell-choice">
-            <input type="radio" name=${`cells-${t.entity_id}`} .checked=${s.selected===a.type}
-              @change=${()=>{this._choosing={...s,selected:a.type}}} />
-            <span>${a.name}</span>
-            ${a.rechargeable?l`<span class="bf-cell-tag">${r("battery_fleet_cells_rechargeable",i)}</span>`:u}
+            <input type="radio" name=${`cells-${e.entity_id}`} .checked=${s.selected===o.type}
+              @change=${()=>{this._choosing={...s,selected:o.type}}} />
+            <span>${o.name}</span>
+            ${o.rechargeable?l`<span class="bf-cell-tag">${a("battery_fleet_cells_rechargeable",r)}</span>`:u}
           </label>`)}
         <div class="bf-cells-actions">
-          <button class="bf-cells-cancel" @click=${()=>{this._choosing=null}}>${r("cancel",i)}</button>
+          <button class="bf-cells-cancel" @click=${()=>{this._choosing=null}}>${a("cancel",r)}</button>
           <button class="bf-cells-ok" .disabled=${this._marking} @click=${()=>this._confirmCells()}>
-            ${r("battery_fleet_mark_one",i)}
+            ${a("battery_fleet_mark_one",r)}
           </button>
         </div>
       </div>
-    `}async _mark(t){await this._act({type:"maintenance_supporter/battery_fleet/mark_replaced",...t?{entity_ids:t}:{}})}async _setExcluded(t,e){await this._act({type:"maintenance_supporter/battery_fleet/set_excluded",entity_id:t,excluded:e})}async _addBattery(t){let e=t.detail?.value;e&&await this._act({type:"maintenance_supporter/battery_fleet/set_included",entity_id:e,included:!0})}async _setTrackSelf(t){await this._setFleetOption("set_track_self_charging",t.target)}async _setDueWithoutSensor(t){await this._setFleetOption("set_due_without_sensor",t.target)}async _setAskCells(t){await this._setFleetOption("set_ask_cells",t.target)}async _setFleetOption(t,e){let i=e.checked;await this._act({type:`maintenance_supporter/battery_fleet/${t}`,enabled:i})||(e.checked=!i)}_rosterOpen(){return rt(L.batteryRosterOpen)!=="0"}_predictedTitle(t,e){if(t.forecast_overdue)return r("battery_fleet_forecast_overdue",e);let i=this._predictedDate(this._forecastDays(t)??0);if(t.predicted_source==="trend")return r("battery_fleet_predicted_trend",e).replace("{date}",i).replace("{confidence}",r("cal_confidence_"+(t.prediction_confidence||"medium"),e));if(t.lifetime_months!=null&&t.lifetime_source){let s=r("lifetime_source_"+t.lifetime_source,e).replace("{n}",String(t.lifetime_samples??0));return r("battery_fleet_predicted_typical",e).replace("{date}",i).replace("{months}",String(t.lifetime_months)).replace("{type}",t.battery_type).replace("{source}",s)}return r("battery_fleet_predicted_on",e).replace("{date}",i)}async _fetchHistory(){if(!this._historyRequested){this._historyRequested=!0;try{let t=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/battery_fleet/overview_history"});this._history=t.series}catch{this._history=null}}}_sparkline(t){let e=this._history?.[t.entity_id];if(!e||e.points.length<2)return u;let i=110,s=24,a=2,c=e.points[0][0],d=e.points[e.points.length-1][0],h=Date.now()/1e3,p=t.status!=="low"&&t.predicted_source==="trend"&&t.days_until!=null?h+t.days_until*86400:null,g=Math.max(d,p??d),m=$=>g===c?a:a+($-c)/(g-c)*(i-2*a),f=$=>a+(1-Math.min(100,Math.max(0,$))/100)*(s-2*a),y=e.points.map(([$,b])=>`${M(m($))},${M(f(b))}`).join(" "),k=e.points[e.points.length-1][1],x=M(f(e.threshold));return l`<svg
+    `}async _mark(e){await this._act({type:"maintenance_supporter/battery_fleet/mark_replaced",...e?{entity_ids:e}:{}})}async _setExcluded(e,t){await this._act({type:"maintenance_supporter/battery_fleet/set_excluded",entity_id:e,excluded:t})}async _addBattery(e){let t=e.detail?.value;t&&await this._act({type:"maintenance_supporter/battery_fleet/set_included",entity_id:t,included:!0})}async _setTrackSelf(e){await this._setFleetOption("set_track_self_charging",e.target)}async _setDueWithoutSensor(e){await this._setFleetOption("set_due_without_sensor",e.target)}async _setAskCells(e){await this._setFleetOption("set_ask_cells",e.target)}async _setFleetOption(e,t){let r=t.checked;await this._act({type:`maintenance_supporter/battery_fleet/${e}`,enabled:r})||(t.checked=!r)}_rosterOpen(){return ie(z.batteryRosterOpen)!=="0"}_predictedTitle(e,t){if(e.forecast_overdue)return a("battery_fleet_forecast_overdue",t);let r=this._predictedDate(this._forecastDays(e)??0);if(e.predicted_source==="trend")return a("battery_fleet_predicted_trend",t).replace("{date}",r).replace("{confidence}",a("cal_confidence_"+(e.prediction_confidence||"medium"),t));if(e.lifetime_months!=null&&e.lifetime_source){let s=a("lifetime_source_"+e.lifetime_source,t).replace("{n}",String(e.lifetime_samples??0));return a("battery_fleet_predicted_typical",t).replace("{date}",r).replace("{months}",String(e.lifetime_months)).replace("{type}",e.battery_type).replace("{source}",s)}return a("battery_fleet_predicted_on",t).replace("{date}",r)}async _fetchHistory(){if(!this._historyRequested){this._historyRequested=!0;try{let e=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/battery_fleet/overview_history"});this._history=e.series}catch{this._history=null}}}_sparkline(e){let t=this._history?.[e.entity_id];if(!t||t.points.length<2)return u;let r=110,s=24,o=2,c=t.points[0][0],d=t.points[t.points.length-1][0],p=Date.now()/1e3,h=e.status!=="low"&&e.predicted_source==="trend"&&e.days_until!=null?p+e.days_until*86400:null,m=Math.max(d,h??d),g=k=>m===c?o:o+(k-c)/(m-c)*(r-2*o),f=k=>o+(1-Math.min(100,Math.max(0,k))/100)*(s-2*o),y=t.points.map(([k,b])=>`${D(g(k))},${D(f(b))}`).join(" "),w=t.points[t.points.length-1][1],j=D(f(t.threshold));return l`<svg
       class="bf-spark"
-      viewBox="0 0 ${i} ${s}"
+      viewBox="0 0 ${r} ${s}"
       role="img"
-      aria-label=${r("battery_fleet_sparkline_hint",this._lang)}
+      aria-label=${a("battery_fleet_sparkline_hint",this._lang)}
     >
-      <title>${r("battery_fleet_sparkline_hint",this._lang)}</title>
-      <line class="bf-spark-th" x1="0" y1=${x} x2=${i} y2=${x}></line>
+      <title>${a("battery_fleet_sparkline_hint",this._lang)}</title>
+      <line class="bf-spark-th" x1="0" y1=${j} x2=${r} y2=${j}></line>
       <polyline class="bf-spark-line" points=${y}></polyline>
-      ${p!==null?l`<line
+      ${h!==null?l`<line
             class="bf-spark-proj"
-            x1=${M(m(d))}
-            y1=${M(f(k))}
-            x2=${M(m(p))}
-            y2=${x}
+            x1=${D(g(d))}
+            y1=${D(f(w))}
+            x2=${D(g(h))}
+            y2=${j}
           ></line>`:u}
-    </svg>`}static _storedSort(){return rt(L.batteryRosterSort)==="name"?"name":"urgency"}_setSort(t){this._rosterSort=t,Y(L.batteryRosterSort,t)}_sortedRoster(t){let e=this._typeFilter===null?t:t.filter(s=>s.battery_type===this._typeFilter);if(this._rosterSort==="name")return e;let i=s=>s.status==="low"?-1e3+(s.level??101)/101:s.days_until??1/0;return[...e].sort((s,a)=>i(s)-i(a)||s.device_name.localeCompare(a.device_name)||(s.area_name||"").localeCompare(a.area_name||""))}_areaOf(t){let e=(t.area_name||"").trim();return!e||t.device_name.toLowerCase().includes(e.toLowerCase())?"":e}_predictedDate(t){return q(Mt(yt(),t),this._lang)}_forecastDays(t){return t.forecast_days!==void 0?t.forecast_days:t.days_until}_fmtDate(t){return Number.isFinite(t)?q(new Date(t).toISOString(),this._lang):"\u2014"}_shoppingLine(t){return Object.entries(t).map(([e,i])=>l`<button
-        class="bf-type-chip ${this._typeFilter===e?"bf-type-chip-active":""}"
-        title=${r("battery_fleet_filter_type",this._lang)}
-        @click=${()=>this._toggleTypeFilter(e)}
+    </svg>`}static _storedSort(){return ie(z.batteryRosterSort)==="name"?"name":"urgency"}_setSort(e){this._rosterSort=e,X(z.batteryRosterSort,e)}_sortedRoster(e){let t=this._typeFilter===null?e:e.filter(s=>s.battery_type===this._typeFilter);if(this._rosterSort==="name")return t;let r=s=>s.status==="low"?-1e3+(s.level??101)/101:s.days_until??1/0;return[...t].sort((s,o)=>r(s)-r(o)||s.device_name.localeCompare(o.device_name)||(s.area_name||"").localeCompare(o.area_name||""))}_areaOf(e){let t=(e.area_name||"").trim();return!t||e.device_name.toLowerCase().includes(t.toLowerCase())?"":t}_predictedDate(e){return F(Ie(_e(),e),this._lang)}_forecastDays(e){return e.forecast_days!==void 0?e.forecast_days:e.days_until}_fmtDate(e){return Number.isFinite(e)?F(new Date(e).toISOString(),this._lang):"\u2014"}_shoppingLine(e){return Object.entries(e).map(([t,r])=>l`<button
+        class="bf-type-chip ${this._typeFilter===t?"bf-type-chip-active":""}"
+        title=${a("battery_fleet_filter_type",this._lang)}
+        @click=${()=>this._toggleTypeFilter(t)}
       >
-        ${i}× ${e}
-      </button>`)}_toggleTypeFilter(t){if(this._typeFilter=this._typeFilter===t?null:t,this._typeFilter!==null){let e=this.shadowRoot?.querySelector(".bf-roster");e instanceof HTMLDetailsElement?e.open||(e.open=!0):e&&!e.expanded&&(e.expanded=!0,this._loadHistory(!0))}}async _recordJump(t,e){await this._act({type:"maintenance_supporter/battery_fleet/record_replacement",entity_id:t,replaced_at:new Date(e.at*1e3).toISOString()},()=>{this._recorded=[...this._recorded,t]})}_levelTone(t,e){let i=e.low_threshold??20;return t<=i?"bad":t<=i+20?"warn":"good"}_levelBar(t){let e=t.level;return e==null?u:l`<span class="bf-bar" aria-hidden="true"
-      ><span class="bf-bar-fill bf-bar-${this._levelTone(e,t)}" style="width: ${Math.min(100,Math.max(0,e))}%"></span
-    ></span>`}_jumpButton(t,e){let i=this._history?.[t.entity_id]?.jump;return!i||this._recorded.includes(t.entity_id)?u:l`<button
+        ${r}× ${t}
+      </button>`)}_toggleTypeFilter(e){if(this._typeFilter=this._typeFilter===e?null:e,this._typeFilter!==null){let t=this.shadowRoot?.querySelector(".bf-roster");t instanceof HTMLDetailsElement?t.open||(t.open=!0):t&&!t.expanded&&(t.expanded=!0,this._loadHistory(!0))}}async _recordJump(e,t){await this._act({type:"maintenance_supporter/battery_fleet/record_replacement",entity_id:e,replaced_at:new Date(t.at*1e3).toISOString()},()=>{this._recorded=[...this._recorded,e]})}_levelTone(e,t){let r=t.low_threshold??20;return e<=r?"bad":e<=r+20?"warn":"good"}_levelBar(e){let t=e.level;return t==null?u:l`<span class="bf-bar" aria-hidden="true"
+      ><span class="bf-bar-fill bf-bar-${this._levelTone(t,e)}" style="width: ${Math.min(100,Math.max(0,t))}%"></span
+    ></span>`}_jumpButton(e,t){let r=this._history?.[e.entity_id]?.jump;return!r||this._recorded.includes(e.entity_id)?u:l`<button
       class="bf-mark bf-jump"
-      title=${r("battery_fleet_record_replacement",e).replace("{date}",this._fmtDate(i.at*1e3))}
+      title=${a("battery_fleet_record_replacement",t).replace("{date}",this._fmtDate(r.at*1e3))}
       .disabled=${this._marking}
-      @click=${()=>this._recordJump(t.entity_id,i)}
+      @click=${()=>this._recordJump(e.entity_id,r)}
     >
       <ha-icon icon="mdi:calendar-sync"></ha-icon>
-    </button>`}_renderRow(t,e,i){let s=t.available===!1?l`<span class="bf-offline">${r("battery_fleet_offline",e)}</span>`:t.no_sensor?l`<span class="bf-offline bf-nosensor">${r("battery_fleet_no_sensor",e)}</span>`:u,a=`${t.quantity}\xD7 ${t.battery_type}`,c=l`<span class="bf-type" title=${a}>${a}</span>`,d=this._canWrite,h=d&&(i.mark==="always"||t.no_sensor||t.can_mark_replaced),p=this._forecastDays(t);return l`
+    </button>`}_renderRow(e,t,r){let s=e.available===!1?l`<span class="bf-offline">${a("battery_fleet_offline",t)}</span>`:e.no_sensor?l`<span class="bf-offline bf-nosensor">${a("battery_fleet_no_sensor",t)}</span>`:u,o=`${e.quantity}\xD7 ${e.battery_type}`,c=l`<span class="bf-type" title=${o}>${o}</span>`,d=this._canWrite,p=d&&(r.mark==="always"||e.no_sensor||e.can_mark_replaced),h=this._forecastDays(e);return l`
       <div class="bf-row">
         <span class="bf-dev"
-          >${t.device_name}${this._areaOf(t)?l`<span class="bf-area">${this._areaOf(t)}</span>`:u}</span
+          >${e.device_name}${this._areaOf(e)?l`<span class="bf-area">${this._areaOf(e)}</span>`:u}</span
         >
-        ${i.status?l`<span class="bf-status bf-${t.status}"
-                >${t.no_sensor&&t.status==="low"?r("battery_fleet_status_due",e):r("battery_fleet_status_"+t.status,e)}</span
+        ${r.status?l`<span class="bf-status bf-${e.status}"
+                >${e.no_sensor&&e.status==="low"?a("battery_fleet_status_due",t):a("battery_fleet_status_"+e.status,t)}</span
               >${c}${s}`:l`${s}${c}`}
-        ${i.recharge&&t.rechargeable?l`<span class="bf-recharge" title=${r("battery_fleet_rechargeable",e)}
+        ${r.recharge&&e.rechargeable?l`<span class="bf-recharge" title=${a("battery_fleet_rechargeable",t)}
               ><ha-icon icon="mdi:battery-charging-outline"></ha-icon
             ></span>`:u}
-        ${i.sparkline?this._sparkline(t):u}
-        ${this._levelBar(t)}
-        ${t.level!=null?l`<span class="bf-level bf-level-${this._levelTone(t.level,t)}">${t.level}%</span>`:u}
-        ${h?l`<button
-              class="bf-mark${i.mark==="replaced"?" bf-replaced":""}"
-              title=${t.rechargeable?r("battery_fleet_mark_recharged",e):r("battery_fleet_mark_one",e)}
+        ${r.sparkline?this._sparkline(e):u}
+        ${this._levelBar(e)}
+        ${e.level!=null?l`<span class="bf-level bf-level-${this._levelTone(e.level,e)}">${e.level}%</span>`:u}
+        ${p?l`<button
+              class="bf-mark${r.mark==="replaced"?" bf-replaced":""}"
+              title=${e.rechargeable?a("battery_fleet_mark_recharged",t):a("battery_fleet_mark_one",t)}
               .disabled=${this._marking}
-              @click=${()=>this._markOne(t,i.list)}
+              @click=${()=>this._markOne(e,r.list)}
             >
               <ha-icon icon="mdi:battery-sync"></ha-icon>
             </button>`:u}
-        ${i.jump&&d?this._jumpButton(t,e):u}
-        ${i.predicted&&p!=null?l`<span
-              class="bf-predicted ${t.predicted_source==="trend"?"bf-trend":""} ${t.forecast_overdue?"bf-overdue":""} ${t.forecast_overdue&&t.status==="ok"?"bf-quiet":""}"
-              title=${this._predictedTitle(t,e)}
-              >${t.forecast_overdue?l`<ha-icon icon="mdi:calendar-alert"></ha-icon>`:u}~${this._predictedDate(p)}</span
+        ${r.jump&&d?this._jumpButton(e,t):u}
+        ${r.predicted&&h!=null?l`<span
+              class="bf-predicted ${e.predicted_source==="trend"?"bf-trend":""} ${e.forecast_overdue?"bf-overdue":""} ${e.forecast_overdue&&e.status==="ok"?"bf-quiet":""}"
+              title=${this._predictedTitle(e,t)}
+              >${e.forecast_overdue?l`<ha-icon icon="mdi:calendar-alert"></ha-icon>`:u}~${this._predictedDate(h)}</span
             >`:u}
-        ${i.exclude&&d?l`<button
+        ${r.exclude&&d?l`<button
               class="bf-mark bf-exclude"
-              title=${r("battery_fleet_exclude",e)}
+              title=${a("battery_fleet_exclude",t)}
               .disabled=${this._marking}
-              @click=${()=>this._setExcluded(t.entity_id,!0)}
+              @click=${()=>this._setExcluded(e.entity_id,!0)}
             >
               <ha-icon icon="mdi:eye-off-outline"></ha-icon>
             </button>`:u}
       </div>
-      ${this._renderCellChooser(t,i.list,e)}
-    `}render(){let t=this._lang;if(this._loading&&this._ov===null)return l`<div class="bf-card"><div class="bf-loading">…</div></div>`;let e=this._ov;if(!e)return this._error?l`<div class="bf-card"><div class="bf-error">${this._error}</div></div>`:u;let i=e.low.length;return l`
+      ${this._renderCellChooser(e,r.list,t)}
+    `}render(){let e=this._lang;if(this._loading&&this._ov===null)return l`<div class="bf-card"><div class="bf-loading">…</div></div>`;let t=this._ov;if(!t)return this._error?l`<div class="bf-card"><div class="bf-error">${this._error}</div></div>`:u;let r=t.low.length;return l`
       <div class="bf-card">
         <div class="bf-head">
           <ha-icon icon="mdi:battery-alert"></ha-icon>
-          <span class="bf-title">${r("battery_fleet_title",t)}</span>
-          <span class="bf-count ${i?"bad":"ok"}">${i}</span>
+          <span class="bf-title">${a("battery_fleet_title",e)}</span>
+          <span class="bf-count ${r?"bad":"ok"}">${r}</span>
         </div>
         ${this._error?l`<div class="bf-error">${this._error}</div>`:u}
 
-        ${e.configured&&e.task_ok===!1?l`
+        ${t.configured&&t.task_ok===!1?l`
               <div class="bf-repair">
-                <span>${r("battery_fleet_trigger_lost",t)}</span>
+                <span>${a("battery_fleet_trigger_lost",e)}</span>
                 ${this._canWrite?l`<ha-button .disabled=${this._marking} @click=${this._repair}>
-                      ${r("battery_fleet_repair",t)}
+                      ${a("battery_fleet_repair",e)}
                     </ha-button>`:u}
               </div>
             `:u}
 
-        ${i===0?l`<div class="bf-empty">${r("battery_fleet_none_low",t)}</div>`:l`
+        ${r===0?l`<div class="bf-empty">${a("battery_fleet_none_low",e)}</div>`:l`
               <div class="bf-shopping">
-                <span class="bf-label">${r("battery_fleet_buy_now",t)}</span>
-                <span class="bf-list">${this._shoppingLine(e.needs_now)}</span>
+                <span class="bf-label">${a("battery_fleet_buy_now",e)}</span>
+                <span class="bf-list">${this._shoppingLine(t.needs_now)}</span>
               </div>
               <div class="bf-rows">
-                ${e.low.map(s=>this._renderRow(s,t,{list:"low",recharge:!0,mark:"always",exclude:!0}))}
+                ${t.low.map(s=>this._renderRow(s,e,{list:"low",recharge:!0,mark:"always",exclude:!0}))}
               </div>
               ${this._canWrite?l`<div class="bf-actions">
                     <ha-button .disabled=${this._marking} @click=${this._markAll}>
-                      <ha-icon icon="mdi:battery-sync"></ha-icon> ${r("battery_fleet_mark_all",t)}
+                      <ha-icon icon="mdi:battery-sync"></ha-icon> ${a("battery_fleet_mark_all",e)}
                     </ha-button>
                   </div>`:u}
             `}
 
-        ${e.charging?.length?l`
+        ${t.charging?.length?l`
               <div class="bf-charging">
-                <span class="bf-label">${r("battery_fleet_charging",t)}</span>
-                ${e.charging.map(s=>l`<span class="bf-charge-item">
+                <span class="bf-label">${a("battery_fleet_charging",e)}</span>
+                ${t.charging.map(s=>l`<span class="bf-charge-item">
                     <span class="bf-charge-name">${s.name}</span>
-                    <span>${r("battery_fleet_ready",t).replace("{count}",K(s.stock,t))}</span>
-                    ${s.restoring>0?l`<span class="bf-charge-waiting">${Cs(s.reuse,s.restoring,t)}</span>
+                    <span>${a("battery_fleet_ready",e).replace("{count}",Y(s.stock,e))}</span>
+                    ${s.restoring>0?l`<span class="bf-charge-waiting">${Lr(s.reuse,s.restoring,e)}</span>
                           ${this._canWrite?l`<button
                                 class="bf-charged"
-                                title=${r("part_ready_again_hint",t)}
+                                title=${a("part_ready_again_hint",e)}
                                 .disabled=${this._marking}
-                                @click=${()=>this._act({type:"maintenance_supporter/part/ready_again",entry_id:e.entry_id,part_id:s.part_id})}
-                              ><ha-icon icon="mdi:battery-charging-100"></ha-icon>${r(`part_reuse_${s.reuse}`,t)}</button>
-                              ${this._renderDispose(e.entry_id,s,t)}`:u}`:u}
+                                @click=${()=>this._act({type:"maintenance_supporter/part/ready_again",entry_id:t.entry_id,part_id:s.part_id})}
+                              ><ha-icon icon="mdi:battery-charging-100"></ha-icon>${a(`part_reuse_${s.reuse}`,e)}</button>
+                              ${this._renderDispose(t.entry_id,s,e)}`:u}`:u}
                   </span>`)}
               </div>
             `:u}
-        ${e.soon.length?l`
+        ${t.soon.length?l`
               <div class="bf-soon">
-                <span class="bf-label">${r("battery_fleet_soon",t)}</span>
-                <span class="bf-list">${this._shoppingLine(e.needs_soon)}</span>
-                <div class="bf-soon-hint">${r("battery_fleet_soon_hint",t)}</div>
+                <span class="bf-label">${a("battery_fleet_soon",e)}</span>
+                <span class="bf-list">${this._shoppingLine(t.needs_soon)}</span>
+                <div class="bf-soon-hint">${a("battery_fleet_soon_hint",e)}</div>
               </div>
               <div class="bf-rows bf-soon-rows">
-                ${e.soon.map(s=>this._renderRow(s,t,{list:"soon",mark:"replaced",predicted:!0}))}
+                ${t.soon.map(s=>this._renderRow(s,e,{list:"soon",mark:"replaced",predicted:!0}))}
               </div>
             `:u}
-        ${e.all?.length?l`
-              ${hs({cls:"bf-roster",open:this._rosterOpen(),onToggle:this._loadHistory,header:l`${r("battery_fleet_all",t)} (${e.all.length})`},l`
+        ${t.all?.length?l`
+              ${fr({cls:"bf-roster",open:this._rosterOpen(),onToggle:this._loadHistory,header:l`${a("battery_fleet_all",e)} (${t.all.length})`},l`
                 <div class="bf-roster-tools">
                   <button
                     class="bf-sort ${this._rosterSort==="urgency"?"bf-sort-active":""}"
                     @click=${()=>this._setSort("urgency")}
                   >
-                    ${r("battery_fleet_sort_urgency",t)}
+                    ${a("battery_fleet_sort_urgency",e)}
                   </button>
                   <button
                     class="bf-sort ${this._rosterSort==="name"?"bf-sort-active":""}"
                     @click=${()=>this._setSort("name")}
                   >
-                    ${r("battery_fleet_sort_name",t)}
+                    ${a("battery_fleet_sort_name",e)}
                   </button>
                 </div>
                 <div class="bf-rows">
-                  ${this._sortedRoster(e.all).map(s=>this._renderRow(s,t,{list:"roster",status:!0,recharge:!0,sparkline:!0,mark:"replaced",jump:!0,predicted:!0,exclude:!0}))}
+                  ${this._sortedRoster(t.all).map(s=>this._renderRow(s,e,{list:"roster",status:!0,recharge:!0,sparkline:!0,mark:"replaced",jump:!0,predicted:!0,exclude:!0}))}
                 </div>
-                <div class="bf-roster-hint">${r("battery_fleet_all_hint",t)}</div>
-                ${this._canWrite?this._renderRosterSettings(e,t):u}
+                <div class="bf-roster-hint">${a("battery_fleet_all_hint",e)}</div>
+                ${this._canWrite?this._renderRosterSettings(t,e):u}
               `)}
             `:u}
-        ${this._renderExcluded(e,t)}
-        <div class="bf-total">${r("battery_fleet_total",t).replace("{n}",String(e.total))}</div>
+        ${this._renderExcluded(t,e)}
+        <div class="bf-total">${a("battery_fleet_total",e).replace("{n}",String(t.total))}</div>
       </div>
-    `}_renderRosterSettings(t,e){return l`
+    `}_renderRosterSettings(e,t){return l`
                 <div class="bf-add">
-                  <span class="bf-label">${r("battery_fleet_add",e)}</span>
+                  <span class="bf-label">${a("battery_fleet_add",t)}</span>
                   <ha-selector
                     .hass=${this.hass}
-                    .selector=${sc}
+                    .selector=${id}
                     .value=${""}
                     @value-changed=${this._addBattery}
                   ></ha-selector>
-                  <div class="bf-roster-hint">${r("battery_fleet_add_hint",e)}</div>
+                  <div class="bf-roster-hint">${a("battery_fleet_add_hint",t)}</div>
                 </div>
-                ${Wt({cls:"bf-track-self",checked:!!t.track_self_charging,disabled:this._marking,onChange:this._setTrackSelf},l`${r("battery_fleet_track_self",e)}`)}
-                <div class="bf-roster-hint">${r("battery_fleet_track_self_hint",e)}</div>
-                ${Wt({cls:"bf-track-self bf-due-nosensor",checked:t.due_without_sensor!==!1,disabled:this._marking,onChange:this._setDueWithoutSensor},l`${r("battery_fleet_due_without_sensor",e)}`)}
-                <div class="bf-roster-hint">${r("battery_fleet_due_without_sensor_hint",e)}</div>
-                ${Wt({cls:"bf-track-self bf-ask-cells",checked:!!t.ask_cells,disabled:this._marking,onChange:this._setAskCells},l`${r("battery_fleet_ask_cells",e)}`)}
-                <div class="bf-roster-hint">${r("battery_fleet_ask_cells_hint",e)}</div>
-    `}_renderExcluded(t,e){return l`
-        ${t.excluded?.length?l`
+                ${Ne({cls:"bf-track-self",checked:!!e.track_self_charging,disabled:this._marking,onChange:this._setTrackSelf},l`${a("battery_fleet_track_self",t)}`)}
+                <div class="bf-roster-hint">${a("battery_fleet_track_self_hint",t)}</div>
+                ${Ne({cls:"bf-track-self bf-due-nosensor",checked:e.due_without_sensor!==!1,disabled:this._marking,onChange:this._setDueWithoutSensor},l`${a("battery_fleet_due_without_sensor",t)}`)}
+                <div class="bf-roster-hint">${a("battery_fleet_due_without_sensor_hint",t)}</div>
+                ${Ne({cls:"bf-track-self bf-ask-cells",checked:!!e.ask_cells,disabled:this._marking,onChange:this._setAskCells},l`${a("battery_fleet_ask_cells",t)}`)}
+                <div class="bf-roster-hint">${a("battery_fleet_ask_cells_hint",t)}</div>
+    `}_renderExcluded(e,t){return l`
+        ${e.excluded?.length?l`
               <div class="bf-excluded">
-                <span class="bf-label">${r("battery_fleet_excluded",e)}</span>
-                ${t.excluded.map(i=>l`
+                <span class="bf-label">${a("battery_fleet_excluded",t)}</span>
+                ${e.excluded.map(r=>l`
                     <span class="bf-excluded-chip">
-                      ${i.device_name}
+                      ${r.device_name}
                       ${this._canWrite?l`<button
                             class="bf-mark"
-                            title=${r("battery_fleet_include",e)}
+                            title=${a("battery_fleet_include",t)}
                             .disabled=${this._marking}
-                            @click=${()=>this._setExcluded(i.entity_id,!1)}
+                            @click=${()=>this._setExcluded(r.entity_id,!1)}
                           >
                             <ha-icon icon="mdi:eye-outline"></ha-icon>
                           </button>`:u}
@@ -4980,14 +4809,14 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
                   `)}
               </div>
             `:u}
-    `}};ut.styles=F`
+    `}};ge.styles=N`
     /* The query container of the row layout (see "In a narrow list" below):
      * the list's own width, not the screen's. */
     .bf-card {
       container: bf-fleet / inline-size;
       background: var(--card-background-color, #fff);
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       padding: 14px 16px;
       margin: 12px 0;
       display: flex;
@@ -5013,7 +4842,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .bf-count {
       font-size: 13px;
       padding: 1px 9px;
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
     }
     .bf-count.bad {
       background: var(--error-color, #f44336);
@@ -5345,7 +5174,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .bf-type-chip {
       background: none;
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       padding: 1px 8px;
       margin: 0 4px 2px 0;
       font-size: 13px;
@@ -5470,7 +5299,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .bf-cells-actions { display: flex; justify-content: flex-end; gap: 8px; }
     .bf-cells-actions button {
       padding: 6px 12px;
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       border: 1px solid var(--divider-color);
       background: transparent;
       color: var(--primary-text-color);
@@ -5552,7 +5381,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       font-size: 12px;
       color: var(--secondary-text-color);
       background: var(--secondary-background-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       padding: 1px 4px 1px 10px;
     }
     .bf-track-self {
@@ -5567,7 +5396,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       accent-color: var(--primary-color);
       margin: 0;
     }
-  `,_([T({attribute:!1})],ut.prototype,"hass",2),_([T({type:Boolean})],ut.prototype,"flat",2),_([v()],ut.prototype,"_ov",2),_([v()],ut.prototype,"_loading",2),_([v()],ut.prototype,"_marking",2),_([v()],ut.prototype,"_choosing",2),_([v()],ut.prototype,"_error",2),_([v()],ut.prototype,"_disposeFor",2),_([v()],ut.prototype,"_disposeQty",2),_([v()],ut.prototype,"_disposeInvalid",2),_([v()],ut.prototype,"_history",2),_([v()],ut.prototype,"_rosterSort",2),_([v()],ut.prototype,"_typeFilter",2),_([v()],ut.prototype,"_recorded",2),_([v()],ut.prototype,"_access",2);var jr=ut;customElements.get("maintenance-battery-fleet-section")||customElements.define("maintenance-battery-fleet-section",jr);var Er=5;function rc(n,o){let t=[];for(let e=0;e<o;e++)t.push(Mt(n,e));return t}function nc(n){if(!n||n.length===0)return null;let o=n.map(t=>pe(t)).filter(t=>t!==null&&t>=0);return o.length===0?null:o.reduce((t,e)=>t+e,0)/o.length}function Rr(n){return(n.assignee_pool?.length??0)>=2&&!!n.rotation_strategy}function Cr(n){return Array.isArray(n.upcoming_turns)?n.upcoming_turns:[]}function ac(n,o){return Rr(n)?Cr(n).find(t=>t.date===o)?.user_id??null:n.responsible_user_id??null}function fo(n){let{windowStart:o,windowEnd:t,task:e,entryId:i,objectName:s}=n,a=n.limit??Er,c=[],d=(b,j)=>({date:b,entry_id:i,task_id:e.id,task_name:e.name,object_name:s,status:j&&bi(e.status)?"ok":e.status,days_until_due:j?null:e.days_until_due??null,projected:j,schedule_type:e.schedule_type,interval_days:e.interval_days??null,interval_unit:e.interval_unit??null,responsible_user_id:j?ac(e,b):e.responsible_user_id??null,avg_cost:nc(e.history),adaptive_enabled:!!e.adaptive_config?.enabled,prediction_confidence:e.threshold_prediction_confidence??null}),h=Math.max(1,Math.round(xs(e.interval_days,e.interval_unit))),p=b=>typeof b=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(b),g=Array.isArray(e.upcoming_dates)?e.upcoming_dates.filter(p):[],m=Rr(e)?Cr(e).slice(1).map(b=>b.date).filter(p):[],f=g.length?g[g.length-1]:"",y=m.length&&m[m.length-1]>=f?m:g,k=b=>{for(let j of y){if(c.length>=a)break;j>b&&j>=o&&j<=t&&c.push(d(j,!0))}};if(bi(e.status)){if(c.push(d(o,!1)),y.length)return k(o),c;if(e.schedule_type==="time_based"&&e.interval_days&&e.interval_days>0){let b=Mt(o,h),j=1;for(;b<=t&&j<a;)c.push(d(b,!0)),j++,b=Mt(b,h)}return c}let x=e.next_due;if(typeof x!="string"||!x)return c;let $=x.slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test($))return c;if($>=o&&$<=t)c.push(d($,!1));else if($>t)return c;if(y.length)return k($),c;if(e.schedule_type==="time_based"&&e.interval_days&&e.interval_days>0){let b=Mt($,h),j=c.length;for(;b<=t&&j<a;)b>=o&&(c.push(d(b,!0)),j++),b=Mt(b,h)}return c}function bo(n,o,t,e=null){let i=rc(o,t),s=i[0],a=i[i.length-1],c=[];for(let h of n){let p=h.object?.name||"",g=h.entry_id,m=h.tasks||[];for(let f of m){let y=Rr(f);if(e&&!y&&!$i(f,e)||f.enabled===!1)continue;if(!(e&&y)){c.push(...fo({windowStart:s,windowEnd:a,task:f,entryId:g,objectName:p}));continue}let k=fo({windowStart:s,windowEnd:a,task:f,entryId:g,objectName:p,limit:Math.max(Er,Cr(f).length)}),x=f.assignee_pool??[];c.push(...k.filter($=>$.responsible_user_id?$.responsible_user_id===e:x.includes(e)).slice(0,Er))}}let d=new Map;for(let h of i)d.set(h,[]);for(let h of c){let p=d.get(h.date);p&&p.push(h)}for(let[,h]of d)h.sort((p,g)=>{let m=be(p.status),f=be(g.status);if(m!==f)return m-f;if(p.projected!==g.projected)return p.projected?1:-1;let y=p.object_name.localeCompare(g.object_name);return y!==0?y:p.task_name.localeCompare(g.task_name)});return i.map(h=>({date:h,events:d.get(h)??[]}))}var oc={completed:"ok",reset:"ok",skipped:"due_soon",missed:"overdue",triggered:"triggered",trigger_replaced:"triggered",trigger_removed:"ok",updated:"ok"};function Is(n,o){return`${n}/${o}`}function vo(n,o,t){let e=yo(o,t)[0],i=[];for(let s of n)for(let a of s.tasks||[]){let c=a.history||[],d=a.history_count??c.length;if(d<=c.length)continue;let h=c.map(m=>nr(m?.timestamp)).filter(m=>!!m),p=h.length?h.reduce((m,f)=>m<f?m:f):"";if(p&&p<e)continue;let g=Is(s.entry_id,a.id);i.push({entryId:s.entry_id,taskId:a.id,key:g,sig:`${g}:${d}:${lc(JSON.stringify(c))}`})}return i}function lc(n){let o=2166136261;for(let t=0;t<n.length;t++)o^=n.charCodeAt(t),o=Math.imul(o,16777619);return(o>>>0).toString(36)}function yo(n,o){let t=[];for(let e=o-1;e>=0;e--)t.push(Mt(n,-e));return t}function xo(n,o,t,e=null,i={}){let s=yo(o,t),a=s[0],c=s[s.length-1],d=new Map;for(let p of s)d.set(p,[]);for(let p of n){let g=p.object?.name||"",m=p.entry_id,f=p.tasks||[];for(let y of f){let k=(y.assignee_pool?.length??0)>=2,x=!e||$i(y,e);if(!k&&!x)continue;let $=i[Is(m,y.id)]??(y.history||[]);for(let b of $){if(typeof b?.timestamp!="string")continue;let j=k&&typeof b.completed_by=="string"&&b.completed_by?b.completed_by:null;if(e&&(j?j!==e:!x))continue;let w=nr(b.timestamp);if(!w||w<a||w>c)continue;let A=d.get(w);if(!A)continue;let D=b.type??"completed";A.push({date:w,entry_id:m,task_id:y.id,task_name:y.name,object_name:g,status:oc[D]??"ok",days_until_due:null,projected:!1,schedule_type:y.schedule_type,interval_days:y.interval_days??null,responsible_user_id:j??y.responsible_user_id??null,avg_cost:pe(b),adaptive_enabled:!!y.adaptive_config?.enabled,prediction_confidence:null,history_timestamp:b.timestamp,history_type:D,history_cost:pe(b),history_notes:typeof b.notes=="string"?b.notes:null,history_duration:typeof b.duration=="number"?b.duration:null})}}}let h={completed:0,reset:1,skipped:2,triggered:3,trigger_replaced:4,updated:5};for(let[,p]of d)p.sort((g,m)=>{let f=h[g.history_type??""]??99,y=h[m.history_type??""]??99;if(f!==y)return f-y;let k=g.object_name.localeCompare(m.object_name);return k!==0?k:g.task_name.localeCompare(m.task_name)});return s.map(p=>({date:p,events:d.get(p)??[]}))}var wo=F`
+  `,_([S({attribute:!1})],ge.prototype,"hass",2),_([S({type:Boolean})],ge.prototype,"flat",2),_([v()],ge.prototype,"_ov",2),_([v()],ge.prototype,"_loading",2),_([v()],ge.prototype,"_marking",2),_([v()],ge.prototype,"_choosing",2),_([v()],ge.prototype,"_error",2),_([v()],ge.prototype,"_disposeFor",2),_([v()],ge.prototype,"_disposeQty",2),_([v()],ge.prototype,"_disposeInvalid",2),_([v()],ge.prototype,"_history",2),_([v()],ge.prototype,"_rosterSort",2),_([v()],ge.prototype,"_typeFilter",2),_([v()],ge.prototype,"_recorded",2),_([v()],ge.prototype,"_access",2);var Wn=ge;customElements.get("maintenance-battery-fleet-section")||customElements.define("maintenance-battery-fleet-section",Wn);var rd={days:1,weeks:7,months:30.4368,years:365.25};function Vr(i,n){return!i||i<=0?0:i*(rd[n||"days"]??1)}function Wr(i){let n=Vr(i.interval_days,i.interval_unit);return n>0?n:i.cycle_days!=null&&i.cycle_days>0?i.cycle_days:0}function Kr(i,n,e,t){let r=t!=null&&Number.isFinite(t)?t:Vr(i,e);if(r<=0||n==null)return{pct:0,overflow:!1};let s=(r-n)/r*100;return{pct:Math.max(0,Math.min(100,s)),overflow:s>100}}var Kn=5;function nd(i,n){let e=[];for(let t=0;t<n;t++)e.push(Ie(i,t));return e}function sd(i){if(!i||i.length===0)return null;let n=i.map(e=>ut(e)).filter(e=>e!==null&&e>=0);return n.length===0?null:n.reduce((e,t)=>e+t,0)/n.length}function Gn(i){return(i.assignee_pool?.length??0)>=2&&!!i.rotation_strategy}function Yn(i){return Array.isArray(i.upcoming_turns)?i.upcoming_turns:[]}function ad(i,n){return Gn(i)?Yn(i).find(e=>e.date===n)?.user_id??null:i.responsible_user_id??null}function Uo(i){let{windowStart:n,windowEnd:e,task:t,entryId:r,objectName:s}=i,o=i.limit??Kn,c=[],d=(b,E)=>({date:b,entry_id:r,task_id:t.id,task_name:t.name,object_name:s,status:E&&Si(t.status)?"ok":t.status,days_until_due:E?null:t.days_until_due??null,projected:E,schedule_type:t.schedule_type,interval_days:t.interval_days??null,interval_unit:t.interval_unit??null,responsible_user_id:E?ad(t,b):t.responsible_user_id??null,avg_cost:sd(t.history),adaptive_enabled:!!t.adaptive_config?.enabled,prediction_confidence:t.threshold_prediction_confidence??null}),p=Math.max(1,Math.round(Vr(t.interval_days,t.interval_unit))),h=b=>typeof b=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(b),m=Array.isArray(t.upcoming_dates)?t.upcoming_dates.filter(h):[],g=Gn(t)?Yn(t).slice(1).map(b=>b.date).filter(h):[],f=m.length?m[m.length-1]:"",y=g.length&&g[g.length-1]>=f?g:m,w=b=>{for(let E of y){if(c.length>=o)break;E>b&&E>=n&&E<=e&&c.push(d(E,!0))}};if(Si(t.status)){if(c.push(d(n,!1)),y.length)return w(n),c;if(t.schedule_type==="time_based"&&t.interval_days&&t.interval_days>0){let b=Ie(n,p),E=1;for(;b<=e&&E<o;)c.push(d(b,!0)),E++,b=Ie(b,p)}return c}let j=t.next_due;if(typeof j!="string"||!j)return c;let k=j.slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return c;if(k>=n&&k<=e)c.push(d(k,!1));else if(k>e)return c;if(y.length)return w(k),c;if(t.schedule_type==="time_based"&&t.interval_days&&t.interval_days>0){let b=Ie(k,p),E=c.length;for(;b<=e&&E<o;)b>=n&&(c.push(d(b,!0)),E++),b=Ie(b,p)}return c}function Vo(i,n,e,t=null){let r=nd(n,e),s=r[0],o=r[r.length-1],c=[];for(let p of i){let h=p.object?.name||"",m=p.entry_id,g=p.tasks||[];for(let f of g){let y=Gn(f);if(t&&!y&&!Ci(f,t)||f.enabled===!1)continue;if(!(t&&y)){c.push(...Uo({windowStart:s,windowEnd:o,task:f,entryId:m,objectName:h}));continue}let w=Uo({windowStart:s,windowEnd:o,task:f,entryId:m,objectName:h,limit:Math.max(Kn,Yn(f).length)}),j=f.assignee_pool??[];c.push(...w.filter(k=>k.responsible_user_id?k.responsible_user_id===t:j.includes(t)).slice(0,Kn))}}let d=new Map;for(let p of r)d.set(p,[]);for(let p of c){let h=d.get(p.date);h&&h.push(p)}for(let[,p]of d)p.sort((h,m)=>{let g=ot(h.status),f=ot(m.status);if(g!==f)return g-f;if(h.projected!==m.projected)return h.projected?1:-1;let y=h.object_name.localeCompare(m.object_name);return y!==0?y:h.task_name.localeCompare(m.task_name)});return r.map(p=>({date:p,events:d.get(p)??[]}))}var od={completed:"ok",reset:"ok",skipped:"due_soon",missed:"overdue",triggered:"triggered",trigger_replaced:"triggered",trigger_removed:"ok",updated:"ok"};function Gr(i,n){return`${i}/${n}`}function Wo(i,n,e){let t=Ko(n,e)[0],r=[];for(let s of i)for(let o of s.tasks||[]){let c=o.history||[],d=o.history_count??c.length;if(d<=c.length)continue;let p=c.map(g=>Cn(g?.timestamp)).filter(g=>!!g),h=p.length?p.reduce((g,f)=>g<f?g:f):"";if(h&&h<t)continue;let m=Gr(s.entry_id,o.id);r.push({entryId:s.entry_id,taskId:o.id,key:m,sig:`${m}:${d}:${ld(JSON.stringify(c))}`})}return r}function ld(i){let n=2166136261;for(let e=0;e<i.length;e++)n^=i.charCodeAt(e),n=Math.imul(n,16777619);return(n>>>0).toString(36)}function Ko(i,n){let e=[];for(let t=n-1;t>=0;t--)e.push(Ie(i,-t));return e}function Go(i,n,e,t=null,r={}){let s=Ko(n,e),o=s[0],c=s[s.length-1],d=new Map;for(let h of s)d.set(h,[]);for(let h of i){let m=h.object?.name||"",g=h.entry_id,f=h.tasks||[];for(let y of f){let w=(y.assignee_pool?.length??0)>=2,j=!t||Ci(y,t);if(!w&&!j)continue;let k=r[Gr(g,y.id)]??(y.history||[]);for(let b of k){if(typeof b?.timestamp!="string")continue;let E=w&&typeof b.completed_by=="string"&&b.completed_by?b.completed_by:null;if(t&&(E?E!==t:!j))continue;let x=Cn(b.timestamp);if(!x||x<o||x>c)continue;let P=d.get(x);if(!P)continue;let T=b.type??"completed";P.push({date:x,entry_id:g,task_id:y.id,task_name:y.name,object_name:m,status:od[T]??"ok",days_until_due:null,projected:!1,schedule_type:y.schedule_type,interval_days:y.interval_days??null,responsible_user_id:E??y.responsible_user_id??null,avg_cost:ut(b),adaptive_enabled:!!y.adaptive_config?.enabled,prediction_confidence:null,history_timestamp:b.timestamp,history_type:T,history_cost:ut(b),history_notes:typeof b.notes=="string"?b.notes:null,history_duration:typeof b.duration=="number"?b.duration:null})}}}let p={completed:0,reset:1,skipped:2,triggered:3,trigger_replaced:4,updated:5};for(let[,h]of d)h.sort((m,g)=>{let f=p[m.history_type??""]??99,y=p[g.history_type??""]??99;if(f!==y)return f-y;let w=m.object_name.localeCompare(g.object_name);return w!==0?w:m.task_name.localeCompare(g.task_name)});return s.map(h=>({date:h,events:d.get(h)??[]}))}var Yo=N`
   .cal-controls {
     display: flex;
     gap: 12px;
@@ -5676,7 +5505,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     background: var(--card-background-color, var(--ha-card-background, #1c1c1c));
     color: var(--primary-text-color);
     border: 1px solid var(--divider-color);
-    border-radius: var(--ms-radius-6, 6px);
+    border-radius: var(--ha-border-radius-md, 8px);
     font-size: 13px;
     cursor: pointer;
   }
@@ -5860,81 +5689,81 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .cal-pill-day { font-size: 17px; }
     .cal-user-filter { margin-left: 0; width: 100%; }
   }
-`;function ko(n){let o=window;o.customCards=o.customCards||[],o.customCards.some(t=>t.type===n.type)||o.customCards.push(n)}function $o(n,o,t=e=>import(e)){let e=window,i;try{let p=new URL(o);i=p.origin+p.pathname}catch{return}let s=`__msCardHeal:${n[0]}:${i}`;if(e[s])return;e[s]=!0;let a=0,c=0,d=!1,h=()=>{if(a+=1,n.some(g=>!customElements.get(g))&&c<3&&!d){c+=1,d=!0;try{let g=new URL(o);g.searchParams.set("heal",`${Date.now()}`),t(g.href).catch(()=>{}).finally(()=>{d=!1})}catch{return}}a<20&&window.setTimeout(h,a<8?500:2e3)};window.setTimeout(h,250)}var cc=5e3;function So(n,o,t,e){let i=window,s=i[n];if(t&&s&&s.connection===o.connection&&Date.now()-s.at<cc)return s.answer;let a=e(),c={at:Date.now(),connection:o.connection,answer:a};return i[n]=c,a.catch(()=>{i[n]===c&&delete i[n]}),a}function To(n,{first:o=!1}={}){return So("__msObjectsFetch",n,o,()=>n.connection.sendMessagePromise({type:"maintenance_supporter/objects",compact:!0}).then(t=>Jt(t.objects||[]))).then(t=>[...t])}function jo(n,{first:o=!1}={}){return So("__msStatisticsFetch",n,o,()=>n.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}))}var dc=15e3;function Pi(){let n=window;return n.__msObjectsHubs||=new WeakMap}function pc(n){let o={objects:null,listeners:new Set,live:null,linger:null,lost:!1};return Pi().set(n,o),o.live=ys(n,t=>{let e=t;e.objects&&o.lost&&(o.lost=!1,gs()),e.objects&&Jt(e.objects),e.delta&&Jt(e.delta),(e.objects||o.objects)&&(o.objects=Oi(o.objects??[],e)??o.objects);for(let i of[...o.listeners])i(e)},{type:"maintenance_supporter/subscribe",deltas:!0,compact:!0},{onLost:()=>{o.objects=null,o.lost=!0}}),o}function hc(n,o){let t=Pi().get(n),e=t??pc(n);t&&t.live?.retryNow(),e.linger&&(clearTimeout(e.linger),e.linger=null),e.listeners.add(o);let i=!1;return()=>{i||(i=!0,e.listeners.delete(o),!(e.listeners.size||e.linger)&&(e.linger=setTimeout(()=>{e.linger=null,!e.listeners.size&&(Pi().get(n)===e&&Pi().delete(n),e.live?.close())},dc)))}}var zs=class{constructor(o,t){this.onEvent=o;this.load=t;this.release=null;this.connection=null}get started(){return this.connection!==null}sync(o){if(o===this.connection)return;let t=this.connection===null;this.connection=o,t&&this.load(),this.release?.(),this.release=hc(o,this.onEvent),t||this.load()}stop(){this.release?.(),this.release=null,this.connection=null}};function Hs(n){let o=Pi().get(n)?.objects;return o?[...o]:null}function Eo(n){let o=Hs(n.connection);return o?Promise.resolve(o):To(n,{first:!0}).then(t=>Hs(n.connection)??t)}var $t=class extends B{constructor(){super(...arguments);this._config={type:"custom:maintenance-supporter-calendar-card"};this._objects=[];this._stats=null;this._windowDays=30;this._pastDays=0;this._userFilter="";this._objectFilter="";this._configuredObjects=[];this._pastHistory={};this._pastHistorySig="";this._pastSeq=0;this._follow=new zs(t=>{let e=Oi(this._objects,t);e!==null&&(this._objects=e),t.objects&&this.hass&&this._loadIncomplete&&this._loadData()},()=>{this._loadData()});this._loadIncomplete=!1;this._statesGate=new $e(this);this._onHistorySaved=t=>{let e=t.detail;!e?.entry_id||!e.task_id||!(Is(e.entry_id,e.task_id)in this._pastHistory)||(this._pastHistorySig="",this._loadPastHistories())};this._offBetaUi=null;this._person=null;this._personAskedFor="";this._clickSeq=0}static getConfigElement(){return document.createElement("maintenance-supporter-calendar-card-editor")}static getStubConfig(){return{type:"custom:maintenance-supporter-calendar-card",window_days:30,show_window_chips:!0,show_user_filter:!0}}setConfig(t){if(this._config={...t},this._windowDays=t.window_days&&[7,14,30,365].includes(t.window_days)?t.window_days:30,this._pastDays=t.past_days&&[30,90].includes(t.past_days)?t.past_days:0,this._userFilter=typeof t.user_filter=="string"?t.user_filter:"",typeof t.object_filter=="string")this._objectFilter=t.object_filter,this._configuredObjects=[];else if(Array.isArray(t.object_filter)){let e=t.object_filter.filter(i=>typeof i=="string"&&i!=="");this._objectFilter=e.length===1?e[0]:"",this._configuredObjects=e.length>1?e:[]}else this._objectFilter="",this._configuredObjects=[]}getCardSize(){return 6}get _lang(){return G(this.hass)}connectedCallback(){super.connectedCallback(),window.addEventListener("history-entry-saved",this._onHistorySaved),this._offBetaUi=Pn(()=>this.requestUpdate())}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("history-entry-saved",this._onHistorySaved),this._offBetaUi?.(),this._offBetaUi=null,this._follow.stop()}shouldUpdate(t){return!this._statesGate.hold(t)}willUpdate(t){super.willUpdate(t),this._statesGate.release(t),t.has("objects")&&this.objects&&(this._objects=this.objects),t.has("stats")&&this.stats&&(this._stats=this.stats,Ce(this.stats.budget))}updated(t){super.updated(t),ve(this,t),this.hass&&this._pastDays>0&&(t.has("_objects")||t.has("_pastDays"))&&this._loadPastHistories(),t.has("hass")&&this.hass&&this.objects===void 0&&this._follow.sync(this.hass.connection);let e=this._configuredPerson;this.hass&&e&&e!==this._personAskedFor&&(this._personAskedFor=e,this._loadPersonName(e))}get _configuredPerson(){let t=this._config.user_filter;return typeof t=="string"&&t!=="current_user"?t:""}async _loadPersonName(t){try{let i=((await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/users/list"})).users||[]).find(s=>s.id===t)?.name;i&&t===this._configuredPerson&&(this._person={id:t,name:i})}catch{}}async _loadData(){Me(this.hass);try{let[t,e]=await Promise.all([Eo(this.hass),jo(this.hass,{first:!0})]);this._objects=Hs(this.hass.connection)??t,this._stats=e,Ce(this._stats.budget),this._loadIncomplete=!1}catch{this._loadIncomplete=!0}}async _loadPastHistories(){let t=vo(this._objects,yt(),this._pastDays||30),e=t.map(a=>a.sig).join("|");if(e===this._pastHistorySig)return;this._pastHistorySig=e;let i=++this._pastSeq,s=await Promise.all(t.map(async a=>{try{let c=await ms(this.hass,a.entryId,a.taskId);return c?[a.key,c]:null}catch{return null}}));i===this._pastSeq&&(this._pastHistory=Object.fromEntries(s.filter(a=>a!==null)))}_onEventClick(t){let e=++this._clickSeq;if(t.history_timestamp&&yn.includes(String(t.history_type||"completed"))){this._openHistoryEntry(t,e);return}this._openTask(t)}_openTask(t){let e=new CustomEvent("maintenance-supporter-open-task",{detail:{entry_id:t.entry_id,task_id:t.task_id},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(e)&&(Wa(t.entry_id,t.task_id)||this.dispatchEvent(new CustomEvent("ll-custom",{detail:{type:"maintenance-supporter:open-task",entry_id:t.entry_id,task_id:t.task_id},bubbles:!0,composed:!0})))}async _openHistoryEntry(t,e){try{let i=await Me(this.hass);if(!ke(this.hass?.user,i.access)){this._openTask(t);return}}catch{}try{let i=await va(this.hass,t.entry_id,t.task_id,t.history_timestamp);if(e!==this._clickSeq||!i||Va(i))return}catch{}this.dispatchEvent(new CustomEvent("ll-custom",{detail:{type:"maintenance-supporter:edit-history",entry_id:t.entry_id,task_id:t.task_id,original_timestamp:t.history_timestamp},bubbles:!0,composed:!0}))}render(){if(!this.hass)return u;let t=this._lang,e=this._config.show_window_chips!==!1,i=this._config.show_user_filter!==!1,s=this._config.title,a=null;this._userFilter&&(a=this._userFilter==="current_user"?this.hass?.user?.id??null:this._userFilter);let c=w=>{let A=w.toLowerCase();return this._objects.find(E=>E.entry_id===w||E.object.name.toLowerCase()===A)?.entry_id??null},d=new Set(this._configuredObjects.map(c).filter(w=>w!==null)),h=d.size?this._objects.filter(w=>d.has(w.entry_id)):this._objects,p=this._config.show_object_filter!==!1&&h.length>1,g=this._objectFilter?c(this._objectFilter):null,m=g&&h.some(w=>w.entry_id===g)?h.filter(w=>w.entry_id===g):h,f=yt(),y=this._pastDays>0,k=y?xo(m,f,this._pastDays,a,this._pastHistory):bo(m,f,this._windowDays,a),x=this._windowDays===365||y,$=x?k.filter(w=>w.events.length>0):k,b=w=>{let A=`cal-status-${w.status}`,D=w.projected?"cal-event-projected":"",E=w.status==="overdue"&&w.days_until_due!=null?Zt(w.days_until_due,t):"",O=w.projected&&w.interval_days?l`<span class="cal-event-recur">${w.interval_unit&&w.interval_unit!=="days"?En(w.interval_days,w.interval_unit,t):w.interval_days===1?r("cal_every_day",t):r("cal_every_n_days",t).replace("{n}",String(w.interval_days))}</span>`:u,S=w.schedule_type==="sensor_based",H=S?l`<ha-icon class="cal-event-icon cal-source-sensor"
-                title="${r("cal_source_sensor",t)}" icon="mdi:trending-up"></ha-icon>`:l`<ha-icon class="cal-event-icon cal-source-time"
-                title="${w.adaptive_enabled?r("cal_source_time_adaptive",t):r("cal_source_time",t)}"
-                icon="${w.adaptive_enabled?"mdi:clock-time-four-outline":"mdi:clock-outline"}"></ha-icon>`,N=S&&w.prediction_confidence&&w.status!=="triggered"&&!w.projected?l`<span class="cal-event-prediction cal-conf-${w.prediction_confidence}"><span class="cal-pred-word">${r("cal_predicted",t)} · </span>${r(`cal_confidence_${w.prediction_confidence}`,t)}</span>`:u,W=Ke(this._stats?.budget),Q=w.history_type?r(w.history_type,t):r(w.status,t);return l`
-        <div class="cal-event ${D}"
-          @click=${()=>this._onEventClick(w)}>
-          ${H}
-          <span class="cal-status-pill ${A}" title=${Q}><ha-icon class="cal-state-icon"
-            icon=${$n[w.history_type??w.status]??"mdi:circle-medium"}></ha-icon><span class="cal-state-label">${Q}</span></span>
+`;function Xo(i){let n=window;n.customCards=n.customCards||[],n.customCards.some(e=>e.type===i.type)||n.customCards.push(i)}function Qo(i,n,e=t=>import(t)){let t=window,r;try{let h=new URL(n);r=h.origin+h.pathname}catch{return}let s=`__msCardHeal:${i[0]}:${r}`;if(t[s])return;t[s]=!0;let o=0,c=0,d=!1,p=()=>{if(o+=1,i.some(m=>!customElements.get(m))&&c<3&&!d){c+=1,d=!0;try{let m=new URL(n);m.searchParams.set("heal",`${Date.now()}`),e(m.href).catch(()=>{}).finally(()=>{d=!1})}catch{return}}o<20&&window.setTimeout(p,o<8?500:2e3)};window.setTimeout(p,250)}var cd=5e3;function Zo(i,n,e,t){let r=window,s=r[i];if(e&&s&&s.connection===n.connection&&Date.now()-s.at<cd)return s.answer;let o=t(),c={at:Date.now(),connection:n.connection,answer:o};return r[i]=c,o.catch(()=>{r[i]===c&&delete r[i]}),o}function Jo(i,{first:n=!1}={}){return Zo("__msObjectsFetch",i,n,()=>i.connection.sendMessagePromise({type:"maintenance_supporter/objects",compact:!0}).then(e=>tt(e.objects||[]))).then(e=>[...e])}function el(i,{first:n=!1}={}){return Zo("__msStatisticsFetch",i,n,()=>i.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}))}var dd=15e3;function Hi(){let i=window;return i.__msObjectsHubs||=new WeakMap}function pd(i){let n={objects:null,listeners:new Set,live:null,linger:null,lost:!1};return Hi().set(i,n),n.live=Pr(i,e=>{let t=e;t.objects&&n.lost&&(n.lost=!1,za()),t.objects&&tt(t.objects),t.delta&&tt(t.delta),(t.objects||n.objects)&&(n.objects=Ai(n.objects??[],t)??n.objects);for(let r of[...n.listeners])r(t)},{type:"maintenance_supporter/subscribe",deltas:!0,compact:!0},{onLost:()=>{n.objects=null,n.lost=!0}}),n}function ud(i,n){let e=Hi().get(i),t=e??pd(i);e&&e.live?.retryNow(),t.linger&&(clearTimeout(t.linger),t.linger=null),t.listeners.add(n);let r=!1;return()=>{r||(r=!0,t.listeners.delete(n),!(t.listeners.size||t.linger)&&(t.linger=setTimeout(()=>{t.linger=null,!t.listeners.size&&(Hi().get(i)===t&&Hi().delete(i),t.live?.close())},dd)))}}var Yr=class{constructor(n,e){this.onEvent=n;this.load=e;this.release=null;this.connection=null}get started(){return this.connection!==null}sync(n){if(n===this.connection)return;let e=this.connection===null;this.connection=n,e&&this.load(),this.release?.(),this.release=ud(n,this.onEvent),e||this.load()}stop(){this.release?.(),this.release=null,this.connection=null}};function Xr(i){let n=Hi().get(i)?.objects;return n?[...n]:null}function tl(i){let n=Xr(i.connection);return n?Promise.resolve(n):Jo(i,{first:!0}).then(e=>Xr(i.connection)??e)}var ke=class extends B{constructor(){super(...arguments);this._config={type:"custom:maintenance-supporter-calendar-card"};this._objects=[];this._stats=null;this._windowDays=30;this._pastDays=0;this._userFilter="";this._objectFilter="";this._configuredObjects=[];this._pastHistory={};this._pastHistorySig="";this._pastSeq=0;this._follow=new Yr(e=>{let t=Ai(this._objects,e);t!==null&&(this._objects=t),e.objects&&this.hass&&this._loadIncomplete&&this._loadData()},()=>{this._loadData()});this._loadIncomplete=!1;this._statesGate=new Wt(this);this._onHistorySaved=e=>{let t=e.detail;!t?.entry_id||!t.task_id||!(Gr(t.entry_id,t.task_id)in this._pastHistory)||(this._pastHistorySig="",this._loadPastHistories())};this._person=null;this._personAskedFor="";this._clickSeq=0}static getConfigElement(){return document.createElement("maintenance-supporter-calendar-card-editor")}static getStubConfig(){return{type:"custom:maintenance-supporter-calendar-card",window_days:30,show_window_chips:!0,show_user_filter:!0}}setConfig(e){if(this._config={...e},this._windowDays=e.window_days&&[7,14,30,365].includes(e.window_days)?e.window_days:30,this._pastDays=e.past_days&&[30,90].includes(e.past_days)?e.past_days:0,this._userFilter=typeof e.user_filter=="string"?e.user_filter:"",typeof e.object_filter=="string")this._objectFilter=e.object_filter,this._configuredObjects=[];else if(Array.isArray(e.object_filter)){let t=e.object_filter.filter(r=>typeof r=="string"&&r!=="");this._objectFilter=t.length===1?t[0]:"",this._configuredObjects=t.length>1?t:[]}else this._objectFilter="",this._configuredObjects=[]}getCardSize(){return 6}get _lang(){return K(this.hass)}connectedCallback(){super.connectedCallback(),window.addEventListener("history-entry-saved",this._onHistorySaved)}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("history-entry-saved",this._onHistorySaved),this._follow.stop()}shouldUpdate(e){return!this._statesGate.hold(e)}willUpdate(e){super.willUpdate(e),this._statesGate.release(e),e.has("objects")&&this.objects&&(this._objects=this.objects),e.has("stats")&&this.stats&&(this._stats=this.stats,Pt(this.stats.budget))}updated(e){super.updated(e),yt(this,e),this.hass&&this._pastDays>0&&(e.has("_objects")||e.has("_pastDays"))&&this._loadPastHistories(),e.has("hass")&&this.hass&&this.objects===void 0&&this._follow.sync(this.hass.connection);let t=this._configuredPerson;this.hass&&t&&t!==this._personAskedFor&&(this._personAskedFor=t,this._loadPersonName(t))}get _configuredPerson(){let e=this._config.user_filter;return typeof e=="string"&&e!=="current_user"?e:""}async _loadPersonName(e){try{let r=((await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/users/list"})).users||[]).find(s=>s.id===e)?.name;r&&e===this._configuredPerson&&(this._person={id:e,name:r})}catch{}}async _loadData(){try{let[e,t]=await Promise.all([tl(this.hass),el(this.hass,{first:!0})]);this._objects=Xr(this.hass.connection)??e,this._stats=t,Pt(this._stats.budget),this._loadIncomplete=!1}catch{this._loadIncomplete=!0}}async _loadPastHistories(){let e=Wo(this._objects,_e(),this._pastDays||30),t=e.map(o=>o.sig).join("|");if(t===this._pastHistorySig)return;this._pastHistorySig=t;let r=++this._pastSeq,s=await Promise.all(e.map(async o=>{try{let c=await xr(this.hass,o.entryId,o.taskId);return c?[o.key,c]:null}catch{return null}}));r===this._pastSeq&&(this._pastHistory=Object.fromEntries(s.filter(o=>o!==null)))}_onEventClick(e){let t=++this._clickSeq;if(e.history_timestamp&&zs.includes(String(e.history_type||"completed"))){this._openHistoryEntry(e,t);return}this._openTask(e)}_openTask(e){let t=new CustomEvent("maintenance-supporter-open-task",{detail:{entry_id:e.entry_id,task_id:e.task_id},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)&&($o(e.entry_id,e.task_id)||this.dispatchEvent(new CustomEvent("ll-custom",{detail:{type:"maintenance-supporter:open-task",entry_id:e.entry_id,task_id:e.task_id},bubbles:!0,composed:!0})))}async _openHistoryEntry(e,t){try{let r=await ci(this.hass);if(!kt(this.hass?.user,r.access)){this._openTask(e);return}}catch{}try{let r=await qa(this.hass,e.entry_id,e.task_id,e.history_timestamp);if(t!==this._clickSeq||!r||ko(r))return}catch{}this.dispatchEvent(new CustomEvent("ll-custom",{detail:{type:"maintenance-supporter:edit-history",entry_id:e.entry_id,task_id:e.task_id,original_timestamp:e.history_timestamp},bubbles:!0,composed:!0}))}render(){if(!this.hass)return u;let e=this._lang,t=this._config.show_window_chips!==!1,r=this._config.show_user_filter!==!1,s=this._config.title,o=null;this._userFilter&&(o=this._userFilter==="current_user"?this.hass?.user?.id??null:this._userFilter);let c=x=>{let P=x.toLowerCase();return this._objects.find(I=>I.entry_id===x||I.object.name.toLowerCase()===P)?.entry_id??null},d=new Set(this._configuredObjects.map(c).filter(x=>x!==null)),p=d.size?this._objects.filter(x=>d.has(x.entry_id)):this._objects,h=this._config.show_object_filter!==!1&&p.length>1,m=this._objectFilter?c(this._objectFilter):null,g=m&&p.some(x=>x.entry_id===m)?p.filter(x=>x.entry_id===m):p,f=_e(),y=this._pastDays>0,w=y?Go(g,f,this._pastDays,o,this._pastHistory):Vo(g,f,this._windowDays,o),j=this._windowDays===365||y,k=j?w.filter(x=>x.events.length>0):w,b=x=>{let P=`cal-status-${x.status}`,T=x.projected?"cal-event-projected":"",I=x.status==="overdue"&&x.days_until_due!=null?xt(x.days_until_due,e):"",C=x.projected&&x.interval_days?l`<span class="cal-event-recur">${x.interval_unit&&x.interval_unit!=="days"?Ws(x.interval_days,x.interval_unit,e):x.interval_days===1?a("cal_every_day",e):a("cal_every_n_days",e).replace("{n}",String(x.interval_days))}</span>`:u,$=x.schedule_type==="sensor_based",L=$?l`<ha-icon class="cal-event-icon cal-source-sensor"
+                title="${a("cal_source_sensor",e)}" icon="mdi:trending-up"></ha-icon>`:l`<ha-icon class="cal-event-icon cal-source-time"
+                title="${x.adaptive_enabled?a("cal_source_time_adaptive",e):a("cal_source_time",e)}"
+                icon="${x.adaptive_enabled?"mdi:clock-time-four-outline":"mdi:clock-outline"}"></ha-icon>`,q=$&&x.prediction_confidence&&x.status!=="triggered"&&!x.projected?l`<span class="cal-event-prediction cal-conf-${x.prediction_confidence}"><span class="cal-pred-word">${a("cal_predicted",e)} · </span>${a(`cal_confidence_${x.prediction_confidence}`,e)}</span>`:u,W=Kt(this._stats?.budget),J=x.history_type?a(x.history_type,e):a(x.status,e);return l`
+        <div class="cal-event ${T}"
+          @click=${()=>this._onEventClick(x)}>
+          ${L}
+          <span class="cal-status-pill ${P}" title=${J}><ha-icon class="cal-state-icon"
+            icon=${qs[x.history_type??x.status]??"mdi:circle-medium"}></ha-icon><span class="cal-state-label">${J}</span></span>
           <div class="cal-event-body">
-            <div class="cal-event-title"><span class="cal-event-object">${w.object_name}</span><span class="cal-event-sep"> · </span><span class="cal-event-task">${w.task_name}</span>${E?l`<span class="cal-event-due"><span class="cal-paren"> (</span>${E}<span class="cal-paren">)</span></span>`:u}</div>
-            ${N}
-            ${O}
+            <div class="cal-event-title"><span class="cal-event-object">${x.object_name}</span><span class="cal-event-sep"> · </span><span class="cal-event-task">${x.task_name}</span>${I?l`<span class="cal-event-due"><span class="cal-paren"> (</span>${I}<span class="cal-paren">)</span></span>`:u}</div>
+            ${q}
+            ${C}
           </div>
-          ${w.avg_cost!=null&&w.avg_cost!==0?l`<span class="cal-event-cost">${tt(w.avg_cost,W,t)}</span>`:u}
+          ${x.avg_cost!=null&&x.avg_cost!==0?l`<span class="cal-event-cost">${Q(x.avg_cost,W,e)}</span>`:u}
         </div>
-      `},j=w=>{let[A,D,E]=w.date.split("-").map(Number),O=new Date(A,D-1,E),S=w.date===f,H=Rn(O,t,"short"),N=Cn(O,t,"long");return l`
+      `},E=x=>{let[P,T,I]=x.date.split("-").map(Number),C=new Date(P,T-1,I),$=x.date===f,L=Ks(C,e,"short"),q=Gs(C,e,"long");return l`
         <div class="cal-day-row">
-          <div class="cal-day-pill ${S?"cal-today":""}">
-            <span class="cal-pill-weekday">${H}</span>
-            <span class="cal-pill-day">${O.getDate()}</span>
+          <div class="cal-day-pill ${$?"cal-today":""}">
+            <span class="cal-pill-weekday">${L}</span>
+            <span class="cal-pill-day">${C.getDate()}</span>
           </div>
           <div class="cal-day-content">
             <div class="cal-day-header">
-              <span class="cal-day-month">${N}</span>
-              ${S?l`<span class="cal-day-today-badge">${r("today",t)}</span>`:u}
+              <span class="cal-day-month">${q}</span>
+              ${$?l`<span class="cal-day-today-badge">${a("today",e)}</span>`:u}
             </div>
-            ${w.events.length===0?l`<div class="cal-empty">${r("cal_no_events",t)}</div>`:w.events.map(b)}
+            ${x.events.length===0?l`<div class="cal-empty">${a("cal_no_events",e)}</div>`:x.events.map(b)}
           </div>
         </div>
       `};return l`
       <ha-card .header=${s}>
-        ${e||i||p?l`
+        ${t||r||h?l`
               <div class="cal-controls">
-                ${e?l`
-                      <div class="cal-window-chips cal-past-chips" title="${r("cal_past_windows",t)}">
-                        ${[30,90].map(w=>l`
-                          <button class="cal-window-chip cal-past-chip ${this._pastDays===w?"active":""}"
-                            @click=${()=>{this._pastDays=w}}>
-                            −${Ro(w,t)}
+                ${t?l`
+                      <div class="cal-window-chips cal-past-chips" title="${a("cal_past_windows",e)}">
+                        ${[30,90].map(x=>l`
+                          <button class="cal-window-chip cal-past-chip ${this._pastDays===x?"active":""}"
+                            @click=${()=>{this._pastDays=x}}>
+                            −${il(x,e)}
                           </button>
                         `)}
                       </div>
                       <span class="cal-chip-separator" aria-hidden="true"></span>
-                      <div class="cal-window-chips" title="${r("cal_forward_windows",t)}">
-                        ${[7,14,30,365].map(w=>l`
-                          <button class="cal-window-chip ${this._pastDays===0&&this._windowDays===w?"active":""}"
-                            @click=${()=>{this._windowDays=w,this._pastDays=0}}>
-                            +${Ro(w,t)}
+                      <div class="cal-window-chips" title="${a("cal_forward_windows",e)}">
+                        ${[7,14,30,365].map(x=>l`
+                          <button class="cal-window-chip ${this._pastDays===0&&this._windowDays===x?"active":""}"
+                            @click=${()=>{this._windowDays=x,this._pastDays=0}}>
+                            +${il(x,e)}
                           </button>
                         `)}
                       </div>
                     `:u}
-                ${i||p?l`<div class="cal-filters">
-                      ${i?this._renderUserFilter(t):u}
-                      ${p?this._renderObjectFilter(t,h,g):u}
+                ${r||h?l`<div class="cal-filters">
+                      ${r?this._renderUserFilter(e):u}
+                      ${h?this._renderObjectFilter(e,p,m):u}
                     </div>`:u}
               </div>
             `:u}
         <div class="cal-rolling">
-          ${$.length===0&&x?l`<div class="cal-empty">${r("cal_no_events",t)}</div>`:$.map(j)}
+          ${k.length===0&&j?l`<div class="cal-empty">${a("cal_no_events",e)}</div>`:k.map(E)}
         </div>
       </ha-card>
-    `}_renderUserFilter(t){let e=[{value:"",label:r("all_users",t)},{value:"current_user",label:r("my_tasks",t)}],i=this._configuredPerson;return i&&e.push({value:i,label:this._person?.id===i?this._person.name:r("bulk_assign_one",t)}),this._renderFilter(e,this._userFilter,s=>{this._userFilter=s})}_renderObjectFilter(t,e,i){let s=[{value:"",label:r("all_objects",t)},...[...e].sort((a,c)=>a.object.name.localeCompare(c.object.name)).map(a=>({value:a.entry_id,label:a.object.name}))];return this._renderFilter(s,i??"",a=>{this._objectFilter=a})}_renderFilter(t,e,i){if(!Lt())return l`
-        <select class="cal-user-filter" .value=${e}
-          @change=${a=>i(a.target.value)}>
-          ${t.map(a=>l`<option value=${a.value} ?selected=${a.value===e}>${a.label}</option>`)}
-        </select>`;let s=t.find(a=>a.value===e)??t[0];return It(l`<button class="cal-filter-chip ${e?"active":""}" slot="trigger" type="button">
-        <span>${s.label}</span><ha-icon icon="mdi:menu-down"></ha-icon></button>`,t.map(a=>({label:a.label,selected:a.value===e,action:()=>i(a.value)})),{cls:"cal-filter-menu"})}};$t.styles=[Ye,wo,F`
+    `}_renderUserFilter(e){let t=[{value:"",label:a("all_users",e)},{value:"current_user",label:a("my_tasks",e)}],r=this._configuredPerson;return r&&t.push({value:r,label:this._person?.id===r?this._person.name:a("bulk_assign_one",e)}),this._renderFilter(t,this._userFilter,s=>{this._userFilter=s})}_renderObjectFilter(e,t,r){let s=[{value:"",label:a("all_objects",e)},...[...t].sort((o,c)=>o.object.name.localeCompare(c.object.name)).map(o=>({value:o.entry_id,label:o.object.name}))];return this._renderFilter(s,r??"",o=>{this._objectFilter=o})}_renderFilter(e,t,r){if(!Te())return l`
+        <select class="cal-user-filter" .value=${t}
+          @change=${o=>r(o.target.value)}>
+          ${e.map(o=>l`<option value=${o.value} ?selected=${o.value===t}>${o.label}</option>`)}
+        </select>`;let s=e.find(o=>o.value===t)??e[0];return we(l`<button class="cal-filter-chip ${t?"active":""}" slot="trigger" type="button">
+        <span>${s.label}</span><ha-icon icon="mdi:menu-down"></ha-icon></button>`,e.map(o=>({label:o.label,selected:o.value===t,action:()=>r(o.value)})),{cls:"cal-filter-menu"})}};ke.styles=[Xt,Yo,N`
       :host { display: block; }
       ha-card { padding: 0; overflow: hidden; }
-    `],_([T({attribute:!1})],$t.prototype,"hass",2),_([T({attribute:!1})],$t.prototype,"objects",2),_([T({attribute:!1})],$t.prototype,"stats",2),_([v()],$t.prototype,"_config",2),_([v()],$t.prototype,"_objects",2),_([v()],$t.prototype,"_stats",2),_([v()],$t.prototype,"_windowDays",2),_([v()],$t.prototype,"_pastDays",2),_([v()],$t.prototype,"_userFilter",2),_([v()],$t.prototype,"_objectFilter",2),_([v()],$t.prototype,"_pastHistory",2),_([v()],$t.prototype,"_person",2);function Ro(n,o){return n===365?r("chart_range_1y",o):n===7||n===30||n===90?r(`chart_range_${n}d`,o):r("chart_range_7d",o).replace("7",String(n))}var uc=[{value:7,key:"cal_editor_window_week"},{value:14,key:"cal_editor_window_fortnight"},{value:30,key:"cal_editor_window_month"},{value:365,key:"cal_editor_window_year"}],mc=[{value:30,key:"cal_editor_window_past_30"},{value:90,key:"cal_editor_window_past_90"}],pi=class extends B{constructor(){super(...arguments);this._config={type:"custom:maintenance-supporter-calendar-card"}}get _lang(){return G(this.hass)}setConfig(t){this._config={...t}}updated(){let t=this._lang;t&&!_i(t)&&kt(t).then(()=>{_i(t)&&this.requestUpdate()})}_valueChanged(t,e){let i={...this._config,[t]:e};t==="show_window_chips"&&e===!0&&delete i.show_window_chips,t==="show_user_filter"&&e===!0&&delete i.show_user_filter,t==="show_object_filter"&&e===!0&&delete i.show_object_filter,t==="title"&&(!e||typeof e=="string"&&e.trim()==="")&&delete i.title,t==="user_filter"&&e===""&&delete i.user_filter,this._emit(i)}_windowChanged(t){let e={...this._config};t.startsWith("past-")?(e.past_days=Number(t.slice(5)),delete e.window_days):(e.window_days=Number(t),delete e.past_days),this._emit(e)}_emit(t){this._config=t,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:t},bubbles:!0,composed:!0}))}render(){let t=this._lang,e=this._config.past_days?`past-${this._config.past_days}`:`${this._config.window_days??30}`,i=this._config.show_window_chips!==!1,s=this._config.show_user_filter!==!1,a=this._config.user_filter??"",c=this._config.title??"";return l`
+    `],_([S({attribute:!1})],ke.prototype,"hass",2),_([S({attribute:!1})],ke.prototype,"objects",2),_([S({attribute:!1})],ke.prototype,"stats",2),_([v()],ke.prototype,"_config",2),_([v()],ke.prototype,"_objects",2),_([v()],ke.prototype,"_stats",2),_([v()],ke.prototype,"_windowDays",2),_([v()],ke.prototype,"_pastDays",2),_([v()],ke.prototype,"_userFilter",2),_([v()],ke.prototype,"_objectFilter",2),_([v()],ke.prototype,"_pastHistory",2),_([v()],ke.prototype,"_person",2);function il(i,n){return i===365?a("chart_range_1y",n):i===7||i===30||i===90?a(`chart_range_${i}d`,n):a("chart_range_7d",n).replace("7",String(i))}var hd=[{value:7,key:"cal_editor_window_week"},{value:14,key:"cal_editor_window_fortnight"},{value:30,key:"cal_editor_window_month"},{value:365,key:"cal_editor_window_year"}],md=[{value:30,key:"cal_editor_window_past_30"},{value:90,key:"cal_editor_window_past_90"}],fi=class extends B{constructor(){super(...arguments);this._config={type:"custom:maintenance-supporter-calendar-card"}}get _lang(){return K(this.hass)}setConfig(e){this._config={...e}}updated(){let e=this._lang;e&&!ki(e)&&xe(e).then(()=>{ki(e)&&this.requestUpdate()})}_valueChanged(e,t){let r={...this._config,[e]:t};e==="show_window_chips"&&t===!0&&delete r.show_window_chips,e==="show_user_filter"&&t===!0&&delete r.show_user_filter,e==="show_object_filter"&&t===!0&&delete r.show_object_filter,e==="title"&&(!t||typeof t=="string"&&t.trim()==="")&&delete r.title,e==="user_filter"&&t===""&&delete r.user_filter,this._emit(r)}_windowChanged(e){let t={...this._config};e.startsWith("past-")?(t.past_days=Number(e.slice(5)),delete t.window_days):(t.window_days=Number(e),delete t.past_days),this._emit(t)}_emit(e){this._config=e,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:e},bubbles:!0,composed:!0}))}render(){let e=this._lang,t=this._config.past_days?`past-${this._config.past_days}`:`${this._config.window_days??30}`,r=this._config.show_window_chips!==!1,s=this._config.show_user_filter!==!1,o=this._config.user_filter??"",c=this._config.title??"";return l`
       <div class="editor">
         <div class="row">
-          <label for="title">${r("card_title",t)}</label>
+          <label for="title">${a("card_title",e)}</label>
           <input
             id="title"
             type="text"
@@ -5943,27 +5772,27 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
           />
         </div>
         <div class="row">
-          <label for="window">${r("cal_editor_window",t)}</label>
+          <label for="window">${a("cal_editor_window",e)}</label>
           <select
             id="window"
             @change=${d=>this._windowChanged(d.target.value)}
           >
-            ${uc.map(d=>l`<option value="${d.value}" ?selected=${`${d.value}`===e}>${r(d.key,t)}</option>`)}
-            ${mc.map(d=>l`<option value="past-${d.value}" ?selected=${`past-${d.value}`===e}>${r(d.key,t)}</option>`)}
+            ${hd.map(d=>l`<option value="${d.value}" ?selected=${`${d.value}`===t}>${a(d.key,e)}</option>`)}
+            ${md.map(d=>l`<option value="past-${d.value}" ?selected=${`past-${d.value}`===t}>${a(d.key,e)}</option>`)}
           </select>
         </div>
         <div class="row toggle">
-          <label for="chips">${r("cal_editor_show_chips",t)}</label>
+          <label for="chips">${a("cal_editor_show_chips",e)}</label>
           <input
             id="chips"
             type="checkbox"
-            .checked=${i}
+            .checked=${r}
             @change=${d=>this._valueChanged("show_window_chips",d.target.checked)}
           />
         </div>
-        <div class="hint">${r("cal_editor_chips_hint",t)}</div>
+        <div class="hint">${a("cal_editor_chips_hint",e)}</div>
         <div class="row toggle">
-          <label for="userf">${r("cal_editor_show_user_filter",t)}</label>
+          <label for="userf">${a("cal_editor_show_user_filter",e)}</label>
           <input
             id="userf"
             type="checkbox"
@@ -5972,19 +5801,19 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
           />
         </div>
         <div class="row">
-          <label for="userv">${r("cal_editor_default_user",t)}</label>
+          <label for="userv">${a("cal_editor_default_user",e)}</label>
           <select
             id="userv"
             @change=${d=>this._valueChanged("user_filter",d.target.value)}
           >
-            <option value="" ?selected=${a===""}>${r("all_users",t)}</option>
-            <option value="current_user" ?selected=${a==="current_user"}>
-              ${r("cal_editor_my_tasks",t)}
+            <option value="" ?selected=${o===""}>${a("all_users",e)}</option>
+            <option value="current_user" ?selected=${o==="current_user"}>
+              ${a("cal_editor_my_tasks",e)}
             </option>
           </select>
         </div>
         <div class="row toggle">
-          <label for="objf">${r("cal_editor_show_object_filter",t)}</label>
+          <label for="objf">${a("cal_editor_show_object_filter",e)}</label>
           <input
             id="objf"
             type="checkbox"
@@ -5992,9 +5821,9 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
             @change=${d=>this._valueChanged("show_object_filter",d.target.checked)}
           />
         </div>
-        <div class="hint">${r("cal_editor_object_hint",t)}</div>
+        <div class="hint">${a("cal_editor_object_hint",e)}</div>
       </div>
-    `}};pi.styles=F`
+    `}};fi.styles=N`
     :host { display: block; padding: 8px 0; }
     .editor { display: flex; flex-direction: column; gap: 12px; }
     .row { display: flex; flex-direction: column; gap: 4px; }
@@ -6018,16 +5847,16 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       font-size: 12px;
       color: var(--secondary-text-color, #666);
     }
-  `,_([T({attribute:!1})],pi.prototype,"hass",2),_([v()],pi.prototype,"_config",2);customElements.get("maintenance-supporter-calendar-card")||customElements.define("maintenance-supporter-calendar-card",$t);customElements.get("maintenance-supporter-calendar-card-editor")||customElements.define("maintenance-supporter-calendar-card-editor",pi);$o(["maintenance-supporter-calendar-card"],import.meta.url);ko({type:"maintenance-supporter-calendar-card",name:"Maintenance Supporter \u2014 Calendar",description:"Rolling calendar of maintenance tasks with 7/14/30/365 day windows, source icons, and prediction-confidence pills.",preview:!0});var zt=class extends B{constructor(){super(...arguments);this._statesGate=new $e(this);this.objects=[];this._summary=null;this._loaded=!1;this._busy=!1;this._error="";this._query="";this._results=[];this._expanded=!1;this._initiallyLoaded=!1;this._searchTimer=0;this._searchSeq=0}shouldUpdate(t){return!this._statesGate.hold(t)}willUpdate(t){super.willUpdate(t),this._statesGate.release(t)}get _lang(){return G(this.hass)}connectedCallback(){super.connectedCallback(),this._initiallyLoaded&&this._load()}updated(t){super.updated(t),t.has("hass")&&this.hass&&!this._initiallyLoaded&&(this._initiallyLoaded=!0,this._load(),kt(this._lang).then(()=>this.requestUpdate()))}async _load(){let t=await U(this,{type:"maintenance_supporter/documents/storage"},{busy:e=>{this._busy=e},onError:e=>{this._error=e}});this._loaded=!0,t!==void 0&&(this._summary=t,this._error="")}_nameFor(t){return this.objects.find(i=>i.object?.id===t)?.object?.name||t.slice(0,8)}_entryFor(t){return this.objects.find(e=>e.object?.id===t)?.entry_id}_toggle(){this._expanded=!this._expanded}_openObject(t){this.dispatchEvent(new CustomEvent("open-object",{detail:{entry_id:t},bubbles:!0,composed:!0}))}_onSearch(t){this._query=t.target.value,clearTimeout(this._searchTimer),this._searchTimer=window.setTimeout(()=>{this._doSearch()},250)}async _doSearch(){let t=this._query.trim(),e=++this._searchSeq;if(!t){this._results=[];return}let i="",s=await U(this,{type:"maintenance_supporter/documents/search",query:t},{onError:a=>{i=a}});if(e===this._searchSeq){if(s===void 0){this._error=i,this._results=[];return}this._results=s?.results||[]}}async _openResult(t){if(t.kind==="weblink"){vt(t.url)&&window.open(t.url,"_blank","noopener");return}await U(this,()=>le(this.hass,t.id),{onError:e=>{this._error=e}})}_renderResult(t,e){return l`
-      <div class="obj-row result-row" title=${r("doc_open",e)} @click=${()=>this._openResult(t)}>
-        <ha-icon icon=${t.kind==="weblink"?"mdi:link-variant":"mdi:file-document-outline"}></ha-icon>
+  `,_([S({attribute:!1})],fi.prototype,"hass",2),_([v()],fi.prototype,"_config",2);customElements.get("maintenance-supporter-calendar-card")||customElements.define("maintenance-supporter-calendar-card",ke);customElements.get("maintenance-supporter-calendar-card-editor")||customElements.define("maintenance-supporter-calendar-card-editor",fi);Qo(["maintenance-supporter-calendar-card"],import.meta.url);Xo({type:"maintenance-supporter-calendar-card",name:"Maintenance Supporter \u2014 Calendar",description:"Rolling calendar of maintenance tasks with 7/14/30/365 day windows, source icons, and prediction-confidence pills.",preview:!0});var ze=class extends B{constructor(){super(...arguments);this._statesGate=new Wt(this);this.objects=[];this._summary=null;this._loaded=!1;this._busy=!1;this._error="";this._query="";this._results=[];this._expanded=!1;this._initiallyLoaded=!1;this._searchTimer=0;this._searchSeq=0}shouldUpdate(e){return!this._statesGate.hold(e)}willUpdate(e){super.willUpdate(e),this._statesGate.release(e)}get _lang(){return K(this.hass)}connectedCallback(){super.connectedCallback(),this._initiallyLoaded&&this._load()}updated(e){super.updated(e),e.has("hass")&&this.hass&&!this._initiallyLoaded&&(this._initiallyLoaded=!0,this._load(),xe(this._lang).then(()=>this.requestUpdate()))}async _load(){let e=await U(this,{type:"maintenance_supporter/documents/storage"},{busy:t=>{this._busy=t},onError:t=>{this._error=t}});this._loaded=!0,e!==void 0&&(this._summary=e,this._error="")}_nameFor(e){return this.objects.find(r=>r.object?.id===e)?.object?.name||e.slice(0,8)}_entryFor(e){return this.objects.find(t=>t.object?.id===e)?.entry_id}_toggle(){this._expanded=!this._expanded}_openObject(e){this.dispatchEvent(new CustomEvent("open-object",{detail:{entry_id:e},bubbles:!0,composed:!0}))}_onSearch(e){this._query=e.target.value,clearTimeout(this._searchTimer),this._searchTimer=window.setTimeout(()=>{this._doSearch()},250)}async _doSearch(){let e=this._query.trim(),t=++this._searchSeq;if(!e){this._results=[];return}let r="",s=await U(this,{type:"maintenance_supporter/documents/search",query:e},{onError:o=>{r=o}});if(t===this._searchSeq){if(s===void 0){this._error=r,this._results=[];return}this._results=s?.results||[]}}async _openResult(e){if(e.kind==="weblink"){de(e.url)&&window.open(e.url,"_blank","noopener");return}await U(this,()=>Qe(this.hass,e.id),{onError:t=>{this._error=t}})}_renderResult(e,t){return l`
+      <div class="obj-row result-row" title=${a("doc_open",t)} @click=${()=>this._openResult(e)}>
+        <ha-icon icon=${e.kind==="weblink"?"mdi:link-variant":"mdi:file-document-outline"}></ha-icon>
         <div class="result-info">
-          <div class="result-title">${xt(t)}</div>
-          <div class="result-obj">${t.object_name}</div>
+          <div class="result-title">${fe(e)}</div>
+          <div class="result-obj">${e.object_name}</div>
         </div>
-        <ha-icon class="result-open" icon=${t.kind==="weblink"?"mdi:open-in-new":"mdi:eye-outline"}></ha-icon>
+        <ha-icon class="result-open" icon=${e.kind==="weblink"?"mdi:open-in-new":"mdi:eye-outline"}></ha-icon>
       </div>
-    `}render(){if(!this._loaded||!this._summary)return u;let t=this._summary;if(!t.document_count)return u;let e=this._lang,i=Object.entries(t.by_object??{}).filter(([,s])=>s.files>0||s.links>0).map(([s,a])=>({id:s,name:this._nameFor(s),entry:this._entryFor(s),...a})).sort((s,a)=>a.bytes-s.bytes);return l`
+    `}render(){if(!this._loaded||!this._summary)return u;let e=this._summary;if(!e.document_count)return u;let t=this._lang,r=Object.entries(e.by_object??{}).filter(([,s])=>s.files>0||s.links>0).map(([s,o])=>({id:s,name:this._nameFor(s),entry:this._entryFor(s),...o})).sort((s,o)=>o.bytes-s.bytes);return l`
       <ha-card>
         <div class="card-content">
           <div class="header">
@@ -6035,19 +5864,19 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
               class="toggle"
               @click=${this._toggle}
               aria-expanded=${this._expanded?"true":"false"}
-              aria-label=${r("doc_storage_title",e)}
+              aria-label=${a("doc_storage_title",t)}
             >
               <ha-icon class="chevron" icon=${this._expanded?"mdi:chevron-down":"mdi:chevron-right"}></ha-icon>
               <span class="emoji">🗄️</span>
-              <span class="title-text">${r("doc_storage_title",e)}</span>
+              <span class="title-text">${a("doc_storage_title",t)}</span>
               <span class="header-summary">
-                ${te(t.total_bytes,e)}
-                ${t.dedup_savings_bytes>0?l`<span class="saved">−${te(t.dedup_savings_bytes,e)}</span>`:u}
+                ${it(e.total_bytes,t)}
+                ${e.dedup_savings_bytes>0?l`<span class="saved">−${it(e.dedup_savings_bytes,t)}</span>`:u}
               </span>
             </button>
             <button
               class="icon-btn"
-              title=${r("doc_storage_refresh",e)}
+              title=${a("doc_storage_refresh",t)}
               ?disabled=${this._busy}
               @click=${this._load}
             >
@@ -6059,58 +5888,58 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
                 <div class="body">
                   <div class="totals">
                     <div class="stat">
-                      <div class="stat-value">${te(t.total_bytes,e)}</div>
+                      <div class="stat-value">${it(e.total_bytes,t)}</div>
                       <div class="stat-label">
-                        <ha-icon icon="mdi:file-document-outline"></ha-icon> ${t.file_count}
-                        <ha-icon icon="mdi:link-variant"></ha-icon> ${t.link_count}
+                        <ha-icon icon="mdi:file-document-outline"></ha-icon> ${e.file_count}
+                        <ha-icon icon="mdi:link-variant"></ha-icon> ${e.link_count}
                       </div>
                     </div>
-                    ${t.dedup_savings_bytes>0?l`<div class="stat">
-                          <div class="stat-value saved">−${te(t.dedup_savings_bytes,e)}</div>
-                          <div class="stat-label">${r("doc_storage_saved",e)}</div>
+                    ${e.dedup_savings_bytes>0?l`<div class="stat">
+                          <div class="stat-value saved">−${it(e.dedup_savings_bytes,t)}</div>
+                          <div class="stat-label">${a("doc_storage_saved",t)}</div>
                         </div>`:u}
                   </div>
 
-                  ${t.search_index&&t.search_index.total>0?l`<div class="index-status">
+                  ${e.search_index&&e.search_index.total>0?l`<div class="index-status">
                         <ha-icon icon="mdi:text-search"></ha-icon>
-                        ${r("search_index_status",e).replace("{indexed}",String(t.search_index.indexed)).replace("{total}",String(t.search_index.total)).replace("{no_text}",String(t.search_index.no_text+t.search_index.unsupported)).replace("{pending}",String(t.search_index.pending))}
+                        ${a("search_index_status",t).replace("{indexed}",String(e.search_index.indexed)).replace("{total}",String(e.search_index.total)).replace("{no_text}",String(e.search_index.no_text+e.search_index.unsupported)).replace("{pending}",String(e.search_index.pending))}
                       </div>`:u}
                   <div class="doc-search">
                     <ha-icon icon="mdi:magnify"></ha-icon>
                     <input
                       type="search"
-                      aria-label=${r("doc_search",e)}
-                      placeholder=${r("doc_search",e)}
+                      aria-label=${a("doc_search",t)}
+                      placeholder=${a("doc_search",t)}
                       .value=${this._query}
                       @input=${this._onSearch}
                     />
                   </div>
 
-                  ${this._error?pt("error",this._error):u}
+                  ${this._error?he("error",this._error):u}
 
-                  ${this._query.trim()?this._results.length?l`<div class="obj-list">${this._results.map(s=>this._renderResult(s,e))}</div>`:l`<div class="search-empty">${r("doc_search_none",e)}</div>`:i.length?l`<div class="obj-list">${i.map(s=>this._renderObjRow(s,e))}</div>`:u}
+                  ${this._query.trim()?this._results.length?l`<div class="obj-list">${this._results.map(s=>this._renderResult(s,t))}</div>`:l`<div class="search-empty">${a("doc_search_none",t)}</div>`:r.length?l`<div class="obj-list">${r.map(s=>this._renderObjRow(s,t))}</div>`:u}
                 </div>
               `:u}
         </div>
       </ha-card>
-    `}_renderObjRow(t,e){let i=t.entry;return l`
+    `}_renderObjRow(e,t){let r=e.entry;return l`
       <div
-        class="obj-row ${i?"clickable":""}"
-        role=${i?"button":u}
-        tabindex=${i?"0":u}
-        aria-label=${i?t.name:u}
-        @click=${i?()=>this._openObject(i):void 0}
-        @keydown=${i?qt(()=>this._openObject(i)):void 0}
+        class="obj-row ${r?"clickable":""}"
+        role=${r?"button":u}
+        tabindex=${r?"0":u}
+        aria-label=${r?e.name:u}
+        @click=${r?()=>this._openObject(r):void 0}
+        @keydown=${r?Ke(()=>this._openObject(r)):void 0}
       >
-        <span class="obj-name">${t.name}</span>
+        <span class="obj-name">${e.name}</span>
         <span class="obj-meta">
-          ${t.files>0?l`<ha-icon icon="mdi:file-document-outline"></ha-icon>${t.files}`:u}
-          ${t.links>0?l`<ha-icon icon="mdi:link-variant"></ha-icon>${t.links}`:u}
+          ${e.files>0?l`<ha-icon icon="mdi:file-document-outline"></ha-icon>${e.files}`:u}
+          ${e.links>0?l`<ha-icon icon="mdi:link-variant"></ha-icon>${e.links}`:u}
         </span>
-        <span class="obj-size">${te(t.bytes,e)}</span>
-        ${i?l`<ha-icon class="obj-go" icon="mdi:chevron-right"></ha-icon>`:u}
+        <span class="obj-size">${it(e.bytes,t)}</span>
+        ${r?l`<ha-icon class="obj-go" icon="mdi:chevron-right"></ha-icon>`:u}
       </div>
-    `}};zt.styles=F`
+    `}};ze.styles=N`
     ha-card { margin-top: 16px; }
     .card-content { padding: 16px; }
     .index-status {
@@ -6144,7 +5973,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       background: none; border: none; padding: 4px 0; margin: 0; cursor: pointer;
       font: inherit; color: var(--primary-text-color); text-align: left;
     }
-    .toggle:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: var(--ms-radius-6, 6px); }
+    .toggle:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: var(--ha-border-radius-md, 8px); }
     .chevron { --mdc-icon-size: 22px; color: var(--secondary-text-color, #888); flex: none; }
     .title-text {
       font-size: 16px; font-weight: 500; min-width: 0;
@@ -6168,7 +5997,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .obj-list { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
     .obj-row {
       display: flex; align-items: center; gap: 10px;
-      padding: 6px 8px; border-radius: var(--ms-radius-6, 6px);
+      padding: 6px 8px; border-radius: var(--ha-border-radius-md, 8px);
     }
     .obj-row:nth-child(odd) { background: var(--secondary-background-color, rgba(0,0,0,0.04)); }
     .obj-row.clickable { cursor: pointer; }
@@ -6190,41 +6019,42 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .icon-btn:hover { background: var(--secondary-background-color, rgba(0,0,0,0.06)); }
     .icon-btn[disabled] { opacity: 0.4; pointer-events: none; }
     .error { color: var(--error-color, #f44336); font-size: 13px; margin-top: 6px; }
-  `,_([T({attribute:!1})],zt.prototype,"hass",2),_([T({attribute:!1})],zt.prototype,"objects",2),_([v()],zt.prototype,"_summary",2),_([v()],zt.prototype,"_loaded",2),_([v()],zt.prototype,"_busy",2),_([v()],zt.prototype,"_error",2),_([v()],zt.prototype,"_query",2),_([v()],zt.prototype,"_results",2),_([v()],zt.prototype,"_expanded",2);customElements.get("maintenance-storage-section-card")||customElements.define("maintenance-storage-section-card",zt);var gc=["month_jan","month_feb","month_mar","month_apr","month_may","month_jun","month_jul","month_aug","month_sep","month_oct","month_nov","month_dec"],Gt=class extends B{constructor(){super(...arguments);this._open=!1;this._loading=!1;this._error="";this._entryId="";this._taskId="";this._values=new Array(12).fill("");this._save=async()=>{let t=this._buildOverrides();t!==null&&await this._send(t)!==void 0&&(this._open=!1,this.dispatchEvent(new CustomEvent("overrides-saved")))};this._clearAll=async()=>{await this._send({})!==void 0&&(this._values=new Array(12).fill(""),this._open=!1,this.dispatchEvent(new CustomEvent("overrides-saved")))}}get _lang(){return G(this.hass)}open(t,e,i){if(this._entryId=t,this._taskId=e,this._values=new Array(12).fill(""),i)for(let[s,a]of Object.entries(i)){let c=parseInt(s,10);c>=1&&c<=12&&typeof a=="number"&&(this._values[c-1]=a.toString())}this._error="",this._open=!0}_close(){this._open=!1}_buildOverrides(){let t={};for(let e=0;e<12;e++){let i=this._values[e].trim();if(!i)continue;let s=parseFloat(i);if(Number.isNaN(s))return this._error=`${r("month_"+["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][e],this._lang)}: ${r("seasonal_override_invalid",this._lang)}`,null;if(s<Ri[0]||s>Ri[1])return this._error=r("seasonal_override_range",this._lang),null;t[e+1]=s}return t}_send(t){return this._error="",U(this,{type:"maintenance_supporter/task/seasonal_overrides",entry_id:this._entryId,task_id:this._taskId,overrides:t},{busy:e=>{this._loading=e},fallbackKey:"save_error",onError:e=>{this._error=e}})}render(){if(!this._open)return l``;let t=this._lang;return l`
-      <ha-dialog open .headerTitle=${Xe(r("seasonal_overrides_title",t))} @closed=${this._close}>
-        ${Qe(r("seasonal_overrides_title",t))}
+  `,_([S({attribute:!1})],ze.prototype,"hass",2),_([S({attribute:!1})],ze.prototype,"objects",2),_([v()],ze.prototype,"_summary",2),_([v()],ze.prototype,"_loaded",2),_([v()],ze.prototype,"_busy",2),_([v()],ze.prototype,"_error",2),_([v()],ze.prototype,"_query",2),_([v()],ze.prototype,"_results",2),_([v()],ze.prototype,"_expanded",2);customElements.get("maintenance-storage-section-card")||customElements.define("maintenance-storage-section-card",ze);var gd=["month_jan","month_feb","month_mar","month_apr","month_may","month_jun","month_jul","month_aug","month_sep","month_oct","month_nov","month_dec"],Ye=class extends B{constructor(){super(...arguments);this._open=!1;this._loading=!1;this._error="";this._entryId="";this._taskId="";this._values=new Array(12).fill("");this._save=async()=>{let e=this._buildOverrides();e!==null&&await this._send(e)!==void 0&&(this._open=!1,this.dispatchEvent(new CustomEvent("overrides-saved")))};this._clearAll=async()=>{await this._send({})!==void 0&&(this._values=new Array(12).fill(""),this._open=!1,this.dispatchEvent(new CustomEvent("overrides-saved")))}}get _lang(){return K(this.hass)}open(e,t,r){if(this._entryId=e,this._taskId=t,this._values=new Array(12).fill(""),r)for(let[s,o]of Object.entries(r)){let c=parseInt(s,10);c>=1&&c<=12&&typeof o=="number"&&(this._values[c-1]=o.toString())}this._error="",this._open=!0}_close(){this._open=!1}_buildOverrides(){let e={};for(let t=0;t<12;t++){let r=this._values[t].trim();if(!r)continue;let s=parseFloat(r);if(Number.isNaN(s))return this._error=`${a("month_"+["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][t],this._lang)}: ${a("seasonal_override_invalid",this._lang)}`,null;if(s<Mi[0]||s>Mi[1])return this._error=a("seasonal_override_range",this._lang),null;e[t+1]=s}return e}_send(e){return this._error="",U(this,{type:"maintenance_supporter/task/seasonal_overrides",entry_id:this._entryId,task_id:this._taskId,overrides:e},{busy:t=>{this._loading=t},fallbackKey:"save_error",onError:t=>{this._error=t}})}render(){if(!this._open)return l``;let e=this._lang;return l`
+      <ha-dialog open .headerTitle=${ii(a("seasonal_overrides_title",e))} .accessibleLabel=${ri(a("seasonal_overrides_title",e))} @closed=${this._close}>
+        ${ni(a("seasonal_overrides_title",e))}
         <div class="content">
-          <p class="hint">${r("seasonal_overrides_hint",t)}</p>
-          ${this._error?pt("error",this._error):u}
+          <p class="hint">${a("seasonal_overrides_hint",e)}</p>
+          ${this._error?he("error",this._error):u}
           <div class="months">
-            ${gc.map((e,i)=>l`
+            ${gd.map((t,r)=>l`
               <label class="month">
-                <span class="mn">${r(e,t)}</span>
-                <input type="number" step="0.1" min=${Ri[0]} max=${Ri[1]}
+                <span class="mn">${a(t,e)}</span>
+                <input type="number" step="0.1" min=${Mi[0]} max=${Mi[1]}
                   placeholder="1.0"
-                  .value=${Ct(this._values[i])}
-                  @input=${s=>{let a=[...this._values];a[i]=s.target.value,this._values=a}} />
+                  .value=${Re(this._values[r])}
+                  @input=${s=>{let o=[...this._values];o[r]=s.target.value,this._values=o}} />
               </label>
             `)}
           </div>
         </div>
         <div class="dialog-actions">
           <ha-button appearance="plain" @click=${this._clearAll} .disabled=${this._loading}>
-            ${r("clear_all",t)}
+            ${a("clear_all",e)}
           </ha-button>
           <div class="spacer"></div>
           <ha-button appearance="plain" @click=${this._close}>
-            ${r("cancel",t)}
+            ${a("cancel",e)}
           </ha-button>
           <ha-button @click=${this._save} .disabled=${this._loading}>
-            ${this._loading?r("saving",t):r("save",t)}
+            ${this._loading?a("saving",e):a("save",e)}
           </ha-button>
         </div>
       </ha-dialog>
-    `}};Gt.styles=F`
-    .dialog-title { font-size: 18px; font-weight: 500; padding-bottom: 12px; }
+    `}};Ye.styles=N`
     .content {
-      min-width: 320px;
+      /* Never wider than a 320 px phone leaves beside the dialog's own
+         24 px on each side: the fixed floor cut the fields off there. */
+      min-width: min(320px, calc(100vw - 48px));
       max-width: 480px;
     }
     .hint {
@@ -6267,34 +6097,34 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       padding-top: 16px;
     }
     .spacer { flex: 1; }
-  `,_([T({attribute:!1})],Gt.prototype,"hass",2),_([v()],Gt.prototype,"_open",2),_([v()],Gt.prototype,"_loading",2),_([v()],Gt.prototype,"_error",2),_([v()],Gt.prototype,"_entryId",2),_([v()],Gt.prototype,"_taskId",2),_([v()],Gt.prototype,"_values",2);customElements.get("maintenance-seasonal-overrides-dialog")||customElements.define("maintenance-seasonal-overrides-dialog",Gt);var Ht=class extends B{constructor(){super(...arguments);this.objects=[];this._open=!1;this._loading=!1;this._error="";this._groupId=null;this._name="";this._description="";this._selected=new Set;this._toggleTask=(t,e)=>{let i=`${t}:${e}`,s=new Set(this._selected);s.has(i)?s.delete(i):s.add(i),this._selected=s};this._save=async()=>{let t=this._name.trim();if(!t){this._error=r("group_name_required",this._lang);return}this._error="";let e=this._buildTaskRefs();await U(this,this._groupId?{type:"maintenance_supporter/group/update",group_id:this._groupId,name:t,description:this._description,task_refs:e}:{type:"maintenance_supporter/group/create",name:t,description:this._description,task_refs:e},{busy:s=>{this._loading=s},fallbackKey:"save_error",onError:s=>{this._error=s}})!==void 0&&(this._open=!1,this.dispatchEvent(new CustomEvent("group-saved")))}}get _lang(){return G(this.hass)}openCreate(){this._reset(),this._open=!0}openEdit(t,e){this._reset(),this._groupId=t,this._name=e.name,this._description=e.description||"",this._selected=new Set(e.task_refs.map(i=>`${i.entry_id}:${i.task_id}`)),this._open=!0}_reset(){this._groupId=null,this._name="",this._description="",this._selected=new Set,this._error=""}_close(){this._open=!1}_buildTaskRefs(){return[...this._selected].map(t=>{let[e,i]=t.split(":",2);return{entry_id:e,task_id:i}})}render(){if(!this._open)return l``;let t=this._lang,e=this._groupId?r("edit_group",t):r("new_group",t);return l`
-      <ha-dialog open .headerTitle=${Xe(e)} @closed=${this._close}>
-        ${Qe(e)}
+  `,_([S({attribute:!1})],Ye.prototype,"hass",2),_([v()],Ye.prototype,"_open",2),_([v()],Ye.prototype,"_loading",2),_([v()],Ye.prototype,"_error",2),_([v()],Ye.prototype,"_entryId",2),_([v()],Ye.prototype,"_taskId",2),_([v()],Ye.prototype,"_values",2);customElements.get("maintenance-seasonal-overrides-dialog")||customElements.define("maintenance-seasonal-overrides-dialog",Ye);var Le=class extends B{constructor(){super(...arguments);this.objects=[];this._open=!1;this._loading=!1;this._error="";this._groupId=null;this._name="";this._description="";this._selected=new Set;this._toggleTask=(e,t)=>{let r=`${e}:${t}`,s=new Set(this._selected);s.has(r)?s.delete(r):s.add(r),this._selected=s};this._save=async()=>{let e=this._name.trim();if(!e){this._error=a("group_name_required",this._lang);return}this._error="";let t=this._buildTaskRefs();await U(this,this._groupId?{type:"maintenance_supporter/group/update",group_id:this._groupId,name:e,description:this._description,task_refs:t}:{type:"maintenance_supporter/group/create",name:e,description:this._description,task_refs:t},{busy:s=>{this._loading=s},fallbackKey:"save_error",onError:s=>{this._error=s}})!==void 0&&(this._open=!1,this.dispatchEvent(new CustomEvent("group-saved")))}}get _lang(){return K(this.hass)}openCreate(){this._reset(),this._open=!0}openEdit(e,t){this._reset(),this._groupId=e,this._name=t.name,this._description=t.description||"",this._selected=new Set(t.task_refs.map(r=>`${r.entry_id}:${r.task_id}`)),this._open=!0}_reset(){this._groupId=null,this._name="",this._description="",this._selected=new Set,this._error=""}_close(){this._open=!1}_buildTaskRefs(){return[...this._selected].map(e=>{let[t,r]=e.split(":",2);return{entry_id:t,task_id:r}})}render(){if(!this._open)return l``;let e=this._lang,t=this._groupId?a("edit_group",e):a("new_group",e);return l`
+      <ha-dialog open .headerTitle=${ii(t)} .accessibleLabel=${ri(t)} @closed=${this._close}>
+        ${ni(t)}
         <div class="content">
-          ${this._error?pt("error",this._error):u}
+          ${this._error?he("error",this._error):u}
           <ms-textfield
-            label="${r("name",t)}"
+            label="${a("name",e)}"
             required
             .value=${this._name}
-            @input=${i=>this._name=i.target.value}
+            @input=${r=>this._name=r.target.value}
           ></ms-textfield>
           <ms-textfield
-            label="${r("description_optional",t)}"
+            label="${a("description_optional",e)}"
             .value=${this._description}
-            @input=${i=>this._description=i.target.value}
+            @input=${r=>this._description=r.target.value}
           ></ms-textfield>
 
-          <div class="section-title">${r("group_select_tasks",t)}</div>
-          ${this.objects.length===0?l`<div class="hint">${r("no_objects",t)}</div>`:l`
+          <div class="section-title">${a("group_select_tasks",e)}</div>
+          ${this.objects.length===0?l`<div class="hint">${a("no_objects",e)}</div>`:l`
               <div class="objects">
-                ${[...this.objects].sort((i,s)=>i.object.name.localeCompare(s.object.name)).map(i=>l`
+                ${[...this.objects].sort((r,s)=>r.object.name.localeCompare(s.object.name)).map(r=>l`
                   <div class="object-block">
-                    <div class="object-name">${i.object.name}</div>
-                    ${i.tasks.length===0?l`<div class="hint small">${r("no_tasks_short",t)}</div>`:[...i.tasks].sort((s,a)=>s.name.localeCompare(a.name)).map(s=>{let a=`${i.entry_id}:${s.id}`,c=this._selected.has(a);return l`
+                    <div class="object-name">${r.object.name}</div>
+                    ${r.tasks.length===0?l`<div class="hint small">${a("no_tasks_short",e)}</div>`:[...r.tasks].sort((s,o)=>s.name.localeCompare(o.name)).map(s=>{let o=`${r.entry_id}:${s.id}`,c=this._selected.has(o);return l`
                           <label class="task-row">
                             <input type="checkbox"
                               .checked=${c}
-                              @change=${()=>this._toggleTask(i.entry_id,s.id)} />
+                              @change=${()=>this._toggleTask(r.entry_id,s.id)} />
                             <span>${s.name}</span>
                           </label>
                         `})}
@@ -6303,20 +6133,19 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
               </div>
             `}
           <div class="selected-count">
-            ${r("selected",t)}: ${this._selected.size}
+            ${a("selected",e)}: ${this._selected.size}
           </div>
         </div>
         <div class="dialog-actions">
           <ha-button appearance="plain" @click=${this._close}>
-            ${r("cancel",t)}
+            ${a("cancel",e)}
           </ha-button>
           <ha-button @click=${this._save} .disabled=${this._loading||!this._name.trim()}>
-            ${this._loading?r("saving",t):r("save",t)}
+            ${this._loading?a("saving",e):a("save",e)}
           </ha-button>
         </div>
       </ha-dialog>
-    `}};Ht.styles=F`
-    .dialog-title { font-size: 18px; font-weight: 500; padding-bottom: 12px; }
+    `}};Le.styles=N`
     .content {
       display: flex;
       flex-direction: column;
@@ -6353,7 +6182,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .objects { display: flex; flex-direction: column; gap: 8px; }
     .object-block {
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       padding: 8px;
     }
     .object-name {
@@ -6380,36 +6209,36 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       gap: 8px;
       padding-top: 16px;
     }
-  `,_([T({attribute:!1})],Ht.prototype,"hass",2),_([T({attribute:!1})],Ht.prototype,"objects",2),_([v()],Ht.prototype,"_open",2),_([v()],Ht.prototype,"_loading",2),_([v()],Ht.prototype,"_error",2),_([v()],Ht.prototype,"_groupId",2),_([v()],Ht.prototype,"_name",2),_([v()],Ht.prototype,"_description",2),_([v()],Ht.prototype,"_selected",2);customElements.get("maintenance-group-dialog")||customElements.define("maintenance-group-dialog",Ht);var ee=class extends B{constructor(){super(...arguments);this._open=!1;this._busy=!1;this._error="";this._name="";this._views=[];this._filters=null;this._localeReady=!1;this._save=async()=>{let t=this._name.trim();if(!t||this._busy||!this._filters)return;let e=await this._runWs({type:"maintenance_supporter/views/save",name:t,filters:this._filters});e!==void 0&&(this._name="",this._emitChanged(e?.views||[]))};this._delete=async t=>{if(this._busy)return;let e=await this._runWs({type:"maintenance_supporter/views/delete",view_id:t});e!==void 0&&this._emitChanged(e?.views||[])}}get _lang(){return G(this.hass)}updated(t){t.has("hass")&&this.hass&&!this._localeReady&&(this._localeReady=!0,kt(this._lang).then(()=>this.requestUpdate())),t.has("_open")&&this._open&&Ca(this.shadowRoot)}async open(t,e){this._open=!0,this._error="",this._name="",this._filters=t,this._views=e}_close(){this._open=!1}_emitChanged(t){this._views=t,this.dispatchEvent(new CustomEvent("saved-views-changed",{bubbles:!0,composed:!0,detail:{views:t}}))}_runWs(t){return this._error="",U(this,t,{busy:e=>{this._busy=e},onError:e=>{this._error=e}})}render(){if(!this._open)return l``;let t=this._lang;return Ra(()=>this._close(),l`
-        ${Ea()?u:l`<div class="title">${r("views_dialog_title",t)}</div>`}
-        <div class="hint">${r("views_dialog_hint",t)}</div>
-        ${this._error?pt("error",this._error):u}
+  `,_([S({attribute:!1})],Le.prototype,"hass",2),_([S({attribute:!1})],Le.prototype,"objects",2),_([v()],Le.prototype,"_open",2),_([v()],Le.prototype,"_loading",2),_([v()],Le.prototype,"_error",2),_([v()],Le.prototype,"_groupId",2),_([v()],Le.prototype,"_name",2),_([v()],Le.prototype,"_description",2),_([v()],Le.prototype,"_selected",2);customElements.get("maintenance-group-dialog")||customElements.define("maintenance-group-dialog",Le);var rt=class extends B{constructor(){super(...arguments);this._open=!1;this._busy=!1;this._error="";this._name="";this._views=[];this._filters=null;this._localeReady=!1;this._save=async()=>{let e=this._name.trim();if(!e||this._busy||!this._filters)return;let t=await this._runWs({type:"maintenance_supporter/views/save",name:e,filters:this._filters});t!==void 0&&(this._name="",this._emitChanged(t?.views||[]))};this._delete=async e=>{if(this._busy)return;let t=await this._runWs({type:"maintenance_supporter/views/delete",view_id:e});t!==void 0&&this._emitChanged(t?.views||[])}}get _lang(){return K(this.hass)}updated(e){e.has("hass")&&this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate())),e.has("_open")&&this._open&&eo(this.shadowRoot)}async open(e,t){this._open=!0,this._error="",this._name="",this._filters=e,this._views=t}_close(){this._open=!1}_emitChanged(e){this._views=e,this.dispatchEvent(new CustomEvent("saved-views-changed",{bubbles:!0,composed:!0,detail:{views:e}}))}_runWs(e){return this._error="",U(this,e,{busy:t=>{this._busy=t},onError:t=>{this._error=t}})}render(){if(!this._open)return l``;let e=this._lang;return Ja(()=>this._close(),l`
+        ${Za()?u:l`<div class="title">${a("views_dialog_title",e)}</div>`}
+        <div class="hint">${a("views_dialog_hint",e)}</div>
+        ${this._error?he("error",this._error):u}
 
         <div class="save-row">
           <input
             class="name-input"
             type="text"
             .value=${this._name}
-            placeholder=${r("views_name_placeholder",t)}
-            aria-label=${r("views_name_placeholder",t)}
+            placeholder=${a("views_name_placeholder",e)}
+            aria-label=${a("views_name_placeholder",e)}
             maxlength="60"
-            @input=${e=>this._name=e.target.value}
-            @keydown=${e=>{e.key==="Enter"&&this._save()}}
+            @input=${t=>this._name=t.target.value}
+            @keydown=${t=>{t.key==="Enter"&&this._save()}}
           />
           <ha-button @click=${this._save} .disabled=${!this._name.trim()||this._busy}>
-            ${r("views_save_current",t)}
+            ${a("views_save_current",e)}
           </ha-button>
         </div>
 
-        ${this._views.length===0?l`<div class="empty">${r("views_none_yet",t)}</div>`:l`
+        ${this._views.length===0?l`<div class="empty">${a("views_none_yet",e)}</div>`:l`
               <div class="list dialog-scroll">
-                ${this._views.map(e=>l`
+                ${this._views.map(t=>l`
                     <div class="row">
-                      <span class="row-name">${e.name}</span>
+                      <span class="row-name">${t.name}</span>
                       <ha-icon-button
                         .path=${"M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"}
-                        .label=${r("delete",t)}
-                        @click=${()=>this._delete(e.id)}
+                        .label=${a("delete",e)}
+                        @click=${()=>this._delete(t.id)}
                       ></ha-icon-button>
                     </div>
                   `)}
@@ -6417,9 +6246,9 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
             `}
 
         <div class="actions">
-          <ha-button appearance="plain" @click=${this._close}>${r("close",t)}</ha-button>
+          <ha-button appearance="plain" @click=${this._close}>${a("close",e)}</ha-button>
         </div>
-    `,{title:r("views_dialog_title",t)})}};ee.styles=[ja,F`
+    `,{title:a("views_dialog_title",e)})}};rt.styles=[Qa,N`
     :host {
       --ms-modal-max-height: 90dvh;
       --ms-modal-gap: 12px;
@@ -6439,14 +6268,18 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     }
     .save-row {
       display: flex;
+      /* On a 320 px phone Save goes under the field: beside it the field
+         pushed the button past the edge, or shrank to three letters. */
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
     .name-input {
-      flex: 1;
+      flex: 1 1 120px;
+      min-width: 0;
       padding: 8px 10px;
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       background: var(--card-background-color, #fff);
       color: var(--primary-text-color);
       font-size: 14px;
@@ -6466,7 +6299,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       gap: 10px;
       padding: 6px 8px;
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
     }
     .row-name {
       font-size: 14px;
@@ -6482,49 +6315,49 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       gap: 8px;
       padding-top: 8px;
     }
-  `],_([T({attribute:!1})],ee.prototype,"hass",2),_([v()],ee.prototype,"_open",2),_([v()],ee.prototype,"_busy",2),_([v()],ee.prototype,"_error",2),_([v()],ee.prototype,"_name",2),_([v()],ee.prototype,"_views",2);customElements.get("maintenance-saved-views-dialog")||customElements.define("maintenance-saved-views-dialog",ee);var _c=12e4;function Mi(n,o,t,e=!1){let i=o.filter(m=>m.type==="triggered").map(m=>({at:st(m.timestamp),entity:typeof m.trigger_change?.entity=="string"?m.trigger_change.entity:""})).filter(m=>Number.isFinite(m.at)).sort((m,f)=>m.at-f.at),s=n.map(m=>({e:m,at:Date.parse(m.at)})).filter(m=>Number.isFinite(m.at)).sort((m,f)=>m.at-f.at),a=(m,f)=>f.find(y=>y.entity&&Math.abs(y.at-m)<=_c)?.entity??"",c=s.filter(({e:m})=>m.kind==="trigger_cleared"&&typeof m.entity=="string").map(({e:m,at:f})=>({at:f,entity:m.entity})),d=[],h=null;for(let{e:m,at:f}of s)m.kind==="status"&&(m.to==="triggered"&&!h?(h={entityId:a(f,i),start:f,end:null,own:!0},d.push(h)):m.from==="triggered"&&h&&(h.end=f,h.entityId||(h.entityId=a(f,c)),h=null));let p=s.length?s[0].at:1/0,g=o.filter(m=>m.type==="completed"||m.type==="skipped"||m.type==="reset").map(m=>st(m.timestamp)).filter(m=>Number.isFinite(m)).sort((m,f)=>m-f);for(let m of i){if(m.at>=p)break;let f=g.find(y=>y>m.at)??null;d.push(f===null||f>p?{entityId:m.entity,start:m.at,end:m.at,own:!0,endUnknown:!0}:{entityId:m.entity,start:m.at,end:f,own:!0})}return d.filter(m=>m.start<t).map(m=>m.end===null&&!e||m.end!==null&&m.end>t?{...m,end:t}:m).sort((m,f)=>m.start-f.start)}var fc=new Set(["unavailable","unknown"]);function Or(n){return n.trim().toLowerCase()}function Co(n){return Math.max(0,Number(n.trigger_for_minutes)||0)*6e4}function Te(n){return typeof n=="number"&&Number.isFinite(n)?n:null}function Oo(n){if((n.trigger_target_changes??1)!==1)return null;let o=typeof n.trigger_to_state=="string"&&n.trigger_to_state.trim()?Or(n.trigger_to_state):null,t=typeof n.trigger_from_state=="string"&&n.trigger_from_state.trim()?Or(n.trigger_from_state):null;return!o&&!t?null:{kind:"state",to:o,from:t,holdMs:Co(n)}}function Ao(n){let o={kind:"number",above:Te(n.trigger_above),below:Te(n.trigger_below),equals:Te(n.trigger_equals),notEquals:Te(n.trigger_not_equals),holdMs:Co(n)};return o.above===null&&o.below===null&&o.equals===null&&o.notEquals===null?null:o}function Ar(n){return!!n&&(n.type||"threshold")==="threshold"&&Te(n.trigger_above)===null&&Te(n.trigger_below)===null&&(Te(n.trigger_equals)!==null||Te(n.trigger_not_equals)!==null)}function Di(n){return!n||n.attribute?null:n.type==="state_change"?Oo(n):Ar(n)?Ao(n):null}function Po(n){if(n.attribute)return null;let o=n.type||"threshold";return o==="state_change"?Oo(n):o==="threshold"?Ao(n):null}function Mo(n){let o=n.type||"threshold";return o==="counter"||o==="runtime"?!0:o==="state_change"&&(n.trigger_target_changes??1)>1}var Ls=1e-9;function bc(n,o){let t=Or(n);if(fc.has(t))return null;if(o.kind==="state")return o.to?t===o.to:t!==o.from;let e=Number(t);return t===""||!Number.isFinite(e)?null:o.above!==null&&e>o.above||o.below!==null&&e<o.below||o.equals!==null&&Math.abs(e-o.equals)<=Math.max(Ls,Ls*Math.abs(o.equals))?!0:o.notEquals!==null&&Math.abs(e-o.notEquals)>Math.max(Ls,Ls*Math.abs(o.notEquals))}function Pr(n,o,t,e){if(!n.length)return[];let i=new Set([t,e]);for(let d of n)for(let h of d)i.add(Math.max(t,h.start)),i.add(Math.min(e,h.end));let s=[...i].filter(d=>d>=t&&d<=e).sort((d,h)=>d-h),a=(d,h)=>{let p=d.findIndex(g=>g.start<=h&&h<g.end);if(p<0)return"nodata";if(d[p].kind!=="gone")return d[p].kind;for(let g=p-1;g>=0;g--)if(d[g].kind==="alarm"||d[g].kind==="ok")return d[g].kind;return"gone"},c=[];for(let d=0;d+1<s.length;d++){let[h,p]=[s[d],s[d+1]],g=n.map(k=>a(k,h)),m=g.filter(k=>k==="alarm").length,f=g.filter(k=>k==="alarm"||k==="ok").length,y;(o==="any"?m>0:m===g.length)?y="alarm":f>0?y="ok":y=g.every(k=>k==="nodata")?"nodata":"gone",c.push({start:h,end:p,kind:y})}return Do(c)}function Ii(n){let o=n.lu??n.lc;return typeof o=="number"?o*1e3:Date.parse(n.last_updated??n.last_changed??"")}function Fs(n,o,t,e){let i=(n??[]).map(p=>({at:Ii(p),state:p.s??p.state})).filter(p=>Number.isFinite(p.at)&&typeof p.state=="string").sort((p,g)=>p.at-g.at),s=[],a=null,c=0,d=!1;i.forEach((p,g)=>{let m=bc(p.state,o),f=m===null?"gone":m?"alarm":"ok";f!==a&&(a=f,c=p.at,d=g===0&&p.at<=t);let y=Math.max(t,p.at),k=Math.min(e,g+1<i.length?i[g+1].at:e);if(k<=y)return;let x=s[s.length-1];x&&x.kind===f&&x.end===y?x.end=k:s.push({start:y,end:k,kind:f,since:c,open:d})});let h=s.map(({since:p,open:g,...m})=>m.kind==="alarm"&&!g&&m.end-p<o.holdMs&&m.end<e?{...m,kind:"ok"}:m);return Do(h)}function Do(n){let o=[];for(let t of n){let e=o[o.length-1];e&&e.kind===t.kind&&e.end===t.start?e.end=t.end:o.push({...t})}return o}function hi(n,o){let t=[],e=null;for(let i of o)i.kind==="alarm"&&!e?(e={entityId:n,start:i.start,end:null},t.push(e)):i.kind==="ok"&&e&&(e.end=i.start,e=null);return t}function Fe(n){let o=null;for(let t of n)(!o||t.start>o.start)&&(o=t);return o}function zi(n,o){if(n.end===null)return null;for(let t of o??[]){if(t.type!=="completed")continue;let e=st(t.timestamp);if(e>=n.end-12e4&&e<=n.end+3e5)return t}return null}function Ns(n,o){let t=[...n??[]],e=typeof o?.last_changed=="string"?Date.parse(o.last_changed):NaN;if(typeof o?.state!="string"||!Number.isFinite(e))return t;let i=-1/0;for(let s of t){let a=Ii(s);Number.isFinite(a)&&a>i&&(i=a)}return e>i&&t.push({s:o.state,lu:e/1e3}),t}function Hi(n){let o=NaN;for(let t of n??[]){let e=Ii(t);Number.isFinite(e)&&!(e>=o)&&(o=e)}return o}var vc=24;function Io(n,o,t,e){let i=t-o;if(!n.length||!(i>0)||!(e>0))return null;let s=f=>f/i*e;if(n.every(f=>s((f.end??t)-f.start)>=vc))return null;let a=Fe(n),c=n.filter(f=>f.start>=a.start-12*36e5),d=Math.min(...c.map(f=>f.start)),h=Math.max(...c.map(f=>f.end??t)),p=Math.max(h-d,20*6e4)*.2,g=Math.max(o,d-p),m=Math.min(t,h+p);return m-g>=i*.5?null:{start:g,end:m}}function ie(n,o,t){return t>o?Math.min(100,Math.max(0,(n-o)/(t-o)*100)):0}var Mr=864e5,Ho=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],yc=Ho.map(n=>n.days),xc=480;function At(n,o){return Object.entries(o).reduce((t,[e,i])=>t.split(`{${e}}`).join(i),n)}function wc(n,o,t){let e=Qi();return oe(n,e)===oe(o,e)?vi(new Date(o),t):lt(se(o),t)}function se(n){return new Date(n).toISOString()}function zo(n){return typeof n=="string"?n.trim():""}function Dr(n,o,t){let e=Math.min(n[0]?.start??t,t);return e>o?[{start:o,end:e,kind:"nodata"},...n]:n}var kc={kind:"state",to:"triggered",from:null,holdMs:0};function $c(n){return n.includes(".")}var dt=class extends B{constructor(){super(...arguments);this.entityIds=[];this.rule=null;this.logic="any";this.conditions=[];this.compoundLogic="AND";this.resultEntity="";this.history=[];this.rangeDays=30;this.lang="en";this.entryId="";this.taskId="";this.revision="";this._rows=null;this._own=null;this._width=0;this._loadedFor="";this._now=0;this._ro=null}connectedCallback(){super.connectedCallback(),this._ro=new ResizeObserver(t=>{let e=Math.floor(t[0]?.contentRect?.width||0);e&&Math.abs(e-this._width)>2&&(this._width=e)}),this._ro.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._ro?.disconnect(),this._ro=null}_ids(){return this.conditions.length?[...new Set(this.conditions.flatMap(t=>t.entityIds))]:this.entityIds}_fetchIds(){let t=this._ids();return(this.conditions.length>0||t.length>1)&&this.resultEntity&&!t.includes(this.resultEntity)?[...t,this.resultEntity]:t}updated(){let t=this._fetchIds(),e=`${t.join(",")}|${this.rangeDays}|${this.revision}|${this.entryId}|${this.taskId}`;this.hass&&t.length&&e!==this._loadedFor&&(this._loadedFor=e,this._load(e,t))}async _load(t,e){let i=Date.now(),s=this.hass.connection,a=s.sendMessagePromise({type:"history/history_during_period",start_time:se(i-this.rangeDays*Mr),end_time:se(i),entity_ids:e,minimal_response:!0,no_attributes:!0,significant_changes_only:!1}).then(p=>p??{},()=>({})),c=this.entryId&&this.taskId?s.sendMessagePromise({type:"maintenance_supporter/task/trace",entry_id:this.entryId,task_id:this.taskId}).then(p=>({events:p?.events??[],history:p?.history??[],createdAt:p?.created_at?st(p.created_at):NaN}),()=>null):Promise.resolve(null),[d,h]=await Promise.all([a,c]);t===this._loadedFor&&(this._now=i,this._own=h,this._rows=d)}_ownStart(){let t=this._own;if(!t)return NaN;if(Number.isFinite(t.createdAt))return t.createdAt;let e=[...t.events.map(i=>Date.parse(i.at)),...t.history.map(i=>st(i.timestamp))].filter(i=>Number.isFinite(i));return e.length?Math.min(...e):NaN}_history(){return this._own?.history.length?this._own.history:this.history}_emitRange(t){t!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:t},bubbles:!0,composed:!0}))}_renderChips(t,e,i){return l`<div class="range-chips" role="group">
-      ${Ho.map(s=>{let a=s.days!==this.rangeDays&&ai(s.days,yc,t,e);return l`<button class="range-chip ${this.rangeDays===s.days?"active":""}" ?disabled=${a}
-          title=${a?At(r("timeline_range_no_more",i),{date:q(se(t),i)}):""}
-          @click=${()=>this._emitRange(s.days)}>${r(s.key,i)}</button>`})}
-    </div>`}_lanes(t,e,i,s,a){let c=this.conditions.length>0,d=[];if(c)this.conditions.forEach((b,j)=>{let w=`c${j}`;if(!b.rule){let O=r(b.counts?"timeline_condition_counts":"timeline_condition_not_drawn",a);d.push({id:w,name:b.label,kind:"condition",segs:[],eps:[],note:O});return}let A=b.rule,D=b.entityIds.map(O=>({eid:O,segs:Dr(Fs(t[O],A,e,i),e,i)})),E=D.length===1?D[0].segs:Pr(D.map(O=>O.segs),b.logic,e,i);if(d.push({id:w,name:b.label,kind:"condition",segs:E,eps:hi(w,E)}),D.length>1)for(let O of D)d.push({id:`${w}:${O.eid}`,name:Dt(this.hass,O.eid),kind:"sub",segs:O.segs,eps:hi(O.eid,O.segs)})});else if(this.rule){let b=this.rule,j=this.entityIds.length>1;for(let w of this.entityIds){let A=Fs(t[w],b,e,i),D=j?Dr(A,e,i):A;d.push({id:w,name:Dt(this.hass,w),kind:"entity",segs:D,eps:hi(w,D)})}}let h=this._own;if(!c&&this.entityIds.length===1){if(h){for(let b of Mi(h.events,h.history,s))(b.end??b.start)>=e&&d[0].eps.push({...b,entityId:d[0].id});d[0].eps.sort((b,j)=>b.start-j.start)}return{result:null,lanes:d}}let g=c?this.compoundLogic==="AND":this.logic==="all",m=r(g?"timeline_result_all":"timeline_result_any",a),f=this.resultEntity?t[this.resultEntity]:void 0,y=Hi(f),k=h?Mi(h.events,h.history,i,!0).filter(b=>(b.end??i)>=e):[],x=!!h&&(h.events.some(b=>b.kind==="status")||k.length>0),$;if(Number.isFinite(y)){let b=Fs(f,kc,e,i),j=hi("result",b);if(h)for(let w of Mi(h.events,h.history,y))(w.end??w.start)>=e&&j.push({...w,entityId:"result"});j.sort((w,A)=>w.start-A.start),$={id:"result",name:m,kind:"result",segs:h?b:Dr(b,e,i),eps:j}}else if(x)$={id:"result",name:m,kind:"result",segs:[],eps:k.map(b=>({...b,entityId:"result"}))};else{let b=d.filter(A=>A.kind==="condition"||A.kind==="entity"),w=b.every(A=>!A.note)?Pr(b.map(A=>A.segs),g?"all":"any",e,i):[{start:e,end:i,kind:"nodata"}];$={id:"result",name:m,kind:"result",segs:w,eps:hi("result",w)}}if(!c&&h){for(let b of Mi(h.events,h.history,s)){let j=d.find(w=>w.id===b.entityId);j&&(b.end??b.start)>=e&&j.eps.push(b)}for(let b of d)b.eps.sort((j,w)=>j.start-w.start)}return{result:$,lanes:d}}render(){let t=this.lang,e=this._ids();if(!e.length||!this.rule&&!this.conditions.length)return u;let i=this._rows;if(i===null)return l`${this._renderChips(NaN,Date.now(),t)}<div class="tl-note">${r("loading_chart",t)}</div>`;let s=Object.fromEntries(this._fetchIds().map(z=>[z,Ns(i[z],this.hass?.states?.[z])])),a=Math.max(Date.now(),this._now),c=e.map(z=>Hi(s[z])).filter(z=>Number.isFinite(z)),d=c.length?Math.min(...c):a,h=this._ownStart(),p=Number.isFinite(h)?Math.min(h,d):c.length?d:NaN,g=this._renderChips(p,a,t);if(!Number.isFinite(p))return l`${g}<div class="tl-note">${r("timeline_no_data",t)}</div>`;let m=Math.max(a-this.rangeDays*Mr,p),{result:f,lanes:y}=this._lanes(s,m,a,d,t),k=this.conditions.length>0,x=z=>Fe(z.eps)?.start??-1/0,$=k||y.length===1?y:y.filter(z=>z.eps.length).sort((z,bt)=>x(bt)-x(z)),b=y.length-$.length,j=this._width>0&&this._width<xc,w=this._width||600,A=j?w:w-Math.max(90,w*.32)-12,D=f?.eps.length?f.eps:$.flatMap(z=>z.eps),E=Io(D,m,a,A),O=z=>!!E&&z.eps.some(bt=>bt.start<E.end&&(bt.end??a)>E.start),S=E?k?$.filter(z=>!z.note):$.filter(O):[],H=f?f.eps:[],N=[f,...$].filter(z=>!!z),W=(z,bt,Bi,Rl,Cl,Ol=!1)=>z.some(Jr=>Jr.segs.some(Ee=>Ee.kind===Rl&&Ee.start<Bi&&Ee.end>bt&&ie(Math.min(Ee.end,Bi),bt,Bi)-ie(Math.max(Ee.start,bt),bt,Bi)>=Cl&&!(Ol&&Jr.eps.some(tn=>tn.start<=Ee.start&&(tn.end??a)>=Ee.end)))),Q=W(N,m,a,"gone",.6,!0)||!!E&&W(S,E.start,E.end,"gone",0),it=W(N,m,a,"nodata",.6),Z=(f?[f]:E?S:$).some(z=>z.eps.some(bt=>zi(bt,this._history()))),Nt=!!this._own&&d>m+6e4&&Number.isFinite(h)&&h<d?ie(d,m,a):null,ot=E===null,I=this._renderSummary(this._summaryEpisode(f,$),!k&&this.entityIds.length>1,m,t);return!k&&y.length>1&&!$.length&&!f?.eps.length?l`${g}${I}`:l`
-      ${g}
-      ${I}
-      <div class="tl-lanes ${j?"narrow":""}">
-        ${f?this._renderLane(f,m,a,{zoomed:!1,readable:ot,boundary:Nt,bands:[],L:t,labels:k}):u}
-        ${$.map(z=>this._renderLane(z,m,a,{zoomed:!1,readable:ot,boundary:Nt,bands:ot?H:[],L:t,labels:!f||!k}))}
+  `],_([S({attribute:!1})],rt.prototype,"hass",2),_([v()],rt.prototype,"_open",2),_([v()],rt.prototype,"_busy",2),_([v()],rt.prototype,"_error",2),_([v()],rt.prototype,"_name",2),_([v()],rt.prototype,"_views",2);customElements.get("maintenance-saved-views-dialog")||customElements.define("maintenance-saved-views-dialog",rt);var _d=12e4;function zi(i,n,e,t=!1){let r=n.filter(g=>g.type==="triggered").map(g=>({at:se(g.timestamp),entity:typeof g.trigger_change?.entity=="string"?g.trigger_change.entity:""})).filter(g=>Number.isFinite(g.at)).sort((g,f)=>g.at-f.at),s=i.map(g=>({e:g,at:Date.parse(g.at)})).filter(g=>Number.isFinite(g.at)).sort((g,f)=>g.at-f.at),o=(g,f)=>f.find(y=>y.entity&&Math.abs(y.at-g)<=_d)?.entity??"",c=s.filter(({e:g})=>g.kind==="trigger_cleared"&&typeof g.entity=="string").map(({e:g,at:f})=>({at:f,entity:g.entity})),d=[],p=null;for(let{e:g,at:f}of s)g.kind==="status"&&(g.to==="triggered"&&!p?(p={entityId:o(f,r),start:f,end:null,own:!0},d.push(p)):g.from==="triggered"&&p&&(p.end=f,p.entityId||(p.entityId=o(f,c)),p=null));let h=s.length?s[0].at:1/0,m=n.filter(g=>g.type==="completed"||g.type==="skipped"||g.type==="reset").map(g=>se(g.timestamp)).filter(g=>Number.isFinite(g)).sort((g,f)=>g-f);for(let g of r){if(g.at>=h)break;let f=m.find(y=>y>g.at)??null;d.push(f===null||f>h?{entityId:g.entity,start:g.at,end:g.at,own:!0,endUnknown:!0}:{entityId:g.entity,start:g.at,end:f,own:!0})}return d.filter(g=>g.start<e).map(g=>g.end===null&&!t||g.end!==null&&g.end>e?{...g,end:e}:g).sort((g,f)=>g.start-f.start)}var fd=new Set(["unavailable","unknown"]);function sl(i){return i.trim().toLowerCase()}function al(i){return Math.max(0,Number(i.trigger_for_minutes)||0)*6e4}function Tt(i){return typeof i=="number"&&Number.isFinite(i)?i:null}function rl(i){let n=Tr(i).map(sl);return n.length>1?n:n[0]??null}function nl(i,n){return typeof i=="string"?n===i:i.includes(n)}function ol(i){if((i.trigger_target_changes??1)!==1)return null;let n=rl(i.trigger_to_state),e=rl(i.trigger_from_state);return!n&&!e?null:{kind:"state",to:n,from:e,holdMs:al(i)}}function ll(i){let n={kind:"number",above:Tt(i.trigger_above),below:Tt(i.trigger_below),equals:Tt(i.trigger_equals),notEquals:Tt(i.trigger_not_equals),holdMs:al(i)};return n.above===null&&n.below===null&&n.equals===null&&n.notEquals===null?null:n}function Xn(i){return!!i&&(i.type||"threshold")==="threshold"&&Tt(i.trigger_above)===null&&Tt(i.trigger_below)===null&&(Tt(i.trigger_equals)!==null||Tt(i.trigger_not_equals)!==null)}function Zr(i){return!i||i.attribute?null:i.type==="state_change"?ol(i):Xn(i)?ll(i):null}function cl(i){if(i.attribute)return null;let n=i.type||"threshold";return n==="state_change"?ol(i):n==="threshold"?ll(i):null}function dl(i){let n=i.type||"threshold";return n==="counter"||n==="runtime"?!0:n==="state_change"&&(i.trigger_target_changes??1)>1}var Qr=1e-9;function bd(i,n){let e=sl(i);if(fd.has(e))return null;if(n.kind==="state")return n.to?nl(n.to,e):n.from===null||!nl(n.from,e);let t=Number(e);return e===""||!Number.isFinite(t)?null:n.above!==null&&t>n.above||n.below!==null&&t<n.below||n.equals!==null&&Math.abs(t-n.equals)<=Math.max(Qr,Qr*Math.abs(n.equals))?!0:n.notEquals!==null&&Math.abs(t-n.notEquals)>Math.max(Qr,Qr*Math.abs(n.notEquals))}function Qn(i,n,e,t){if(!i.length)return[];let r=new Set([e,t]);for(let d of i)for(let p of d)r.add(Math.max(e,p.start)),r.add(Math.min(t,p.end));let s=[...r].filter(d=>d>=e&&d<=t).sort((d,p)=>d-p),o=(d,p)=>{let h=d.findIndex(m=>m.start<=p&&p<m.end);if(h<0)return"nodata";if(d[h].kind!=="gone")return d[h].kind;for(let m=h-1;m>=0;m--)if(d[m].kind==="alarm"||d[m].kind==="ok")return d[m].kind;return"gone"},c=[];for(let d=0;d+1<s.length;d++){let[p,h]=[s[d],s[d+1]],m=i.map(w=>o(w,p)),g=m.filter(w=>w==="alarm").length,f=m.filter(w=>w==="alarm"||w==="ok").length,y;(n==="any"?g>0:g===m.length)?y="alarm":f>0?y="ok":y=m.every(w=>w==="nodata")?"nodata":"gone",c.push({start:p,end:h,kind:y})}return pl(c)}function Li(i){let n=i.lu??i.lc;return typeof n=="number"?n*1e3:Date.parse(i.last_updated??i.last_changed??"")}function Jr(i,n,e,t){let r=(i??[]).map(h=>({at:Li(h),state:h.s??h.state})).filter(h=>Number.isFinite(h.at)&&typeof h.state=="string").sort((h,m)=>h.at-m.at),s=[],o=null,c=0,d=!1;r.forEach((h,m)=>{let g=bd(h.state,n),f=g===null?"gone":g?"alarm":"ok";f!==o&&(o=f,c=h.at,d=m===0&&h.at<=e);let y=Math.max(e,h.at),w=Math.min(t,m+1<r.length?r[m+1].at:t);if(w<=y)return;let j=s[s.length-1];j&&j.kind===f&&j.end===y?j.end=w:s.push({start:y,end:w,kind:f,since:c,open:d})});let p=s.map(({since:h,open:m,...g})=>g.kind==="alarm"&&!m&&g.end-h<n.holdMs&&g.end<t?{...g,kind:"ok"}:g);return pl(p)}function pl(i){let n=[];for(let e of i){let t=n[n.length-1];t&&t.kind===e.kind&&t.end===e.start?t.end=e.end:n.push({...e})}return n}function bi(i,n){let e=[],t=null;for(let r of n)r.kind==="alarm"&&!t?(t={entityId:i,start:r.start,end:null},e.push(t)):r.kind==="ok"&&t&&(t.end=r.start,t=null);return e}function Lt(i){let n=null;for(let e of i)(!n||e.start>n.start)&&(n=e);return n}function Fi(i,n){if(i.end===null)return null;for(let e of n??[]){if(e.type!=="completed")continue;let t=se(e.timestamp);if(t>=i.end-12e4&&t<=i.end+3e5)return e}return null}function en(i,n){let e=[...i??[]],t=typeof n?.last_changed=="string"?Date.parse(n.last_changed):NaN;if(typeof n?.state!="string"||!Number.isFinite(t))return e;let r=-1/0;for(let s of e){let o=Li(s);Number.isFinite(o)&&o>r&&(r=o)}return t>r&&e.push({s:n.state,lu:t/1e3}),e}function Ni(i){let n=NaN;for(let e of i??[]){let t=Li(e);Number.isFinite(t)&&!(t>=n)&&(n=t)}return n}var vd=24;function ul(i,n,e,t){let r=e-n;if(!i.length||!(r>0)||!(t>0))return null;let s=f=>f/r*t;if(i.every(f=>s((f.end??e)-f.start)>=vd))return null;let o=Lt(i),c=i.filter(f=>f.start>=o.start-12*36e5),d=Math.min(...c.map(f=>f.start)),p=Math.max(...c.map(f=>f.end??e)),h=Math.max(p-d,20*6e4)*.2,m=Math.max(n,d-h),g=Math.min(e,p+h);return g-m>=r*.5?null:{start:m,end:g}}function nt(i,n,e){return e>n?Math.min(100,Math.max(0,(i-n)/(e-n)*100)):0}var Zn=864e5,ml=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],yd=ml.map(i=>i.days),xd=480;function Me(i,n){return Object.entries(n).reduce((e,[t,r])=>e.split(`{${t}}`).join(r),i)}function wd(i,n,e){let t=tr();return lt(i,t)===lt(n,t)?Ti(new Date(n),e):ce(st(n),e)}function st(i){return new Date(i).toISOString()}function hl(i){return typeof i=="string"?i.trim():""}function Jn(i,n,e){let t=Math.min(i[0]?.start??e,e);return t>n?[{start:n,end:t,kind:"nodata"},...i]:i}var kd={kind:"state",to:"triggered",from:null,holdMs:0};function $d(i){return i.includes(".")}var ue=class extends B{constructor(){super(...arguments);this.entityIds=[];this.rule=null;this.logic="any";this.conditions=[];this.compoundLogic="AND";this.resultEntity="";this.history=[];this.rangeDays=30;this.lang="en";this.entryId="";this.taskId="";this.revision="";this._rows=null;this._own=null;this._width=0;this._loadedFor="";this._now=0;this._ro=null}connectedCallback(){super.connectedCallback(),this._ro=new ResizeObserver(e=>{let t=Math.floor(e[0]?.contentRect?.width||0);t&&Math.abs(t-this._width)>2&&(this._width=t)}),this._ro.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._ro?.disconnect(),this._ro=null}_ids(){return this.conditions.length?[...new Set(this.conditions.flatMap(e=>e.entityIds))]:this.entityIds}_fetchIds(){let e=this._ids();return(this.conditions.length>0||e.length>1)&&this.resultEntity&&!e.includes(this.resultEntity)?[...e,this.resultEntity]:e}updated(){let e=this._fetchIds(),t=`${e.join(",")}|${this.rangeDays}|${this.revision}|${this.entryId}|${this.taskId}`;this.hass&&e.length&&t!==this._loadedFor&&(this._loadedFor=t,this._load(t,e))}async _load(e,t){let r=Date.now(),s=this.hass.connection,o=s.sendMessagePromise({type:"history/history_during_period",start_time:st(r-this.rangeDays*Zn),end_time:st(r),entity_ids:t,minimal_response:!0,no_attributes:!0,significant_changes_only:!1}).then(h=>h??{},()=>({})),c=this.entryId&&this.taskId?s.sendMessagePromise({type:"maintenance_supporter/task/trace",entry_id:this.entryId,task_id:this.taskId}).then(h=>({events:h?.events??[],history:h?.history??[],createdAt:h?.created_at?se(h.created_at):NaN}),()=>null):Promise.resolve(null),[d,p]=await Promise.all([o,c]);e===this._loadedFor&&(this._now=r,this._own=p,this._rows=d)}_ownStart(){let e=this._own;if(!e)return NaN;if(Number.isFinite(e.createdAt))return e.createdAt;let t=[...e.events.map(r=>Date.parse(r.at)),...e.history.map(r=>se(r.timestamp))].filter(r=>Number.isFinite(r));return t.length?Math.min(...t):NaN}_history(){return this._own?.history.length?this._own.history:this.history}_emitRange(e){e!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:e},bubbles:!0,composed:!0}))}_renderChips(e,t,r){return l`<div class="range-chips" role="group">
+      ${ml.map(s=>{let o=s.days!==this.rangeDays&&pi(s.days,yd,e,t);return l`<button class="range-chip ${this.rangeDays===s.days?"active":""}" ?disabled=${o}
+          title=${o?Me(a("timeline_range_no_more",r),{date:F(st(e),r)}):""}
+          @click=${()=>this._emitRange(s.days)}>${a(s.key,r)}</button>`})}
+    </div>`}_lanes(e,t,r,s,o){let c=this.conditions.length>0,d=[];if(c)this.conditions.forEach((b,E)=>{let x=`c${E}`;if(!b.rule){let C=a(b.counts?"timeline_condition_counts":"timeline_condition_not_drawn",o);d.push({id:x,name:b.label,kind:"condition",segs:[],eps:[],note:C});return}let P=b.rule,T=b.entityIds.map(C=>({eid:C,segs:Jn(Jr(e[C],P,t,r),t,r)})),I=T.length===1?T[0].segs:Qn(T.map(C=>C.segs),b.logic,t,r);if(d.push({id:x,name:b.label,kind:"condition",segs:I,eps:bi(x,I)}),T.length>1)for(let C of T)d.push({id:`${x}:${C.eid}`,name:He(this.hass,C.eid),kind:"sub",segs:C.segs,eps:bi(C.eid,C.segs)})});else if(this.rule){let b=this.rule,E=this.entityIds.length>1;for(let x of this.entityIds){let P=Jr(e[x],b,t,r),T=E?Jn(P,t,r):P;d.push({id:x,name:He(this.hass,x),kind:"entity",segs:T,eps:bi(x,T)})}}let p=this._own;if(!c&&this.entityIds.length===1){if(p){for(let b of zi(p.events,p.history,s))(b.end??b.start)>=t&&d[0].eps.push({...b,entityId:d[0].id});d[0].eps.sort((b,E)=>b.start-E.start)}return{result:null,lanes:d}}let m=c?this.compoundLogic==="AND":this.logic==="all",g=a(m?"timeline_result_all":"timeline_result_any",o),f=this.resultEntity?e[this.resultEntity]:void 0,y=Ni(f),w=p?zi(p.events,p.history,r,!0).filter(b=>(b.end??r)>=t):[],j=!!p&&(p.events.some(b=>b.kind==="status")||w.length>0),k;if(Number.isFinite(y)){let b=Jr(f,kd,t,r),E=bi("result",b);if(p)for(let x of zi(p.events,p.history,y))(x.end??x.start)>=t&&E.push({...x,entityId:"result"});E.sort((x,P)=>x.start-P.start),k={id:"result",name:g,kind:"result",segs:p?b:Jn(b,t,r),eps:E}}else if(j)k={id:"result",name:g,kind:"result",segs:[],eps:w.map(b=>({...b,entityId:"result"}))};else{let b=d.filter(P=>P.kind==="condition"||P.kind==="entity"),x=b.every(P=>!P.note)?Qn(b.map(P=>P.segs),m?"all":"any",t,r):[{start:t,end:r,kind:"nodata"}];k={id:"result",name:g,kind:"result",segs:x,eps:bi("result",x)}}if(!c&&p){for(let b of zi(p.events,p.history,s)){let E=d.find(x=>x.id===b.entityId);E&&(b.end??b.start)>=t&&E.eps.push(b)}for(let b of d)b.eps.sort((E,x)=>E.start-x.start)}return{result:k,lanes:d}}render(){let e=this.lang,t=this._ids();if(!t.length||!this.rule&&!this.conditions.length)return u;let r=this._rows;if(r===null)return l`${this._renderChips(NaN,Date.now(),e)}<div class="tl-note">${a("loading_chart",e)}</div>`;let s=Object.fromEntries(this._fetchIds().map(H=>[H,en(r[H],this.hass?.states?.[H])])),o=Math.max(Date.now(),this._now),c=t.map(H=>Ni(s[H])).filter(H=>Number.isFinite(H)),d=c.length?Math.min(...c):o,p=this._ownStart(),h=Number.isFinite(p)?Math.min(p,d):c.length?d:NaN,m=this._renderChips(h,o,e);if(!Number.isFinite(h))return l`${m}<div class="tl-note">${a("timeline_no_data",e)}</div>`;let g=Math.max(o-this.rangeDays*Zn,h),{result:f,lanes:y}=this._lanes(s,g,o,d,e),w=this.conditions.length>0,j=H=>Lt(H.eps)?.start??-1/0,k=w||y.length===1?y:y.filter(H=>H.eps.length).sort((H,ye)=>j(ye)-j(H)),b=y.length-k.length,E=this._width>0&&this._width<xd,x=this._width||600,P=E?x:x-Math.max(90,x*.32)-12,T=f?.eps.length?f.eps:k.flatMap(H=>H.eps),I=ul(T,g,o,P),C=H=>!!I&&H.eps.some(ye=>ye.start<I.end&&(ye.end??o)>I.start),$=I?w?k.filter(H=>!H.note):k.filter(C):[],L=f?f.eps:[],q=[f,...k].filter(H=>!!H),W=(H,ye,Yi,Mc,Dc,Ac=!1)=>H.some(Ts=>Ts.segs.some(Ot=>Ot.kind===Mc&&Ot.start<Yi&&Ot.end>ye&&nt(Math.min(Ot.end,Yi),ye,Yi)-nt(Math.max(Ot.start,ye),ye,Yi)>=Dc&&!(Ac&&Ts.eps.some(js=>js.start<=Ot.start&&(js.end??o)>=Ot.end)))),J=W(q,g,o,"gone",.6,!0)||!!I&&W($,I.start,I.end,"gone",0),ne=W(q,g,o,"nodata",.6),ee=(f?[f]:I?$:k).some(H=>H.eps.some(ye=>Fi(ye,this._history()))),Be=!!this._own&&d>g+6e4&&Number.isFinite(p)&&p<d?nt(d,g,o):null,le=I===null,A=this._renderSummary(this._summaryEpisode(f,k),!w&&this.entityIds.length>1,g,e);return!w&&y.length>1&&!k.length&&!f?.eps.length?l`${m}${A}`:l`
+      ${m}
+      ${A}
+      <div class="tl-lanes ${E?"narrow":""}">
+        ${f?this._renderLane(f,g,o,{zoomed:!1,readable:le,boundary:Be,bands:[],L:e,labels:w}):u}
+        ${k.map(H=>this._renderLane(H,g,o,{zoomed:!1,readable:le,boundary:Be,bands:le?L:[],L:e,labels:!f||!w}))}
         <div class="tl-name tl-axis-spacer"></div>
-        ${this._renderAxis(m,a,t)}
+        ${this._renderAxis(g,o,e)}
       </div>
-      ${!k&&b?l`<div class="tl-quiet">${At(r("timeline_more_quiet",t),{n:String(b)})}</div>`:u}
-      ${Nt!==null?l`<div class="tl-quiet tl-before">${At(r("timeline_before_recorder",t),{date:q(se(d),t)})}</div>`:u}
-      ${E?this._renderZoom(f&&f.eps.some(z=>z.start<E.end&&(z.end??a)>E.start)?f:null,S,E,j,H,k,t):u}
+      ${!w&&b?l`<div class="tl-quiet">${Me(a("timeline_more_quiet",e),{n:String(b)})}</div>`:u}
+      ${Be!==null?l`<div class="tl-quiet tl-before">${Me(a("timeline_before_recorder",e),{date:F(st(d),e)})}</div>`:u}
+      ${I?this._renderZoom(f&&f.eps.some(H=>H.start<I.end&&(H.end??o)>I.start)?f:null,$,I,E,L,w,e):u}
       <div class="tl-legend">
-        <span><i class="sw alarm"></i>${r("triggered",t)}</span>
-        ${f&&H.length?l`<span><i class="sw band"></i>${r("timeline_band",t)}</span>`:u}
-        ${Q?l`<span><i class="sw gone"></i>${r("timeline_unreachable",t)}</span>`:u}
-        ${it?l`<span><i class="sw nodata"></i>${r("timeline_nodata",t)}</span>`:u}
-        <span><i class="sw ok"></i>${r("ok",t)}</span>
-        ${Z?l`<span><i class="tl-done-dot"></i>${r("completed",t)}</span>`:u}
+        <span><i class="sw alarm"></i>${a("triggered",e)}</span>
+        ${f&&L.length?l`<span><i class="sw band"></i>${a("timeline_band",e)}</span>`:u}
+        ${J?l`<span><i class="sw gone"></i>${a("timeline_unreachable",e)}</span>`:u}
+        ${ne?l`<span><i class="sw nodata"></i>${a("timeline_nodata",e)}</span>`:u}
+        <span><i class="sw ok"></i>${a("ok",e)}</span>
+        ${ee?l`<span><i class="tl-done-dot"></i>${a("completed",e)}</span>`:u}
       </div>
-    `}_summaryEpisode(t,e){let i=Fe(e.filter(a=>a.kind==="entity").flatMap(a=>a.eps));if(t&&(this.conditions.length||this.logic==="all"))return Fe(t.eps)??null;let s=t?Fe(t.eps):null;return i&&(!s||i.start>=s.start-12e4)?i:s??i}_renderSummary(t,e,i,s){if(!t)return l`<div class="tl-last quiet">${At(r("timeline_none",s),{when:lt(se(i),s)})}</div>`;let a=$c(t.entityId),c=a?this.hass?.states?.[t.entityId]:void 0,d=a&&t.entityId.startsWith("update."),h=[],p=lt(se(t.start),s),g=e&&a?Dt(this.hass,t.entityId):"";if(t.endUnknown)h.push(At(r("timeline_last",s),{when:p})),g&&h.push(g);else if(t.end===null){h.push(At(r("timeline_since",s),{when:p})),g&&h.push(g);let m=d?zo(c?.attributes?.latest_version):"";m&&h.push(At(r("trigger_update_offered",s),{latest:m}))}else{h.push(At(r("timeline_last",s),{when:p})),g&&h.push(g);let m=d?zo(c?.attributes?.installed_version):"";m&&h.push(At(r("trigger_update_installed",s),{installed:m})),h.push(At(r("timeline_ok_after",s),{duration:Ot(t.end-t.start,s)}));let f=zi(t,this._history());f&&h.push(r(f.auto?"timeline_auto_done":"timeline_done",s))}return l`<div class="tl-last ${t.end===null?"open":""}">${h.join(" \xB7 ")}</div>`}_renderLane(t,e,i,s){let{zoomed:a,readable:c,boundary:d,bands:h,L:p}=s,g=(S,H)=>{let N=ie(S,e,i),W=ie(H,e,i);return(N+W)/2>50?`right:${100-W}%;width:${W-N}%`:`left:${N}%;width:${W-N}%`},m=S=>S.endUnknown?this._episodeText(S,p,!0):`${lt(se(S.start),p)} \u2013 ${S.end===null?"\u2026":wc(S.start,S.end,p)}${S.end===null?"":` \xB7 ${Ot(S.end-S.start,p)}`}`,f=S=>S.start<i&&S.end>e,y=(S,H)=>g(Math.max(S,e),Math.min(H,i));if(t.note)return l`
-        <div class="tl-name ${t.kind}" title=${t.name}>${t.name}</div>
-        <div class="tl-cell ${t.kind}"><div class="tl-nocourse">${t.note}</div></div>`;let k=S=>l`<span class="tl-mark ${S.end===null?"open":""}" style=${y(S.start,S.end??i)} title=${m(S)}></span>`,x=h.filter(S=>f({start:S.start,end:S.end??i})).map(S=>l`<span class="tl-band" style=${y(S.start,S.end??i)}></span>`),$=a?t.segs.filter(S=>S.kind!=="ok"&&S.kind!=="alarm"&&f(S)).map(S=>l`<span class="tl-seg ${S.kind}" style=${y(S.start,S.end)}></span>`):t.segs.filter(S=>(S.kind==="nodata"||S.kind==="gone"&&ie(S.end,e,i)-ie(S.start,e,i)>=.6)&&f(S)).map(S=>l`<span class="tl-seg ${S.kind}" style=${y(S.start,S.end)}></span>`),b=a?[...t.segs.filter(S=>S.kind==="alarm"&&f(S)).map(S=>l`<span class="tl-seg alarm" style=${y(S.start,S.end)}></span>`),...t.eps.filter(S=>(S.own||!t.segs.length)&&f({start:S.start,end:S.end??i})).map(k)]:t.eps.filter(S=>f({start:S.start,end:S.end??i})).map(k),j=d!==null?l`<span class="tl-boundary" style="left:${d}%"></span>`:u,w=t.kind==="result"||t.kind==="entity"&&this.entityIds.length===1&&!this.conditions.length,A=c&&w?t.eps.map(S=>({e:S,done:zi(S,this._history())})).filter(({e:S,done:H})=>H&&S.end!==null&&S.end>=e&&S.end<=i).map(({e:S})=>l`<span class="tl-tick" style="left:${ie(S.end,e,i)}%" title=${lt(se(S.end),p)}>✓</span>`):[],D=Fe(t.eps),O=s.labels!==!1&&t.kind!=="sub"?a?t.eps.filter(S=>f({start:S.start,end:S.end??i})).map(S=>this._episodeText(S,p)):c&&D&&f({start:D.start,end:D.end??i})?[this._episodeText(D,p)]:[]:[];return l`
-      <div class="tl-name ${t.kind}" title=${t.name}>${t.name}</div>
-      <div class="tl-cell ${t.kind}">
-        <div class="tl-track ${t.kind}" role="img" aria-label=${`${t.name}: ${t.eps.map(m).join(", ")||r("ok",p)}`}>${$}${b}${x}${j}${A}</div>
-        ${O.length?l`<div class="tl-labels">${O.join(" \xB7 ")}</div>`:u}
-      </div>`}_episodeText(t,e,i=!!t.own){let a=(d=>i?lt(se(d),e):vi(new Date(d),e))(t.start);if(t.endUnknown)return At(r("timeline_episode_unknown_end",e),{start:a});if(t.end===null)return At(r("timeline_episode_open",e),{start:a});let c={start:a,end:vi(new Date(t.end),e),duration:Ot(t.end-t.start,e)};return At(r(zi(t,this._history())?"timeline_episode_done":"timeline_episode",e),c)}_renderAxis(t,e,i){let s=Math.max(2,Math.min(5,Math.floor((this._width||600)/130)+1)),a=oi(t,e,s);return l`<div class="tl-axis">
-      ${a.map((c,d)=>{let h=ni(c,i,t,e);if(d>0&&h===ni(a[d-1],i,t,e))return u;let p=d===0?"start":d===a.length-1?"end":"mid";return l`<span class="tl-axis-tick ${p}" style="left:${ie(c,t,e)}%">${h}</span>`})}
-    </div>`}_renderZoom(t,e,i,s,a,c,d){let p=i.end-i.start<Mr?`${Ie(i.start,d)} \u2013 ${vi(new Date(i.end),d)}`:`${Ie(i.start,d)} \u2013 ${Ie(i.end,d)}`,g={zoomed:!0,readable:!0,boundary:null,L:d};return l`
+    `}_summaryEpisode(e,t){let r=Lt(t.filter(o=>o.kind==="entity").flatMap(o=>o.eps));if(e&&(this.conditions.length||this.logic==="all"))return Lt(e.eps)??null;let s=e?Lt(e.eps):null;return r&&(!s||r.start>=s.start-12e4)?r:s??r}_renderSummary(e,t,r,s){if(!e)return l`<div class="tl-last quiet">${Me(a("timeline_none",s),{when:ce(st(r),s)})}</div>`;let o=$d(e.entityId),c=o?this.hass?.states?.[e.entityId]:void 0,d=o&&e.entityId.startsWith("update."),p=[],h=ce(st(e.start),s),m=t&&o?He(this.hass,e.entityId):"";if(e.endUnknown)p.push(Me(a("timeline_last",s),{when:h})),m&&p.push(m);else if(e.end===null){p.push(Me(a("timeline_since",s),{when:h})),m&&p.push(m);let g=d?hl(c?.attributes?.latest_version):"";g&&p.push(Me(a("trigger_update_offered",s),{latest:g}))}else{p.push(Me(a("timeline_last",s),{when:h})),m&&p.push(m);let g=d?hl(c?.attributes?.installed_version):"";g&&p.push(Me(a("trigger_update_installed",s),{installed:g})),p.push(Me(a("timeline_ok_after",s),{duration:Pe(e.end-e.start,s)}));let f=Fi(e,this._history());f&&p.push(a(f.auto?"timeline_auto_done":"timeline_done",s))}return l`<div class="tl-last ${e.end===null?"open":""}">${p.join(" \xB7 ")}</div>`}_renderLane(e,t,r,s){let{zoomed:o,readable:c,boundary:d,bands:p,L:h}=s,m=($,L)=>{let q=nt($,t,r),W=nt(L,t,r);return(q+W)/2>50?`right:${100-W}%;width:${W-q}%`:`left:${q}%;width:${W-q}%`},g=$=>$.endUnknown?this._episodeText($,h,!0):`${ce(st($.start),h)} \u2013 ${$.end===null?"\u2026":wd($.start,$.end,h)}${$.end===null?"":` \xB7 ${Pe($.end-$.start,h)}`}`,f=$=>$.start<r&&$.end>t,y=($,L)=>m(Math.max($,t),Math.min(L,r));if(e.note)return l`
+        <div class="tl-name ${e.kind}" title=${e.name}>${e.name}</div>
+        <div class="tl-cell ${e.kind}"><div class="tl-nocourse">${e.note}</div></div>`;let w=$=>l`<span class="tl-mark ${$.end===null?"open":""}" style=${y($.start,$.end??r)} title=${g($)}></span>`,j=p.filter($=>f({start:$.start,end:$.end??r})).map($=>l`<span class="tl-band" style=${y($.start,$.end??r)}></span>`),k=o?e.segs.filter($=>$.kind!=="ok"&&$.kind!=="alarm"&&f($)).map($=>l`<span class="tl-seg ${$.kind}" style=${y($.start,$.end)}></span>`):e.segs.filter($=>($.kind==="nodata"||$.kind==="gone"&&nt($.end,t,r)-nt($.start,t,r)>=.6)&&f($)).map($=>l`<span class="tl-seg ${$.kind}" style=${y($.start,$.end)}></span>`),b=o?[...e.segs.filter($=>$.kind==="alarm"&&f($)).map($=>l`<span class="tl-seg alarm" style=${y($.start,$.end)}></span>`),...e.eps.filter($=>($.own||!e.segs.length)&&f({start:$.start,end:$.end??r})).map(w)]:e.eps.filter($=>f({start:$.start,end:$.end??r})).map(w),E=d!==null?l`<span class="tl-boundary" style="left:${d}%"></span>`:u,x=e.kind==="result"||e.kind==="entity"&&this.entityIds.length===1&&!this.conditions.length,P=c&&x?e.eps.map($=>({e:$,done:Fi($,this._history())})).filter(({e:$,done:L})=>L&&$.end!==null&&$.end>=t&&$.end<=r).map(({e:$})=>l`<span class="tl-tick" style="left:${nt($.end,t,r)}%" title=${ce(st($.end),h)}>✓</span>`):[],T=Lt(e.eps),C=s.labels!==!1&&e.kind!=="sub"?o?e.eps.filter($=>f({start:$.start,end:$.end??r})).map($=>this._episodeText($,h)):c&&T&&f({start:T.start,end:T.end??r})?[this._episodeText(T,h)]:[]:[];return l`
+      <div class="tl-name ${e.kind}" title=${e.name}>${e.name}</div>
+      <div class="tl-cell ${e.kind}">
+        <div class="tl-track ${e.kind}" role="img" aria-label=${`${e.name}: ${e.eps.map(g).join(", ")||a("ok",h)}`}>${k}${b}${j}${E}${P}</div>
+        ${C.length?l`<div class="tl-labels">${C.join(" \xB7 ")}</div>`:u}
+      </div>`}_episodeText(e,t,r=!!e.own){let o=(d=>r?ce(st(d),t):Ti(new Date(d),t))(e.start);if(e.endUnknown)return Me(a("timeline_episode_unknown_end",t),{start:o});if(e.end===null)return Me(a("timeline_episode_open",t),{start:o});let c={start:o,end:Ti(new Date(e.end),t),duration:Pe(e.end-e.start,t)};return Me(a(Fi(e,this._history())?"timeline_episode_done":"timeline_episode",t),c)}_renderAxis(e,t,r){let s=Math.max(2,Math.min(5,Math.floor((this._width||600)/130)+1)),o=ui(e,t,s);return l`<div class="tl-axis">
+      ${o.map((c,d)=>{let p=di(c,r,e,t);if(d>0&&p===di(o[d-1],r,e,t))return u;let h=d===0?"start":d===o.length-1?"end":"mid";return l`<span class="tl-axis-tick ${h}" style="left:${nt(c,e,t)}%">${p}</span>`})}
+    </div>`}_renderZoom(e,t,r,s,o,c,d){let h=r.end-r.start<Zn?`${Ht(r.start,d)} \u2013 ${Ti(new Date(r.end),d)}`:`${Ht(r.start,d)} \u2013 ${Ht(r.end,d)}`,m={zoomed:!0,readable:!0,boundary:null,L:d};return l`
       <div class="tl-zoom">
-        <div class="tl-zoom-head">${At(r("timeline_zoom",d),{range:p})}</div>
+        <div class="tl-zoom-head">${Me(a("timeline_zoom",d),{range:h})}</div>
         <div class="tl-lanes ${s?"narrow":""}">
-          ${t?this._renderLane(t,i.start,i.end,{...g,bands:[],labels:c}):u}
-          ${e.map(m=>this._renderLane(m,i.start,i.end,{...g,bands:a,labels:!c}))}
+          ${e?this._renderLane(e,r.start,r.end,{...m,bands:[],labels:c}):u}
+          ${t.map(g=>this._renderLane(g,r.start,r.end,{...m,bands:o,labels:!c}))}
           <div class="tl-name tl-axis-spacer"></div>
-          ${this._renderAxis(i.start,i.end,d)}
+          ${this._renderAxis(r.start,r.end,d)}
         </div>
-      </div>`}};dt.styles=F`
+      </div>`}};ue.styles=N`
     :host {
       display: block;
       width: 100%;
@@ -6626,31 +6459,31 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       border: 1px solid var(--divider-color);
     }
     .tl-done-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--success-color, #4caf50); }
-  `,_([T({attribute:!1})],dt.prototype,"hass",2),_([T({attribute:!1})],dt.prototype,"entityIds",2),_([T({attribute:!1})],dt.prototype,"rule",2),_([T()],dt.prototype,"logic",2),_([T({attribute:!1})],dt.prototype,"conditions",2),_([T()],dt.prototype,"compoundLogic",2),_([T()],dt.prototype,"resultEntity",2),_([T({attribute:!1})],dt.prototype,"history",2),_([T({attribute:!1})],dt.prototype,"rangeDays",2),_([T()],dt.prototype,"lang",2),_([T()],dt.prototype,"entryId",2),_([T()],dt.prototype,"taskId",2),_([T()],dt.prototype,"revision",2),_([v()],dt.prototype,"_rows",2),_([v()],dt.prototype,"_own",2),_([v()],dt.prototype,"_width",2);customElements.get("maintenance-state-timeline")||customElements.define("maintenance-state-timeline",dt);var Sc=["on","1","true"];function Lo(n,o,t,e,i){let s=new Set((o?.length?o:Sc).map(p=>p.trim().toLowerCase()).filter(Boolean)),a=(n??[]).map(p=>({at:Ii(p),state:p.s??p.state})).filter(p=>Number.isFinite(p.at)&&typeof p.state=="string").sort((p,g)=>p.at-g.at),c=[],d=(p,g)=>{let m=i!==null&&i>0?Math.min(g,p+i):g,f=Math.max(p,t),y=Math.min(m,e);y>f&&c.push([f,y])},h=null;for(let p of a){let g=s.has(p.state.toLowerCase());g&&h===null?h=p.at:!g&&h!==null&&(d(h,p.at),h=null)}return h!==null&&d(h,e),c}function Fo(n,o,t,e=1){let i=Xi(),s=[],a=oe(o,i);for(let c=0;c<800;c++){let d=st(a);if(!(d<t))break;let h=Mt(a,e),p=st(h),g=0;for(let[m,f]of n){let y=Math.max(m,d,o),k=Math.min(f,p,t);k>y&&(g+=k-y)}s.push({day:a,start:d,end:p,hours:g/36e5}),a=h}return s}function No(n,o,t){return typeof n!="number"||typeof o!="number"||!(o>n)||!(t>0)?null:(o-n)/t*864e5}var Ne=864e5,qo=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],Tc=qo.map(n=>n.days);function Ir(n,o){return Object.entries(o).reduce((t,[e,i])=>t.split(`{${e}}`).join(i),n)}var Et=class extends B{constructor(){super(...arguments);this.entityId="";this.onStates=null;this.capSeconds=null;this.rangeDays=30;this.lang="en";this.history=[];this.current=null;this.target=null;this.revision="";this._rows=null;this._now=0;this._loadedFor=""}updated(){let t=`${this.entityId}|${this.rangeDays}|${this.revision}`;this.hass&&this.entityId&&t!==this._loadedFor&&(this._loadedFor=t,this._load(t))}async _load(t){let e=Date.now(),i=[];try{i=(await this.hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:new Date(e-this.rangeDays*Ne).toISOString(),end_time:new Date(e).toISOString(),entity_ids:[this.entityId],minimal_response:!0,no_attributes:!0,significant_changes_only:!1}))?.[this.entityId]??[]}catch{i=[]}t===this._loadedFor&&(this._now=e,this._rows=i)}_emitRange(t){t!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:t},bubbles:!0,composed:!0}))}render(){let t=this.lang,e=this._rows,i=Math.max(Date.now(),this._now),s=e?Ns(e,this.hass?.states?.[this.entityId]):null,a=s?Hi(s):NaN,c=Number.isFinite(a)&&a>i-this.rangeDays*Ne+Ne?a:NaN,d=l`<div class="range-chips" role="group">
-      ${qo.map(S=>{let H=S.days!==this.rangeDays&&ai(S.days,Tc,Number.isFinite(c)?c:null,i);return l`<button class="range-chip ${this.rangeDays===S.days?"active":""}" ?disabled=${H}
-          title=${H?Ir(r("timeline_range_no_more",t),{date:q(new Date(c).toISOString(),t)}):""}
-          @click=${()=>this._emitRange(S.days)}>${r(S.key,t)}</button>`})}
-    </div>`;if(!s)return l`${d}<div class="rb-note">${r("loading_chart",t)}</div>`;if(!Number.isFinite(a))return l`${d}<div class="rb-note">${r("timeline_no_data",t)}</div>`;let h=Math.max(i-this.rangeDays*Ne,a),p=this.capSeconds&&this.capSeconds>0?this.capSeconds*1e3:null,g=Lo(s,this.onStates,h,i,p),m=i-h>62*Ne,f=Fo(g,h,i,m?7:1),k=f.reduce((S,H)=>S+H.hours,0)/Math.max((i-h)/Ne,1/24),x=Math.max(.5,...f.map(S=>S.hours)),{ticks:$,niceMax:b}=De(0,x,3),j=b||x,w=this.history.filter(S=>S.type==="completed"||S.type==="reset").map(S=>st(S.timestamp)).filter(S=>Number.isFinite(S)&&S>=h&&S<=i),A=i-h>=Ne,D=A?No(this.current,this.target,k):null,E=S=>On(f[S].day,t),O=f.length>2?[0,Math.floor((f.length-1)/2),f.length-1]:f.map((S,H)=>H);return l`
+  `,_([S({attribute:!1})],ue.prototype,"hass",2),_([S({attribute:!1})],ue.prototype,"entityIds",2),_([S({attribute:!1})],ue.prototype,"rule",2),_([S()],ue.prototype,"logic",2),_([S({attribute:!1})],ue.prototype,"conditions",2),_([S()],ue.prototype,"compoundLogic",2),_([S()],ue.prototype,"resultEntity",2),_([S({attribute:!1})],ue.prototype,"history",2),_([S({attribute:!1})],ue.prototype,"rangeDays",2),_([S()],ue.prototype,"lang",2),_([S()],ue.prototype,"entryId",2),_([S()],ue.prototype,"taskId",2),_([S()],ue.prototype,"revision",2),_([v()],ue.prototype,"_rows",2),_([v()],ue.prototype,"_own",2),_([v()],ue.prototype,"_width",2);customElements.get("maintenance-state-timeline")||customElements.define("maintenance-state-timeline",ue);var Sd=["on","1","true"];function gl(i,n,e,t,r){let s=new Set((n?.length?n:Sd).map(h=>h.trim().toLowerCase()).filter(Boolean)),o=(i??[]).map(h=>({at:Li(h),state:h.s??h.state})).filter(h=>Number.isFinite(h.at)&&typeof h.state=="string").sort((h,m)=>h.at-m.at),c=[],d=(h,m)=>{let g=r!==null&&r>0?Math.min(m,h+r):m,f=Math.max(h,e),y=Math.min(g,t);y>f&&c.push([f,y])},p=null;for(let h of o){let m=s.has(h.state.toLowerCase());m&&p===null?p=h.at:!m&&p!==null&&(d(p,h.at),p=null)}return p!==null&&d(p,t),c}function _l(i,n,e,t=1){let r=er(),s=[],o=lt(n,r);for(let c=0;c<800;c++){let d=se(o);if(!(d<e))break;let p=Ie(o,t),h=se(p),m=0;for(let[g,f]of i){let y=Math.max(g,d,n),w=Math.min(f,h,e);w>y&&(m+=w-y)}s.push({day:o,start:d,end:h,hours:m/36e5}),o=p}return s}function fl(i,n,e){return typeof i!="number"||typeof n!="number"||!(n>i)||!(e>0)?null:(n-i)/e*864e5}var Ft=864e5,bl=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],Td=bl.map(i=>i.days);function es(i,n){return Object.entries(n).reduce((e,[t,r])=>e.split(`{${t}}`).join(r),i)}var Oe=class extends B{constructor(){super(...arguments);this.entityId="";this.onStates=null;this.capSeconds=null;this.rangeDays=30;this.lang="en";this.history=[];this.current=null;this.target=null;this.revision="";this._rows=null;this._now=0;this._loadedFor=""}updated(){let e=`${this.entityId}|${this.rangeDays}|${this.revision}`;this.hass&&this.entityId&&e!==this._loadedFor&&(this._loadedFor=e,this._load(e))}async _load(e){let t=Date.now(),r=[];try{r=(await this.hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:new Date(t-this.rangeDays*Ft).toISOString(),end_time:new Date(t).toISOString(),entity_ids:[this.entityId],minimal_response:!0,no_attributes:!0,significant_changes_only:!1}))?.[this.entityId]??[]}catch{r=[]}e===this._loadedFor&&(this._now=t,this._rows=r)}_emitRange(e){e!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:e},bubbles:!0,composed:!0}))}render(){let e=this.lang,t=this._rows,r=Math.max(Date.now(),this._now),s=t?en(t,this.hass?.states?.[this.entityId]):null,o=s?Ni(s):NaN,c=Number.isFinite(o)&&o>r-this.rangeDays*Ft+Ft?o:NaN,d=l`<div class="range-chips" role="group">
+      ${bl.map($=>{let L=$.days!==this.rangeDays&&pi($.days,Td,Number.isFinite(c)?c:null,r);return l`<button class="range-chip ${this.rangeDays===$.days?"active":""}" ?disabled=${L}
+          title=${L?es(a("timeline_range_no_more",e),{date:F(new Date(c).toISOString(),e)}):""}
+          @click=${()=>this._emitRange($.days)}>${a($.key,e)}</button>`})}
+    </div>`;if(!s)return l`${d}<div class="rb-note">${a("loading_chart",e)}</div>`;if(!Number.isFinite(o))return l`${d}<div class="rb-note">${a("timeline_no_data",e)}</div>`;let p=Math.max(r-this.rangeDays*Ft,o),h=this.capSeconds&&this.capSeconds>0?this.capSeconds*1e3:null,m=gl(s,this.onStates,p,r,h),g=r-p>62*Ft,f=_l(m,p,r,g?7:1),w=f.reduce(($,L)=>$+L.hours,0)/Math.max((r-p)/Ft,1/24),j=Math.max(.5,...f.map($=>$.hours)),{ticks:k,niceMax:b}=It(0,j,3),E=b||j,x=this.history.filter($=>$.type==="completed"||$.type==="reset").map($=>se($.timestamp)).filter($=>Number.isFinite($)&&$>=p&&$<=r),P=r-p>=Ft,T=P?fl(this.current,this.target,w):null,I=$=>Ys(f[$].day,e),C=f.length>2?[0,Math.floor((f.length-1)/2),f.length-1]:f.map(($,L)=>L);return l`
       ${d}
       <div class="rb-plot">
-        <div class="rb-y">${$.slice().reverse().map(S=>l`<span style="bottom:${S/j*100}%">${ct(S,"h",t)}</span>`)}</div>
+        <div class="rb-y">${k.slice().reverse().map($=>l`<span style="bottom:${$/E*100}%">${me($,"h",e)}</span>`)}</div>
         <div class="rb-area">
-          ${$.map(S=>l`<span class="rb-grid" style="bottom:${S/j*100}%"></span>`)}
+          ${k.map($=>l`<span class="rb-grid" style="bottom:${$/E*100}%"></span>`)}
           <div class="rb-bars">
-            ${f.map(S=>{let H=w.filter(W=>W>=S.start&&W<S.end),N=`${m?`${q(S.day,t)} \u2013 ${q(Mt(S.day,6),t)}`:q(S.day,t)}: ${ct(S.hours,"h",t)}`;return l`<div class="rb-col" title=${N}>
-                <div class="rb-bar ${S.hours>0?"some":""}" style="height:${S.hours/j*100}%"></div>
-                ${H.length?l`<span class="rb-service" title=${H.map(W=>q(new Date(W).toISOString(),t)).join(", ")}></span>`:u}
+            ${f.map($=>{let L=x.filter(W=>W>=$.start&&W<$.end),q=`${g?`${F($.day,e)} \u2013 ${F(Ie($.day,6),e)}`:F($.day,e)}: ${me($.hours,"h",e)}`;return l`<div class="rb-col" title=${q}>
+                <div class="rb-bar ${$.hours>0?"some":""}" style="height:${$.hours/E*100}%"></div>
+                ${L.length?l`<span class="rb-service" title=${L.map(W=>F(new Date(W).toISOString(),e)).join(", ")}></span>`:u}
               </div>`})}
           </div>
         </div>
       </div>
-      <div class="rb-x">${O.map(S=>l`<span style="left:${(S+.5)/f.length*100}%">${E(S)}</span>`)}</div>
+      <div class="rb-x">${C.map($=>l`<span style="left:${($+.5)/f.length*100}%">${I($)}</span>`)}</div>
       <div class="rb-foot">
-        ${A?l`<span>${Ir(r("runtime_avg_per_day",t),{hours:ct(k,"h",t)})}</span>`:u}
-        ${D!==null?l`<span>${Ir(r("runtime_target_in",t),{span:Ot(D,t)})}</span>`:u}
-        ${w.length?l`<span class="rb-legend"><i class="rb-service"></i>${r("completed",t)}</span>`:u}
+        ${P?l`<span>${es(a("runtime_avg_per_day",e),{hours:me(w,"h",e)})}</span>`:u}
+        ${T!==null?l`<span>${es(a("runtime_target_in",e),{span:Pe(T,e)})}</span>`:u}
+        ${x.length?l`<span class="rb-legend"><i class="rb-service"></i>${a("completed",e)}</span>`:u}
       </div>
-    `}};Et.styles=F`
+    `}};Oe.styles=N`
     :host { display: block; width: 100%; }
     .range-chips { display: flex; gap: 4px; justify-content: flex-end; margin-bottom: 6px; }
     .range-chip {
@@ -6677,64 +6510,42 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .rb-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12.5px; color: var(--primary-text-color); }
     .rb-legend { display: inline-flex; align-items: center; gap: 5px; color: var(--secondary-text-color); font-size: 12px; }
     .rb-legend .rb-service { position: static; transform: none; display: inline-block; }
-  `,_([T({attribute:!1})],Et.prototype,"hass",2),_([T()],Et.prototype,"entityId",2),_([T({attribute:!1})],Et.prototype,"onStates",2),_([T({attribute:!1})],Et.prototype,"capSeconds",2),_([T({attribute:!1})],Et.prototype,"rangeDays",2),_([T()],Et.prototype,"lang",2),_([T({attribute:!1})],Et.prototype,"history",2),_([T({attribute:!1})],Et.prototype,"current",2),_([T({attribute:!1})],Et.prototype,"target",2),_([T()],Et.prototype,"revision",2),_([v()],Et.prototype,"_rows",2);customElements.get("maintenance-runtime-bars")||customElements.define("maintenance-runtime-bars",Et);var jc=60,Ec=20,Bo=30,Rc={approaching:"\u2197",stable:"\u2192",easing:"\u2198"};function zr(n,o){let t=n.trigger_config,e=Vt(t);if(!t||!e||n.battery_fleet_task)return null;let i,s=t.type||"threshold";if(s==="threshold")if(t.trigger_above!=null)i=1;else if(t.trigger_below!=null)i=-1;else return null;else if(s==="counter"||s==="runtime"||s==="state_change")i=1;else return null;let a=o.get(Je(e,de(t)))||[],c=s==="runtime"||s==="state_change",d=a.length>=2?a.map(k=>({ts:k.ts,val:k.val})):c?[]:(n.history||[]).filter(k=>k.trigger_value!=null).map(k=>({ts:st(k.timestamp),val:k.trigger_value}));if(n.trigger_current_value!=null&&(d=[...d,{ts:Date.now(),val:n.trigger_current_value}]),d.length<2)return null;d.sort((k,x)=>k.ts-x.ts);let h=d.map(k=>k.val),p=Math.max(...h)-Math.min(...h),g=h[h.length-1]-h[0],m=t.trigger_delta_mode&&n.trigger_baseline_value!=null&&t.trigger_target_value!=null?n.trigger_baseline_value+t.trigger_target_value:t.trigger_target_value,f=s==="threshold"?t.trigger_above??t.trigger_below:s==="counter"?m:s==="runtime"?t.trigger_runtime_hours:t.trigger_target_changes,y=typeof f=="number"?Math.max(Math.abs(f-h[0]),p):p;return y===0||Math.abs(g)<y*(typeof f=="number"?.05:.15)?"stable":Math.sign(g)===i?"approaching":"easing"}function Li(n){return n>0?Math.ceil(n):Math.trunc(n)||0}var Cc={s:{from:7200,factor:3600,unit:"h"},min:{from:120,factor:60,unit:"h"},m:{from:1e3,factor:1e3,unit:"km"}};function qs(n,o,t){let e=Cc[t];return!e||Math.max(Math.abs(n),Math.abs(o))<e.from?{a:n,b:o,unit:t}:{a:n/e.factor,b:o/e.factor,unit:e.unit}}function Hr(n,o){let t=n.trigger_config??null;if(!t)return u;let e=t.type||"threshold",i=n.trigger_entity_info?.unit_of_measurement??"",s=0,a="",c="";if(e==="threshold"){let p=n.trigger_current_value??null;if(p==null)return u;let g=t.trigger_above,m=t.trigger_below;if(g!=null&&m!=null){let f=(g+m)/2,y=Math.abs(g-m)/2||1;s=Math.min(100,Math.max(0,Math.abs(p-f)/y*100));let k=Math.abs(p-g)<=Math.abs(p-m)?g:m,x=qs(p,k,i);a=`${ct(x.a,"",o?.lang)} / ${K(x.b,o?.lang)}`,c=x.unit}else if(g!=null){let f=n.trigger_entity_info?.min,y=g>0?0:f!=null&&f<g?f:g<0?2*g:-100,k=g-y||1;s=Math.min(100,Math.max(0,(p-y)/k*100));let x=qs(p,g,i);a=`${ct(x.a,"",o?.lang)} / ${K(x.b,o?.lang)}`,c=x.unit}else if(m!=null){let f=n.trigger_entity_info?.max,y=f!=null&&f>m?f:m>0?m*2:m<0?0:100,k=y-m||1;s=Math.min(100,Math.max(0,(y-p)/k*100));let x=qs(p,m,i);a=`${ct(x.a,"",o?.lang)} / ${K(x.b,o?.lang)}`,c=x.unit}else if(t.trigger_equals!=null||t.trigger_not_equals!=null){let f=t.trigger_equals!=null?`= ${ct(t.trigger_equals,i,o?.lang)}`:`\u2260 ${ct(t.trigger_not_equals??0,i,o?.lang)}`;a=`${ct(p,"",o?.lang)} (${f})`,s=n.trigger_active?100:0}else return u}else if(e==="counter"){let p=t.trigger_target_value||1,g;if(t.trigger_delta_mode?(g=n.trigger_current_delta??null,g==null&&n.trigger_baseline_value!=null&&n.trigger_current_value!=null&&(g=n.trigger_current_value-n.trigger_baseline_value)):g=n.trigger_current_value??null,g==null)return u;s=Math.min(100,Math.max(0,g/p*100));let m=qs(g,p,i);a=`${ct(m.a,"",o?.lang)} / ${K(m.b,o?.lang)}`,c=m.unit}else if(e==="state_change"){let p=t.trigger_target_changes||1,g=n.trigger_current_value??null;if(g==null)return u;s=Math.min(100,Math.max(0,g/p*100)),a=`${K(g,o?.lang,0)} / ${K(p,o?.lang,0)}`}else if(e==="runtime"){let p=t.trigger_runtime_hours||100,g=n.trigger_current_value??null;if(g==null)return u;s=Math.min(100,Math.max(0,g/p*100)),a=`${ct(g,"",o?.lang)}h / ${K(p,o?.lang)}h`}else if(e==="due_date"){let p=n.trigger_current_value??null;if(p==null)return u;let g=t.trigger_days_before??0;s=p<=g?100:Math.max(0,100-(p-g)/30*100),a=Zt(Li(p),o?.lang)}else if(e==="compound"){let p=xe(t),g=t.conditions?.length||0;a=`${p} (${g})`,s=n.trigger_active?100:0}else return u;if(n.battery_fleet_task&&e==="threshold"&&n.trigger_current_value!=null){let p=Math.round(n.trigger_current_value),g=t.trigger_above??0;s=p>g?100:g>0?Math.max(0,p/(g+1)*100):0,a=r("battery_fleet_progress",o?.lang??"en").replace("{n}",K(p,o?.lang,0)),c=""}let d=s>=100,h=s>90?"var(--error-color, #f44336)":s>70?"var(--warning-color, #ff9800)":"var(--primary-color)";return l`
-    <div class="trigger-progress">
-      <div class="trigger-progress-bar">
-        <div class="trigger-progress-fill${d?" overflow":""}" style="width:${s}%;background:${h}"></div>
-      </div>
-      <span class="trigger-progress-label"><span class="trigger-progress-text"><span class="tp-num">${a}</span>${c?l` <span class="tp-unit">${c}</span>`:u}</span>${o?.trend?l`<i class="trend-arrow trend-${o.trend}" title="${r(`trend_${o.trend}`,o.lang??"en")}" aria-label="${r(`trend_${o.trend}`,o.lang??"en")}">${Rc[o.trend]}</i>`:u}</span>
-    </div>
-  `}function Lr(n,o,t){let e=Vt(n.trigger_config);if(!e||n.battery_fleet_task)return u;let i=o.get(Je(e,de(n.trigger_config)))||[],s=[];if(i.length>=2)s=i.map(w=>({ts:w.ts,val:w.val}));else{if(!n.history)return u;if(Ae(n.trigger_config))return u;for(let w of n.history)w.trigger_value!=null&&s.push({ts:st(w.timestamp),val:w.trigger_value})}if(n.trigger_current_value!=null&&!Ae(n.trigger_config)&&s.push({ts:Date.now(),val:n.trigger_current_value}),s.length<2)return u;s.sort((w,A)=>w.ts-A.ts);let a=jc,c=Ec,d=s.map(w=>w.val),h=Math.min(...d),p=Math.max(...d),g=p-h||1;h-=g*.1,p+=g*.1;let m=s[0].ts,y=s[s.length-1].ts-m||1,k=w=>(w-m)/y*a,x=w=>2+(1-(w-h)/(p-h))*(c-4),$=s;if($.length>Bo){let w=Math.ceil($.length/Bo);$=$.filter((A,D)=>D%w===0||D===$.length-1)}let b=$.map(w=>`${M(k(w.ts))},${M(x(w.val))}`).join(" "),j=n.trigger_active?"var(--error-color, #f44336)":"var(--primary-color)";return l`
-    <svg class="mini-sparkline" viewBox="0 0 ${a} ${c}" preserveAspectRatio="none" role="img" aria-label="${r("chart_mini_sparkline",t)}">
-      <polyline points="${b}" fill="none" stroke="${j}" stroke-width="1.5" stroke-linejoin="round" />
-    </svg>
-  `}function Fr(n,o,t="last-done"){let e=jn(n,o);return e?l`<span class="${t}" title="${r("last_performed",o)}: ${q(n,o)}">${e}</span>`:null}function Nr(n,o,t,e="due-text"){return(n==null?Fr(o,t,`${e} last-done`):null)??l`<span class="${e}">${Zt(n,t)}</span>`}function Uo(n,o){let t=o,e=ws(n);if(n.days_until_due==null||e<=0)return u;let i=n.trigger_config?.trigger_combinator==="all"&&n.last_performed&&n.next_due?Zi(n.last_performed.slice(0,10),n.next_due):null,{pct:s,overflow:a}=ks(n.interval_days,n.days_until_due,n.interval_unit,i??e),c="var(--success-color, #4caf50)";return n.status==="overdue"?c="var(--error-color, #f44336)":n.status==="due_soon"&&(c="var(--warning-color, #ff9800)"),l`
-    <div class="days-progress">
-      <div class="days-progress-labels">
-        <span>${n.last_performed?`${r("last_performed",t)}: ${q(n.last_performed,t)}`:""}</span>
-        <span>${n.next_due?`${r("next_due",t)}: ${q(n.next_due,t)}`:""}</span>
-      </div>
-      <div class="days-progress-bar" role="progressbar" aria-valuenow="${Math.round(s)}" aria-valuemin="0" aria-valuemax="100" aria-label="${r("days_progress",t)}">
-        <div class="days-progress-fill${a?" overflow":""}" style="width:${s}%;background:${c}"></div>
-      </div>
-      <div class="days-progress-text">${Zt(n.days_until_due,t)}</div>
-    </div>
-  `}var Bs=210,Yt=46,ue=14,me=12,Vo=14,Oc=20+Vo,Wo=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],Ac=Wo.map(n=>n.days),nt=class extends B{constructor(){super(...arguments);this.points=[];this.events=[];this.unit="";this.lang="en";this.thresholdAbove=null;this.thresholdBelow=null;this.targetValue=null;this.targetMark="\u25C6";this.forceZero=!1;this.integerTicks=!1;this.dataStart=null;this.projection=null;this.rangeDays=30;this.showRange=!0;this.busy=!1;this.hideOutliers=!1;this.showOutlierToggle=!0;this._width=0;this._hover=null;this._ro=null}connectedCallback(){super.connectedCallback(),this._ro=new ResizeObserver(t=>{let e=Math.floor(t[0]?.contentRect?.width||0);e&&Math.abs(e-this._width)>2&&(this._width=e)}),this._ro.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._ro?.disconnect(),this._ro=null}_emitRange(t){t!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:t},bubbles:!0,composed:!0}))}_toggleOutliers(){this.dispatchEvent(new CustomEvent("outlier-toggle",{detail:{hide:!this.hideOutliers},bubbles:!0,composed:!0}))}render(){let t=this._width||320,e=[...this.points].sort((s,a)=>s.ts-a.ts),i=this.lang;return l`
+  `,_([S({attribute:!1})],Oe.prototype,"hass",2),_([S()],Oe.prototype,"entityId",2),_([S({attribute:!1})],Oe.prototype,"onStates",2),_([S({attribute:!1})],Oe.prototype,"capSeconds",2),_([S({attribute:!1})],Oe.prototype,"rangeDays",2),_([S()],Oe.prototype,"lang",2),_([S({attribute:!1})],Oe.prototype,"history",2),_([S({attribute:!1})],Oe.prototype,"current",2),_([S({attribute:!1})],Oe.prototype,"target",2),_([S()],Oe.prototype,"revision",2),_([v()],Oe.prototype,"_rows",2);customElements.get("maintenance-runtime-bars")||customElements.define("maintenance-runtime-bars",Oe);var tn=210,Xe=46,gt=14,_t=12,vl=14,jd=20+vl,yl=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],Ed=yl.map(i=>i.days),ae=class extends B{constructor(){super(...arguments);this.points=[];this.events=[];this.unit="";this.lang="en";this.thresholdAbove=null;this.thresholdBelow=null;this.targetValue=null;this.targetMark="\u25C6";this.forceZero=!1;this.integerTicks=!1;this.dataStart=null;this.projection=null;this.rangeDays=30;this.showRange=!0;this.busy=!1;this.hideOutliers=!1;this.showOutlierToggle=!0;this._width=0;this._hover=null;this._ro=null}connectedCallback(){super.connectedCallback(),this._ro=new ResizeObserver(e=>{let t=Math.floor(e[0]?.contentRect?.width||0);t&&Math.abs(t-this._width)>2&&(this._width=t)}),this._ro.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._ro?.disconnect(),this._ro=null}_emitRange(e){e!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:e},bubbles:!0,composed:!0}))}_toggleOutliers(){this.dispatchEvent(new CustomEvent("outlier-toggle",{detail:{hide:!this.hideOutliers},bubbles:!0,composed:!0}))}render(){let e=this._width||320,t=[...this.points].sort((s,o)=>s.ts-o.ts),r=this.lang;return l`
       <div class="chart-wrap">
         ${this.showRange?l`<div class="range-chips" role="group">
               ${this.showOutlierToggle?l`<button
                     class="range-chip outlier-chip ${this.hideOutliers?"active":""}"
                     ?disabled=${this.busy}
-                    title=${r("hide_outliers",i)}
+                    title=${a("hide_outliers",r)}
                     @click=${()=>this._toggleOutliers()}
                   ><ha-icon icon="mdi:filter-variant"></ha-icon></button>`:u}
-              ${Wo.map(s=>{let a=s.days!==this.rangeDays&&ai(s.days,Ac,this.dataStart,Date.now());return l`<button
+              ${yl.map(s=>{let o=s.days!==this.rangeDays&&pi(s.days,Ed,this.dataStart,Date.now());return l`<button
                   class="range-chip ${this.rangeDays===s.days?"active":""}"
-                  ?disabled=${this.busy||a}
-                  title=${a&&this.dataStart!==null?r("timeline_range_no_more",i).split("{date}").join(q(new Date(this.dataStart).toISOString(),i)):""}
+                  ?disabled=${this.busy||o}
+                  title=${o&&this.dataStart!==null?a("timeline_range_no_more",r).split("{date}").join(F(new Date(this.dataStart).toISOString(),r)):""}
                   @click=${()=>this._emitRange(s.days)}
-                >${r(s.key,i)}</button>`})}
+                >${a(s.key,r)}</button>`})}
             </div>`:u}
-        ${e.length<2?l`<div class="chart-empty">
-              <ha-icon icon="mdi:chart-line"></ha-icon> ${r("loading_chart",i)}
-            </div>`:this._renderSvg(t,e)}
+        ${t.length<2?l`<div class="chart-empty">
+              <ha-icon icon="mdi:chart-line"></ha-icon> ${a("loading_chart",r)}
+            </div>`:this._renderSvg(e,t)}
       </div>
-    `}_renderSvg(t,e){let i=this.lang,s=t-Yt-ue,a=Bs-Oc,c=a-me,d=1/0,h=-1/0;for(let P of e)d=Math.min(d,P.min??P.val),h=Math.max(h,P.max??P.val);this.thresholdAbove!=null&&(d=Math.min(d,this.thresholdAbove),h=Math.max(h,this.thresholdAbove)),this.thresholdBelow!=null&&(d=Math.min(d,this.thresholdBelow),h=Math.max(h,this.thresholdBelow)),this.targetValue!=null&&(d=Math.min(d,this.targetValue),h=Math.max(h,this.targetValue)),this.forceZero&&(d=Math.min(d,0));let p=(h-d||1)*.06,g=this.forceZero&&d>=0?0:d>=0?Math.max(0,d-p):d-p,{ticks:m,niceMin:f,niceMax:y}=De(g,h+p,4,this.integerTicks);d>=0&&f<0&&(f=0,m=m.filter(P=>P>=0));let k=m.length>1?m[1]-m[0]:0,x=e[0].ts,$=this.projection&&this.projection.length===2?this.projection[1].ts:null,b=$!=null?Math.max(e[e.length-1].ts,$):e[e.length-1].ts,j=b-x||1,w=P=>Yt+(P-x)/j*s,A=P=>me+(1-(P-f)/(y-f||1))*c,D=e.map(P=>`${M(w(P.ts))},${M(A(P.val))}`).join(" "),E=`M${M(w(e[0].ts))},${a} `+e.map(P=>`L${M(w(P.ts))},${M(A(P.val))}`).join(" ")+` L${M(w(e[e.length-1].ts))},${a} Z`,O="",S=e.filter(P=>P.min!=null&&P.max!=null);if(S.length>=2){let P=S.map(ft=>`${M(w(ft.ts))},${M(A(ft.max))}`),Z=[...S].reverse().map(ft=>`${M(w(ft.ts))},${M(A(ft.min))}`);O=`M${P[0]} `+P.slice(1).map(ft=>`L${ft}`).join(" ")+` L${Z.join(" L")} Z`}let H=[];if(this.thresholdBelow!=null){let P=A(this.thresholdBelow);H.push({y:P,h:Math.max(0,a-P),lineY:P,label:`\u25BC ${he(this.thresholdBelow,i)}`,labelY:Math.min(a-4,P+13)})}if(this.thresholdAbove!=null){let P=A(this.thresholdAbove);H.push({y:me,h:Math.max(0,P-me),lineY:P,label:`\u25B2 ${he(this.thresholdAbove,i)}`,labelY:Math.max(me+11,P-5)})}let N=e[e.length-1],W=(this.events||[]).filter(P=>P.ts>=x&&P.ts<=b),Q=oi(x,b,Math.max(2,Math.min(5,Math.floor(s/110)+1))),it=this._hover;return l`
+    `}_renderSvg(e,t){let r=this.lang,s=e-Xe-gt,o=tn-jd,c=o-_t,d=1/0,p=-1/0;for(let M of t)d=Math.min(d,M.min??M.val),p=Math.max(p,M.max??M.val);this.thresholdAbove!=null&&(d=Math.min(d,this.thresholdAbove),p=Math.max(p,this.thresholdAbove)),this.thresholdBelow!=null&&(d=Math.min(d,this.thresholdBelow),p=Math.max(p,this.thresholdBelow)),this.targetValue!=null&&(d=Math.min(d,this.targetValue),p=Math.max(p,this.targetValue)),this.forceZero&&(d=Math.min(d,0));let h=(p-d||1)*.06,m=this.forceZero&&d>=0?0:d>=0?Math.max(0,d-h):d-h,{ticks:g,niceMin:f,niceMax:y}=It(m,p+h,4,this.integerTicks);d>=0&&f<0&&(f=0,g=g.filter(M=>M>=0));let w=g.length>1?g[1]-g[0]:0,j=t[0].ts,k=this.projection&&this.projection.length===2?this.projection[1].ts:null,b=k!=null?Math.max(t[t.length-1].ts,k):t[t.length-1].ts,E=b-j||1,x=M=>Xe+(M-j)/E*s,P=M=>_t+(1-(M-f)/(y-f||1))*c,T=t.map(M=>`${D(x(M.ts))},${D(P(M.val))}`).join(" "),I=`M${D(x(t[0].ts))},${o} `+t.map(M=>`L${D(x(M.ts))},${D(P(M.val))}`).join(" ")+` L${D(x(t[t.length-1].ts))},${o} Z`,C="",$=t.filter(M=>M.min!=null&&M.max!=null);if($.length>=2){let M=$.map(ve=>`${D(x(ve.ts))},${D(P(ve.max))}`),ee=[...$].reverse().map(ve=>`${D(x(ve.ts))},${D(P(ve.min))}`);C=`M${M[0]} `+M.slice(1).map(ve=>`L${ve}`).join(" ")+` L${ee.join(" L")} Z`}let L=[];if(this.thresholdBelow!=null){let M=P(this.thresholdBelow);L.push({y:M,h:Math.max(0,o-M),lineY:M,label:`\u25BC ${ht(this.thresholdBelow,r)}`,labelY:Math.min(o-4,M+13)})}if(this.thresholdAbove!=null){let M=P(this.thresholdAbove);L.push({y:_t,h:Math.max(0,M-_t),lineY:M,label:`\u25B2 ${ht(this.thresholdAbove,r)}`,labelY:Math.max(_t+11,M-5)})}let q=t[t.length-1],W=(this.events||[]).filter(M=>M.ts>=j&&M.ts<=b),J=ui(j,b,Math.max(2,Math.min(5,Math.floor(s/110)+1))),ne=this._hover;return l`
       <div class="svg-holder">
         <svg
           class="chart-svg"
-          viewBox="0 0 ${t} ${Bs}"
-          width=${t}
-          height=${Bs}
+          viewBox="0 0 ${e} ${tn}"
+          width=${e}
+          height=${tn}
           role="img"
-          aria-label=${r("chart_sparkline",i)}
-          @pointermove=${P=>this._onPointer(P,e,w,A,t)}
-          @pointerdown=${P=>this._onPointer(P,e,w,A,t)}
+          aria-label=${a("chart_sparkline",r)}
+          @pointermove=${M=>this._onPointer(M,t,x,P,e)}
+          @pointerdown=${M=>this._onPointer(M,t,x,P,e)}
           @pointerleave=${()=>this._hover=null}
         >
           <defs>
-            <clipPath id="plot"><rect x="${Yt}" y="${me}" width="${s}" height="${c}" /></clipPath>
-            ${H.length?J`<clipPath id="danger">${H.map(P=>J`<rect x="${Yt}" y="${M(P.y)}" width="${s}" height="${M(P.h)}" />`)}</clipPath>`:u}
+            <clipPath id="plot"><rect x="${Xe}" y="${_t}" width="${s}" height="${c}" /></clipPath>
+            ${L.length?te`<clipPath id="danger">${L.map(M=>te`<rect x="${Xe}" y="${D(M.y)}" width="${s}" height="${D(M.h)}" />`)}</clipPath>`:u}
             <!-- Diagonal hatch so the danger zone reads without relying on the
                  red tint alone (dark-theme contrast + colour-blind support). -->
             <pattern id="dangerHatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
@@ -6743,63 +6554,63 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
             </pattern>
           </defs>
 
-          ${m.map(P=>{let Z=A(P);return Z<me-1||Z>a+1?u:J`
-              <line x1="${Yt}" y1="${M(Z)}" x2="${t-ue}" y2="${M(Z)}"
+          ${g.map(M=>{let ee=P(M);return ee<_t-1||ee>o+1?u:te`
+              <line x1="${Xe}" y1="${D(ee)}" x2="${e-gt}" y2="${D(ee)}"
                 stroke="var(--divider-color)" stroke-width="1" opacity="0.6" />
-              <text x="${Yt-7}" y="${M(Z+3.5)}" text-anchor="end" class="tick-label">${_a(P,k,i)}</text>`})}
+              <text x="${Xe-7}" y="${D(ee+3.5)}" text-anchor="end" class="tick-label">${La(M,w,r)}</text>`})}
 
-          ${H.map(P=>J`<rect x="${Yt}" y="${M(P.y)}" width="${s}" height="${M(P.h)}"
+          ${L.map(M=>te`<rect x="${Xe}" y="${D(M.y)}" width="${s}" height="${D(M.h)}"
               fill="url(#dangerHatch)" />`)}
 
-          ${O?J`<path d="${O}" fill="var(--primary-color)" opacity="0.08" clip-path="url(#plot)" />`:u}
-          <path d="${E}" fill="var(--primary-color)" opacity="0.10" clip-path="url(#plot)" />
-          <polyline points="${D}" fill="none" stroke="var(--primary-color)" stroke-width="2"
+          ${C?te`<path d="${C}" fill="var(--primary-color)" opacity="0.08" clip-path="url(#plot)" />`:u}
+          <path d="${I}" fill="var(--primary-color)" opacity="0.10" clip-path="url(#plot)" />
+          <polyline points="${T}" fill="none" stroke="var(--primary-color)" stroke-width="2"
             stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot)" />
-          ${H.length?J`<polyline points="${D}" fill="none" stroke="var(--error-color, #f44336)" stroke-width="2"
+          ${L.length?te`<polyline points="${T}" fill="none" stroke="var(--error-color, #f44336)" stroke-width="2"
                 stroke-linejoin="round" stroke-linecap="round" clip-path="url(#danger)" />`:u}
 
-          ${H.map(P=>J`
-              <line x1="${Yt}" y1="${M(P.lineY)}" x2="${t-ue}" y2="${M(P.lineY)}"
+          ${L.map(M=>te`
+              <line x1="${Xe}" y1="${D(M.lineY)}" x2="${e-gt}" y2="${D(M.lineY)}"
                 stroke="var(--error-color, #f44336)" stroke-width="1.5" stroke-dasharray="6,4" />
-              <text x="${t-ue-4}" y="${M(P.labelY)}" text-anchor="end" class="zone-label">${P.label}</text>`)}
+              <text x="${e-gt-4}" y="${D(M.labelY)}" text-anchor="end" class="zone-label">${M.label}</text>`)}
 
-          ${this.targetValue!=null?J`<line x1="${Yt}" y1="${M(A(this.targetValue))}" x2="${t-ue}" y2="${M(A(this.targetValue))}"
+          ${this.targetValue!=null?te`<line x1="${Xe}" y1="${D(P(this.targetValue))}" x2="${e-gt}" y2="${D(P(this.targetValue))}"
                 stroke="var(--error-color, #f44336)" stroke-width="1.5" stroke-dasharray="6,4" />
-              <text x="${t-ue-4}" y="${M(A(this.targetValue)-5)}" text-anchor="end" class="zone-label">${this.targetMark} ${he(this.targetValue,i)} ${this.unit}</text>`:u}
+              <text x="${e-gt-4}" y="${D(P(this.targetValue)-5)}" text-anchor="end" class="zone-label">${this.targetMark} ${ht(this.targetValue,r)} ${this.unit}</text>`:u}
 
-          ${this.projection&&this.projection.length===2?J`<line x1="${M(w(this.projection[0].ts))}" y1="${M(A(this.projection[0].val))}"
-                x2="${M(Math.min(w(this.projection[1].ts),t-ue))}" y2="${M(A(Math.max(f,Math.min(y,this.projection[1].val))))}"
+          ${this.projection&&this.projection.length===2?te`<line x1="${D(x(this.projection[0].ts))}" y1="${D(P(this.projection[0].val))}"
+                x2="${D(Math.min(x(this.projection[1].ts),e-gt))}" y2="${D(P(Math.max(f,Math.min(y,this.projection[1].val))))}"
                 stroke="var(--warning-color, #ff9800)" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8" />`:u}
 
-          ${Q.map((P,Z)=>{let ft=w(P),Nt=Z===0?"start":Z===Q.length-1?"end":"middle",ot=ni(P,i,x,b);return Z>0&&ot===ni(Q[Z-1],i,x,b)?u:J`<text x="${M(ft)}" y="${Bs-5}" text-anchor="${Nt}" class="tick-label">${ot}</text>`})}
+          ${J.map((M,ee)=>{let ve=x(M),Be=ee===0?"start":ee===J.length-1?"end":"middle",le=di(M,r,j,b);return ee>0&&le===di(J[ee-1],r,j,b)?u:te`<text x="${D(ve)}" y="${tn-5}" text-anchor="${Be}" class="tick-label">${le}</text>`})}
 
-          <line x1="${Yt}" y1="${a}" x2="${t-ue}" y2="${a}" stroke="var(--divider-color)" stroke-width="1" />
+          <line x1="${Xe}" y1="${o}" x2="${e-gt}" y2="${o}" stroke="var(--divider-color)" stroke-width="1" />
 
-          ${W.map(P=>{let Z=w(P.ts),ft=P.type==="completed"?"var(--success-color, #4caf50)":P.type==="skipped"?"var(--warning-color, #ff9800)":"var(--info-color, #2196f3)";return J`
-              <line x1="${M(Z)}" y1="${me}" x2="${M(Z)}" y2="${a}" stroke="${ft}" stroke-width="1" opacity="0.14" />
-              <rect x="${M(Z-1.5)}" y="${a+3}" width="3" height="${Vo-6}" rx="1.5" fill="${ft}">
-                <title>${Ie(P.ts,i)}</title>
+          ${W.map(M=>{let ee=x(M.ts),ve=M.type==="completed"?"var(--success-color, #4caf50)":M.type==="skipped"?"var(--warning-color, #ff9800)":"var(--info-color, #2196f3)";return te`
+              <line x1="${D(ee)}" y1="${_t}" x2="${D(ee)}" y2="${o}" stroke="${ve}" stroke-width="1" opacity="0.14" />
+              <rect x="${D(ee-1.5)}" y="${o+3}" width="3" height="${vl-6}" rx="1.5" fill="${ve}">
+                <title>${Ht(M.ts,r)}</title>
               </rect>`})}
 
-          ${it?J`
-                <line x1="${M(it.x)}" y1="${me}" x2="${M(it.x)}" y2="${a}"
+          ${ne?te`
+                <line x1="${D(ne.x)}" y1="${_t}" x2="${D(ne.x)}" y2="${o}"
                   stroke="var(--secondary-text-color)" stroke-width="1" stroke-dasharray="3,3" opacity="0.7" />
-                <circle cx="${M(it.x)}" cy="${M(it.y)}" r="4.5" fill="var(--primary-color)"
-                  stroke="var(--card-background-color, #fff)" stroke-width="2" />`:J`<circle cx="${M(w(N.ts))}" cy="${M(A(N.val))}" r="4" fill="var(--primary-color)"
+                <circle cx="${D(ne.x)}" cy="${D(ne.y)}" r="4.5" fill="var(--primary-color)"
+                  stroke="var(--card-background-color, #fff)" stroke-width="2" />`:te`<circle cx="${D(x(q.ts))}" cy="${D(P(q.val))}" r="4" fill="var(--primary-color)"
                 stroke="var(--card-background-color, #fff)" stroke-width="1.5" />`}
         </svg>
-        ${it?l`<div
+        ${ne?l`<div
               class="hover-chip"
-              style="left:${Math.min(Math.max(it.x,70),t-70)}px"
+              style="left:${Math.min(Math.max(ne.x,70),e-70)}px"
             >
-              <div class="hover-date">${Ie(it.p.ts,i)}</div>
+              <div class="hover-date">${Ht(ne.p.ts,r)}</div>
               <div class="hover-val">
-                ${ct(it.p.val,this.unit,i)}
-                ${it.p.min!=null&&it.p.max!=null?l`<span class="hover-range">(${he(it.p.min,i)}–${he(it.p.max,i)})</span>`:u}
+                ${me(ne.p.val,this.unit,r)}
+                ${ne.p.min!=null&&ne.p.max!=null?l`<span class="hover-range">(${ht(ne.p.min,r)}–${ht(ne.p.max,r)})</span>`:u}
               </div>
             </div>`:u}
       </div>
-    `}_onPointer(t,e,i,s,a){let d=t.currentTarget.getBoundingClientRect(),h=(t.clientX-d.left)/d.width*a;if(h<Yt-8||h>a-ue+8){this._hover=null;return}let p=e[0],g=1/0;for(let m of e){let f=Math.abs(i(m.ts)-h);f<g&&(g=f,p=m)}this._hover={x:i(p.ts),y:s(p.val),p}}};nt.styles=F`
+    `}_onPointer(e,t,r,s,o){let d=e.currentTarget.getBoundingClientRect(),p=(e.clientX-d.left)/d.width*o;if(p<Xe-8||p>o-gt+8){this._hover=null;return}let h=t[0],m=1/0;for(let g of t){let f=Math.abs(r(g.ts)-p);f<m&&(m=f,h=g)}this._hover={x:r(h.ts),y:s(h.val),p:h}}};ae.styles=N`
     :host { display: block; width: 100%; }
     .chart-wrap { position: relative; }
     .range-chips { display: flex; gap: 4px; justify-content: flex-end; margin-bottom: 2px; }
@@ -6834,292 +6645,266 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
     .hover-date { font-size: 10.5px; color: var(--secondary-text-color); }
     .hover-val { font-size: 12.5px; font-weight: 600; color: var(--primary-text-color); }
     .hover-range { font-weight: 400; color: var(--secondary-text-color); font-size: 11px; }
-  `,_([T({attribute:!1})],nt.prototype,"points",2),_([T({attribute:!1})],nt.prototype,"events",2),_([T()],nt.prototype,"unit",2),_([T()],nt.prototype,"lang",2),_([T({attribute:!1})],nt.prototype,"thresholdAbove",2),_([T({attribute:!1})],nt.prototype,"thresholdBelow",2),_([T({attribute:!1})],nt.prototype,"targetValue",2),_([T()],nt.prototype,"targetMark",2),_([T({type:Boolean})],nt.prototype,"forceZero",2),_([T({type:Boolean})],nt.prototype,"integerTicks",2),_([T({attribute:!1})],nt.prototype,"dataStart",2),_([T({attribute:!1})],nt.prototype,"projection",2),_([T({attribute:!1})],nt.prototype,"rangeDays",2),_([T({type:Boolean})],nt.prototype,"showRange",2),_([T({type:Boolean})],nt.prototype,"busy",2),_([T({type:Boolean})],nt.prototype,"hideOutliers",2),_([T({type:Boolean})],nt.prototype,"showOutlierToggle",2),_([v()],nt.prototype,"_width",2),_([v()],nt.prototype,"_hover",2);customElements.get("maintenance-trigger-chart")||customElements.define("maintenance-trigger-chart",nt);function Ko(n){let o=(n??"").trim().toLowerCase();return o==="on"||o==="open"||o==="true"?1:o==="off"||o==="closed"||o==="false"?0:null}function Pc(n,o,t){if(n.length<2)return null;let e=t.now??Date.now(),i=Math.max(0,o.trigger_for_minutes??0)*6e4,s=o.trigger_from_state?Ko(o.trigger_from_state):null,a=o.trigger_to_state?Ko(o.trigger_to_state):null;if(o.trigger_from_state&&s===null||o.trigger_to_state&&a===null)return null;let c=[...n].sort((b,j)=>b.ts-j.ts),d=[];for(let b of c){let j=d[d.length-1];(!j||j.level!==b.val)&&d.push({start:b.ts,level:b.val})}let h=b=>(b+1<d.length?d[b+1].start:e)-d[b].start>=i,p=(b,j,w)=>{let A=b[b.length-1];A&&A.val!==w&&b.push({ts:j,val:A.val}),b.push({ts:j,val:w})};if((o.trigger_target_changes??1)===1&&a!==null){let b=[];d.forEach((w,A)=>p(b,w.start,w.level===a&&h(A)?1:0));let j=b[b.length-1]?.val??0;return b.push({ts:e,val:j}),{points:b,mode:"alarm"}}let m=t.since??d[0].start,f=0,y=[];for(let b=1;b<d.length;b++){let j=d[b-1],w=d[b];s!==null&&j.level!==s||a!==null&&w.level!==a||!h(b)||w.start<m||(f+=1,y.push(w.start))}let k=Math.max(0,(t.current??f)-f),x=[{ts:Math.max(m,d[0].start),val:k}],$=k;for(let b of y)$+=1,p(x,b,$);return x.push({ts:e,val:$}),{points:x,mode:"count"}}function Mc(n){if(n.length<4)return n;let o=n.map(h=>h.val).sort((h,p)=>h-p),t=h=>{let p=(o.length-1)*h,g=Math.floor(p),m=Math.ceil(p);return o[g]+(o[m]-o[g])*(p-g)},e=t(.25),i=t(.75),s=i-e;if(s===0)return n;let a=e-1.5*s,c=i+1.5*s,d=n.filter(h=>h.val>=a&&h.val<=c);return d.length>=2?d:n}function Go(n,o){let t=n.trigger_config;if(!t)return u;if(gt())return Lc(n,o);let e=o.lang,i=n.trigger_entity_info,s=n.trigger_entity_infos,a=Vt(t)||"",c=i?.friendly_name||a||"\u2014",d=ce(t),h=i?.unit_of_measurement||"",p=n.trigger_current_value,g=t.type||"threshold",m=d.length>1,f=Yo(n,h,o);return l`
-    <h3>${r("trigger",e)}</h3>
-    <div class="trigger-card">
-      <div class="trigger-header">
-        <ha-icon icon="mdi:pulse" style="color: var(--primary-color); --mdc-icon-size: 20px;"></ha-icon>
-        <div>
-          ${m?l`
-            <div class="trigger-entity-name">${d.length} ${r("entities",e)} (${t.entity_logic||"any"})</div>
-            <div class="trigger-entity-id">${d.map((y,k)=>l`${k>0?", ":""}<span class="entity-link" @click=${x=>Ge(x,y)}>${y}</span>`)}${t.attribute?` \u2192 ${t.attribute}`:""}</div>
-          `:l`
-            <div class="trigger-entity-name">${c}</div>
-            <div class="trigger-entity-id">${a?l`<span class="entity-link" @click=${y=>Ge(y,a)}>${a}</span>`:""}${t.attribute?` \u2192 ${t.attribute}`:""}</div>
-          `}
-        </div>
-        <span class="status-badge ${n.trigger_active?"triggered":"ok"}" style="margin-left: auto;">
-          ${n.trigger_active?r("triggered",e):r("ok",e)}
-        </span>
-      </div>
-
-      ${f?Qo(f,e):p!=null&&!Di(t)?l`
-              <div class="trigger-value-row">
-                <span class="trigger-current ${n.trigger_active?"active":""}">${g==="due_date"&&typeof p=="number"?Zt(Li(p),e):Ae(t)&&typeof p=="number"?Bt(Math.floor(p*10)/10,"day",e):typeof p=="number"?ct(p,"",e):p}</span>
-                ${h&&!Ae(t)?l`<span class="trigger-unit">${h}</span>`:u}
-              </div>
-            `:u}
-
-      <div class="trigger-limits">
-        ${g==="threshold"?l`
-          ${t.trigger_above!=null?l`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${r("threshold_above",e)}: ${Qt(K(t.trigger_above,e),h,e)}</span>`:u}
-          ${t.trigger_below!=null?l`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${r("threshold_below",e)}: ${Qt(K(t.trigger_below,e),h,e)}</span>`:u}
-          ${t.trigger_equals!=null?l`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> = ${Qt(K(t.trigger_equals,e),h,e)}</span>`:u}
-          ${t.trigger_not_equals!=null?l`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ≠ ${Qt(K(t.trigger_not_equals,e),h,e)}</span>`:u}
-          ${t.trigger_for_minutes?l`<span class="trigger-limit-item"><span class="dot range" aria-hidden="true"></span> ${r("beta_rules_for",e).replace("{duration}",Sn(t.trigger_for_minutes,e))}</span>`:u}
-        `:u}
-        ${g==="state_change"?l`
-          ${t.trigger_target_changes!=null?l`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${r("target_changes",e)}: ${t.trigger_target_changes}</span>`:u}
-        `:u}
-        ${g==="runtime"?l`
-          ${t.trigger_runtime_hours!=null?l`<span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${r("runtime_hours",e)}: ${t.trigger_runtime_hours}h</span>`:u}
-        `:u}
-        ${g==="due_date"?l`
-          <span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${r("days_before",e)}: ${t.trigger_days_before??0}</span>
-        `:u}
-        ${g==="compound"?l`
-          <span class="trigger-limit-item"><span class="dot warn" aria-hidden="true"></span> ${r("compound_logic",e)}: ${xe(t)}</span>
-          ${(t.conditions||[]).map((y,k)=>l`
-            <span class="trigger-limit-item"><span class="dot range" aria-hidden="true"></span> ${k+1}. ${r(y.type==="due_date"?"trigger_type_due_date":y.type==="idle"?"trigger_type_idle":y.type||"unknown",e)}: ${ce(y).map((x,$)=>l`${$>0?", ":""}<span class="entity-link" @click=${b=>Ge(b,x)}>${x}</span>`)}</span>
-          `)}
-        `:u}
-      </div>
-
-      ${s&&s.length>1?l`
-        <div class="trigger-entity-list">
-          ${s.map(y=>l`
-            <span class="trigger-entity-id">${y.friendly_name} (<span class="entity-link" @click=${k=>Ge(k,y.entity_id)}>${y.entity_id}</span>)</span>
-          `)}
-        </div>
-      `:u}
-
-      ${Jo(n,h,o)}
-    </div>
-  `}function Dc(n,o){n.preventDefault(),history.pushState(null,"",`/history?entity_id=${o.map(encodeURIComponent).join(",")}`),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}}))}var Us=88,ui=28,Ic=48;function zc(n,o,t=null){if(!n||n.length<2)return u;let e=t!==null&&Number.isFinite(t)&&n[n.length-1].ts<Date.now()?[...n,{ts:Date.now(),val:t}]:n,i=Math.max(1,Math.ceil(e.length/Ic)),s=[];for(let w=0;w<e.length;w+=i)s.push(e[w]);s[s.length-1]!==e[e.length-1]&&s.push(e[e.length-1]);let a=(o.type||"threshold")==="threshold"?[o.trigger_above,o.trigger_below].filter(w=>typeof w=="number"):[],c=s.map(w=>w.val),d=Math.min(...c),h=Math.max(...c),p=h-d||Math.abs(h)||1,g=a.filter(w=>w>=d-2*p&&w<=h+2*p);for(let w of g)d=Math.min(d,w),h=Math.max(h,w);let m=h-d||1,f=s[0].ts,y=s[s.length-1].ts,k=w=>y===f?0:(w-f)/(y-f)*(Us-2)+1,x=w=>ui-2-(w-d)/m*(ui-4),$=s.map((w,A)=>`${A?"L":"M"}${M(k(w.ts))},${M(x(w.val))}`).join(" "),b=s[s.length-1].val,j=o.trigger_above!=null&&b>o.trigger_above||o.trigger_below!=null&&b<o.trigger_below;return l`<svg class="sensor-trend ${j?"past":""}" viewBox="0 0 ${Us} ${ui}" width=${Us} height=${ui}
+  `,_([S({attribute:!1})],ae.prototype,"points",2),_([S({attribute:!1})],ae.prototype,"events",2),_([S()],ae.prototype,"unit",2),_([S()],ae.prototype,"lang",2),_([S({attribute:!1})],ae.prototype,"thresholdAbove",2),_([S({attribute:!1})],ae.prototype,"thresholdBelow",2),_([S({attribute:!1})],ae.prototype,"targetValue",2),_([S()],ae.prototype,"targetMark",2),_([S({type:Boolean})],ae.prototype,"forceZero",2),_([S({type:Boolean})],ae.prototype,"integerTicks",2),_([S({attribute:!1})],ae.prototype,"dataStart",2),_([S({attribute:!1})],ae.prototype,"projection",2),_([S({attribute:!1})],ae.prototype,"rangeDays",2),_([S({type:Boolean})],ae.prototype,"showRange",2),_([S({type:Boolean})],ae.prototype,"busy",2),_([S({type:Boolean})],ae.prototype,"hideOutliers",2),_([S({type:Boolean})],ae.prototype,"showOutlierToggle",2),_([v()],ae.prototype,"_width",2),_([v()],ae.prototype,"_hover",2);customElements.get("maintenance-trigger-chart")||customElements.define("maintenance-trigger-chart",ae);function rn(i){let n=i?.history||[];return`${i?.trigger_active?1:0}|${n.length}|${n[n.length-1]?.timestamp??""}`}function Od(i){let n=(i??"").trim().toLowerCase();return n==="on"||n==="open"||n==="true"?1:n==="off"||n==="closed"||n==="false"?0:null}function xl(i){let n=Tr(i);if(!n.length)return null;let e=new Set(n.map(r=>Od(r))),[t]=e;return e.size===1&&t!==null?t:void 0}function Cd(i,n,e){if(i.length<2)return null;let t=e.now??Date.now(),r=Math.max(0,n.trigger_for_minutes??0)*6e4,s=xl(n.trigger_from_state),o=xl(n.trigger_to_state);if(s===void 0||o===void 0)return null;let c=[...i].sort((b,E)=>b.ts-E.ts),d=[];for(let b of c){let E=d[d.length-1];(!E||E.level!==b.val)&&d.push({start:b.ts,level:b.val})}let p=b=>(b+1<d.length?d[b+1].start:t)-d[b].start>=r,h=(b,E,x)=>{let P=b[b.length-1];P&&P.val!==x&&b.push({ts:E,val:P.val}),b.push({ts:E,val:x})};if((n.trigger_target_changes??1)===1&&o!==null){let b=[];d.forEach((x,P)=>h(b,x.start,x.level===o&&p(P)?1:0));let E=b[b.length-1]?.val??0;return b.push({ts:t,val:E}),{points:b,mode:"alarm"}}let g=e.since??d[0].start,f=0,y=[];for(let b=1;b<d.length;b++){let E=d[b-1],x=d[b];s!==null&&E.level!==s||o!==null&&x.level!==o||!p(b)||x.start<g||(f+=1,y.push(x.start))}let w=Math.max(0,(e.current??f)-f),j=[{ts:Math.max(g,d[0].start),val:w}],k=w;for(let b of y)k+=1,h(j,b,k);return j.push({ts:t,val:k}),{points:j,mode:"count"}}function Rd(i){if(i.length<4)return i;let n=i.map(p=>p.val).sort((p,h)=>p-h),e=p=>{let h=(n.length-1)*p,m=Math.floor(h),g=Math.ceil(h);return n[m]+(n[g]-n[m])*(h-m)},t=e(.25),r=e(.75),s=r-t;if(s===0)return i;let o=t-1.5*s,c=r+1.5*s,d=i.filter(p=>p.val>=o&&p.val<=c);return d.length>=2?d:i}function wl(i,n){return i.trigger_config?Hd(i,n):u}function Pd(i,n){i.preventDefault(),history.pushState(null,"",`/history?entity_id=${n.map(encodeURIComponent).join(",")}`),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}}))}var nn=88,vi=28,Md=48;function Dd(i,n,e=null){if(!i||i.length<2)return u;let t=e!==null&&Number.isFinite(e)&&i[i.length-1].ts<Date.now()?[...i,{ts:Date.now(),val:e}]:i,r=Math.max(1,Math.ceil(t.length/Md)),s=[];for(let x=0;x<t.length;x+=r)s.push(t[x]);s[s.length-1]!==t[t.length-1]&&s.push(t[t.length-1]);let o=(n.type||"threshold")==="threshold"?[n.trigger_above,n.trigger_below].filter(x=>typeof x=="number"):[],c=s.map(x=>x.val),d=Math.min(...c),p=Math.max(...c),h=p-d||Math.abs(p)||1,m=o.filter(x=>x>=d-2*h&&x<=p+2*h);for(let x of m)d=Math.min(d,x),p=Math.max(p,x);let g=p-d||1,f=s[0].ts,y=s[s.length-1].ts,w=x=>y===f?0:(x-f)/(y-f)*(nn-2)+1,j=x=>vi-2-(x-d)/g*(vi-4),k=s.map((x,P)=>`${P?"L":"M"}${D(w(x.ts))},${D(j(x.val))}`).join(" "),b=s[s.length-1].val,E=n.trigger_above!=null&&b>n.trigger_above||n.trigger_below!=null&&b<n.trigger_below;return l`<svg class="sensor-trend ${E?"past":""}" viewBox="0 0 ${nn} ${vi}" width=${nn} height=${vi}
     preserveAspectRatio="none" aria-hidden="true">
-    ${g.map(w=>J`<line class="sensor-trend-limit" x1="0" x2=${Us} y1=${M(x(w))} y2=${M(x(w))}></line>`)}
-    <path class="sensor-trend-area" d=${`${$} L${M(k(y))},${ui} L${M(k(f))},${ui} Z`}></path>
-    <path class="sensor-trend-line" d=${$}></path>
-  </svg>`}function qr(n){return n.type!=="state_change"&&n.type!=="runtime"&&!Ar(n)}function Hc(n,o,t){let e=o.lang,i=o.hass,s=i?.states?.[n.entityId],a=(t.trigger_entity_infos||[]).find(m=>m.entity_id===n.entityId)??(t.trigger_entity_info?.entity_id===n.entityId?t.trigger_entity_info:void 0),c=s?.attributes?.unit_of_measurement??a?.unit_of_measurement??"",d=s?.attributes?.friendly_name||a?.friendly_name||n.entityId,h=i,p="\u2014";s&&(n.cond.attribute?p=h?.formatEntityAttributeValue?.(s,n.cond.attribute)??String(s.attributes?.[n.cond.attribute]??"\u2014"):p=h?.formatEntityState?.(s)??Qt(s.state,c,e));let g=m=>Ge(m,n.entityId);return l`
-    <div class="sensor-row" role="button" tabindex="0" data-entity=${n.entityId} title=${d}
-      @click=${g}
-      @keydown=${qt(g)}>
-      ${s&&customElements.get("state-badge")?l`<state-badge class="sensor-badge" .hass=${i} .stateObj=${s} stateColor></state-badge>`:l`<ha-icon class="sensor-badge" icon=${s?.attributes?.icon||"mdi:eye"}></ha-icon>`}
+    ${m.map(x=>te`<line class="sensor-trend-limit" x1="0" x2=${nn} y1=${D(j(x))} y2=${D(j(x))}></line>`)}
+    <path class="sensor-trend-area" d=${`${k} L${D(w(y))},${vi} L${D(w(f))},${vi} Z`}></path>
+    <path class="sensor-trend-line" d=${k}></path>
+  </svg>`}function ts(i){return i.type!=="state_change"&&i.type!=="runtime"&&!Xn(i)}function Ad(i,n,e){let t=n.lang,r=n.hass,s=r?.states?.[i.entityId],o=(e.trigger_entity_infos||[]).find(g=>g.entity_id===i.entityId)??(e.trigger_entity_info?.entity_id===i.entityId?e.trigger_entity_info:void 0),c=s?.attributes?.unit_of_measurement??o?.unit_of_measurement??"",d=s?.attributes?.friendly_name||o?.friendly_name||i.entityId,p=r,h="\u2014";s&&(i.cond.attribute?h=p?.formatEntityAttributeValue?.(s,i.cond.attribute)??String(s.attributes?.[i.cond.attribute]??"\u2014"):h=p?.formatEntityState?.(s)??Gt(s.state,c,t));let m=g=>Xs(g,i.entityId);return l`
+    <div class="sensor-row" role="button" tabindex="0" data-entity=${i.entityId} title=${d}
+      @click=${m}
+      @keydown=${Ke(m)}>
+      ${s&&customElements.get("state-badge")?l`<state-badge class="sensor-badge" .hass=${r} .stateObj=${s} stateColor></state-badge>`:l`<ha-icon class="sensor-badge" icon=${s?.attributes?.icon||"mdi:eye"}></ha-icon>`}
       <div class="sensor-info">
         <div class="sensor-name">${d}</div>
-        <div class="sensor-cond">${Ci(n.cond,c,e)}</div>
+        <div class="sensor-cond">${Di(i.cond,c,t)}</div>
       </div>
-      ${qr(n.cond)?zc(o.detailStatsData.get(n.entityId),n.cond,s?parseFloat(String(n.cond.attribute?s.attributes?.[n.cond.attribute]:s.state)):null):u}
-      <div class="sensor-state">${p}</div>
+      ${ts(i.cond)?Dd(n.detailStatsData.get(i.entityId),i.cond,s?parseFloat(String(i.cond.attribute?s.attributes?.[i.cond.attribute]:s.state)):null):u}
+      <div class="sensor-state">${h}</div>
     </div>
-  `}function Lc(n,o){let t=n.trigger_config,e=o.lang,i=Ze(t),s=[...new Set(i.map(g=>g.entityId))],a=we(o.hass,n),c=Yo(n,a,o),d=t.type==="compound"?(t.conditions||[]).length:s.length,h=t.type==="compound"?xe(t)==="AND":t.entity_logic==="all",p=d>1?r(h?"beta_rules_all_of":"beta_rules_any_of",e).split("{n}").join(String(d)):"";return l`
+  `}function Id(i,n){let e=i.trigger_config,t=n.lang,r=i.trigger_problem||"",s=i.trigger_current_value,o=s===1?"trigger_template_true":s===0?"trigger_template_false":"trigger_template_unknown";return l`
+    <div class="trigger-card sensor-rule template-rule">
+      <div class="sensor-rule-head">
+        <div class="sensor-rule-title">
+          <span>${a("beta_sensor_rule",t)}</span>
+          <span class="sensor-rule-sub">${a("trigger_type_template",t)}</span>
+        </div>
+        <span class="status-badge ${i.trigger_active?"triggered":"ok"}">
+          ${i.trigger_active?a("triggered",t):a("ok",t)}
+        </span>
+      </div>
+      <pre class="template-rule-text">${e.value_template??""}</pre>
+      ${r?l`<div class="template-rule-problem">${a("trigger_template_problem",t).split("{problem}").join(r)}</div>`:l`<div class="template-rule-verdict">${a(o,t)}</div>`}
+    </div>
+  `}function Hd(i,n){let e=i.trigger_config;if(e.type==="template")return Id(i,n);let t=n.lang,r=ei(e),s=[...new Set(r.map(m=>m.entityId))],o=wt(n.hass,i),c=zd(i,o,n),d=e.type==="compound"?(e.conditions||[]).length:s.length,p=e.type==="compound"?Dt(e)==="AND":e.entity_logic==="all",h=d>1?a(p?"beta_rules_all_of":"beta_rules_any_of",t).split("{n}").join(String(d)):"";return l`
     <div class="trigger-card sensor-rule">
       <div class="sensor-rule-head">
         <div class="sensor-rule-title">
-          <span>${r("beta_sensor_rule",e)}</span>
-          ${p?l`<span class="sensor-rule-sub">${p}</span>`:u}
+          <span>${a("beta_sensor_rule",t)}</span>
+          ${h?l`<span class="sensor-rule-sub">${h}</span>`:u}
         </div>
-        <span class="status-badge ${n.trigger_active?"triggered":"ok"}">
-          ${n.trigger_active?r("triggered",e):r("ok",e)}
+        <span class="status-badge ${i.trigger_active?"triggered":"ok"}">
+          ${i.trigger_active?a("triggered",t):a("ok",t)}
         </span>
       </div>
-      <div class="sensor-rows">${i.map(g=>Hc(g,o,n))}</div>
-      ${c?Qo(c,e):u}
-      ${Jo(n,a,o)}
+      <div class="sensor-rows">${r.map(m=>Ad(m,n,i))}</div>
+      ${c?Ld(c,t):u}
+      ${Ud(i,o,n)}
       ${s.length?l`<div class="sensor-rule-foot">
             <a class="sensor-rule-more" href=${`/history?entity_id=${s.map(encodeURIComponent).join(",")}`}
-              @click=${g=>Dc(g,s)}>${r("beta_show_history",e)}</a>
+              @click=${m=>Pd(m,s)}>${a("beta_show_history",t)}</a>
           </div>`:u}
     </div>
-  `}function Yo(n,o,t){let e=n.trigger_config,i=n.trigger_current_value;if(!e||i==null)return null;switch(e.type||"threshold"){case"counter":{let s=e.trigger_target_value;if(s==null||s<=0)return null;if(!e.trigger_delta_mode)return{progress:Math.max(0,i),target:s,unit:o,meter:null};let a=Xo(n,Zo(n,t));return{progress:Math.max(0,i-(a?.value??i)),target:s,unit:o,meter:i}}case"state_change":{let s=e.trigger_target_changes;return s==null||s<=0||Di(e)?null:{progress:Math.max(0,i),target:s,unit:"",meter:null}}case"runtime":{let s=e.trigger_runtime_hours;return s==null||s<=0?null:{progress:Math.max(0,i),target:s,unit:"h",meter:null}}}return null}function Xo(n,o){if(n.trigger_baseline_value!=null)return{value:n.trigger_baseline_value,ts:Vs(n)};if(!o.length)return null;let t=Vs(n);if(t==null)return{value:o[0].val,ts:null};let e=o[0],i=Math.abs(o[0].ts-t);for(let s of o){let a=Math.abs(s.ts-t);a<i&&(e=s,i=a)}return{value:e.val,ts:t}}function Vs(n){let o=[...n.history].filter(t=>t.type==="completed"||t.type==="reset").sort((t,e)=>st(e.timestamp)-st(t.timestamp))[0];return o?st(o.timestamp):null}function Qo(n,o){let t=Math.min(999,Math.round(n.progress/n.target*100)),e=t>=100?"over":t>=75?"near":"ok";return l`
+  `}function zd(i,n,e){let t=i.trigger_config,r=i.trigger_current_value;if(!t||r==null)return null;switch(t.type||"threshold"){case"counter":{let s=t.trigger_target_value;if(s==null||s<=0)return null;if(!t.trigger_delta_mode)return{progress:Math.max(0,r),target:s,unit:n,meter:null};let o=kl(i,$l(i,e));return{progress:Math.max(0,r-(o?.value??r)),target:s,unit:n,meter:r}}case"state_change":{let s=t.trigger_target_changes;return s==null||s<=0||Zr(t)?null:{progress:Math.max(0,r),target:s,unit:"",meter:null}}case"runtime":{let s=t.trigger_runtime_hours;return s==null||s<=0?null:{progress:Math.max(0,r),target:s,unit:"h",meter:null}}}return null}function kl(i,n){if(i.trigger_baseline_value!=null)return{value:i.trigger_baseline_value,ts:sn(i)};if(!n.length)return null;let e=sn(i);if(e==null)return{value:n[0].val,ts:null};let t=n[0],r=Math.abs(n[0].ts-e);for(let s of n){let o=Math.abs(s.ts-e);o<r&&(t=s,r=o)}return{value:t.val,ts:e}}function sn(i){let n=[...i.history].filter(e=>e.type==="completed"||e.type==="reset").sort((e,t)=>se(t.timestamp)-se(e.timestamp))[0];return n?se(n.timestamp):null}function Ld(i,n){let e=Math.min(999,Math.round(i.progress/i.target*100)),t=e>=100?"over":e>=75?"near":"ok";return l`
     <div class="counter-progress">
       <div class="counter-progress-nums">
-        <span class="counter-progress-main">${ct(n.progress,"",o)}<span class="counter-progress-target"> / ${ct(n.target,n.unit,o)}</span></span>
-        <span class="counter-progress-pct ${e}">${t} %</span>
+        <span class="counter-progress-main">${me(i.progress,"",n)}<span class="counter-progress-target"> / ${me(i.target,i.unit,n)}</span></span>
+        <span class="counter-progress-pct ${t}">${e} %</span>
       </div>
-      <div class="counter-progress-bar" role="progressbar" aria-valuenow=${t} aria-valuemin="0" aria-valuemax="100">
-        <div class="counter-progress-fill ${e}" style="width:${Math.min(100,t)}%"></div>
+      <div class="counter-progress-bar" role="progressbar" aria-valuenow=${e} aria-valuemin="0" aria-valuemax="100">
+        <div class="counter-progress-fill ${t}" style="width:${Math.min(100,e)}%"></div>
       </div>
       <div class="counter-progress-caption">
-        ${r("chart_since_service",o)}${n.meter!=null?l` · ${r("current",o)}: ${ct(n.meter,n.unit,o)}`:u}
+        ${a("chart_since_service",n)}${i.meter!=null?l` · ${a("current",n)}: ${me(i.meter,i.unit,n)}`:u}
       </div>
     </div>
-  `}function Zo(n,o){let t=n.trigger_config;if(!t)return[];let e=t.type||"threshold",i=Vt(t)||"",s=e==="runtime"?[]:o.detailStatsData.get(i)||[],a=o.isCounterEntity(t),c=[];if(s.length>=2)for(let h of s){let p={ts:h.ts,val:h.val};!a&&h.min!=null&&h.max!=null&&(p.min=h.min,p.max=h.max),c.push(p)}else for(let h of n.history)h.trigger_value!=null&&c.push({ts:st(h.timestamp),val:h.trigger_value});let d=!!i&&!!o.historyFallbackIds?.has(i)&&s.length>=2;return n.trigger_current_value!=null&&!d&&!(Ae(t)&&s.length>=2)&&c.push({ts:Date.now(),val:n.trigger_current_value}),c.sort((h,p)=>h.ts-p.ts),c}function Fc(n,o,t){let e=n.history||[],i=e[e.length-1];return l`<maintenance-state-timeline
-    .hass=${t.hass}
-    .entityIds=${ce(n.trigger_config)}
-    .rule=${o}
-    .logic=${n.trigger_config?.entity_logic==="all"?"all":"any"}
-    .resultEntity=${n.sensor_entity_id??""}
-    .history=${e}
-    .rangeDays=${t.rangeDays}
-    .lang=${t.lang}
-    .entryId=${t.entryId??""}
-    .taskId=${n.id}
-    .revision=${Br(n)}
-    @range-change=${s=>t.setRangeDays(s.detail.days)}
-  ></maintenance-state-timeline>`}function Br(n){let o=n.history||[];return`${n.trigger_active?1:0}|${o.length}|${o[o.length-1]?.timestamp??""}`}function Nc(n,o){let t=ce(n),e=t.length?o.hass?.states?.[t[0]]?.attributes?.unit_of_measurement??"":"",i=t.map(a=>Dt(o.hass,a)).join(", "),s=Ci(n,e,o.lang);return{label:i?`${i}: ${s}`:s,entityIds:t,logic:n.entity_logic==="all"?"all":"any",rule:Po(n),counts:Mo(n)}}function qc(n,o,t){return l`<maintenance-state-timeline
-    .hass=${t.hass}
-    .conditions=${(o.conditions||[]).map(e=>Nc(e,t))}
-    .compoundLogic=${xe(o)}
-    .resultEntity=${n.sensor_entity_id??""}
-    .history=${n.history||[]}
-    .rangeDays=${t.rangeDays}
-    .lang=${t.lang}
-    .entryId=${t.entryId??""}
-    .taskId=${n.id}
-    .revision=${Br(n)}
-    @range-change=${e=>t.setRangeDays(e.detail.days)}
-  ></maintenance-state-timeline>`}function Bc(n,o,t,e){return l`<maintenance-runtime-bars
+  `}function $l(i,n){let e=i.trigger_config;if(!e)return[];let t=e.type||"threshold",r=Ze(e)||"",s=t==="runtime"?[]:n.detailStatsData.get(r)||[],o=n.isCounterEntity(e),c=[];if(s.length>=2)for(let p of s){let h={ts:p.ts,val:p.val};!o&&p.min!=null&&p.max!=null&&(h.min=p.min,h.max=p.max),c.push(h)}else for(let p of i.history)p.trigger_value!=null&&c.push({ts:se(p.timestamp),val:p.trigger_value});let d=!!r&&!!n.historyFallbackIds?.has(r)&&s.length>=2;return i.trigger_current_value!=null&&!d&&!(Pi(e)&&s.length>=2)&&c.push({ts:Date.now(),val:i.trigger_current_value}),c.sort((p,h)=>p.ts-h.ts),c}function Fd(i,n,e){let t=i.history||[],r=t[t.length-1];return l`<maintenance-state-timeline
     .hass=${e.hass}
-    .entityId=${t}
-    .onStates=${Array.isArray(o.trigger_on_states)?o.trigger_on_states:null}
-    .capSeconds=${typeof o.trigger_runtime_max_session_seconds=="number"?o.trigger_runtime_max_session_seconds:null}
+    .entityIds=${At(i.trigger_config)}
+    .rule=${n}
+    .logic=${i.trigger_config?.entity_logic==="all"?"all":"any"}
+    .resultEntity=${i.sensor_entity_id??""}
+    .history=${t}
     .rangeDays=${e.rangeDays}
     .lang=${e.lang}
-    .history=${n.history||[]}
-    .current=${typeof n.trigger_current_value=="number"?n.trigger_current_value:null}
-    .target=${typeof o.trigger_runtime_hours=="number"?o.trigger_runtime_hours:null}
-    .revision=${Br(n)}
-    @range-change=${i=>e.setRangeDays(i.detail.days)}
-  ></maintenance-runtime-bars>`}function Ur(n){return n?!!Di(n)||n.type==="compound"||n.type==="runtime"&&!n.attribute:!1}function Jo(n,o,t){let e=n.trigger_config;if(!e)return u;let i=e.type||"threshold",s=Vt(e)||"";if(i==="due_date")return u;if(i==="compound"&&t.hass)return qc(n,e,t);let a=t.hass?Di(e):null;if(a)return Fc(n,a,t);if(i==="runtime"&&t.hass&&!e.attribute&&s)return Bc(n,e,s,t);let c=Zo(n,t),d=null;i==="state_change"&&s&&t.historyFallbackIds?.has(s)&&(d=Pc(c,e,{since:Vs(n),current:n.trigger_current_value??null}),d&&(c=d.points)),i==="runtime"&&e.trigger_runtime_hours&&n.trigger_current_value!=null&&(c=[{ts:Vs(n)??c[0]?.ts??Date.now()-864e5,val:0},{ts:Date.now(),val:Math.max(0,n.trigger_current_value)}]),t.hideOutliers&&(c=Mc(c));let h=c.length<2&&!!s&&t.hasStatsService&&!t.detailStatsData.has(s);if(c.length<2&&!h)return u;let p=!!s&&t.detailStatsData.has(s)&&(t.detailStatsData.get(s)?.length??0)<2;if(gt()&&i==="state_change"&&p&&!(s&&t.historyFallbackIds?.has(s)))return u;let g=Date.now()-t.rangeDays*864e5,m=c.length?Math.min(...c.map(D=>D.ts)):NaN,f=m>g+864e5?m:null,y=c.filter(D=>D.ts>=g);y.length>=2&&(c=y);let k=null,x="\u25C6",$=!1;if(i==="threshold"&&e.trigger_above==null&&e.trigger_below==null&&(e.trigger_equals!=null||e.trigger_not_equals!=null))k=e.trigger_equals??e.trigger_not_equals??null,x=e.trigger_equals!=null?"=":"\u2260";else if(i==="counter"&&e.trigger_target_value!=null&&c.length){if(e.trigger_delta_mode){let D=Xo(n,c);if(D){if(D.ts!=null){let E=c.filter(O=>O.ts>=D.ts);E.length>=2&&(c=E)}c=c.map(E=>({...E,val:Math.max(0,E.val-D.value)}))}}k=e.trigger_target_value,$=!0}else i==="state_change"&&e.trigger_target_changes&&d?.mode!=="alarm"?(k=e.trigger_target_changes,$=!0):i==="runtime"&&e.trigger_runtime_hours&&(k=e.trigger_runtime_hours,$=!0);let b=null,j=n.degradation_rate,w=j!=null&&(e.trigger_below!=null&&e.trigger_above==null&&j>0||e.trigger_above!=null&&e.trigger_below==null&&j<0);if(k==null&&j!=null&&!w&&(n.degradation_trend!=="stable"||n.days_until_threshold!=null)&&n.degradation_trend!=="insufficient_data"&&c.length>=2){let D=c[c.length-1];b=[D,{ts:D.ts+30*864e5,val:D.val+j*30}]}let A=n.history.filter(D=>["completed","skipped","reset"].includes(D.type)).map(D=>({ts:st(D.timestamp),type:D.type}));return l`
+    .entryId=${e.entryId??""}
+    .taskId=${i.id}
+    .revision=${is(i)}
+    @range-change=${s=>e.setRangeDays(s.detail.days)}
+  ></maintenance-state-timeline>`}var is=rn;function Nd(i,n){let e=At(i),t=e.length?n.hass?.states?.[e[0]]?.attributes?.unit_of_measurement??"":"",r=e.map(o=>He(n.hass,o)).join(", "),s=Di(i,t,n.lang);return{label:r?`${r}: ${s}`:s,entityIds:e,logic:i.entity_logic==="all"?"all":"any",rule:cl(i),counts:dl(i)}}function qd(i,n,e){return l`<maintenance-state-timeline
+    .hass=${e.hass}
+    .conditions=${(n.conditions||[]).map(t=>Nd(t,e))}
+    .compoundLogic=${Dt(n)}
+    .resultEntity=${i.sensor_entity_id??""}
+    .history=${i.history||[]}
+    .rangeDays=${e.rangeDays}
+    .lang=${e.lang}
+    .entryId=${e.entryId??""}
+    .taskId=${i.id}
+    .revision=${is(i)}
+    @range-change=${t=>e.setRangeDays(t.detail.days)}
+  ></maintenance-state-timeline>`}function Bd(i,n,e,t){return l`<maintenance-runtime-bars
+    .hass=${t.hass}
+    .entityId=${e}
+    .onStates=${Array.isArray(n.trigger_on_states)?n.trigger_on_states:null}
+    .capSeconds=${typeof n.trigger_runtime_max_session_seconds=="number"?n.trigger_runtime_max_session_seconds:null}
+    .rangeDays=${t.rangeDays}
+    .lang=${t.lang}
+    .history=${i.history||[]}
+    .current=${typeof i.trigger_current_value=="number"?i.trigger_current_value:null}
+    .target=${typeof n.trigger_runtime_hours=="number"?n.trigger_runtime_hours:null}
+    .revision=${is(i)}
+    @range-change=${r=>t.setRangeDays(r.detail.days)}
+  ></maintenance-runtime-bars>`}function rs(i){return i?!!Zr(i)||i.type==="compound"||i.type==="runtime"&&!i.attribute:!1}function Ud(i,n,e){let t=i.trigger_config;if(!t)return u;let r=t.type||"threshold",s=Ze(t)||"";if(r==="due_date")return u;if(r==="compound"&&e.hass)return qd(i,t,e);let o=e.hass?Zr(t):null;if(o)return Fd(i,o,e);if(r==="runtime"&&e.hass&&!t.attribute&&s)return Bd(i,t,s,e);let c=$l(i,e),d=null;r==="state_change"&&s&&e.historyFallbackIds?.has(s)&&(d=Cd(c,t,{since:sn(i),current:i.trigger_current_value??null}),d&&(c=d.points)),r==="runtime"&&t.trigger_runtime_hours&&i.trigger_current_value!=null&&(c=[{ts:sn(i)??c[0]?.ts??Date.now()-864e5,val:0},{ts:Date.now(),val:Math.max(0,i.trigger_current_value)}]),e.hideOutliers&&(c=Rd(c));let p=c.length<2&&!!s&&e.hasStatsService&&!e.detailStatsData.has(s);if(c.length<2&&!p)return u;let h=!!s&&e.detailStatsData.has(s)&&(e.detailStatsData.get(s)?.length??0)<2;if(r==="state_change"&&h&&!(s&&e.historyFallbackIds?.has(s)))return u;let m=Date.now()-e.rangeDays*864e5,g=c.length?Math.min(...c.map(T=>T.ts)):NaN,f=g>m+864e5?g:null,y=c.filter(T=>T.ts>=m);y.length>=2&&(c=y);let w=null,j="\u25C6",k=!1;if(r==="threshold"&&t.trigger_above==null&&t.trigger_below==null&&(t.trigger_equals!=null||t.trigger_not_equals!=null))w=t.trigger_equals??t.trigger_not_equals??null,j=t.trigger_equals!=null?"=":"\u2260";else if(r==="counter"&&t.trigger_target_value!=null&&c.length){if(t.trigger_delta_mode){let T=kl(i,c);if(T){if(T.ts!=null){let I=c.filter(C=>C.ts>=T.ts);I.length>=2&&(c=I)}c=c.map(I=>({...I,val:Math.max(0,I.val-T.value)}))}}w=t.trigger_target_value,k=!0}else r==="state_change"&&t.trigger_target_changes&&d?.mode!=="alarm"?(w=t.trigger_target_changes,k=!0):r==="runtime"&&t.trigger_runtime_hours&&(w=t.trigger_runtime_hours,k=!0);let b=null,E=i.degradation_rate,x=E!=null&&(t.trigger_below!=null&&t.trigger_above==null&&E>0||t.trigger_above!=null&&t.trigger_below==null&&E<0);if(w==null&&E!=null&&!x&&(i.degradation_trend!=="stable"||i.days_until_threshold!=null)&&i.degradation_trend!=="insufficient_data"&&c.length>=2){let T=c[c.length-1];b=[T,{ts:T.ts+30*864e5,val:T.val+E*30}]}let P=i.history.filter(T=>["completed","skipped","reset"].includes(T.type)).map(T=>({ts:se(T.timestamp),type:T.type}));return l`
     <maintenance-trigger-chart
-      .points=${h?[]:c}
-      .events=${A}
-      .unit=${o}
-      .lang=${t.lang}
-      .thresholdAbove=${i==="threshold"?e.trigger_above??null:null}
-      .thresholdBelow=${i==="threshold"?e.trigger_below??null:null}
-      .targetValue=${k}
-      .targetMark=${x}
-      .forceZero=${$}
+      .points=${p?[]:c}
+      .events=${P}
+      .unit=${n}
+      .lang=${e.lang}
+      .thresholdAbove=${r==="threshold"?t.trigger_above??null:null}
+      .thresholdBelow=${r==="threshold"?t.trigger_below??null:null}
+      .targetValue=${w}
+      .targetMark=${j}
+      .forceZero=${k}
       .dataStart=${f}
-      .integerTicks=${i==="state_change"}
+      .integerTicks=${r==="state_change"}
       .projection=${b}
-      .rangeDays=${t.rangeDays}
-      .hideOutliers=${t.hideOutliers}
-      .busy=${h}
-      @range-change=${D=>t.setRangeDays(D.detail.days)}
-      @outlier-toggle=${D=>t.setHideOutliers(D.detail.hide)}
+      .rangeDays=${e.rangeDays}
+      .hideOutliers=${e.hideOutliers}
+      .busy=${p}
+      @range-change=${T=>e.setRangeDays(T.detail.days)}
+      @outlier-toggle=${T=>e.setHideOutliers(T.detail.hide)}
     ></maintenance-trigger-chart>
-    ${h?u:s&&t.historyFallbackIds?.has(s)&&!p?l`<div class="chart-note">
+    ${p?u:s&&e.historyFallbackIds?.has(s)&&!h?l`<div class="chart-note">
           <ha-icon icon="mdi:information-outline"></ha-icon>
-          ${r(d?.mode==="alarm"?"chart_history_alarm":d?.mode==="count"?"chart_history_count":"chart_history_fallback",t.lang)}
-        </div>`:p?l`<div class="chart-note">
+          ${a(d?.mode==="alarm"?"chart_history_alarm":d?.mode==="count"?"chart_history_count":"chart_history_fallback",e.lang)}
+        </div>`:h?l`<div class="chart-note">
           <ha-icon icon="mdi:information-outline"></ha-icon>
-          ${r("chart_no_stats",t.lang)}
+          ${a("chart_no_stats",e.lang)}
         </div>`:u}
-  `}var Uc=200,Fi=10,Vc=22;function tl(n,o,t,e,i){let s=n.history.filter(d=>d.type==="completed"&&(pe(d)!=null||d.duration!=null));if(s.length<2)return u;let a=s.some(d=>(pe(d)??0)!==0),c=s.some(d=>(d.duration??0)>0);return!a&&!c?u:l`
+  `}var Vd=60,Wd=20,Sl=30,Kd={approaching:"\u2197",stable:"\u2192",easing:"\u2198"};function on(i,n){let e=i.trigger_config,t=Ze(e);if(!e||!t||i.battery_fleet_task)return null;let r,s=e.type||"threshold";if(s==="threshold")if(e.trigger_above!=null)r=1;else if(e.trigger_below!=null)r=-1;else return null;else if(s==="counter"||s==="runtime"||s==="state_change")r=1;else return null;let o=n.get(ti(t,Je(e)))||[],c=s==="runtime"||s==="state_change",d=o.length>=2?o.map(w=>({ts:w.ts,val:w.val})):c?[]:(i.history||[]).filter(w=>w.trigger_value!=null).map(w=>({ts:se(w.timestamp),val:w.trigger_value}));if(i.trigger_current_value!=null&&(d=[...d,{ts:Date.now(),val:i.trigger_current_value}]),d.length<2)return null;d.sort((w,j)=>w.ts-j.ts);let p=d.map(w=>w.val),h=Math.max(...p)-Math.min(...p),m=p[p.length-1]-p[0],g=e.trigger_delta_mode&&i.trigger_baseline_value!=null&&e.trigger_target_value!=null?i.trigger_baseline_value+e.trigger_target_value:e.trigger_target_value,f=s==="threshold"?e.trigger_above??e.trigger_below:s==="counter"?g:s==="runtime"?e.trigger_runtime_hours:e.trigger_target_changes,y=typeof f=="number"?Math.max(Math.abs(f-p[0]),h):h;return y===0||Math.abs(m)<y*(typeof f=="number"?.05:.15)?"stable":Math.sign(m)===r?"approaching":"easing"}function ns(i){return i>0?Math.ceil(i):Math.trunc(i)||0}var Gd={s:{from:7200,factor:3600,unit:"h"},min:{from:120,factor:60,unit:"h"},m:{from:1e3,factor:1e3,unit:"km"}};function an(i,n,e){let t=Gd[e];return!t||Math.max(Math.abs(i),Math.abs(n))<t.from?{a:i,b:n,unit:e}:{a:i/t.factor,b:n/t.factor,unit:t.unit}}function ln(i,n){let e=i.trigger_config??null;if(!e)return u;let t=e.type||"threshold",r=i.trigger_entity_info?.unit_of_measurement??"",s=0,o="",c="";if(t==="threshold"){let h=i.trigger_current_value??null;if(h==null)return u;let m=e.trigger_above,g=e.trigger_below;if(m!=null&&g!=null){let f=(m+g)/2,y=Math.abs(m-g)/2||1;s=Math.min(100,Math.max(0,Math.abs(h-f)/y*100));let w=Math.abs(h-m)<=Math.abs(h-g)?m:g,j=an(h,w,r);o=`${me(j.a,"",n?.lang)} / ${Y(j.b,n?.lang)}`,c=j.unit}else if(m!=null){let f=i.trigger_entity_info?.min,y=m>0?0:f!=null&&f<m?f:m<0?2*m:-100,w=m-y||1;s=Math.min(100,Math.max(0,(h-y)/w*100));let j=an(h,m,r);o=`${me(j.a,"",n?.lang)} / ${Y(j.b,n?.lang)}`,c=j.unit}else if(g!=null){let f=i.trigger_entity_info?.max,y=f!=null&&f>g?f:g>0?g*2:g<0?0:100,w=y-g||1;s=Math.min(100,Math.max(0,(y-h)/w*100));let j=an(h,g,r);o=`${me(j.a,"",n?.lang)} / ${Y(j.b,n?.lang)}`,c=j.unit}else if(e.trigger_equals!=null||e.trigger_not_equals!=null){let f=e.trigger_equals!=null?`= ${me(e.trigger_equals,r,n?.lang)}`:`\u2260 ${me(e.trigger_not_equals??0,r,n?.lang)}`;o=`${me(h,"",n?.lang)} (${f})`,s=i.trigger_active?100:0}else return u}else if(t==="counter"){let h=e.trigger_target_value||1,m;if(e.trigger_delta_mode?(m=i.trigger_current_delta??null,m==null&&i.trigger_baseline_value!=null&&i.trigger_current_value!=null&&(m=i.trigger_current_value-i.trigger_baseline_value)):m=i.trigger_current_value??null,m==null)return u;s=Math.min(100,Math.max(0,m/h*100));let g=an(m,h,r);o=`${me(g.a,"",n?.lang)} / ${Y(g.b,n?.lang)}`,c=g.unit}else if(t==="state_change"){let h=e.trigger_target_changes||1,m=i.trigger_current_value??null;if(m==null)return u;s=Math.min(100,Math.max(0,m/h*100)),o=`${Y(m,n?.lang,0)} / ${Y(h,n?.lang,0)}`}else if(t==="runtime"){let h=e.trigger_runtime_hours||100,m=i.trigger_current_value??null;if(m==null)return u;s=Math.min(100,Math.max(0,m/h*100)),o=`${me(m,"",n?.lang)}h / ${Y(h,n?.lang)}h`}else if(t==="due_date"){let h=i.trigger_current_value??null;if(h==null)return u;let m=e.trigger_days_before??0;s=h<=m?100:Math.max(0,100-(h-m)/30*100),o=xt(ns(h),n?.lang)}else if(t==="compound"){let h=Dt(e),m=e.conditions?.length||0;o=`${h} (${m})`,s=i.trigger_active?100:0}else return u;if(i.battery_fleet_task&&t==="threshold"&&i.trigger_current_value!=null){let h=Math.round(i.trigger_current_value),m=e.trigger_above??0;s=h>m?100:m>0?Math.max(0,h/(m+1)*100):0,o=a("battery_fleet_progress",n?.lang??"en").replace("{n}",Y(h,n?.lang,0)),c=""}let d=s>=100,p=s>90?"var(--error-color, #f44336)":s>70?"var(--warning-color, #ff9800)":"var(--primary-color)";return l`
+    <div class="trigger-progress">
+      <div class="trigger-progress-bar">
+        <div class="trigger-progress-fill${d?" overflow":""}" style="width:${s}%;background:${p}"></div>
+      </div>
+      <span class="trigger-progress-label"><span class="trigger-progress-text"><span class="tp-num">${o}</span>${c?l` <span class="tp-unit">${c}</span>`:u}</span>${n?.trend?l`<i class="trend-arrow trend-${n.trend}" title="${a(`trend_${n.trend}`,n.lang??"en")}" aria-label="${a(`trend_${n.trend}`,n.lang??"en")}">${Kd[n.trend]}</i>`:u}</span>
+    </div>
+  `}function cn(i,n,e){let t=Ze(i.trigger_config);if(!t||i.battery_fleet_task)return u;let r=n.get(ti(t,Je(i.trigger_config)))||[],s=[];if(r.length>=2)s=r.map(x=>({ts:x.ts,val:x.val}));else{if(!i.history)return u;if(Pi(i.trigger_config))return u;for(let x of i.history)x.trigger_value!=null&&s.push({ts:se(x.timestamp),val:x.trigger_value})}if(i.trigger_current_value!=null&&!Pi(i.trigger_config)&&s.push({ts:Date.now(),val:i.trigger_current_value}),s.length<2)return u;s.sort((x,P)=>x.ts-P.ts);let o=Vd,c=Wd,d=s.map(x=>x.val),p=Math.min(...d),h=Math.max(...d),m=h-p||1;p-=m*.1,h+=m*.1;let g=s[0].ts,y=s[s.length-1].ts-g||1,w=x=>(x-g)/y*o,j=x=>2+(1-(x-p)/(h-p))*(c-4),k=s;if(k.length>Sl){let x=Math.ceil(k.length/Sl);k=k.filter((P,T)=>T%x===0||T===k.length-1)}let b=k.map(x=>`${D(w(x.ts))},${D(j(x.val))}`).join(" "),E=i.trigger_active?"var(--error-color, #f44336)":"var(--primary-color)";return l`
+    <svg class="mini-sparkline" viewBox="0 0 ${o} ${c}" preserveAspectRatio="none" role="img" aria-label="${a("chart_mini_sparkline",e)}">
+      <polyline points="${b}" fill="none" stroke="${E}" stroke-width="1.5" stroke-linejoin="round" />
+    </svg>
+  `}function ss(i,n,e="last-done"){let t=Vs(i,n);return t?l`<span class="${e}" title="${a("last_performed",n)}: ${F(i,n)}">${t}</span>`:null}function dn(i,n,e,t="due-text"){return(i==null?ss(n,e,`${t} last-done`):null)??l`<span class="${t}">${xt(i,e)}</span>`}function Tl(i,n){let e=n,t=Wr(i);if(i.days_until_due==null||t<=0)return u;let r=i.trigger_config?.trigger_combinator==="all"&&i.last_performed&&i.next_due?ir(i.last_performed.slice(0,10),i.next_due):null,{pct:s,overflow:o}=Kr(i.interval_days,i.days_until_due,i.interval_unit,r??t),c="var(--success-color, #4caf50)";return i.status==="overdue"?c="var(--error-color, #f44336)":i.status==="due_soon"&&(c="var(--warning-color, #ff9800)"),l`
+    <div class="days-progress">
+      <div class="days-progress-labels">
+        <span>${i.last_performed?`${a("last_performed",e)}: ${F(i.last_performed,e)}`:""}</span>
+        <span>${i.next_due?`${a("next_due",e)}: ${F(i.next_due,e)}`:""}</span>
+      </div>
+      <div class="days-progress-bar" role="progressbar" aria-valuenow="${Math.round(s)}" aria-valuemin="0" aria-valuemax="100" aria-label="${a("days_progress",e)}">
+        <div class="days-progress-fill${o?" overflow":""}" style="width:${s}%;background:${c}"></div>
+      </div>
+      <div class="days-progress-text">${xt(i.days_until_due,e)}</div>
+    </div>
+  `}var Yd=200,qi=10,Xd=22;function jl(i,n,e,t,r){let s=i.history.filter(d=>d.type==="completed"&&(ut(d)!=null||d.duration!=null));if(s.length<2)return u;let o=s.some(d=>(ut(d)??0)!==0),c=s.some(d=>(d.duration??0)>0);return!o&&!c?u:l`
     <div class="cost-duration-card">
       <div class="card-header">
-        <h3>${r("cost_duration_chart",o)}</h3>
+        <h3>${a("cost_duration_chart",n)}</h3>
         <div class="toggle-buttons">
-          ${a?l`<button
-            class="toggle-btn ${t==="cost"?"active":""}"
-            @click=${()=>e("cost")}>
-            ${r("cost",o)}
+          ${o?l`<button
+            class="toggle-btn ${e==="cost"?"active":""}"
+            @click=${()=>t("cost")}>
+            ${a("cost",n)}
           </button>`:u}
-          ${a&&c?l`<button
-            class="toggle-btn ${t==="both"?"active":""}"
-            @click=${()=>e("both")}>
-            ${r("both",o)}
+          ${o&&c?l`<button
+            class="toggle-btn ${e==="both"?"active":""}"
+            @click=${()=>t("both")}>
+            ${a("both",n)}
           </button>`:u}
           ${c?l`<button
-            class="toggle-btn ${t==="duration"?"active":""}"
-            @click=${()=>e("duration")}>
-            ${r("duration",o)}
+            class="toggle-btn ${e==="duration"?"active":""}"
+            @click=${()=>t("duration")}>
+            ${a("duration",n)}
           </button>`:u}
         </div>
       </div>
-      ${Wc(n,o,t,i)}
+      ${Qd(i,n,e,r)}
     </div>
-  `}function Wc(n,o,t,e){let i=n.history.filter(I=>I.type==="completed"&&(pe(I)!=null||I.duration!=null)).map(I=>({ts:st(I.timestamp),cost:pe(I)??0,duration:I.duration??0})).sort((I,z)=>I.ts-z.ts);if(i.length<2)return u;let s=i.some(I=>I.cost!==0),a=i.some(I=>I.cost<0),c=i.some(I=>I.duration>0);if(!s&&!c)return u;let d=t!=="duration"&&s,h=t!=="cost"&&c,p=d||!h&&s,g=h||!d&&c,m=640,f=Uc,y=p?44:12,k=g?44:12,x=m-y-k,$=f-Vc,b=$-Fi,j=i[0].ts,w=i[i.length-1].ts,A=(w-j||864e5)*.05,D=j-A,E=w+A,O=fa(j,w),S=I=>y+(I-D)/(E-D)*x,H=Math.min(0,...i.map(I=>I.cost)),N=Math.max(0,...i.map(I=>I.cost)),W=De(H,N>H?N:H+1,3),Q=De(0,Math.max(...i.map(I=>I.duration))||1,3),it=W.niceMax-W.niceMin||1,P=I=>Fi+(1-(I-W.niceMin)/it)*b,Z=I=>Fi+(1-I/(Q.niceMax||1))*b,ft=i.length>1?Math.min(...i.slice(1).map((I,z)=>S(I.ts)-S(i[z].ts))):x,Nt=Math.max(6,Math.min(22,ft*.55)),ot=oi(j,w,Math.max(2,Math.min(4,i.length)));return l`
+  `}function Qd(i,n,e,t){let r=i.history.filter(A=>A.type==="completed"&&(ut(A)!=null||A.duration!=null)).map(A=>({ts:se(A.timestamp),cost:ut(A)??0,duration:A.duration??0})).sort((A,H)=>A.ts-H.ts);if(r.length<2)return u;let s=r.some(A=>A.cost!==0),o=r.some(A=>A.cost<0),c=r.some(A=>A.duration>0);if(!s&&!c)return u;let d=e!=="duration"&&s,p=e!=="cost"&&c,h=d||!p&&s,m=p||!d&&c,g=640,f=Yd,y=h?44:12,w=m?44:12,j=g-y-w,k=f-Xd,b=k-qi,E=r[0].ts,x=r[r.length-1].ts,P=(x-E||864e5)*.05,T=E-P,I=x+P,C=Fa(E,x),$=A=>y+(A-T)/(I-T)*j,L=Math.min(0,...r.map(A=>A.cost)),q=Math.max(0,...r.map(A=>A.cost)),W=It(L,q>L?q:L+1,3),J=It(0,Math.max(...r.map(A=>A.duration))||1,3),ne=W.niceMax-W.niceMin||1,M=A=>qi+(1-(A-W.niceMin)/ne)*b,ee=A=>qi+(1-A/(J.niceMax||1))*b,ve=r.length>1?Math.min(...r.slice(1).map((A,H)=>$(A.ts)-$(r[H].ts))):j,Be=Math.max(6,Math.min(22,ve*.55)),le=ui(E,x,Math.max(2,Math.min(4,r.length)));return l`
     <div class="sparkline-container">
-      <svg class="history-chart" viewBox="0 0 ${m} ${f}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${r("chart_history",o)}">
-        ${p?W.ticks.map(I=>{let z=P(I);return z<Fi-1||z>$+1?u:J`
-            <line x1="${y}" y1="${M(z)}" x2="${m-k}" y2="${M(z)}" stroke="var(--divider-color)" stroke-width="1" opacity="0.55" />
-            <text x="${y-6}" y="${M(z+3.5)}" text-anchor="end" fill="var(--primary-color)" font-size="10.5">${he(I,o)}${e}</text>`}):u}
-        ${g?Q.ticks.map(I=>{let z=Z(I);return z<Fi-1||z>$+1?u:J`<text x="${m-k+6}" y="${M(z+3.5)}" text-anchor="start" fill="var(--accent-color, #ff9800)" font-size="10.5">${he(I,o)}m</text>`}):u}
+      <svg class="history-chart" viewBox="0 0 ${g} ${f}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${a("chart_history",n)}">
+        ${h?W.ticks.map(A=>{let H=M(A);return H<qi-1||H>k+1?u:te`
+            <line x1="${y}" y1="${D(H)}" x2="${g-w}" y2="${D(H)}" stroke="var(--divider-color)" stroke-width="1" opacity="0.55" />
+            <text x="${y-6}" y="${D(H+3.5)}" text-anchor="end" fill="var(--primary-color)" font-size="10.5">${ht(A,n)}${t}</text>`}):u}
+        ${m?J.ticks.map(A=>{let H=ee(A);return H<qi-1||H>k+1?u:te`<text x="${g-w+6}" y="${D(H+3.5)}" text-anchor="start" fill="var(--accent-color, #ff9800)" font-size="10.5">${ht(A,n)}m</text>`}):u}
 
-        ${p&&W.niceMin<0?J`
-          <line class="cost-zero" x1="${y}" y1="${M(P(0))}" x2="${m-k}" y2="${M(P(0))}" stroke="var(--secondary-text-color)" stroke-width="1" opacity="0.7" />
+        ${h&&W.niceMin<0?te`
+          <line class="cost-zero" x1="${y}" y1="${D(M(0))}" x2="${g-w}" y2="${D(M(0))}" stroke="var(--secondary-text-color)" stroke-width="1" opacity="0.7" />
         `:u}
-        ${p?i.filter(I=>I.cost!==0).map(I=>{let z=P(Math.max(I.cost,0)),bt=I.cost<0;return J`
-          <rect class="${bt?"credit-bar":"cost-bar"}" x="${M(S(I.ts)-Nt/2)}" y="${M(z)}" width="${M(Nt)}" height="${M(P(Math.min(I.cost,0))-z)}"
-            fill="${bt?"var(--success-color, #4caf50)":"var(--primary-color)"}" opacity="0.6" rx="2">
-            <title>${_s(I.ts,o,!0)}: ${bt?`${r("cost_kind_credit",o)} `:""}${tt(Math.abs(I.cost),e,o)}${I.duration?` \xB7 ${I.duration}m`:""}</title>
+        ${h?r.filter(A=>A.cost!==0).map(A=>{let H=M(Math.max(A.cost,0)),ye=A.cost<0;return te`
+          <rect class="${ye?"credit-bar":"cost-bar"}" x="${D($(A.ts)-Be/2)}" y="${D(H)}" width="${D(Be)}" height="${D(M(Math.min(A.cost,0))-H)}"
+            fill="${ye?"var(--success-color, #4caf50)":"var(--primary-color)"}" opacity="0.6" rx="2">
+            <title>${wr(A.ts,n,!0)}: ${ye?`${a("cost_kind_credit",n)} `:""}${Q(Math.abs(A.cost),t,n)}${A.duration?` \xB7 ${A.duration}m`:""}</title>
           </rect>`}):u}
-        ${g?J`
-          <polyline points="${i.map(I=>`${M(S(I.ts))},${M(Z(I.duration))}`).join(" ")}"
+        ${m?te`
+          <polyline points="${r.map(A=>`${D($(A.ts))},${D(ee(A.duration))}`).join(" ")}"
             fill="none" stroke="var(--accent-color, #ff9800)" stroke-width="2" stroke-linejoin="round" />
-          ${i.map(I=>J`
-            <circle cx="${M(S(I.ts))}" cy="${M(Z(I.duration))}" r="3.5" fill="var(--accent-color, #ff9800)">
-              <title>${_s(I.ts,o,!0)}: ${I.duration}m${I.cost?` \xB7 ${tt(I.cost,e,o)}`:""}</title>
+          ${r.map(A=>te`
+            <circle cx="${D($(A.ts))}" cy="${D(ee(A.duration))}" r="3.5" fill="var(--accent-color, #ff9800)">
+              <title>${wr(A.ts,n,!0)}: ${A.duration}m${A.cost?` \xB7 ${Q(A.cost,t,n)}`:""}</title>
             </circle>
           `)}
         `:u}
 
-        <line x1="${y}" y1="${$}" x2="${m-k}" y2="${$}" stroke="var(--divider-color)" stroke-width="1" />
-        ${ot.map((I,z)=>{let bt=z===0?"start":z===ot.length-1?"end":"middle";return J`<text x="${M(S(I))}" y="${f-6}" text-anchor="${bt}" fill="var(--secondary-text-color)" font-size="10">${_s(I,o,O)}</text>`})}
+        <line x1="${y}" y1="${k}" x2="${g-w}" y2="${k}" stroke="var(--divider-color)" stroke-width="1" />
+        ${le.map((A,H)=>{let ye=H===0?"start":H===le.length-1?"end":"middle";return te`<text x="${D($(A))}" y="${f-6}" text-anchor="${ye}" fill="var(--secondary-text-color)" font-size="10">${wr(A,n,C)}</text>`})}
       </svg>
     </div>
     <div class="chart-legend">
-      ${p?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--primary-color);opacity:0.6"></span>${r("cost",o)}</span>`:u}
-      ${p&&a?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--success-color, #4caf50);opacity:0.6"></span>${r("cost_kind_credit",o)}</span>`:u}
-      ${g?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--accent-color, #ff9800)"></span>${r("duration",o)}</span>`:u}
+      ${h?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--primary-color);opacity:0.6"></span>${a("cost",n)}</span>`:u}
+      ${h&&o?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--success-color, #4caf50);opacity:0.6"></span>${a("cost_kind_credit",n)}</span>`:u}
+      ${m?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--accent-color, #ff9800)"></span>${a("duration",n)}</span>`:u}
     </div>
-  `}var Kc={ok:"mdi:check-circle-outline",due_soon:"mdi:calendar-clock",overdue:"mdi:calendar-alert",triggered:"mdi:alert-circle-outline",paused:"mdi:pause-circle-outline",archived:"mdi:archive-outline"},nl={completed:"mdi:check-circle",skipped:"mdi:debug-step-over",missed:"mdi:calendar-remove",reset:"mdi:restore",triggered:"mdi:alert-circle-outline",trigger_removed:"mdi:link-off",trigger_replaced:"mdi:swap-horizontal",updated:"mdi:file-replace-outline"},al=new Set(["completed","skipped","reset"]),Gc=new Set(kn),ol="Sensor trigger activated",Yc={counted:"beta_trace_dw_counted",waiting:"beta_trace_dw_waiting",left_early:"beta_trace_dw_left_early",not_due:"beta_trace_dw_not_due",inert:"beta_trace_dw_inert",recent:"beta_trace_dw_recent"},Xc={done:"beta_trace_cleared_done",status_left:"beta_trace_cleared_status",inert:"beta_trace_cleared_inert",reassigned:"beta_trace_cleared_reassigned"};function V(n){return typeof n=="string"?n:n==null?"":String(n)}function Ft(n,o){return Object.entries(o).reduce((t,[e,i])=>t.split(`{${e}}`).join(i),n)}function Ws(n,o){return n?r(n,o):"\u2014"}function Ks(n){return n.replace(/\s*[(（][^)）]*[)）]\s*$/,"").trim()}function Qc(n,o,t={}){let e=o,i=s=>s&&t.entityName?t.entityName(s):s;switch(n.kind){case"status":{let s=V(n.from),a=V(n.to);return{at:n.at,icon:Kc[a]??"mdi:information-outline",text:`${Ws(s,e)} \u2192 ${Ws(a,e)}`,tone:"status",details:[],group:`status:${s}>${a}`,watch:s==="triggered"||a==="triggered"?"rule":void 0}}case"reminder":{if(n.reminder==="lead"){let a=Number(n.days);return{at:n.at,icon:"mdi:bell-outline",text:Ft(r("beta_trace_reminder_lead",e),{interval:Number.isFinite(a)?Bt(a,"day",e):"\u2014"}),tone:"info",details:[],group:`reminder:lead:${V(n.days)}`}}let s=n.reminder==="bundle";return{at:n.at,icon:"mdi:bell-ring-outline",text:Ft(r("beta_trace_reminder",e),{status:Ws(V(n.status),e)}),tone:"info",details:s?[{label:r("beta_trace_message",e),value:r("beta_trace_bundle",e)}]:[],group:`reminder:${V(n.reminder)}:${V(n.status)}`}}case"reminder_cleared":return{at:n.at,icon:"mdi:bell-off-outline",text:r(Xc[V(n.reason)]??"beta_trace_cleared_done",e),tone:"info",details:[],group:`cleared:${V(n.reason)}`};case"snoozed":{let s=Number(n.hours);return{at:n.at,icon:"mdi:alarm-snooze",text:Ft(r("beta_trace_snoozed",e),{time:lt(V(n.until),e)}),tone:"info",details:Number.isFinite(s)&&s>0?[{label:r("duration",e),value:Bt(s,"hour",e)}]:[],group:`snoozed:${V(n.until)}`}}case"done_when":{let s=V(n.result),a=Number(n.minutes),c=i(V(n.entity))||"\u2014",d=V(n.state)||"\u2014",h=[{label:Ks(r("complete_when",e)),value:`${c} \u2192 ${d}`}];return s==="not_due"&&V(n.status)&&h.push({label:r("report_col_status",e),value:Ws(V(n.status),e)}),{at:n.at,icon:s==="counted"?"mdi:check-circle-outline":s==="waiting"?"mdi:timer-sand":"mdi:cancel",text:Ft(r(Yc[s]??"beta_trace_dw_not_due",e),{entity:c,state:d,duration:Number.isFinite(a)&&a>0?Bt(a,"minute",e):"\u2014"}),tone:s==="counted"?"done":s==="waiting"?"info":"skipped",details:h,group:`done_when:${s}:${c}:${d}`,watch:"done_when"}}case"edited":{let s=Array.isArray(n.fields)?n.fields.map(V).filter(Boolean):[],a={};if(je(n.changes))for(let[d,h]of Object.entries(n.changes))Array.isArray(h)&&h.length===2&&(a[d]=[h[0],h[1]]);let c=Ft(r("beta_trace_edited",e),{fields:Jc(s,e,a)||"\u2014"});return{at:n.at,icon:"mdi:pencil-outline",text:c,tone:"info",details:[],group:`edited:${n.at}`,changes:a}}case"trigger_cleared":{let s=V(n.installed),a=V(n.state),c=typeof n.value=="number"&&Number.isFinite(n.value)?n.value:null,d=s?Ft(r("beta_trace_trigger_cleared_update",e),{installed:s}):a?Ft(r("beta_trace_trigger_cleared_state",e),{state:a}):c!==null?Ft(r("beta_trace_trigger_cleared_value",e),{value:Qt(K(c,e,{maximumFractionDigits:3}),t.triggerUnit,e)}):r("beta_trace_trigger_cleared",e),h=V(n.entity)?[{label:r("beta_sensor_rule",e),value:i(V(n.entity))}]:[];return{at:n.at,icon:"mdi:alert-circle-check-outline",text:d,tone:"status",details:h,group:`trigger_cleared:${V(n.entity)}:${a||s}`,watch:"rule"}}default:return{at:n.at,icon:"mdi:information-outline",text:n.kind,tone:"info",details:[],group:`kind:${n.kind}`}}}var ll={name:"task_name",type:"maintenance_type",enabled:"task_enabled",schedule:"schedule_type",schedule_type:"schedule_type",interval_days:"interval",interval_unit:"interval",interval_anchor:"interval_anchor",due_date:"due_date",due_override:"postponed",last_performed:"last_performed",warning_days:"warning_days",earliest_completion_days:"earliest_completion_days",schedule_time:"schedule_time_toggle",trigger_config:"beta_sensor_rule",weekday_assignees:"rotation_by_weekday",complete_when:"complete_when",notes:"notes_label",documentation_url:"documentation_url_label",custom_icon:"custom_icon_optional",priority:"priority",labels:"labels",checklist:"checklist",phases:"phases_section",phase_sequence:"phases_section",reading_unit:"reading_unit_label",readings:"readings_section",responsible_user_id:"responsible_user",assignee_pool:"task_shared_with",rotation_strategy:"rotation_strategy",nfc_tag_id:"nfc_tag_id",require_tag_scan:"require_tag_scan",allow_skip:"disallow_skip",notify_enabled:"no_notifications",required_completion_fields:"require_on_completion",entity_slug:"entity_id",on_complete_action:"on_complete_action_title",quick_complete_defaults:"qr_action_quick_complete",consumes_parts:"consumes_parts_label",notify_icon:"notify_icon",notification_texts:"notify_texts",mirror_todo_entities:"task_mirror_todo",mirror_todo_use_default:"task_mirror_todo",adaptive_config:"adaptive_enabled"};function Zc(n){if(!n)return"task_section_schedule";let[o,t]=n;return!je(o)||!je(t)||o.kind!==t.kind?"schedule_type":o.kind==="interval"?"interval":"task_section_schedule"}function Jc(n,o,t){let e=[],i=!1;for(let s of n){let a=s==="schedule"?Zc(t?.schedule):ll[s];if(!a){i=!0;continue}let c=Ks(r(a,o));c&&!e.includes(c)&&e.push(c)}return i&&e.push(r("beta_trace_edited_other",o)),e.join(", ")}function je(n){return!!n&&typeof n=="object"&&!Array.isArray(n)}var el=/^[a-z_]+\.[a-z0-9_]+$/;function il(n,o){return n.length>o?`${n.slice(0,o-1)}\u2026`:n}function td(n,o){let t=o.lang,e;if(n.type==="compound"){let i=String((n.conditions||[]).length),s=xe(n)==="AND";e=r(s?"beta_rules_all_of":"beta_rules_any_of",t).split("{n}").join(i)}else{let i=ce(n).map(o.entityName).join(", "),s=Ci(n,o.unit,t);e=i?`${i}: ${s}`:s}return n.trigger_hold_until_done?`${e} \xB7 ${r("trigger_end_hold",t)}`:n.auto_complete_on_recovery?`${e} \xB7 ${r("trigger_end_done",t)}`:e}function ed(n,o){let e=[Ut({schedule:n,due_date:typeof n.due_date=="string"?n.due_date:void 0},o)];if(n.anchor==="planned"&&e.push(r("anchor_planned",o)),Array.isArray(n.season_months)&&n.season_months.length){let i=[...n.season_months].filter(s=>typeof s=="number").sort((s,a)=>s-a);e.push(`${Ks(r("season_window_label",o))}: ${i.map(s=>ts(s-1,o,"short")).join(", ")}`)}return je(n.ends)&&(typeof n.ends.count=="number"&&e.push(`${r("series_end_count_label",o)}: ${K(n.ends.count,o)}`),typeof n.ends.until=="string"&&e.push(`${r("series_end_until_label",o)}: ${q(n.ends.until,o)}`)),e.join(" \xB7 ")}function sl(n,o,t){let e=t.lang;if(o==null||o===""||Array.isArray(o)&&!o.length)return"\u2014";switch(n){case"schedule":return je(o)?ed(o,e):"\u2014";case"trigger_config":return je(o)?td(o,t):"\u2014";case"notification_texts":return je(o)&&Sa(o).map(i=>r(i,e)).join(", ")||"\u2014";case"complete_when":{if(!je(o)||typeof o.entity_id!="string")return"\u2014";let i=`${t.entityName(o.entity_id)} \u2192 ${V(o.to_state)||"\u2014"}`,s=Number(o.for_minutes);return Number.isFinite(s)&&s>0&&(i+=` ${r("complete_when_badge_for",e).replace("{minutes}",String(s))}`),o.any_time===!0&&(i+=`, ${r("complete_when_badge_any_time",e)}`),i}case"allow_skip":case"notify_enabled":return typeof o=="boolean"?o?"\u2717":"\u2713":V(o);case"rotation_strategy":return r(`rotation_${V(o)}`,e);case"required_completion_fields":return Array.isArray(o)?o.map(i=>r($a[V(i)]??V(i),e)).join(", "):"\u2014";case"interval_days":case"warning_days":case"earliest_completion_days":return typeof o=="number"?Bt(o,"day",e):V(o);case"responsible_user_id":return typeof o=="string"?t.userName(o)??o:"\u2014";case"assignee_pool":return Array.isArray(o)?o.map(i=>typeof i=="string"?t.userName(i)??i:V(i)).join(", "):"\u2014";case"due_date":case"due_override":case"last_performed":return typeof o=="string"?q(o,e):"\u2014";case"priority":return r(`priority_${V(o)}`,e);case"type":return r(V(o),e)}return typeof o=="boolean"?o?"\u2713":"\u2717":typeof o=="number"?K(o,e):typeof o=="string"?el.test(o)?t.entityName(o):il(o,60):Array.isArray(o)&&o.every(i=>i===null||typeof i!="object")?il(o.map(i=>typeof i=="string"&&el.test(i)?t.entityName(i):V(i)).join(", "),80):"\u2026"}function cl(n,o){if(!n)return[];let t=[];for(let[e,[i,s]]of Object.entries(n)){let a=ll[e];a&&t.push({label:Ks(r(a,o.lang)),value:`${sl(e,i,o)} \u2192 ${sl(e,s,o)}`})}return t}function dl(n,o,t=20){let e=[];for(let[i,s]of Object.entries(n??{}))for(let a of s??[]){let c=a.lu??a.lc,d=typeof c=="number"?c*1e3:Date.parse(a.last_updated??a.last_changed??""),h=a.s??a.state;Number.isFinite(d)&&typeof h=="string"&&e.push({at:d,entityId:i,state:h})}return e.sort((i,s)=>Math.abs(i.at-o)-Math.abs(s.at-o)).slice(0,t).sort((i,s)=>i.at-s.at)}function pl(n,o,t){let e=Jn({by:n.completed_by,via:n.completed_via,stoodInFor:n.stood_in_for},o,t);return e?{label:r("completed_by",t),value:e}:null}function id(n,o){let t=o,e=[],i=n.checklist_state&&typeof n.checklist_state=="object"?Object.values(n.checklist_state):[];return i.length&&e.push({label:r("checklist",t),value:`${i.filter(Boolean).length}/${i.length}`}),n.feedback&&e.push({label:r("was_maintenance_needed",t),value:r(`feedback_${n.feedback}`,t)}),e}function sd(n,o,t={}){let e=V(n.type),i=V(n.notes).trim(),a=e==="triggered"&&i===ol?"":ri(i,o).trim(),c=a.length>80?`${a.slice(0,79)}\u2026`:a,d=c?`${r(e,o)} \xB7 ${c}`:r(e,o),h=e==="triggered"?Aa(n,o,{unit:t.triggerUnit,stateRule:t.stateRule,entityName:t.entityName,sensors:t.sensors}):"";return{at:V(n.timestamp),icon:nl[e]??"mdi:history",text:h?`${d} \xB7 ${h}`:d,tone:al.has(e)?"done":e==="triggered"?"status":"info",details:id(n,o),group:e==="triggered"||e==="missed"?`history:${e}:${i}`:`history:${e}:${V(n.timestamp)}`,foldText:d,history:n,watch:e==="triggered"?"rule":void 0}}function hl(n){return V(n.type)==="triggered"&&V(n.notes).trim()===ol?{...n,notes:null}:n}function St(n){let o=Date.parse(n);return Number.isFinite(o)?o:0}var rd=new Set(["status","reminder_cleared"]),Vr=6e4,Wr="self_ended",nd=new Set(["ok","due_soon"]);function ad(n){let o=[];for(let e of n){let i=o[o.length-1];if(i&&i.group===e.group){i.repeats||(i.repeats=[{...i}]),i.repeats.push(e);continue}o.push(e)}let t=null;for(let e of o)e.gapMs=t===null?null:St(e.at)-St(t),t=e.repeats?e.repeats[e.repeats.length-1].at:e.at;return o}function ul(n,o,t,e={}){let i=[],s=0;for(let m of n)!m||typeof m.at!="string"||typeof m.kind!="string"||i.push({item:Qc(m,t,e),ends:!1,kind:m.kind,order:s++,type:""});for(let m of o){if(!m||typeof m.timestamp!="string")continue;let f=V(m.type);i.push({item:sd(m,t,e),ends:al.has(f),kind:`history:${f}`,order:s++,type:f})}i.sort((m,f)=>St(m.item.at)-St(f.item.at)||m.order-f.order);let a=null;for(let m of i)m.kind==="status"&&(a&&a.details.push({label:r("duration",t),value:Ot(St(m.item.at)-St(a.at),t)}),a=m.item);let c=[],d=[],h,p=-1/0,g=-1/0;for(let m of i){let f=St(m.item.at),y=!1,k=h;if(m.kind==="trigger_cleared"&&(g=f),m.kind==="status"){let $=m.item.group,b=$.slice(7,$.indexOf(">")),j=$.slice($.indexOf(">")+1);y=b==="triggered"&&nd.has(j)&&(f-g<=Vr||f-p>Vr),k=h,Gc.has(j)?h??=m.item.at:h=void 0}m.kind.startsWith("history:")&&(p=f);let x=c[c.length-1];if(!d.length&&x&&rd.has(m.kind)&&St(m.item.at)-St(x.end)<=Vr){x.items.push(m.item);continue}d.push(m.item),(m.ends||y)&&(c.push({start:d[0].at,end:m.item.at,closed:!0,items:d,endType:m.ends?m.type:Wr,since:x?.end,dueAt:m.ends?h:k}),d=[])}d.length&&c.push({start:d[0].at,end:d[d.length-1].at,closed:!1,items:d,since:c[c.length-1]?.end,dueAt:h});for(let m of c)m.items=ad(m.items);return c}function od(n){return n.items.flatMap(o=>o.repeats??[o]).filter(o=>o.group.startsWith("status:"))}function rl(n,o){return n.items.flatMap(t=>t.repeats??[t]).filter(t=>t.group.startsWith(o)).length}function ml(n,o,t=Date.now()){let e=o,i=od(n),s=g=>g.slice(g.indexOf(">")+1),a=n.dueAt,c=[];if(n.closed){if(n.endType===Wr&&a&&c.push(Ft(r("beta_trace_triggered_for",e),{span:Ot(St(n.end)-St(a),e)})),n.endType==="completed"){let g=a?St(n.end)-St(a):0;a&&g>=6e4?c.push(Ft(r("beta_trace_after_due",e),{span:Ot(g,e)})):i.some(m=>s(m.group)==="due_soon")&&c.push(r("beta_trace_before_due",e))}n.since&&c.push(Ft(r("beta_trace_cycle_length",e),{span:Ot(St(n.end)-St(n.since),e)}))}else a&&c.push(Ft(r("beta_trace_due_for",e),{span:Ot(t-St(a),e)}));let d=rl(n,"reminder:");d&&c.push(mt("beta_trace_reminders","beta_trace_reminders_one",d,e));let h=rl(n,"snoozed:");if(h&&c.push(mt("beta_trace_snoozes","beta_trace_snoozes_one",h,e)),!n.closed)return{text:r("beta_trace_running",e),icon:"mdi:progress-clock",tone:"info",facts:c};if(n.endType===Wr)return{text:`${r("beta_trace_cycle_self_ended",e)} \xB7 ${lt(n.end,e)}`,icon:"mdi:alert-circle-check-outline",tone:"status",facts:c};let p=n.endType??"completed";return{text:`${r(p,e)} \xB7 ${lt(n.end,e)}`,icon:nl[p]??"mdi:check-circle",tone:"done",facts:c}}var ld="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z",cd="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z",dd="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z",pd=60*6e4,hd=15*6e4,ud=6e4,wt=class extends B{constructor(){super(...arguments);this.entryId="";this.taskId="";this.task=null;this.currencySymbol="\u20AC";this.taskRef=null;this.userName=()=>null;this._enabled=!0;this._cycles=null;this._index=-1;this._sel=-1;this._failed=!1;this._raw=null;this._activity=new Map;this._loadedFor=""}updated(){let t=`${this.entryId}/${this.taskId}`;this.hass&&this.entryId&&this.taskId&&t!==this._loadedFor&&(this._loadedFor=t,this._load())}async _load(){let t=this._loadedFor;this._cycles=null,this._failed=!1,this._index=-1,this._sel=-1,this._raw=null,this._activity=new Map;try{let e=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/trace",entry_id:this.entryId,task_id:this.taskId});if(t!==this._loadedFor)return;this._raw=e??{},this._enabled=e?.enabled!==!1,this._cycles=ul(e?.events??[],e?.history??[],G(this.hass),{triggerUnit:we(this.hass,this.task)||void 0,stateRule:Si(this.task),entityName:i=>Dt(this.hass,i),sensors:ce(this.task?.trigger_config).length})}catch{if(t!==this._loadedFor)return;this._failed=!0,this._cycles=[]}}_current(){let t=this._cycles??[];if(!t.length)return{cycle:null,index:-1};let e=this._index<0||this._index>=t.length?t.length-1:this._index;return{cycle:t[e],index:e}}_step(t){let{index:e}=this._current(),i=e+t;this._cycles&&i>=0&&i<this._cycles.length&&(this._index=i,this._sel=-1)}render(){let t=G(this.hass);if(this._cycles===null)return l`<div class="trace-note">…</div>`;let{cycle:e,index:i}=this._current(),s=this._cycles.length,a=e?`${lt(e.start,t)} \u2013 ${e.closed?lt(e.end,t):r("beta_trace_current",t)}`:r("beta_trace_current",t);return l`
-      ${this._enabled?u:l`<div class="trace-note trace-off">${r("beta_trace_off",t)}</div>`}
-      ${this._failed?l`<div class="trace-note">${r("beta_trace_load_failed",t)}</div>`:u}
+  `}var Zd={ok:"mdi:check-circle-outline",due_soon:"mdi:calendar-clock",overdue:"mdi:calendar-alert",triggered:"mdi:alert-circle-outline",paused:"mdi:pause-circle-outline",archived:"mdi:archive-outline"},Pl={completed:"mdi:check-circle",skipped:"mdi:debug-step-over",missed:"mdi:calendar-remove",reset:"mdi:restore",triggered:"mdi:alert-circle-outline",trigger_removed:"mdi:link-off",trigger_replaced:"mdi:swap-horizontal",updated:"mdi:file-replace-outline"},Ml=new Set(["completed","skipped","reset"]),Jd=new Set(Ns),Dl="Sensor trigger activated",ep={counted:"beta_trace_dw_counted",waiting:"beta_trace_dw_waiting",left_early:"beta_trace_dw_left_early",not_due:"beta_trace_dw_not_due",inert:"beta_trace_dw_inert",recent:"beta_trace_dw_recent"},tp={done:"beta_trace_cleared_done",status_left:"beta_trace_cleared_status",inert:"beta_trace_cleared_inert",reassigned:"beta_trace_cleared_reassigned"};function V(i){return typeof i=="string"?i:i==null?"":String(i)}function qe(i,n){return Object.entries(n).reduce((e,[t,r])=>e.split(`{${t}}`).join(r),i)}function pn(i,n){return i?a(i,n):"\u2014"}function un(i){return i.replace(/\s*[(（][^)）]*[)）]\s*$/,"").trim()}function ip(i,n,e={}){let t=n,r=s=>s&&e.entityName?e.entityName(s):s;switch(i.kind){case"status":{let s=V(i.from),o=V(i.to);return{at:i.at,icon:Zd[o]??"mdi:information-outline",text:`${pn(s,t)} \u2192 ${pn(o,t)}`,tone:"status",details:[],group:`status:${s}>${o}`,watch:s==="triggered"||o==="triggered"?"rule":void 0}}case"reminder":{if(i.reminder==="lead"){let o=Number(i.days);return{at:i.at,icon:"mdi:bell-outline",text:qe(a("beta_trace_reminder_lead",t),{interval:Number.isFinite(o)?ct(o,"day",t):"\u2014"}),tone:"info",details:[],group:`reminder:lead:${V(i.days)}`}}let s=i.reminder==="bundle";return{at:i.at,icon:"mdi:bell-ring-outline",text:qe(a("beta_trace_reminder",t),{status:pn(V(i.status),t)}),tone:"info",details:s?[{label:a("beta_trace_message",t),value:a("beta_trace_bundle",t)}]:[],group:`reminder:${V(i.reminder)}:${V(i.status)}`}}case"reminder_cleared":return{at:i.at,icon:"mdi:bell-off-outline",text:a(tp[V(i.reason)]??"beta_trace_cleared_done",t),tone:"info",details:[],group:`cleared:${V(i.reason)}`};case"snoozed":{let s=Number(i.hours);return{at:i.at,icon:"mdi:alarm-snooze",text:qe(a("beta_trace_snoozed",t),{time:ce(V(i.until),t)}),tone:"info",details:Number.isFinite(s)&&s>0?[{label:a("duration",t),value:ct(s,"hour",t)}]:[],group:`snoozed:${V(i.until)}`}}case"done_when":{let s=V(i.result),o=Number(i.minutes),c=r(V(i.entity))||"\u2014",d=V(i.state)||"\u2014",p=[{label:un(a("complete_when",t)),value:`${c} \u2192 ${d}`}];return s==="not_due"&&V(i.status)&&p.push({label:a("report_col_status",t),value:pn(V(i.status),t)}),{at:i.at,icon:s==="counted"?"mdi:check-circle-outline":s==="waiting"?"mdi:timer-sand":"mdi:cancel",text:qe(a(ep[s]??"beta_trace_dw_not_due",t),{entity:c,state:d,duration:Number.isFinite(o)&&o>0?ct(o,"minute",t):"\u2014"}),tone:s==="counted"?"done":s==="waiting"?"info":"skipped",details:p,group:`done_when:${s}:${c}:${d}`,watch:"done_when"}}case"edited":{let s=Array.isArray(i.fields)?i.fields.map(V).filter(Boolean):[],o={};if(jt(i.changes))for(let[d,p]of Object.entries(i.changes))Array.isArray(p)&&p.length===2&&(o[d]=[p[0],p[1]]);let c=qe(a("beta_trace_edited",t),{fields:np(s,t,o)||"\u2014"});return{at:i.at,icon:"mdi:pencil-outline",text:c,tone:"info",details:[],group:`edited:${i.at}`,changes:o}}case"trigger_cleared":{let s=V(i.installed),o=V(i.state),c=typeof i.value=="number"&&Number.isFinite(i.value)?i.value:null,d=s?qe(a("beta_trace_trigger_cleared_update",t),{installed:s}):o?qe(a("beta_trace_trigger_cleared_state",t),{state:o}):c!==null?qe(a("beta_trace_trigger_cleared_value",t),{value:Gt(Y(c,t,{maximumFractionDigits:3}),e.triggerUnit,t)}):a("beta_trace_trigger_cleared",t),p=V(i.entity)?[{label:a("beta_sensor_rule",t),value:r(V(i.entity))}]:[];return{at:i.at,icon:"mdi:alert-circle-check-outline",text:d,tone:"status",details:p,group:`trigger_cleared:${V(i.entity)}:${o||s}`,watch:"rule"}}default:return{at:i.at,icon:"mdi:information-outline",text:i.kind,tone:"info",details:[],group:`kind:${i.kind}`}}}var Al={name:"task_name",type:"maintenance_type",enabled:"task_enabled",schedule:"schedule_type",schedule_type:"schedule_type",interval_days:"interval",interval_unit:"interval",interval_anchor:"interval_anchor",due_date:"due_date",due_override:"postponed",last_performed:"last_performed",warning_days:"warning_days",earliest_completion_days:"earliest_completion_days",schedule_time:"schedule_time_toggle",trigger_config:"beta_sensor_rule",weekday_assignees:"rotation_by_weekday",complete_when:"complete_when",notes:"notes_label",documentation_url:"documentation_url_label",custom_icon:"custom_icon_optional",priority:"priority",labels:"labels",checklist:"checklist",phases:"phases_section",phase_sequence:"phases_section",reading_unit:"reading_unit_label",readings:"readings_section",responsible_user_id:"responsible_user",assignee_pool:"task_shared_with",rotation_strategy:"rotation_strategy",nfc_tag_id:"nfc_tag_id",require_tag_scan:"require_tag_scan",allow_skip:"disallow_skip",notify_enabled:"no_notifications",required_completion_fields:"require_on_completion",entity_slug:"entity_id",on_complete_action:"on_complete_action_title",quick_complete_defaults:"qr_action_quick_complete",consumes_parts:"consumes_parts_label",notify_icon:"notify_icon",notification_texts:"notify_texts",mirror_todo_entities:"task_mirror_todo",mirror_todo_use_default:"task_mirror_todo",adaptive_config:"adaptive_enabled"};function rp(i){if(!i)return"task_section_schedule";let[n,e]=i;return!jt(n)||!jt(e)||n.kind!==e.kind?"schedule_type":n.kind==="interval"?"interval":"task_section_schedule"}function np(i,n,e){let t=[],r=!1;for(let s of i){let o=s==="schedule"?rp(e?.schedule):Al[s];if(!o){r=!0;continue}let c=un(a(o,n));c&&!t.includes(c)&&t.push(c)}return r&&t.push(a("beta_trace_edited_other",n)),t.join(", ")}function jt(i){return!!i&&typeof i=="object"&&!Array.isArray(i)}var El=/^[a-z_]+\.[a-z0-9_]+$/;function Ol(i,n){return i.length>n?`${i.slice(0,n-1)}\u2026`:i}function sp(i,n){let e=n.lang,t;if(i.type==="compound"){let r=String((i.conditions||[]).length),s=Dt(i)==="AND";t=a(s?"beta_rules_all_of":"beta_rules_any_of",e).split("{n}").join(r)}else{let r=At(i).map(n.entityName).join(", "),s=Di(i,n.unit,e);t=r?`${r}: ${s}`:s}return i.trigger_hold_until_done?`${t} \xB7 ${a("trigger_end_hold",e)}`:i.auto_complete_on_recovery?`${t} \xB7 ${a("trigger_end_done",e)}`:t}function ap(i,n){let t=[Ve({schedule:i,due_date:typeof i.due_date=="string"?i.due_date:void 0},n)];if(i.anchor==="planned"&&t.push(a("anchor_planned",n)),Array.isArray(i.season_months)&&i.season_months.length){let r=[...i.season_months].filter(s=>typeof s=="number").sort((s,o)=>s-o);t.push(`${un(a("season_window_label",n))}: ${r.map(s=>sr(s-1,n,"short")).join(", ")}`)}return jt(i.ends)&&(typeof i.ends.count=="number"&&t.push(`${a("series_end_count_label",n)}: ${Y(i.ends.count,n)}`),typeof i.ends.until=="string"&&t.push(`${a("series_end_until_label",n)}: ${F(i.ends.until,n)}`)),t.join(" \xB7 ")}function Cl(i,n,e){let t=e.lang;if(n==null||n===""||Array.isArray(n)&&!n.length)return"\u2014";switch(i){case"schedule":return jt(n)?ap(n,t):"\u2014";case"trigger_config":return jt(n)?sp(n,e):"\u2014";case"notification_texts":return jt(n)&&Ka(n).map(r=>a(r,t)).join(", ")||"\u2014";case"complete_when":{if(!jt(n)||typeof n.entity_id!="string")return"\u2014";let r=`${e.entityName(n.entity_id)} \u2192 ${V(n.to_state)||"\u2014"}`,s=Number(n.for_minutes);return Number.isFinite(s)&&s>0&&(r+=` ${a("complete_when_badge_for",t).replace("{minutes}",String(s))}`),n.any_time===!0&&(r+=`, ${a("complete_when_badge_any_time",t)}`),r}case"allow_skip":case"notify_enabled":return typeof n=="boolean"?n?"\u2717":"\u2713":V(n);case"rotation_strategy":return a(`rotation_${V(n)}`,t);case"required_completion_fields":return Array.isArray(n)?n.map(r=>a(Ya[V(r)]??V(r),t)).join(", "):"\u2014";case"interval_days":case"warning_days":case"earliest_completion_days":return typeof n=="number"?ct(n,"day",t):V(n);case"responsible_user_id":return typeof n=="string"?e.userName(n)??n:"\u2014";case"assignee_pool":return Array.isArray(n)?n.map(r=>typeof r=="string"?e.userName(r)??r:V(r)).join(", "):"\u2014";case"due_date":case"due_override":case"last_performed":return typeof n=="string"?F(n,t):"\u2014";case"priority":return a(`priority_${V(n)}`,t);case"type":return a(V(n),t)}return typeof n=="boolean"?n?"\u2713":"\u2717":typeof n=="number"?Y(n,t):typeof n=="string"?El.test(n)?e.entityName(n):Ol(n,60):Array.isArray(n)&&n.every(r=>r===null||typeof r!="object")?Ol(n.map(r=>typeof r=="string"&&El.test(r)?e.entityName(r):V(r)).join(", "),80):"\u2026"}function Il(i,n){if(!i)return[];let e=[];for(let[t,[r,s]]of Object.entries(i)){let o=Al[t];o&&e.push({label:un(a(o,n.lang)),value:`${Cl(t,r,n)} \u2192 ${Cl(t,s,n)}`})}return e}function Hl(i,n,e=20){let t=[];for(let[r,s]of Object.entries(i??{}))for(let o of s??[]){let c=o.lu??o.lc,d=typeof c=="number"?c*1e3:Date.parse(o.last_updated??o.last_changed??""),p=o.s??o.state;Number.isFinite(d)&&typeof p=="string"&&t.push({at:d,entityId:r,state:p})}return t.sort((r,s)=>Math.abs(r.at-n)-Math.abs(s.at-n)).slice(0,e).sort((r,s)=>r.at-s.at)}function zl(i,n,e){let t=ja({by:i.completed_by,via:i.completed_via,stoodInFor:i.stood_in_for},n,e);return t?{label:a("completed_by",e),value:t}:null}function op(i,n){let e=n,t=[],r=i.checklist_state&&typeof i.checklist_state=="object"?Object.values(i.checklist_state):[];return r.length&&t.push({label:a("checklist",e),value:`${r.filter(Boolean).length}/${r.length}`}),i.feedback&&t.push({label:a("was_maintenance_needed",e),value:a(`feedback_${i.feedback}`,e)}),t}function lp(i,n,e={}){let t=V(i.type),r=V(i.notes).trim(),o=t==="triggered"&&r===Dl?"":li(r,n).trim(),c=o.length>80?`${o.slice(0,79)}\u2026`:o,d=c?`${a(t,n)} \xB7 ${c}`:a(t,n),p=t==="triggered"?io(i,n,{unit:e.triggerUnit,stateRule:e.stateRule,entityName:e.entityName,sensors:e.sensors}):"";return{at:V(i.timestamp),icon:Pl[t]??"mdi:history",text:p?`${d} \xB7 ${p}`:d,tone:Ml.has(t)?"done":t==="triggered"?"status":"info",details:op(i,n),group:t==="triggered"||t==="missed"?`history:${t}:${r}`:`history:${t}:${V(i.timestamp)}`,foldText:d,history:i,watch:t==="triggered"?"rule":void 0}}function Ll(i){return V(i.type)==="triggered"&&V(i.notes).trim()===Dl?{...i,notes:null}:i}function $e(i){let n=Date.parse(i);return Number.isFinite(n)?n:0}var cp=new Set(["status","reminder_cleared"]),as=6e4,os="self_ended",dp=new Set(["ok","due_soon"]);function pp(i){let n=[];for(let t of i){let r=n[n.length-1];if(r&&r.group===t.group){r.repeats||(r.repeats=[{...r}]),r.repeats.push(t);continue}n.push(t)}let e=null;for(let t of n)t.gapMs=e===null?null:$e(t.at)-$e(e),e=t.repeats?t.repeats[t.repeats.length-1].at:t.at;return n}function Fl(i,n,e,t={}){let r=[],s=0;for(let g of i)!g||typeof g.at!="string"||typeof g.kind!="string"||r.push({item:ip(g,e,t),ends:!1,kind:g.kind,order:s++,type:""});for(let g of n){if(!g||typeof g.timestamp!="string")continue;let f=V(g.type);r.push({item:lp(g,e,t),ends:Ml.has(f),kind:`history:${f}`,order:s++,type:f})}r.sort((g,f)=>$e(g.item.at)-$e(f.item.at)||g.order-f.order);let o=null;for(let g of r)g.kind==="status"&&(o&&o.details.push({label:a("duration",e),value:Pe($e(g.item.at)-$e(o.at),e)}),o=g.item);let c=[],d=[],p,h=-1/0,m=-1/0;for(let g of r){let f=$e(g.item.at),y=!1,w=p;if(g.kind==="trigger_cleared"&&(m=f),g.kind==="status"){let k=g.item.group,b=k.slice(7,k.indexOf(">")),E=k.slice(k.indexOf(">")+1);y=b==="triggered"&&dp.has(E)&&(f-m<=as||f-h>as),w=p,Jd.has(E)?p??=g.item.at:p=void 0}g.kind.startsWith("history:")&&(h=f);let j=c[c.length-1];if(!d.length&&j&&cp.has(g.kind)&&$e(g.item.at)-$e(j.end)<=as){j.items.push(g.item);continue}d.push(g.item),(g.ends||y)&&(c.push({start:d[0].at,end:g.item.at,closed:!0,items:d,endType:g.ends?g.type:os,since:j?.end,dueAt:g.ends?p:w}),d=[])}d.length&&c.push({start:d[0].at,end:d[d.length-1].at,closed:!1,items:d,since:c[c.length-1]?.end,dueAt:p});for(let g of c)g.items=pp(g.items);return c}function up(i){return i.items.flatMap(n=>n.repeats??[n]).filter(n=>n.group.startsWith("status:"))}function Rl(i,n){return i.items.flatMap(e=>e.repeats??[e]).filter(e=>e.group.startsWith(n)).length}function Nl(i,n,e=Date.now()){let t=n,r=up(i),s=m=>m.slice(m.indexOf(">")+1),o=i.dueAt,c=[];if(i.closed){if(i.endType===os&&o&&c.push(qe(a("beta_trace_triggered_for",t),{span:Pe($e(i.end)-$e(o),t)})),i.endType==="completed"){let m=o?$e(i.end)-$e(o):0;o&&m>=6e4?c.push(qe(a("beta_trace_after_due",t),{span:Pe(m,t)})):r.some(g=>s(g.group)==="due_soon")&&c.push(a("beta_trace_before_due",t))}i.since&&c.push(qe(a("beta_trace_cycle_length",t),{span:Pe($e(i.end)-$e(i.since),t)}))}else o&&c.push(qe(a("beta_trace_due_for",t),{span:Pe(e-$e(o),t)}));let d=Rl(i,"reminder:");d&&c.push(G("beta_trace_reminders","beta_trace_reminders_one",d,t));let p=Rl(i,"snoozed:");if(p&&c.push(G("beta_trace_snoozes","beta_trace_snoozes_one",p,t)),!i.closed)return{text:a("beta_trace_running",t),icon:"mdi:progress-clock",tone:"info",facts:c};if(i.endType===os)return{text:`${a("beta_trace_cycle_self_ended",t)} \xB7 ${ce(i.end,t)}`,icon:"mdi:alert-circle-check-outline",tone:"status",facts:c};let h=i.endType??"completed";return{text:`${a(h,t)} \xB7 ${ce(i.end,t)}`,icon:Pl[h]??"mdi:check-circle",tone:"done",facts:c}}var hp="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z",mp="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z",gp="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z",_p=60*6e4,fp=15*6e4,bp=6e4,Se=class extends B{constructor(){super(...arguments);this.entryId="";this.taskId="";this.task=null;this.currencySymbol="\u20AC";this.taskRef=null;this.userName=()=>null;this._cycles=null;this._index=-1;this._sel=-1;this._failed=!1;this._raw=null;this._activity=new Map;this._loadedFor="";this._loadedRevision=""}updated(){let e=`${this.entryId}/${this.taskId}`;if(!this.hass||!this.entryId||!this.taskId)return;let t=rn(this.task);e!==this._loadedFor?(this._loadedFor=e,this._loadedRevision=t,this._load()):t!==this._loadedRevision&&(this._loadedRevision=t,this._load(!0))}async _load(e=!1){let t=this._loadedFor,r=this._cycles?.length??0;e||(this._cycles=null,this._failed=!1,this._index=-1,this._sel=-1,this._raw=null,this._activity=new Map);try{let s=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/trace",entry_id:this.entryId,task_id:this.taskId});if(t!==this._loadedFor)return;this._raw=s??{},this._cycles=Fl(s?.events??[],s?.history??[],K(this.hass),{triggerUnit:wt(this.hass,this.task)||void 0,stateRule:Ri(this.task),entityName:o=>He(this.hass,o),sensors:At(this.task?.trigger_config).length}),this._failed=!1,e&&this._index<0&&this._cycles.length!==r&&(this._sel=-1)}catch{if(t!==this._loadedFor||e)return;this._failed=!0,this._cycles=[]}}_current(){let e=this._cycles??[];if(!e.length)return{cycle:null,index:-1};let t=this._index<0||this._index>=e.length?e.length-1:this._index;return{cycle:e[t],index:t}}_step(e){let{index:t}=this._current(),r=t+e;this._cycles&&r>=0&&r<this._cycles.length&&(this._index=r,this._sel=-1)}render(){let e=K(this.hass);if(this._cycles===null)return l`<div class="trace-note">…</div>`;let{cycle:t,index:r}=this._current(),s=this._cycles.length,o=t?`${ce(t.start,e)} \u2013 ${t.closed?ce(t.end,e):a("beta_trace_current",e)}`:a("beta_trace_current",e);return l`
+      ${this._failed?l`<div class="trace-note">${a("beta_trace_load_failed",e)}</div>`:u}
       <div class="trace-cycles">
-        <ha-icon-button class="trace-older" .path=${ld} .label=${r("beta_trace_older",t)} .disabled=${i<=0}
+        <ha-icon-button class="trace-older" .path=${hp} .label=${a("beta_trace_older",e)} .disabled=${r<=0}
           @click=${()=>this._step(-1)}></ha-icon-button>
-        <span class="trace-cycle-label">${a}</span>
-        <ha-icon-button class="trace-newer" .path=${cd} .label=${r("beta_trace_newer",t)} .disabled=${i<0||i>=s-1}
+        <span class="trace-cycle-label">${o}</span>
+        <ha-icon-button class="trace-newer" .path=${mp} .label=${a("beta_trace_newer",e)} .disabled=${r<0||r>=s-1}
           @click=${()=>this._step(1)}></ha-icon-button>
-        <ha-icon-button class="trace-download" .path=${dd} .label=${r("beta_trace_download",t)} .disabled=${!this._raw}
+        <ha-icon-button class="trace-download" .path=${gp} .label=${a("beta_trace_download",e)} .disabled=${!this._raw}
           @click=${()=>this._download()}></ha-icon-button>
       </div>
-      ${!e||!e.items.length?l`<div class="trace-note">${r("beta_trace_empty",t)}</div>`:l`
-          ${this._renderResult(e,t)}
-          <ol class="trace-steps" aria-label=${r("beta_trace",t)}>
-            ${e.items.map((c,d)=>this._renderStep(c,d,e.items[d+1],`${i}:${d}`,t))}
+      ${!t||!t.items.length?l`<div class="trace-note">${a("beta_trace_empty",e)}</div>`:l`
+          ${this._renderResult(t,e)}
+          <ol class="trace-steps" aria-label=${a("beta_trace",e)}>
+            ${t.items.map((c,d)=>this._renderStep(c,d,t.items[d+1],`${r}:${d}`,e))}
           </ol>`}
-    `}_renderResult(t,e){let i=ml(t,e);return l`
-      <div class="trace-result ${i.tone}">
-        <ha-icon icon=${i.icon}></ha-icon>
-        <span class="trace-result-text">${i.text}</span>
-        ${i.facts.map(s=>l`<span class="trace-fact">${s}</span>`)}
-      </div>`}_renderStep(t,e,i,s,a){let c=this._sel===e,d=t.repeats?.length??0,h=d?t.repeats[d-1]:t,p=t.gapMs!=null&&t.gapMs>=ud?r("beta_trace_later",a).replace("{span}",Ot(t.gapMs,a)):"";return l`
-      <li class="trace-item ${t.tone} ${i?.tone==="skipped"?"next-skipped":""}">
-        <button type="button" class="trace-step ${t.tone} ${c?"selected":""}" aria-expanded=${c?"true":"false"}
-          @click=${()=>this._toggle(t,e,s)}>
-          <span class="trace-node ${t.tone}"><ha-icon icon=${t.icon}></ha-icon></span>
+    `}_renderResult(e,t){let r=Nl(e,t);return l`
+      <div class="trace-result ${r.tone}">
+        <ha-icon icon=${r.icon}></ha-icon>
+        <span class="trace-result-text">${r.text}</span>
+        ${r.facts.map(s=>l`<span class="trace-fact">${s}</span>`)}
+      </div>`}_renderStep(e,t,r,s,o){let c=this._sel===t,d=e.repeats?.length??0,p=d?e.repeats[d-1]:e,h=e.gapMs!=null&&e.gapMs>=bp?a("beta_trace_later",o).replace("{span}",Pe(e.gapMs,o)):"";return l`
+      <li class="trace-item ${e.tone} ${r?.tone==="skipped"?"next-skipped":""}">
+        <button type="button" class="trace-step ${e.tone} ${c?"selected":""}" aria-expanded=${c?"true":"false"}
+          @click=${()=>this._toggle(e,t,s)}>
+          <span class="trace-node ${e.tone}"><ha-icon icon=${e.icon}></ha-icon></span>
           <span class="trace-main">
             <span class="trace-time">
-              ${lt(t.at,a)}${d?l` – ${lt(h.at,a)}`:u}
-              ${p?l`<span class="trace-gap">${p}</span>`:u}
+              ${ce(e.at,o)}${d?l` – ${ce(p.at,o)}`:u}
+              ${h?l`<span class="trace-gap">${h}</span>`:u}
             </span>
-            <span class="trace-text">${d?t.foldText??t.text:t.text}${d?l` <span class="trace-count">×${d}</span>`:u}</span>
+            <span class="trace-text">${d?e.foldText??e.text:e.text}${d?l` <span class="trace-count">×${d}</span>`:u}</span>
           </span>
           <ha-icon class="trace-chevron" icon=${c?"mdi:chevron-up":"mdi:chevron-down"}></ha-icon>
         </button>
-        ${c?this._renderDetails(t,s,a):u}
-      </li>`}_toggle(t,e,i){if(this._sel===e){this._sel=-1;return}this._sel=e;let s=this._watched(t);s.length&&!this._activity.has(i)&&this._loadActivity(i,t,s)}_watched(t){let e=this.task;return t.watch==="rule"&&e?.trigger_config?[...new Set(Ze(e.trigger_config).map(i=>i.entityId))]:t.watch==="done_when"&&e?.complete_when?.entity_id?[e.complete_when.entity_id]:[]}async _loadActivity(t,e,i){let s=this._loadedFor;this._activity=new Map(this._activity).set(t,"loading");let a=Date.parse((e.repeats?e.repeats[e.repeats.length-1]:e).at),c;try{let d=await this.hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:new Date(a-pd).toISOString(),end_time:new Date(a+hd).toISOString(),entity_ids:i,minimal_response:!0,no_attributes:!0,significant_changes_only:!1});c=dl(d,a)}catch{c="failed"}s===this._loadedFor&&(this._activity=new Map(this._activity).set(t,c))}_download(){if(!this._raw)return;let{history:t,...e}=this.task??{},i=(this.task?.name||this.taskId).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"task",s={exported_at:new Date().toISOString(),entry_id:this.entryId,task_id:this.taskId,task:e,...this._raw};xi(JSON.stringify(s,null,2),`trace-${i}-${yt()}.json`,"application/json")}_changeContext(t){return{lang:t,entityName:e=>Dt(this.hass,e),userName:this.userName,unit:we(this.hass,this.task)||void 0}}_renderActivity(t,e){let i=this._activity.get(t);return i===void 0?u:l`
+        ${c?this._renderDetails(e,s,o):u}
+      </li>`}_toggle(e,t,r){if(this._sel===t){this._sel=-1;return}this._sel=t;let s=this._watched(e);s.length&&!this._activity.has(r)&&this._loadActivity(r,e,s)}_watched(e){let t=this.task;return e.watch==="rule"&&t?.trigger_config?[...new Set(ei(t.trigger_config).map(r=>r.entityId))]:e.watch==="done_when"&&t?.complete_when?.entity_id?[t.complete_when.entity_id]:[]}async _loadActivity(e,t,r){let s=this._loadedFor;this._activity=new Map(this._activity).set(e,"loading");let o=Date.parse((t.repeats?t.repeats[t.repeats.length-1]:t).at),c;try{let d=await this.hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:new Date(o-_p).toISOString(),end_time:new Date(o+fp).toISOString(),entity_ids:r,minimal_response:!0,no_attributes:!0,significant_changes_only:!1});c=Hl(d,o)}catch{c="failed"}s===this._loadedFor&&(this._activity=new Map(this._activity).set(e,c))}_download(){if(!this._raw)return;let{history:e,...t}=this.task??{},r=(this.task?.name||this.taskId).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"task",s={exported_at:new Date().toISOString(),entry_id:this.entryId,task_id:this.taskId,task:t,...this._raw};Qt(JSON.stringify(s,null,2),`trace-${r}-${_e()}.json`,"application/json")}_changeContext(e){return{lang:e,entityName:t=>He(this.hass,t),userName:this.userName,unit:wt(this.hass,this.task)||void 0}}_renderActivity(e,t){let r=this._activity.get(e);return r===void 0?u:l`
       <div class="trace-activity">
-        <div class="trace-activity-title">${r("beta_trace_activity",e)}</div>
-        ${i==="loading"?l`<div class="trace-activity-none">…</div>`:i==="failed"||!i.length?l`<div class="trace-activity-none">${r("beta_trace_activity_none",e)}</div>`:l`<ol class="trace-repeats">
-                ${i.map(s=>l`<li><span class="trace-time">${lt(new Date(s.at).toISOString(),e,!0)}</span><span>${Dt(this.hass,s.entityId)}: ${this._stateText(s,e)}</span></li>`)}
+        <div class="trace-activity-title">${a("beta_trace_activity",t)}</div>
+        ${r==="loading"?l`<div class="trace-activity-none">…</div>`:r==="failed"||!r.length?l`<div class="trace-activity-none">${a("beta_trace_activity_none",t)}</div>`:l`<ol class="trace-repeats">
+                ${r.map(s=>l`<li><span class="trace-time">${ce(new Date(s.at).toISOString(),t,!0)}</span><span>${He(this.hass,s.entityId)}: ${this._stateText(s,t)}</span></li>`)}
               </ol>`}
-      </div>`}_stateText(t,e){let i=Number(t.state);if(t.state===""||!Number.isFinite(i))return t.state;let s=this.hass?.states?.[t.entityId]?.attributes?.unit_of_measurement;return Qt(K(i,e,{maximumFractionDigits:3}),typeof s=="string"?s:"",e)}_renderDetails(t,e,i){let s=[{label:r("history_edit_timestamp",i),value:lt(t.at,i,!0)}];if(!t.repeats){s.push(...t.details,...cl(t.changes,this._changeContext(i)));let a=t.history?pl(t.history,this.userName,i):null;a&&s.push(a)}return l`
-      <div class="trace-details" role="region" aria-label=${r("task_section_details",i)}>
+      </div>`}_stateText(e,t){let r=Number(e.state);if(e.state===""||!Number.isFinite(r))return e.state;let s=this.hass?.states?.[e.entityId]?.attributes?.unit_of_measurement;return Gt(Y(r,t,{maximumFractionDigits:3}),typeof s=="string"?s:"",t)}_renderDetails(e,t,r){let s=[{label:a("history_edit_timestamp",r),value:ce(e.at,r,!0)}];if(!e.repeats){s.push(...e.details,...Il(e.changes,this._changeContext(r)));let o=e.history?zl(e.history,this.userName,r):null;o&&s.push(o)}return l`
+      <div class="trace-details" role="region" aria-label=${a("task_section_details",r)}>
         <dl class="trace-facts">
-          ${s.map(a=>l`<dt>${a.label}</dt><dd>${a.value}</dd>`)}
+          ${s.map(o=>l`<dt>${o.label}</dt><dd>${o.value}</dd>`)}
         </dl>
-        ${t.repeats?l`<ol class="trace-repeats">
-              ${t.repeats.map(a=>l`<li><span class="trace-time">${lt(a.at,i,!0)}</span><span>${a.text}</span></li>`)}
-            </ol>`:t.history?bs(hl(t.history),{lang:i,hass:this.hass,currencySymbol:this.currencySymbol,taskRef:this.taskRef,triggerUnit:we(this.hass,this.task)||null,stateRule:Si(this.task),task:this.task?{trigger_config:this.task.trigger_config,history:this._raw?.history??this.task.history}:null},{compact:!0,showEdit:!1,showHead:!1}):u}
-        ${this._renderActivity(e,i)}
-      </div>`}};wt.styles=[Ye,F`
+        ${e.repeats?l`<ol class="trace-repeats">
+              ${e.repeats.map(o=>l`<li><span class="trace-time">${ce(o.at,r,!0)}</span><span>${o.text}</span></li>`)}
+            </ol>`:e.history?Er(Ll(e.history),{lang:r,hass:this.hass,currencySymbol:this.currencySymbol,taskRef:this.taskRef,triggerUnit:wt(this.hass,this.task)||null,stateRule:Ri(this.task),task:this.task?{trigger_config:this.task.trigger_config,history:this._raw?.history??this.task.history}:null},{compact:!0,showEdit:!1,showHead:!1}):u}
+        ${this._renderActivity(t,r)}
+      </div>`}};Se.styles=[Xt,N`
     :host {
       display: block;
       padding: 8px 0;
@@ -7128,11 +6913,6 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       padding: 8px 12px;
       color: var(--secondary-text-color);
       font-size: 14px;
-    }
-    .trace-off {
-      border: 1px dashed var(--divider-color);
-      border-radius: 8px;
-      margin-bottom: 8px;
     }
     .trace-cycles {
       display: flex;
@@ -7158,7 +6938,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       margin: 0 8px 12px;
       padding: 8px 12px;
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       font-size: 14px;
     }
     .trace-result ha-icon {
@@ -7243,7 +7023,7 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       display: grid;
       place-items: center;
       border: 2px solid var(--divider-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       background: var(--card-background-color, #fff);
       color: var(--secondary-text-color);
       --mdc-icon-size: 18px;
@@ -7357,292 +7137,292 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       color: var(--secondary-text-color);
       margin-top: 4px;
     }
-  `],_([T({attribute:!1})],wt.prototype,"hass",2),_([T({attribute:!1})],wt.prototype,"entryId",2),_([T({attribute:!1})],wt.prototype,"taskId",2),_([T({attribute:!1})],wt.prototype,"task",2),_([T({attribute:!1})],wt.prototype,"currencySymbol",2),_([T({attribute:!1})],wt.prototype,"taskRef",2),_([T({attribute:!1})],wt.prototype,"userName",2),_([v()],wt.prototype,"_enabled",2),_([v()],wt.prototype,"_cycles",2),_([v()],wt.prototype,"_index",2),_([v()],wt.prototype,"_sel",2),_([v()],wt.prototype,"_failed",2),_([v()],wt.prototype,"_activity",2);customElements.get("maintenance-task-trace")||customElements.define("maintenance-task-trace",wt);function Gs(n,o,t,e=u){let i=n.filter(s=>!!s);return rs("ha-tab-group")?l`
+  `],_([S({attribute:!1})],Se.prototype,"hass",2),_([S({attribute:!1})],Se.prototype,"entryId",2),_([S({attribute:!1})],Se.prototype,"taskId",2),_([S({attribute:!1})],Se.prototype,"task",2),_([S({attribute:!1})],Se.prototype,"currencySymbol",2),_([S({attribute:!1})],Se.prototype,"taskRef",2),_([S({attribute:!1})],Se.prototype,"userName",2),_([v()],Se.prototype,"_cycles",2),_([v()],Se.prototype,"_index",2),_([v()],Se.prototype,"_sel",2),_([v()],Se.prototype,"_failed",2),_([v()],Se.prototype,"_activity",2);customElements.get("maintenance-task-trace")||customElements.define("maintenance-task-trace",Se);function hn(i,n,e,t=u){let r=i.filter(s=>!!s);return _r("ha-tab-group")?l`
       <div class="tab-bar ha-tabs">
-        <ha-tab-group without-scroll-controls .active=${o} @wa-tab-show=${s=>{let a=i.find(c=>c.key===s.detail?.name)?.key;a&&a!==o&&t(a)}}>
-          ${i.map(s=>l`<ha-tab-group-tab slot="nav" panel=${s.key} class=${s.cls??u} .active=${s.key===o}>${s.label}</ha-tab-group-tab>`)}
+        <ha-tab-group without-scroll-controls .active=${n} @wa-tab-show=${s=>{let o=r.find(c=>c.key===s.detail?.name)?.key;o&&o!==n&&e(o)}}>
+          ${r.map(s=>l`<ha-tab-group-tab slot="nav" panel=${s.key} class=${s.cls??u} .active=${s.key===n}>${s.label}</ha-tab-group-tab>`)}
         </ha-tab-group>
-        ${e}
+        ${t}
       </div>`:l`
     <div class="tab-bar">
-      ${i.map(s=>l`
-        <div class="tab${s.cls?" "+s.cls:""} ${s.key===o?"active":""}" @click=${()=>t(s.key)}>
+      ${r.map(s=>l`
+        <div class="tab${s.cls?" "+s.cls:""} ${s.key===n?"active":""}" @click=${()=>e(s.key)}>
           ${s.label}
         </div>`)}
-      ${e}
-    </div>`}function Kr(n,o,t){let e=ye(n);if(e.length===0)return u;let i=e.map(a=>t?.(a)??null);if(i.every(a=>a!==null))return l`<span class="user-badge">${sa(i)}${i.map(a=>a.name).join(", ")}</span>`;let s=e.map(a=>o(a)).filter(Boolean).join(", ");return s?l`
+      ${t}
+    </div>`}function ls(i,n,e){let t=We(i);if(t.length===0)return u;let r=t.map(o=>e?.(o)??null);if(r.every(o=>o!==null))return l`<span class="user-badge">${_a(r)}${r.map(o=>o.name).join(", ")}</span>`;let s=t.map(o=>n(o)).filter(Boolean).join(", ");return s?l`
     <span class="user-badge">
       <ha-icon icon="mdi:account"></ha-icon>
       ${s}
     </span>
-  `:u}function md(n,o,t){let e=r("complete_when_badge",t).replace("{entity}",o).replace("{state}",n.to_state);return n.for_minutes&&(e+=` ${r("complete_when_badge_for",t).replace("{minutes}",String(n.for_minutes))}`),n.any_time&&(e+=`, ${r("complete_when_badge_any_time",t)}`),e}var gl="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";function _l(n,o,t){let e=!o.isOperator,i=!ae(n);return[e&&{label:r("edit",t),action:()=>o.openEdit(n)},i&&Oe(n)&&{label:r("complete_with_details",t),cls:"complete-details",action:()=>o.openComplete(n,{details:!0})},{label:r("qr_code",t),action:()=>o.openQr(n.name)},{label:r("worksheet",t),action:()=>o.printWorksheet()},o.features.adaptive&&n.adaptive_config?.enabled&&{label:r("reanalyze",t),cls:"reanalyze",action:()=>o.reanalyze()},e&&{label:r("duplicate",t),action:()=>o.duplicateTask()},e&&{label:r("move_task",t),action:()=>o.moveTask()},i&&{label:r("reset",t),action:()=>o.promptReset()},i&&{label:`${r("postpone",t)}\u2026`,action:()=>o.promptPostpone()},i&&{label:r("snooze",t),action:()=>o.snoozeTask()},e&&!n.archived&&{label:n.paused?r("resume_task",t):`${r("pause_task",t)}\u2026`,action:()=>o.togglePause(!!n.paused)},e&&{label:n.archived?r("unarchive",t):r("archive",t),action:()=>o.toggleArchive(!!n.archived)},e&&"divider",e&&{label:r("delete",t),danger:!0,action:()=>o.deleteTask()}]}function gd(n,o){let t=o.lang,e=o.isOperator;return l`
+  `:u}function vp(i,n,e){let t=a("complete_when_badge",e).replace("{entity}",n).replace("{state}",i.to_state);return i.for_minutes&&(t+=` ${a("complete_when_badge_for",e).replace("{minutes}",String(i.for_minutes))}`),i.any_time&&(t+=`, ${a("complete_when_badge_any_time",e)}`),t}var ql="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";function Bl(i,n,e){let t=!n.isOperator,r=!Ue(i);return[t&&{label:a("edit",e),action:()=>n.openEdit(i)},r&&dt(i)&&{label:a("complete_with_details",e),cls:"complete-details",action:()=>n.openComplete(i,{details:!0})},{label:a("qr_code",e),action:()=>n.openQr(i.name)},{label:a("worksheet",e),action:()=>n.printWorksheet()},n.features.adaptive&&i.adaptive_config?.enabled&&{label:a("reanalyze",e),cls:"reanalyze",action:()=>n.reanalyze()},t&&{label:a("duplicate",e),action:()=>n.duplicateTask()},t&&{label:a("move_task",e),action:()=>n.moveTask()},r&&{label:a("reset",e),action:()=>n.promptReset()},r&&{label:`${a("postpone",e)}\u2026`,action:()=>n.promptPostpone()},r&&{label:a("snooze",e),action:()=>n.snoozeTask()},t&&!i.archived&&{label:i.paused?a("resume_task",e):`${a("pause_task",e)}\u2026`,action:()=>n.togglePause(!!i.paused)},t&&{label:i.archived?a("unarchive",e):a("archive",e),action:()=>n.toggleArchive(!!i.archived)},t&&"divider",t&&{label:a("delete",e),danger:!0,action:()=>n.deleteTask()}]}function yp(i,n){let e=n.lang,t=n.isOperator;return l`
     <div class="task-header">
       <div class="task-header-title">
-        <span class="task-name-breadcrumb" @click=${()=>o.showTaskView()}>${Pe(n.name,n.next_event_titles,ji(n,t))}</span>
-        ${We(o.taskRef??null,r("ref_number",t))}
+        <span class="task-name-breadcrumb" @click=${()=>n.showTaskView()}>${pt(i.name,i.next_event_titles,Zt(i,e))}</span>
+        ${Ct(n.taskRef??null,a("ref_number",e))}
         <span class="breadcrumb-separator">·</span>
-        <span class="object-name-breadcrumb" @click=${()=>o.showObject()}>${o.objectName}</span>
-        ${vs(n,t,"chip")}
-        ${n.paused&&n.paused_until?l`<span class="postponed-badge paused-until" title="${r("task_paused",t)}">
-          <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${r("paused_until_label",t)} ${q(n.paused_until,t)}
+        <span class="object-name-breadcrumb" @click=${()=>n.showObject()}>${n.objectName}</span>
+        ${Or(i,e,"chip")}
+        ${i.paused&&i.paused_until?l`<span class="postponed-badge paused-until" title="${a("task_paused",e)}">
+          <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${a("paused_until_label",e)} ${F(i.paused_until,e)}
         </span>`:u}
-        ${n.due_override?l`<span class="postponed-badge" title="${r("postponed_to",t)}">
-          <ha-icon icon="mdi:calendar-arrow-right"></ha-icon>${q(n.due_override,t)}
+        ${i.due_override?l`<span class="postponed-badge" title="${a("postponed_to",e)}">
+          <ha-icon icon="mdi:calendar-arrow-right"></ha-icon>${F(i.due_override,e)}
         </span>`:u}
-        ${Kr(n,o.getUserName,o.getPerson)}
-        ${n.notify_enabled===!1?l`<span class="nfc-badge muted-badge" title="${r("no_notifications",t)}"><ha-icon icon="mdi:bell-off-outline"></ha-icon></span>`:u}
-        ${Sd(n,o,t)}
-        ${n.complete_when?.entity_id?l`<span class="nfc-badge complete-when-badge" title="${md(n.complete_when,Dt(o.hass,n.complete_when.entity_id),t)}"><ha-icon icon="mdi:check-circle-outline"></ha-icon></span>`:u}
-        ${Oe(n)?l`<span class="nfc-badge quick-complete-badge" title="${r("quick_complete_help",t)}"><ha-icon icon="mdi:flash-outline"></ha-icon> ${r("quick_complete_label",t)}</span>`:u}
-        ${n.nfc_tag_id?l`<span class="nfc-badge" title="${r("nfc_tag_id",t)}: ${n.nfc_tag_id}"><ha-icon icon="mdi:nfc-variant"></ha-icon> NFC</span>`:e?u:l`<span class="nfc-badge unlinked" title="${r("nfc_link_hint",t)}"
-              @click=${()=>o.openEdit(n)}>
+        ${ls(i,n.getUserName,n.getPerson)}
+        ${i.notify_enabled===!1?l`<span class="nfc-badge muted-badge" title="${a("no_notifications",e)}"><ha-icon icon="mdi:bell-off-outline"></ha-icon></span>`:u}
+        ${Rp(i,n,e)}
+        ${i.complete_when?.entity_id?l`<span class="nfc-badge complete-when-badge" title="${vp(i.complete_when,He(n.hass,i.complete_when.entity_id),e)}"><ha-icon icon="mdi:check-circle-outline"></ha-icon></span>`:u}
+        ${dt(i)?l`<span class="nfc-badge quick-complete-badge" title="${a("quick_complete_help",e)}"><ha-icon icon="mdi:flash-outline"></ha-icon> ${a("quick_complete_label",e)}</span>`:u}
+        ${i.nfc_tag_id?l`<span class="nfc-badge" title="${a("nfc_tag_id",e)}: ${i.nfc_tag_id}"><ha-icon icon="mdi:nfc-variant"></ha-icon> NFC</span>`:t?u:l`<span class="nfc-badge unlinked" title="${a("nfc_link_hint",e)}"
+              @click=${()=>n.openEdit(i)}>
               <ha-icon icon="mdi:nfc-variant"></ha-icon>
             </span>`}
       </div>
       <div class="task-header-actions">
-        ${ae(n)?u:l`<ha-button appearance="accent" variant="success" @click=${()=>o.openComplete(n)}>${r("complete",t)}</ha-button>
-            ${n.allow_skip!==!1?l`<ha-button appearance="outlined" variant="warning" .disabled=${o.actionLoading} @click=${()=>o.promptSkip()}>${r("skip",t)}</ha-button>`:u}`}
+        ${Ue(i)?u:l`<ha-button appearance="accent" variant="success" @click=${()=>n.openComplete(i)}>${a("complete",e)}</ha-button>
+            ${i.allow_skip!==!1?l`<ha-button appearance="outlined" variant="warning" .disabled=${n.actionLoading} @click=${()=>n.promptSkip()}>${a("skip",e)}</ha-button>`:u}`}
         <div class="more-menu-wrapper">
-          ${Lt()?It(l`<ha-icon-button slot="trigger" .disabled=${o.actionLoading} .label=${r("more_actions",t)} .path=${gl}></ha-icon-button>`,_l(n,o,t)):l`<ha-icon-button .disabled=${o.actionLoading} .label=${r("more_actions",t)} .path=${gl} @click=${()=>o.toggleMoreMenu()}></ha-icon-button>
-              ${o.moreMenuOpen?He(_l(n,o,t),()=>o.closeMoreMenu()):u}`}
+          ${Te()?we(l`<ha-icon-button slot="trigger" .disabled=${n.actionLoading} .label=${a("more_actions",e)} .path=${ql}></ha-icon-button>`,Bl(i,n,e)):l`<ha-icon-button .disabled=${n.actionLoading} .label=${a("more_actions",e)} .path=${ql} @click=${()=>n.toggleMoreMenu()}></ha-icon-button>
+              ${n.moreMenuOpen?mt(Bl(i,n,e),()=>n.closeMoreMenu()):u}`}
         </div>
       </div>
     </div>
-  `}function _d(n){let o=n.lang;return Gs([{key:"overview",label:r("overview",o)},{key:"history",label:r("history",o)},n.features.beta_editor&&{key:"trace",label:r("beta_trace",o),cls:"trace-tab"}],n.activeTab,t=>n.setActiveTab(t))}function fl(n,o,t,e){let i=e.collapsedSections.has(n);return l`
-    <div class="collapsible ${i?"collapsed":""}">
-      <button class="collapsible-head" @click=${()=>e.toggleSection(n)}
-        aria-expanded=${i?"false":"true"}>
-        <ha-icon icon="${i?"mdi:chevron-right":"mdi:chevron-down"}"></ha-icon>
-        <span>${r(o,e.lang)}</span>
+  `}function xp(i){let n=i.lang;return hn([{key:"overview",label:a("overview",n)},{key:"history",label:a("history",n)},{key:"trace",label:a("beta_trace",n),cls:"trace-tab"}],i.activeTab,e=>i.setActiveTab(e))}function Ul(i,n,e,t){let r=t.collapsedSections.has(i);return l`
+    <div class="collapsible ${r?"collapsed":""}">
+      <button class="collapsible-head" @click=${()=>t.toggleSection(i)}
+        aria-expanded=${r?"false":"true"}>
+        <ha-icon icon="${r?"mdi:chevron-right":"mdi:chevron-down"}"></ha-icon>
+        <span>${a(n,t.lang)}</span>
       </button>
-      ${i?u:l`<div class="collapsible-body">${t}</div>`}
+      ${r?u:l`<div class="collapsible-body">${e}</div>`}
     </div>
-  `}function fd(n,o){if(!Vn(n))return u;let t=o.lang,e=n.phase_sequence,i=Un(n.phase_cursor,e.length),s=new Map;for(let a=n.history.length-1;a>=0;a--){let c=n.history[a];c.phase_id&&c.type==="completed"&&!s.has(c.phase_id)&&s.set(c.phase_id,c.timestamp)}return l`
+  `}function wp(i,n){if(!ca(i))return u;let e=n.lang,t=i.phase_sequence,r=la(i.phase_cursor,t.length),s=new Map;for(let o=i.history.length-1;o>=0;o--){let c=i.history[o];c.phase_id&&c.type==="completed"&&!s.has(c.phase_id)&&s.set(c.phase_id,c.timestamp)}return l`
     <div class="phases-card">
       <div class="phases-card-header">
         <ha-icon icon="mdi:rotate-right"></ha-icon>
-        <span>${r("phase_sequence_label",t)}</span>
+        <span>${a("phase_sequence_label",e)}</span>
       </div>
       <div class="phases-strip">
-        ${e.map((a,c)=>{let d=n.phases?.[a]?.name||a,h=s.get(a);return l`
-            <div class="phase-step ${c===i?"current":""}"
-              title=${c===i?r("phase_current",t):r("phase_set",t)}
-              @click=${()=>{c!==i&&o.setPhaseCursor(c)}}>
+        ${t.map((o,c)=>{let d=i.phases?.[o]?.name||o,p=s.get(o);return l`
+            <div class="phase-step ${c===r?"current":""}"
+              title=${c===r?a("phase_current",e):a("phase_set",e)}
+              @click=${()=>{c!==r&&n.setPhaseCursor(c)}}>
               <span class="phase-step-name">${c+1}. ${d}</span>
-              ${h?l`<span class="phase-step-last">${q(h,t)}</span>`:u}
+              ${p?l`<span class="phase-step-last">${F(p,e)}</span>`:u}
             </div>
           `})}
       </div>
     </div>
-  `}function bd(n,o){if(!o.features.checklists)return u;let t=as(n)?.checklist??(n.checklist||[]);if(t.length===0)return u;let e=o.lang,i=n.checklist_progress||{},s=t.filter(a=>i[a]).length;return l`
+  `}function kp(i,n){if(!n.features.checklists)return u;let e=dr(i)?.checklist??(i.checklist||[]);if(e.length===0)return u;let t=n.lang,r=i.checklist_progress||{},s=e.filter(o=>r[o]).length;return l`
     <div class="checklist-preview-card">
       <div class="checklist-preview-header">
         <ha-icon icon="mdi:format-list-checks"></ha-icon>
-        <span>${r("checklist",e)} (${s}/${t.length})</span>
+        <span>${a("checklist",t)} (${s}/${e.length})</span>
       </div>
       <ol class="checklist-preview-list">
-        ${t.map(a=>l`
-          <li class=${i[a]?"checked":""}>
+        ${e.map(o=>l`
+          <li class=${r[o]?"checked":""}>
             <label>
               <input
                 type="checkbox"
-                .checked=${!!i[a]}
-                @change=${c=>o.setChecklistItem(a,c.target.checked)}
+                .checked=${!!r[o]}
+                @change=${c=>n.setChecklistItem(o,c.target.checked)}
               />
-              <span>${a}</span>
+              <span>${o}</span>
             </label>
           </li>
         `)}
       </ol>
     </div>
-  `}function vd(n,o){let t=vt(n.documentation_url)?n.documentation_url:null,e=vt(o.objectDocUrl)?o.objectDocUrl:null,i=e?null:(o.objectManualDocs||[])[0];if(!n.notes&&!t&&!e&&!i)return u;let s=o.lang;return l`
+  `}function $p(i,n){let e=de(i.documentation_url)?i.documentation_url:null,t=de(n.objectDocUrl)?n.objectDocUrl:null,r=t?null:(n.objectManualDocs||[])[0];if(!i.notes&&!e&&!t&&!r)return u;let s=n.lang;return l`
     <div class="task-meta-card">
-      ${n.notes?l`
+      ${i.notes?l`
         <div class="task-meta-row">
           <ha-icon icon="mdi:note-text-outline"></ha-icon>
-          <span class="task-meta-notes">${ns(n.notes)}</span>
-        </div>
-      `:u}
-      ${t?l`
-        <div class="task-meta-row task-meta-link">
-          <ha-icon icon="mdi:open-in-new"></ha-icon>
-          <a href="${t}" target="_blank" rel="noopener noreferrer">${r("documentation_label",s)}</a>
+          <span class="task-meta-notes">${jr(i.notes)}</span>
         </div>
       `:u}
       ${e?l`
         <div class="task-meta-row task-meta-link">
-          <ha-icon icon="mdi:book-open-variant"></ha-icon>
-          <a href="${e}" target="_blank" rel="noopener noreferrer">${r("documentation_url_label",s)} (${o.objectName})</a>
+          <ha-icon icon="mdi:open-in-new"></ha-icon>
+          <a href="${e}" target="_blank" rel="noopener noreferrer">${a("documentation_label",s)}</a>
         </div>
-      `:i?l`
+      `:u}
+      ${t?l`
         <div class="task-meta-row task-meta-link">
           <ha-icon icon="mdi:book-open-variant"></ha-icon>
-          <a href="#" title=${i.title}
-            @click=${a=>{a.preventDefault(),o.openManualDoc(i)}}
-            >${r("documentation_url_label",s)} (${o.objectName})</a>
+          <a href="${t}" target="_blank" rel="noopener noreferrer">${a("documentation_url_label",s)} (${n.objectName})</a>
+        </div>
+      `:r?l`
+        <div class="task-meta-row task-meta-link">
+          <ha-icon icon="mdi:book-open-variant"></ha-icon>
+          <a href="#" title=${r.title}
+            @click=${o=>{o.preventDefault(),n.openManualDoc(r)}}
+            >${a("documentation_url_label",s)} (${n.objectName})</a>
         </div>
       `:u}
     </div>
-  `}function yd(n,o){let t=o.lang,e=n.average_cost!==void 0?n.average_cost:n.times_performed>0?n.total_cost/n.times_performed:null,i=n.trigger_config,s=n.next_due==null&&i?.type==="due_date"&&n.trigger_current_value!=null,a=s?oe(Date.now()+n.trigger_current_value*864e5+6e4,Xi()):n.next_due,c=s?Li(n.trigger_current_value):n.days_until_due,d=s?i?.trigger_days_before??0:n.warning_days,h=c!=null?c<0?"overdue":c<=d?"warning":"":"",p=a==null&&(n.days_until_threshold??0)>0?La(n.days_until_threshold):null;return l`
+  `}function Sp(i,n){let e=n.lang,t=i.average_cost!==void 0?i.average_cost:i.times_performed>0?i.total_cost/i.times_performed:null,r=i.trigger_config,s=i.next_due==null&&r?.type==="due_date"&&i.trigger_current_value!=null,o=s?lt(Date.now()+i.trigger_current_value*864e5+6e4,er()):i.next_due,c=s?ns(i.trigger_current_value):i.days_until_due,d=s?r?.trigger_days_before??0:i.warning_days,p=c!=null?c<0?"overdue":c<=d?"warning":"":"",h=o==null&&(i.days_until_threshold??0)>0?fo(i.days_until_threshold):null;return l`
     <div class="kpi-bar">
       <div class="kpi-card">
-        <div class="kpi-label">${r("next_due",t)}</div>
-        <div class="kpi-value">${a?q(a,t):p!==null&&n.threshold_prediction_date?q(n.threshold_prediction_date,t):"\u2014"}</div>
-        ${s?l`<div class="kpi-subtext">${r("kpi_reported_by_sensor",t)}</div>`:p!==null&&n.threshold_prediction_date?l`<div class="kpi-subtext kpi-capital">${r("cal_predicted",t)}</div>`:o.features.schedule_time&&n.schedule_time?l`<div class="kpi-subtext">${r("at_time",t)} ${n.schedule_time}</div>`:u}
+        <div class="kpi-label">${a("next_due",e)}</div>
+        <div class="kpi-value">${o?F(o,e):h!==null&&i.threshold_prediction_date?F(i.threshold_prediction_date,e):"\u2014"}</div>
+        ${s?l`<div class="kpi-subtext">${a("kpi_reported_by_sensor",e)}</div>`:h!==null&&i.threshold_prediction_date?l`<div class="kpi-subtext kpi-capital">${a("cal_predicted",e)}</div>`:n.features.schedule_time&&i.schedule_time?l`<div class="kpi-subtext">${a("at_time",e)} ${i.schedule_time}</div>`:u}
       </div>
-      <div class="kpi-card ${h}">
-        <div class="kpi-label">${r("days_until_due",t)}</div>
-        <div class="kpi-value-large">${c??(p!==null?`~${K(p,t)}`:"\u2014")}</div>
-        ${c==null&&p!==null?l`<div class="kpi-subtext kpi-capital">${r("cal_predicted",t)}</div>`:u}
+      <div class="kpi-card ${p}">
+        <div class="kpi-label">${a("days_until_due",e)}</div>
+        <div class="kpi-value-large">${c??(h!==null?`~${Y(h,e)}`:"\u2014")}</div>
+        ${c==null&&h!==null?l`<div class="kpi-subtext kpi-capital">${a("cal_predicted",e)}</div>`:u}
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${r("interval",t)}</div>
-        <div class="kpi-value">${Ut(n,t)}</div>
-        ${o.features.adaptive&&n.suggested_interval&&n.suggested_interval!==n.interval_days?l`
-          <div class="kpi-subtext">${r("recommended",t)}: ${n.suggested_interval}${n.interval_analysis?.confidence_interval_low!=null?` (${n.interval_analysis.confidence_interval_low}\u2013${n.interval_analysis.confidence_interval_high})`:""}</div>
+        <div class="kpi-label">${a("interval",e)}</div>
+        <div class="kpi-value">${Ve(i,e)}</div>
+        ${n.features.adaptive&&i.suggested_interval&&i.suggested_interval!==i.interval_days?l`
+          <div class="kpi-subtext">${a("recommended",e)}: ${i.suggested_interval}${i.interval_analysis?.confidence_interval_low!=null?` (${i.interval_analysis.confidence_interval_low}\u2013${i.interval_analysis.confidence_interval_high})`:""}</div>
         `:u}
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${r("warning",t)}</div>
-        <div class="kpi-value">${Ji(n.warning_days,t)}</div>
+        <div class="kpi-label">${a("warning",e)}</div>
+        <div class="kpi-value">${nr(i.warning_days,e)}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${r("last_performed",t)}</div>
-        <div class="kpi-value">${n.last_performed?q(n.last_performed,t):"\u2014"}</div>
+        <div class="kpi-label">${a("last_performed",e)}</div>
+        <div class="kpi-value">${i.last_performed?F(i.last_performed,e):"\u2014"}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${r("avg_cost",t)}</div>
-        <div class="kpi-value">${e!=null?tt(e,o.currencySymbol,t):"\u2014"}</div>
+        <div class="kpi-label">${a("avg_cost",e)}</div>
+        <div class="kpi-value">${t!=null?Q(t,n.currencySymbol,e):"\u2014"}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">${r("avg_duration",t)}</div>
-        <div class="kpi-value">${n.average_duration?yi(Math.round(n.average_duration),t):"\u2014"}</div>
+        <div class="kpi-label">${a("avg_duration",e)}</div>
+        <div class="kpi-value">${i.average_duration?ji(Math.round(i.average_duration),e):"\u2014"}</div>
       </div>
     </div>
-  `}function xd(n,o){let t=o.lang;if(!o.features.adaptive||!n.suggested_interval||n.suggested_interval===n.interval_days)return u;if(o.suggestionDismissed)return u;let e=n.suggested_interval;return l`
+  `}function Tp(i,n){let e=n.lang;if(!n.features.adaptive||!i.suggested_interval||i.suggested_interval===i.interval_days)return u;if(n.suggestionDismissed)return u;let t=i.suggested_interval;return l`
     <div class="recommendation-card">
-      <h4>${r("suggested_interval",t)}</h4>
-      ${Na(n.interval_days,e,n.interval_confidence||"medium",t)}
+      <h4>${a("suggested_interval",e)}</h4>
+      ${vo(i.interval_days,t,i.interval_confidence||"medium",e)}
       <div class="recommendation-actions">
-        ${o.isOperator?u:l`<ha-button appearance="filled" class="apply-suggestion"
-              @click=${()=>o.applySuggestion(e)}>
-              ${r("apply_suggestion",t)}
+        ${n.isOperator?u:l`<ha-button appearance="filled" class="apply-suggestion"
+              @click=${()=>n.applySuggestion(t)}>
+              ${a("apply_suggestion",e)}
             </ha-button>`}
         <ha-button appearance="plain"
-          @click=${()=>o.reanalyze()}>
-          ${r("reanalyze",t)}
+          @click=${()=>n.reanalyze()}>
+          ${a("reanalyze",e)}
         </ha-button>
         <ha-button appearance="plain"
-          @click=${()=>o.dismissSuggestion()}>
-          ${r("dismiss_suggestion",t)}
+          @click=${()=>n.dismissSuggestion()}>
+          ${a("dismiss_suggestion",e)}
         </ha-button>
       </div>
     </div>
-  `}function wd(n,o){let t=o.lang,e=Pa(n.history).slice(0,3);return e.length===0?u:l`
+  `}function jp(i,n){let e=n.lang,t=ro(i.history).slice(0,3);return t.length===0?u:l`
     <div class="recent-activities">
-      <h3>${r("recent_activities",t)}</h3>
-      ${e.map(i=>bs(i,o.history,{compact:!0,showEdit:!1}))}
+      <h3>${a("recent_activities",e)}</h3>
+      ${t.map(r=>Er(r,n.history,{compact:!0,showEdit:!1}))}
       <div class="activity-show-all">
-        <ha-button appearance="plain" @click=${()=>o.setActiveTab("history")}>${r("show_all",t)} →</ha-button>
+        <ha-button appearance="plain" @click=${()=>n.setActiveTab("history")}>${a("show_all",e)} →</ha-button>
       </div>
     </div>
-  `}function bl(n,o){let t=o.lang,e=o.features.adaptive&&n.suggested_interval&&n.suggested_interval!==n.interval_days,i=o.features.seasonal&&n.seasonal_factor&&n.seasonal_factor!==1,s=e||i,a=o.features.adaptive&&n.interval_analysis?.weibull_beta!=null&&n.interval_analysis?.weibull_eta!=null,c=o.features.seasonal&&(n.seasonal_factors?.length===12||n.interval_analysis?.seasonal_factors?.length===12);return l`
+  `}function Ep(i,n){let e=n.lang,t=n.features.adaptive&&i.suggested_interval&&i.suggested_interval!==i.interval_days,r=n.features.seasonal&&i.seasonal_factor&&i.seasonal_factor!==1,s=t||r,o=n.features.adaptive&&i.interval_analysis?.weibull_beta!=null&&i.interval_analysis?.weibull_eta!=null,c=n.features.seasonal&&(i.seasonal_factors?.length===12||i.interval_analysis?.seasonal_factors?.length===12);return l`
     <div class="tab-content overview-tab">
-      ${n.battery_fleet_task?l`<maintenance-battery-fleet-section .hass=${o.hass}></maintenance-battery-fleet-section>`:u}
-      ${yd(n,o)}
-      ${Ta(n.upcoming_turns,o.lang,o.getPerson,o.getUserName)}
-      ${vd(n,o)}
-      ${n.battery_fleet_task?u:l`
-            ${Uo(n,o.lang)}
-            ${Go(n,o.sparkline)}
-            ${Fa(n,t,o.features)}
+      ${i.battery_fleet_task?l`<maintenance-battery-fleet-section .hass=${n.hass}></maintenance-battery-fleet-section>`:u}
+      ${Sp(i,n)}
+      ${Ga(i.upcoming_turns,n.lang,n.getPerson,n.getUserName)}
+      ${$p(i,n)}
+      ${i.battery_fleet_task?u:l`
+            ${Tl(i,n.lang)}
+            ${wl(i,n.sparkline)}
+            ${bo(i,e,n.features)}
           `}
       <div class="two-column-layout ${s?"":"single-column"}">
         ${s?l`
           <div class="left-column">
-            ${xd(n,o)}
-            ${qa(n,t,o.features)}
+            ${Tp(i,n)}
+            ${yo(i,e,n.features)}
           </div>
         `:u}
         <div class="right-column">
-          ${tl(n,t,o.costDurationToggle,d=>o.setCostDurationToggle(d),o.currencySymbol)}
+          ${jl(i,e,n.costDurationToggle,d=>n.setCostDurationToggle(d),n.currencySymbol)}
         </div>
       </div>
-      ${a?fl("weibull","weibull_reliability_curve",Ha(n,t),o):u}
-      ${c?fl("seasonal","seasonal_chart_title",l`
-            ${Ba(n,t)}
+      ${o?Ul("weibull","weibull_reliability_curve",_o(i,e),n):u}
+      ${c?Ul("seasonal","seasonal_chart_title",l`
+            ${xo(i,e)}
             <div class="seasonal-actions">
-              <ha-button appearance="plain" @click=${()=>o.openSeasonalOverrides(n)}>
-                ${r("edit_seasonal_overrides",t)}
+              <ha-button appearance="plain" @click=${()=>n.openSeasonalOverrides(i)}>
+                ${a("edit_seasonal_overrides",e)}
               </ha-button>
             </div>
-          `,o):u}
-      ${fd(n,o)}
-      ${bd(n,o)}
-      ${wd(n,o)}
+          `,n):u}
+      ${wp(i,n)}
+      ${kp(i,n)}
+      ${jp(i,n)}
     </div>
-  `}function kd(n,o){return l`
+  `}function Op(i,n){return l`
     <div class="tab-content history-tab">
-      ${ae(n)?u:l`<div class="history-add-past">
-        <ha-button appearance="plain" class="history-add-past-btn" @click=${()=>o.openComplete(n,{details:!0})}>
+      ${Ue(i)?u:l`<div class="history-add-past">
+        <ha-button appearance="plain" class="history-add-past-btn" @click=${()=>n.openComplete(i,{details:!0})}>
           <ha-icon icon="mdi:calendar-plus"></ha-icon>
-          ${r("history_add_past",o.lang)}
+          ${a("history_add_past",n.lang)}
         </ha-button>
       </div>`}
-      ${Ma(n,o.history)}
-      ${Da(n,o.history)}
+      ${no(i,n.history)}
+      ${so(i,n.history)}
     </div>
-  `}function $d(n,o){switch(o.activeTab){case"overview":return bl(n,o);case"history":return kd(n,o);case"trace":return o.features.beta_editor?l`<div class="tab-content trace-tab-content">
-            <maintenance-task-trace .hass=${o.hass} .entryId=${o.entryId} .taskId=${o.taskId} .task=${n}
-              .currencySymbol=${o.currencySymbol} .taskRef=${o.taskRef??null} .userName=${o.getUserName}></maintenance-task-trace>
-          </div>`:bl(n,o);default:return u}}function Sd(n,o,t){let e=n.mirror_todo_entities??[],i=ka(n,o.mirrorTodoDefault,o.objectMirrorLists,o.todoPersonLists);if(!i.length)return u;let s=i.map(c=>Dt(o.hass,c)).join(", "),a=e.length?`${r("task_mirror_todo",t)}: ${s}`:r("task_mirror_todo_default",t).replace("{lists}",s);return l`<span class="nfc-badge mirror-badge ${e.length?"":"inherited"}" title=${a}><ha-icon icon="mdi:clipboard-list-outline"></ha-icon></span>`}function vl(n,o){return l`
+  `}function Cp(i,n){switch(n.activeTab){case"overview":return Ep(i,n);case"history":return Op(i,n);case"trace":return l`<div class="tab-content trace-tab-content">
+          <maintenance-task-trace .hass=${n.hass} .entryId=${n.entryId} .taskId=${n.taskId} .task=${i}
+            .currencySymbol=${n.currencySymbol} .taskRef=${n.taskRef??null} .userName=${n.getUserName}></maintenance-task-trace>
+        </div>`;default:return u}}function Rp(i,n,e){let t=i.mirror_todo_entities??[],r=Wa(i,n.mirrorTodoDefault,n.objectMirrorLists,n.todoPersonLists);if(!r.length)return u;let s=r.map(c=>He(n.hass,c)).join(", "),o=t.length?`${a("task_mirror_todo",e)}: ${s}`:a("task_mirror_todo_default",e).replace("{lists}",s);return l`<span class="nfc-badge mirror-badge ${t.length?"":"inherited"}" title=${o}><ha-icon icon="mdi:clipboard-list-outline"></ha-icon></span>`}function Vl(i,n){return l`
     <div class="detail-section">
-      ${gd(n,o)}
-      ${_d(o)}
-      ${$d(n,o)}
+      ${yp(i,n)}
+      ${xp(n)}
+      ${Cp(i,n)}
       <maintenance-task-documents
-        .hass=${o.hass}
-        .entryId=${o.entryId}
-        .taskId=${o.taskId}
-        .canWrite=${!o.isOperator}
+        .hass=${n.hass}
+        .entryId=${n.entryId}
+        .taskId=${n.taskId}
+        .canWrite=${!n.isOperator}
       ></maintenance-task-documents>
     </div>
-  `}var Ni=class extends B{createRenderRoot(){return this}render(){return!this.task||!this.ctx?u:l`${vl(this.task,this.ctx)}`}};_([T({attribute:!1})],Ni.prototype,"task",2),_([T({attribute:!1})],Ni.prototype,"ctx",2);customElements.get("maintenance-task-detail-view")||customElements.define("maintenance-task-detail-view",Ni);function yl(n,o,t){let e=0,i=o-1;for(;e<i;){let s=e+i+1>>1;t(s)<=n?e=s:i=s-1}return e}function Gr(n){if(n.total<=0)return{start:0,end:0,padTop:0,padBottom:0};let o=n.overscan??12,t=Math.max(1,n.step??6),e=Math.max(1,n.rowHeight??53),i=n.offsets,s=i?g=>i[g]:g=>g*e,a=n.scrollTop-n.listTop,c=yl(a,n.total,s),d=yl(a+n.viewportHeight,n.total,s),h=Math.max(0,c-o);h=Math.floor(h/t)*t;let p=Math.min(n.total,d+1+o);return p=Math.min(n.total,Math.ceil(p/t)*t),{start:h,end:p,padTop:s(h),padBottom:s(n.total)-s(p)}}function xl(n){if(n.total<=0)return[0,0];let o=n.offsets[n.total],t=(n.overscan??12)*(o/n.total);if(n.listTop+o<n.scrollTop-t||n.listTop>n.scrollTop+n.viewportHeight+t)return[0,0];let e=Gr(n);return[e.start,e.end]}var qi=class{constructor(){this._heights=new Map;this._sum=0;this._width=-1}setWidth(o){Math.abs(o-this._width)<1||(this._width=o,this._heights.clear(),this._sum=0)}record(o,t){if(!(t>0))return;let e=this._heights.get(o);e!==t&&(this._sum+=t-(e??0),this._heights.set(o,t))}get estimate(){return this._heights.size?this._sum/this._heights.size:53}offsets(o){let t=this.estimate,e=new Float64Array(o.length+1);for(let i=0;i<o.length;i++)e[i+1]=e[i]+(this._heights.get(o[i])??t);return e}};var Ys={mode:"top",marginTop:0,lastScrollTop:0};function wl(n,o){return n==="top"?8:o.viewH-o.paneH-8}function kl(n){let o=n.scrollTop+8-n.layoutTop,t=Math.max(0,n.listH-n.paneH);return{mode:"top",marginTop:o>t?Math.max(0,o):0,lastScrollTop:n.scrollTop}}function $l(n,o){let t=o.scrollTop,e=o.scrollTop>n.lastScrollTop?"down":o.scrollTop<n.lastScrollTop?"up":"none",i=Math.max(0,o.listH-o.paneH),s=o.paneH+16<=o.viewH||o.listH<=o.paneH,{mode:a,marginTop:c}=n;if(s&&(a="top"),a==="top"&&c>0&&e==="up")c=Math.max(0,Math.min(c,o.scrollTop+8-o.layoutTop)),c<=i&&(c=0);else if(!s&&e==="down"&&a==="top"){let d=o.renderedTop-o.layoutTop;d<=i&&(a="bottom",c=Math.max(0,d))}else!s&&e==="up"&&a==="bottom"&&(c=Math.min(Math.max(0,o.renderedTop-o.layoutTop),i),o.scrollTop+8<=o.layoutTop+c&&(a="top",c=0));return{mode:a,marginTop:c,lastScrollTop:t}}var Td=6e4,qe=n=>`${n.entry_id}|${n.part_id}`;function jd(n,o,t){return n.filter(e=>(o.length===0||o.includes(e.entry_id)||!!e.object_name&&o.includes(e.object_name))&&(!t||e.low))}var Pt=class extends B{constructor(){super(...arguments);this.objects=[];this.lowOnly=!1;this.find=!0;this.rows=void 0;this.linked=!1;this._own=null;this._query="";this._settings=ua;this.form=null;this._loading=!1;this._loadAgain=!1;this._loadedAt=0}get _hosted(){return this.rows!==void 0}connectedCallback(){super.connectedCallback(),this.hass&&!this._loading&&this._load()}updated(t){super.updated(t),ve(this,t),t.has("form")&&this.form&&this.shadowRoot?.querySelector(".form")?.scrollIntoView({block:"nearest"}),!(!t.has("hass")||!this.hass||this._loading)&&(this._loadedAt===0||Date.now()-this._loadedAt>Td)&&this._load()}async _load(){if(this.hass?.connection){if(this._loading){this._loadAgain=!0;return}this._loading=!0;try{let[t,e]=await Promise.all([this._hosted?Promise.resolve(null):this.hass.connection.sendMessagePromise({type:"maintenance_supporter/parts/overview"}),Me(this.hass)]);this._hosted||(this._own=t?.parts??[]),this._settings=e}catch{!this._hosted&&this._own===null&&(this._own=[])}finally{this._loading=!1,this._loadedAt=Date.now()}this._loadAgain&&(this._loadAgain=!1,this._load())}}_shown(){if(this._hosted)return this.rows?{rows:this.rows,code:null}:null;if(this._own===null)return null;let t=jd(this._own,this.objects,this.lowOnly);return Rs(t,this._query,e=>[e.name,e.object_name,e.mpn,e.vendor,e.storage_location])}_setForm(t){let e=this.form;this.form=t,this.dispatchEvent(new CustomEvent("part-form-changed",{detail:t,bubbles:!0,composed:!0})),!(t||!e||e.kind==="uncounted")&&this.updateComplete.then(()=>{[...this.shadowRoot?.querySelectorAll(".row")??[]].find(s=>s.dataset.part===e.key)?.querySelector(e.kind==="buy"?".actions ms-part-purchase":".actions ms-part-use")?.focus()})}_onFind(){let t=this._shown();if(!t?.code||t.rows.length!==1)return;let e=t.rows[0];this._setForm({key:qe(e),kind:typeof e.stock=="number"?"buy":"uncounted"})}_onQuery(t){this._query=t,this.form?.kind==="uncounted"&&this._setForm(null)}_closeForm(t,e){this.form?.key===t&&this.form.kind===e&&this._setForm(null)}_booked(t,e,i){this._closeForm(e,i),t&&Ai(this._query)&&(this._query="",this.updateComplete.then(()=>this.shadowRoot?.querySelector(".find-input")?.focus())),this.dispatchEvent(new CustomEvent("parts-changed",{detail:{bought:t},bubbles:!0,composed:!0})),this._hosted||this._load()}_renderForm(t,e,i){let s={id:t.part_id,unit:t.unit??void 0,package_size:t.package_size??void 0};return ze(`${qe(t)}|${e}`,e==="buy"?l`<ms-part-purchase
+  `}var Bi=class extends B{createRenderRoot(){return this}render(){return!this.task||!this.ctx?u:l`${Vl(this.task,this.ctx)}`}};_([S({attribute:!1})],Bi.prototype,"task",2),_([S({attribute:!1})],Bi.prototype,"ctx",2);customElements.get("maintenance-task-detail-view")||customElements.define("maintenance-task-detail-view",Bi);var Pp=6e4,Nt=i=>`${i.entry_id}|${i.part_id}`;function Mp(i,n,e){return i.filter(t=>(n.length===0||n.includes(t.entry_id)||!!t.object_name&&n.includes(t.object_name))&&(!e||t.low))}var De=class extends B{constructor(){super(...arguments);this.objects=[];this.lowOnly=!1;this.find=!0;this.rows=void 0;this.linked=!1;this._own=null;this._query="";this._settings=Da;this.form=null;this._loading=!1;this._loadAgain=!1;this._loadedAt=0}get _hosted(){return this.rows!==void 0}connectedCallback(){super.connectedCallback(),this.hass&&!this._loading&&this._load()}updated(e){super.updated(e),yt(this,e),e.has("form")&&this.form&&this.shadowRoot?.querySelector(".form")?.scrollIntoView({block:"nearest"}),!(!e.has("hass")||!this.hass||this._loading)&&(this._loadedAt===0||Date.now()-this._loadedAt>Pp)&&this._load()}async _load(){if(this.hass?.connection){if(this._loading){this._loadAgain=!0;return}this._loading=!0;try{let[e,t]=await Promise.all([this._hosted?Promise.resolve(null):this.hass.connection.sendMessagePromise({type:"maintenance_supporter/parts/overview"}),ci(this.hass)]);this._hosted||(this._own=e?.parts??[]),this._settings=t}catch{!this._hosted&&this._own===null&&(this._own=[])}finally{this._loading=!1,this._loadedAt=Date.now()}this._loadAgain&&(this._loadAgain=!1,this._load())}}_shown(){if(this._hosted)return this.rows?{rows:this.rows,code:null}:null;if(this._own===null)return null;let e=Mp(this._own,this.objects,this.lowOnly);return zr(e,this._query,t=>[t.name,t.object_name,t.mpn,t.vendor,t.storage_location])}_setForm(e){let t=this.form;this.form=e,this.dispatchEvent(new CustomEvent("part-form-changed",{detail:e,bubbles:!0,composed:!0})),!(e||!t||t.kind==="uncounted")&&this.updateComplete.then(()=>{[...this.shadowRoot?.querySelectorAll(".row")??[]].find(s=>s.dataset.part===t.key)?.querySelector(t.kind==="buy"?".actions ms-part-purchase":".actions ms-part-use")?.focus()})}_onFind(){let e=this._shown();if(!e?.code||e.rows.length!==1)return;let t=e.rows[0];this._setForm({key:Nt(t),kind:typeof t.stock=="number"?"buy":"uncounted"})}_onQuery(e){this._query=e,this.form?.kind==="uncounted"&&this._setForm(null)}_closeForm(e,t){this.form?.key===e&&this.form.kind===t&&this._setForm(null)}_booked(e,t,r){this._closeForm(t,r),e&&Ii(this._query)&&(this._query="",this.updateComplete.then(()=>this.shadowRoot?.querySelector(".find-input")?.focus())),this.dispatchEvent(new CustomEvent("parts-changed",{detail:{bought:e},bubbles:!0,composed:!0})),this._hosted||this._load()}_renderForm(e,t,r){let s={id:e.part_id,unit:e.unit??void 0,package_size:e.package_size??void 0};return St(`${Nt(e)}|${t}`,t==="buy"?l`<ms-part-purchase
             form-only
             .hass=${this.hass}
-            .entryId=${t.entry_id}
-            .sparePart=${{...s,cost:t.cost??void 0,restock_quantity:t.on_order?.quantity??t.restock_quantity??void 0,shelf_life_days:t.shelf_life_days??void 0,reuse:t.reuse??void 0}}
-            .currencySymbol=${Ke(this._settings.budget)}
-            ?onUse=${i==="use"}
-            @part-bought=${()=>this._booked(!0,qe(t),e)}
-            @part-form-close=${()=>this._closeForm(qe(t),e)}
+            .entryId=${e.entry_id}
+            .sparePart=${{...s,cost:e.cost??void 0,restock_quantity:e.on_order?.quantity??e.restock_quantity??void 0,shelf_life_days:e.shelf_life_days??void 0,reuse:e.reuse??void 0}}
+            .currencySymbol=${Kt(this._settings.budget)}
+            ?onUse=${r==="use"}
+            @part-bought=${()=>this._booked(!0,Nt(e),t)}
+            @part-form-close=${()=>this._closeForm(Nt(e),t)}
           ></ms-part-purchase>`:l`<ms-part-use
             form-only
             .hass=${this.hass}
-            .entryId=${t.entry_id}
+            .entryId=${e.entry_id}
             .sparePart=${s}
-            ?notBooked=${i==="use"}
-            @part-used=${()=>this._booked(!1,qe(t),e)}
-            @part-form-close=${()=>this._closeForm(qe(t),e)}
-          ></ms-part-use>`)}_renderFormLine(t,e,i,s,a){return e?e!=="uncounted"?l`<div class="form">${this._renderForm(t,e,s)}</div>`:i?u:l`<div class="form not-counted" role="status">${r("parts_code_not_counted",a)}</div>`:u}_renderRow(t,e,i){let s=qe(t),a=typeof t.stock=="number",c=ti(t,this._settings.partsCostMode,!!t.fleet),d=this.form?.key===s?this.form.kind:null,h=[t.object_name,t.storage_location].filter(Boolean).join(" \xB7 "),p={id:t.part_id,unit:t.unit??void 0,package_size:t.package_size??void 0},g=a?ii(t.batches,t.unit,i):u;return l`
-      <div class="row ${t.low?"low":""} ${d?"open":""}" data-part=${s}>
+            ?notBooked=${r==="use"}
+            @part-used=${()=>this._booked(!1,Nt(e),t)}
+            @part-form-close=${()=>this._closeForm(Nt(e),t)}
+          ></ms-part-use>`)}_renderFormLine(e,t,r,s,o){return t?t!=="uncounted"?l`<div class="form">${this._renderForm(e,t,s)}</div>`:r?u:l`<div class="form not-counted" role="status">${a("parts_code_not_counted",o)}</div>`:u}_renderRow(e,t,r){let s=Nt(e),o=typeof e.stock=="number",c=Jt(e,this._settings.partsCostMode,!!e.fleet),d=this.form?.key===s?this.form.kind:null,p=[e.object_name,e.storage_location].filter(Boolean).join(" \xB7 "),h={id:e.part_id,unit:e.unit??void 0,package_size:e.package_size??void 0},m=o?ai(e.batches,e.unit,r):u;return l`
+      <div class="row ${e.low?"low":""} ${d?"open":""}" data-part=${s}>
         <div class="main">
           ${this.linked?l`<button type="button" class="name link"
-                @click=${()=>this.dispatchEvent(new CustomEvent("part-open",{detail:{entryId:t.entry_id},bubbles:!0,composed:!0}))}
-              >${t.name}</button>`:l`<span class="name">${t.name}</span>`}
-          ${h||g!==u?l`<span class="meta">${h?l`<span class="sub">${h}</span>`:u}${g}</span>`:u}
+                @click=${()=>this.dispatchEvent(new CustomEvent("part-open",{detail:{entryId:e.entry_id},bubbles:!0,composed:!0}))}
+              >${e.name}</button>`:l`<span class="name">${e.name}</span>`}
+          ${p||m!==u?l`<span class="meta">${p?l`<span class="sub">${p}</span>`:u}${m}</span>`:u}
         </div>
-        <div class="stock" title=${t.low&&t.reorder_threshold!=null?`${r("part_reorder_threshold",i)}: ${t.reorder_threshold}`:""}>
-          ${t.low?l`<ha-icon class="low-icon" icon="mdi:cart-arrow-down"></ha-icon>`:u}
-          ${a?Rt(t.stock,t.unit??void 0,i):"\u2014"}
+        <div class="stock" title=${e.low&&e.reorder_threshold!=null?`${a("part_reorder_threshold",r)}: ${e.reorder_threshold}`:""}>
+          ${e.low?l`<ha-icon class="low-icon" icon="mdi:cart-arrow-down"></ha-icon>`:u}
+          ${o?Ce(e.stock,e.unit??void 0,r):"\u2014"}
         </div>
-        ${e&&a?l`<div class="actions"
-              @part-form-open=${m=>{this._setForm(d===m.detail.kind?null:{key:s,kind:m.detail.kind})}}>
-              ${t.stock>0?l`<ms-part-use ?current=${d==="use"} .hass=${this.hass} .entryId=${t.entry_id} .sparePart=${p}></ms-part-use>`:u}
-              <ms-part-purchase ?current=${d==="buy"} .hass=${this.hass} .entryId=${t.entry_id} .sparePart=${p}></ms-part-purchase>
+        ${t&&o?l`<div class="actions"
+              @part-form-open=${g=>{this._setForm(d===g.detail.kind?null:{key:s,kind:g.detail.kind})}}>
+              ${e.stock>0?l`<ms-part-use ?current=${d==="use"} .hass=${this.hass} .entryId=${e.entry_id} .sparePart=${h}></ms-part-use>`:u}
+              <ms-part-purchase ?current=${d==="buy"} .hass=${this.hass} .entryId=${e.entry_id} .sparePart=${h}></ms-part-purchase>
             </div>`:u}
-        ${this._renderFormLine(t,e?d:null,a,c,i)}
-      </div>`}render(){if(!this.hass)return u;let t=G(this.hass),e=ke(this.hass.user,this._settings.access),i=this._shown();return l`
+        ${this._renderFormLine(e,t?d:null,o,c,r)}
+      </div>`}render(){if(!this.hass)return u;let e=K(this.hass),t=kt(this.hass.user,this._settings.access),r=this._shown();return l`
       ${this.find&&!this._hosted?l`<label class="find">
             <ha-icon icon="mdi:barcode-scan"></ha-icon>
             <input
@@ -7650,15 +7430,15 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
               class="find-input"
               enterkeyhint="search"
               autocomplete="off"
-              aria-label=${r("parts_find_placeholder",t)}
-              placeholder=${r("parts_find_placeholder",t)}
+              aria-label=${a("parts_find_placeholder",e)}
+              placeholder=${a("parts_find_placeholder",e)}
               .value=${this._query}
               @input=${s=>this._onQuery(s.target.value)}
               @keydown=${s=>{s.key==="Enter"&&(s.preventDefault(),this._onFind())}}
             />
           </label>`:u}
-      ${i===null?l`<div class="empty">…</div>`:i.rows.length===0?this._hosted?u:l`<div class="empty">${i.code?r("parts_code_unknown",t).replace("{code}",i.code):this._query.trim()?r("parts_find_none",t):r("parts_card_empty",t)}</div>`:l`<div class="rows">${i.rows.map(s=>this._renderRow(s,e,t))}</div>`}
-    `}};Pt.styles=[si,F`
+      ${r===null?l`<div class="empty">…</div>`:r.rows.length===0?this._hosted?u:l`<div class="empty">${r.code?a("parts_code_unknown",e).replace("{code}",r.code):this._query.trim()?a("parts_find_none",e):a("parts_card_empty",e)}</div>`:l`<div class="rows">${r.rows.map(s=>this._renderRow(s,t,e))}</div>`}
+    `}};De.styles=[oi,N`
     :host {
       display: block;
       container-type: inline-size;
@@ -7841,174 +7621,1194 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
         }
       }
     }
-  `],_([T({attribute:!1})],Pt.prototype,"hass",2),_([T({attribute:!1})],Pt.prototype,"objects",2),_([T({type:Boolean})],Pt.prototype,"lowOnly",2),_([T({type:Boolean})],Pt.prototype,"find",2),_([T({attribute:!1})],Pt.prototype,"rows",2),_([T({type:Boolean})],Pt.prototype,"linked",2),_([v()],Pt.prototype,"_own",2),_([v()],Pt.prototype,"_query",2),_([v()],Pt.prototype,"_settings",2),_([T({attribute:!1})],Pt.prototype,"form",2);customElements.get("maintenance-parts-list")||customElements.define("maintenance-parts-list",Pt);function Sl(n,o,t){let e=Math.min(100,Math.max(0,n/o*100)),i=t??80;return{pct:e,level:e>=100?"danger":e>=i?"warning":"ok"}}var Cd=2,Xs=n=>n.length>=Cd||n.length>0&&nn(n),Od=250,Ad=150,Be={objects:6,tasks:10,parts:6,documents:8,history:6},Pd="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z",Qs=["due_date","object","type","task_name","area","assigned_user","group"],Yr=["none","area","group","user","object"],Xr=wn,jl=["children","tasks","documents","parts","history"],Qr=n=>`${n.entry_id}/${n.task_id}`,Zr=(n,o)=>`${r("documents",o)}: ${K(n,o)}`,El="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z",C=class extends B{constructor(){super(...arguments);this.narrow=!1;this.tight=!1;this.split=!1;this.wide=!1;this._tightObserver=null;this.panel={};this.embedded=!1;this.presets={};this._presetsApplied=!1;this._mountPath=null;this._objects=[];this._stats=null;this._view="overview";this._allParts=null;this._partsQuery="";this._partsCodeTarget="";this._partsForm=null;this._partsFindPending=!1;this._selectedEntryId=null;this._selectedTaskId=null;this._selectedAreaId=null;this._filterStatus="";this._filterUser=null;this._filterLabel=null;this._filterPlace="";this._filterPriority="";this._savedViews=[];this._activeViewId="";this._unsub=null;this._chartRangeDays=(()=>{try{let t=parseInt(rt(L.chartRange)||"",10);return[7,30,90,365].includes(t)?t:30}catch{return 30}})();this._hideOutliers=(()=>{try{return rt(L.chartHideOutliers)==="1"}catch{return!1}})();this._historyFilter=null;this._budget=null;this._groups={};this._detailStatsData=new Map;this._miniStatsData=new Map;this._features={adaptive:!1,seasonal:!1,environmental:!1,budget:!1,groups:!1,checklists:!1,schedule_time:!1,completion_actions:!1,places:!1,beta_editor:!1};this._adminPanelUserIds=[];this._operatorWriteEnabled=!1;this._defaultWarningDays=7;this._mirrorTodoDefault=[];this._todoPersonLists={};this._rowActionStyle=ma();this._lookKnown=!1;this._refsInLists=!1;this._partsCostMode="purchase";this._rowActionNotice=!1;this._actionLoading=!1;this._moreMenuOpen=!1;this._objMenuOpen=!1;this._subObjMenu=null;this._toastMessage="";this._toastKind="error";this._toastUndo=null;this._toastActionLabel="";this._filtersOpen=!1;this._listSearch="";this._listSearchDraft="";this._listSearchTimer=0;this._filterPaneOpen=rt(L.filterPane)==="1";this._paneSections=new Set(["status"]);this._newMenuOpen=!1;this._gsSetupsCount=0;this._gsAdoptCount=0;this._gsLoaded=!1;this._resetOffersLoaded=!1;this._resetOffersCount=0;this._batteryFleetSetupAvailable=!1;this._staleBundle=!1;this._mixedVersions=!1;this._restartPendingVersion=null;this._staleChecked=!1;this._onReconnect=()=>{this._checkServerVersion(),this._reloadIfIncomplete()};this._loadIncomplete=!1;this._toastTimer=null;this._dismissedSuggestions=new Set;this._overviewTab=(()=>{try{let t=rt(L.overviewTab);return t==="today"||t==="calendar"?t:"dashboard"}catch{return"dashboard"}})();this._activeTab="overview";this._costDurationToggle="both";this._historySearch="";this._sortMode="due_date";this._objectSortMode="alphabetical";this._objTableSort=null;this._groupByMode="none";this._objectViewMode="cards";this._objectsTableColumns=Nn;this._showArchived=!1;this._bulkMode=!1;this._bulkSelected=new Set;this._objBulkMode=!1;this._objBulkSelected=new Set;this._bulkMenuOpen=!1;this._virtStart=0;this._virtEnd=0;this._virtHeights=new qi;this._virtKeys=[];this._virtRenderedStart=0;this._virtPasses=0;this._virtTotalRows=0;this._virtScrollAttached=!1;this._virtRaf=0;this._virtGroups=[];this._virtGroupDrawn=[];this._virtGroupWin=new Map;this._virtGroupHeights=new qi;this._virtGroupSig="";this._listScroll=new Map;this._restoreListScroll=!1;this._contentScrollTop=0;this._viewEntry=0;this._stickyState=Ys;this._stickySelectPending=!1;this._stickyRaf=0;this._stickyAttached=!1;this._stickyObserver=null;this._collapsedGroups=new Set;this._collapsedSections=(()=>{try{return new Set(JSON.parse(rt(L.collapsedSections)||"[]"))}catch{return new Set}})();this._objectSectionsCollapsed=(()=>{try{let t=JSON.parse(rt(L.objectSections)||"[]");return new Set((Array.isArray(t)?t:[]).filter(e=>jl.includes(e)))}catch{return new Set}})();this._objectSectionOverride=null;this._objTreeOpen=(()=>{try{let t=JSON.parse(rt(L.objectTreeOpen)||"[]");return new Set((Array.isArray(t)?t:[]).filter(e=>typeof e=="string"))}catch{return new Set}})();this._paletteOpen=!1;this._paletteQuery="";this._paletteActive=0;this._searchRemote=null;this._searchTimer=null;this._searchSeq=0;this._templateGalleryOpen=!1;this._templates=[];this._homeProfile=null;this._templateCategories={};this._templateBusy=!1;this._templateParentId=null;this._templatePreview=null;this._templatePicked=new Set;this._statsService=null;this._userService=null;this._usersVersion=0;this._rowsMemo=new Map;this._rowsMemoInputs=[];this._rowsGeneration=0;this._virtRenderedSig="";this._virtMeasuredSig="";this._statesGate=new $e(this);this._dataLoaded=!1;this._lastConnection=null;this._popstateHandler=t=>this._onPopState(t);this._locationChangedHandler=()=>this._onLocationChanged();this._lazyUi=null;this._warmedUp=!1;this._objectWarmedUp=!1;this._warmPending=!1;this._onStickyScroll=()=>{this._stickyRaf||(this._stickyRaf=requestAnimationFrame(()=>{this._stickyRaf=0,this._updateStickyPane()}))};this._onVirtualScroll=t=>{t?.currentTarget instanceof HTMLElement&&(this._contentScrollTop=t.currentTarget.scrollTop),this._virtPasses=0,this._scheduleVirtualWindow()};this._loadSeq=0;this._loadApplied=0;this._deepLinkHandled=!1;this._reloadState=null;this._deepLinkInPlace=!1;this._initialLoadDone=!1;this._detailStatsSeq=new Map;this._kpiRefreshInFlight=!1;this._kpiRefreshPending=!1;this._areaUi=null;this._paletteKeydown=t=>{if(t.key==="/"&&!t.ctrlKey&&!t.metaKey&&!t.altKey&&!this._paletteOpen){let i=t.composedPath()[0];if(i instanceof HTMLElement&&(i.tagName==="INPUT"||i.tagName==="TEXTAREA"||i.tagName==="SELECT"||i.isContentEditable))return;t.preventDefault(),this._openPalette();return}if(!this._paletteOpen)return;let e=this._paletteResults;if(t.key==="Escape")t.preventDefault(),this._closePalette();else if(t.key==="ArrowDown")t.preventDefault(),this._paletteActive=Math.min(this._paletteActive+1,e.length-1);else if(t.key==="ArrowUp")t.preventDefault(),this._paletteActive=Math.max(this._paletteActive-1,0);else if(t.key==="Enter"){t.preventDefault();let i=e[this._paletteActive];i&&this._selectPaletteResult(i)}};this._onObjectReplaced=async t=>{this._showToast([r("object_replaced",this._lang),this._deviceSwapText(t.detail.device_swap)].filter(Boolean).join(" \xB7 "),"info");try{await this._loadData()}catch{}t.detail.entry_id&&this._showObject(t.detail.entry_id)};this._onObjectSaved=async t=>{let e=this._deviceSwapText(t.detail?.device_swap);e&&this._showToast(e,"info"),await this._onDialogEvent()};this._checklistPending=new Map;this._checklistChain=Promise.resolve();this._onDialogEvent=async()=>{try{await this._loadData()}catch{}};this._onTaskCompleted=async t=>{await this._onDialogEvent();let e=t.detail;e?.undo&&this._offerUndo(e.entryId,e.taskId,r("task_completed_named",this._lang).replace("{task}",e.taskName))};this._onCalendarOpenTask=t=>{let e=t.detail;e?.entry_id&&e.task_id&&(t.preventDefault(),t.stopPropagation(),this._showTask(e.entry_id,e.task_id))};this._onCalendarLlCustom=t=>{let e=t.detail;e?.type==="maintenance-supporter:open-task"&&e.entry_id&&e.task_id&&(t.stopPropagation(),this._showTask(e.entry_id,e.task_id))};this._popupClosers=new Map;this._fullHistory=null;this._onHistoryEntrySaved=async()=>{await this._loadData()}}get _currencySymbol(){return Ke(this._budget)}_reloadIfIncomplete(){!this._loadIncomplete||!this.hass||(this._loadData(),this._userService?.getUsers(!0).then(()=>{this._usersVersion++,this.requestUpdate()}))}get _lang(){return G(this.hass)}get _isOperator(){return!ke(this.hass?.user,{operatorWriteEnabled:this._operatorWriteEnabled,operatorIds:this._adminPanelUserIds})}_ensureLazyUi(){return this._lazyUi||(this._lazyUi=Promise.all([import("/maintenance_supporter_panelfiles/panel-chunks/object-dialog-7WBOTFRJ.js"),import("/maintenance_supporter_panelfiles/panel-chunks/task-dialog-DISCKMZ4.js"),import("/maintenance_supporter_panelfiles/panel-chunks/complete-dialog-4UZ6AZWU.js"),import("/maintenance_supporter_panelfiles/panel-chunks/qr-dialog-T7OSGOAY.js"),import("/maintenance_supporter_panelfiles/panel-chunks/adopt-problem-sensors-dialog-IRS3WGLE.js"),import("/maintenance_supporter_panelfiles/panel-chunks/suggested-setups-dialog-Y5B3Y5JI.js"),import("/maintenance_supporter_panelfiles/panel-chunks/settings-view-OLPHZ5TP.js"),import("/maintenance_supporter_panelfiles/panel-chunks/bulk-edit-dialog-GHRNQHNY.js")]).then(()=>this.updateComplete)),this._lazyUi}_scheduleWarmUp(){if(this._warmedUp&&this._objectWarmedUp||this._warmPending)return;this._warmPending=!0;let t=()=>{if(this._warmPending=!1,this._warmedUp){this._warmUpObjectPage();return}this._warmUpTaskPage(),this._warmedUp&&this._scheduleWarmUp()},e=window.requestIdleCallback;e?e(t,{timeout:5e3}):window.setTimeout(t,1500)}_warmUpTaskPage(){let t=this.shadowRoot;if(this._warmedUp||!t||!this.isConnected)return;let e=this._objects.find(c=>c.tasks.length>0);if(!e||(this._warmedUp=!0,t.querySelector("maintenance-task-detail-view")))return;let i=e.tasks[0],s=document.createElement("maintenance-task-detail-view");s.task=i,s.ctx={...this._taskDetailCtx(e.entry_id,i.id),entryId:""};let a=document.createElement("div");a.hidden=!0,a.attachShadow({mode:"open"}).append(s),t.prepend(a),s.updateComplete.then(()=>requestAnimationFrame(()=>a.remove()))}_warmUpObjectPage(){let t=this.shadowRoot;if(this._objectWarmedUp||!t||!this.isConnected)return;let e=c=>+(c.tasks.length>0)+ +((c.parts||[]).length>0)+Number(c.tasks.some(d=>(d.history||[]).length>0)),i=this._objects.reduce((c,d)=>!c||e(d)>e(c)?d:c,void 0);if(!i)return;this._objectWarmedUp=!0;let s=document.createElement("div");s.hidden=!0;let a=s.attachShadow({mode:"open"});t.prepend(s),gi(this._renderObjectPage(i,!0),a,{host:this}),requestAnimationFrame(()=>{gi(u,a),s.remove()})}async _ui(t){return await this._ensureLazyUi(),this.shadowRoot?.querySelector(t)??null}connectedCallback(){super.connectedCallback(),this._mountPath=window.location.pathname;let t=window.requestIdleCallback,e=()=>{this._ensureLazyUi().then(()=>this._scheduleWarmUp())};t?t(e,{timeout:3e3}):window.setTimeout(e,1500),window.addEventListener("popstate",this._popstateHandler),window.addEventListener("location-changed",this._locationChangedHandler),window.addEventListener("keydown",this._paletteKeydown),typeof ResizeObserver<"u"&&(this._tightObserver=new ResizeObserver(i=>{let s=i[0]?.contentRect.width??0;s>0&&(this.tight=s<1e3),s>0&&(this.split=s>=1500),s>0&&(this.wide=s>=2200)}),this._tightObserver.observe(this)),window.addEventListener("resize",this._onVirtualScroll,{passive:!0});try{let i=rt(L.taskSort);i&&Qs.includes(i)&&(this._sortMode=i);let s=rt(L.objectSort);s&&["alphabetical","due_soonest","task_count"].includes(s)&&(this._objectSortMode=s);let[a,c]=(rt(L.objectTableSort)??"").split(":");Fn.includes(a)&&a!=="actions"&&(c==="asc"||c==="desc")&&(this._objTableSort={key:a,dir:c});let d=rt(L.groupBy);d&&Yr.includes(d)&&(this._groupByMode=d);let h=rt(L.objectView);(h==="cards"||h==="table")&&(this._objectViewMode=h)}catch{}if(this._objects.length===0){let i=Za();if(i){i.beta!==void 0&&or(i.beta),this._objects=i.objects,i.stats&&(this._stats=i.stats);let s=i.extras;s&&(s.features&&typeof s.features=="object"&&(this._features={...this._features,...s.features}),s.budget&&typeof s.budget=="object"&&(this._budget=s.budget,Ce(this._budget)),typeof s.refsInLists=="boolean"&&(this._refsInLists=s.refsInLists),this._lookKnown=!0)}}}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("popstate",this._popstateHandler),window.removeEventListener("location-changed",this._locationChangedHandler),window.removeEventListener("keydown",this._paletteKeydown);for(let t of[...this._popupClosers.keys()])this._dropPopupCloser(t);this._tightObserver?.disconnect(),this._tightObserver=null,window.removeEventListener("resize",this._onVirtualScroll),this.shadowRoot?.querySelector(".content")?.removeEventListener("scroll",this._onVirtualScroll),this._virtScrollAttached=!1,this._virtRaf&&cancelAnimationFrame(this._virtRaf),this._virtRaf=0,this._detachStickyPane(),this._unsub&&(this._unsub(),this._unsub=null),this._dataLoaded=!1,this._initialLoadDone=!1,this._watchConnection(null),this._deepLinkHandled=!1,this._searchTimer&&(clearTimeout(this._searchTimer),this._searchTimer=null),this._toastTimer&&(clearTimeout(this._toastTimer),this._toastTimer=null),this._toastMessage="",this._toastUndo=null,this._toastActionLabel="",this._statsService?.clearCache(),this._statsService=null}shouldUpdate(t){return!this._statesGate.hold(t)}willUpdate(t){if(super.willUpdate(t),this._statesGate.release(t),t.has("_groupByMode")&&this._collapsedGroups.size>0&&(this._collapsedGroups=new Set),t.has("_groupByMode")&&(this._virtGroupWin=new Map),t.has("_view")){this._viewEntry++;let e=t.get("_view");(e==="overview"||e==="all_objects")&&this._listScroll.set(e,this._contentScrollTop)}}updated(t){if(super.updated(t),ve(this,t),t.has("hass")&&this.hass){if(this._dataLoaded){if(this.hass.connection!==this._lastConnection){if(this._watchConnection(this.hass.connection),this._unsub){try{this._unsub()}catch{}this._unsub=null}this._subscribe(),this._loadData()}}else{this._dataLoaded=!0,this._watchConnection(this.hass.connection);let s=history.state;!this.embedded&&s?.msp_view&&s.msp_view!=="overview"?this._reloadState=s:history.replaceState({msp_view:"overview",msp_entry:null,msp_task:null},""),this._loadData(),this._subscribe()}this._statsService?this._statsService.updateHass(this.hass):(this._statsService=new Ts(this.hass),this._fetchMiniStatsForOverview()),this._userService?this._userService.updateHass(this.hass):(this._userService=new ra(this.hass),this._userService.getUsers().then(()=>{this._usersVersion++,this.requestUpdate()}))}let e=this.shadowRoot?.querySelector(".content");if(e&&!this._virtScrollAttached&&(e.addEventListener("scroll",this._onVirtualScroll,{passive:!0}),this._virtScrollAttached=!0),t.has("_view")&&this._restoreListScroll){this._restoreListScroll=!1;let s=this._listScroll.get(this._view)??0;requestAnimationFrame(()=>{let a=this.shadowRoot?.querySelector(".content");a&&(a.scrollTop=s)})}(!(t.size===1&&t.has("hass"))||this._virtRenderedSig!==this._virtMeasuredSig)&&(this._virtMeasuredSig=this._virtRenderedSig,this._scheduleVirtualWindow()),this._syncStickyPane(e),t.has("_objects")&&this._lazyUi&&!(this._warmedUp&&this._objectWarmedUp)&&this._scheduleWarmUp()}_syncStickyPane(t){let e=this.shadowRoot?.querySelector(".split-pane");if(!e||!t){this._stickyAttached&&this._detachStickyPane();return}this._stickyAttached||(t.addEventListener("scroll",this._onStickyScroll,{passive:!0}),window.addEventListener("resize",this._onStickyScroll),typeof ResizeObserver<"u"&&(this._stickyObserver=new ResizeObserver(this._onStickyScroll)),this._stickyAttached=!0),this._stickyObserver?.observe(e),this._updateStickyPane()}_detachStickyPane(){this.shadowRoot?.querySelector(".content")?.removeEventListener("scroll",this._onStickyScroll),window.removeEventListener("resize",this._onStickyScroll),this._stickyObserver?.disconnect(),this._stickyObserver=null,this._stickyRaf&&cancelAnimationFrame(this._stickyRaf),this._stickyRaf=0,this._stickyAttached=!1,this._stickyState=Ys,this._stickySelectPending=!1}_updateStickyPane(){let t=this.shadowRoot,e=t?.querySelector(".content"),i=t?.querySelector(".split-pane"),s=t?.querySelector(".split-layout"),a=t?.querySelector(".split-list");if(!e||!i||!s||!a)return;let c=e.getBoundingClientRect().top-e.scrollTop,d={scrollTop:e.scrollTop,viewH:e.clientHeight,paneH:i.offsetHeight,listH:a.offsetHeight,layoutTop:s.getBoundingClientRect().top-c,renderedTop:i.getBoundingClientRect().top-c};this._stickySelectPending&&d.scrollTop===this._stickyState.lastScrollTop?this._stickyState=kl(d):(this._stickySelectPending=!1,this._stickyState=$l(this._stickyState,d));let h=this._stickyState;i.style.top=`${wl(h.mode,d)}px`,i.style.marginTop=h.marginTop>0?`${h.marginTop}px`:""}_resetStickyPane(){let t=this.shadowRoot?.querySelector(".content");this._stickyState={...Ys,lastScrollTop:t?.scrollTop??0},this._stickySelectPending=!0}_scheduleVirtualWindow(){this._virtRaf||(this._virtRaf=requestAnimationFrame(()=>{this._virtRaf=0,this._updateVirtualWindow()}))}_updateVirtualWindow(){let t=this.shadowRoot?.querySelector(".content"),e=this.shadowRoot?.querySelector(".task-table.virtual");if(!t||!e)return;if(e.classList.contains("grouped")){this._updateGroupedWindow(t,e);return}this._virtHeights.setWidth(e.clientWidth),e.querySelectorAll(".task-row:not(.virt-sizer)").forEach((d,h)=>{let p=this._virtKeys[this._virtRenderedStart+h];p!==void 0&&this._virtHeights.record(p,d.offsetHeight)});let a=(e.querySelector(".virt-sizer")??e).getBoundingClientRect().top-t.getBoundingClientRect().top+t.scrollTop,c=Gr({scrollTop:t.scrollTop,viewportHeight:t.clientHeight,listTop:a,offsets:this._virtHeights.offsets(this._virtKeys),total:this._virtTotalRows});c.start===this._virtStart&&c.end===this._virtEnd||this._virtPasses>=8||(this._virtPasses++,this._virtStart=c.start,this._virtEnd=c.end)}_updateGroupedWindow(t,e){let i=this._virtGroups,s=e.querySelectorAll(":scope > .group-section"),a=i.map((g,m)=>s[m]?.querySelector(":scope > .group-rows")??null),c=this._virtGroupHeights;c.setWidth(e.clientWidth),a.forEach((g,m)=>{let f=this._virtGroupDrawn[m]?.[0]??0;g?.querySelectorAll(":scope > .task-row").forEach((y,k)=>{let x=i[m].keys[f+k];x!==void 0&&c.record(x,y.offsetHeight)})});let d=t.getBoundingClientRect().top-t.scrollTop,h=new Map;a.forEach((g,m)=>{let f=i[m];!g||f.keys.length===0||h.set(f.key,xl({scrollTop:t.scrollTop,viewportHeight:t.clientHeight,listTop:g.getBoundingClientRect().top-d,offsets:c.offsets(f.keys),total:f.keys.length}))});let p=this._virtGroupWin;h.size===p.size&&[...h].every(([g,m])=>p.get(g)?.[0]===m[0]&&p.get(g)?.[1]===m[1])||this._virtPasses>=8||(this._virtPasses++,this._virtGroupWin=h)}_watchConnection(t){this._lastConnection?.removeEventListener?.("ready",this._onReconnect),this._lastConnection=t,t?.addEventListener?.("ready",this._onReconnect)}_checkServerVersion(){this.hass.connection.sendMessagePromise({type:"maintenance_supporter/version"}).then(t=>{this._restartPendingVersion=ln(t),this._staleBundle=!this._restartPendingVersion&&on(t?.version),this._mixedVersions=!this._restartPendingVersion&&!this._staleBundle&&cn()}).catch(()=>{})}async _loadData(){let t=++this._loadSeq,[e,i,s,a,c,d]=await Promise.all([this.hass.connection.sendMessagePromise({type:"maintenance_supporter/objects",compact:!0}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/budget_status"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/groups"}).catch(()=>null),ga(this.hass).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/views/list"}).catch(()=>null)]);if(t<this._loadApplied)return;this._loadApplied=t,this._loadIncomplete=!e||!a||!c||!d,d&&(this._savedViews=d.views||[]);let h=c?ha(c):null;if(h&&(this._lookKnown=!0),e&&(this._objects=Jt(e.objects),wr(this._objects,i??this._stats??null,h?h.features.beta_editor:gt(),this._lookKnown?{features:h?.features??this._features,budget:s??this._budget,refsInLists:h?.refsInLists??this._refsInLists}:void 0),this._maybeLoadGettingStarted()),this._detailOpen()&&this._fetchFullHistory(this._selectedEntryId,this._selectedTaskId),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/battery_fleet/status"}).then(g=>{this._batteryFleetSetupAvailable=!!g.available&&!g.configured}).catch(()=>{this._batteryFleetSetupAvailable=!1}),this._staleChecked||(this._staleChecked=!this._loadIncomplete,this._checkServerVersion()),i&&(this._stats=i),s&&(this._budget=s,Ce(this._budget)),a&&(this._groups=a.groups||{}),h){let g=h;this._features=g.features,or(g.features.beta_editor),this._adminPanelUserIds=[...g.access.operatorIds],this._operatorWriteEnabled=g.access.operatorWriteEnabled,this._defaultWarningDays=g.defaultWarningDays,this._mirrorTodoDefault=g.mirrorTodoDefault,this._todoPersonLists=g.todoPersonLists,this._rowActionStyle=g.rowActionStyle,mr(g.rowActionStyle),this._rowActionNotice=g.rowActionNoticePending,this._refsInLists=g.refsInLists,this._objectsTableColumns=qn(g.objectsTableColumns),this._partsCostMode=g.partsCostMode}if(this._fetchMiniStatsForOverview(),!e&&!this._initialLoadDone)return;this._initialLoadDone=!0;let p=!!window.location.search;this._handleDeepLink(),this._restoreAfterReload(p)}_restoreAfterReload(t){let e=this._reloadState;if(this._reloadState=null,!e?.msp_view||t||this._deepLinkHandled)return;if((e.msp_view==="object"||e.msp_view==="task")&&!this._getObject(e.msp_entry??"")||e.msp_view==="task"&&!this._getTask(e.msp_entry??"",e.msp_task??"")||e.msp_view==="area"&&!this._objects.some(s=>dr(s.object)===e.msp_area)){history.replaceState({msp_view:"overview",msp_entry:null,msp_task:null},"");return}this._applyPanelState(e)}_onLocationChanged(){if(!this._initialLoadDone||!window.location.search||this.embedded&&this._mountPath!==null&&window.location.pathname!==this._mountPath)return;if(!this.embedded){let e=`/${typeof this.panel?.url_path=="string"?this.panel.url_path:"maintenance-supporter"}`,i=window.location.pathname;if(i!==e&&!i.startsWith(`${e}/`))return}this._deepLinkHandled=!1,this._deepLinkInPlace=!0;try{this._handleDeepLink()}finally{this._deepLinkInPlace=!1}history.state?.msp_view||history.replaceState({msp_view:this._view,msp_entry:this._selectedEntryId,msp_task:this._selectedTaskId,msp_area:this._selectedAreaId},"")}_handleDeepLink(){if(this._deepLinkHandled)return;let t=new URLSearchParams(window.location.search),e=t.get("ms_action"),i=()=>{let b=window.location.pathname+window.location.hash;history.replaceState(history.state,"",b)};if(e==="add_object"){this._deepLinkHandled=!0,i(),this._ui("maintenance-object-dialog").then(b=>b?.openCreate());return}let s=t.get("barcode")??t.get("code");if(s!==null&&!e&&!t.get("entry_id")){this._deepLinkHandled=!0,i(),this._partsQuery=s.slice(0,80),this._partsCodeTarget="",this._partsFindPending=!0,this._showAllParts();return}if(e==="open_vacation"||e==="open_budget"||e==="open_groups"||e==="open_settings"){if(this._deepLinkHandled=!0,i(),!this.hass?.user?.is_admin)return;this._overviewTab="settings",this._ensureLazyUi().then(()=>requestAnimationFrame(()=>{let b=this.shadowRoot?.querySelector("maintenance-settings-view"),j=e.replace("open_","");b?.scrollToSection?.(j)}));return}if(this.embedded&&!this._presetsApplied){this._presetsApplied=!0;let b=this.presets?.tab??"",j=(this.presets?.view??"").trim();if(!t.has("tab")&&xr.includes(b)&&(b!=="settings"||this.hass?.user?.is_admin)&&(this._overviewTab=b),!t.has("view")&&j){let w=j.toLowerCase(),A=this._savedViews.find(D=>D.id===j)??this._savedViews.find(D=>D.name.trim().toLowerCase()===w);A&&(this._overviewTab="dashboard",this._applyView(A.id))}}let a=t.get("tab"),c=t.get("view"),d=t.get("sort"),h=t.get("status");if(a!==null||c!==null||d!==null||h!==null){if(i(),this._view!=="overview"&&(this._view="overview",this._selectedEntryId=null,this._selectedTaskId=null,this._moreMenuOpen=!1,this._scrollContentToTop()),xr.includes(a??"")&&(a!=="settings"||this.hass?.user?.is_admin)&&this._setOverviewTab(a),c!==null){let b=c.trim().toLowerCase(),j=this._savedViews.find(w=>w.id===c)??this._savedViews.find(w=>w.name.trim().toLowerCase()===b);j&&(this._overviewTab!=="dashboard"&&this._setOverviewTab("dashboard"),this._applyView(j.id))}Qs.includes(d??"")&&(this._sortMode=d,this._activeViewId="",Y(L.taskSort,this._sortMode)),Xr.includes(h??"")&&(this._overviewTab!=="dashboard"&&this._setOverviewTab("dashboard"),this._filterByStatus(h))}let p=t.get("area");if(p&&!t.get("entry_id")){this._deepLinkHandled=!0,i(),this._objects.some(b=>dr(b.object)===p)?this._showArea(p):this._showAllAreas();return}let g=t.get("entry_id");if(!g)return;this._deepLinkHandled=!0;let m=t.get("task_id"),f=t.get("action"),y=t.get("section"),k=jl.includes(y??"")?y:null,x=window.location.pathname+window.location.hash;history.replaceState(history.state,"",x);let $=this._getObject(g);if(!$){this._showOverview();return}if(m){let b=$.tasks.find(j=>j.id===m);if(!b){this._showObject(g,k);return}this._showTask(g,m),f==="complete"?requestAnimationFrame(()=>{this._openCompleteDialog(g,m,b.name,this._features.checklists?b.checklist:void 0,this._features.adaptive&&!!b.adaptive_config?.enabled,{viaTagScan:!0})}):f==="skip"?requestAnimationFrame(()=>{b.allow_skip!==!1&&this._promptSkipTask(g,m)}):f==="quick_complete"&&requestAnimationFrame(()=>{this._handleQuickComplete(g,m,b)})}else this._showObject(g,k)}async _fetchDetailStats(t,e){if(!this._statsService)return;let i=(this._detailStatsSeq.get(t)??0)+1;this._detailStatsSeq.set(t,i);let s=await this._statsService.getDetailStats(t,e,this._chartRangeDays);if(this._detailStatsSeq.get(t)!==i)return;let a=new Map(this._detailStatsData);a.set(t,s),this._detailStatsData=a}_fetchRuleStats(t){let e=t?.trigger_config;if(!e)return;let i=Ur(e)?void 0:Vt(e);i&&this._fetchDetailStats(i,de(e));for(let s of Ze(e))s.entityId!==i&&qr(s.cond)&&this._fetchDetailStats(s.entityId,de(s.cond))}_setChartRange(t){if(t===this._chartRangeDays)return;this._chartRangeDays=t;try{Y(L.chartRange,String(t))}catch{}let e=this._selectedEntryId&&this._selectedTaskId?this._getTask(this._selectedEntryId,this._selectedTaskId):null,i=Ur(e?.trigger_config)?void 0:Vt(e?.trigger_config);if(i){let s=new Map(this._detailStatsData);s.delete(i),this._detailStatsData=s,this._fetchDetailStats(i,de(e.trigger_config))}}_setHideOutliers(t){if(t!==this._hideOutliers){this._hideOutliers=t;try{Y(L.chartHideOutliers,t?"1":"0")}catch{}}}async _fetchMiniStatsForOverview(){if(!this._statsService)return;let t=[];for(let i of this._objects)for(let s of i.tasks){let a=s.battery_fleet_task?void 0:Vt(s.trigger_config);a&&t.push({entityId:a,isCounter:de(s.trigger_config)})}if(t.length===0)return;let e=await this._statsService.getBatchMiniStats(t);this._miniStatsData=new Map([...this._miniStatsData,...e])}_subscribe(){let t=ys(this.hass.connection,e=>{let i=e;i.objects&&this._reloadIfIncomplete();let s=Ka(this._objects,i);s!==null&&(this._objects=s,e.objects&&wr(s,this._stats??null,gt(),this._lookKnown?{features:this._features,budget:this._budget,refsInLists:this._refsInLists}:void 0),this._refreshKpis(),this._detailOpen()&&(i.objects||(i.delta||[]).some(a=>a.entry_id===this._selectedEntryId))&&this._fetchFullHistory(this._selectedEntryId,this._selectedTaskId))},{type:"maintenance_supporter/subscribe",deltas:!0,compact:!0});this._unsub=()=>t.close()}async _refreshKpis(){if(this._kpiRefreshInFlight){this._kpiRefreshPending=!0;return}this._kpiRefreshInFlight=!0;try{do{this._kpiRefreshPending=!1;let[t,e]=await Promise.all([this.hass.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/budget_status"}).catch(()=>null)]);if(!this.isConnected)return;t&&(this._stats=t),e&&(this._budget=e,Ce(this._budget))}while(this._kpiRefreshPending)}finally{this._kpiRefreshInFlight=!1}}get _taskRows(){return this._rowsFiltered(!0)}_rowsFiltered(t,e=t){let i=[this._objects,this._groups,this._listSearch,this._showArchived,this._filterStatus,this._filterUser,this._filterLabel,this._filterPlace,this._filterPriority,this._sortMode,this.hass?.areas,this.hass?.user?.id,gt(),this._usersVersion];(i.length!==this._rowsMemoInputs.length||i.some(($,b)=>$!==this._rowsMemoInputs[b]))&&(this._rowsMemo=new Map,this._rowsMemoInputs=i,this._rowsGeneration++);let s=`${t}|${e}`,a=this._rowsMemo.get(s);if(a)return a;let c=[],d=e&&gt()?this._listSearch.trim():"";for(let $ of this._objects)for(let b of $.tasks){if(d&&!an([b.name,$.object.name,...b.labels||[],$.object.area_id?this.hass?.areas?.[$.object.area_id]?.name:""].join(" "),d)||!this._showArchived&&b.archived||t&&this._filterStatus&&b.status!==this._filterStatus)continue;if(this._filterUser){let w=this._filterUser==="current_user"?this._userService?.getCurrentUserId():this._filterUser;if(!$i(b,w))continue}if(this._filterLabel&&!(b.labels||[]).includes(this._filterLabel)||this._filterPlace&&($.object.place||"home")!==this._filterPlace||this._filterPriority&&(b.priority||"normal")!==this._filterPriority)continue;let j=[];for(let w of Object.values(this._groups))w.task_refs?.some(A=>A.entry_id===$.entry_id&&A.task_id===b.id)&&j.push(w.name);c.push({entry_id:$.entry_id,task_id:b.id,object_name:$.object.name,allow_skip:b.allow_skip!==!1,notify_enabled:b.notify_enabled!==!1,task_name:b.name,type:b.type,schedule_type:b.schedule_type,status:b.status,days_until_due:b.days_until_due??null,next_due:b.next_due??null,last_performed:b.last_performed??null,next_event_titles:b.next_event_titles??[],trigger_active:b.trigger_active,trigger_detail:ji(b,this._lang),trigger_current_value:b.trigger_current_value??null,trigger_current_delta:b.trigger_current_delta??null,trigger_config:b.trigger_config??null,trigger_entity_info:b.trigger_entity_info??null,battery_fleet_task:b.battery_fleet_task===!0,times_performed:b.times_performed,total_cost:b.total_cost,interval_days:b.interval_days??null,interval_unit:b.interval_unit??null,interval_anchor:b.interval_anchor??null,cycle_days:b.cycle_days??null,is_done:b.is_done??!1,archived:b.archived??!1,history:b.history||[],enabled:b.enabled,nfc_tag_id:b.nfc_tag_id??null,priority:b.priority??"normal",labels:b.labels??[],area_id:$.object.area_id??null,responsible_user_id:b.responsible_user_id??null,assignee_pool:b.assignee_pool??null,group_names:j})}let h=($,b)=>be($.status)-be(b.status),p=($,b)=>($.days_until_due??99999)-(b.days_until_due??99999),g=($,b)=>h($,b)||p($,b),m=$=>$.area_id&&this.hass?.areas?.[$.area_id]?.name||"",f=$=>ye($).map(b=>this._userService?.getUserName(b)||"").filter(Boolean),y=$=>f($).sort((b,j)=>b.localeCompare(j)).join(", "),k=$=>$.group_names[0]||"",x={due_date:g,object:($,b)=>$.object_name.localeCompare(b.object_name)||g($,b),type:($,b)=>$.type.localeCompare(b.type)||g($,b),task_name:($,b)=>$.task_name.localeCompare(b.task_name),area:($,b)=>{let j=m($),w=m(b);return!j&&w?1:j&&!w?-1:j.localeCompare(w)||g($,b)},assigned_user:($,b)=>{let j=y($),w=y(b);return!j&&w?1:j&&!w?-1:j.localeCompare(w)||g($,b)},group:($,b)=>{let j=k($),w=k(b);return!j&&w?1:j&&!w?-1:j.localeCompare(w)||g($,b)}};return c.sort(x[this._sortMode]),this._rowsMemo.set(s,c),c}_getObject(t){return this._objects.find(e=>e.entry_id===t)}_getTask(t,e){return this._getObject(t)?.tasks.find(s=>s.id===e)}_listRef(t,e){if(!this._refsInLists)return u;let i=this._getObject(t);return We(re(i?.object,i?.tasks.find(s=>s.id===e)))}_objRef(t){return this._refsInLists?We(Xt(t)):u}_pushPanelState(t,e,i,s){let a={msp_view:t,msp_entry:e||null,msp_task:i||null,msp_area:s||null};this._deepLinkInPlace?history.replaceState(a,""):history.pushState(a,"")}_onPopState(t){let e=t.state;e?.msp_view&&this._applyPanelState(e)}_applyPanelState(t){(t.msp_view??"overview")!==this._view&&(this._restoreListScroll=!0),this._view=t.msp_view??"overview",this._selectedEntryId=t.msp_entry||null,this._selectedTaskId=t.msp_task||null,this._selectedAreaId=t.msp_area||null,this._moreMenuOpen=!1,this._objectSectionOverride=null,t.msp_view==="all_parts"&&this._loadAllParts(),(t.msp_view==="task"||t.msp_view==="object")&&t.msp_entry&&t.msp_task&&(this._historyFilter=null,this._fetchFullHistory(t.msp_entry,t.msp_task),this._fetchRuleStats(this._getTask(t.msp_entry,t.msp_task)))}_showOverview(t=!1){this._pushPanelState("overview"),t&&this._view!=="overview"&&(this._restoreListScroll=!0),this._view="overview",this._selectedEntryId=null,this._selectedTaskId=null,this._moreMenuOpen=!1,t||this._scrollContentToTop()}_showAllObjects(){this._pushPanelState("all_objects"),this._view="all_objects",this._objBulkMode=!1,this._objBulkSelected=new Set,this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_showAllParts(){this._pushPanelState("all_parts"),this._view="all_parts",this._selectedEntryId=null,this._selectedTaskId=null,this._partsForm=null,this._scrollContentToTop(),this._loadAllParts(),!this.narrow&&window.matchMedia?.("(pointer: fine)").matches&&this.updateComplete.then(()=>this.shadowRoot?.querySelector(".parts-find-input")?.focus({preventScroll:!0}))}async _loadAllParts(){try{let t=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/parts/overview"});this._allParts=t.parts||[]}catch{this._allParts=[]}this._partsFindPending&&(this._partsFindPending=!1,await this.updateComplete,this._onPartsFind())}_showAllAreas(){this._pushPanelState("all_areas"),this._view="all_areas",this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_showArea(t){this._pushPanelState("area",null,null,t),this._view="area",this._selectedAreaId=t,this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_ensureAreaUi(){this._areaUi??=Promise.all([import("/maintenance_supporter_panelfiles/panel-chunks/areas-view-3GXO3TZM.js"),import("/maintenance_supporter_panelfiles/panel-chunks/area-view-B7SDJA5N.js")]).catch(()=>{this._areaUi=null})}_filterByStatus(t){this._filterStatus=t,this._activeViewId="",this._overviewTab!=="dashboard"&&(this._overviewTab="dashboard"),this._scrollContentToTop()}get _allLabels(){let t=new Set;for(let e of this._objects)for(let i of e.tasks)for(let s of i.labels||[])t.add(s);return[...t].sort((e,i)=>e.localeCompare(i))}get _allPlaces(){let t=new Map;for(let e of this._objects){let i=e.object;i.place&&!t.has(i.place)&&t.set(i.place,i.place_name||i.place)}return[...t].map(([e,i])=>({id:e,name:i})).sort((e,i)=>e.name.localeCompare(i.name))}get _currentFilters(){return{status:this._filterStatus,user_id:this._filterUser,label:this._filterLabel,priority:this._filterPriority,place:this._filterPlace,archived:this._showArchived,sort_mode:this._sortMode,group_by:this._groupByMode}}_applyView(t){if(this._activeViewId=t,!t)return;let e=this._savedViews.find(s=>s.id===t);if(!e)return;let i=e.filters;this._filterStatus=i.status||"",this._filterUser=i.user_id||null,this._filterLabel=i.label||null,this._filterPriority=i.priority||"",this._filterPlace=i.place||"",this._showArchived=!!i.archived,Qs.includes(i.sort_mode)&&(this._sortMode=i.sort_mode),Yr.includes(i.group_by)&&(this._groupByMode=i.group_by);try{Y(L.taskSort,this._sortMode),Y(L.groupBy,this._groupByMode)}catch{}this._overviewTab!=="dashboard"&&(this._overviewTab="dashboard")}_openSavedViewsDialog(){this.shadowRoot.querySelector("maintenance-saved-views-dialog")?.open(this._currentFilters,this._savedViews)}_onSavedViewsChanged(t){this._savedViews=t.detail.views||[],this._activeViewId&&!this._savedViews.some(e=>e.id===this._activeViewId)&&(this._activeViewId="")}_scrollContentToTop(){requestAnimationFrame(()=>{let t=this.shadowRoot?.querySelector(".content");t&&(t.scrollTop=0)})}_renderLineageLink(t,e){let i=t?this._objects.find(s=>s.entry_id===t):void 0;return i?l`<p class="meta">${e}:
-      <a href="#" class="object-lineage-link" @click=${s=>{s.preventDefault(),this._showObject(i.entry_id)}}
-        >${i.object.name}</a></p>`:u}_addSubObject(t){this._ui("maintenance-object-dialog").then(e=>e?.openCreate(t))}_moveHereChoices(t){let e=this._objects,i=new Set(fr(e,t).map(s=>s.entry_id));return e.filter(s=>s.entry_id!==t&&!i.has(s.entry_id)&&s.object.parent_entry_id!==t&&gr(s)).map(s=>({value:s.entry_id,label:xa(e,s)})).sort((s,a)=>s.label.localeCompare(a.label))}async _moveObjectHere(t){let e=this._moveHereChoices(t);if(!e.length)return;let i=this._lang,s=this._objects.find(d=>d.entry_id===t)?.object.name??"",c=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:r("sub_object_move_here",i),message:r("sub_object_move_message",i).replace("{name}",s),confirmText:r("sub_object_move_confirm",i),inputLabel:r("object",i),inputValue:e[0].value,options:e});!c?.confirmed||!c.value||await this._runAction({type:"maintenance_supporter/object/update",entry_id:c.value,parent_entry_id:t},{successToast:r("sub_object_moved",i).replace("{name}",s)})}_toggleSubObjMenu(t){this._subObjMenu&&this._subObjMenu!==t&&(this._subObjMenu=null),this._togglePopup("sub-object",()=>this._subObjMenu!==null,e=>{this._subObjMenu=e?t:null})}_closeSubObjMenu(){this._subObjMenu=null}_renderSubObjMenu(t,e){return He(this._subObjEntries(t,e),()=>this._closeSubObjMenu(),`sub-object-menu${this._subObjMenu==="head"?" sub-object-menu-head":""}`)}_subObjEntries(t,e,i=""){let s=a=>i?`${i}: ${a}`:a;return[{label:s(r("new_object",e).replace(/^\+\s*/,"")),icon:"mdi:package-variant-closed-plus",cls:"sub-object-new",action:()=>this._addSubObject(t)},{label:s(r("templates_from",e)),icon:"mdi:view-grid-plus-outline",cls:"sub-object-template",action:()=>{this._openTemplateGallery(t)}},this._moveHereChoices(t).length>0&&{label:s(r("sub_object_move_here",e)),icon:"mdi:folder-move-outline",cls:"sub-object-move",action:()=>{this._moveObjectHere(t)}}]}_objMenuEntries(t,e,i,s,a){let c=t.object,d=!i;return[{label:r("qr_code",s),action:()=>this._openQrForObject(t.entry_id,c.name)},{label:r("report_button",s),action:()=>this._printObjectReport(t.entry_id)},d&&!c.battery_fleet&&{label:r("duplicate",s),action:()=>this._duplicateObject(t.entry_id)},...d&&e?a?this._subObjEntries(t.entry_id,s,r("add_sub_object",s)):[{label:r("add_sub_object",s),cls:"add-sub-object-item",action:()=>this._toggleSubObjMenu("more")}]:[],d&&!c.archived&&{label:c.paused?r("resume_object",s):r("pause_object",s),action:()=>this._togglePauseObject(t.entry_id,!!c.paused)},d&&!c.archived&&!c.battery_fleet&&{label:r("replace_object",s),action:()=>this._replaceObject(t.entry_id,c)},d&&{label:c.archived?r("unarchive_object",s):r("archive_object",s),action:()=>this._toggleArchiveObject(t.entry_id,!!c.archived)},d&&"divider",d&&{label:r("delete",s),danger:!0,action:()=>this._deleteObject(t.entry_id)}]}_showObject(t,e=null){this._pushPanelState("object",t),this._view="object",this._selectedEntryId=t,this._selectedTaskId=null,this._objectSectionOverride=e,e?this._scrollToObjectSection(e):this._scrollContentToTop()}_scrollToObjectSection(t){this.updateComplete.then(()=>requestAnimationFrame(()=>{let e=this.shadowRoot?.querySelector(`.obj-section[data-section="${t}"]`);e?e.scrollIntoView({block:"start",behavior:"smooth"}):this._scrollContentToTop()}))}_toggleObjectSection(t){let e=new Set(this._objectSectionsCollapsed);this._objectSectionOverride===t||!e.has(t)?e.add(t):e.delete(t),this._objectSectionOverride===t&&(this._objectSectionOverride=null),this._objectSectionsCollapsed=e,Y(L.objectSections,JSON.stringify([...e]))}_splitActive(){return this.split&&!this.narrow&&!this.tight&&this._view==="overview"&&this._overviewTab==="dashboard"&&!this._bulkMode}_detailOpen(){return(this._view==="task"||this._splitActive()||this._objectSplitActive())&&!!this._selectedEntryId&&!!this._selectedTaskId}_objectSplitActive(){return gt()&&this.split&&!this.narrow&&!this.tight&&this._view==="object"&&!this._objBulkMode}_showFullTaskPage(t,e){this._view!=="task"&&(this._pushPanelState("task",t,e),this._view="task",this._selectedEntryId=t,this._selectedTaskId=e,this._scrollContentToTop())}_showTask(t,e){let i=this._objectSplitActive()&&t===this._selectedEntryId;if(i&&history.replaceState({...history.state,msp_task:e},""),this._splitActive()||i){this._selectedEntryId=t,this._selectedTaskId=e,this._activeTab="overview",this._historyFilter=null,this._historySearch="",this._resetStickyPane(),this._fetchFullHistory(t,e),this._fetchRuleStats(this._getTask(t,e));return}this._pushPanelState("task",t,e),this._view="task",this._selectedEntryId=t,this._selectedTaskId=e,this._activeTab="overview",this._historyFilter=null,this._historySearch="",this._scrollContentToTop(),this._fetchFullHistory(t,e),this._fetchRuleStats(this._getTask(t,e))}_showToast(t,e="error"){if(gt()){wi(this,t);return}this._toastTimer&&clearTimeout(this._toastTimer),this._toastKind=e,this._toastUndo=null,this._toastActionLabel="",this._toastMessage=t,this._toastTimer=setTimeout(()=>{this._toastMessage="",this._toastTimer=null},4e3)}_showActionToast(t,e,i){this._showUndoToast(t,i,e)}_showUndoToast(t,e,i=""){if(gt()){wi(this,t,{text:i||r("undo",this._lang),action:e});return}this._toastTimer&&clearTimeout(this._toastTimer),this._toastKind="info",this._toastActionLabel=i,this._toastMessage=t,this._toastUndo=e,this._toastTimer=setTimeout(()=>{this._toastMessage="",this._toastUndo=null,this._toastTimer=null},7e3)}_runToastUndo(){let t=this._toastUndo;this._toastTimer&&clearTimeout(this._toastTimer),this._toastMessage="",this._toastUndo=null,this._toastTimer=null,t?.()}_openPalette(){this._paletteQuery="",this._paletteActive=0,this._paletteOpen=!0,this._searchRemote=null,this.updateComplete.then(()=>{this.shadowRoot?.querySelector(".palette-input")?.focus()})}_closePalette(){this._paletteOpen=!1,this._paletteQuery="",this._searchRemote=null,this._searchTimer&&(clearTimeout(this._searchTimer),this._searchTimer=null)}_onPaletteInput(t){this._paletteQuery=t,this._paletteActive=0,this._searchTimer&&clearTimeout(this._searchTimer);let e=t.trim();if(!Xs(e)){this._searchRemote=null;return}this._searchTimer=setTimeout(()=>{this._searchTimer=null;let i=++this._searchSeq;this.hass.connection.sendMessagePromise({type:"maintenance_supporter/search",query:e,limit:Be.documents}).then(s=>{i!==this._searchSeq||!this._paletteOpen||(this._searchRemote={query:e,documents:s.documents||[],history:s.history||[]})}).catch(()=>{i!==this._searchSeq||!this._paletteOpen||(this._searchRemote={query:e,documents:[],history:[]})})},Od)}get _paletteResults(){let t=this._lang,e=this._paletteQuery.trim();if(!Xs(e)&&!Vi(e))return[];let i=Ui(e);if(!i.length)return[];let s=[],a=[],c=[],d=Vi(e);if(d){for(let m of this._objects){let f=m.object;if(f.ref_no!==d.object)continue;let y=Xt(f),k=(x,$)=>x?[$,r("archived",t)].filter(Boolean).join(" \xB7 "):$;d.task==null&&s.push({kind:"object",entryId:m.entry_id,label:f.name||"",sub:k(f.archived,r("object",t)),score:1e3,icon:"mdi:package-variant-closed",ref:y});for(let x of m.tasks)d.task!=null&&x.ref_no!==d.task||a.push({kind:"task",entryId:m.entry_id,taskId:x.id,label:x.name||"",sub:k(x.archived||f.archived,f.name||""),score:d.task==null?900:1e3,icon:"mdi:clipboard-check-outline",ref:re(f,x)})}if(s.length||a.length){let m=this._searchRemote&&this._searchRemote.query===e?this._searchRemote:null,f=[...s,...a.slice(0,Be.tasks)];for(let y of m?.history.slice(0,1)??[])f.push({kind:"history",entryId:y.entry_id,taskId:y.task_id,label:y.task_name||"",sub:[y.object_name,y.timestamp?q(y.timestamp,t):""].filter(Boolean).join(" \xB7 "),snippet:y.snippet||"",score:y.score,icon:"mdi:note-text-outline",ref:y.ref??null});return f}}for(let m of this._objects){let f=m.object;if(f.archived)continue;let y=f.name||"",k=Ve(i,[{text:y,weight:3},{text:f.manufacturer,weight:2},{text:f.model,weight:2},{text:f.serial_number,weight:2},{text:f.notes,weight:1}]);if(k>0){let x=[f.manufacturer,f.model].filter(Boolean).join(" ");s.push({kind:"object",entryId:m.entry_id,label:y,sub:x||r("object",t),score:k,icon:"mdi:package-variant-closed",ref:Xt(f)})}for(let x of m.tasks){if(x.archived)continue;let $=(x.labels||[]).join(" "),b=Ve(i,[{text:x.name,weight:3},{text:y,weight:2},{text:$,weight:2},{text:x.notes,weight:1}]);if(b>0){let j=(x.labels||[]).length?`  #${(x.labels||[]).join(" #")}`:"";a.push({kind:"task",entryId:m.entry_id,taskId:x.id,label:x.name||"",sub:y+j,score:b,icon:"mdi:clipboard-check-outline",ref:re(f,x)})}}for(let x of m.parts||[]){let $=Ve(i,[{text:x.name,weight:3},{text:x.mpn,weight:2},{text:x.vendor,weight:1},{text:x.storage_location,weight:1},{text:x.notes,weight:1},{text:[x.gtin,...x.alt_gtins??[]].filter(Boolean).join(" "),weight:2}]);$>0&&c.push({kind:"part",entryId:m.entry_id,label:x.name||"",sub:[y,x.mpn].filter(Boolean).join(" \xB7 "),score:$,icon:"mdi:cog-outline"})}}let h=(m,f)=>f.score-m.score||m.label.localeCompare(f.label),p=[...s.sort(h).slice(0,Be.objects),...a.sort(h).slice(0,Be.tasks),...c.sort(h).slice(0,Be.parts)],g=this._searchRemote&&this._searchRemote.query===e?this._searchRemote:null;if(g){let m=g.documents.slice(0,Be.documents);for(let f of[...m.filter(y=>y.match!=="content"),...m.filter(y=>y.match==="content")])p.push({kind:f.match==="content"?"content":"document",entryId:f.entry_id,docId:f.id,docKind:f.kind,url:f.url,page:f.page??null,label:xt(f),sub:f.object_name||"",snippet:f.snippet||"",score:f.score,icon:f.kind==="weblink"?"mdi:link-variant":"mdi:file-document-outline"});for(let f of g.history.slice(0,Be.history))p.push({kind:"history",entryId:f.entry_id,taskId:f.task_id,label:f.task_name||"",ref:f.ref??null,sub:[f.object_name,f.timestamp?q(f.timestamp,t):""].filter(Boolean).join(" \xB7 "),snippet:f.snippet||"",score:f.score,icon:f.type==="skipped"?"mdi:skip-next-circle-outline":"mdi:note-text-outline"})}return p}_selectPaletteResult(t){let e=this._paletteQuery.trim();switch(this._closePalette(),t.kind){case"task":t.taskId&&this._showTask(t.entryId,t.taskId);return;case"history":if(!t.taskId)return;this._showTask(t.entryId,t.taskId),this._activeTab="history",this._historySearch=e;return;case"document":case"content":t.docKind==="weblink"?vt(t.url)&&window.open(t.url,"_blank","noopener"):t.docId&&le(this.hass,t.docId,t.page?`#page=${t.page}`:"").catch(()=>{}),this._showObject(t.entryId,"documents");return;case"part":this._showObject(t.entryId,"parts");return;default:this._showObject(t.entryId)}}_renderPalette(){if(!this._paletteOpen)return u;let t=this._lang,e=this._paletteResults,i=this._paletteQuery.trim(),s={object:r("objects",t),task:r("tasks",t),part:r("search_group_parts",t),document:r("documents",t),content:r("search_group_content",t),history:r("search_group_history",t)},a=Xs(i)&&(!this._searchRemote||this._searchRemote.query!==i),c=null;return l`
-      <div class="palette-backdrop top-layer" popover="manual" ${ei} @click=${()=>this._closePalette()}>
-        <div class="palette" role="dialog" aria-label=${r("search_open",t)} @click=${d=>d.stopPropagation()}>
+  `],_([S({attribute:!1})],De.prototype,"hass",2),_([S({attribute:!1})],De.prototype,"objects",2),_([S({type:Boolean})],De.prototype,"lowOnly",2),_([S({type:Boolean})],De.prototype,"find",2),_([S({attribute:!1})],De.prototype,"rows",2),_([S({type:Boolean})],De.prototype,"linked",2),_([v()],De.prototype,"_own",2),_([v()],De.prototype,"_query",2),_([v()],De.prototype,"_settings",2),_([S({attribute:!1})],De.prototype,"form",2);customElements.get("maintenance-parts-list")||customElements.define("maintenance-parts-list",De);function Wl(i){let n=i._lang;return i._ensureAreaUi(),l`
+    <div class="sibling-views">
+      <button class="sibling-view-chip" @click=${()=>i._showAllObjects()}>
+        <ha-icon icon="mdi:devices"></ha-icon> ${a("all_objects",n)}
+      </button>
+      <button class="sibling-view-chip" @click=${()=>i._showAllParts()}>
+        <ha-icon icon="mdi:package-variant-closed"></ha-icon> ${a("all_parts",n)}
+      </button>
+    </div>
+    <maintenance-areas-view
+      .hass=${i.hass}
+      .objects=${i._objects}
+      .showArchived=${i._showArchived}
+      .currencySymbol=${i._currencySymbol}
+      @open-area=${e=>i._showArea(e.detail.areaKey)}
+      @archived-toggle=${()=>{i._showArchived=!i._showArchived}}
+    ></maintenance-areas-view>
+  `}function Kl(i){if(!i._selectedAreaId)return u;let n=i._lang;return i._ensureAreaUi(),l`
+    <maintenance-area-view
+      .hass=${i.hass}
+      .areaKey=${i._selectedAreaId}
+      .objects=${i._objects}
+      .showArchived=${i._showArchived}
+      .currencySymbol=${i._currencySymbol}
+      .userName=${e=>i._userService?.getUserName(e)??null}
+      @open-object=${e=>i._showObject(e.detail.entryId)}
+      @open-task=${e=>i._showTask(e.detail.entryId,e.detail.taskId)}
+    ></maintenance-area-view>
+  `}var Dp=Symbol("controller state changed");function Et(i,n,e,t){for(let r of t){let s=i[r];Object.defineProperty(i,r,{configurable:!0,enumerable:!0,get:()=>s,set:o=>{Object.is(o,s)||(s=o,n.requestUpdate(`${e}.${r}`,Dp))}})}}var mn=class{constructor(n){this.host=n;this.mode=!1;this.selected=new Set;this.objMode=!1;this.objSelected=new Set;this.menuOpen=!1;Et(this,n,"bulk",["mode","selected","objMode","objSelected","menuOpen"])}key(n){return`${n.entry_id}:${n.task_id}`}toggleMode(){this.mode=!this.mode,this.menuOpen=!1,this.mode||(this.selected=new Set)}toggleRow(n){let e=this.key(n),t=new Set(this.selected);t.has(e)?t.delete(e):t.add(e),this.selected=t}selectAll(n){let e=n.map(r=>this.key(r)),t=e.every(r=>this.selected.has(r));this.selected=t?new Set:new Set(e)}async _runItems(n,e,t,r,s){if(n.length===0)return;this.host._actionLoading=!0;let{done:o,failed:c}=await ea(this.host,n,e);this.host._actionLoading=!1,r(),await this.host._loadData();let d=cr(t(o.length),c,this.host._lang);s&&o.length>0?this.host._showUndoToast(d,()=>s(o)):this.host._showToast(d)}_run(n,e,t,r){return this._runItems(n.filter(s=>this.selected.has(this.key(s))),e,t,()=>{this.selected=new Set,this.mode=!1},r)}async move(n){let e=this.host._objects.filter(o=>!o.object.archived_at).sort((o,c)=>(o.object.name||"").localeCompare(c.object.name||""));if(!e.length||this.selected.size===0)return;let r=await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("move_task_title",this.host._lang),message:a("bulk_move_message",this.host._lang),confirmText:a("move_task_title",this.host._lang),inputLabel:a("move_task_target",this.host._lang),inputValue:e[0].entry_id,options:e.map(o=>({value:o.entry_id,label:o.object.name||o.entry_id}))});if(!r?.confirmed||!r.value)return;let s=r.value;await this._run(n.filter(o=>o.entry_id!==s),o=>({type:"maintenance_supporter/task/move",entry_id:o.entry_id,task_id:o.task_id,target_entry_id:s}),o=>G("bulk_moved","bulk_moved_one",o,this.host._lang))}toggleObjMode(){this.objMode=!this.objMode,this.objMode||(this.objSelected=new Set)}toggleObj(n){let e=new Set(this.objSelected);e.has(n)?e.delete(n):e.add(n),this.objSelected=e}objSelectAll(n){let e=n.map(r=>r.entry_id),t=e.length>0&&e.every(r=>this.objSelected.has(r));this.objSelected=t?new Set:new Set(e)}_runObj(n,e,t,r={}){return this._runItems([...this.objSelected],s=>({type:n,entry_id:s,...r}),e,()=>{this.objSelected=new Set,this.objMode=!1},t?s=>{t(s)}:void 0)}async objDelete(){let n=this.objSelected.size;n===0||!await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:a("delete",this.host._lang),message:G("bulk_delete_objects_confirm","bulk_delete_objects_confirm_one",n,this.host._lang),confirmText:a("delete",this.host._lang),danger:!0})||await this._runObj("maintenance_supporter/object/delete",r=>G("bulk_objects_deleted","bulk_objects_deleted_one",r,this.host._lang))}async objArea(){let n=[...this.objSelected];if(n.length===0)return;let e=Object.values(this.host.hass?.areas||{}).sort((o,c)=>o.name.localeCompare(c.name)),r=await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("area",this.host._lang),message:a("bulk_n_selected",this.host._lang).replace("{n}",String(n.length)),confirmText:a("save",this.host._lang),inputLabel:a("area",this.host._lang),inputValue:"",options:[{value:"",label:a("no_area",this.host._lang)},...e.map(o=>({value:o.area_id,label:o.name}))]});if(!r?.confirmed)return;let s=new Map(n.map(o=>[o,this.host._getObject(o)?.object.area_id??null]));this._runObj("maintenance_supporter/object/update",o=>G("bulk_objects_area","bulk_objects_area_one",o,this.host._lang),async o=>{for(let c of o)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/object/update",entry_id:c,area_id:s.get(c)??null})}catch{}await this.host._loadData()},{area_id:r.value||null})}objArchive(){this._runObj("maintenance_supporter/object/archive",n=>G("bulk_objects_archived","bulk_objects_archived_one",n,this.host._lang),async n=>{for(let e of n)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/object/unarchive",entry_id:e,undo:!0})}catch{}await this.host._loadData()})}renderObjBar(n,e){let t=this.objSelected.size,r=n.length>0&&n.every(s=>this.objSelected.has(s.entry_id));return l`
+      <div class="bulk-bar obj-bulk-bar">
+        ${Ne({cls:"bulk-selectall",checked:r,onChange:()=>this.objSelectAll(n)},l`${a("bulk_select_all",e)}`)}
+        <span class="bulk-count">${a("bulk_n_selected",e).replace("{n}",String(t))}</span>
+        <span class="bulk-actions">
+          <ha-button appearance="plain" class="obj-bulk-area" .disabled=${t===0||this.host._actionLoading} @click=${()=>{this.objArea()}}>
+            <ha-icon icon="mdi:floor-plan"></ha-icon> ${a("area",e)}…
+          </ha-button>
+          <ha-button appearance="plain" class="obj-bulk-archive" .disabled=${t===0||this.host._actionLoading} @click=${()=>this.objArchive()}>
+            <ha-icon icon="mdi:archive-outline"></ha-icon> ${a("archive",e)}
+          </ha-button>
+          <ha-button appearance="filled" variant="danger" class="obj-bulk-delete" .disabled=${t===0||this.host._actionLoading} @click=${()=>this.objDelete()}>
+            <ha-icon icon="mdi:delete-outline"></ha-icon> ${a("delete",e)}
+          </ha-button>
+        </span>
+      </div>
+    `}complete(n){let e=this.host._lang,t=n.filter(c=>this.selected.has(this.key(c))),r=t.filter(c=>et(c)).length,s=r?a("bulk_left_self",e).replace("{n}",String(r)):"";if(r&&r===t.length){this.host._showToast(s);return}let o=`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`;this._run(n.filter(c=>!et(c)),c=>({type:"maintenance_supporter/task/complete",entry_id:c.entry_id,task_id:c.task_id,batch:o}),c=>{let d=G("bulk_completed","bulk_completed_one",c,e);return s?`${d} \xB7 ${s}`:d},c=>{this._undoCompleted(c,o)})}async _undoCompleted(n,e){let t=this.host._lang,r=[],s=0,o=!1;this.host._actionLoading=!0;for(let d of[...n].reverse()){let p="",h=await U(this.host,{type:"maintenance_supporter/task/undo",entry_id:d.entry_id,task_id:d.task_id,batch:e},{onError:m=>{p=m}});h===void 0?r.push({item:d,message:p}):(s+=1,h?.action_ran&&(o=!0))}this.host._actionLoading=!1,await this.host._loadData();let c=a(o?"bulk_undone_action_ran":"bulk_undone",t).replace("{n}",String(s));this.host._showToast(cr(c,r,t))}archive(n){this._run(n,e=>({type:"maintenance_supporter/task/archive",entry_id:e.entry_id,task_id:e.task_id}),e=>G("bulk_archived","bulk_archived_one",e,this.host._lang),async e=>{for(let t of e)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/unarchive",entry_id:t.entry_id,task_id:t.task_id,undo:!0})}catch{}await this.host._loadData()})}async edit(n,e){let t=e.filter(c=>this.selected.has(this.key(c)));if(t.length===0)return;let r=await this.host._ui("maintenance-bulk-edit-dialog"),s=this.host._userService?await this.host._userService.getUsers():[],o=await r?.open(n,t,s);o&&await this._sendUpdate(t.map(c=>({entry_id:c.entry_id,task_id:c.task_id})),o)}async _sendUpdate(n,e){let t=await U(this.host,{type:"maintenance_supporter/tasks/update_many",items:n,...e?{changes:e}:{}},{busy:c=>{this.host._actionLoading=c},onError:c=>this.host._showToast(c)});if(!t)return;let r=e===null;r||(this.selected=new Set,this.mode=!1),await this.host._loadData();let s=ta(t.failed,this.host._lang),o=cr(G("bulk_updated","bulk_updated_one",t.updated.length,this.host._lang),s,this.host._lang);!r&&t.previous.length>0?this.host._showUndoToast(o,()=>{this._sendUpdate(t.previous,null)}):this.host._showToast(o)}async pause(n){let e=n.filter(s=>this.selected.has(this.key(s))&&s.status!=="paused");if(e.length===0)return;let r=await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("pause_task",this.host._lang),message:a("pause_task_prompt",this.host._lang),confirmText:a("pause_task",this.host._lang),inputLabel:a("pause_until_label",this.host._lang),inputType:"date"});r?.confirmed&&this._run(e,s=>({type:"maintenance_supporter/task/pause",entry_id:s.entry_id,task_id:s.task_id,...r.value?{until:r.value}:{}}),s=>G("bulk_paused","bulk_paused_one",s,this.host._lang),async s=>{for(let o of s)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/resume",entry_id:o.entry_id,task_id:o.task_id,undo:!0})}catch{}await this.host._loadData()})}resume(n){this._run(n.filter(e=>e.status==="paused"),e=>({type:"maintenance_supporter/task/resume",entry_id:e.entry_id,task_id:e.task_id}),e=>G("bulk_resumed","bulk_resumed_one",e,this.host._lang))}renderBar(n,e){let t=this.selected.size,r=n.length>0&&n.every(s=>this.selected.has(this.key(s)));return l`
+      <div class="bulk-bar">
+        ${Ne({cls:"bulk-selectall",checked:r,onChange:()=>this.selectAll(n)},l`${a("bulk_select_all",e)}`)}
+        <span class="bulk-count">${a("bulk_n_selected",e).replace("{n}",String(t))}</span>
+        <span class="bulk-actions">
+          <ha-button appearance="filled" .disabled=${t===0||this.host._actionLoading}
+            @click=${()=>this.complete(n)}>
+            <ha-icon icon="mdi:check"></ha-icon> ${a("complete",e)}
+          </ha-button>
+          <ha-button appearance="plain" .disabled=${t===0||this.host._actionLoading}
+            @click=${()=>this.archive(n)}>
+            <ha-icon icon="mdi:archive-outline"></ha-icon> ${a("archive",e)}
+          </ha-button>
+          <span class="bulk-more-wrapper">
+            ${(()=>{let s=[{label:a("move_task",e),cls:"bulk-move",action:()=>{this.move(n)}},{label:`${a("bulk_assign",e)}\u2026`,cls:"bulk-assign",action:()=>{this.edit("assign",n)}},{label:`${a("labels",e)}\u2026`,cls:"bulk-labels",action:()=>{this.edit("labels",n)}},{label:`${a("edit",e)}\u2026`,cls:"bulk-edit",action:()=>{this.edit("edit",n)}},{label:`${a("pause_task",e)}\u2026`,cls:"bulk-pause",action:()=>{this.pause(n)}},{label:a("resume_task",e),cls:"bulk-resume",action:()=>this.resume(n)}],o=t===0||this.host._actionLoading;return Te()?we(l`<ha-button slot="trigger" appearance="plain" class="bulk-more" title=${a("more_actions",e)} aria-label=${a("more_actions",e)} .disabled=${o}>
+                    <ha-icon icon="mdi:dots-vertical"></ha-icon>
+                  </ha-button>`,s):l`<ha-button appearance="plain" class="bulk-more" title=${a("more_actions",e)} aria-label=${a("more_actions",e)} .disabled=${o}
+                    @click=${c=>{c.stopPropagation(),this.menuOpen=!this.menuOpen}}>
+                    <ha-icon icon="mdi:dots-vertical"></ha-icon>
+                  </ha-button>
+                  ${this.menuOpen?mt(s,()=>{this.menuOpen=!1}):u}`})()}
+          </span>
+        </span>
+      </div>
+    `}};var Ap=2,gn=i=>i.length>=Ap||i.length>0&&Os(i),Ip=250,qt={objects:6,tasks:10,parts:6,documents:8,history:6},_n=class{constructor(n){this.host=n;this.open=!1;this.query="";this.active=0;this.remote=null;this.timer=null;this._seq=0;this._onKeydown=n=>{if(n.key==="/"&&!n.ctrlKey&&!n.metaKey&&!n.altKey&&!this.open){let t=n.composedPath()[0];if(t instanceof HTMLElement&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;n.preventDefault(),this.show();return}if(!this.open)return;let e=this.results;if(n.key==="Escape")n.preventDefault(),this.close();else if(n.key==="ArrowDown")n.preventDefault(),this.active=Math.min(this.active+1,e.length-1);else if(n.key==="ArrowUp")n.preventDefault(),this.active=Math.max(this.active-1,0);else if(n.key==="Enter"){n.preventDefault();let t=e[this.active];t&&this._select(t)}};n.addController(this),Et(this,n,"palette",["open","query","active","remote"])}hostConnected(){window.addEventListener("keydown",this._onKeydown)}hostDisconnected(){window.removeEventListener("keydown",this._onKeydown),this.timer&&(clearTimeout(this.timer),this.timer=null)}show(){this.query="",this.active=0,this.open=!0,this.remote=null,this.host.updateComplete.then(()=>{this.host.shadowRoot?.querySelector(".palette-input")?.focus()})}close(){this.open=!1,this.query="",this.remote=null,this.timer&&(clearTimeout(this.timer),this.timer=null)}_onInput(n){this.query=n,this.active=0,this.timer&&clearTimeout(this.timer);let e=n.trim();if(!gn(e)){this.remote=null;return}this.timer=setTimeout(()=>{this.timer=null;let t=++this._seq;this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/search",query:e,limit:qt.documents}).then(r=>{t!==this._seq||!this.open||(this.remote={query:e,documents:r.documents||[],history:r.history||[]})}).catch(()=>{t!==this._seq||!this.open||(this.remote={query:e,documents:[],history:[]})})},Ip)}get results(){let n=this.host._lang,e=this.query.trim();if(!gn(e)&&!Qi(e))return[];let t=Xi(e);if(!t.length)return[];let r=[],s=[],o=[],c=Qi(e);if(c){for(let m of this.host._objects){let g=m.object;if(g.ref_no!==c.object)continue;let f=Ae(g),y=(w,j)=>w?[j,a("archived",n)].filter(Boolean).join(" \xB7 "):j;c.task==null&&r.push({kind:"object",entryId:m.entry_id,label:g.name||"",sub:y(g.archived,a("object",n)),score:1e3,icon:"mdi:package-variant-closed",ref:f});for(let w of m.tasks)c.task!=null&&w.ref_no!==c.task||s.push({kind:"task",entryId:m.entry_id,taskId:w.id,label:w.name||"",sub:y(w.archived||g.archived,g.name||""),score:c.task==null?900:1e3,icon:"mdi:clipboard-check-outline",ref:Fe(g,w)})}if(r.length||s.length){let m=this.remote&&this.remote.query===e?this.remote:null,g=[...r,...s.slice(0,qt.tasks)];for(let f of m?.history.slice(0,1)??[])g.push({kind:"history",entryId:f.entry_id,taskId:f.task_id,label:f.task_name||"",sub:[f.object_name,f.timestamp?F(f.timestamp,n):""].filter(Boolean).join(" \xB7 "),snippet:f.snippet||"",score:f.score,icon:"mdi:note-text-outline",ref:f.ref??null});return g}}for(let m of this.host._objects){let g=m.object;if(g.archived)continue;let f=g.name||"",y=Vt(t,[{text:f,weight:3},{text:g.manufacturer,weight:2},{text:g.model,weight:2},{text:g.serial_number,weight:2},{text:g.notes,weight:1}]);if(y>0){let w=[g.manufacturer,g.model].filter(Boolean).join(" ");r.push({kind:"object",entryId:m.entry_id,label:f,sub:w||a("object",n),score:y,icon:"mdi:package-variant-closed",ref:Ae(g)})}for(let w of m.tasks){if(w.archived)continue;let j=(w.labels||[]).join(" "),k=Vt(t,[{text:w.name,weight:3},{text:f,weight:2},{text:j,weight:2},{text:w.notes,weight:1}]);if(k>0){let b=(w.labels||[]).length?`  #${(w.labels||[]).join(" #")}`:"";s.push({kind:"task",entryId:m.entry_id,taskId:w.id,label:w.name||"",sub:f+b,score:k,icon:"mdi:clipboard-check-outline",ref:Fe(g,w)})}}for(let w of m.parts||[]){let j=Vt(t,[{text:w.name,weight:3},{text:w.mpn,weight:2},{text:w.vendor,weight:1},{text:w.storage_location,weight:1},{text:w.notes,weight:1},{text:[w.gtin,...w.alt_gtins??[]].filter(Boolean).join(" "),weight:2}]);j>0&&o.push({kind:"part",entryId:m.entry_id,label:w.name||"",sub:[f,w.mpn].filter(Boolean).join(" \xB7 "),score:j,icon:"mdi:cog-outline"})}}let d=(m,g)=>g.score-m.score||m.label.localeCompare(g.label),p=[...r.sort(d).slice(0,qt.objects),...s.sort(d).slice(0,qt.tasks),...o.sort(d).slice(0,qt.parts)],h=this.remote&&this.remote.query===e?this.remote:null;if(h){let m=h.documents.slice(0,qt.documents);for(let g of[...m.filter(f=>f.match!=="content"),...m.filter(f=>f.match==="content")])p.push({kind:g.match==="content"?"content":"document",entryId:g.entry_id,docId:g.id,docKind:g.kind,url:g.url,page:g.page??null,label:fe(g),sub:g.object_name||"",snippet:g.snippet||"",score:g.score,icon:g.kind==="weblink"?"mdi:link-variant":"mdi:file-document-outline"});for(let g of h.history.slice(0,qt.history))p.push({kind:"history",entryId:g.entry_id,taskId:g.task_id,label:g.task_name||"",ref:g.ref??null,sub:[g.object_name,g.timestamp?F(g.timestamp,n):""].filter(Boolean).join(" \xB7 "),snippet:g.snippet||"",score:g.score,icon:g.type==="skipped"?"mdi:skip-next-circle-outline":"mdi:note-text-outline"})}return p}_select(n){let e=this.query.trim();switch(this.close(),n.kind){case"task":n.taskId&&this.host._showTask(n.entryId,n.taskId);return;case"history":if(!n.taskId)return;this.host._showTask(n.entryId,n.taskId),this.host._activeTab="history",this.host._historySearch=e;return;case"document":case"content":n.docKind==="weblink"?de(n.url)&&window.open(n.url,"_blank","noopener"):n.docId&&Qe(this.host.hass,n.docId,n.page?`#page=${n.page}`:"").catch(()=>{}),this.host._showObject(n.entryId,"documents");return;case"part":this.host._showObject(n.entryId,"parts");return;default:this.host._showObject(n.entryId)}}render(){if(!this.open)return u;let n=this.host._lang,e=this.results,t=this.query.trim(),r={object:a("objects",n),task:a("tasks",n),part:a("search_group_parts",n),document:a("documents",n),content:a("search_group_content",n),history:a("search_group_history",n)},s=gn(t)&&(!this.remote||this.remote.query!==t),o=null;return l`
+      <div class="palette-backdrop top-layer" popover="manual" ${Mt} @click=${()=>this.close()}>
+        <div class="palette" role="dialog" aria-label=${a("search_open",n)} @click=${c=>c.stopPropagation()}>
           <input
             class="palette-input"
             type="text"
-            placeholder="${r("palette_placeholder",t)}"
-            .value=${this._paletteQuery}
-            @input=${d=>this._onPaletteInput(d.target.value)}
+            placeholder="${a("palette_placeholder",n)}"
+            .value=${this.query}
+            @input=${c=>this._onInput(c.target.value)}
           />
           <div class="palette-results">
-            ${!Xs(i)&&!Vi(i)?l`<div class="palette-empty">${r("search_empty_hint",t)}</div>`:e.length===0?l`<div class="palette-empty">${a?r("search_searching",t):r("palette_no_results",t)}</div>`:e.map((d,h)=>{let p=d.kind!==c?l`<div class="palette-group">${s[d.kind]}</div>`:u;return c=d.kind,l`
+            ${!gn(t)&&!Qi(t)?l`<div class="palette-empty">${a("search_empty_hint",n)}</div>`:e.length===0?l`<div class="palette-empty">${s?a("search_searching",n):a("palette_no_results",n)}</div>`:e.map((c,d)=>{let p=c.kind!==o?l`<div class="palette-group">${r[c.kind]}</div>`:u;return o=c.kind,l`
                       ${p}
-                      <div class="palette-item ${h===this._paletteActive?"active":""} ${d.snippet?"has-snippet":""}"
-                        @mouseenter=${()=>{this._paletteActive=h}}
-                        @click=${()=>this._selectPaletteResult(d)}>
-                        <ha-icon icon="${d.icon}"></ha-icon>
+                      <div class="palette-item ${d===this.active?"active":""} ${c.snippet?"has-snippet":""}"
+                        @mouseenter=${()=>{this.active=d}}
+                        @click=${()=>this._select(c)}>
+                        <ha-icon icon="${c.icon}"></ha-icon>
                         <div class="palette-main">
                           <div class="palette-line">
-                            <span class="palette-label">${d.label}</span>
-                            ${d.ref?l`<span class="ref-chip">#${d.ref}</span>`:u}
-                            ${d.page?l`<span class="palette-page">${r("search_page",t).replace("{page}",String(d.page))}</span>`:u}
-                            <span class="palette-sub">${d.sub}</span>
+                            <span class="palette-label">${c.label}</span>
+                            ${c.ref?l`<span class="ref-chip">#${c.ref}</span>`:u}
+                            ${c.page?l`<span class="palette-page">${a("search_page",n).replace("{page}",String(c.page))}</span>`:u}
+                            <span class="palette-sub">${c.sub}</span>
                           </div>
-                          ${d.snippet?l`<div class="palette-snippet">${d.snippet}</div>`:u}
+                          ${c.snippet?l`<div class="palette-snippet">${c.snippet}</div>`:u}
                         </div>
                       </div>
                     `})}
-            ${e.length>0&&a?l`<div class="palette-group palette-waiting">${r("search_searching",t)}</div>`:u}
+            ${e.length>0&&s?l`<div class="palette-group palette-waiting">${a("search_searching",n)}</div>`:u}
           </div>
-          <div class="palette-hint">${r("palette_hint",t)}</div>
+          <div class="palette-hint">${a("palette_hint",n)}</div>
         </div>
       </div>
-    `}_openAdoptProblemSensors(){this._ui("maintenance-adopt-problem-sensors-dialog").then(t=>t?.open())}async _onProblemSensorsAdopted(t){let e=t.detail?.tasks_created??0,i=t.detail?.created??[];await this._loadData();let s=mt("adopt_problem_done","adopt_problem_done_one",e,this._lang,"tasks");i.length>0?this._showActionToast(s,r("adopt_problem_configure",this._lang),()=>{let a=i.flatMap(c=>{let d=this._objects.find(h=>h.entry_id===c.entry_id)?.tasks.find(h=>h.id===c.task_id);return d?[{entryId:c.entry_id,task:d}]:[]});a.length>0&&this._ui("maintenance-task-dialog").then(c=>c?.openEditSeries(a))}):this._showToast(s,"info")}async _setupBatteryFleet(){let t=await U(this,{type:"maintenance_supporter/battery_fleet/setup",language:G(this.hass)},{reload:async()=>{this._batteryFleetSetupAvailable=!1,await this._loadData()},onError:s=>this._showToast(s)});if(t===void 0)return;let e=this._objects.find(s=>s.entry_id===t?.entry_id),i=e?.tasks.find(s=>s.id===t?.task_id)||e?.tasks[0];e&&i&&this._showTask(e.entry_id,i.id),this._showToast(r("battery_fleet_setup_done",this._lang),"info")}_openSuggestedSetups(){this._ui("maintenance-suggested-setups-dialog").then(t=>t?.open())}_onResetsWired(t){let e=t.detail?.wired??0;this._showToast(mt("reset_offers_done","reset_offers_done_one",e,this._lang,"count"),"info"),this._resetOffersLoaded=!1,this._resetOffersCount=0,this._maybeLoadResetOffers(),this._loadData()}_onSetupsAdopted(t){let e=t.detail?.tasks_created??0;this._showToast(mt("setups_done","setups_done_one",e,this._lang,"tasks"),"info"),this._loadData()}async _openTemplateGallery(t=null){this._templateParentId=t,this._templateGalleryOpen=!0,this._templatePreview=null;let e=await U(this,{type:"maintenance_supporter/templates",language:this._lang},{onError:i=>this._showToast(i)});e!==void 0&&(this._templateCategories=e?.categories||{},this._templates=(e?.templates||[]).filter(i=>!i.disabled),this._homeProfile=e?.profile??null)}async _createFromTemplate(t,e){let i=await U(this,{type:"maintenance_supporter/object/from_template",language:this._lang,template_id:t,...this._templateParentId?{parent_entry_id:this._templateParentId}:{},...e?{task_names:e}:{}},{busy:s=>{this._templateBusy=s},reload:async()=>{this._templateGalleryOpen=!1,this._templatePreview=null,await this._loadData()},successToast:r("template_created",this._lang),onSuccess:s=>this._showToast(s,"info"),onError:s=>this._showToast(s)});i?.entry_id&&this._showObject(i.entry_id)}_categoryName(t){let e=this._templateCategories[t];return e&&(e[`name_${this._lang}`]||e.name_en)||t}_renderTemplateCard(t,e=!1){let i=this._lang,s=this._homeProfile?.country??null;return l`
-      <button class="template-card ${t.dwelling_mismatch?"not-typical":""}" .disabled=${this._templateBusy}
-        title=${t.dwelling_mismatch?r("templates_not_typical",i):""}
-        @click=${()=>this._features.beta_editor?this._openTemplatePreview(t):this._createFromTemplate(t.id)}>
-        <span class="template-card-name">${t.name}</span>
-        <span class="template-card-count">${mt("templates_task_count","templates_task_count_one",t.tasks.length,i)}</span>
-        ${e&&t.reasons?.length?l`<span class="template-card-reasons">
-              ${t.reasons.map(a=>l`<span class="template-card-reason">${Kn(a,i,s)}</span>`)}
-            </span>`:u}
-        ${t.set_up?l`<span class="template-card-setup"><ha-icon icon="mdi:check-circle-outline"></ha-icon>${r("templates_set_up",i)}</span>`:u}
+    `}};var cs=["today","dashboard","calendar","settings"];var Bt=["due_date","object","type","task_name","area","assigned_user","group"],Ui=["none","area","group","user","object"],fn=Fs,bn=["children","tasks","documents","parts","history"],vn=i=>`${i.entry_id}/${i.task_id}`,Vi=(i,n)=>`${a("documents",n)}: ${Y(i,n)}`,ds="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";var yn=class{constructor(n){this.host=n;this.presetsApplied=!1;this.mountPath=null;this.handled=!1;this.reloadState=null;this.inPlace=!1;this.initialLoadDone=!1;n.addController(this)}hostConnected(){this.mountPath=window.location.pathname}hostDisconnected(){this.initialLoadDone=!1,this.handled=!1}restoreAfterReload(n){let e=this.reloadState;if(this.reloadState=null,!e?.msp_view||n||this.handled)return;if((e.msp_view==="object"||e.msp_view==="task")&&!this.host._getObject(e.msp_entry??"")||e.msp_view==="task"&&!this.host._getTask(e.msp_entry??"",e.msp_task??"")||e.msp_view==="area"&&!this.host._objects.some(r=>Fn(r.object)===e.msp_area)){history.replaceState({msp_view:"overview",msp_entry:null,msp_task:null},"");return}this.host._applyPanelState(e)}onLocationChanged(){if(!this.initialLoadDone||!window.location.search||this.host.embedded&&this.mountPath!==null&&window.location.pathname!==this.mountPath)return;if(!this.host.embedded){let e=`/${typeof this.host.panel?.url_path=="string"?this.host.panel.url_path:"maintenance-supporter"}`,t=window.location.pathname;if(t!==e&&!t.startsWith(`${e}/`))return}this.handled=!1,this.inPlace=!0;try{this.handle()}finally{this.inPlace=!1}history.state?.msp_view||history.replaceState({msp_view:this.host._view,msp_entry:this.host._selectedEntryId,msp_task:this.host._selectedTaskId,msp_area:this.host._selectedAreaId},"")}handle(){if(this.handled)return;let n=new URLSearchParams(window.location.search),e=n.get("ms_action"),t=()=>{let k=window.location.pathname+window.location.hash;history.replaceState(history.state,"",k)};if(e==="add_object"){this.handled=!0,t(),this.host._ui("maintenance-object-dialog").then(k=>k?.openCreate());return}let r=n.get("barcode")??n.get("code");if(r!==null&&!e&&!n.get("entry_id")){this.handled=!0,t(),this.host._partsQuery=r.slice(0,80),this.host._partsCodeTarget="",this.host._partsFindPending=!0,this.host._showAllParts();return}if(e==="open_vacation"||e==="open_budget"||e==="open_groups"||e==="open_settings"){if(this.handled=!0,t(),!this.host.hass?.user?.is_admin)return;this.host._overviewTab="settings",this.host._ensureLazyUi().then(()=>requestAnimationFrame(()=>{let k=this.host.shadowRoot?.querySelector("maintenance-settings-view"),b=e.replace("open_","");k?.scrollToSection?.(b)}));return}if(this.host.embedded&&!this.presetsApplied){this.presetsApplied=!0;let k=this.host.presets?.tab??"",b=(this.host.presets?.view??"").trim();if(!n.has("tab")&&cs.includes(k)&&(k!=="settings"||this.host.hass?.user?.is_admin)&&(this.host._overviewTab=k),!n.has("view")&&b){let E=b.toLowerCase(),x=this.host._savedViews.find(P=>P.id===b)??this.host._savedViews.find(P=>P.name.trim().toLowerCase()===E);x&&(this.host._overviewTab="dashboard",this.host._applyView(x.id))}}let s=n.get("tab"),o=n.get("view"),c=n.get("sort"),d=n.get("status");if(s!==null||o!==null||c!==null||d!==null){if(t(),this.host._view!=="overview"&&(this.host._view="overview",this.host._selectedEntryId=null,this.host._selectedTaskId=null,this.host._moreMenuOpen=!1,this.host._scrollContentToTop()),cs.includes(s??"")&&(s!=="settings"||this.host.hass?.user?.is_admin)&&this.host._setOverviewTab(s),o!==null){let k=o.trim().toLowerCase(),b=this.host._savedViews.find(E=>E.id===o)??this.host._savedViews.find(E=>E.name.trim().toLowerCase()===k);b&&(this.host._overviewTab!=="dashboard"&&this.host._setOverviewTab("dashboard"),this.host._applyView(b.id))}Bt.includes(c??"")&&(this.host._sortMode=c,this.host._activeViewId="",X(z.taskSort,this.host._sortMode)),fn.includes(d??"")&&(this.host._overviewTab!=="dashboard"&&this.host._setOverviewTab("dashboard"),this.host._filterByStatus(d))}let p=n.get("area");if(p&&!n.get("entry_id")){this.handled=!0,t(),this.host._objects.some(k=>Fn(k.object)===p)?this.host._showArea(p):this.host._showAllAreas();return}let h=n.get("entry_id");if(!h)return;this.handled=!0;let m=n.get("task_id"),g=n.get("action"),f=n.get("section"),y=bn.includes(f??"")?f:null,w=window.location.pathname+window.location.hash;history.replaceState(history.state,"",w);let j=this.host._getObject(h);if(!j){this.host._showOverview();return}if(m){let k=j.tasks.find(b=>b.id===m);if(!k){this.host._showObject(h,y);return}this.host._showTask(h,m),g==="complete"?requestAnimationFrame(()=>{this.host._openCompleteDialog(h,m,k.name,this.host._features.checklists?k.checklist:void 0,this.host._features.adaptive&&!!k.adaptive_config?.enabled,{viaTagScan:!0})}):g==="skip"?requestAnimationFrame(()=>{k.allow_skip!==!1&&this.host._promptSkipTask(h,m)}):g==="quick_complete"&&requestAnimationFrame(()=>{this.host._handleQuickComplete(h,m,k)})}else this.host._showObject(h,y)}};var Hp="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z";function ps(i,n){let e=i._lang;return l`<ha-icon-button
+    class=${n}
+    .path=${Hp}
+    .label=${a("search_open",e)}
+    title=${a("search_open",e)}
+    @click=${()=>i._palette.show()}
+  ></ha-icon-button>`}function Gl(i){let n=[{label:a("maintenance",i._lang),action:()=>i._showOverview()}],e=(i._view==="object"||i._view==="task")&&i._selectedEntryId?$r(i._objects,i._selectedEntryId):[];for(let t of e)n.push({label:t.object.name,action:()=>i._showObject(t.entry_id)});if(i._view==="object"&&i._selectedEntryId){let t=i._getObject(i._selectedEntryId);n.push({label:t?.object.name||"Object"})}if(i._view==="task"&&i._selectedEntryId&&i._selectedTaskId){let t=i._getObject(i._selectedEntryId);n.push({label:t?.object.name||"Object",action:()=>i._showObject(i._selectedEntryId)});let r=i._getTask(i._selectedEntryId,i._selectedTaskId);n.push({label:r?.name||"Task"})}return i._view==="all_objects"&&n.push({label:a("all_objects",i._lang)}),(i._view==="all_parts"||i._view==="all_areas")&&(n.push({label:a("all_objects",i._lang),action:()=>i._showAllObjects()}),n.push({label:a(i._view,i._lang)})),i._view==="area"&&i._selectedAreaId&&(n.push({label:a("all_objects",i._lang),action:()=>i._showAllObjects()}),n.push({label:a("all_areas",i._lang),action:()=>i._showAllAreas()}),n.push({label:Cr(i._selectedAreaId,i.hass?.areas,a("no_area",i._lang))})),l`
+    <div class="header">
+      ${i.narrow&&!i.embedded?l`<ha-menu-button .hass=${i.hass} .narrow=${i.narrow}></ha-menu-button>`:u}
+      ${i._view!=="overview"?l`<ha-icon-button
+            .label=${a("back",i._lang)}
+            .path=${"M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"}
+            @click=${()=>{i._view==="task"?i._showObject(i._selectedEntryId):i._view==="area"?i._showAllAreas():i._view==="all_parts"||i._view==="all_areas"?i._showAllObjects():i._view==="object"&&e.length?i._showObject(e[e.length-1].entry_id):i._showOverview(!0)}}
+          ></ha-icon-button>`:u}
+      <div class="breadcrumbs">
+        ${(i.narrow?n.slice(-1):n).map((t,r)=>l`
+            ${r>0?l`<span class="sep">/</span>`:u}
+            ${t.action?l`<a @click=${t.action}>${t.label}</a>`:l`<span class="current">${t.label}</span>`}
+          `)}
+      </div>
+      ${ps(i,"header-search")}
+    </div>
+  `}var zp=60;function us(i,n=_e()){if(!i)return{kind:"none",days:null,date:null};let e=ir(n,i);return Number.isFinite(e)?e<0?{kind:"expired",days:e,date:i}:e<=zp?{kind:"expiring",days:e,date:i}:{kind:"valid",days:e,date:i}:{kind:"none",days:null,date:null}}function Yl(i,n,e,t,r){let s={none:a("groupby_none",r),area:a("sort_area",r),group:a("sort_group",r),user:a("sort_assigned_user",r),object:a("object",r)},o={due_date:a("sort_due_date",r),object:a("sort_object",r),type:a("sort_type",r),task_name:a("sort_task_name",r),area:a("sort_area",r),assigned_user:a("sort_assigned_user",r),group:a("sort_group",r)},c=(f,y,w)=>l`<button class="ms-chip" slot="trigger" type="button" title=${w??u} aria-label=${w??u}>
+    ${y?l`<ha-icon icon=${y}></ha-icon>`:u}${f?l`<span>${f}</span>`:u}<ha-icon class="ms-chip-caret" icon="mdi:menu-down"></ha-icon></button>`,d=Ui.filter(f=>f!=="group"||i._features.groups),p=Bt.filter(f=>f!=="group"||i._features.groups),h=i._groupByMode,m=h==="none"?a("group_by_label",r):`${a("group_by_label",r)} ${s[h]}`,g=a("beta_sort_by",r).replace("{sort}",o[i._sortMode]);return l`
+    <div class="ms-toolbar">
+      ${i._filterPaneOpen?u:l`
+        <button class="ms-chip ${e?"active":""}" type="button" aria-expanded="false" @click=${()=>i._toggleFilterPane()}>
+          <ha-icon icon="mdi:filter-variant"></ha-icon><span>${a("beta_filters",r)}</span>
+          ${e?l`<span class="ms-chip-badge">${e}</span>`:u}
+        </button>`}
+      ${!t&&n>0?l`
+        <button class="ms-chip icon-only ${i._bulk.mode?"active":""}" type="button" title=${a("bulk_select",r)} aria-label=${a("bulk_select",r)}
+          aria-pressed=${i._bulk.mode?"true":"false"} @click=${()=>i._bulk.toggleMode()}>
+          <ha-icon icon="mdi:order-bool-ascending-variant"></ha-icon>
+        </button>`:u}
+      <label class="ms-search">
+        <ha-icon icon="mdi:magnify"></ha-icon>
+        <input type="search" .value=${i._listSearchDraft} placeholder=${G("beta_search_tasks","beta_search_tasks_one",n,r,"count")}
+          aria-label=${G("beta_search_tasks","beta_search_tasks_one",n,r,"count")}
+          @input=${f=>i._onListSearchInput(f.target.value)} />
+        ${i._listSearch||i._listSearchDraft?l`<button class="ms-search-clear" type="button" aria-label=${a("clear",r)} title=${a("clear",r)}
+          @click=${()=>i._setListSearch("")}><ha-icon icon="mdi:close"></ha-icon></button>`:u}
+      </label>
+      ${Te()?l`
+          ${we(i.narrow?c(h==="none"?"":s[h],"mdi:format-list-group",m):c(m),d.map(f=>({label:s[f],selected:f===h,action:()=>i._setGroupBy(f)})),{cls:"ms-chip-menu"})}
+          ${we(i.narrow?c(o[i._sortMode],"mdi:sort",g):c(g),p.map(f=>({label:o[f],selected:f===i._sortMode,action:()=>i._setSortMode(f)})),{cls:"ms-chip-menu"})}`:l`
+          ${Wi(a("group_by_label",r),h,f=>i._setGroupBy(f.target.value),l`
+            ${d.map(f=>l`<option value=${f} ?selected=${f===h}>${s[f]}</option>`)}`,"ms-toolbar-group")}
+          ${Wi(a("sort_label",r),i._sortMode,f=>i._setSortMode(f.target.value),l`
+            ${p.map(f=>l`<option value=${f} ?selected=${f===i._sortMode}>${o[f]}</option>`)}`,"ms-toolbar-sort")}`}
+    </div>
+  `}function Xl(i,n,e,t,r){let s=(p,h,m)=>l`
+    <button class="ms-pane-option ${h?"on":""}" type="button" role="menuitemcheckbox" aria-checked=${h?"true":"false"} @click=${m}>
+      <span class="ms-pane-option-label">${p}</span>
+      <ha-icon icon=${h?"mdi:checkbox-marked":"mdi:checkbox-blank-outline"}></ha-icon>
+    </button>`,o=(p,h,m,g)=>l`
+    <ha-expansion-panel class="ms-pane-section" .expanded=${m||i._paneSections.has(p)}
+      @expanded-changed=${f=>{if(f.target!==f.currentTarget)return;let y=new Set(i._paneSections);f.detail.expanded?y.add(p):y.delete(p),i._paneSections=y}}>
+      <div slot="header" class="ms-pane-section-head">${h}${m?l`<span class="ms-chip-badge">1</span>`:u}</div>
+      <div class="ms-pane-options">${g}</div>
+    </ha-expansion-panel>`,c=p=>()=>{p(),i._activeViewId=""},d=!!(i._filterStatus||i._filterUser||i._filterLabel||i._filterPlace||i._filterPriority||i._activeViewId);return l`
+    <aside class="ms-filter-pane" aria-label=${a("beta_filters",r)}>
+      <div class="ms-pane-head">
+        <button class="ms-chip active" type="button" aria-expanded="true" @click=${()=>i._toggleFilterPane()}>
+          <ha-icon icon="mdi:filter-variant"></ha-icon><span>${a("beta_filters",r)}</span>
+        </button>
+        ${d?l`<ha-icon-button class="ms-pane-clear" .label=${a("beta_filters_clear",r)} title=${a("beta_filters_clear",r)}
+          .path=${"M14.76,20.83L17.6,18L14.76,15.17L16.17,13.76L19,16.57L21.83,13.76L23.24,15.17L20.41,18L23.24,20.83L21.83,22.24L19,19.4L16.17,22.24L14.76,20.83M12,12V19.88C12.04,20.18 11.94,20.5 11.71,20.71C11.32,21.1 10.69,21.1 10.3,20.71L8.29,18.7C8.06,18.47 7.96,18.16 8,17.87V12H7.97L2.21,4.62C1.87,4.19 1.95,3.56 2.38,3.22C2.57,3.08 2.78,3 3,3H17C17.22,3 17.43,3.08 17.62,3.22C18.05,3.56 18.13,4.19 17.79,4.62L12.03,12H12Z"}
+          @click=${()=>i._clearFilters()}></ha-icon-button>`:u}
+      </div>
+      ${i._savedViews.length||!t?o("views",a("views_label",r),!!i._activeViewId,l`
+        ${i._savedViews.map(p=>s(p.name,i._activeViewId===p.id,()=>i._applyView(i._activeViewId===p.id?"":p.id)))}
+        ${t?u:l`<button class="ms-pane-link" type="button" @click=${()=>i._openSavedViewsDialog()}>${a("views_manage",r)}</button>`}
+      `):u}
+      ${o("status",a("beta_filter_status",r),!!i._filterStatus,fn.map(p=>s(a(p,r),i._filterStatus===p,c(()=>{i._filterStatus=i._filterStatus===p?"":p}))))}
+      ${o("user",a("user_label",r),!!i._filterUser,l`
+        ${s(a("my_tasks",r),i._filterUser==="current_user",c(()=>{i._filterUser=i._filterUser==="current_user"?null:"current_user"}))}
+        ${n.map(p=>s(p.name??p.id,i._filterUser===p.id,c(()=>{i._filterUser=i._filterUser===p.id?null:p.id})))}
+      `)}
+      ${i._allLabels.length?o("label",a("label_filter",r),!!i._filterLabel,i._allLabels.map(p=>s(p,i._filterLabel===p,c(()=>{i._filterLabel=i._filterLabel===p?null:p})))):u}
+      ${i._features.places&&i._allPlaces.length?o("place",a("filter_place",r),!!i._filterPlace,l`
+        ${s(a("place_home",r),i._filterPlace==="home",c(()=>{i._filterPlace=i._filterPlace==="home"?"":"home"}))}
+        ${i._allPlaces.map(p=>s(p.name,i._filterPlace===p.id,c(()=>{i._filterPlace=i._filterPlace===p.id?"":p.id})))}
+      `):u}
+      ${o("priority",a("priority",r),!!i._filterPriority,Xa.map(p=>s(a(`priority_${p}`,r),i._filterPriority===p,c(()=>{i._filterPriority=i._filterPriority===p?"":p}))))}
+      ${e>0?o("archived",a("show_archived",r),i._showArchived,s(`${a("show_archived",r)} (${e})`,i._showArchived,c(()=>{i._showArchived=!i._showArchived}))):u}
+    </aside>
+  `}function Wi(i,n,e,t,r=""){let s=wa({label:i,value:n,onChange:e},t),o=`filter-field${r?" "+r:""}`;return xa()?l`<div class=${o}>${s}</div>`:l`<label class=${o}><span class="filter-label">${i}</span>${s}</label>`}function Jl(i,n,e){return i.kind==="expired"?a("warranty_expired",e):i.kind==="expiring"?a("warranty_expires_in",e).replace("{days}",String(i.days??0)):a("warranty_valid_until",e).replace("{date}",F(n,e))}function ec(i,n){let e=us(i);return l`<p class="meta">${a("warranty",n)}:
+    <span class="warranty-chip warranty-${e.kind}">${Jl(e,i,n)}</span></p>`}function tc(i){let n=i._lang,e=i._isOperator,t=i._objectViewMode==="table"&&!i.narrow,r=i._objects.filter(p=>p.object.archived).length,s=i._objects.filter(p=>i._showArchived||!p.object.archived),o=p=>hs(i,p,!i._bulk.objMode),c=o(s),d=()=>{let p=new Map;for(let h of s){let m=hi(h.object.area_id,i.hass?.areas,a("no_area",n));p.has(m)||p.set(m,[]),p.get(m).push(h)}return[...p.entries()].sort(([h],[m])=>h.localeCompare(m))};return l`
+    <div class="sibling-views">
+      <button class="sibling-view-chip" @click=${()=>i._showAllParts()}>
+        <ha-icon icon="mdi:package-variant-closed"></ha-icon> ${a("all_parts",n)}
       </button>
-    `}_openTemplatePreview(t){this._templatePreview=t,this._templatePicked=new Set(t.tasks.map((e,i)=>i))}_toggleTemplateTask(t,e){let i=new Set(this._templatePicked);e?i.add(t):i.delete(t),this._templatePicked=i}_renderTemplatePreview(t){let e=this._lang,i=t.tasks,s=this._templatePicked,a=i.filter((h,p)=>s.has(p)).length,c=h=>h.interval_days&&h.interval_days>0?r("beta_rules_every",e).replace("{interval}",Bt(h.interval_days,"day",e)):r(h.schedule_type||"manual",e),d=()=>{this._templateGalleryOpen=!1,this._templatePreview=null};return l`
-      <div class="palette-backdrop top-layer" popover="manual" ${ei} @click=${d}>
-        <div class="template-gallery template-preview" @click=${h=>h.stopPropagation()}>
+      <button class="sibling-view-chip" data-view="all_areas" @click=${()=>i._showAllAreas()}>
+        <ha-icon icon="mdi:floor-plan"></ha-icon> ${a("all_areas",n)}
+      </button>
+    </div>
+    <div class="filter-bar">
+      ${Wi(a("sort_label",n),i._objectSortMode,p=>{i._objectSortMode=p.target.value;try{X(z.objectSort,i._objectSortMode)}catch{}ic(i,null)},l`
+          <option value="alphabetical" ?selected=${i._objectSortMode==="alphabetical"}>${a("sort_alphabetical",n)}</option>
+          <option value="due_soonest" ?selected=${i._objectSortMode==="due_soonest"}>${a("sort_due_soonest",n)}</option>
+          <option value="task_count" ?selected=${i._objectSortMode==="task_count"}>${a("sort_task_count",n)}</option>
+      `)}
+      ${i.narrow?u:l`
+        <div class="view-toggle" role="group" aria-label="${a("view_mode_label",n)}">
+          <button
+            class="view-toggle-btn${t?"":" active"}"
+            title="${a("view_cards",n)}"
+            @click=${()=>Ql(i,"cards")}
+          ><ha-icon icon="mdi:view-grid-outline"></ha-icon></button>
+          <button
+            class="view-toggle-btn${t?" active":""}"
+            title="${a("view_table",n)}"
+            @click=${()=>Ql(i,"table")}
+          ><ha-icon icon="mdi:table"></ha-icon></button>
+        </div>
+      `}
+      ${t?u:l`
+      ${Wi(a("group_by_label",n),i._groupByMode,p=>{i._groupByMode=p.target.value;try{X(z.groupBy,i._groupByMode)}catch{}},l`
+          <option value="none" ?selected=${i._groupByMode==="none"}>${a("groupby_none",n)}</option>
+          <option value="area" ?selected=${i._groupByMode==="area"}>${a("groupby_area",n)}</option>
+      `)}
+      `}
+      ${e?u:l`
+        <ha-button
+          @click=${()=>i._ui("maintenance-object-dialog").then(p=>p?.openCreate())}
+        >
+          ${a("new_object",n)}
+        </ha-button>
+      `}
+      <ha-button appearance="plain" @click=${()=>Lp(i)}>
+        <ha-icon icon="mdi:file-delimited-outline"></ha-icon> ${a("settings_export_csv",n)}
+      </ha-button>
+      ${e?u:l`
+        <ha-button appearance="plain" class="bulk-toggle obj-bulk-toggle ${i._bulk.objMode?"active":""}" @click=${()=>i._bulk.toggleObjMode()}>
+          <ha-icon icon="mdi:checkbox-multiple-marked-outline"></ha-icon>
+          ${i._bulk.objMode?a("cancel",n):a("bulk_select",n)}
+        </ha-button>
+      `}
+      ${r>0?l`
+        <ha-button
+          class="archived-toggle ${i._showArchived?"active":""}"
+          @click=${()=>{i._showArchived=!i._showArchived}}
+        >
+          <ha-icon icon="mdi:archive-outline"></ha-icon>
+          ${i._showArchived?a("hide_archived",n):`${a("show_archived",n)} (${r})`}
+        </ha-button>
+      `:u}
+    </div>
+    ${i._bulk.objMode?i._bulk.renderObjBar(c.roots,n):u}
+    ${t?Fp(i,c):i._groupByMode==="area"?l`
+        ${d().map(([p,h])=>{let m=o(h);return l`
+          ${fr({cls:"group-section",open:!0,headerCls:"group-section-header",header:l`
+              <ha-icon icon="mdi:map-marker-outline"></ha-icon>
+              <span>${p}</span>
+              <span class="group-section-count">(${h.length})</span>`},l`
+            <div class="objects-grid">${m.roots.map(g=>xn(i,g,m))}</div>
+          `)}
+        `})}
+      `:l`<div class="objects-grid">${c.roots.map(p=>xn(i,p,c))}</div>`}
+  `}function hs(i,n,e=!0){let t=e?Ba(n):{roots:[...n],children:new Map},r=(c,d)=>c.object.name.localeCompare(d.object.name);if(i._objectSortMode==="alphabetical")return Sr(t,r),t;let s=new Map;for(let c of n){let d=Pn(t,c);if(i._objectSortMode==="task_count")s.set(c.entry_id,d.reduce((p,h)=>p+h.tasks.length,0));else{let p=1/0;for(let h of d)for(let m of h.tasks){let g=m.days_until_due;g!=null&&g<p&&(p=g)}s.set(c.entry_id,p)}}let o=c=>s.get(c.entry_id)??0;return Sr(t,i._objectSortMode==="task_count"?(c,d)=>o(d)-o(c)||r(c,d):(c,d)=>o(c)-o(d)||r(c,d)),t}function xn(i,n,e){let t=i._lang,r=e.children.get(n.entry_id)??[],s=p=>p.tasks.some(h=>Si(h.status)),o=p=>Pn(e,p).some(s),c=o(n),d=i._bulk.objMode&&i._view==="all_objects";return l`
+    <div class="object-card${c?" object-card-overdue":""}${d?" selectable":""}${d&&i._bulk.objSelected.has(n.entry_id)?" bulk-selected":""}"
+      data-entry-id=${n.entry_id}
+      @click=${()=>d?i._bulk.toggleObj(n.entry_id):i._showObject(n.entry_id)}>
+      ${d?l`<label class="obj-bulk-check bulk-check" @click=${p=>p.stopPropagation()}>
+            <input type="checkbox" .checked=${i._bulk.objSelected.has(n.entry_id)} @change=${()=>i._bulk.toggleObj(n.entry_id)} />
+          </label>`:u}
+      ${c?l`<span class="overdue-dot" title="${a("has_overdue",t)}"></span>`:u}
+      <div class="object-card-header">
+        <span class="object-card-name">${i._objRef(n.object)}${n.object.name}</span>
+        ${n.object.paused?l`<span class="paused-badge" title="${a("object_paused_badge",t)}${n.object.paused_until?` \u2014 ${F(n.object.paused_until,t)}`:""}">
+              <ha-icon icon="mdi:pause-circle-outline"></ha-icon>
+            </span>`:u}
+        ${n.object.document_count?l`<span class="doc-badge" title="${Vi(n.object.document_count,t)}">
+              <ha-icon icon="mdi:paperclip"></ha-icon>${n.object.document_count}
+            </span>`:u}
+        <span class="object-card-count">${r.length&&!n.tasks.length?G("sub_objects_count","sub_objects_count_one",r.length,t):G("templates_task_count","templates_task_count_one",n.tasks.length,t)}</span>
+      </div>
+      ${n.object.manufacturer||n.object.model?l`<div class="object-card-meta">${[n.object.manufacturer,n.object.model].filter(Boolean).join(" ")}</div>`:u}
+      ${r.length?l`<div class="object-card-children" aria-label=${a("sub_objects",t)}>
+            ${r.map(p=>{let h=e.children.get(p.entry_id)?.length??0;return l`<button class="object-child-chip${o(p)?" overdue":""}"
+                data-entry-id=${p.entry_id}
+                title=${o(p)?`${p.object.name}: ${a("has_overdue",t)}`:p.object.name}
+                @click=${m=>{m.stopPropagation(),i._showObject(p.entry_id)}}
+                ><span class="object-child-name">${p.object.name}</span>${h?l`<span class="object-child-count">${h}</span>`:u}</button>`})}
+          </div>`:n.tasks.length===0?l`<div class="object-card-empty">${a("no_tasks_yet",t)}</div>`:u}
+    </div>
+  `}function Ql(i,n){i._objectViewMode=n;try{X(z.objectView,n)}catch{}}async function Lp(i){let n=await U(i,{type:"maintenance_supporter/objects/csv"},{onError:t=>i._showToast(t)});if(!n)return;let e=_e();Qt(n.csv,`maintenance_objects_${e}.csv`,"text/csv;charset=utf-8")}function Fp(i,n){let e=i._lang,t=i._objectsTableColumns,r=i._objTableSort;r&&Sr(n,Np(i,r.key,r.dir));let s=Va(n,c=>i._objTreeOpen.has(c)),o=n.children.size>0;return l`
+    <div class="objects-table-wrap">
+      <table class="objects-table">
+        <thead>
+          <tr>
+            ${i._bulk.objMode?l`<th class="oc-bulk"></th>`:u}
+            ${t.map(c=>{let d=na.find(h=>h.key===c);if(!d||d.key==="actions")return l`<th class="oc-${c}"></th>`;let p=r?.key===c;return l`<th class="oc-${c}" aria-sort=${p?r.dir==="asc"?"ascending":"descending":"none"}>
+                <button class="area-sort ${p?"active":""}" title=${a("sort_label",e)} @click=${()=>ic(i,c)}>
+                  ${a(d.labelKey,e)}
+                  ${p?l`<ha-icon icon=${r.dir==="asc"?"mdi:arrow-up":"mdi:arrow-down"}></ha-icon>`:u}
+                </button>
+              </th>`})}
+          </tr>
+        </thead>
+        <tbody>
+          ${s.map(({obj:c,depth:d})=>l`
+            <tr class="objects-table-row${i._bulk.objMode&&i._bulk.objSelected.has(c.entry_id)?" bulk-selected":""}${d?" sub-object-row":""}"
+              data-entry-id=${c.entry_id}
+              @click=${()=>i._bulk.objMode?i._bulk.toggleObj(c.entry_id):i._showObject(c.entry_id)}>
+              ${i._bulk.objMode?l`<td class="oc-bulk"><input type="checkbox" .checked=${i._bulk.objSelected.has(c.entry_id)}
+                    @click=${p=>p.stopPropagation()} @change=${()=>i._bulk.toggleObj(c.entry_id)} /></td>`:u}
+              ${t.map(p=>p==="name"?rc(i,c,e,d,n.children.get(c.entry_id)?.length??0,o):Bp(i,p,c,e))}
+            </tr>
+          `)}
+        </tbody>
+      </table>
+    </div>
+  `}function ic(i,n){let e=i._objTableSort;i._objTableSort=n===null?null:e?.key===n?{key:n,dir:e.dir==="asc"?"desc":"asc"}:{key:n,dir:n==="task_count"?"desc":"asc"};let t=i._objTableSort;X(z.objectTableSort,t?`${t.key}:${t.dir}`:"")}function Zl(i,n,e){let t=e.object;switch(n){case"name":return t.name;case"ref_no":return Ae(t)||null;case"area_id":return t.area_id&&hi(t.area_id,i.hass?.areas,"")||null;case"documentation_url":return de(t.documentation_url)||(t.manual_docs||[]).length?1:null;case"notes":return Mn(t.notes)||null;case"task_count":return e.tasks.length;default:{let r=t[n];return typeof r=="string"&&r.trim()?r:null}}}function Np(i,n,e){let t=e==="asc"?1:-1,r=(s,o)=>s.object.name.localeCompare(o.object.name,i._lang);return(s,o)=>{let c=Zl(i,n,s),d=Zl(i,n,o);return c===null||d===null?c===d?r(s,o):c===null?1:-1:(typeof c=="number"&&typeof d=="number"?c-d:String(c).localeCompare(String(d),i._lang,{numeric:!0,sensitivity:"base"}))*t||r(s,o)}}function rc(i,n,e,t=0,r=0,s=!1){let o=n.object,c=i._objTreeOpen.has(n.entry_id),d=c?a("sub_objects_hide",e):a("sub_objects_show",e);return l`<td class="oc-name" style=${t?`padding-left: ${12+t*22}px`:""}>
+    ${r?l`<button class="object-tree-toggle" type="button" aria-expanded=${c?"true":"false"}
+          aria-label=${d} title=${d}
+          @click=${p=>{p.stopPropagation(),qp(i,n.entry_id)}}
+          ><ha-icon icon=${c?"mdi:chevron-down":"mdi:chevron-right"}></ha-icon></button>`:s?l`<span class="object-tree-spacer"></span>`:u}
+    <span class="objects-table-name">${i._objRef(o)}${o.name}</span>
+    ${r&&!c?l`<span class="object-tree-count" title=${a("sub_objects",e)}>${r}</span>`:u}
+    ${o.document_count?l`<span class="doc-badge" title="${Vi(o.document_count,e)}">
+          <ha-icon icon="mdi:paperclip"></ha-icon>${o.document_count}
+        </span>`:u}
+  </td>`}function qp(i,n){let e=new Set(i._objTreeOpen);e.has(n)?e.delete(n):e.add(n),i._objTreeOpen=e,X(z.objectTreeOpen,JSON.stringify([...e]))}function Bp(i,n,e,t){let r=e.object;switch(n){case"name":return rc(i,e,t);case"manufacturer":return l`<td class="oc-manufacturer">${r.manufacturer||"\u2014"}</td>`;case"model":return l`<td class="oc-model">${r.model||"\u2014"}</td>`;case"serial_number":return l`<td class="oc-serial_number">${r.serial_number||"\u2014"}</td>`;case"installation_date":return l`<td class="oc-installation_date">${r.installation_date?F(r.installation_date,t):"\u2014"}</td>`;case"warranty_expiry":return l`<td class="oc-warranty_expiry">${Up(r.warranty_expiry,t)}</td>`;case"area_id":{let s=hi(r.area_id,i.hass?.areas,"\u2014");return l`<td class="oc-area_id">${s}</td>`}case"documentation_url":{let s=(r.manual_docs||[])[0];return l`<td class="oc-documentation_url">${de(r.documentation_url)?l`<a href=${r.documentation_url} target="_blank" rel="noopener noreferrer"
+              @click=${o=>o.stopPropagation()}><ha-icon icon="mdi:file-document-outline"></ha-icon></a>`:s?l`<a href="#" title=${s.title}
+                @click=${o=>{o.preventDefault(),o.stopPropagation(),i._openManualDoc(s)}}
+                ><ha-icon icon="mdi:file-document-outline"></ha-icon></a>`:"\u2014"}</td>`}case"notes":{let s=Mn(r.notes);return l`<td class="oc-notes" title=${s}>${s||"\u2014"}</td>`}case"task_count":return l`<td class="oc-task_count">${e.tasks.length}</td>`;case"ref_no":return l`<td class="oc-ref_no">${Ae(r)?`#${Ae(r)}`:"\u2014"}</td>`;case"actions":return l`<td class="oc-actions">
+        <button type="button" class="row-icon-btn obj-table-qr" title="${a("qr_code",t)}" aria-label=${a("qr_code",t)}
+          @click=${s=>{s.stopPropagation(),i._openQrForObject(e.entry_id,r.name)}}><ha-svg-icon .path=${uo}></ha-svg-icon></button>
+      </td>`;default:return l`<td></td>`}}function Up(i,n){let e=us(i);return e.kind==="none"?l`<span class="warranty-none">—</span>`:l`<span class="warranty-chip warranty-${e.kind}">${Jl(e,i,n)}</span>`}function nc(i,n,e,t,r,s){let o=[[e.manufacturer,i.manufacturer],[e.model,i.model],[e.serial,i.serial_number],[e.installed,i.installation_date?t(i.installation_date):null],[e.warranty,i.warranty_expiry?t(i.warranty_expiry):null]].filter(([,p])=>!!p),c=n.map(p=>{let h=e.scheduleLabel(p);return`<tr>
+      <td>${O(p.name)}</td>
+      <td>${O(e.typeLabel(p.type))}</td>
+      <td>${O(e.statusLabel(p.status))}</td>
+      <td>${O(h)}</td>
+      <td>${O(p.last_performed?t(p.last_performed):e.none)}</td>
+      <td>${O(p.next_due?t(p.next_due):e.none)}</td>
+      <td class="num">${p.times_performed??0}</td>
+      <td class="num">${O(r(p.total_cost??0))}</td>
+    </tr>`}).join(""),d=n.reduce((p,h)=>p+(h.total_cost??0),0);return`<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<title>${O(e.title)} \u2014 ${O(i.name)}</title>
+<style>
+  /* This is a PRINTABLE sheet, not part of the app's theme: it opens as a
+     blob in whatever viewer the OS supplies. In the Companion app that is a
+     WebView, and a WebView on a dark-themed phone paints a DARK default
+     canvas \u2014 against which the dark body text below disappeared completely,
+     leaving only the pale row borders showing as stripes. Declaring the
+     scheme AND painting the background keeps the sheet identical everywhere,
+     and matches what comes out of a printer. */
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { font: 13px/1.5 -apple-system, Segoe UI, Roboto, sans-serif; color: #1a1a1a; background: #fff; margin: 32px; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .sub { color: #666; margin: 0 0 20px; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 24px; margin-bottom: 20px; }
+  .meta div { border-bottom: 1px solid #eee; padding: 4px 0; }
+  .meta .k { color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  h2 { font-size: 15px; margin: 24px 0 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #888; border-bottom: 2px solid #ccc; }
+  td.num, th.num { text-align: right; }
+  tfoot td { font-weight: 600; border-top: 2px solid #ccc; border-bottom: none; }
+  .notes { margin-top: 16px; white-space: pre-wrap; color: #333; }
+  @media print { body { margin: 0; } @page { margin: 16mm; } }
+</style></head><body>
+  <h1>${O(i.name)}</h1>
+  <p class="sub">${O(e.title)} \xB7 ${O(e.generated)}: ${O(t(s))}</p>
+  ${o.length?`<div class="meta">${o.map(([p,h])=>`<div><div class="k">${O(p)}</div>${O(h)}</div>`).join("")}</div>`:""}
+  <h2>${O(e.tasksHeading)} (${n.length})</h2>
+  <table>
+    <thead><tr>
+      <th>${O(e.colTask)}</th><th>${O(e.colType)}</th><th>${O(e.colStatus)}</th>
+      <th>${O(e.colSchedule)}</th><th>${O(e.colLastDone)}</th><th>${O(e.colNextDue)}</th>
+      <th class="num">${O(e.colTimes)}</th><th class="num">${O(e.colCost)}</th>
+    </tr></thead>
+    <tbody>${c||`<tr><td colspan="8">${O(e.none)}</td></tr>`}</tbody>
+    <tfoot><tr><td colspan="7">${O(e.totalCost)}</td><td class="num">${O(r(d))}</td></tr></tfoot>
+  </table>
+  ${i.notes?`<div class="notes"><strong>${O(e.notes)}:</strong>
+${O(i.notes)}</div>`:""}
+</body></html>`}function Vp(i,n){let e=Date.parse(i);return Number.isNaN(e)?i.slice(0,10):n(lt(e,tr()))}function sc(i,n,e,t,r,s,o,c,d,p=[],h=null){let m=[[e.object,O(n)],[e.type,O(e.typeLabel(i.type))],[e.interval,O(r(i))],[e.nextDue,i.next_due?O(t(i.next_due)):"\u2014"],[e.lastDone,i.last_performed?O(t(i.last_performed)):O(e.never)]];i.priority&&i.priority!=="normal"&&m.push([e.priority,O(e.priorityLabel(i.priority))]);let g=(i.checklist||[]).map(y=>`<li><span class="box"></span>${O(y)}</li>`).join(""),f=(y,w)=>y?`<figure class="qr"><img src="${y}" alt="" /><figcaption>${O(w)}</figcaption></figure>`:"";return`<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="color-scheme" content="light">
+<title>${O(i.name)} \u2014 ${O(e.title)}</title>
+<style>
+  /* A work sheet is meant to be printed or read as a sheet, so it must not
+     inherit the phone's dark theme: the Companion app opens it in a WebView
+     that paints a dark canvas, and this dark text would vanish against it.
+     See the same note in report.ts. */
+  :root { color-scheme: light; }
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { font: 13px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; color: #111; background: #fff; margin: 0; }
+  header { display: flex; justify-content: space-between; align-items: flex-start;
+           border-bottom: 3px solid #111; padding-bottom: 8px; margin-bottom: 12px; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  h1 .ref { font-size: 12px; font-weight: 500; color: #555; border: 1px solid #ccc; border-radius: 5px; padding: 1px 6px; vertical-align: middle; font-variant-numeric: tabular-nums; }
+  .obj { font-size: 14px; color: #444; }
+  .qr-row { display: flex; gap: 18px; }
+  .qr { margin: 0; text-align: center; }
+  .qr img { width: 88px; height: 88px; display: block; }
+  .qr figcaption { font-size: 9px; color: #555; max-width: 96px; }
+  table.meta { border-collapse: collapse; margin-bottom: 12px; }
+  table.meta td { padding: 2px 14px 2px 0; vertical-align: top; }
+  table.meta td:first-child { color: #555; white-space: nowrap; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;
+       border-bottom: 1px solid #bbb; padding-bottom: 2px; margin: 14px 0 6px; }
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; font-size: 14px; }
+  .box { width: 14px; height: 14px; border: 1.6px solid #111; border-radius: 2px;
+         flex: 0 0 auto; margin-top: 2px; }
+  .notes { white-space: pre-wrap; }
+  .excerpt a { color: #0b57d0; word-break: break-all; }
+  .excerpt-pages { display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 4mm; }
+  .excerpt-pages canvas { width: calc(50% - 2mm); height: auto;
+    border: 0.4px solid #ccc; break-inside: avoid; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; font-size: 9px; color: #888;
+           border-top: 1px solid #ddd; padding-top: 3px; }
+  @media screen { body { max-width: 800px; margin: 24px auto; padding: 0 16px; } }
+</style></head>
+<body>
+  <header>
+    <div>
+      <h1>${O(i.name)}${h?` <span class="ref">#${O(h)}</span>`:""}</h1>
+      <div class="obj">${O(n)}</div>
+    </div>
+    <div class="qr-row">
+      ${f(s,e.scanView)}
+      ${f(o,e.scanComplete)}
+    </div>
+  </header>
+  <table class="meta">
+    ${m.map(([y,w])=>`<tr><td>${O(y)}</td><td>${w}</td></tr>`).join("")}
+  </table>
+  ${g?`<h2>${O(e.checklist)}</h2><ul class="check">${g}</ul>`:""}
+  ${p.length?`<h2>${O(e.parts)}</h2><ul class="check">${p.map(y=>`<li><span class="box"></span>${O(y)}</li>`).join("")}</ul>`:""}
+  ${i.notes?`<h2>${O(e.notes)}</h2><div class="notes">${O(i.notes)}</div>`:""}
+  ${c?`<h2>${O(e.manualExcerpt)}</h2>
+    <div class="excerpt">${O(c.title)} \u2014 ${O(e.pages)} ${c.startPage}\u2013${c.endPage}:
+      <a href="${O(c.url)}" target="_blank" rel="noopener">PDF</a>
+    </div>
+    <div id="excerpt-pages" class="excerpt-pages"></div>
+    ${c.vendorBase?`<script type="module">
+      // Render the excerpt pages inline (downscaled, two per row) so the
+      // whole work sheet prints as ONE document. The link above stays as
+      // the fallback if pdf.js or the fetch fails.
+      try {
+        const pdfjs = await import(${JSON.stringify(c.vendorBase+"/pdf.min.mjs")});
+        pdfjs.GlobalWorkerOptions.workerSrc = ${JSON.stringify(c.vendorBase+"/pdf.worker.min.mjs")};
+        const doc = await pdfjs.getDocument({ url: ${JSON.stringify(c.url)} }).promise;
+        const host = document.getElementById("excerpt-pages");
+        for (let n = 1; n <= doc.numPages; n++) {
+          const page = await doc.getPage(n);
+          const viewport = page.getViewport({ scale: 1.4 }); // crisp at ~50% print width
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width; canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+          host.appendChild(canvas);
+        }
+      } catch (e) { console.warn("excerpt inline render failed", e); }
+    <\/script>`:""}`:""}
+  <footer>${O(n)} \xB7 ${O(i.name)} \xB7 ${O(e.printedOn)} ${O(Vp(d,t))}</footer>
+</body></html>`}function ac(i,n){let e=i._getObject(n);if(!e)return;let t=i._lang,r={title:a("report_title",t),generated:a("report_generated",t),manufacturer:a("manufacturer",t),model:a("model",t),serial:a("serial_number_label",t),installed:a("installed",t),warranty:a("warranty",t),area:a("area",t),notes:a("report_notes",t),tasksHeading:a("tasks",t),colTask:a("task_name",t),colType:a("report_col_type",t),colStatus:a("report_col_status",t),colSchedule:a("report_col_schedule",t),colLastDone:a("last_performed",t),colNextDue:a("next_due",t),colCost:a("cost",t),colTimes:a("report_times_done",t),totalCost:a("report_total_cost",t),scheduleLabel:o=>Ve(o,t),none:"\u2014",statusLabel:o=>a(o,t),typeLabel:o=>a(o,t)},s=nc(e.object,e.tasks,r,o=>o?F(o,t):"",o=>Q(o,i._currencySymbol,t),new Date().toISOString());Oi(s,null,t,i.hass)}async function oc(i,n,e){let t=i._getObject(n),r=t?.tasks.find(c=>c.id===e);if(!t||!r)return;let s=lr(),o=!1;i._actionLoading=!0;try{let c={type:"maintenance_supporter/qr/generate",entry_id:n,task_id:e,url_mode:"server"},[d,p]=await Promise.all([i.hass.connection.sendMessagePromise({...c,action:"view"}).catch(()=>null),i.hass.connection.sendMessagePromise({...c,action:"complete"}).catch(()=>null)]),h=null;try{let j=((await i.hass.connection.sendMessagePromise({type:"maintenance_supporter/documents/list",entry_id:n})).documents||[]).find(k=>k.kind==="file"&&k.mime==="application/pdf"&&(k.task_ids||[]).includes(e)&&k.task_pages?.[e]);if(j){let k=j.task_pages[e],b=4,E={path:await Zs(i.hass,`/api/maintenance_supporter/document/${j.id}/excerpt?start=${k}&count=${b}`,3600)};h={title:fe(j)||"Manual",startPage:k,endPage:k+b-1,url:new URL(E.path,window.location.origin).toString(),vendorBase:new URL("/maintenance_supporter_vendor",window.location.origin).toString()}}}catch{}let m=i._lang,g={title:a("worksheet",m),object:a("object",m),type:a("maintenance_type",m),interval:a("interval",m),nextDue:a("next_due",m),lastDone:a("last_performed",m),priority:a("priority",m),checklist:a("checklist",m),notes:a("notes_label",m),scanView:a("worksheet_scan_view",m),scanComplete:a("worksheet_scan_complete",m),manualExcerpt:a("worksheet_manual_excerpt",m),pages:a("worksheet_pages",m),printedOn:a("worksheet_printed",m),never:a("worksheet_never",m),typeLabel:w=>a(w,m),statusLabel:w=>a(w,m),priorityLabel:w=>a(`priority_${w}`,m),parts:a("consumes_parts_label",m)},f=(r.consumes_parts||[]).map(w=>ua(w,t.entry_id,i._objects,m)),y=sc(r,t.object.name,g,w=>F(w,m),w=>Ve(w,m),d?.svg_data_uri||null,p?.svg_data_uri||null,h,new Date().toISOString(),f,Fe(t.object,r));Oi(y,s,m,i.hass),o=!0}finally{o||s?.close(),i._actionLoading=!1}}function Wp(i){return{lang:i._lang,hass:i.hass,detailStatsData:i._detailStatsData,hasStatsService:!!i._statsService,historyFallbackIds:i._statsService?.historyFallbackIds,isCounterEntity:Je,rangeDays:i._chartRangeDays,setRangeDays:n=>i._setChartRange(n),hideOutliers:i._hideOutliers,setHideOutliers:n=>i._setHideOutliers(n),entryId:i._selectedEntryId??void 0}}function Kp(i){let n=i._selectedEntryId&&i._selectedTaskId?i._getObject(i._selectedEntryId)?.tasks.find(s=>s.id===i._selectedTaskId):void 0,e=i._fullHistory,t=e&&e.entryId===i._selectedEntryId&&e.taskId===i._selectedTaskId&&e.entries.length>(n?.history||[]).length?e.entries:n?.history||[],r=t.filter(s=>s.reading_value!=null).sort((s,o)=>s.timestamp.localeCompare(o.timestamp));return{lang:i._lang,hass:i.hass,filter:i._historyFilter,search:i._historySearch,currencySymbol:i._currencySymbol,setFilter:s=>{i._historyFilter=s},setSearch:s=>{i._historySearch=s},openEdit:i._isOperator?void 0:s=>i._openHistoryEdit(s),readingUnit:n?.reading_unit??null,triggerUnit:wt(i.hass,n)||null,stateRule:Ri(n),task:n?{trigger_config:n.trigger_config,history:t}:null,taskRef:Fe(i._selectedEntryId?i._getObject(i._selectedEntryId)?.object:null,n),phaseNames:Object.fromEntries(Object.entries(n?.phases||{}).map(([s,o])=>[s,o.name])),readingDelta:s=>{let o=r.findIndex(c=>c.timestamp===s.timestamp);return o<=0?null:s.reading_value-r[o-1].reading_value},readingSlotDelta:(s,o)=>pa(t,s,o)}}function ms(i,n=i._selectedEntryId,e=i._selectedTaskId){let t=i._getObject(n);return{lang:i._lang,hass:i.hass,entryId:n,taskId:e,objectName:t?.object.name||"",taskRef:Fe(t?.object,t?.tasks.find(r=>r.id===e)),objectDocUrl:t?.object?.documentation_url??null,objectManualDocs:t?.object?.manual_docs??[],openManualDoc:r=>i._openManualDoc(r),setChecklistItem:(r,s)=>i._setChecklistItem(n,e,r,s),setPhaseCursor:r=>{i._runAction({type:"maintenance_supporter/task/set_phase",entry_id:n,task_id:e,cursor:r})},isOperator:i._isOperator,actionLoading:i._actionLoading,moreMenuOpen:i._moreMenuOpen,activeTab:i._activeTab,features:i._features,mirrorTodoDefault:i._mirrorTodoDefault,todoPersonLists:i._todoPersonLists,objectMirrorLists:t?.object.mirror_todo_entities??[],currencySymbol:i._currencySymbol,collapsedSections:i._collapsedSections,costDurationToggle:i._costDurationToggle,suggestionDismissed:i._dismissedSuggestions.has(`${n}_${e}`),sparkline:Wp(i),history:Kp(i),getUserName:r=>i._userService?.getUserName(r)??null,getPerson:r=>i._userService?.getPerson(r)??null,setActiveTab:r=>{i._activeTab=r},toggleSection:r=>i._toggleSection(r),setCostDurationToggle:r=>{i._costDurationToggle=r},showTaskView:()=>i._showFullTaskPage(n,e),showObject:()=>i._showObject(n),toggleMoreMenu:()=>i._toggleMoreMenu(),closeMoreMenu:()=>i._closeMoreMenu(),openEdit:r=>{i._ui("maintenance-task-dialog").then(s=>s?.openEdit(n,r))},openComplete:(r,s)=>i._openCompleteDialog(n,e,r.name,i._features.checklists?r.checklist:void 0,i._features.adaptive&&!!r.adaptive_config?.enabled,s),promptSkip:()=>i._promptSkipTask(n,e),toggleArchive:r=>i._toggleArchiveTask(n,e,r),togglePause:r=>i._togglePauseTask(n,e,r),openQr:r=>i._openQrForTask(n,e,t?.object.name||"",r),duplicateTask:()=>i._duplicateTask(n,e),moveTask:()=>i._moveTask(n,e),promptReset:()=>i._promptResetTask(n,e),promptPostpone:()=>i._promptPostponeTask(n,e),snoozeTask:()=>i._snoozeTask(n,e),printWorksheet:()=>oc(i,n,e),deleteTask:()=>i._deleteTask(n,e),applySuggestion:r=>i._applySuggestion(n,e,r),reanalyze:()=>i._reanalyzeInterval(n,e),dismissSuggestion:()=>i._dismissSuggestion(n,e),openSeasonalOverrides:r=>i._openSeasonalOverrides(r)}}function yi(i){if(!i._selectedEntryId||!i._selectedTaskId)return u;let n=i._getTask(i._selectedEntryId,i._selectedTaskId);if(!n)return l`<p>Task not found.</p>`;let e=i._fullHistory,t=e&&e.entryId===i._selectedEntryId&&e.taskId===i._selectedTaskId&&e.entries.length>(n.history||[]).length?{...n,history:e.entries}:n;return l`<maintenance-task-detail-view
+    .task=${t}
+    .ctx=${ms(i)}
+  ></maintenance-task-detail-view>`}var lc=(i,n,e)=>{let t=new Map;for(let r=n;r<=e;r++)t.set(i[r],r);return t},cc=ft(class extends bt{constructor(i){if(super(i),i.type!==As.CHILD)throw Error("repeat() can only be used in text expressions")}dt(i,n,e){let t;e===void 0?e=n:n!==void 0&&(t=n);let r=[],s=[],o=0;for(let c of i)r[o]=t?t(c,o):o,s[o]=e(c,o),o++;return{values:s,keys:r}}render(i,n,e){return this.dt(i,n,e).values}update(i,[n,e,t]){let r=$i(i),{values:s,keys:o}=this.dt(n,e,t);if(!Array.isArray(r))return this.ut=o,s;let c=this.ut??=[],d=[],p,h,m=0,g=r.length-1,f=0,y=s.length-1;for(;m<=g&&f<=y;)if(r[m]===null)m++;else if(r[g]===null)g--;else if(c[m]===o[f])d[f]=vt(r[m],s[f]),m++,f++;else if(c[g]===o[y])d[y]=vt(r[g],s[y]),g--,y--;else if(c[m]===o[y])d[y]=vt(r[m],s[y]),at(i,d[y+1],r[m]),m++,y--;else if(c[g]===o[f])d[f]=vt(r[g],s[f]),at(i,r[m],r[g]),g--,f++;else if(p===void 0&&(p=lc(o,f,y),h=lc(c,m,g)),p.has(c[m]))if(p.has(c[g])){let w=h.get(o[f]),j=w!==void 0?r[w]:null;if(j===null){let k=at(i,r[m]);vt(k,s[f]),d[f]=k}else d[f]=vt(j,s[f]),at(i,r[m],j),r[w]=null;f++}else Zi(r[g]),g--;else Zi(r[m]),m++;for(;f<=y;){let w=at(i,d[y+1]);vt(w,s[f]),d[f++]=w}for(;m<=g;){let w=r[m++];w!==null&&Zi(w)}return this.ut=o,Rt(i,d),xi}});var Gp={},dc=ft(class extends bt{constructor(){super(...arguments),this.ot=Gp}render(i,n){return n()}update(i,[n,e]){if(Array.isArray(n)){if(Array.isArray(this.ot)&&this.ot.length===n.length&&n.every((t,r)=>t===this.ot[r]))return xi}else if(this.ot===n)return xi;return this.ot=Array.isArray(n)?Array.from(n):n,this.render(n,e)}});function pc(i,n,e){let t=0,r=n-1;for(;t<r;){let s=t+r+1>>1;e(s)<=i?t=s:r=s-1}return t}function gs(i){if(i.total<=0)return{start:0,end:0,padTop:0,padBottom:0};let n=i.overscan??12,e=Math.max(1,i.step??6),t=Math.max(1,i.rowHeight??53),r=i.offsets,s=r?m=>r[m]:m=>m*t,o=i.scrollTop-i.listTop,c=pc(o,i.total,s),d=pc(o+i.viewportHeight,i.total,s),p=Math.max(0,c-n);p=Math.floor(p/e)*e;let h=Math.min(i.total,d+1+n);return h=Math.min(i.total,Math.ceil(h/e)*e),{start:p,end:h,padTop:s(p),padBottom:s(i.total)-s(h)}}function uc(i){if(i.total<=0)return[0,0];let n=i.offsets[i.total],e=(i.overscan??12)*(n/i.total);if(i.listTop+n<i.scrollTop-e||i.listTop>i.scrollTop+i.viewportHeight+e)return[0,0];let t=gs(i);return[t.start,t.end]}var Ki=class{constructor(){this._heights=new Map;this._sum=0;this._width=-1}setWidth(n){Math.abs(n-this._width)<1||(this._width=n,this._heights.clear(),this._sum=0)}record(n,e){if(!(e>0))return;let t=this._heights.get(n);t!==e&&(this._sum+=e-(t??0),this._heights.set(n,e))}get estimate(){return this._heights.size?this._sum/this._heights.size:53}offsets(n){let e=this.estimate,t=new Float64Array(n.length+1);for(let r=0;r<n.length;r++)t[r+1]=t[r]+(this._heights.get(n[r])??e);return t}};function fs(i,n){let e=i._bulk.mode?" bulk":"";if(i._virt.totalRows=n.length,n.length<120)return i._virt.renderedSig="",l`
+      <div class="task-table${e}">
+        ${_s(i)}
+        ${wn(i,n)}
+      </div>
+    `;let t=n.length,r=n.map(vn);(r.length!==i._virt.keys.length||r.some((h,m)=>h!==i._virt.keys[m]))&&(i._virt.passes=0),i._virt.keys=r;let s=i._virt.heights.offsets(r),o=Math.max(0,Math.min(i._virt.start,t)),c=i._virt.end>0?Math.min(i._virt.end,t):Math.min(t,40);c<o&&(o=0,c=Math.min(t,40)),i._virt.renderedStart=o,i._virt.renderedSig=`${i._rowsGeneration}:${o}:${c}:${t}`;let d=s[o],p=s[t]-s[c];return l`
+    <div class="task-table${e} virtual">
+      ${_s(i)}
+      ${gc(i,n)}
+      ${d>0?l`<div class="virt-spacer" style="height:${d}px"></div>`:u}
+      ${wn(i,n.slice(o,c))}
+      ${p>0?l`<div class="virt-spacer" style="height:${p}px"></div>`:u}
+    </div>
+  `}function _s(i){if(i.narrow||i.tight)return u;let n=i._lang,e=(t,r,s)=>s?l`<button class="th ${r} sortable ${i._sortMode===s?"active":""}" type="button" role="columnheader"
+        aria-sort=${i._sortMode===s?"ascending":"none"} @click=${()=>i._setSortMode(s)}>
+        ${i._sortMode===s?l`<ha-icon icon="mdi:arrow-up"></ha-icon>`:u}<span>${t}</span></button>`:l`<span class="th ${r}" role="columnheader">${t}</span>`;return l`
+    <div class="task-head" role="row">
+      ${i._bulk.mode?l`<span></span>`:u}
+      ${e(a("beta_filter_status",n),"th-status")}
+      ${e(a("object",n),"th-object","object")}
+      ${e(a("task_name",n),"th-task","task_name")}
+      <span class="th th-sub"></span>
+      ${e(a("sort_type",n),"th-type","type")}
+      ${e(a("sort_due_date",n),"th-due","due_date")}
+      <span class="th th-actions"></span>
+    </div>`}function gc(i,n){let e=i._lang,t=!i.narrow&&!i.tight,r="",s=!1,o=!1,c=!1,d="",p=[],h=!1,m=!1,g=!1;for(let y of n){let w=go(mo(y),e);if(w.length>r.length&&(r=w),y.enabled||(s=!0),y.nfc_tag_id&&(o=!0),(y.priority==="high"||y.priority==="low")&&(c=!0),t){y.object_name.length>d.length&&(d=y.object_name);let j=da(y.task_name,y.next_event_titles,y.trigger_detail).length;(p.length<3||j>p[p.length-1].len)&&(p.push({row:y,len:j}),p.sort((k,b)=>b.len-k.len),p.length>3&&p.pop())}Ue(y)||(et(y)?g=!0:(h=!0,y.allow_skip&&(m=!0)))}let f=()=>{};return l`
+    <div class="task-row virt-sizer" aria-hidden="true">
+      ${i._bulk.mode?l`<span></span>`:u}
+      <span class="cell-badges">
+        <span class="status-badge"><ha-svg-icon .path=${co}></ha-svg-icon><span class="status-label">${r}</span></span>
+        ${s?l`<span class="badge-disabled">${a("disabled",e)}</span>`:u}
+        ${o?l`<span class="nfc-badge"><ha-svg-icon .path=${zn}></ha-svg-icon></span>`:u}
+        ${c?l`<span class="priority-badge"><ha-svg-icon .path=${An}></ha-svg-icon></span>`:u}
+      </span>
+      ${t?l`<span class="cell object-name">${d}</span>
+            <span class="cell task-name virt-names">${p.map(({row:y})=>l`<span>${i._listRef(y.entry_id,y.task_id)}${pt(y.task_name,y.next_event_titles,y.trigger_detail)}</span>`)}</span>`:l`<span></span><span></span>`}
+      <span></span><span></span><span></span>
+      <span class="row-actions virt-actions">
+        ${h?Ut(i,e,f,f,m):u}
+        ${g?Ut(i,e,f,f,!1,!1,!0):u}
+      </span>
+    </div>
+  `}function bs(i,n,e){let t=new Map,r=a("unassigned",e);for(let m of n){let g=[];if(i._groupByMode==="area")g=[hi(m.area_id,i.hass?.areas,a("no_area",e))];else if(i._groupByMode==="user"){let f=We(m).map(y=>i._userService?.getUserName(y)).filter(y=>!!y);g=f.length>0?[...new Set(f)]:[r]}else i._groupByMode==="group"?g=m.group_names.length>0?m.group_names:[r]:i._groupByMode==="object"&&(g=[m.object_name]);for(let f of g)t.has(f)||t.set(f,[]),t.get(f).push(m)}let s=[...t.entries()].sort(([m],[g])=>m===r&&g!==r?1:g===r&&m!==r?-1:m.localeCompare(g)),o=i._groupByMode==="area"?Hn:i._groupByMode==="group"?In:i._groupByMode==="object"?po:ao,d=s.reduce((m,[g,f])=>m+(i._collapsedGroups.has(g)?0:f.length),0)>=120;i._virt.groups=d?s.map(([m,g])=>({key:m,keys:i._collapsedGroups.has(m)?[]:g.map(vn)})):[];let p=i._virt.groups.map(m=>`${m.key}${m.keys.join("")}`).join("");p!==i._virt.groupSig&&(i._virt.passes=0),i._virt.groupSig=p;let h=40;return i._virt.groupDrawn=i._virt.groups.map(m=>{let g=m.keys.length,f=i._virt.groupWin.get(m.key);if(f){let w=Math.min(f[0],g);return[w,Math.max(w,Math.min(f[1],g))]}let y=Math.min(g,h);return h-=y,[0,y]}),i._virt.renderedSig=d?`${i._rowsGeneration}:g:${i._virt.groupDrawn.map(m=>m.join("-")).join(",")}`:"",l`
+    <div class="task-table grouped${i._bulk.mode?" bulk":""}${d?" virtual":""}${i._groupByMode==="object"?" no-object":""}">
+      ${_s(i)}
+      ${d?gc(i,n):u}
+      ${s.map(([m,g],f)=>{let y=!i._collapsedGroups.has(m);return l`
+          <div class="group-section" ?open=${y}>
+            <div
+              class="group-section-header"
+              role="button"
+              tabindex="0"
+              aria-expanded=${y?"true":"false"}
+              @click=${()=>hc(i,m)}
+              @keydown=${Ke(()=>hc(i,m))}
+            >
+              <ha-svg-icon .path=${o}></ha-svg-icon>
+              <span>${m}</span>
+              <span class="group-section-count">(${g.length})</span>
+            </div>
+            ${y?l`<div class="group-rows">${d?Yp(i,i._virt.groups[f].keys,i._virt.groupDrawn[f],g):wn(i,g)}</div>`:u}
+          </div>
+        `})}
+    </div>
+  `}function Yp(i,n,[e,t],r){let s=i._virt.groupHeights.offsets(n),o=s[e],c=s[n.length]-s[t];return l`
+    ${o>0?l`<div class="virt-spacer" style="height:${o}px"></div>`:u}
+    ${wn(i,r.slice(e,t))}
+    ${c>0?l`<div class="virt-spacer" style="height:${c}px"></div>`:u}
+  `}function hc(i,n){let e=new Set(i._collapsedGroups);e.has(n)?e.delete(n):e.add(n),i._collapsedGroups=e}function wn(i,n){let e=i._splitActive(),t=[i._lang,ki(i._lang),i.hass?.locale,i._bulk.mode,i._bulk.selected,e&&i._selectedEntryId,e&&i._selectedTaskId,e,i._miniStatsData,i._actionLoading,i._rowActionStyle,i.narrow,i.tight];return cc(n,vn,r=>dc([r,...t],()=>Xp(i,r)))}function Xp(i,n){let e=i._lang,t=n.schedule_type==="time_based"||n.cycle_days?Wr(n):0,r=t>0,s=0,o=Ji.ok,c=!1;if(r&&n.days_until_due!==null){let g=Kr(n.interval_days,n.days_until_due,n.interval_unit,t);s=g.pct,c=g.overflow,n.status==="overdue"?o=Ji.overdue:n.status==="due_soon"&&(o=Ji.due_soon)}let d=n.area_id?i.hass?.areas?.[n.area_id]?.name:null,p=i._peopleOf(n).filter(g=>g!==null),h=n.group_names.length>0||d||p.length>0,m=i._bulk.mode&&i._bulk.selected.has(i._bulk.key(n));return l`
+    <div class="task-row${n.enabled?"":" task-disabled"}${m?" bulk-selected":""}${i._splitActive()&&n.entry_id===i._selectedEntryId&&n.task_id===i._selectedTaskId?" selected":""}">
+      ${i._bulk.mode?l`
+        <label class="cell bulk-check" @click=${g=>g.stopPropagation()}>
+          <input type="checkbox" .checked=${m} @change=${()=>i._bulk.toggleRow(n)} />
+        </label>
+      `:u}
+      <span class="cell-badges">
+        ${i._statusBadge(n)}
+        ${n.enabled?u:l`<span class="badge-disabled">${a("disabled",e)}</span>`}
+        ${n.nfc_tag_id?l`<span class="nfc-badge" title="${a("nfc_linked",e)}"><ha-svg-icon .path=${zn}></ha-svg-icon></span>`:u}
+        ${n.priority==="high"?l`<span class="priority-badge priority-high" title="${a("priority_high",e)}"><ha-svg-icon .path=${An}></ha-svg-icon></span>`:u}
+        ${n.priority==="low"?l`<span class="priority-badge priority-low" title="${a("priority_low",e)}"><ha-svg-icon .path=${lo}></ha-svg-icon></span>`:u}
+      </span>
+      <span class="row-head">
+        <span class="cell object-name" @click=${g=>{g.stopPropagation(),i._showObject(n.entry_id)}}>${n.object_name}</span>
+        <span class="cell task-name" @click=${()=>i._showTask(n.entry_id,n.task_id)}>${i._listRef(n.entry_id,n.task_id)}${pt(n.task_name,n.next_event_titles,n.trigger_detail)}</span>
+      </span>
+      <span class="task-sub${h?"":" task-sub-empty"}">
+        ${n.group_names.length>0?l`
+          <span class="sub-chip" title="${a("groups",e)}">
+            <ha-svg-icon .path=${In}></ha-svg-icon>${n.group_names.join(", ")}
+          </span>`:u}
+        ${d?l`
+          <span class="sub-chip">
+            <ha-svg-icon .path=${Hn}></ha-svg-icon>${d}
+          </span>`:u}
+        ${gr(p,"sub-chip")}
+        ${(n.labels||[]).map(g=>l`
+          <span class="sub-chip label-chip" title="${a("labels",e)}">
+            <ha-svg-icon .path=${ho}></ha-svg-icon>${g}
+          </span>`)}
+      </span>
+      <span class="cell type">${rr(n.type,e)}</span>
+      <span class="due-cell" @click=${()=>i._showTask(n.entry_id,n.task_id)}>
+        ${dn(n.days_until_due,n.last_performed,e)}
+        ${r?l`<div class="days-bar"><div class="days-bar-fill${c?" overflow":""}" style="width:${s}%;background:${o}"></div></div>`:u}
+        ${n.trigger_config?ln(n,{trend:on(n,i._miniStatsData),lang:e}):!r&&n.trigger_active?l`<span style="color:var(--maint-triggered-color);font-weight:600">⚡</span>`:u}
+        ${cn(n,i._miniStatsData,i._lang)}
+      </span>
+      ${Ut(i,e,()=>ys(i,n),()=>i._promptSkipTask(n.entry_id,n.task_id),n.allow_skip,vs(i,n),et(n),Ue(n))}
+    </div>
+  `}function Ut(i,n,e,t,r=!0,s=!1,o=!1,c=!1){if(c)return l`<span class="row-actions"></span>`;if(o)return l`<span class="row-actions"><span class="self-completing" title=${a("completes_itself_help",n)}>${a("completes_itself",n)}</span></span>`;let d=s?a("qr_action_quick_complete",n):a("complete",n);return i._rowActionStyle!=="buttons"&&(i.narrow||i.tight)?l`
+      <span class="row-actions as-buttons compact">
+        <ha-button size="small" appearance="accent" variant="success" title="${d}" aria-label="${d}" @click=${p=>{p.stopPropagation(),e()}}>
+          <ha-svg-icon .path=${s?oo:Dn}></ha-svg-icon>
+        </ha-button>
+        ${r?l`
+          <ha-button size="small" appearance="outlined" variant="warning" title="${a("skip",n)}" aria-label="${a("skip",n)}" ?disabled=${i._actionLoading} @click=${p=>{p.stopPropagation(),t?.()}}>
+            <ha-svg-icon .path=${Ln}></ha-svg-icon>
+          </ha-button>`:u}
+      </span>`:l`
+    <span class="row-actions as-buttons">
+      <ha-button size="small" appearance="accent" variant="success" title="${d}" @click=${p=>{p.stopPropagation(),e()}}>
+        <ha-svg-icon slot="start" .path=${Dn}></ha-svg-icon>${a("complete",n)}
+      </ha-button>
+      ${r?l`
+        <ha-button size="small" appearance="outlined" variant="warning" title="${a("skip",n)}" ?disabled=${i._actionLoading} @click=${p=>{p.stopPropagation(),t?.()}}>
+          <ha-svg-icon slot="start" .path=${Ln}></ha-svg-icon>${a("skip",n)}
+        </ha-button>`:u}
+    </span>`}function vs(i,n){return dt(i._getTask(n.entry_id,n.task_id))}function ys(i,n){let t=i._objects.find(r=>r.entry_id===n.entry_id)?.tasks.find(r=>r.id===n.task_id);i._openCompleteDialog(n.entry_id,n.task_id,n.task_name,i._features.checklists?t?.checklist:void 0,i._features.adaptive&&!!t?.adaptive_config?.enabled)}function _c(i,n,e){let t=n?i._objects.find(r=>r.entry_id===n):void 0;return t?l`<p class="meta">${e}:
+    <a href="#" class="object-lineage-link" @click=${r=>{r.preventDefault(),i._showObject(t.entry_id)}}
+      >${t.object.name}</a></p>`:u}function fc(i,n,e){return mt(xs(i,n,e),()=>i._closeSubObjMenu(),`sub-object-menu${i._subObjMenu==="head"?" sub-object-menu-head":""}`)}function xs(i,n,e,t=""){let r=s=>t?`${t}: ${s}`:s;return[{label:r(a("new_object",e).replace(/^\+\s*/,"")),icon:"mdi:package-variant-closed-plus",cls:"sub-object-new",action:()=>i._addSubObject(n)},{label:r(a("templates_from",e)),icon:"mdi:view-grid-plus-outline",cls:"sub-object-template",action:()=>{i._gallery.show(n)}},i._moveHereChoices(n).length>0&&{label:r(a("sub_object_move_here",e)),icon:"mdi:folder-move-outline",cls:"sub-object-move",action:()=>{i._moveObjectHere(n)}}]}function bc(i,n,e,t,r,s){let o=n.object,c=!t;return[{label:a("qr_code",r),action:()=>i._openQrForObject(n.entry_id,o.name)},{label:a("report_button",r),action:()=>ac(i,n.entry_id)},c&&!o.battery_fleet&&{label:a("duplicate",r),action:()=>i._duplicateObject(n.entry_id)},...c&&e?s?xs(i,n.entry_id,r,a("add_sub_object",r)):[{label:a("add_sub_object",r),cls:"add-sub-object-item",action:()=>i._toggleSubObjMenu("more")}]:[],c&&!o.archived&&{label:o.paused?a("resume_object",r):a("pause_object",r),action:()=>i._togglePauseObject(n.entry_id,!!o.paused)},c&&!o.archived&&!o.battery_fleet&&{label:`${a("replace_object",r)}\u2026`,action:()=>i._replaceObject(n.entry_id,o)},c&&{label:o.archived?a("unarchive_object",r):a("archive_object",r),action:()=>i._toggleArchiveObject(n.entry_id,!!o.archived)},c&&"divider",c&&{label:a("delete",r),danger:!0,action:()=>i._deleteObject(n.entry_id)}]}function vc(i){if(!i._selectedEntryId)return u;let n=i._getObject(i._selectedEntryId);if(!n)return l`<p>Object not found.</p>`;i._objectWarmedUp=!0;let e=ws(i,n);if(!i._objectSplitActive())return e;let t=i._selectedTaskId&&i._getTask(n.entry_id,i._selectedTaskId);return l`
+    <div class="split-layout object-split">
+      <div class="split-list">${e}</div>
+      <div class="split-pane">
+        ${t?yi(i):l`<div class="split-pane-empty"><ha-icon icon="mdi:cursor-default-click-outline"></ha-icon><p>${a("split_select_hint",i._lang)}</p></div>`}
+      </div>
+    </div>
+  `}function ws(i,n,e=!1){let t=n.object,r=e?"":n.entry_id,s=i._lang,o=i._isOperator,c=n.tasks.filter(T=>T.archived).length,d=n.tasks.filter(T=>i._showArchived||!T.archived),p=hs(i,i._objects.filter(T=>T.entry_id===n.entry_id||i._showArchived||!T.object.archived)),h=p.children.get(n.entry_id)??[],m=!o&&kr(n),g=l`
+      <div class="detail-header">
+        <h2>${t.name} ${Ct(Ae(t),a("ref_number",s))}</h2>
+        <div class="action-buttons">
+          ${o?u:l`
+            ${t.archived?u:l`<ha-button appearance="filled" class="object-add-task" @click=${()=>{i._ui("maintenance-task-dialog").then(T=>T?.openCreate(n.entry_id))}}>${a("add_task",s)}</ha-button>`}
+            <ha-button appearance="plain" @click=${()=>{i._ui("maintenance-object-dialog").then(T=>T?.openEdit(n.entry_id,t))}}>${a("edit",s)}</ha-button>
+          `}
+          <div class="more-menu-wrapper">
+            ${Te()?we(l`<ha-icon-button slot="trigger" .disabled=${i._actionLoading} .label=${a("more_actions",s)} .path=${ds}></ha-icon-button>`,bc(i,n,m,o,s,!0)):l`<ha-icon-button .disabled=${i._actionLoading} .label=${a("more_actions",s)} .path=${ds} @click=${()=>i._toggleObjMenu()}></ha-icon-button>
+                ${i._objMenuOpen?mt(bc(i,n,m,o,s,!1),()=>i._closeObjMenu()):u}
+                ${i._subObjMenu==="more"&&m?fc(i,n.entry_id,s):u}`}
+          </div>
+        </div>
+      </div>
+      ${t.archived?l`<p class="meta archived-meta"><ha-icon icon="mdi:archive-outline"></ha-icon> ${a("archived",s)}</p>`:u}
+      ${t.paused?l`<p class="meta paused-meta">
+            <ha-icon icon="mdi:pause-circle-outline"></ha-icon>
+            ${a("object_paused_badge",s)}${t.paused_until?l` — ${a("paused_until_label",s)} ${F(t.paused_until,s)}`:u}
+          </p>`:u}
+  `,f=l`
+      ${t.manufacturer||t.model?l`<p class="meta">${[t.manufacturer,t.model].filter(Boolean).join(" ")}</p>`:u}
+      ${t.serial_number?l`<p class="meta">${a("serial_number_label",s)}: ${t.serial_number}</p>`:u}
+      ${_c(i,t.predecessor_entry_id,a("object_replaces",s))}
+      ${_c(i,t.replaced_by_entry_id,a("object_replaced_by",s))}
+      ${t.area_id?l`<p class="meta">${a("area",s)}:
+            <a href="#" class="object-area-link" @click=${T=>{T.preventDefault(),i._showArea(t.area_id)}}
+              >${Cr(t.area_id,i.hass?.areas,a("no_area",s))}</a></p>`:u}
+      ${t.place?l`<p class="meta place-meta">
+            <ha-icon icon="mdi:map-marker-outline"></ha-icon>
+            ${a("filter_place",s)}: ${t.place_name||t.place}${t.remind_on_site?l` · ${a("remind_on_site",s)}`:u}
+            ${t.place_missing?l`<span class="place-missing-badge">${a("place_missing",s)}</span>`:u}
+          </p>`:u}
+      ${de(t.documentation_url)?l`<p class="meta">${a("documentation_url_label",s)}:
+            <a href=${t.documentation_url} target="_blank" rel="noopener noreferrer">${t.documentation_url}</a>
+          </p>`:(t.manual_docs||[]).length?l`<p class="meta">${a("documentation_url_label",s)}:
+              ${t.manual_docs.slice(0,3).map((T,I)=>l`${I>0?" \xB7 ":""}<a href="#"
+                  @click=${C=>{C.preventDefault(),i._openManualDoc(T)}}>${T.title}</a>`)}${t.manual_docs.length>3?l` … +${t.manual_docs.length-3}`:u}
+            </p>`:u}
+      ${t.installation_date?l`<p class="meta">${a("installed",s)}: ${F(t.installation_date,s)}</p>`:u}
+      ${t.warranty_expiry?ec(t.warranty_expiry,s):u}
+      ${t.notes?l`<div class="object-notes">
+            <div class="object-notes-label">${a("object_notes_label",s)}</div>
+            <div class="object-notes-body">${jr(t.notes)}</div>
+          </div>`:u}
+  `,y=l`
+      ${h.length?Gi(i,"children",a("sub_objects",s),h.length,()=>l`
+      <h3 class="sub-objects-head"><span>${a("sub_objects",s)} (${h.length})</span>${m?l`
+        <span class="sub-object-add-wrap">
+          ${Te()?we(l`<ha-button slot="trigger" appearance="plain" class="add-sub-object">
+                  <ha-icon icon="mdi:plus"></ha-icon> ${a("add_sub_object",s)}
+                  <ha-icon icon="mdi:menu-down"></ha-icon>
+                </ha-button>`,xs(i,n.entry_id,s),{placement:"bottom-start"}):l`<ha-button appearance="plain" class="add-sub-object" @click=${()=>i._toggleSubObjMenu("head")}>
+                <ha-icon icon="mdi:plus"></ha-icon> ${a("add_sub_object",s)}
+                <ha-icon icon="mdi:menu-down"></ha-icon>
+              </ha-button>
+              ${i._subObjMenu==="head"?fc(i,n.entry_id,s):u}`}
+        </span>`:u}</h3>
+      <div class="objects-grid sub-objects">${h.map(T=>xn(i,T,p))}</div>
+      `):u}
+  `,w=l`
+      ${Gi(i,"tasks",a("tasks",s),d.length,()=>l`
+      <h3>${a("tasks",s)} (${d.length})${c>0?l`
+        <ha-button
+          class="archived-toggle ${i._showArchived?"active":""}"
+          appearance="plain"
+          @click=${()=>{i._showArchived=!i._showArchived}}
+        >
+          <ha-icon icon="mdi:archive-outline"></ha-icon>
+          ${i._showArchived?a("hide_archived",s):`${a("show_archived",s)} (${c})`}
+        </ha-button>`:u}</h3>
+      ${n.tasks.length===0?l`<div class="empty-state-centered">
+            <p class="empty">${a("no_tasks_yet",s)}</p>
+            <ha-button appearance="filled" @click=${()=>{i._ui("maintenance-task-dialog").then(T=>T?.openCreate(n.entry_id))}}>${a("add_first_task",s)}</ha-button>
+          </div>`:l`<div class="task-table object-tasks">${[...d].sort((T,I)=>ot(T.status)-ot(I.status)||(T.days_until_due??99999)-(I.days_until_due??99999)).map(T=>l`
+            <div class="task-row${T.enabled?"":" task-disabled"}${i._objectSplitActive()&&T.id===i._selectedTaskId?" selected":""}">
+              <span class="cell-badges">
+                ${i._statusBadge(T)}
+                ${T.enabled?u:l`<span class="badge-disabled">${a("disabled",s)}</span>`}
+                ${T.nfc_tag_id?l`<span class="nfc-badge" title="${a("nfc_linked",s)}"><ha-icon icon="mdi:nfc-variant"></ha-icon></span>`:u}
+                ${T.document_count?l`<span class="doc-badge" title="${Vi(T.document_count,s)}"><ha-icon icon="mdi:paperclip"></ha-icon>${T.document_count}</span>`:u}
+              </span>
+              <span class="cell task-name" @click=${()=>i._showTask(n.entry_id,T.id)}>${i._listRef(n.entry_id,T.id)}${pt(T.name,T.next_event_titles,Zt(T,i._lang))}</span>
+              <span class="task-sub${We(T).length?"":" task-sub-empty"}">${ls(T,I=>i._userService?.getUserName(I)??null,I=>i._userService?.getPerson(I)??null)}</span>
+              <span class="cell type">${rr(T.type,s)}</span>
+              <span class="due-cell" @click=${()=>i._showTask(n.entry_id,T.id)}>
+                ${dn(T.days_until_due,T.last_performed,s)}
+                ${T.trigger_config?ln(T,{trend:on(T,i._miniStatsData),lang:s}):u}
+                ${cn(T,i._miniStatsData,i._lang)}
+              </span>
+              ${Ut(i,s,()=>i._openCompleteDialog(n.entry_id,T.id,T.name,i._features.checklists?T.checklist:void 0,i._features.adaptive&&!!T.adaptive_config?.enabled),()=>i._promptSkipTask(n.entry_id,T.id),T.allow_skip,dt(T),et(T),Ue(T))}
+            </div>
+          `)}</div>`}
+      `)}
+  `,j=l`
+      ${Gi(i,"documents",a("documents",s),typeof t.document_count=="number"?t.document_count:null,()=>l`
+      <maintenance-documents-section
+        .hass=${i.hass}
+        .entryId=${r}
+        .canWrite=${!o}
+      ></maintenance-documents-section>
+      `)}
+  `,k=l`
+      ${(n.parts||[]).length||!o?Gi(i,"parts",a("parts_section",s),(n.parts||[]).length,()=>l`
+      <maintenance-parts-section
+        .hass=${i.hass}
+        .entryId=${r}
+        .parts=${n.parts||[]}
+        .canWrite=${!o}
+        .currencySymbol=${i._currencySymbol}
+        .partsCostMode=${i._partsCostMode}
+        .fleet=${!!t.battery_fleet}
+        .moveTargets=${i._objects.filter(T=>T.entry_id!==r&&!T.object.battery_fleet&&!T.object.archived_at).map(T=>({entry_id:T.entry_id,name:T.object.name})).sort((T,I)=>T.name.localeCompare(I.name))}
+        @parts-changed=${()=>i._loadData()}
+      ></maintenance-parts-section>
+      `):u}
+  `,b=l`
+      ${n.tasks.some(Ta)?Gi(i,"history",a("object_history_section",s),null,()=>l`
+      <maintenance-object-history-section
+        .hass=${i.hass}
+        .entryId=${r}
+        .object=${t}
+        .tasks=${n.tasks}
+        .currencySymbol=${i._currencySymbol}
+        .userName=${T=>i._userService?.getUserName(T)??null}
+        @open-task=${T=>i._showTask(n.entry_id,T.detail.taskId)}
+      ></maintenance-object-history-section>
+      `):u}
+  `,E=!!(t.manufacturer||t.model||t.serial_number||t.predecessor_entry_id||t.replaced_by_entry_id||t.area_id||t.place||de(t.documentation_url)||(t.manual_docs||[]).length||t.installation_date||t.warranty_expiry||t.notes),x=t.template_id&&!o?l`<maintenance-template-updates .hass=${i.hass} .entryId=${r}
+        @template-updates-applied=${()=>i._loadData()}></maintenance-template-updates>`:u,P=i.wide?l`${g}${x}
+        <div class="object-columns">
+          <div class="object-col">${y}${w}${b}</div>
+          <div class="object-col">${E?l`<div class="object-meta">${f}</div>`:u}${j}${k}</div>
+        </div>`:l`${g}${x}${f}${y}${w}${j}${k}${b}`;return l`<div class="detail-section">${P}</div>`}function Gi(i,n,e,t,r){let s=i._lang,o=i._objectSectionOverride===n||!i._objectSectionsCollapsed.has(n),c=o?a("section_collapse",s):a("section_expand",s);return l`
+    <div class="obj-section ${n} ${o?"open":"collapsed"}" data-section=${n}>
+      <button class="obj-section-toggle" type="button"
+        aria-expanded=${o?"true":"false"}
+        aria-label=${c} title=${c}
+        @click=${()=>i._toggleObjectSection(n)}>
+        <ha-icon icon=${o?"mdi:chevron-up":"mdi:chevron-down"}></ha-icon>
+      </button>
+      ${o?l`<div class="obj-section-body">${r()}</div>`:l`<h3 class="obj-section-title" @click=${()=>i._toggleObjectSection(n)}>
+            ${e}${t!==null?l`<span class="obj-section-count">${t}</span>`:u}
+          </h3>`}
+    </div>
+  `}function yc(i,n,e){let t=Math.min(100,Math.max(0,i/n*100)),r=e??80;return{pct:t,level:t>=100?"danger":t>=r?"warning":"ok"}}function xc(i,n,e=!1){let t=s=>l`
+    <ha-button appearance=${e?"accent":"filled"} class="new-menu-button${e?" ms-fab":""}" size=${e?"large":u} slot=${s?"trigger":u}
+      @click=${s?u:o=>{o.stopPropagation(),i._toggleNewMenu()}}>
+      <ha-icon icon="mdi:plus"></ha-icon> ${a("add",n)}
+      <ha-icon icon="mdi:menu-down"></ha-icon>
+    </ha-button>`,r=[{label:a("new_task",n),icon:"mdi:clipboard-plus-outline",action:()=>{i._ui("maintenance-task-dialog").then(s=>s?.openCreate("",i._objects,i._selectedEntryId))}},{label:a("new_object",n).replace(/^\+\s*/,""),icon:"mdi:package-variant-closed-plus",action:()=>{i._ui("maintenance-object-dialog").then(s=>s?.openCreate())}},{label:a("templates_from",n),icon:"mdi:view-grid-plus-outline",action:()=>{i._gallery.show()}},"divider",{label:a("adopt_problem_button",n),icon:"mdi:alert-circle-check-outline",action:()=>i._openAdoptProblemSensors()},{label:a("setups_button",n),icon:"mdi:auto-fix",action:()=>i._openSuggestedSetups()},i._batteryFleetSetupAvailable&&{label:a("battery_fleet_setup_button",n),icon:"mdi:battery-sync",action:()=>{i._setupBatteryFleet()}}];return l`
+    <div class="new-menu-wrapper${e?" ms-fab-wrapper":""}">
+      ${Te()?we(t(!0),r,e?{placement:"top-end"}:{}):l`${t(!1)}${i._newMenuOpen?mt(r,()=>i._closeNewMenu(),"new-menu-popup"):u}`}
+    </div>
+  `}function wc(){try{return new Set(JSON.parse(ie(z.gettingStartedDismissed)||"[]"))}catch{return new Set}}function Qp(i,n){let e=wc();e.add(n);try{X(z.gettingStartedDismissed,JSON.stringify([...e]))}catch{}i.requestUpdate()}function kc(i,n){let e=wc(),t=i._isYoungInstall(),r=[];return t&&i._gsSetupsCount>0&&!e.has("setups")&&r.push({id:"setups",icon:"mdi:auto-fix",text:G("gs_setups_chip","gs_setups_chip_one",i._gsSetupsCount,n),run:()=>i._openSuggestedSetups()}),t&&i._gsAdoptCount>0&&!e.has("adopt")&&r.push({id:"adopt",icon:"mdi:alert-circle-check-outline",text:G("gs_adopt_chip","gs_adopt_chip_one",i._gsAdoptCount,n),run:()=>i._openAdoptProblemSensors()}),i._resetOffersCount>0&&!e.has("resets")&&r.push({id:"resets",icon:"mdi:counter",text:G("gs_reset_chip","gs_reset_chip_one",i._resetOffersCount,n),run:()=>i._openSuggestedSetups()}),i._batteryFleetSetupAvailable&&!e.has("fleet")&&r.push({id:"fleet",icon:"mdi:battery-sync",text:a("gs_fleet_chip",n),run:()=>i._setupBatteryFleet()}),r.length===0?u:l`
+    <div class="gs-chips-wrap">
+      <div class="gs-chips-label">${a("gs_label",n)}</div>
+      <div class="gs-chips">
+        ${r.map(s=>l`
+          <div class="gs-chip" @click=${()=>s.run()}>
+            <ha-icon icon="${s.icon}"></ha-icon>
+            <span>${s.text}</span>
+            <span class="gs-chip-x" title="${a("dismiss",n)}"
+              @click=${o=>{o.stopPropagation(),Qp(i,s.id)}}>
+              <ha-icon icon="mdi:close"></ha-icon>
+            </span>
+          </div>
+        `)}
+      </div>
+    </div>
+  `}function $c(i){if(!i._features.groups)return u;let n=Object.entries(i._groups),e=i._lang;return l`
+    <div class="groups-section">
+      <div class="groups-header">
+        <h3>${a("groups",e)}</h3>
+        <ha-button appearance="plain" @click=${()=>Zp(i)}>
+          ${a("new_group",e)}
+        </ha-button>
+      </div>
+      ${n.length===0?l`<div class="hint">${a("no_groups",e)}</div>`:l`
+          <div class="groups-grid">
+            ${n.map(([t,r])=>{let s=r.task_refs.map(o=>i._getTask(o.entry_id,o.task_id)?.name).filter(Boolean);return l`
+                <div class="group-card">
+                  <div class="group-card-head">
+                    <div class="group-card-name">${r.name}</div>
+                    <div class="group-card-actions">
+                      <ha-icon-button title="${a("edit",e)}" @click=${()=>Jp(i,t)}>
+                        <ha-svg-icon path="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"></ha-svg-icon>
+                      </ha-icon-button>
+                      <ha-icon-button title="${a("delete",e)}" @click=${()=>eu(i,t,r.name)}>
+                        <ha-svg-icon path="M19 4h-3.5l-1-1h-5l-1 1H5v2h14M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12z"></ha-svg-icon>
+                      </ha-icon-button>
+                    </div>
+                  </div>
+                  ${r.description?l`<div class="group-card-desc">${r.description}</div>`:u}
+                  <div class="group-card-tasks">
+                    ${s.length>0?s.map(o=>l`<span class="group-task-chip">${o}</span>`):l`<span style="font-size:12px;color:var(--secondary-text-color)">${a("no_tasks_short",e)}</span>`}
+                  </div>
+                </div>
+              `})}
+          </div>
+        `}
+    </div>
+  `}function Zp(i){i.shadowRoot.querySelector("maintenance-group-dialog")?.openCreate()}function Jp(i,n){let e=i._groups[n];e&&i.shadowRoot.querySelector("maintenance-group-dialog")?.openEdit(n,e)}async function eu(i,n,e){await i.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:a("delete_group",i._lang),message:a("delete_group_confirm",i._lang).replace("{name}",e),confirmText:a("delete",i._lang),danger:!0})&&await i._runAction({type:"maintenance_supporter/group/delete",group_id:n})}function Sc(i){let n=i._lang,e=!!i.hass?.user?.is_admin,t=i._stats;return!e&&i._overviewTab==="settings"&&(i._overviewTab="dashboard"),l`
+    ${t?l`
+          <div class="stats-bar">
+            <div class="stat-item clickable"
+                 @click=${()=>i._showAllObjects()}
+                 title=${a("show_all_objects",n)}>
+              <span class="stat-value">${t.total_objects}</span>
+              <span class="stat-label">${a("objects",n)}</span>
+            </div>
+            <div class="stat-item clickable"
+                 @click=${()=>i._filterByStatus("")}
+                 title=${a("show_all_tasks",n)}>
+              <span class="stat-value">${t.total_tasks}</span>
+              <span class="stat-label">${a("tasks",n)}</span>
+            </div>
+            <div class="stat-item clickable ${i._filterStatus==="overdue"&&i._overviewTab==="dashboard"?"active":""}"
+                 @click=${()=>i._filterByStatus("overdue")}
+                 title=${a("filter_to_overdue",n)}>
+              <span class="stat-value" style="color: var(--error-color)">${t.overdue}</span>
+              <span class="stat-label">${a("overdue",n)}</span>
+            </div>
+            <div class="stat-item clickable ${i._filterStatus==="due_soon"&&i._overviewTab==="dashboard"?"active":""}"
+                 @click=${()=>i._filterByStatus("due_soon")}
+                 title=${a("filter_to_due_soon",n)}>
+              <span class="stat-value" style="color: var(--warning-color)">${t.due_soon}</span>
+              <span class="stat-label">${a("due_soon",n)}</span>
+            </div>
+            <div class="stat-item clickable ${i._filterStatus==="triggered"&&i._overviewTab==="dashboard"?"active":""}"
+                 @click=${()=>i._filterByStatus("triggered")}
+                 title=${a("filter_to_triggered",n)}>
+              <span class="stat-value" style="color: #ff5722">${t.triggered}</span>
+              <span class="stat-label">${a("triggered",n)}</span>
+            </div>
+            ${i._features.budget?ru(i):u}
+          </div>
+        `:u}
+    ${hn([{key:"today",label:a("tab_today",n)},{key:"dashboard",label:a("dashboard",n)},{key:"calendar",label:a("tab_calendar",n)},e&&{key:"settings",label:a("settings",n)}],i._overviewTab,r=>i._setOverviewTab(r),i.narrow?u:ps(i,"tab-search"))}
+    ${Rr(i._overviewTab==="today"?tu(i):i._overviewTab==="dashboard"?iu(i):St(i._viewEntry,i._overviewTab==="calendar"?l`
+          <div @ll-custom=${i._onCalendarLlCustom} @maintenance-supporter-open-task=${i._onCalendarOpenTask}>
+            <maintenance-supporter-calendar-card
+              .hass=${i.hass}
+              .objects=${i._objects}
+              .stats=${i._stats}
+            ></maintenance-supporter-calendar-card>
+          </div>
+        `:l`<maintenance-settings-view
+          .hass=${i.hass}
+          .features=${i._features}
+          .budget=${i._budget}
+          @settings-changed=${i._onSettingsChanged}
+        ></maintenance-settings-view>`))}
+  `}function tu(i){let n=i._lang,e=i._rowsFiltered(!1),t=p=>`${p.entry_id}:${p.task_id}`,r=e.filter(p=>p.status==="overdue"),s=e.filter(p=>p.status==="triggered"),o=new Set([...r,...s].map(t)),c=e.filter(p=>!o.has(t(p))&&p.days_until_due===0);c.forEach(p=>o.add(t(p)));let d=e.filter(p=>!o.has(t(p))&&p.days_until_due!=null&&p.days_until_due>0&&p.days_until_due<=7);return r.length+s.length+c.length+d.length===0?l`
+      <div class="today-empty">
+        <ha-icon icon="mdi:check-circle-outline"></ha-icon>
+        <p>${a("today_all_caught_up",n)}</p>
+      </div>
+    `:l`
+    <div class="today-view">
+      ${kn(i,"today_overdue",r,"overdue")}
+      ${kn(i,"triggered",s,"triggered")}
+      ${kn(i,"today_due_today",c,"due_soon")}
+      ${kn(i,"today_this_week",d,"")}
+    </div>
+  `}function kn(i,n,e,t){if(e.length===0)return u;let r=i._lang,s=o=>i._filterUser?[]:i._peopleOf(o);return l`
+    <div class="today-section">
+      <div class="today-section-header ${t}">
+        <span>${a(n,r)}</span><span class="today-badge">${e.length}</span>
+      </div>
+      ${e.map(o=>l`
+        <div class="today-row" @click=${()=>i._showTask(o.entry_id,o.task_id)}>
+          <span class="today-dot ${o.trigger_active?"triggered":o.status}"></span>
+          <div class="today-main">
+            <div class="today-task">${i._listRef(o.entry_id,o.task_id)}${pt(o.task_name,o.next_event_titles,o.trigger_detail)}</div>
+            <div class="today-object">
+              <span class="today-object-text">${o.object_name} · ${o.days_until_due==null?ss(o.last_performed,r)??"\u2014":xt(o.days_until_due,r)}</span>
+              ${gr(s(o),"today-person")}
+            </div>
+          </div>
+          ${Ut(i,r,()=>ys(i,o),void 0,!1,vs(i,o),et(o),Ue(o))}
+        </div>
+      `)}
+    </div>
+  `}function iu(i){let n=i._stats,e=i._taskRows,t=i._lang,r=i._isOperator,s=i._objects.reduce((y,w)=>y+w.tasks.filter(j=>j.archived).length,0),o=new Set;for(let y of i._objects)for(let w of y.tasks)for(let j of We(w))o.add(j);i._filterUser&&i._filterUser!=="current_user"&&o.add(i._filterUser);let c=[...o].map(y=>({id:y,name:i._userService?.getUserName(y)??null})).filter(y=>y.name!==null||y.id===i._filterUser).sort((y,w)=>(y.name??"").localeCompare(w.name??"")),d=(i._filterStatus?1:0)+(i._filterUser?1:0)+(i._filterLabel?1:0)+(i._filterPlace?1:0)+(i._filterPriority?1:0)+(i._activeViewId?1:0),p=!!(i._selectedEntryId&&i._selectedTaskId&&i._getTask(i._selectedEntryId,i._selectedTaskId)),h=i._splitActive()&&!(i._filterPaneOpen&&!i.wide&&!p),m=r?u:kc(i,t),g=e.length===0&&(d>0||i._listSearch.trim()!=="")&&i._objects.some(y=>y.tasks.length>0),f=l`
+    ${e.length===0?l`
+          <div class="empty-state">
+            <ha-svg-icon path="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"></ha-svg-icon>
+            <p>${a(g?"palette_no_results":"no_tasks",t)}</p>
+            ${!r&&i._objects.length===0?l`
+              <p class="empty-onboard-hint">${a("onboard_hint",t)}</p>
+              <div class="empty-onboard-actions">
+                <ha-button appearance="filled" @click=${()=>i._gallery.show()}>
+                  <ha-icon icon="mdi:view-grid-plus-outline"></ha-icon> ${a("templates_from",t)}
+                </ha-button>
+                <ha-button appearance="plain" @click=${()=>i._ui("maintenance-object-dialog").then(y=>y?.openCreate())}>
+                  ${a("new_object",t)}
+                </ha-button>
+              </div>
+            `:u}
+          </div>
+        `:l`
+          ${i._bulk.mode?i._bulk.renderBar(e,t):u}
+          ${h?l`
+                <div class="split-layout">
+                  <div class="split-list">
+                    ${i._groupByMode==="none"?fs(i,e):bs(i,e,t)}
+                  </div>
+                  <div class="split-pane">
+                    ${i._selectedEntryId&&i._selectedTaskId&&i._getTask(i._selectedEntryId,i._selectedTaskId)?yi(i):l`<div class="split-pane-empty"><ha-icon icon="mdi:cursor-default-click-outline"></ha-icon><p>${a("split_select_hint",t)}</p></div>`}
+                  </div>
+                </div>
+              `:i._groupByMode==="none"?fs(i,e):bs(i,e,t)}
+        `}
+  `;return l`
+    <div class="ms-list-layout ${i._filterPaneOpen?"with-pane":""}">
+      ${i._filterPaneOpen?Xl(i,c,s,r,t):u}
+      <div class="ms-list-main">
+        ${Yl(i,i._rowsFiltered(!0,!1).length,d,r,t)}
+        ${m}${f}
+      </div>
+    </div>
+    ${r?u:xc(i,t,!i.embedded)}
+
+    ${i._features.groups&&!r?$c(i):u}
+    ${r?u:l`<maintenance-storage-section-card
+          .hass=${i.hass}
+          .objects=${i._objects}
+          @open-object=${y=>{let w=y.detail?.entry_id;w&&i._showObject(w)}}
+        ></maintenance-storage-section-card>`}
+    ${!r&&!i.embedded?l`<div class="ms-fab-space"></div>`:u}
+  `}function ru(i){let n=i._budget;if(!n)return u;let e=i._lang,t=i._currencySymbol,r=(s,o,c)=>{if(c!==null){let{pct:d,level:p}=yc(o,c,n.alert_threshold_pct),h={danger:"var(--error-color, #f44336)",warning:"var(--warning-color, #ff9800)",ok:"var(--success-color, #4caf50)"}[p];return l`
+        <div class="stat-item budget-tile" title="${s}: ${Q(o,t,e)} / ${Q(c,t,e)}">
+          <span class="stat-value budget-tile-value">${Q(o,t,e)}</span>
+          <span class="budget-tile-max">/ ${Q(c,t,e)}</span>
+          <div class="budget-tile-bar"><div style="width:${d}%; background:${h}"></div></div>
+          <span class="stat-label">${s}</span>
+        </div>
+      `}return l`
+      <div class="stat-item budget-tile" title="${s}: ${Q(o,t,e)}">
+        <span class="stat-value budget-tile-value">${Q(o,t,e)}</span>
+        <span class="stat-label">${s}</span>
+      </div>
+    `};return l`
+    ${r(a("budget_monthly",e),n.monthly_spent||0,n.monthly_budget>0?n.monthly_budget:null)}
+    ${r(a("budget_yearly",e),n.yearly_spent||0,n.yearly_budget>0?n.yearly_budget:null)}
+  `}function Tc(i){let n=i._lang,e=i._allParts,t=e?Oc(i,e):null,r=t?t.rows:null,s=i.narrow||i.tight;return l`
+    <div class="sibling-views">
+      <button class="sibling-view-chip" @click=${()=>i._showAllObjects()}>
+        <ha-icon icon="mdi:devices"></ha-icon> ${a("all_objects",n)}
+      </button>
+      <button class="sibling-view-chip" data-view="all_areas" @click=${()=>i._showAllAreas()}>
+        <ha-icon icon="mdi:floor-plan"></ha-icon> ${a("all_areas",n)}
+      </button>
+    </div>
+    <div class="filter-bar parts-filter-bar">
+      <label class="parts-find">
+        <ha-icon icon="mdi:barcode-scan"></ha-icon>
+        <input
+          type="search"
+          class="search-input parts-find-input"
+          enterkeyhint="search"
+          autocomplete="off"
+          aria-label=${a("parts_find_placeholder",n)}
+          placeholder=${a("parts_find_placeholder",n)}
+          .value=${i._partsQuery}
+          @input=${o=>{i._partsQuery=o.target.value,i._partsCodeTarget="",i._partsForm=null}}
+          @keydown=${o=>{o.key==="Enter"&&(o.preventDefault(),Ss(i))}}
+        />
+      </label>
+      <ha-button appearance="plain" @click=${()=>pu(i)}>
+        <ha-icon icon="mdi:file-delimited-outline"></ha-icon> ${a("settings_export_csv",n)}
+      </ha-button>
+    </div>
+    ${cu(i,t,n)}
+    ${r===null||e===null?l`<div class="empty-state">…</div>`:e.length===0?l`<div class="empty-state">${a("parts_section",n)}: 0</div>`:r.length===0?t?.code?u:l`<div class="empty-state">${a("parts_find_none",n)}</div>`:s?l`<maintenance-parts-list
+          class="all-parts-list"
+          linked
+          .hass=${i.hass}
+          .rows=${r}
+          .form=${i._isOperator?null:i._partsForm}
+          @part-form-changed=${o=>i._partsForm=o.detail}
+          @part-open=${o=>i._showObject(o.detail.entryId)}
+          @parts-changed=${o=>$s(i,o.detail.bought)}
+        ></maintenance-parts-list>`:nu(i,r,n)}
+  `}function nu(i,n,e){let t=i._currencySymbol,r=!i._isOperator;return l`
+    <div class="objects-table-wrap">
+      <table class="objects-table all-parts-table">
+        <thead>
+          <tr>
+            <th>${a("part_name",e)}</th>
+            <th>${a("part_stock",e)}</th>
+            ${r?l`<th class="ap-actions" aria-label=${a("actions",e)}></th>`:u}
+            <th>${a("part_reorder_threshold",e)}</th>
+            <th>${a("part_cost",e)}</th>
+            <th>${a("part_storage_location",e)}</th>
+            <th>${a("parts_used_by",e)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${n.map(s=>{let o=`${s.entry_id}|${s.part_id}`,c=r&&i._partsForm?.key===o?i._partsForm.kind:null,d=s.stock!==null?ai(s.batches,s.unit,e):u;return l`
+              <tr class="objects-table-row ${c?"ap-open":""}" data-part=${o} @click=${()=>i._showObject(s.entry_id)}>
+                <td class="ap-name">
+                  <span class="objects-table-name">${i._objRef(i._getObject(s.entry_id)?.object)}${s.name}</span>
+                  ${s.low?l`<ha-icon class="part-low-icon" icon="mdi:cart-arrow-down"
+                        title="${a("part_reorder_threshold",e)}: ${s.reorder_threshold}"></ha-icon>`:u}
+                  ${s.object_name||d!==u?l`<span class="ap-meta">${s.object_name?l`<span class="ap-object">${s.object_name}</span>`:u}${d}</span>`:u}
+                </td>
+                <td class="all-parts-stock">${s.stock!==null?Ce(s.stock,s.unit,e):"\u2014"}</td>
+                ${r?l`<td class="ap-actions"
+                      @click=${p=>p.stopPropagation()}
+                      @part-form-open=${p=>su(i,o,p.detail.kind)}>
+                      <span class="ap-actions-inner">${au(i,s,c==="use")}${ou(i,s,c==="buy")}</span>
+                    </td>`:u}
+                <td>${s.reorder_threshold??"\u2014"}</td>
+                <td>${s.cost!=null?s.package_size?`${Q(s.cost,t,e)} / ${Ce(s.package_size,s.unit??void 0,e)}`:Q(s.cost,t,e):"\u2014"}</td>
+                <td class="ap-storage">${s.storage_location||"\u2014"}</td>
+                <td class="ap-used">
+                  ${s.consumers.length===0?"\u2014":s.consumers.map(p=>l`
+                        <span
+                          class="part-consumer-chip${p.pooled?" pooled":""}"
+                          title=${`${p.object_name??""}: ${p.task_name??p.task_id} (\xD7${p.quantity})`}
+                        >${p.pooled?`${p.object_name} \xB7 `:""}${p.task_name??p.task_id}</span>
+                      `)}
+                </td>
+              </tr>
+              ${c?c!=="uncounted"?l`<tr class="ap-form-row" data-form-for=${o}>
+                    <td colspan="7">${lu(i,s,c)}</td>
+                  </tr>`:typeof s.stock=="number"?u:l`<tr class="ap-form-row ap-not-counted" data-note-for=${o}>
+                    <td colspan="7"><span role="status" style="font-size:13px;color:var(--secondary-text-color)">${a("parts_code_not_counted",e)}</span></td>
+                  </tr>`:u}
+            `})}
+        </tbody>
+      </table>
+    </div>
+  `}function su(i,n,e){let t=i._partsForm?.key===n&&i._partsForm.kind===e;i._partsForm=t?null:{key:n,kind:e},t||jc(i)}function ks(i,n,e=!0){let t=i._partsForm;!t||t.key!==n.key||t.kind!==n.kind||(i._partsForm=null,e&&i.updateComplete.then(()=>{[...i.shadowRoot?.querySelectorAll(".all-parts-table tr[data-part]")??[]].find(s=>s.dataset.part===t.key)?.querySelector(t.kind==="buy"?"td.ap-actions ms-part-purchase":"td.ap-actions ms-part-use")?.focus()}))}function jc(i){i.updateComplete.then(()=>i.shadowRoot?.querySelector(".ap-form-row")?.scrollIntoView({block:"nearest"}))}function au(i,n,e){return typeof n.stock=="number"&&n.stock>0?l`<ms-part-use
+    ?current=${e}
+    .hass=${i.hass}
+    .entryId=${n.entry_id}
+    .sparePart=${{id:n.part_id,unit:n.unit??void 0,package_size:n.package_size??void 0}}
+  ></ms-part-use>`:u}function ou(i,n,e){return typeof n.stock!="number"?u:l`<ms-part-purchase
+    ?current=${e}
+    .hass=${i.hass}
+    .entryId=${n.entry_id}
+    .sparePart=${Ec(n)}
+  ></ms-part-purchase>`}function Ec(i){return{id:i.part_id,unit:i.unit??void 0,package_size:i.package_size??void 0,cost:i.cost??void 0,restock_quantity:i.on_order?.quantity??i.restock_quantity??void 0,shelf_life_days:i.shelf_life_days??void 0,reuse:i.reuse??void 0}}function lu(i,n,e){let t=!!i._getObject(n.entry_id)?.object.battery_fleet,r=Jt(n,i._partsCostMode,t)==="use",s={key:`${n.entry_id}|${n.part_id}`,kind:e};return St(`${n.entry_id}|${n.part_id}|${e}`,e==="buy"?l`<ms-part-purchase
+          form-only
+          .hass=${i.hass}
+          .entryId=${n.entry_id}
+          .sparePart=${Ec(n)}
+          .currencySymbol=${i._currencySymbol}
+          ?onUse=${r}
+          @part-bought=${()=>$s(i,!0,s)}
+          @part-form-close=${()=>ks(i,s)}
+        ></ms-part-purchase>`:l`<ms-part-use
+          form-only
+          .hass=${i.hass}
+          .entryId=${n.entry_id}
+          .sparePart=${{id:n.part_id,unit:n.unit??void 0,package_size:n.package_size??void 0}}
+          ?notBooked=${r}
+          @part-used=${()=>$s(i,!1,s)}
+          @part-form-close=${()=>ks(i,s)}
+        ></ms-part-use>`)}function Oc(i,n){return zr(n,i._partsQuery,e=>[e.name,e.object_name,e.mpn,e.vendor,e.storage_location])}async function Ss(i){let n=i._allParts;if(!n||i._isOperator)return;let e=Oc(i,n);if(!e.code||e.rows.length!==1)return;let t=e.rows[0];i._partsForm={key:`${t.entry_id}|${t.part_id}`,kind:typeof t.stock=="number"?"buy":"uncounted"},jc(i)}function $s(i,n,e=null){let t=n&&!!Ii(i._partsQuery);e&&ks(i,e,!t),t&&(i._partsQuery="",i.updateComplete.then(()=>i.shadowRoot?.querySelector(".parts-find-input")?.focus())),i._loadAllParts(),i._loadData()}function cu(i,n,e){if(!n?.code||n.rows.length>0)return u;let t=i._allParts??[],r=n.code;return l`
+    <div class="parts-code-unknown" role="status">
+      <ha-icon icon="mdi:barcode-off"></ha-icon>
+      <div class="parts-code-unknown-body">
+        <span class="parts-code-unknown-text">${a("parts_code_unknown",e).replace("{code}",r)}</span>
+        ${i._isOperator||t.length===0?u:l`
+          <div class="parts-code-add-row">
+            <select class="parts-code-target" aria-label=${a("parts_code_choose",e)}
+              @change=${s=>{i._partsCodeTarget=s.target.value}}>
+              <option value="" ?selected=${!i._partsCodeTarget}>${a("parts_code_choose",e)}</option>
+              ${t.map(s=>{let o=`${s.entry_id}|${s.part_id}`;return l`<option value=${o} ?selected=${i._partsCodeTarget===o}>${s.name}${s.object_name?` \xB7 ${s.object_name}`:""}</option>`})}
+            </select>
+            <ha-button appearance="filled" class="parts-code-add" .disabled=${!i._partsCodeTarget}
+              @click=${()=>{du(i,r)}}>${a("parts_code_add",e)}</ha-button>
+          </div>`}
+      </div>
+    </div>`}async function du(i,n){let e=(i._allParts??[]).find(r=>`${r.entry_id}|${r.part_id}`===i._partsCodeTarget);!e||await U(i,{type:"maintenance_supporter/part/update",entry_id:e.entry_id,part_id:e.part_id,name:e.name,alt_gtins:[...e.alt_gtins??[],n]},{lang:i._lang,onError:r=>i._showToast(r)})===void 0||(i._partsCodeTarget="",i._partsFindPending=!0,await i._loadAllParts(),i._loadData())}function pu(i){let n=i._allParts||[],e=o=>{let c=o==null?"":String(o);return/[",\n;]/.test(c)?`"${c.replace(/"/g,'""')}"`:c},r=[["name","object","stock","unit","reorder_threshold","unit_cost","storage_location","vendor","used_by"].join(",")];for(let o of n)r.push([e(o.name),e(o.object_name),e(o.stock),e(o.unit),e(o.reorder_threshold),e(o.cost),e(o.storage_location),e(o.vendor),e(o.consumers.map(c=>`${c.object_name??""}/${c.task_name??c.task_id}\xD7${c.quantity}`).join(" | "))].join(","));let s=_e();Qt(r.join(`
+`),`maintenance_parts_${s}.csv`,"text/csv;charset=utf-8")}var $n={mode:"top",marginTop:0,lastScrollTop:0};function Cc(i,n){return i==="top"?8:n.viewH-n.paneH-8}function Rc(i){let n=i.scrollTop+8-i.layoutTop,e=Math.max(0,i.listH-i.paneH);return{mode:"top",marginTop:n>e?Math.max(0,n):0,lastScrollTop:i.scrollTop}}function Pc(i,n){let e=n.scrollTop,t=n.scrollTop>i.lastScrollTop?"down":n.scrollTop<i.lastScrollTop?"up":"none",r=Math.max(0,n.listH-n.paneH),s=n.paneH+16<=n.viewH||n.listH<=n.paneH,{mode:o,marginTop:c}=i;if(s&&(o="top"),o==="top"&&c>0&&t==="up")c=Math.max(0,Math.min(c,n.scrollTop+8-n.layoutTop)),c<=r&&(c=0);else if(!s&&t==="down"&&o==="top"){let d=n.renderedTop-n.layoutTop;d<=r&&(o="bottom",c=Math.max(0,d))}else!s&&t==="up"&&o==="bottom"&&(c=Math.min(Math.max(0,n.renderedTop-n.layoutTop),r),n.scrollTop+8<=n.layoutTop+c&&(o="top",c=0));return{mode:o,marginTop:c,lastScrollTop:e}}var Sn=class{constructor(n){this.host=n;this._state=$n;this._selectPending=!1;this._raf=0;this._attached=!1;this._observer=null;this._onScroll=()=>{this._raf||(this._raf=requestAnimationFrame(()=>{this._raf=0,this._update()}))};n.addController(this)}hostDisconnected(){this.detach()}sync(n){let e=this.host.shadowRoot?.querySelector(".split-pane");if(!e||!n){this._attached&&this.detach();return}this._attached||(n.addEventListener("scroll",this._onScroll,{passive:!0}),window.addEventListener("resize",this._onScroll),typeof ResizeObserver<"u"&&(this._observer=new ResizeObserver(this._onScroll)),this._attached=!0),this._observer?.observe(e),this._update()}detach(){this.host.shadowRoot?.querySelector(".content")?.removeEventListener("scroll",this._onScroll),window.removeEventListener("resize",this._onScroll),this._observer?.disconnect(),this._observer=null,this._raf&&cancelAnimationFrame(this._raf),this._raf=0,this._attached=!1,this._state=$n,this._selectPending=!1}_update(){let n=this.host.shadowRoot,e=n?.querySelector(".content"),t=n?.querySelector(".split-pane"),r=n?.querySelector(".split-layout"),s=n?.querySelector(".split-list");if(!e||!t||!r||!s)return;let o=e.getBoundingClientRect().top-e.scrollTop,c={scrollTop:e.scrollTop,viewH:e.clientHeight,paneH:t.offsetHeight,listH:s.offsetHeight,layoutTop:r.getBoundingClientRect().top-o,renderedTop:t.getBoundingClientRect().top-o};this._selectPending&&c.scrollTop===this._state.lastScrollTop?this._state=Rc(c):(this._selectPending=!1,this._state=Pc(this._state,c));let d=this._state;t.style.top=`${Cc(d.mode,c)}px`,t.style.marginTop=d.marginTop>0?`${d.marginTop}px`:""}reset(){let n=this.host.shadowRoot?.querySelector(".content");this._state={...$n,lastScrollTop:n?.scrollTop??0},this._selectPending=!0}};var Tn=class{constructor(n){this.host=n;this.open=!1;this.templates=[];this.homeProfile=null;this.categories={};this.busy=!1;this.parentId=null;this.preview=null;this.picked=new Set;Et(this,n,"gallery",["open","templates","homeProfile","categories","busy","parentId","preview","picked"])}async show(n=null){this.parentId=n,this.open=!0,this.preview=null;let e=await U(this.host,{type:"maintenance_supporter/templates",language:this.host._lang},{onError:t=>this.host._showToast(t)});e!==void 0&&(this.categories=e?.categories||{},this.templates=(e?.templates||[]).filter(t=>!t.disabled),this.homeProfile=e?.profile??null)}async create(n,e){let t=await U(this.host,{type:"maintenance_supporter/object/from_template",language:this.host._lang,template_id:n,...this.parentId?{parent_entry_id:this.parentId}:{},...e?{task_names:e}:{}},{busy:r=>{this.busy=r},reload:async()=>{this.open=!1,this.preview=null,await this.host._loadData()},successToast:a("template_created",this.host._lang),onSuccess:r=>this.host._showToast(r),onError:r=>this.host._showToast(r)});t?.entry_id&&this.host._showObject(t.entry_id)}_categoryName(n){let e=this.categories[n];return e&&(e[`name_${this.host._lang}`]||e.name_en)||n}_renderCard(n,e=!1){let t=this.host._lang,r=this.homeProfile?.country??null;return l`
+      <button class="template-card ${n.dwelling_mismatch?"not-typical":""}" .disabled=${this.busy}
+        title=${n.dwelling_mismatch?a("templates_not_typical",t):""}
+        @click=${()=>this._openPreview(n)}>
+        <span class="template-card-name">${n.name}</span>
+        <span class="template-card-count">${G("templates_task_count","templates_task_count_one",n.tasks.length,t)}</span>
+        ${e&&n.reasons?.length?l`<span class="template-card-reasons">
+              ${n.reasons.map(s=>l`<span class="template-card-reason">${So(s,t,r)}</span>`)}
+            </span>`:u}
+        ${n.set_up?l`<span class="template-card-setup"><ha-icon icon="mdi:check-circle-outline"></ha-icon>${a("templates_set_up",t)}</span>`:u}
+      </button>
+    `}_openPreview(n){this.preview=n,this.picked=new Set(n.tasks.map((e,t)=>t))}_toggleTask(n,e){let t=new Set(this.picked);e?t.add(n):t.delete(n),this.picked=t}_renderPreview(n){let e=this.host._lang,t=n.tasks,r=this.picked,s=t.filter((d,p)=>r.has(p)).length,o=d=>d.interval_days&&d.interval_days>0?a("beta_rules_every",e).replace("{interval}",ct(d.interval_days,"day",e)):a(d.schedule_type||"manual",e),c=()=>{this.open=!1,this.preview=null};return l`
+      <div class="palette-backdrop top-layer" popover="manual" ${Mt} @click=${c}>
+        <div class="template-gallery template-preview" @click=${d=>d.stopPropagation()}>
           <div class="template-gallery-head">
-            <ha-icon-button class="template-preview-back" .label=${r("back",e)} .path=${"M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"}
-              @click=${()=>{this._templatePreview=null}}></ha-icon-button>
-            <span class="template-preview-name">${t.name}</span>
-            <ha-icon-button .label=${r("close",e)} .path=${"M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"}
-              @click=${d}></ha-icon-button>
+            <ha-icon-button class="template-preview-back" .label=${a("back",e)} .path=${"M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"}
+              @click=${()=>{this.preview=null}}></ha-icon-button>
+            <span class="template-preview-name">${n.name}</span>
+            <ha-icon-button .label=${a("close",e)} .path=${"M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"}
+              @click=${c}></ha-icon-button>
           </div>
           <div class="template-gallery-body">
-            <div class="template-cat-head">${r("beta_template_pick",e)}</div>
-            ${i.map((h,p)=>l`
-              ${Wt({cls:"template-preview-task",checked:s.has(p),onChange:g=>this._toggleTemplateTask(p,g.target.checked)},l`<span class="template-preview-text">
-                  <span class="template-preview-task-name">${h.name}</span>
-                  <span class="template-preview-rule">${c(h)}</span>
+            <div class="template-cat-head">${a("beta_template_pick",e)}</div>
+            ${t.map((d,p)=>l`
+              ${Ne({cls:"template-preview-task",checked:r.has(p),onChange:h=>this._toggleTask(p,h.target.checked)},l`<span class="template-preview-text">
+                  <span class="template-preview-task-name">${d.name}</span>
+                  <span class="template-preview-rule">${o(d)}</span>
                 </span>`)}`)}
-            ${a===0?l`<div class="template-cat-hint template-preview-none">${r("beta_template_none",e)}</div>`:u}
+            ${s===0?l`<div class="template-cat-hint template-preview-none">${a("beta_template_none",e)}</div>`:u}
             <div class="template-preview-actions">
-              <ha-button class="template-preview-create" .disabled=${a===0||this._templateBusy}
-                @click=${()=>this._createFromTemplate(t.id,i.filter((h,p)=>s.has(p)).map(h=>h.name))}>
-                ${mt("beta_template_create","beta_template_create_one",a,e)}
+              <ha-button class="template-preview-create" .disabled=${s===0||this.busy}
+                @click=${()=>this.create(n.id,t.filter((d,p)=>r.has(p)).map(d=>d.name))}>
+                ${G("beta_template_create","beta_template_create_one",s,e)}
               </ha-button>
             </div>
           </div>
         </div>
       </div>
-    `}_renderTemplateGallery(){if(!this._templateGalleryOpen)return u;if(this._templatePreview)return this._renderTemplatePreview(this._templatePreview);let t=this._lang,e=new Map;for(let a of this._templates)e.has(a.category)||e.set(a.category,[]),e.get(a.category).push(a);for(let a of e.values())a.sort((c,d)=>+!!c.dwelling_mismatch-+!!d.dwelling_mismatch);let i=this._templates.filter(a=>a.recommended&&!a.set_up),s=this._templateParentId?this._objects.find(a=>a.entry_id===this._templateParentId):void 0;return l`
-      <div class="palette-backdrop top-layer" popover="manual" ${ei} @click=${()=>{this._templateGalleryOpen=!1}}>
-        <div class="template-gallery" @click=${a=>a.stopPropagation()}>
+    `}render(){if(!this.open)return u;if(this.preview)return this._renderPreview(this.preview);let n=this.host._lang,e=new Map;for(let s of this.templates)e.has(s.category)||e.set(s.category,[]),e.get(s.category).push(s);for(let s of e.values())s.sort((o,c)=>+!!o.dwelling_mismatch-+!!c.dwelling_mismatch);let t=this.templates.filter(s=>s.recommended&&!s.set_up),r=this.parentId?this.host._objects.find(s=>s.entry_id===this.parentId):void 0;return l`
+      <div class="palette-backdrop top-layer" popover="manual" ${Mt} @click=${()=>{this.open=!1}}>
+        <div class="template-gallery" @click=${s=>s.stopPropagation()}>
           <div class="template-gallery-head">
-            <span>${r("templates_title",t)}</span>
+            <span>${a("templates_title",n)}</span>
             <ha-icon-button .path=${"M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"}
-              @click=${()=>{this._templateGalleryOpen=!1}}></ha-icon-button>
+              @click=${()=>{this.open=!1}}></ha-icon-button>
           </div>
           <div class="template-gallery-body">
-            ${s?l`
+            ${r?l`
               <div class="template-parent-hint">
                 <ha-icon icon="mdi:file-tree-outline"></ha-icon>
-                <span>${r("templates_inside",t).replace("{name}",s.object.name)}</span>
+                <span>${a("templates_inside",n).replace("{name}",r.object.name)}</span>
               </div>`:u}
             <div class="template-legal">
               <ha-icon icon="mdi:scale-balance"></ha-icon>
-              <span>${r("templates_legal_hint",t)}</span>
+              <span>${a("templates_legal_hint",n)}</span>
             </div>
-            ${i.length>0?l`
+            ${t.length>0?l`
                   <div class="template-cat recommended">
                     <div class="template-cat-head">
                       <ha-icon icon="mdi:home-heart"></ha-icon>
-                      ${r("templates_recommended_title",t)}
+                      ${a("templates_recommended_title",n)}
                     </div>
-                    <div class="template-cat-hint">${r("templates_recommended_hint",t)}</div>
-                    <div class="template-grid">${i.map(a=>this._renderTemplateCard(a,!0))}</div>
+                    <div class="template-cat-hint">${a("templates_recommended_hint",n)}</div>
+                    <div class="template-grid">${t.map(s=>this._renderCard(s,!0))}</div>
                   </div>`:u}
-            ${this._templates.length===0?l`<div class="palette-empty">${r("loading",t)}…</div>`:[...e.entries()].map(([a,c])=>l`
+            ${this.templates.length===0?l`<div class="palette-empty">${a("loading",n)}…</div>`:[...e.entries()].map(([s,o])=>l`
                   <div class="template-cat">
                     <div class="template-cat-head">
-                      <ha-icon icon="${this._templateCategories[a]?.icon||"mdi:folder-outline"}"></ha-icon>
-                      ${this._categoryName(a)}
+                      <ha-icon icon="${this.categories[s]?.icon||"mdi:folder-outline"}"></ha-icon>
+                      ${this._categoryName(s)}
                     </div>
-                    <div class="template-grid">${c.map(d=>this._renderTemplateCard(d))}</div>
+                    <div class="template-grid">${o.map(c=>this._renderCard(c))}</div>
                   </div>
                 `)}
           </div>
         </div>
       </div>
-    `}_bulkKey(t){return`${t.entry_id}:${t.task_id}`}_toggleBulkMode(){this._bulkMode=!this._bulkMode,this._bulkMenuOpen=!1,this._bulkMode||(this._bulkSelected=new Set)}_toggleBulkRow(t){let e=this._bulkKey(t),i=new Set(this._bulkSelected);i.has(e)?i.delete(e):i.add(e),this._bulkSelected=i}_bulkSelectAll(t){let e=t.map(s=>this._bulkKey(s)),i=e.every(s=>this._bulkSelected.has(s));this._bulkSelected=i?new Set:new Set(e)}async _runBulkItems(t,e,i,s,a){if(t.length===0)return;this._actionLoading=!0;let{done:c,failed:d}=await Dn(this,t,e);this._actionLoading=!1,s(),await this._loadData();let h=lr(i(c.length),d,this._lang);a&&c.length>0?this._showUndoToast(h,()=>a(c)):this._showToast(h,d.length>0?"error":"info")}_runBulk(t,e,i,s){return this._runBulkItems(t.filter(a=>this._bulkSelected.has(this._bulkKey(a))),e,i,()=>{this._bulkSelected=new Set,this._bulkMode=!1},s)}async _bulkMove(t){let e=this._objects.filter(c=>!c.object.archived_at).sort((c,d)=>(c.object.name||"").localeCompare(d.object.name||""));if(!e.length||this._bulkSelected.size===0)return;let s=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:r("move_task_title",this._lang),message:r("bulk_move_message",this._lang),confirmText:r("move_task_title",this._lang),inputLabel:r("move_task_target",this._lang),inputValue:e[0].entry_id,options:e.map(c=>({value:c.entry_id,label:c.object.name||c.entry_id}))});if(!s?.confirmed||!s.value)return;let a=s.value;await this._runBulk(t.filter(c=>c.entry_id!==a),c=>({type:"maintenance_supporter/task/move",entry_id:c.entry_id,task_id:c.task_id,target_entry_id:a}),c=>r("bulk_moved",this._lang).replace("{n}",String(c)))}_toggleObjBulkMode(){this._objBulkMode=!this._objBulkMode,this._objBulkMode||(this._objBulkSelected=new Set)}_toggleObjBulk(t){let e=new Set(this._objBulkSelected);e.has(t)?e.delete(t):e.add(t),this._objBulkSelected=e}_objBulkSelectAll(t){let e=t.map(s=>s.entry_id),i=e.length>0&&e.every(s=>this._objBulkSelected.has(s));this._objBulkSelected=i?new Set:new Set(e)}_runObjBulk(t,e,i,s={}){return this._runBulkItems([...this._objBulkSelected],a=>({type:t,entry_id:a,...s}),e,()=>{this._objBulkSelected=new Set,this._objBulkMode=!1},i?a=>{i(a)}:void 0)}async _objBulkDelete(){let t=this._objBulkSelected.size;t===0||!await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:r("delete",this._lang),message:r("bulk_delete_objects_confirm",this._lang).replace("{n}",String(t)),confirmText:r("delete",this._lang),danger:!0})||await this._runObjBulk("maintenance_supporter/object/delete",s=>r("bulk_objects_deleted",this._lang).replace("{n}",String(s)))}async _objBulkArea(){let t=[...this._objBulkSelected];if(t.length===0)return;let e=Object.values(this.hass?.areas||{}).sort((c,d)=>c.name.localeCompare(d.name)),s=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:r("area",this._lang),message:r("bulk_n_selected",this._lang).replace("{n}",String(t.length)),confirmText:r("save",this._lang),inputLabel:r("area",this._lang),inputValue:"",options:[{value:"",label:r("no_area",this._lang)},...e.map(c=>({value:c.area_id,label:c.name}))]});if(!s?.confirmed)return;let a=new Map(t.map(c=>[c,this._getObject(c)?.object.area_id??null]));this._runObjBulk("maintenance_supporter/object/update",c=>r("bulk_objects_area",this._lang).replace("{n}",String(c)),async c=>{for(let d of c)try{await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/object/update",entry_id:d,area_id:a.get(d)??null})}catch{}await this._loadData()},{area_id:s.value||null})}_objBulkArchive(){this._runObjBulk("maintenance_supporter/object/archive",t=>r("bulk_objects_archived",this._lang).replace("{n}",String(t)),async t=>{for(let e of t)try{await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/object/unarchive",entry_id:e,undo:!0})}catch{}await this._loadData()})}_renderObjBulkBar(t,e){let i=this._objBulkSelected.size,s=t.length>0&&t.every(a=>this._objBulkSelected.has(a.entry_id));return l`
-      <div class="bulk-bar obj-bulk-bar">
-        ${Wt({cls:"bulk-selectall",checked:s,onChange:()=>this._objBulkSelectAll(t)},l`${r("bulk_select_all",e)}`)}
-        <span class="bulk-count">${r("bulk_n_selected",e).replace("{n}",String(i))}</span>
-        <span class="bulk-actions">
-          <ha-button appearance="plain" class="obj-bulk-area" .disabled=${i===0||this._actionLoading} @click=${()=>{this._objBulkArea()}}>
-            <ha-icon icon="mdi:floor-plan"></ha-icon> ${r("area",e)}…
-          </ha-button>
-          <ha-button appearance="plain" class="obj-bulk-archive" .disabled=${i===0||this._actionLoading} @click=${()=>this._objBulkArchive()}>
-            <ha-icon icon="mdi:archive-outline"></ha-icon> ${r("archive",e)}
-          </ha-button>
-          <ha-button appearance="filled" variant="danger" class="obj-bulk-delete" .disabled=${i===0||this._actionLoading} @click=${()=>this._objBulkDelete()}>
-            <ha-icon icon="mdi:delete-outline"></ha-icon> ${r("delete",e)}
-          </ha-button>
-        </span>
-      </div>
-    `}_bulkComplete(t){this._runBulk(t,e=>({type:"maintenance_supporter/task/complete",entry_id:e.entry_id,task_id:e.task_id}),e=>r("bulk_completed",this._lang).replace("{n}",String(e)))}_bulkArchive(t){this._runBulk(t,e=>({type:"maintenance_supporter/task/archive",entry_id:e.entry_id,task_id:e.task_id}),e=>r("bulk_archived",this._lang).replace("{n}",String(e)),async e=>{for(let i of e)try{await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/unarchive",entry_id:i.entry_id,task_id:i.task_id,undo:!0})}catch{}await this._loadData()})}async _bulkEdit(t,e){let i=e.filter(d=>this._bulkSelected.has(this._bulkKey(d)));if(i.length===0)return;let s=await this._ui("maintenance-bulk-edit-dialog"),a=this._userService?await this._userService.getUsers():[],c=await s?.open(t,i,a);c&&await this._sendBulkUpdate(i.map(d=>({entry_id:d.entry_id,task_id:d.task_id})),c)}async _sendBulkUpdate(t,e){let i=await U(this,{type:"maintenance_supporter/tasks/update_many",items:t,...e?{changes:e}:{}},{busy:d=>{this._actionLoading=d},onError:d=>this._showToast(d,"error")});if(!i)return;let s=e===null;s||(this._bulkSelected=new Set,this._bulkMode=!1),await this._loadData();let a=In(i.failed,this._lang),c=lr(r("bulk_updated",this._lang).replace("{n}",String(i.updated.length)),a,this._lang);!s&&i.previous.length>0?this._showUndoToast(c,()=>{this._sendBulkUpdate(i.previous,null)}):this._showToast(c,a.length>0?"error":"info")}async _bulkPause(t){let e=t.filter(a=>this._bulkSelected.has(this._bulkKey(a))&&a.status!=="paused");if(e.length===0)return;let s=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:r("pause_task",this._lang),message:r("pause_task_prompt",this._lang),confirmText:r("pause_task",this._lang),inputLabel:r("pause_until_label",this._lang),inputType:"date"});s?.confirmed&&this._runBulk(e,a=>({type:"maintenance_supporter/task/pause",entry_id:a.entry_id,task_id:a.task_id,...s.value?{until:s.value}:{}}),a=>r("bulk_paused",this._lang).replace("{n}",String(a)),async a=>{for(let c of a)try{await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/resume",entry_id:c.entry_id,task_id:c.task_id,undo:!0})}catch{}await this._loadData()})}_bulkResume(t){this._runBulk(t.filter(e=>e.status==="paused"),e=>({type:"maintenance_supporter/task/resume",entry_id:e.entry_id,task_id:e.task_id}),e=>r("bulk_resumed",this._lang).replace("{n}",String(e)))}async _runAction(t,e){let i=await U(this,t,{busy:s=>{this._actionLoading=s},reload:()=>this._loadData(),successToast:e?.successToast,onSuccess:s=>this._showToast(s,"info"),onError:s=>this._showToast(s)});return i===void 0?null:i??{}}async _deleteObject(t){if(!await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:r("delete",this._lang),message:await Ua(this.hass,t,this._lang),confirmText:r("delete",this._lang),danger:!0}))return;await this._runAction({type:"maintenance_supporter/object/delete",entry_id:t})&&this._showOverview()}_printObjectReport(t){let e=this._getObject(t);if(!e)return;let i=this._lang,s={title:r("report_title",i),generated:r("report_generated",i),manufacturer:r("manufacturer",i),model:r("model",i),serial:r("serial_number_label",i),installed:r("installed",i),warranty:r("warranty",i),area:r("area",i),notes:r("report_notes",i),tasksHeading:r("tasks",i),colTask:r("task_name",i),colType:r("report_col_type",i),colStatus:r("report_col_status",i),colSchedule:r("report_col_schedule",i),colLastDone:r("last_performed",i),colNextDue:r("next_due",i),colCost:r("cost",i),colTimes:r("report_times_done",i),totalCost:r("report_total_cost",i),scheduleLabel:c=>Ut(c,i),none:"\u2014",statusLabel:c=>r(c,i),typeLabel:c=>r(c,i)},a=to(e.object,e.tasks,s,c=>c?q(c,i):"",c=>tt(c,this._currencySymbol,i),new Date().toISOString());ki(a)}async _duplicateObject(t){let e=await this._runAction({type:"maintenance_supporter/object/duplicate",entry_id:t},{successToast:r("object_duplicated",this._lang)});e?.entry_id&&this._showObject(e.entry_id)}async _deleteTask(t,e){let i=this.shadowRoot.querySelector("maintenance-confirm-dialog"),s=await Mn(i,this._getTask(t,e),this._lang);if(!s)return;await this._runAction({type:"maintenance_supporter/task/delete",entry_id:t,task_id:e,...s})&&this._showObject(t)}async _duplicateTask(t,e){this._moreMenuOpen=!1;let i=await this._runAction({type:"maintenance_supporter/task/duplicate",entry_id:t,task_id:e},{successToast:r("task_duplicated",this._lang)});i?.task_id&&this._showTask(t,i.task_id)}async _moveTask(t,e){this._moreMenuOpen=!1;let i=this._objects.filter(d=>d.entry_id!==t&&!d.object.archived_at).sort((d,h)=>(d.object.name||"").localeCompare(h.object.name||""));if(!i.length)return;let a=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:r("move_task_title",this._lang),message:r("move_task_message",this._lang),confirmText:r("move_task_title",this._lang),inputLabel:r("move_task_target",this._lang),inputValue:i[0].entry_id,options:i.map(d=>({value:d.entry_id,label:d.object.name||d.entry_id}))});if(!a?.confirmed||!a.value)return;let c=await this._runAction({type:"maintenance_supporter/task/move",entry_id:t,task_id:e,target_entry_id:a.value},{successToast:r("task_moved",this._lang)});c?.entry_id&&c.task_id&&this._showTask(c.entry_id,c.task_id)}async _toggleArchiveTask(t,e,i,s=!1){await this._runAction({type:i?"maintenance_supporter/task/unarchive":"maintenance_supporter/task/archive",entry_id:t,task_id:e,...s?{undo:!0}:{}})&&!i&&this._showUndoToast(r("task_archived",this._lang),()=>this._toggleArchiveTask(t,e,!0,!0))}async _togglePauseTask(t,e,i,s=!1){if(!i){let c=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:r("pause_task",this._lang),message:r("pause_task_prompt",this._lang),confirmText:r("pause_task",this._lang),inputLabel:r("pause_until_label",this._lang),inputType:"date"});if(!c?.confirmed)return;let d={type:"maintenance_supporter/task/pause",entry_id:t,task_id:e};c.value&&(d.until=c.value),await this._runAction(d)&&this._showUndoToast(r("task_paused",this._lang),()=>this._togglePauseTask(t,e,!0,!0));return}await this._runAction({type:"maintenance_supporter/task/resume",entry_id:t,task_id:e,...s?{undo:!0}:{}},{successToast:r("task_resumed",this._lang)})}async _toggleArchiveObject(t,e,i=!1){await this._runAction({type:e?"maintenance_supporter/object/unarchive":"maintenance_supporter/object/archive",entry_id:t,...i?{undo:!0}:{}})&&!e&&this._showUndoToast(r("object_archived",this._lang),()=>this._toggleArchiveObject(t,!0,!0))}async _togglePauseObject(t,e,i=!1){if(!e){let a=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:r("pause_object",this._lang),message:r("pause_until_prompt",this._lang),confirmText:r("pause_object",this._lang),inputLabel:r("pause_until_label",this._lang),inputType:"date"});if(!a?.confirmed)return;let c={type:"maintenance_supporter/object/pause",entry_id:t};a.value&&(c.until=a.value),await this._runAction(c)&&this._showUndoToast(r("object_paused",this._lang),()=>this._togglePauseObject(t,!0,!0));return}await this._runAction({type:"maintenance_supporter/object/resume",entry_id:t,...i?{undo:!0}:{}},{successToast:r("object_resumed",this._lang)})}_replaceObject(t,e){this._ui("maintenance-object-dialog").then(i=>i?.openReplace(t,e))}_deviceSwapText(t){if(!t||!t.moved&&!t.unmatched.length)return"";let e=[];return t.moved&&e.push(mt("device_swap_moved","device_swap_moved_one",t.moved,this._lang,"count")),t.unmatched.length&&e.push(mt("device_swap_unmatched","device_swap_unmatched_one",t.unmatched.length,this._lang,"count")),e.join(" ")}async _skipTask(t,e,i){let s={type:"maintenance_supporter/task/skip",entry_id:t,task_id:e};i&&(s.reason=i),await this._runAction(s)}async _resetTask(t,e,i){let s={type:"maintenance_supporter/task/reset",entry_id:t,task_id:e};i&&(s.date=i),await this._runAction(s)}async _applySuggestion(t,e,i){await this._runAction({type:"maintenance_supporter/task/apply_suggestion",entry_id:t,task_id:e,interval:i})}_openSeasonalOverrides(t){let e=this.shadowRoot.querySelector("maintenance-seasonal-overrides-dialog");if(!e||!this._selectedEntryId)return;let i=t.adaptive_config?.seasonal_overrides;e.open(this._selectedEntryId,t.id,i)}async _reanalyzeInterval(t,e){let i=await this._runAction({type:"maintenance_supporter/task/analyze_interval",entry_id:t,task_id:e});i&&(i.recommended_interval?this._showToast(`${r("reanalyze_result",this._lang)}: ${Ji(i.recommended_interval,this._lang)} (${r(`confidence_${i.confidence}`,this._lang)}, ${i.data_points} ${r("data_points",this._lang)})`,"info"):this._showToast(r("reanalyze_insufficient_data",this._lang),"info"))}async _promptSkipTask(t,e){let i=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!i)return;let s=await i.prompt({title:r("skip",this._lang),message:r("skip_reason_prompt",this._lang),confirmText:r("skip",this._lang),inputLabel:r("reason_optional",this._lang),inputType:"text"});s.confirmed&&this._skipTask(t,e,s.value||void 0)}async _promptResetTask(t,e){let i=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!i)return;let s=await i.prompt({title:r("reset",this._lang),message:r("reset_date_prompt",this._lang),confirmText:r("reset",this._lang),inputLabel:r("reset_date_optional",this._lang),inputType:"date"});s.confirmed&&this._resetTask(t,e,s.value||void 0)}async _postponeTask(t,e,i){await this._runAction({type:"maintenance_supporter/task/postpone",entry_id:t,task_id:e,until:i},{successToast:r("postponed",this._lang)})}async _promptPostponeTask(t,e){let i=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!i)return;let s=await i.prompt({title:r("postpone",this._lang),message:r("postpone_date_prompt",this._lang),confirmText:r("postpone",this._lang),inputLabel:r("postpone_date_label",this._lang),inputType:"date"});!s.confirmed||!s.value||this._postponeTask(t,e,s.value)}async _snoozeTask(t,e){let i=await this._runAction({type:"maintenance_supporter/task/snooze",entry_id:t,task_id:e});i&&this._showToast(Oa(i,this._lang),"info")}_dismissSuggestion(t,e){t&&e&&this._dismissedSuggestions.add(`${t}_${e}`),this.requestUpdate()}async _handleQuickComplete(t,e,i,s="qr"){let a=await Hn(this.hass,t,e,this._lang,s);if(a.result==="dialog"){this._openCompleteDialog(t,e,i.name,this._features.checklists?i.checklist:void 0,this._features.adaptive&&!!i.adaptive_config?.enabled,{viaTagScan:s==="qr",details:!0});return}if(a.result==="failed"||a.result==="already"){this._showToast(a.message,a.result==="already"?"info":void 0);return}a.undo?this._offerUndo(t,e,r("quick_complete_success",this._lang)):this._showToast(r("quick_complete_success",this._lang),"info");try{await this._loadData()}catch{}}async _printTaskWorksheet(t,e){let i=this._getObject(t),s=i?.tasks.find(d=>d.id===e);if(!i||!s)return;let a=ss(),c=!1;this._actionLoading=!0;try{let d={type:"maintenance_supporter/qr/generate",entry_id:t,task_id:e,url_mode:"server"},[h,p]=await Promise.all([this.hass.connection.sendMessagePromise({...d,action:"view"}).catch(()=>null),this.hass.connection.sendMessagePromise({...d,action:"complete"}).catch(()=>null)]),g=null;try{let $=((await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/documents/list",entry_id:t})).documents||[]).find(b=>b.kind==="file"&&b.mime==="application/pdf"&&(b.task_ids||[]).includes(e)&&b.task_pages?.[e]);if($){let b=$.task_pages[e],j=4,w={path:await An(this.hass,`/api/maintenance_supporter/document/${$.id}/excerpt?start=${b}&count=${j}`,3600)};g={title:xt($)||"Manual",startPage:b,endPage:b+j-1,url:new URL(w.path,window.location.origin).toString(),vendorBase:new URL("/maintenance_supporter_vendor",window.location.origin).toString()}}}catch{}let m=this._lang,f={title:r("worksheet",m),object:r("object",m),type:r("maintenance_type",m),interval:r("interval",m),nextDue:r("next_due",m),lastDone:r("last_performed",m),priority:r("priority",m),checklist:r("checklist",m),notes:r("notes_label",m),scanView:r("worksheet_scan_view",m),scanComplete:r("worksheet_scan_complete",m),manualExcerpt:r("worksheet_manual_excerpt",m),pages:r("worksheet_pages",m),printedOn:r("worksheet_printed",m),never:r("worksheet_never",m),typeLabel:x=>r(x,m),statusLabel:x=>r(x,m),priorityLabel:x=>r(`priority_${x}`,m),parts:r("consumes_parts_label",m)},y=(s.consumes_parts||[]).map(x=>Bn(x,i.entry_id,this._objects,m)),k=eo(s,i.object.name,f,x=>q(x,m),x=>Ut(x,m),h?.svg_data_uri||null,p?.svg_data_uri||null,g,new Date().toISOString(),y,re(i.object,s));ki(k,a),c=!0}finally{c||a?.close(),this._actionLoading=!1}}_openManualDoc(t){if(t.kind!=="file"){vt(t.url)&&window.open(t.url,"_blank","noopener");return}le(this.hass,t.id).catch(()=>{})}_setChecklistItem(t,e,i,s){let a=`${t}/${e}`;this._checklistPending.set(a,{...this._checklistPending.get(a)??{},[i]:s});let c=this._checklistChain.then(async()=>{let d=this._getObject(t)?.tasks.find(f=>f.id===e);if(!d)return;let h=this._checklistPending.get(a)??{},p={},g=as(d)?.checklist??(d.checklist||[]);for(let f of g)p[f]=f in h?h[f]:d.checklist_progress?.[f]??!1;await this._runAction({type:"maintenance_supporter/task/checklist_progress",entry_id:t,task_id:e,checklist_state:p});let m=this._checklistPending.get(a);if(m){for(let[f,y]of Object.entries(p))f in m&&m[f]===y&&delete m[f];Object.keys(m).length===0&&this._checklistPending.delete(a)}});return this._checklistChain=c.catch(()=>{}),c}_openCompleteDialog(t,e,i,s,a,c){let d=this._getTask(t,e);if(!c?.details&&!c?.viaTagScan&&d&&Oe(d)){this._handleQuickComplete(t,e,d,"panel");return}this._ui("maintenance-complete-dialog").then(h=>h&&this._fillAndOpenCompleteDialog(h,t,e,i,s,a,c))}_fillAndOpenCompleteDialog(t,e,i,s,a,c,d){Qn(t,Xn({entryId:e,taskId:i,taskName:s,task:this._getTask(e,i),objects:this._objects,lang:this._lang,checklist:a,features:this._features,adaptiveEnabled:c,currencySymbol:this._currencySymbol,viaTagScan:d?.viaTagScan,partsCostMode:this._partsCostMode}),this._lang)}_openQrForObject(t,e){this._ui("maintenance-qr-dialog").then(i=>i?.openForObject(t,e))}_openQrForTask(t,e,i,s){this._ui("maintenance-qr-dialog").then(a=>a?.openForTask(t,e,i,s))}_offerUndo(t,e,i){this._showUndoToast(i,()=>{this._undoCompletion(t,e)})}async _undoCompletion(t,e){let i=await zn(this.hass,t,e,this._lang);this._showToast(i.message,i.ok?"info":"error"),i.ok&&await this._onDialogEvent()}render(){return l`
+    `}};var jn=class{constructor(n){this.host=n;this.start=0;this.end=0;this.heights=new Ki;this.keys=[];this.renderedStart=0;this.passes=0;this.totalRows=0;this._scrollAttached=!1;this.raf=0;this.groups=[];this.groupDrawn=[];this.groupWin=new Map;this.groupHeights=new Ki;this.groupSig="";this.contentScrollTop=0;this.renderedSig="";this._measuredSig="";this.onScroll=n=>{n?.currentTarget instanceof HTMLElement&&(this.contentScrollTop=n.currentTarget.scrollTop),this.passes=0,this.schedule()};n.addController(this),Et(this,n,"virt",["start","end","groupWin"])}hostConnected(){window.addEventListener("resize",this.onScroll,{passive:!0})}hostDisconnected(){window.removeEventListener("resize",this.onScroll),this.host.shadowRoot?.querySelector(".content")?.removeEventListener("scroll",this.onScroll),this._scrollAttached=!1,this.raf&&cancelAnimationFrame(this.raf),this.raf=0}attach(n){n&&!this._scrollAttached&&(n.addEventListener("scroll",this.onScroll,{passive:!0}),this._scrollAttached=!0)}measureAfterDraw(n){(!n||this.renderedSig!==this._measuredSig)&&(this._measuredSig=this.renderedSig,this.schedule())}schedule(){this.raf||(this.raf=requestAnimationFrame(()=>{this.raf=0,this.updateWindow()}))}updateWindow(){let n=this.host.shadowRoot?.querySelector(".content"),e=this.host.shadowRoot?.querySelector(".task-table.virtual");if(!n||!e)return;if(e.classList.contains("grouped")){this._updateGroupedWindow(n,e);return}this.heights.setWidth(e.clientWidth),e.querySelectorAll(".task-row:not(.virt-sizer)").forEach((c,d)=>{let p=this.keys[this.renderedStart+d];p!==void 0&&this.heights.record(p,c.offsetHeight)});let s=(e.querySelector(".virt-sizer")??e).getBoundingClientRect().top-n.getBoundingClientRect().top+n.scrollTop,o=gs({scrollTop:n.scrollTop,viewportHeight:n.clientHeight,listTop:s,offsets:this.heights.offsets(this.keys),total:this.totalRows});o.start===this.start&&o.end===this.end||this.passes>=8||(this.passes++,this.start=o.start,this.end=o.end)}_updateGroupedWindow(n,e){let t=this.groups,r=e.querySelectorAll(":scope > .group-section"),s=t.map((h,m)=>r[m]?.querySelector(":scope > .group-rows")??null),o=this.groupHeights;o.setWidth(e.clientWidth),s.forEach((h,m)=>{let g=this.groupDrawn[m]?.[0]??0;h?.querySelectorAll(":scope > .task-row").forEach((f,y)=>{let w=t[m].keys[g+y];w!==void 0&&o.record(w,f.offsetHeight)})});let c=n.getBoundingClientRect().top-n.scrollTop,d=new Map;s.forEach((h,m)=>{let g=t[m];!h||g.keys.length===0||d.set(g.key,uc({scrollTop:n.scrollTop,viewportHeight:n.clientHeight,listTop:h.getBoundingClientRect().top-c,offsets:o.offsets(g.keys),total:g.keys.length}))});let p=this.groupWin;d.size===p.size&&[...d].every(([h,m])=>p.get(h)?.[0]===m[0]&&p.get(h)?.[1]===m[1])||this.passes>=8||(this.passes++,this.groupWin=d)}};var uu=150,R=class extends B{constructor(){super(...arguments);this.narrow=!1;this.tight=!1;this.split=!1;this.wide=!1;this._tightObserver=null;this.panel={};this.embedded=!1;this.presets={};this._objects=[];this._stats=null;this._view="overview";this._allParts=null;this._partsQuery="";this._partsCodeTarget="";this._partsForm=null;this._partsFindPending=!1;this._selectedEntryId=null;this._selectedTaskId=null;this._selectedAreaId=null;this._filterStatus="";this._filterUser=null;this._filterLabel=null;this._filterPlace="";this._filterPriority="";this._savedViews=[];this._activeViewId="";this._unsub=null;this._chartRangeDays=(()=>{try{let e=parseInt(ie(z.chartRange)||"",10);return[7,30,90,365].includes(e)?e:30}catch{return 30}})();this._hideOutliers=(()=>{try{return ie(z.chartHideOutliers)==="1"}catch{return!1}})();this._historyFilter=null;this._budget=null;this._groups={};this._detailStatsData=new Map;this._miniStatsData=new Map;this._features={adaptive:!1,seasonal:!1,environmental:!1,budget:!1,groups:!1,checklists:!1,schedule_time:!1,completion_actions:!1,places:!1};this._adminPanelUserIds=[];this._operatorWriteEnabled=!1;this._defaultWarningDays=7;this._mirrorTodoDefault=[];this._todoPersonLists={};this._rowActionStyle=Aa();this._lookKnown=!1;this._refsInLists=!1;this._partsCostMode="purchase";this._actionLoading=!1;this._moreMenuOpen=!1;this._objMenuOpen=!1;this._subObjMenu=null;this._listSearch="";this._listSearchDraft="";this._listSearchTimer=0;this._filterPaneOpen=ie(z.filterPane)==="1";this._paneSections=new Set(["status"]);this._newMenuOpen=!1;this._gsSetupsCount=0;this._gsAdoptCount=0;this._gsLoaded=!1;this._resetOffersLoaded=!1;this._resetOffersCount=0;this._batteryFleetSetupAvailable=!1;this._staleBundle=!1;this._mixedVersions=!1;this._restartPendingVersion=null;this._staleChecked=!1;this._onReconnect=()=>{this._checkServerVersion(),this._reloadIfIncomplete()};this._loadIncomplete=!1;this._dismissedSuggestions=new Set;this._overviewTab=(()=>{try{let e=ie(z.overviewTab);return e==="today"||e==="calendar"?e:"dashboard"}catch{return"dashboard"}})();this._activeTab="overview";this._costDurationToggle="both";this._historySearch="";this._sortMode="due_date";this._objectSortMode="alphabetical";this._objTableSort=null;this._groupByMode="none";this._objectViewMode="cards";this._objectsTableColumns=aa;this._showArchived=!1;this._listScroll=new Map;this._restoreListScroll=!1;this._viewEntry=0;this._collapsedGroups=new Set;this._collapsedSections=(()=>{try{return new Set(JSON.parse(ie(z.collapsedSections)||"[]"))}catch{return new Set}})();this._objectSectionsCollapsed=(()=>{try{let e=JSON.parse(ie(z.objectSections)||"[]");return new Set((Array.isArray(e)?e:[]).filter(t=>bn.includes(t)))}catch{return new Set}})();this._objectSectionOverride=null;this._objTreeOpen=(()=>{try{let e=JSON.parse(ie(z.objectTreeOpen)||"[]");return new Set((Array.isArray(e)?e:[]).filter(t=>typeof t=="string"))}catch{return new Set}})();this._statsService=null;this._userService=null;this._usersVersion=0;this._rowsMemo=new Map;this._rowsMemoInputs=[];this._rowsGeneration=0;this._statesGate=new Wt(this);this._dataLoaded=!1;this._lastConnection=null;this._palette=new _n(this);this._gallery=new Tn(this);this._bulk=new mn(this);this._virt=new jn(this);this._sticky=new Sn(this);this._links=new yn(this);this._popstateHandler=e=>this._onPopState(e);this._locationChangedHandler=()=>this._links.onLocationChanged();this._lazyUi=null;this._warmedUp=!1;this._objectWarmedUp=!1;this._warmPending=!1;this._loadSeq=0;this._loadApplied=0;this._detailStatsSeq=new Map;this._kpiRefreshInFlight=!1;this._kpiRefreshPending=!1;this._areaUi=null;this._onObjectReplaced=async e=>{this._showToast([a("object_replaced",this._lang),this._deviceSwapText(e.detail.device_swap)].filter(Boolean).join(" \xB7 "));try{await this._loadData()}catch{}e.detail.entry_id&&this._showObject(e.detail.entry_id)};this._onObjectSaved=async e=>{let t=this._deviceSwapText(e.detail?.device_swap);t&&this._showToast(t),await this._onDialogEvent()};this._checklistPending=new Map;this._checklistChain=Promise.resolve();this._onDialogEvent=async()=>{try{await this._loadData()}catch{}};this._onTaskCompleted=async e=>{await this._onDialogEvent();let t=e.detail;t?.undo&&this._offerUndo(t.entryId,t.taskId,a("task_completed_named",this._lang).replace("{task}",t.taskName))};this._onCalendarOpenTask=e=>{let t=e.detail;t?.entry_id&&t.task_id&&(e.preventDefault(),e.stopPropagation(),this._showTask(t.entry_id,t.task_id))};this._onCalendarLlCustom=e=>{let t=e.detail;t?.type==="maintenance-supporter:open-task"&&t.entry_id&&t.task_id&&(e.stopPropagation(),this._showTask(t.entry_id,t.task_id))};this._popupClosers=new Map;this._fullHistory=null;this._onHistoryEntrySaved=async()=>{await this._loadData()}}get _currencySymbol(){return Kt(this._budget)}_reloadIfIncomplete(){!this._loadIncomplete||!this.hass||(this._loadData(),this._userService?.getUsers(!0).then(()=>{this._usersVersion++,this.requestUpdate()}))}get _lang(){return K(this.hass)}get _isOperator(){return!kt(this.hass?.user,{operatorWriteEnabled:this._operatorWriteEnabled,operatorIds:this._adminPanelUserIds})}_ensureLazyUi(){return this._lazyUi||(this._lazyUi=Promise.all([import("/maintenance_supporter_panelfiles/panel-chunks/object-dialog-PU6HAZCR.js"),import("/maintenance_supporter_panelfiles/panel-chunks/task-dialog-AS5POZHA.js"),import("/maintenance_supporter_panelfiles/panel-chunks/complete-dialog-NG6E6JSP.js"),import("/maintenance_supporter_panelfiles/panel-chunks/qr-dialog-7EVICD6H.js"),import("/maintenance_supporter_panelfiles/panel-chunks/adopt-problem-sensors-dialog-IM7WMD2K.js"),import("/maintenance_supporter_panelfiles/panel-chunks/suggested-setups-dialog-NQM47NCL.js"),import("/maintenance_supporter_panelfiles/panel-chunks/settings-view-2EGBJFHA.js"),import("/maintenance_supporter_panelfiles/panel-chunks/bulk-edit-dialog-EDEAMIJS.js")]).then(()=>this.updateComplete)),this._lazyUi}_scheduleWarmUp(){if(this._warmedUp&&this._objectWarmedUp||this._warmPending)return;this._warmPending=!0;let e=()=>{if(this._warmPending=!1,this._warmedUp){this._warmUpObjectPage();return}this._warmUpTaskPage(),this._warmedUp&&this._scheduleWarmUp()},t=window.requestIdleCallback;t?t(e,{timeout:5e3}):window.setTimeout(e,1500)}_warmUpTaskPage(){let e=this.shadowRoot;if(this._warmedUp||!e||!this.isConnected)return;let t=this._objects.find(c=>c.tasks.length>0);if(!t||(this._warmedUp=!0,e.querySelector("maintenance-task-detail-view")))return;let r=t.tasks[0],s=document.createElement("maintenance-task-detail-view");s.task=r,s.ctx={...ms(this,t.entry_id,r.id),entryId:""};let o=document.createElement("div");o.hidden=!0,o.attachShadow({mode:"open"}).append(s),e.prepend(o),s.updateComplete.then(()=>requestAnimationFrame(()=>o.remove()))}_warmUpObjectPage(){let e=this.shadowRoot;if(this._objectWarmedUp||!e||!this.isConnected)return;let t=c=>+(c.tasks.length>0)+ +((c.parts||[]).length>0)+Number(c.tasks.some(d=>(d.history||[]).length>0)),r=this._objects.reduce((c,d)=>!c||t(d)>t(c)?d:c,void 0);if(!r)return;this._objectWarmedUp=!0;let s=document.createElement("div");s.hidden=!0;let o=s.attachShadow({mode:"open"});e.prepend(s),wi(ws(this,r,!0),o,{host:this}),requestAnimationFrame(()=>{wi(u,o),s.remove()})}async _ui(e){return await this._ensureLazyUi(),this.shadowRoot?.querySelector(e)??null}connectedCallback(){super.connectedCallback();let e=window.requestIdleCallback,t=()=>{this._ensureLazyUi().then(()=>this._scheduleWarmUp())};e?e(t,{timeout:3e3}):window.setTimeout(t,1500),window.addEventListener("popstate",this._popstateHandler),window.addEventListener("location-changed",this._locationChangedHandler),typeof ResizeObserver<"u"&&(this._tightObserver=new ResizeObserver(r=>{let s=r[0]?.contentRect.width??0;s>0&&(this.tight=s<1e3),s>0&&(this.split=s>=1500),s>0&&(this.wide=s>=2200)}),this._tightObserver.observe(this));try{let r=ie(z.taskSort);r&&Bt.includes(r)&&(this._sortMode=r);let s=ie(z.objectSort);s&&["alphabetical","due_soonest","task_count"].includes(s)&&(this._objectSortMode=s);let[o,c]=(ie(z.objectTableSort)??"").split(":");sa.includes(o)&&o!=="actions"&&(c==="asc"||c==="desc")&&(this._objTableSort={key:o,dir:c});let d=ie(z.groupBy);d&&Ui.includes(d)&&(this._groupByMode=d);let p=ie(z.objectView);(p==="cards"||p==="table")&&(this._objectViewMode=p)}catch{}if(this._objects.length===0){let r=Eo();if(r){this._objects=r.objects,r.stats&&(this._stats=r.stats);let s=r.extras;s&&(s.features&&typeof s.features=="object"&&(this._features={...this._features,...s.features}),s.budget&&typeof s.budget=="object"&&(this._budget=s.budget,Pt(this._budget)),typeof s.refsInLists=="boolean"&&(this._refsInLists=s.refsInLists),this._lookKnown=!0)}}}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("popstate",this._popstateHandler),window.removeEventListener("location-changed",this._locationChangedHandler);for(let e of[...this._popupClosers.keys()])this._dropPopupCloser(e);this._tightObserver?.disconnect(),this._tightObserver=null,this._unsub&&(this._unsub(),this._unsub=null),this._dataLoaded=!1,this._watchConnection(null),clearTimeout(this._listSearchTimer),this._statsService?.clearCache(),this._statsService=null}shouldUpdate(e){return!this._statesGate.hold(e)}willUpdate(e){if(super.willUpdate(e),this._statesGate.release(e),e.has("_groupByMode")&&this._collapsedGroups.size>0&&(this._collapsedGroups=new Set),e.has("_groupByMode")&&(this._virt.groupWin=new Map),e.has("_view")){this._viewEntry++;let t=e.get("_view");(t==="overview"||t==="all_objects")&&this._listScroll.set(t,this._virt.contentScrollTop)}}updated(e){if(super.updated(e),yt(this,e),e.has("hass")&&this.hass){if(this._dataLoaded){if(this.hass.connection!==this._lastConnection){if(this._watchConnection(this.hass.connection),this._unsub){try{this._unsub()}catch{}this._unsub=null}this._subscribe(),this._loadData()}}else{this._dataLoaded=!0,this._watchConnection(this.hass.connection);let r=history.state;!this.embedded&&r?.msp_view&&r.msp_view!=="overview"?this._links.reloadState=r:history.replaceState({msp_view:"overview",msp_entry:null,msp_task:null},""),this._loadData(),this._subscribe()}this._statsService?this._statsService.updateHass(this.hass):(this._statsService=new Dr(this.hass),this._fetchMiniStatsForOverview()),this._userService?this._userService.updateHass(this.hass):(this._userService=new fa(this.hass),this._userService.getUsers().then(()=>{this._usersVersion++,this.requestUpdate()}))}let t=this.shadowRoot?.querySelector(".content");if(this._virt.attach(t),e.has("_view")&&this._restoreListScroll){this._restoreListScroll=!1;let r=this._listScroll.get(this._view)??0;requestAnimationFrame(()=>{let s=this.shadowRoot?.querySelector(".content");s&&(s.scrollTop=r)})}this._virt.measureAfterDraw(e.size===1&&e.has("hass")),this._sticky.sync(t),e.has("_objects")&&this._lazyUi&&!(this._warmedUp&&this._objectWarmedUp)&&this._scheduleWarmUp()}_watchConnection(e){this._lastConnection?.removeEventListener?.("ready",this._onReconnect),this._lastConnection=e,e?.addEventListener?.("ready",this._onReconnect)}_checkServerVersion(){this.hass.connection.sendMessagePromise({type:"maintenance_supporter/version"}).then(e=>{this._restartPendingVersion=Ps(e),this._staleBundle=!this._restartPendingVersion&&Rs(e?.version),this._mixedVersions=!this._restartPendingVersion&&!this._staleBundle&&Ms()}).catch(()=>{})}async _loadData(){let e=++this._loadSeq,[t,r,s,o,c,d]=await Promise.all([this.hass.connection.sendMessagePromise({type:"maintenance_supporter/objects",compact:!0}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/budget_status"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/groups"}).catch(()=>null),Ha(this.hass).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/views/list"}).catch(()=>null)]);if(e<this._loadApplied)return;this._loadApplied=e,this._loadIncomplete=!t||!o||!c||!d,d&&(this._savedViews=d.views||[]);let p=c?Ma(c):null;if(p&&(this._lookKnown=!0),t&&(this._objects=tt(t.objects),qn(this._objects,r??this._stats??null,this._lookKnown?{features:p?.features??this._features,budget:s??this._budget,refsInLists:p?.refsInLists??this._refsInLists}:void 0),this._maybeLoadGettingStarted()),this._detailOpen()&&this._fetchFullHistory(this._selectedEntryId,this._selectedTaskId),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/battery_fleet/status"}).then(m=>{this._batteryFleetSetupAvailable=!!m.available&&!m.configured}).catch(()=>{this._batteryFleetSetupAvailable=!1}),this._staleChecked||(this._staleChecked=!this._loadIncomplete,this._checkServerVersion()),r&&(this._stats=r),s&&(this._budget=s,Pt(this._budget)),o&&(this._groups=o.groups||{}),p){let m=p;this._features=m.features,this._adminPanelUserIds=[...m.access.operatorIds],this._operatorWriteEnabled=m.access.operatorWriteEnabled,this._defaultWarningDays=m.defaultWarningDays,this._mirrorTodoDefault=m.mirrorTodoDefault,this._todoPersonLists=m.todoPersonLists,this._rowActionStyle=m.rowActionStyle,Ia(m.rowActionStyle),this._refsInLists=m.refsInLists,this._objectsTableColumns=oa(m.objectsTableColumns),this._partsCostMode=m.partsCostMode}if(this._fetchMiniStatsForOverview(),!t&&!this._links.initialLoadDone)return;this._links.initialLoadDone=!0;let h=!!window.location.search;this._links.handle(),this._links.restoreAfterReload(h)}async _fetchDetailStats(e,t){if(!this._statsService)return;let r=(this._detailStatsSeq.get(e)??0)+1;this._detailStatsSeq.set(e,r);let s=await this._statsService.getDetailStats(e,t,this._chartRangeDays);if(this._detailStatsSeq.get(e)!==r)return;let o=new Map(this._detailStatsData);o.set(e,s),this._detailStatsData=o}_fetchRuleStats(e){let t=e?.trigger_config;if(!t)return;let r=rs(t)?void 0:Ze(t);r&&this._fetchDetailStats(r,Je(t));for(let s of ei(t))s.entityId!==r&&ts(s.cond)&&this._fetchDetailStats(s.entityId,Je(s.cond))}_setChartRange(e){if(e===this._chartRangeDays)return;this._chartRangeDays=e;try{X(z.chartRange,String(e))}catch{}let t=this._selectedEntryId&&this._selectedTaskId?this._getTask(this._selectedEntryId,this._selectedTaskId):null,r=rs(t?.trigger_config)?void 0:Ze(t?.trigger_config);if(r){let s=new Map(this._detailStatsData);s.delete(r),this._detailStatsData=s,this._fetchDetailStats(r,Je(t.trigger_config))}}_setHideOutliers(e){if(e!==this._hideOutliers){this._hideOutliers=e;try{X(z.chartHideOutliers,e?"1":"0")}catch{}}}async _fetchMiniStatsForOverview(){if(!this._statsService)return;let e=[];for(let r of this._objects)for(let s of r.tasks){let o=s.battery_fleet_task?void 0:Ze(s.trigger_config);o&&e.push({entityId:o,isCounter:Je(s.trigger_config)})}if(e.length===0)return;let t=await this._statsService.getBatchMiniStats(e);this._miniStatsData=new Map([...this._miniStatsData,...t])}_subscribe(){let e=Pr(this.hass.connection,t=>{let r=t;r.objects&&this._reloadIfIncomplete();let s=To(this._objects,r);s!==null&&(this._objects=s,t.objects&&qn(s,this._stats??null,this._lookKnown?{features:this._features,budget:this._budget,refsInLists:this._refsInLists}:void 0),this._refreshKpis(),this._detailOpen()&&(r.objects||(r.delta||[]).some(o=>o.entry_id===this._selectedEntryId))&&this._fetchFullHistory(this._selectedEntryId,this._selectedTaskId))},{type:"maintenance_supporter/subscribe",deltas:!0,compact:!0});this._unsub=()=>e.close()}async _refreshKpis(){if(this._kpiRefreshInFlight){this._kpiRefreshPending=!0;return}this._kpiRefreshInFlight=!0;try{do{this._kpiRefreshPending=!1;let[e,t]=await Promise.all([this.hass.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/budget_status"}).catch(()=>null)]);if(!this.isConnected)return;e&&(this._stats=e),t&&(this._budget=t,Pt(this._budget))}while(this._kpiRefreshPending)}finally{this._kpiRefreshInFlight=!1}}get _taskRows(){return this._rowsFiltered(!0)}_rowsFiltered(e,t=e){let r=[this._objects,this._groups,this._listSearch,this._showArchived,this._filterStatus,this._filterUser,this._filterLabel,this._filterPlace,this._filterPriority,this._sortMode,this.hass?.areas,this.hass?.user?.id,this._usersVersion];(r.length!==this._rowsMemoInputs.length||r.some((k,b)=>k!==this._rowsMemoInputs[b]))&&(this._rowsMemo=new Map,this._rowsMemoInputs=r,this._rowsGeneration++);let s=`${e}|${t}`,o=this._rowsMemo.get(s);if(o)return o;let c=[],d=t?this._listSearch.trim():"";for(let k of this._objects)for(let b of k.tasks){if(d&&!Cs([b.name,k.object.name,...b.labels||[],k.object.area_id?this.hass?.areas?.[k.object.area_id]?.name:""].join(" "),d)||!this._showArchived&&b.archived||e&&this._filterStatus&&b.status!==this._filterStatus)continue;if(this._filterUser){let x=this._filterUser==="current_user"?this._userService?.getCurrentUserId():this._filterUser;if(!Ci(b,x))continue}if(this._filterLabel&&!(b.labels||[]).includes(this._filterLabel)||this._filterPlace&&(k.object.place||"home")!==this._filterPlace||this._filterPriority&&(b.priority||"normal")!==this._filterPriority)continue;let E=[];for(let x of Object.values(this._groups))x.task_refs?.some(P=>P.entry_id===k.entry_id&&P.task_id===b.id)&&E.push(x.name);c.push({entry_id:k.entry_id,task_id:b.id,object_name:k.object.name,allow_skip:b.allow_skip!==!1,notify_enabled:b.notify_enabled!==!1,task_name:b.name,type:b.type,schedule_type:b.schedule_type,status:b.status,days_until_due:b.days_until_due??null,next_due:b.next_due??null,last_performed:b.last_performed??null,next_event_titles:b.next_event_titles??[],trigger_active:b.trigger_active,trigger_detail:Zt(b,this._lang),trigger_current_value:b.trigger_current_value??null,trigger_current_delta:b.trigger_current_delta??null,trigger_config:b.trigger_config??null,trigger_entity_info:b.trigger_entity_info??null,battery_fleet_task:b.battery_fleet_task===!0,times_performed:b.times_performed,total_cost:b.total_cost,interval_days:b.interval_days??null,interval_unit:b.interval_unit??null,interval_anchor:b.interval_anchor??null,cycle_days:b.cycle_days??null,is_done:b.is_done??!1,archived:b.archived??!1,history:b.history||[],enabled:b.enabled,nfc_tag_id:b.nfc_tag_id??null,priority:b.priority??"normal",labels:b.labels??[],area_id:k.object.area_id??null,responsible_user_id:b.responsible_user_id??null,assignee_pool:b.assignee_pool??null,group_names:E})}let p=(k,b)=>ot(k.status)-ot(b.status),h=(k,b)=>(k.days_until_due??99999)-(b.days_until_due??99999),m=(k,b)=>p(k,b)||h(k,b),g=k=>k.area_id&&this.hass?.areas?.[k.area_id]?.name||"",f=k=>We(k).map(b=>this._userService?.getUserName(b)||"").filter(Boolean),y=k=>f(k).sort((b,E)=>b.localeCompare(E)).join(", "),w=k=>k.group_names[0]||"",j={due_date:m,object:(k,b)=>k.object_name.localeCompare(b.object_name)||m(k,b),type:(k,b)=>k.type.localeCompare(b.type)||m(k,b),task_name:(k,b)=>k.task_name.localeCompare(b.task_name),area:(k,b)=>{let E=g(k),x=g(b);return!E&&x?1:E&&!x?-1:E.localeCompare(x)||m(k,b)},assigned_user:(k,b)=>{let E=y(k),x=y(b);return!E&&x?1:E&&!x?-1:E.localeCompare(x)||m(k,b)},group:(k,b)=>{let E=w(k),x=w(b);return!E&&x?1:E&&!x?-1:E.localeCompare(x)||m(k,b)}};return c.sort(j[this._sortMode]),this._rowsMemo.set(s,c),c}_getObject(e){return this._objects.find(t=>t.entry_id===e)}_getTask(e,t){return this._getObject(e)?.tasks.find(s=>s.id===t)}_listRef(e,t){if(!this._refsInLists)return u;let r=this._getObject(e);return Ct(Fe(r?.object,r?.tasks.find(s=>s.id===t)))}_objRef(e){return this._refsInLists?Ct(Ae(e)):u}_pushPanelState(e,t,r,s){let o={msp_view:e,msp_entry:t||null,msp_task:r||null,msp_area:s||null};this._links.inPlace?history.replaceState(o,""):history.pushState(o,"")}_onPopState(e){let t=e.state;t?.msp_view&&(this._showsPanelState(t)||this._applyPanelState(t))}_showsPanelState(e){return e.msp_view!==this._view?!1:this._view==="overview"&&!e.msp_entry&&!e.msp_task?!0:(e.msp_entry||null)===this._selectedEntryId&&(e.msp_task||null)===this._selectedTaskId&&(e.msp_area||null)===this._selectedAreaId}_applyPanelState(e){(e.msp_view??"overview")!==this._view&&(this._restoreListScroll=!0),this._view=e.msp_view??"overview",this._selectedEntryId=e.msp_entry||null,this._selectedTaskId=e.msp_task||null,this._selectedAreaId=e.msp_area||null,this._moreMenuOpen=!1,this._objectSectionOverride=null,e.msp_view==="all_parts"&&this._loadAllParts(),(e.msp_view==="task"||e.msp_view==="object")&&e.msp_entry&&e.msp_task&&(this._historyFilter=null,this._fetchFullHistory(e.msp_entry,e.msp_task),this._fetchRuleStats(this._getTask(e.msp_entry,e.msp_task)))}_showOverview(e=!1){this._pushPanelState("overview"),e&&this._view!=="overview"&&(this._restoreListScroll=!0),this._view="overview",this._selectedEntryId=null,this._selectedTaskId=null,this._moreMenuOpen=!1,e||this._scrollContentToTop()}_showAllObjects(){this._pushPanelState("all_objects"),this._view="all_objects",this._bulk.objMode=!1,this._bulk.objSelected=new Set,this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_showAllParts(){this._pushPanelState("all_parts"),this._view="all_parts",this._selectedEntryId=null,this._selectedTaskId=null,this._partsForm=null,this._scrollContentToTop(),this._loadAllParts(),!this.narrow&&window.matchMedia?.("(pointer: fine)").matches&&this.updateComplete.then(()=>this.shadowRoot?.querySelector(".parts-find-input")?.focus({preventScroll:!0}))}async _loadAllParts(){try{let e=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/parts/overview"});this._allParts=e.parts||[]}catch{this._allParts=[]}this._partsFindPending&&(this._partsFindPending=!1,await this.updateComplete,Ss(this))}_showAllAreas(){this._pushPanelState("all_areas"),this._view="all_areas",this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_showArea(e){this._pushPanelState("area",null,null,e),this._view="area",this._selectedAreaId=e,this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_ensureAreaUi(){this._areaUi??=Promise.all([import("/maintenance_supporter_panelfiles/panel-chunks/areas-view-IUPH2SR3.js"),import("/maintenance_supporter_panelfiles/panel-chunks/area-view-2CU7OHG7.js")]).catch(()=>{this._areaUi=null})}_filterByStatus(e){this._filterStatus=e,this._activeViewId="",this._overviewTab!=="dashboard"&&(this._overviewTab="dashboard"),this._scrollContentToTop()}get _allLabels(){let e=new Set;for(let t of this._objects)for(let r of t.tasks)for(let s of r.labels||[])e.add(s);return[...e].sort((t,r)=>t.localeCompare(r))}get _allPlaces(){let e=new Map;for(let t of this._objects){let r=t.object;r.place&&!e.has(r.place)&&e.set(r.place,r.place_name||r.place)}return[...e].map(([t,r])=>({id:t,name:r})).sort((t,r)=>t.name.localeCompare(r.name))}get _currentFilters(){return{status:this._filterStatus,user_id:this._filterUser,label:this._filterLabel,priority:this._filterPriority,place:this._filterPlace,archived:this._showArchived,sort_mode:this._sortMode,group_by:this._groupByMode}}_applyView(e){if(this._activeViewId=e,!e)return;let t=this._savedViews.find(s=>s.id===e);if(!t)return;let r=t.filters;this._filterStatus=r.status||"",this._filterUser=r.user_id||null,this._filterLabel=r.label||null,this._filterPriority=r.priority||"",this._filterPlace=r.place||"",this._showArchived=!!r.archived,Bt.includes(r.sort_mode)&&(this._sortMode=r.sort_mode),Ui.includes(r.group_by)&&(this._groupByMode=r.group_by);try{X(z.taskSort,this._sortMode),X(z.groupBy,this._groupByMode)}catch{}this._overviewTab!=="dashboard"&&(this._overviewTab="dashboard")}_openSavedViewsDialog(){this.shadowRoot.querySelector("maintenance-saved-views-dialog")?.open(this._currentFilters,this._savedViews)}_onSavedViewsChanged(e){this._savedViews=e.detail.views||[],this._activeViewId&&!this._savedViews.some(t=>t.id===this._activeViewId)&&(this._activeViewId="")}_scrollContentToTop(){requestAnimationFrame(()=>{let e=this.shadowRoot?.querySelector(".content");e&&(e.scrollTop=0)})}_addSubObject(e){this._ui("maintenance-object-dialog").then(t=>t?.openCreate(e))}_moveHereChoices(e){let t=this._objects,r=new Set($r(t,e).map(s=>s.entry_id));return t.filter(s=>s.entry_id!==e&&!r.has(s.entry_id)&&s.object.parent_entry_id!==e&&kr(s)).map(s=>({value:s.entry_id,label:Ua(t,s)})).sort((s,o)=>s.label.localeCompare(o.label))}async _moveObjectHere(e){let t=this._moveHereChoices(e);if(!t.length)return;let r=this._lang,s=this._objects.find(d=>d.entry_id===e)?.object.name??"",c=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("sub_object_move_here",r),message:a("sub_object_move_message",r).replace("{name}",s),confirmText:a("sub_object_move_confirm",r),inputLabel:a("object",r),inputValue:t[0].value,options:t});!c?.confirmed||!c.value||await this._runAction({type:"maintenance_supporter/object/update",entry_id:c.value,parent_entry_id:e},{successToast:a("sub_object_moved",r).replace("{name}",s)})}_toggleSubObjMenu(e){this._subObjMenu&&this._subObjMenu!==e&&(this._subObjMenu=null),this._togglePopup("sub-object",()=>this._subObjMenu!==null,t=>{this._subObjMenu=t?e:null})}_closeSubObjMenu(){this._subObjMenu=null}_showObject(e,t=null){this._pushPanelState("object",e),this._view="object",this._selectedEntryId=e,this._selectedTaskId=null,this._objectSectionOverride=t,t?this._scrollToObjectSection(t):this._scrollContentToTop()}_scrollToObjectSection(e){this.updateComplete.then(()=>requestAnimationFrame(()=>{let t=this.shadowRoot?.querySelector(`.obj-section[data-section="${e}"]`);t?t.scrollIntoView({block:"start",behavior:"smooth"}):this._scrollContentToTop()}))}_toggleObjectSection(e){let t=new Set(this._objectSectionsCollapsed);this._objectSectionOverride===e||!t.has(e)?t.add(e):t.delete(e),this._objectSectionOverride===e&&(this._objectSectionOverride=null),this._objectSectionsCollapsed=t,X(z.objectSections,JSON.stringify([...t]))}_splitActive(){return this.split&&!this.narrow&&!this.tight&&this._view==="overview"&&this._overviewTab==="dashboard"&&!this._bulk.mode}_detailOpen(){return(this._view==="task"||this._splitActive()||this._objectSplitActive())&&!!this._selectedEntryId&&!!this._selectedTaskId}_objectSplitActive(){return this.split&&!this.narrow&&!this.tight&&this._view==="object"&&!this._bulk.objMode}_showFullTaskPage(e,t){this._view!=="task"&&(this._pushPanelState("task",e,t),this._view="task",this._selectedEntryId=e,this._selectedTaskId=t,this._scrollContentToTop())}_showTask(e,t){let r=this._objectSplitActive()&&e===this._selectedEntryId;if(r&&history.replaceState({...history.state,msp_task:t},""),this._splitActive()||r){this._selectedEntryId=e,this._selectedTaskId=t,this._activeTab="overview",this._historyFilter=null,this._historySearch="",this._sticky.reset(),this._fetchFullHistory(e,t),this._fetchRuleStats(this._getTask(e,t));return}this._pushPanelState("task",e,t),this._view="task",this._selectedEntryId=e,this._selectedTaskId=t,this._activeTab="overview",this._historyFilter=null,this._historySearch="",this._scrollContentToTop(),this._fetchFullHistory(e,t),this._fetchRuleStats(this._getTask(e,t))}_showToast(e){Ei(this,e)}_showActionToast(e,t,r){this._showUndoToast(e,r,t)}_showUndoToast(e,t,r=""){Ei(this,e,{text:r||a("undo",this._lang),action:t})}_openAdoptProblemSensors(){this._ui("maintenance-adopt-problem-sensors-dialog").then(e=>e?.open())}async _onProblemSensorsAdopted(e){let t=e.detail?.tasks_created??0,r=e.detail?.created??[];await this._loadData();let s=G("adopt_problem_done","adopt_problem_done_one",t,this._lang,"tasks");r.length>0?this._showActionToast(s,a("adopt_problem_configure",this._lang),()=>{let o=r.flatMap(c=>{let d=this._objects.find(p=>p.entry_id===c.entry_id)?.tasks.find(p=>p.id===c.task_id);return d?[{entryId:c.entry_id,task:d}]:[]});o.length>0&&this._ui("maintenance-task-dialog").then(c=>c?.openEditSeries(o))}):this._showToast(s)}async _setupBatteryFleet(){let e=await U(this,{type:"maintenance_supporter/battery_fleet/setup",language:K(this.hass)},{reload:async()=>{this._batteryFleetSetupAvailable=!1,await this._loadData()},onError:s=>this._showToast(s)});if(e===void 0)return;let t=this._objects.find(s=>s.entry_id===e?.entry_id),r=t?.tasks.find(s=>s.id===e?.task_id)||t?.tasks[0];t&&r&&this._showTask(t.entry_id,r.id),this._showToast(a("battery_fleet_setup_done",this._lang))}_openSuggestedSetups(){this._ui("maintenance-suggested-setups-dialog").then(e=>e?.open())}_onResetsWired(e){let t=e.detail?.wired??0;this._showToast(G("reset_offers_done","reset_offers_done_one",t,this._lang,"count")),this._resetOffersLoaded=!1,this._resetOffersCount=0,this._maybeLoadResetOffers(),this._loadData()}_onSetupsAdopted(e){let t=e.detail?.tasks_created??0;this._showToast(G("setups_done","setups_done_one",t,this._lang,"tasks")),this._loadData()}async _runAction(e,t){let r=await U(this,e,{busy:s=>{this._actionLoading=s},reload:()=>this._loadData(),successToast:t?.successToast,onSuccess:s=>this._showToast(s),onError:s=>this._showToast(s)});return r===void 0?null:r??{}}async _deleteObject(e){if(!await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:a("delete",this._lang),message:await wo(this.hass,e,this._getObject(e)?.object.name??"",this._lang),confirmText:a("delete",this._lang),danger:!0}))return;await this._runAction({type:"maintenance_supporter/object/delete",entry_id:e})&&this._showOverview()}async _duplicateObject(e){let t=await this._runAction({type:"maintenance_supporter/object/duplicate",entry_id:e},{successToast:a("object_duplicated",this._lang)});t?.entry_id&&this._showObject(t.entry_id)}async _deleteTask(e,t){let r=this.shadowRoot.querySelector("maintenance-confirm-dialog"),s=await Js(r,this._getTask(e,t),this._lang);if(!s)return;await this._runAction({type:"maintenance_supporter/task/delete",entry_id:e,task_id:t,...s})&&this._showObject(e)}async _duplicateTask(e,t){this._moreMenuOpen=!1;let r=await this._runAction({type:"maintenance_supporter/task/duplicate",entry_id:e,task_id:t},{successToast:a("task_duplicated",this._lang)});r?.task_id&&this._showTask(e,r.task_id)}async _moveTask(e,t){this._moreMenuOpen=!1;let r=this._objects.filter(d=>d.entry_id!==e&&!d.object.archived_at).sort((d,p)=>(d.object.name||"").localeCompare(p.object.name||""));if(!r.length)return;let o=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("move_task_title",this._lang),message:a("move_task_message",this._lang),confirmText:a("move_task_title",this._lang),inputLabel:a("move_task_target",this._lang),inputValue:r[0].entry_id,options:r.map(d=>({value:d.entry_id,label:d.object.name||d.entry_id}))});if(!o?.confirmed||!o.value)return;let c=await this._runAction({type:"maintenance_supporter/task/move",entry_id:e,task_id:t,target_entry_id:o.value},{successToast:a("task_moved",this._lang)});c?.entry_id&&c.task_id&&this._showTask(c.entry_id,c.task_id)}async _toggleArchiveTask(e,t,r,s=!1){await this._runAction({type:r?"maintenance_supporter/task/unarchive":"maintenance_supporter/task/archive",entry_id:e,task_id:t,...s?{undo:!0}:{}})&&!r&&this._showUndoToast(a("task_archived",this._lang),()=>this._toggleArchiveTask(e,t,!0,!0))}async _togglePauseTask(e,t,r,s=!1){if(!r){let c=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("pause_task",this._lang),message:a("pause_task_prompt",this._lang),confirmText:a("pause_task",this._lang),inputLabel:a("pause_until_label",this._lang),inputType:"date"});if(!c?.confirmed)return;let d={type:"maintenance_supporter/task/pause",entry_id:e,task_id:t};c.value&&(d.until=c.value),await this._runAction(d)&&this._showUndoToast(a("task_paused",this._lang),()=>this._togglePauseTask(e,t,!0,!0));return}await this._runAction({type:"maintenance_supporter/task/resume",entry_id:e,task_id:t,...s?{undo:!0}:{}},{successToast:a("task_resumed",this._lang)})}async _toggleArchiveObject(e,t,r=!1){await this._runAction({type:t?"maintenance_supporter/object/unarchive":"maintenance_supporter/object/archive",entry_id:e,...r?{undo:!0}:{}})&&!t&&this._showUndoToast(a("object_archived",this._lang),()=>this._toggleArchiveObject(e,!0,!0))}async _togglePauseObject(e,t,r=!1){if(!t){let o=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("pause_object",this._lang),message:a("pause_until_prompt",this._lang),confirmText:a("pause_object",this._lang),inputLabel:a("pause_until_label",this._lang),inputType:"date"});if(!o?.confirmed)return;let c={type:"maintenance_supporter/object/pause",entry_id:e};o.value&&(c.until=o.value),await this._runAction(c)&&this._showUndoToast(a("object_paused",this._lang),()=>this._togglePauseObject(e,!0,!0));return}await this._runAction({type:"maintenance_supporter/object/resume",entry_id:e,...r?{undo:!0}:{}},{successToast:a("object_resumed",this._lang)})}_replaceObject(e,t){this._ui("maintenance-object-dialog").then(r=>r?.openReplace(e,t))}_deviceSwapText(e){if(!e||!e.moved&&!e.unmatched.length)return"";let t=[];return e.moved&&t.push(G("device_swap_moved","device_swap_moved_one",e.moved,this._lang,"count")),e.unmatched.length&&t.push(G("device_swap_unmatched","device_swap_unmatched_one",e.unmatched.length,this._lang,"count")),t.join(" ")}async _skipTask(e,t,r){let s={type:"maintenance_supporter/task/skip",entry_id:e,task_id:t};r&&(s.reason=r),await this._runAction(s)}async _resetTask(e,t,r){let s={type:"maintenance_supporter/task/reset",entry_id:e,task_id:t};r&&(s.date=r),await this._runAction(s)}async _applySuggestion(e,t,r){await this._runAction({type:"maintenance_supporter/task/apply_suggestion",entry_id:e,task_id:t,interval:r})}_openSeasonalOverrides(e){let t=this.shadowRoot.querySelector("maintenance-seasonal-overrides-dialog");if(!t||!this._selectedEntryId)return;let r=e.adaptive_config?.seasonal_overrides;t.open(this._selectedEntryId,e.id,r)}async _reanalyzeInterval(e,t){let r=await this._runAction({type:"maintenance_supporter/task/analyze_interval",entry_id:e,task_id:t});r&&(r.recommended_interval?this._showToast(`${a("reanalyze_result",this._lang)}: ${nr(r.recommended_interval,this._lang)} (${a(`confidence_${r.confidence}`,this._lang)}, ${r.data_points} ${a("data_points",this._lang)})`):this._showToast(a("reanalyze_insufficient_data",this._lang)))}async _promptSkipTask(e,t){let r=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!r)return;let s=await r.prompt({title:a("skip",this._lang),message:a("skip_reason_prompt",this._lang),confirmText:a("skip",this._lang),inputLabel:a("reason_optional",this._lang),inputType:"text"});s.confirmed&&this._skipTask(e,t,s.value||void 0)}async _promptResetTask(e,t){let r=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!r)return;let s=await r.prompt({title:a("reset",this._lang),message:a("reset_date_prompt",this._lang),confirmText:a("reset",this._lang),inputLabel:a("reset_date_optional",this._lang),inputType:"date"});s.confirmed&&this._resetTask(e,t,s.value||void 0)}async _postponeTask(e,t,r){let s=null;return await U(this,{type:"maintenance_supporter/task/postpone",entry_id:e,task_id:t,until:r},{busy:o=>{this._actionLoading=o},reload:()=>this._loadData(),successToast:a("postponed",this._lang),onSuccess:o=>this._showToast(o),onError:o=>{s=o}}),s}async _promptPostponeTask(e,t){let r=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!r)return;let s=a("postpone_date_label",this._lang);await r.prompt({title:a("postpone",this._lang),message:a("postpone_date_prompt",this._lang),confirmText:a("postpone",this._lang),inputLabel:s,inputType:"date",submit:o=>o?this._postponeTask(e,t,o):Promise.resolve(a("err_required",this._lang).replace("{field}",s))})}async _snoozeTask(e,t){let r=await this._runAction({type:"maintenance_supporter/task/snooze",entry_id:e,task_id:t});r&&this._showToast(to(r,this._lang))}_dismissSuggestion(e,t){e&&t&&this._dismissedSuggestions.add(`${e}_${t}`),this.requestUpdate()}async _handleQuickComplete(e,t,r,s="qr"){let o=await ra(this.hass,e,t,this._lang,s);if(o.result==="dialog"){this._openCompleteDialog(e,t,r.name,this._features.checklists?r.checklist:void 0,this._features.adaptive&&!!r.adaptive_config?.enabled,{viaTagScan:s==="qr",details:!0});return}if(o.result==="failed"||o.result==="already"){this._showToast(o.message);return}o.undo?this._offerUndo(e,t,a("quick_complete_success",this._lang)):this._showToast(a("quick_complete_success",this._lang));try{await this._loadData()}catch{}}_openManualDoc(e){if(e.kind!=="file"){de(e.url)&&window.open(e.url,"_blank","noopener");return}Qe(this.hass,e.id).catch(()=>{})}_setChecklistItem(e,t,r,s){let o=`${e}/${t}`;this._checklistPending.set(o,{...this._checklistPending.get(o)??{},[r]:s});let c=this._checklistChain.then(async()=>{let d=this._getObject(e)?.tasks.find(f=>f.id===t);if(!d)return;let p=this._checklistPending.get(o)??{},h={},m=dr(d)?.checklist??(d.checklist||[]);for(let f of m)h[f]=f in p?p[f]:d.checklist_progress?.[f]??!1;await this._runAction({type:"maintenance_supporter/task/checklist_progress",entry_id:e,task_id:t,checklist_state:h});let g=this._checklistPending.get(o);if(g){for(let[f,y]of Object.entries(h))f in g&&g[f]===y&&delete g[f];Object.keys(g).length===0&&this._checklistPending.delete(o)}});return this._checklistChain=c.catch(()=>{}),c}_openCompleteDialog(e,t,r,s,o,c){let d=this._getTask(e,t);if(!c?.details&&!c?.viaTagScan&&d&&dt(d)){this._handleQuickComplete(e,t,d,"panel");return}this._ui("maintenance-complete-dialog").then(p=>p&&this._fillAndOpenCompleteDialog(p,e,t,r,s,o,c))}_fillAndOpenCompleteDialog(e,t,r,s,o,c,d){ga(e,ma({entryId:t,taskId:r,taskName:s,task:this._getTask(t,r),objects:this._objects,lang:this._lang,checklist:o,features:this._features,adaptiveEnabled:c,currencySymbol:this._currencySymbol,viaTagScan:d?.viaTagScan,partsCostMode:this._partsCostMode}),this._lang)}_openQrForObject(e,t){this._ui("maintenance-qr-dialog").then(r=>r?.openForObject(e,t))}_openQrForTask(e,t,r,s){this._ui("maintenance-qr-dialog").then(o=>o?.openForTask(e,t,r,s))}_offerUndo(e,t,r){this._showUndoToast(r,()=>{this._undoCompletion(e,t)})}async _undoCompletion(e,t){let r=await ia(this.hass,e,t,this._lang);this._showToast(r.message),r.ok&&await this._onDialogEvent()}render(){return l`
       <div class="panel">
         ${this._restartPendingVersion?l`
               <div class="update-banner restart-pending-banner" role="status">
                 <ha-icon icon="mdi:restart"></ha-icon>
-                <span>${r("restart_pending_banner",this._lang).replace("{version}",this._restartPendingVersion)}</span>
+                <span>${a("restart_pending_banner",this._lang).replace("{version}",this._restartPendingVersion)}</span>
               </div>
             `:u}
         ${this._staleBundle?l`
               <div class="update-banner" role="status">
                 <ha-icon icon="mdi:update"></ha-icon>
-                <span>${r("update_banner",this._lang)}</span>
+                <span>${a("update_banner",this._lang)}</span>
                 <ha-button appearance="plain" @click=${()=>location.reload()}>
-                  ${r("update_reload",this._lang)}
+                  ${a("update_reload",this._lang)}
                 </ha-button>
               </div>
             `:u}
         ${this._mixedVersions?l`
               <div class="update-banner mixed-versions-banner" role="status">
                 <ha-icon icon="mdi:update"></ha-icon>
-                <span>${r("mixed_versions_banner",this._lang)}</span>
+                <span>${a("mixed_versions_banner",this._lang)}</span>
                 <ha-button appearance="plain" @click=${()=>location.reload()}>
-                  ${r("update_reload",this._lang)}
+                  ${a("update_reload",this._lang)}
                 </ha-button>
               </div>
             `:u}
-        ${this._rowActionNotice&&this.hass?.user?.is_admin?l`
-              <div class="update-banner row-actions-banner" role="status">
-                <ha-icon icon="mdi:gesture-tap-button"></ha-icon>
-                <span>${r("row_actions_banner",this._lang)}</span>
-                <ha-button appearance="plain" @click=${()=>this._dismissRowActionNotice(!1)}>
-                  ${r("row_actions_keep",this._lang)}
-                </ha-button>
-                <ha-button appearance="filled" @click=${()=>this._dismissRowActionNotice(!0)}>
-                  ${r("row_actions_back",this._lang)}
-                </ha-button>
-              </div>
-            `:u}
-        ${this.narrow||this._view!=="overview"?this._renderHeader():u}
-        <div class="content">${yr(this._renderView())}</div>
+        ${this.narrow||this._view!=="overview"?Gl(this):u}
+        <div class="content">${Rr(this._renderView())}</div>
       </div>
       <maintenance-object-dialog
         .hass=${this.hass}
@@ -8029,7 +8829,6 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
         .defaultWarningDays=${this._defaultWarningDays}
         .mirrorTodoDefault=${this._mirrorTodoDefault}
         .todoPersonLists=${this._todoPersonLists}
-        .betaEditor=${this._features.beta_editor}
         @task-saved=${this._onDialogEvent}
       ></maintenance-task-dialog>
       <maintenance-complete-dialog
@@ -8059,1029 +8858,27 @@ ${c.capped?`<p class="cap-note">${R(t.capNote)}</p>`:""}
       <maintenance-bulk-edit-dialog .hass=${this.hass}></maintenance-bulk-edit-dialog>
       <maintenance-adopt-problem-sensors-dialog
         .hass=${this.hass}
-        @problem-sensors-adopted=${t=>this._onProblemSensorsAdopted(t)}
+        @problem-sensors-adopted=${e=>this._onProblemSensorsAdopted(e)}
       ></maintenance-adopt-problem-sensors-dialog>
       <maintenance-suggested-setups-dialog
         .hass=${this.hass}
-        @integration-setups-adopted=${t=>this._onSetupsAdopted(t)}
-        @reset-counters-wired=${t=>this._onResetsWired(t)}
+        @integration-setups-adopted=${e=>this._onSetupsAdopted(e)}
+        @reset-counters-wired=${e=>this._onResetsWired(e)}
       ></maintenance-suggested-setups-dialog>
       <maintenance-saved-views-dialog
         .hass=${this.hass}
-        @saved-views-changed=${t=>this._onSavedViewsChanged(t)}
+        @saved-views-changed=${e=>this._onSavedViewsChanged(e)}
       ></maintenance-saved-views-dialog>
-      ${this._toastMessage?l`<div class="toast ${this._toastKind}" role=${this._toastKind==="error"?"alert":"status"}>
-        <span>${this._toastMessage}</span>
-        ${this._toastUndo?l`<button class="toast-undo" @click=${()=>this._runToastUndo()}>${this._toastActionLabel||r("undo",this._lang)}</button>`:u}
-      </div>`:u}
-      ${this._renderPalette()}
-      ${this._renderTemplateGallery()}
-    `}_renderSearchButton(t){let e=this._lang;return l`<ha-icon-button
-      class=${t}
-      .path=${Pd}
-      .label=${r("search_open",e)}
-      title=${r("search_open",e)}
-      @click=${()=>this._openPalette()}
-    ></ha-icon-button>`}_renderView(){return this._view==="overview"?this._renderOverview():this._view==="all_objects"?this._renderAllObjects():[this._view==="all_parts"?this._renderAllParts():this._view==="all_areas"?this._renderAllAreas():this._view==="area"?this._renderArea():this._view==="object"?this._renderObjectDetail():this._renderTaskDetail()]}_renderHeader(){let t=[{label:r("maintenance",this._lang),action:()=>this._showOverview()}],e=(this._view==="object"||this._view==="task")&&this._selectedEntryId?fr(this._objects,this._selectedEntryId):[];for(let i of this.narrow?e.slice(-1):e)t.push({label:i.object.name,action:()=>this._showObject(i.entry_id)});if(this._view==="object"&&this._selectedEntryId){let i=this._getObject(this._selectedEntryId);t.push({label:i?.object.name||"Object"})}if(this._view==="task"&&this._selectedEntryId&&this._selectedTaskId){let i=this._getObject(this._selectedEntryId);t.push({label:i?.object.name||"Object",action:()=>this._showObject(this._selectedEntryId)});let s=this._getTask(this._selectedEntryId,this._selectedTaskId);t.push({label:s?.name||"Task"})}return this._view==="all_objects"&&t.push({label:r("all_objects",this._lang)}),(this._view==="all_parts"||this._view==="all_areas")&&(t.push({label:r("all_objects",this._lang),action:()=>this._showAllObjects()}),t.push({label:r(this._view,this._lang)})),this._view==="area"&&this._selectedAreaId&&(t.push({label:r("all_objects",this._lang),action:()=>this._showAllObjects()}),t.push({label:r("all_areas",this._lang),action:()=>this._showAllAreas()}),t.push({label:pr(this._selectedAreaId,this.hass?.areas,r("no_area",this._lang))})),l`
-      <div class="header">
-        ${this.narrow&&!this.embedded?l`<ha-menu-button .hass=${this.hass} .narrow=${this.narrow}></ha-menu-button>`:u}
-        ${this._view!=="overview"?l`<ha-icon-button
-              .label=${r("back",this._lang)}
-              .path=${"M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"}
-              @click=${()=>{this._view==="task"?this._showObject(this._selectedEntryId):this._view==="area"?this._showAllAreas():this._view==="all_parts"||this._view==="all_areas"?this._showAllObjects():this._view==="object"&&e.length?this._showObject(e[e.length-1].entry_id):this._showOverview(!0)}}
-            ></ha-icon-button>`:u}
-        <div class="breadcrumbs">
-          ${(gt()&&this.narrow?t.slice(-1):t).map((i,s)=>l`
-              ${s>0?l`<span class="sep">/</span>`:u}
-              ${i.action?l`<a @click=${i.action}>${i.label}</a>`:l`<span class="current">${i.label}</span>`}
-            `)}
-        </div>
-        ${this._renderSearchButton("header-search")}
-      </div>
-    `}_renderOverview(){let t=this._lang,e=!!this.hass?.user?.is_admin,i=this._stats;return!e&&this._overviewTab==="settings"&&(this._overviewTab="dashboard"),l`
-      ${i?l`
-            <div class="stats-bar">
-              <div class="stat-item clickable"
-                   @click=${()=>this._showAllObjects()}
-                   title=${r("show_all_objects",t)}>
-                <span class="stat-value">${i.total_objects}</span>
-                <span class="stat-label">${r("objects",t)}</span>
-              </div>
-              <div class="stat-item clickable"
-                   @click=${()=>this._filterByStatus("")}
-                   title=${r("show_all_tasks",t)}>
-                <span class="stat-value">${i.total_tasks}</span>
-                <span class="stat-label">${r("tasks",t)}</span>
-              </div>
-              <div class="stat-item clickable ${this._filterStatus==="overdue"&&this._overviewTab==="dashboard"?"active":""}"
-                   @click=${()=>this._filterByStatus("overdue")}
-                   title=${r("filter_to_overdue",t)}>
-                <span class="stat-value" style="color: var(--error-color)">${i.overdue}</span>
-                <span class="stat-label">${r("overdue",t)}</span>
-              </div>
-              <div class="stat-item clickable ${this._filterStatus==="due_soon"&&this._overviewTab==="dashboard"?"active":""}"
-                   @click=${()=>this._filterByStatus("due_soon")}
-                   title=${r("filter_to_due_soon",t)}>
-                <span class="stat-value" style="color: var(--warning-color)">${i.due_soon}</span>
-                <span class="stat-label">${r("due_soon",t)}</span>
-              </div>
-              <div class="stat-item clickable ${this._filterStatus==="triggered"&&this._overviewTab==="dashboard"?"active":""}"
-                   @click=${()=>this._filterByStatus("triggered")}
-                   title=${r("filter_to_triggered",t)}>
-                <span class="stat-value" style="color: #ff5722">${i.triggered}</span>
-                <span class="stat-label">${r("triggered",t)}</span>
-              </div>
-              ${this._features.budget?this._renderBudgetTiles():u}
-            </div>
-          `:u}
-      ${Gs([{key:"today",label:r("tab_today",t)},{key:"dashboard",label:r("dashboard",t)},{key:"calendar",label:r("tab_calendar",t)},e&&{key:"settings",label:r("settings",t)}],this._overviewTab,s=>this._setOverviewTab(s),this.narrow?u:this._renderSearchButton("tab-search"))}
-      ${yr(this._overviewTab==="today"?this._renderToday():this._overviewTab==="dashboard"?this._renderDashboard():ze(this._viewEntry,this._overviewTab==="calendar"?l`
-            <div @ll-custom=${this._onCalendarLlCustom} @maintenance-supporter-open-task=${this._onCalendarOpenTask}>
-              <maintenance-supporter-calendar-card
-                .hass=${this.hass}
-                .objects=${this._objects}
-                .stats=${this._stats}
-              ></maintenance-supporter-calendar-card>
-            </div>
-          `:l`<maintenance-settings-view
-            .hass=${this.hass}
-            .features=${this._features}
-            .budget=${this._budget}
-            @settings-changed=${this._onSettingsChanged}
-          ></maintenance-settings-view>`))}
-    `}_statusBadge(t){return vs(t,this._lang)}_setOverviewTab(t){this._overviewTab=t;try{Y(L.overviewTab,t)}catch{}this._scrollContentToTop()}_renderToday(){let t=this._lang,e=this._rowsFiltered(!1),i=p=>`${p.entry_id}:${p.task_id}`,s=e.filter(p=>p.status==="overdue"),a=e.filter(p=>p.status==="triggered"),c=new Set([...s,...a].map(i)),d=e.filter(p=>!c.has(i(p))&&p.days_until_due===0);d.forEach(p=>c.add(i(p)));let h=e.filter(p=>!c.has(i(p))&&p.days_until_due!=null&&p.days_until_due>0&&p.days_until_due<=7);return s.length+a.length+d.length+h.length===0?l`
-        <div class="today-empty">
-          <ha-icon icon="mdi:check-circle-outline"></ha-icon>
-          <p>${r("today_all_caught_up",t)}</p>
-        </div>
-      `:l`
-      <div class="today-view">
-        ${this._renderTodaySection("today_overdue",s,"overdue")}
-        ${this._renderTodaySection("triggered",a,"triggered")}
-        ${this._renderTodaySection("today_due_today",d,"due_soon")}
-        ${this._renderTodaySection("today_this_week",h,"")}
-      </div>
-    `}_peopleOf(t){return ye(t).map(e=>this._userService?.getPerson(e)??null)}_renderTodaySection(t,e,i){if(e.length===0)return u;let s=this._lang,a=c=>this._filterUser?[]:this._peopleOf(c);return l`
-      <div class="today-section">
-        <div class="today-section-header ${i}">
-          <span>${r(t,s)}</span><span class="today-badge">${e.length}</span>
-        </div>
-        ${e.map(c=>l`
-          <div class="today-row" @click=${()=>this._showTask(c.entry_id,c.task_id)}>
-            <span class="today-dot ${c.trigger_active?"triggered":c.status}"></span>
-            <div class="today-main">
-              <div class="today-task">${this._listRef(c.entry_id,c.task_id)}${Pe(c.task_name,c.next_event_titles,c.trigger_detail)}</div>
-              <div class="today-object">
-                <span class="today-object-text">${c.object_name} · ${c.days_until_due==null?Fr(c.last_performed,s)??"\u2014":Zt(c.days_until_due,s)}</span>
-                ${hr(a(c),"today-person")}
-              </div>
-            </div>
-            ${this._renderRowActions(s,()=>this._openCompleteDialogForRow(c),void 0,!1,this._isQuick(c),Ti(c),ae(c))}
-          </div>
-        `)}
-      </div>
-    `}_renderDashboard(){let t=this._stats,e=this._taskRows,i=this._lang,s=this._isOperator,a=this._objects.reduce((x,$)=>x+$.tasks.filter(b=>b.archived).length,0),c=new Set;for(let x of this._objects)for(let $ of x.tasks)for(let b of ye($))c.add(b);this._filterUser&&this._filterUser!=="current_user"&&c.add(this._filterUser);let d=[...c].map(x=>({id:x,name:this._userService?.getUserName(x)??null})).filter(x=>x.name!==null||x.id===this._filterUser).sort((x,$)=>(x.name??"").localeCompare($.name??"")),h=(this._filterStatus?1:0)+(this._filterUser?1:0)+(this._filterLabel?1:0)+(this._filterPlace?1:0)+(this._filterPriority?1:0)+(this._activeViewId?1:0),p=!!(this._selectedEntryId&&this._selectedTaskId&&this._getTask(this._selectedEntryId,this._selectedTaskId)),g=this._splitActive()&&!(gt()&&this._filterPaneOpen&&!this.wide&&!p),m=l`
-      ${this.narrow?l`
-        <div class="mobile-controls">
-          <ha-button
-            class="mobile-toggle ${this._filtersOpen?"active":""}"
-            @click=${()=>{this._filtersOpen=!this._filtersOpen}}
-          >
-            <ha-icon icon="mdi:filter-variant"></ha-icon>
-            ${r("filter_label",i)}${h>0?` (${h})`:""}
-          </ha-button>
-          ${s?u:this._renderNewMenu(i)}
-        </div>
-      `:u}
-
-      <div class="filter-bar ${this.narrow&&!this._filtersOpen?"collapsed":""}">
-        ${this._filterSelect(r("views_label",i),this._activeViewId,x=>this._applyView(x.target.value),l`
-            <option value="">${r("views_none",i)}</option>
-            ${this._savedViews.map(x=>l`<option value=${x.id} ?selected=${this._activeViewId===x.id}>${x.name}</option>`)}
-        `)}
-        ${s?u:l`
-          <ha-icon-button
-            class="views-save-btn"
-            .path=${"M15,9H5V5H15M12,19A3,3 0 0,1 9,16A3,3 0 0,1 12,13A3,3 0 0,1 15,16A3,3 0 0,1 12,19M17,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V7L17,3Z"}
-            .label=${r("views_manage",i)}
-            title=${r("views_manage",i)}
-            @click=${()=>this._openSavedViewsDialog()}
-          ></ha-icon-button>
-        `}
-        ${this._filterSelect(r("filter_label",i),this._filterStatus,x=>{this._filterStatus=x.target.value,this._activeViewId=""},l`
-            <option value="">${r("all",i)}</option>
-            ${Xr.map(x=>l`<option value=${x} ?selected=${this._filterStatus===x}>${r(x,i)}</option>`)}
-        `)}
-        ${this._filterSelect(r("user_label",i),this._filterUser||"",x=>{let $=x.target.value;this._filterUser=$||null,this._activeViewId=""},l`
-            <option value="">${r("all_users",i)}</option>
-            <option value="current_user" ?selected=${this._filterUser==="current_user"}>${r("my_tasks",i)}</option>
-            ${d.map(x=>l`<option value=${x.id} ?selected=${this._filterUser===x.id}>${x.name??x.id}</option>`)}
-        `)}
-        ${this._allLabels.length>0?l`
-          ${this._filterSelect(r("label_filter",i),this._filterLabel||"",x=>{let $=x.target.value;this._filterLabel=$||null,this._activeViewId=""},l`
-              <option value="">${r("all_labels",i)}</option>
-              ${this._allLabels.map(x=>l`<option value=${x} ?selected=${this._filterLabel===x}>${x}</option>`)}
-          `)}
-        `:u}
-        ${this._features.places&&this._allPlaces.length>0?l`
-          ${this._filterSelect(r("filter_place",i),this._filterPlace,x=>{this._filterPlace=x.target.value,this._activeViewId=""},l`
-              <option value="">${r("filter_place_all",i)}</option>
-              <option value="home" ?selected=${this._filterPlace==="home"}>${r("place_home",i)}</option>
-              ${this._allPlaces.map(x=>l`<option value=${x.id} ?selected=${this._filterPlace===x.id}>${x.name}</option>`)}
-          `)}
-        `:u}
-        ${this._filterSelect(r("priority",i),this._filterPriority,x=>{this._filterPriority=x.target.value,this._activeViewId=""},l`
-            <option value="">${r("all_priorities",i)}</option>
-            ${br.map(x=>l`<option value=${x} ?selected=${this._filterPriority===x}>${r(`priority_${x}`,i)}</option>`)}
-        `)}
-        ${this._filterSelect(r("sort_label",i),this._sortMode,x=>{this._sortMode=x.target.value,this._activeViewId="";try{Y(L.taskSort,this._sortMode)}catch{}},l`
-            <option value="due_date" ?selected=${this._sortMode==="due_date"}>${r("sort_due_date",i)}</option>
-            <option value="object" ?selected=${this._sortMode==="object"}>${r("sort_object",i)}</option>
-            <option value="type" ?selected=${this._sortMode==="type"}>${r("sort_type",i)}</option>
-            <option value="task_name" ?selected=${this._sortMode==="task_name"}>${r("sort_task_name",i)}</option>
-            <option value="area" ?selected=${this._sortMode==="area"}>${r("sort_area",i)}</option>
-            <option value="assigned_user" ?selected=${this._sortMode==="assigned_user"}>${r("sort_assigned_user",i)}</option>
-            <option value="group" ?selected=${this._sortMode==="group"}>${r("sort_group",i)}</option>
-        `)}
-        ${this._filterSelect(r("group_by_label",i),this._groupByMode,x=>{this._groupByMode=x.target.value,this._activeViewId="";try{Y(L.groupBy,this._groupByMode)}catch{}},l`
-            <option value="none" ?selected=${this._groupByMode==="none"}>${r("groupby_none",i)}</option>
-            <option value="area" ?selected=${this._groupByMode==="area"}>${r("groupby_area",i)}</option>
-            ${this._features.groups?l`<option value="group" ?selected=${this._groupByMode==="group"}>${r("groupby_group",i)}</option>`:u}
-            <option value="user" ?selected=${this._groupByMode==="user"}>${r("groupby_user",i)}</option>
-            <option value="object" ?selected=${this._groupByMode==="object"}>${r("groupby_object",i)}</option>
-        `)}
-        ${a>0?l`
-          <ha-button
-            class="archived-toggle ${this._showArchived?"active":""}"
-            @click=${()=>{this._showArchived=!this._showArchived,this._activeViewId=""}}
-          >
-            <ha-icon icon="mdi:archive-outline"></ha-icon>
-            ${this._showArchived?r("hide_archived",i):`${r("show_archived",i)} (${a})`}
-          </ha-button>
-        `:u}
-        ${!s&&e.length>0?l`
-          <ha-button
-            class="bulk-toggle ${this._bulkMode?"active":""}"
-            @click=${()=>this._toggleBulkMode()}
-          >
-            <ha-icon icon="mdi:checkbox-multiple-marked-outline"></ha-icon>
-            ${this._bulkMode?r("cancel",i):r("bulk_select",i)}
-          </ha-button>
-        `:u}
-        ${!s&&!this.narrow?this._renderNewMenu(i):u}
-      </div>
-    `,f=s?u:this._renderGettingStartedChips(i),y=l`
-      ${e.length===0?l`
-            <div class="empty-state">
-              <ha-svg-icon path="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"></ha-svg-icon>
-              <p>${r("no_tasks",i)}</p>
-              ${!s&&this._objects.length===0?l`
-                <p class="empty-onboard-hint">${r("onboard_hint",i)}</p>
-                <div class="empty-onboard-actions">
-                  <ha-button appearance="filled" @click=${()=>this._openTemplateGallery()}>
-                    <ha-icon icon="mdi:view-grid-plus-outline"></ha-icon> ${r("templates_from",i)}
-                  </ha-button>
-                  <ha-button appearance="plain" @click=${()=>this._ui("maintenance-object-dialog").then(x=>x?.openCreate())}>
-                    ${r("new_object",i)}
-                  </ha-button>
-                </div>
-              `:u}
-            </div>
-          `:l`
-            ${this._bulkMode?this._renderBulkBar(e,i):u}
-            ${g?l`
-                  <div class="split-layout">
-                    <div class="split-list">
-                      ${this._groupByMode==="none"?this._renderTaskTable(e):this._renderGroupedTasks(e,i)}
-                    </div>
-                    <div class="split-pane">
-                      ${this._selectedEntryId&&this._selectedTaskId&&this._getTask(this._selectedEntryId,this._selectedTaskId)?this._renderTaskDetail():l`<div class="split-pane-empty"><ha-icon icon="mdi:cursor-default-click-outline"></ha-icon><p>${r("split_select_hint",i)}</p></div>`}
-                    </div>
-                  </div>
-                `:this._groupByMode==="none"?this._renderTaskTable(e):this._renderGroupedTasks(e,i)}
-          `}
-    `,k=gt()&&Lt();return l`
-      ${k?l`
-            <div class="ms-list-layout ${this._filterPaneOpen?"with-pane":""}">
-              ${this._filterPaneOpen?this._renderFilterPane(d,a,s,i):u}
-              <div class="ms-list-main">
-                ${this._renderBetaToolbar(this._rowsFiltered(!0,!1).length,h,s,i)}
-                ${f}${y}
-              </div>
-            </div>
-            ${s?u:this._renderNewMenu(i,!this.embedded)}`:l`${m}${f}${y}`}
-
-      ${this._features.groups&&!s?this._renderGroupsSection():u}
-      ${s?u:l`<maintenance-storage-section-card
-            .hass=${this.hass}
-            .objects=${this._objects}
-            @open-object=${x=>{let $=x.detail?.entry_id;$&&this._showObject($)}}
-          ></maintenance-storage-section-card>`}
-      ${k&&!s&&!this.embedded?l`<div class="ms-fab-space"></div>`:u}
-    `}_renderBetaToolbar(t,e,i,s){let a={none:r("groupby_none",s),area:r("sort_area",s),group:r("sort_group",s),user:r("sort_assigned_user",s),object:r("object",s)},c={due_date:r("sort_due_date",s),object:r("sort_object",s),type:r("sort_type",s),task_name:r("sort_task_name",s),area:r("sort_area",s),assigned_user:r("sort_assigned_user",s),group:r("sort_group",s)},d=(y,k,x)=>l`<button class="ms-chip" slot="trigger" type="button" title=${x??u} aria-label=${x??u}>
-      ${k?l`<ha-icon icon=${k}></ha-icon>`:u}${y?l`<span>${y}</span>`:u}<ha-icon class="ms-chip-caret" icon="mdi:menu-down"></ha-icon></button>`,h=Yr.filter(y=>y!=="group"||this._features.groups),p=Qs.filter(y=>y!=="group"||this._features.groups),g=this._groupByMode,m=g==="none"?r("group_by_label",s):`${r("group_by_label",s)} ${a[g]}`,f=r("beta_sort_by",s).replace("{sort}",c[this._sortMode]);return l`
-      <div class="ms-toolbar">
-        ${this._filterPaneOpen?u:l`
-          <button class="ms-chip ${e?"active":""}" type="button" aria-expanded="false" @click=${()=>this._toggleFilterPane()}>
-            <ha-icon icon="mdi:filter-variant"></ha-icon><span>${r("beta_filters",s)}</span>
-            ${e?l`<span class="ms-chip-badge">${e}</span>`:u}
-          </button>`}
-        ${!i&&t>0?l`
-          <button class="ms-chip icon-only ${this._bulkMode?"active":""}" type="button" title=${r("bulk_select",s)} aria-label=${r("bulk_select",s)}
-            aria-pressed=${this._bulkMode?"true":"false"} @click=${()=>this._toggleBulkMode()}>
-            <ha-icon icon="mdi:order-bool-ascending-variant"></ha-icon>
-          </button>`:u}
-        <label class="ms-search">
-          <ha-icon icon="mdi:magnify"></ha-icon>
-          <input type="search" .value=${this._listSearchDraft} placeholder=${r("beta_search_tasks",s).replace("{count}",String(t))}
-            aria-label=${r("beta_search_tasks",s).replace("{count}",String(t))}
-            @input=${y=>this._onListSearchInput(y.target.value)} />
-          ${this._listSearch||this._listSearchDraft?l`<button class="ms-search-clear" type="button" aria-label=${r("clear",s)} title=${r("clear",s)}
-            @click=${()=>this._setListSearch("")}><ha-icon icon="mdi:close"></ha-icon></button>`:u}
-        </label>
-        ${It(this.narrow?d(g==="none"?"":a[g],"mdi:format-list-group",m):d(m),h.map(y=>({label:a[y],selected:y===g,action:()=>this._setGroupBy(y)})),{cls:"ms-chip-menu"})}
-        ${It(this.narrow?d(c[this._sortMode],"mdi:sort",f):d(f),p.map(y=>({label:c[y],selected:y===this._sortMode,action:()=>this._setSortMode(y)})),{cls:"ms-chip-menu"})}
-      </div>
-    `}_toggleFilterPane(){this._filterPaneOpen=!this._filterPaneOpen,Y(L.filterPane,this._filterPaneOpen?"1":"")}_setGroupBy(t){this._groupByMode=t,this._activeViewId="",Y(L.groupBy,t)}_setSortMode(t){this._sortMode=t,this._activeViewId="",Y(L.taskSort,t)}_renderFilterPane(t,e,i,s){let a=(p,g,m)=>l`
-      <button class="ms-pane-option ${g?"on":""}" type="button" role="menuitemcheckbox" aria-checked=${g?"true":"false"} @click=${m}>
-        <span class="ms-pane-option-label">${p}</span>
-        <ha-icon icon=${g?"mdi:checkbox-marked":"mdi:checkbox-blank-outline"}></ha-icon>
-      </button>`,c=(p,g,m,f)=>l`
-      <ha-expansion-panel class="ms-pane-section" .expanded=${m||this._paneSections.has(p)}
-        @expanded-changed=${y=>{if(y.target!==y.currentTarget)return;let k=new Set(this._paneSections);y.detail.expanded?k.add(p):k.delete(p),this._paneSections=k}}>
-        <div slot="header" class="ms-pane-section-head">${g}${m?l`<span class="ms-chip-badge">1</span>`:u}</div>
-        <div class="ms-pane-options">${f}</div>
-      </ha-expansion-panel>`,d=p=>()=>{p(),this._activeViewId=""},h=!!(this._filterStatus||this._filterUser||this._filterLabel||this._filterPlace||this._filterPriority||this._activeViewId);return l`
-      <aside class="ms-filter-pane" aria-label=${r("beta_filters",s)}>
-        <div class="ms-pane-head">
-          <button class="ms-chip active" type="button" aria-expanded="true" @click=${()=>this._toggleFilterPane()}>
-            <ha-icon icon="mdi:filter-variant"></ha-icon><span>${r("beta_filters",s)}</span>
-          </button>
-          ${h?l`<ha-icon-button class="ms-pane-clear" .label=${r("beta_filters_clear",s)} title=${r("beta_filters_clear",s)}
-            .path=${"M14.76,20.83L17.6,18L14.76,15.17L16.17,13.76L19,16.57L21.83,13.76L23.24,15.17L20.41,18L23.24,20.83L21.83,22.24L19,19.4L16.17,22.24L14.76,20.83M12,12V19.88C12.04,20.18 11.94,20.5 11.71,20.71C11.32,21.1 10.69,21.1 10.3,20.71L8.29,18.7C8.06,18.47 7.96,18.16 8,17.87V12H7.97L2.21,4.62C1.87,4.19 1.95,3.56 2.38,3.22C2.57,3.08 2.78,3 3,3H17C17.22,3 17.43,3.08 17.62,3.22C18.05,3.56 18.13,4.19 17.79,4.62L12.03,12H12Z"}
-            @click=${()=>this._clearFilters()}></ha-icon-button>`:u}
-        </div>
-        ${this._savedViews.length||!i?c("views",r("views_label",s),!!this._activeViewId,l`
-          ${this._savedViews.map(p=>a(p.name,this._activeViewId===p.id,()=>this._applyView(this._activeViewId===p.id?"":p.id)))}
-          ${i?u:l`<button class="ms-pane-link" type="button" @click=${()=>this._openSavedViewsDialog()}>${r("views_manage",s)}</button>`}
-        `):u}
-        ${c("status",r("beta_filter_status",s),!!this._filterStatus,Xr.map(p=>a(r(p,s),this._filterStatus===p,d(()=>{this._filterStatus=this._filterStatus===p?"":p}))))}
-        ${c("user",r("user_label",s),!!this._filterUser,l`
-          ${a(r("my_tasks",s),this._filterUser==="current_user",d(()=>{this._filterUser=this._filterUser==="current_user"?null:"current_user"}))}
-          ${t.map(p=>a(p.name??p.id,this._filterUser===p.id,d(()=>{this._filterUser=this._filterUser===p.id?null:p.id})))}
-        `)}
-        ${this._allLabels.length?c("label",r("label_filter",s),!!this._filterLabel,this._allLabels.map(p=>a(p,this._filterLabel===p,d(()=>{this._filterLabel=this._filterLabel===p?null:p})))):u}
-        ${this._features.places&&this._allPlaces.length?c("place",r("filter_place",s),!!this._filterPlace,l`
-          ${a(r("place_home",s),this._filterPlace==="home",d(()=>{this._filterPlace=this._filterPlace==="home"?"":"home"}))}
-          ${this._allPlaces.map(p=>a(p.name,this._filterPlace===p.id,d(()=>{this._filterPlace=this._filterPlace===p.id?"":p.id})))}
-        `):u}
-        ${c("priority",r("priority",s),!!this._filterPriority,br.map(p=>a(r(`priority_${p}`,s),this._filterPriority===p,d(()=>{this._filterPriority=this._filterPriority===p?"":p}))))}
-        ${e>0?c("archived",r("show_archived",s),this._showArchived,a(`${r("show_archived",s)} (${e})`,this._showArchived,d(()=>{this._showArchived=!this._showArchived}))):u}
-      </aside>
-    `}_onListSearchInput(t){this._listSearchDraft=t,clearTimeout(this._listSearchTimer),this._listSearchTimer=window.setTimeout(()=>this._setListSearch(this._listSearchDraft),Ad)}_setListSearch(t){clearTimeout(this._listSearchTimer),this._listSearchDraft=t,this._listSearch=t}_clearFilters(){this._filterStatus="",this._filterUser=null,this._filterLabel=null,this._filterPlace="",this._filterPriority="",this._activeViewId=""}_renderTaskTable(t){let e=this._bulkMode?" bulk":"";if(this._virtTotalRows=t.length,t.length<120)return this._virtRenderedSig="",l`
-        <div class="task-table${e}">
-          ${this._renderTaskHead()}
-          ${this._renderRows(t)}
-        </div>
-      `;let i=t.length,s=t.map(Qr);(s.length!==this._virtKeys.length||s.some((g,m)=>g!==this._virtKeys[m]))&&(this._virtPasses=0),this._virtKeys=s;let a=this._virtHeights.offsets(s),c=Math.max(0,Math.min(this._virtStart,i)),d=this._virtEnd>0?Math.min(this._virtEnd,i):Math.min(i,40);d<c&&(c=0,d=Math.min(i,40)),this._virtRenderedStart=c,this._virtRenderedSig=`${this._rowsGeneration}:${c}:${d}:${i}`;let h=a[c],p=a[i]-a[d];return l`
-      <div class="task-table${e} virtual">
-        ${this._renderTaskHead()}
-        ${this._renderVirtSizerRow(t)}
-        ${h>0?l`<div class="virt-spacer" style="height:${h}px"></div>`:u}
-        ${this._renderRows(t.slice(c,d))}
-        ${p>0?l`<div class="virt-spacer" style="height:${p}px"></div>`:u}
-      </div>
-    `}_renderTaskHead(){if(!gt()||this.narrow||this.tight)return u;let t=this._lang,e=(i,s,a)=>a?l`<button class="th ${s} sortable ${this._sortMode===a?"active":""}" type="button" role="columnheader"
-          aria-sort=${this._sortMode===a?"ascending":"none"} @click=${()=>this._setSortMode(a)}>
-          ${this._sortMode===a?l`<ha-icon icon="mdi:arrow-up"></ha-icon>`:u}<span>${i}</span></button>`:l`<span class="th ${s}" role="columnheader">${i}</span>`;return l`
-      <div class="task-head" role="row">
-        ${this._bulkMode?l`<span></span>`:u}
-        ${e(r("beta_filter_status",t),"th-status")}
-        ${e(r("object",t),"th-object","object")}
-        ${e(r("task_name",t),"th-task","task_name")}
-        <span class="th th-sub"></span>
-        ${e(r("sort_type",t),"th-type","type")}
-        ${e(r("sort_due_date",t),"th-due","due_date")}
-        <span class="th th-actions"></span>
-      </div>`}_renderVirtSizerRow(t){let e=this._lang,i=!this.narrow&&!this.tight,s="",a=!1,c=!1,d=!1,h="",p=[],g=!1,m=!1,f=!1;for(let k of t){let x=za(Ia(k),e);if(x.length>s.length&&(s=x),k.enabled||(a=!0),k.nfc_tag_id&&(c=!0),(k.priority==="high"||k.priority==="low")&&(d=!0),i){k.object_name.length>h.length&&(h=k.object_name);let $=Wn(k.task_name,k.next_event_titles,k.trigger_detail).length;(p.length<3||$>p[p.length-1].len)&&(p.push({row:k,len:$}),p.sort((b,j)=>j.len-b.len),p.length>3&&p.pop())}ae(k)||(Ti(k)?f=!0:(g=!0,k.allow_skip&&(m=!0)))}let y=()=>{};return l`
-      <div class="task-row virt-sizer" aria-hidden="true">
-        ${this._bulkMode?l`<span></span>`:u}
-        <span class="cell-badges">
-          <span class="status-badge"><ha-svg-icon .path=${_n}></ha-svg-icon><span class="status-label">${s}</span></span>
-          ${a?l`<span class="badge-disabled">${r("disabled",e)}</span>`:u}
-          ${c?l`<span class="nfc-badge"><ha-svg-icon .path=${rr}></ha-svg-icon></span>`:u}
-          ${d?l`<span class="priority-badge"><ha-svg-icon .path=${er}></ha-svg-icon></span>`:u}
-        </span>
-        ${i?l`<span class="cell object-name">${h}</span>
-              <span class="cell task-name virt-names">${p.map(({row:k})=>l`<span>${this._listRef(k.entry_id,k.task_id)}${Pe(k.task_name,k.next_event_titles,k.trigger_detail)}</span>`)}</span>`:l`<span></span><span></span>`}
-        <span></span><span></span><span></span>
-        <span class="row-actions virt-actions">
-          ${g?this._renderRowActions(e,y,y,m):u}
-          ${f?this._renderRowActions(e,y,y,!1,!1,!0):u}
-        </span>
-      </div>
-    `}_renderBulkBar(t,e){let i=this._bulkSelected.size,s=t.length>0&&t.every(a=>this._bulkSelected.has(this._bulkKey(a)));return l`
-      <div class="bulk-bar">
-        ${Wt({cls:"bulk-selectall",checked:s,onChange:()=>this._bulkSelectAll(t)},l`${r("bulk_select_all",e)}`)}
-        <span class="bulk-count">${r("bulk_n_selected",e).replace("{n}",String(i))}</span>
-        <span class="bulk-actions">
-          <ha-button appearance="filled" .disabled=${i===0||this._actionLoading}
-            @click=${()=>this._bulkComplete(t)}>
-            <ha-icon icon="mdi:check"></ha-icon> ${r("complete",e)}
-          </ha-button>
-          <ha-button appearance="plain" .disabled=${i===0||this._actionLoading}
-            @click=${()=>this._bulkArchive(t)}>
-            <ha-icon icon="mdi:archive-outline"></ha-icon> ${r("archive",e)}
-          </ha-button>
-          <span class="bulk-more-wrapper">
-            ${(()=>{let a=[{label:r("move_task",e),cls:"bulk-move",action:()=>{this._bulkMove(t)}},{label:`${r("bulk_assign",e)}\u2026`,cls:"bulk-assign",action:()=>{this._bulkEdit("assign",t)}},{label:`${r("labels",e)}\u2026`,cls:"bulk-labels",action:()=>{this._bulkEdit("labels",t)}},{label:`${r("edit",e)}\u2026`,cls:"bulk-edit",action:()=>{this._bulkEdit("edit",t)}},{label:`${r("pause_task",e)}\u2026`,cls:"bulk-pause",action:()=>{this._bulkPause(t)}},{label:r("resume_task",e),cls:"bulk-resume",action:()=>this._bulkResume(t)}],c=i===0||this._actionLoading;return Lt()?It(l`<ha-button slot="trigger" appearance="plain" class="bulk-more" title=${r("more_actions",e)} aria-label=${r("more_actions",e)} .disabled=${c}>
-                    <ha-icon icon="mdi:dots-vertical"></ha-icon>
-                  </ha-button>`,a):l`<ha-button appearance="plain" class="bulk-more" title=${r("more_actions",e)} aria-label=${r("more_actions",e)} .disabled=${c}
-                    @click=${d=>{d.stopPropagation(),this._bulkMenuOpen=!this._bulkMenuOpen}}>
-                    <ha-icon icon="mdi:dots-vertical"></ha-icon>
-                  </ha-button>
-                  ${this._bulkMenuOpen?He(a,()=>{this._bulkMenuOpen=!1}):u}`})()}
-          </span>
-        </span>
-      </div>
-    `}_renderGroupedTasks(t,e){let i=new Map,s=r("unassigned",e);for(let m of t){let f=[];if(this._groupByMode==="area")f=[Ei(m.area_id,this.hass?.areas,r("no_area",e))];else if(this._groupByMode==="user"){let y=ye(m).map(k=>this._userService?.getUserName(k)).filter(k=>!!k);f=y.length>0?[...new Set(y)]:[s]}else this._groupByMode==="group"?f=m.group_names.length>0?m.group_names:[s]:this._groupByMode==="object"&&(f=[m.object_name]);for(let y of f)i.has(y)||i.set(y,[]),i.get(y).push(m)}let a=[...i.entries()].sort(([m],[f])=>m===s&&f!==s?1:f===s&&m!==s?-1:m.localeCompare(f)),c=this._groupByMode==="area"?sr:this._groupByMode==="group"?ir:this._groupByMode==="object"?fn:mn,h=a.reduce((m,[f,y])=>m+(this._collapsedGroups.has(f)?0:y.length),0)>=120;this._virtGroups=h?a.map(([m,f])=>({key:m,keys:this._collapsedGroups.has(m)?[]:f.map(Qr)})):[];let p=this._virtGroups.map(m=>`${m.key}${m.keys.join("")}`).join("");p!==this._virtGroupSig&&(this._virtPasses=0),this._virtGroupSig=p;let g=40;return this._virtGroupDrawn=this._virtGroups.map(m=>{let f=m.keys.length,y=this._virtGroupWin.get(m.key);if(y){let x=Math.min(y[0],f);return[x,Math.max(x,Math.min(y[1],f))]}let k=Math.min(f,g);return g-=k,[0,k]}),this._virtRenderedSig=h?`${this._rowsGeneration}:g:${this._virtGroupDrawn.map(m=>m.join("-")).join(",")}`:"",l`
-      <div class="task-table grouped${this._bulkMode?" bulk":""}${h?" virtual":""}${this._groupByMode==="object"?" no-object":""}">
-        ${this._renderTaskHead()}
-        ${h?this._renderVirtSizerRow(t):u}
-        ${a.map(([m,f],y)=>{let k=!this._collapsedGroups.has(m);return l`
-            <div class="group-section" ?open=${k}>
-              <div
-                class="group-section-header"
-                role="button"
-                tabindex="0"
-                aria-expanded=${k?"true":"false"}
-                @click=${()=>this._toggleGroup(m)}
-                @keydown=${qt(()=>this._toggleGroup(m))}
-              >
-                <ha-svg-icon .path=${c}></ha-svg-icon>
-                <span>${m}</span>
-                <span class="group-section-count">(${f.length})</span>
-              </div>
-              ${k?l`<div class="group-rows">${h?this._renderGroupWindow(this._virtGroups[y].keys,this._virtGroupDrawn[y],f):this._renderRows(f)}</div>`:u}
-            </div>
-          `})}
-      </div>
-    `}_renderGroupWindow(t,[e,i],s){let a=this._virtGroupHeights.offsets(t),c=a[e],d=a[t.length]-a[i];return l`
-      ${c>0?l`<div class="virt-spacer" style="height:${c}px"></div>`:u}
-      ${this._renderRows(s.slice(e,i))}
-      ${d>0?l`<div class="virt-spacer" style="height:${d}px"></div>`:u}
-    `}_toggleGroup(t){let e=new Set(this._collapsedGroups);e.has(t)?e.delete(t):e.add(t),this._collapsedGroups=e}_warrantyLabel(t,e,i){return t.kind==="expired"?r("warranty_expired",i):t.kind==="expiring"?r("warranty_expires_in",i).replace("{days}",String(t.days??0)):r("warranty_valid_until",i).replace("{date}",q(e,i))}_renderWarrantyMeta(t,e){let i=kr(t);return l`<p class="meta">${r("warranty",e)}:
-      <span class="warranty-chip warranty-${i.kind}">${this._warrantyLabel(i,t,e)}</span></p>`}_filterSelect(t,e,i,s){let a=ca({label:t,value:e,onChange:i},s);return la()?l`<div class="filter-field">${a}</div>`:l`<label class="filter-field"><span class="filter-label">${t}</span>${a}</label>`}_renderAllObjects(){let t=this._lang,e=this._isOperator,i=this._objectViewMode==="table"&&!this.narrow,s=this._objects.filter(p=>p.object.archived).length,a=this._objects.filter(p=>this._showArchived||!p.object.archived),c=p=>this._arrangeObjects(p,!this._objBulkMode),d=c(a),h=()=>{let p=new Map;for(let g of a){let m=Ei(g.object.area_id,this.hass?.areas,r("no_area",t));p.has(m)||p.set(m,[]),p.get(m).push(g)}return[...p.entries()].sort(([g],[m])=>g.localeCompare(m))};return l`
-      <div class="sibling-views">
-        <button class="sibling-view-chip" @click=${()=>this._showAllParts()}>
-          <ha-icon icon="mdi:package-variant-closed"></ha-icon> ${r("all_parts",t)}
-        </button>
-        <button class="sibling-view-chip" data-view="all_areas" @click=${()=>this._showAllAreas()}>
-          <ha-icon icon="mdi:floor-plan"></ha-icon> ${r("all_areas",t)}
-        </button>
-      </div>
-      <div class="filter-bar">
-        ${this._filterSelect(r("sort_label",t),this._objectSortMode,p=>{this._objectSortMode=p.target.value;try{Y(L.objectSort,this._objectSortMode)}catch{}this._setObjTableSort(null)},l`
-            <option value="alphabetical" ?selected=${this._objectSortMode==="alphabetical"}>${r("sort_alphabetical",t)}</option>
-            <option value="due_soonest" ?selected=${this._objectSortMode==="due_soonest"}>${r("sort_due_soonest",t)}</option>
-            <option value="task_count" ?selected=${this._objectSortMode==="task_count"}>${r("sort_task_count",t)}</option>
-        `)}
-        ${this.narrow?u:l`
-          <div class="view-toggle" role="group" aria-label="${r("view_mode_label",t)}">
-            <button
-              class="view-toggle-btn${i?"":" active"}"
-              title="${r("view_cards",t)}"
-              @click=${()=>this._setObjectViewMode("cards")}
-            ><ha-icon icon="mdi:view-grid-outline"></ha-icon></button>
-            <button
-              class="view-toggle-btn${i?" active":""}"
-              title="${r("view_table",t)}"
-              @click=${()=>this._setObjectViewMode("table")}
-            ><ha-icon icon="mdi:table"></ha-icon></button>
-          </div>
-        `}
-        ${i?u:l`
-        ${this._filterSelect(r("group_by_label",t),this._groupByMode,p=>{this._groupByMode=p.target.value;try{Y(L.groupBy,this._groupByMode)}catch{}},l`
-            <option value="none" ?selected=${this._groupByMode==="none"}>${r("groupby_none",t)}</option>
-            <option value="area" ?selected=${this._groupByMode==="area"}>${r("groupby_area",t)}</option>
-        `)}
-        `}
-        ${e?u:l`
-          <ha-button
-            @click=${()=>this._ui("maintenance-object-dialog").then(p=>p?.openCreate())}
-          >
-            ${r("new_object",t)}
-          </ha-button>
-        `}
-        <ha-button appearance="plain" @click=${()=>this._exportObjectsCsv()}>
-          <ha-icon icon="mdi:file-delimited-outline"></ha-icon> ${r("settings_export_csv",t)}
-        </ha-button>
-        ${e?u:l`
-          <ha-button appearance="plain" class="bulk-toggle obj-bulk-toggle ${this._objBulkMode?"active":""}" @click=${()=>this._toggleObjBulkMode()}>
-            <ha-icon icon="mdi:checkbox-multiple-marked-outline"></ha-icon>
-            ${this._objBulkMode?r("cancel",t):r("bulk_select",t)}
-          </ha-button>
-        `}
-        ${s>0?l`
-          <ha-button
-            class="archived-toggle ${this._showArchived?"active":""}"
-            @click=${()=>{this._showArchived=!this._showArchived}}
-          >
-            <ha-icon icon="mdi:archive-outline"></ha-icon>
-            ${this._showArchived?r("hide_archived",t):`${r("show_archived",t)} (${s})`}
-          </ha-button>
-        `:u}
-      </div>
-      ${this._objBulkMode?this._renderObjBulkBar(d.roots,t):u}
-      ${i?this._renderObjectsTable(d):this._groupByMode==="area"?l`
-          ${h().map(([p,g])=>{let m=c(g);return l`
-            ${hs({cls:"group-section",open:!0,headerCls:"group-section-header",header:l`
-                <ha-icon icon="mdi:map-marker-outline"></ha-icon>
-                <span>${p}</span>
-                <span class="group-section-count">(${g.length})</span>`},l`
-              <div class="objects-grid">${m.roots.map(f=>this._renderObjectCard(f,m))}</div>
-            `)}
-          `})}
-        `:l`<div class="objects-grid">${d.roots.map(p=>this._renderObjectCard(p,d))}</div>`}
-    `}_arrangeObjects(t,e=!0){let i=e?ya(t):{roots:[...t],children:new Map},s=(d,h)=>d.object.name.localeCompare(h.object.name);if(this._objectSortMode==="alphabetical")return fs(i,s),i;let a=new Map;for(let d of t){let h=_r(i,d);if(this._objectSortMode==="task_count")a.set(d.entry_id,h.reduce((p,g)=>p+g.tasks.length,0));else{let p=1/0;for(let g of h)for(let m of g.tasks){let f=m.days_until_due;f!=null&&f<p&&(p=f)}a.set(d.entry_id,p)}}let c=d=>a.get(d.entry_id)??0;return fs(i,this._objectSortMode==="task_count"?(d,h)=>c(h)-c(d)||s(d,h):(d,h)=>c(d)-c(h)||s(d,h)),i}_renderObjectCard(t,e){let i=this._lang,s=e.children.get(t.entry_id)??[],a=p=>p.tasks.some(g=>bi(g.status)),c=p=>_r(e,p).some(a),d=c(t),h=this._objBulkMode&&this._view==="all_objects";return l`
-      <div class="object-card${d?" object-card-overdue":""}${h?" selectable":""}${h&&this._objBulkSelected.has(t.entry_id)?" bulk-selected":""}"
-        data-entry-id=${t.entry_id}
-        @click=${()=>h?this._toggleObjBulk(t.entry_id):this._showObject(t.entry_id)}>
-        ${h?l`<label class="obj-bulk-check bulk-check" @click=${p=>p.stopPropagation()}>
-              <input type="checkbox" .checked=${this._objBulkSelected.has(t.entry_id)} @change=${()=>this._toggleObjBulk(t.entry_id)} />
-            </label>`:u}
-        ${d?l`<span class="overdue-dot" title="${r("has_overdue",i)}"></span>`:u}
-        <div class="object-card-header">
-          <span class="object-card-name">${this._objRef(t.object)}${t.object.name}</span>
-          ${t.object.paused?l`<span class="paused-badge" title="${r("object_paused_badge",i)}${t.object.paused_until?` \u2014 ${q(t.object.paused_until,i)}`:""}">
-                <ha-icon icon="mdi:pause-circle-outline"></ha-icon>
-              </span>`:u}
-          ${t.object.document_count?l`<span class="doc-badge" title="${Zr(t.object.document_count,i)}">
-                <ha-icon icon="mdi:paperclip"></ha-icon>${t.object.document_count}
-              </span>`:u}
-          <span class="object-card-count">${s.length&&!t.tasks.length?mt("sub_objects_count","sub_objects_count_one",s.length,i):mt("templates_task_count","templates_task_count_one",t.tasks.length,i)}</span>
-        </div>
-        ${t.object.manufacturer||t.object.model?l`<div class="object-card-meta">${[t.object.manufacturer,t.object.model].filter(Boolean).join(" ")}</div>`:u}
-        ${s.length?l`<div class="object-card-children" aria-label=${r("sub_objects",i)}>
-              ${s.map(p=>{let g=e.children.get(p.entry_id)?.length??0;return l`<button class="object-child-chip${c(p)?" overdue":""}"
-                  data-entry-id=${p.entry_id}
-                  title=${c(p)?`${p.object.name}: ${r("has_overdue",i)}`:p.object.name}
-                  @click=${m=>{m.stopPropagation(),this._showObject(p.entry_id)}}
-                  ><span class="object-child-name">${p.object.name}</span>${g?l`<span class="object-child-count">${g}</span>`:u}</button>`})}
-            </div>`:t.tasks.length===0?l`<div class="object-card-empty">${r("no_tasks_yet",i)}</div>`:u}
-      </div>
-    `}_setObjectViewMode(t){this._objectViewMode=t;try{Y(L.objectView,t)}catch{}}_renderAllParts(){let t=this._lang,e=this._allParts,i=e?this._searchAllParts(e):null,s=i?i.rows:null,a=this.narrow||this.tight;return l`
-      <div class="sibling-views">
-        <button class="sibling-view-chip" @click=${()=>this._showAllObjects()}>
-          <ha-icon icon="mdi:devices"></ha-icon> ${r("all_objects",t)}
-        </button>
-        <button class="sibling-view-chip" data-view="all_areas" @click=${()=>this._showAllAreas()}>
-          <ha-icon icon="mdi:floor-plan"></ha-icon> ${r("all_areas",t)}
-        </button>
-      </div>
-      <div class="filter-bar parts-filter-bar">
-        <label class="parts-find">
-          <ha-icon icon="mdi:barcode-scan"></ha-icon>
-          <input
-            type="search"
-            class="search-input parts-find-input"
-            enterkeyhint="search"
-            autocomplete="off"
-            aria-label=${r("parts_find_placeholder",t)}
-            placeholder=${r("parts_find_placeholder",t)}
-            .value=${this._partsQuery}
-            @input=${c=>{this._partsQuery=c.target.value,this._partsCodeTarget="",this._partsForm=null}}
-            @keydown=${c=>{c.key==="Enter"&&(c.preventDefault(),this._onPartsFind())}}
-          />
-        </label>
-        <ha-button appearance="plain" @click=${()=>this._exportPartsCsv()}>
-          <ha-icon icon="mdi:file-delimited-outline"></ha-icon> ${r("settings_export_csv",t)}
-        </ha-button>
-      </div>
-      ${this._renderPartsCodeUnknown(i,t)}
-      ${s===null||e===null?l`<div class="empty-state">…</div>`:e.length===0?l`<div class="empty-state">${r("parts_section",t)}: 0</div>`:s.length===0?i?.code?u:l`<div class="empty-state">${r("parts_find_none",t)}</div>`:a?l`<maintenance-parts-list
-            class="all-parts-list"
-            linked
-            .hass=${this.hass}
-            .rows=${s}
-            .form=${this._isOperator?null:this._partsForm}
-            @part-form-changed=${c=>this._partsForm=c.detail}
-            @part-open=${c=>this._showObject(c.detail.entryId)}
-            @parts-changed=${c=>this._afterPartBooked(c.detail.bought)}
-          ></maintenance-parts-list>`:this._renderAllPartsTable(s,t)}
-    `}_renderAllPartsTable(t,e){let i=this._currencySymbol,s=!this._isOperator;return l`
-      <div class="objects-table-wrap">
-        <table class="objects-table all-parts-table">
-          <thead>
-            <tr>
-              <th>${r("part_name",e)}</th>
-              <th>${r("part_stock",e)}</th>
-              ${s?l`<th class="ap-actions" aria-label=${r("actions",e)}></th>`:u}
-              <th>${r("part_reorder_threshold",e)}</th>
-              <th>${r("part_cost",e)}</th>
-              <th>${r("part_storage_location",e)}</th>
-              <th>${r("parts_used_by",e)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${t.map(a=>{let c=`${a.entry_id}|${a.part_id}`,d=s&&this._partsForm?.key===c?this._partsForm.kind:null,h=a.stock!==null?ii(a.batches,a.unit,e):u;return l`
-                <tr class="objects-table-row ${d?"ap-open":""}" data-part=${c} @click=${()=>this._showObject(a.entry_id)}>
-                  <td class="ap-name">
-                    <span class="objects-table-name">${this._objRef(this._getObject(a.entry_id)?.object)}${a.name}</span>
-                    ${a.low?l`<ha-icon class="part-low-icon" icon="mdi:cart-arrow-down"
-                          title="${r("part_reorder_threshold",e)}: ${a.reorder_threshold}"></ha-icon>`:u}
-                    ${a.object_name||h!==u?l`<span class="ap-meta">${a.object_name?l`<span class="ap-object">${a.object_name}</span>`:u}${h}</span>`:u}
-                  </td>
-                  <td class="all-parts-stock">${a.stock!==null?Rt(a.stock,a.unit,e):"\u2014"}</td>
-                  ${s?l`<td class="ap-actions"
-                        @click=${p=>p.stopPropagation()}
-                        @part-form-open=${p=>this._togglePartsForm(c,p.detail.kind)}>
-                        <span class="ap-actions-inner">${this._renderAllPartsUse(a,d==="use")}${this._renderAllPartsBought(a,d==="buy")}</span>
-                      </td>`:u}
-                  <td>${a.reorder_threshold??"\u2014"}</td>
-                  <td>${a.cost!=null?a.package_size?`${tt(a.cost,i,e)} / ${Rt(a.package_size,a.unit??void 0,e)}`:tt(a.cost,i,e):"\u2014"}</td>
-                  <td class="ap-storage">${a.storage_location||"\u2014"}</td>
-                  <td class="ap-used">
-                    ${a.consumers.length===0?"\u2014":a.consumers.map(p=>l`
-                          <span
-                            class="part-consumer-chip${p.pooled?" pooled":""}"
-                            title=${`${p.object_name??""}: ${p.task_name??p.task_id} (\xD7${p.quantity})`}
-                          >${p.pooled?`${p.object_name} \xB7 `:""}${p.task_name??p.task_id}</span>
-                        `)}
-                  </td>
-                </tr>
-                ${d?d!=="uncounted"?l`<tr class="ap-form-row" data-form-for=${c}>
-                      <td colspan="7">${this._renderAllPartsForm(a,d)}</td>
-                    </tr>`:typeof a.stock=="number"?u:l`<tr class="ap-form-row ap-not-counted" data-note-for=${c}>
-                      <td colspan="7"><span role="status" style="font-size:13px;color:var(--secondary-text-color)">${r("parts_code_not_counted",e)}</span></td>
-                    </tr>`:u}
-              `})}
-          </tbody>
-        </table>
-      </div>
-    `}_togglePartsForm(t,e){let i=this._partsForm?.key===t&&this._partsForm.kind===e;this._partsForm=i?null:{key:t,kind:e},i||this._revealPartsForm()}_closePartsForm(t,e=!0){let i=this._partsForm;!i||i.key!==t.key||i.kind!==t.kind||(this._partsForm=null,e&&this.updateComplete.then(()=>{[...this.shadowRoot?.querySelectorAll(".all-parts-table tr[data-part]")??[]].find(a=>a.dataset.part===i.key)?.querySelector(i.kind==="buy"?"td.ap-actions ms-part-purchase":"td.ap-actions ms-part-use")?.focus()}))}_revealPartsForm(){this.updateComplete.then(()=>this.shadowRoot?.querySelector(".ap-form-row")?.scrollIntoView({block:"nearest"}))}_renderAllPartsUse(t,e){return typeof t.stock=="number"&&t.stock>0?l`<ms-part-use
-      ?current=${e}
-      .hass=${this.hass}
-      .entryId=${t.entry_id}
-      .sparePart=${{id:t.part_id,unit:t.unit??void 0,package_size:t.package_size??void 0}}
-    ></ms-part-use>`:u}_renderAllPartsBought(t,e){return typeof t.stock!="number"?u:l`<ms-part-purchase
-      ?current=${e}
-      .hass=${this.hass}
-      .entryId=${t.entry_id}
-      .sparePart=${this._purchasablePart(t)}
-    ></ms-part-purchase>`}_purchasablePart(t){return{id:t.part_id,unit:t.unit??void 0,package_size:t.package_size??void 0,cost:t.cost??void 0,restock_quantity:t.on_order?.quantity??t.restock_quantity??void 0,shelf_life_days:t.shelf_life_days??void 0,reuse:t.reuse??void 0}}_renderAllPartsForm(t,e){let i=!!this._getObject(t.entry_id)?.object.battery_fleet,s=ti(t,this._partsCostMode,i)==="use",a={key:`${t.entry_id}|${t.part_id}`,kind:e};return ze(`${t.entry_id}|${t.part_id}|${e}`,e==="buy"?l`<ms-part-purchase
-            form-only
-            .hass=${this.hass}
-            .entryId=${t.entry_id}
-            .sparePart=${this._purchasablePart(t)}
-            .currencySymbol=${this._currencySymbol}
-            ?onUse=${s}
-            @part-bought=${()=>this._afterPartBooked(!0,a)}
-            @part-form-close=${()=>this._closePartsForm(a)}
-          ></ms-part-purchase>`:l`<ms-part-use
-            form-only
-            .hass=${this.hass}
-            .entryId=${t.entry_id}
-            .sparePart=${{id:t.part_id,unit:t.unit??void 0,package_size:t.package_size??void 0}}
-            ?notBooked=${s}
-            @part-used=${()=>this._afterPartBooked(!1,a)}
-            @part-form-close=${()=>this._closePartsForm(a)}
-          ></ms-part-use>`)}_searchAllParts(t){return Rs(t,this._partsQuery,e=>[e.name,e.object_name,e.mpn,e.vendor,e.storage_location])}async _onPartsFind(){let t=this._allParts;if(!t||this._isOperator)return;let e=this._searchAllParts(t);if(!e.code||e.rows.length!==1)return;let i=e.rows[0];this._partsForm={key:`${i.entry_id}|${i.part_id}`,kind:typeof i.stock=="number"?"buy":"uncounted"},this._revealPartsForm()}_afterPartBooked(t,e=null){let i=t&&!!Ai(this._partsQuery);e&&this._closePartsForm(e,!i),i&&(this._partsQuery="",this.updateComplete.then(()=>this.shadowRoot?.querySelector(".parts-find-input")?.focus())),this._loadAllParts(),this._loadData()}_renderPartsCodeUnknown(t,e){if(!t?.code||t.rows.length>0)return u;let i=this._allParts??[],s=t.code;return l`
-      <div class="parts-code-unknown" role="status">
-        <ha-icon icon="mdi:barcode-off"></ha-icon>
-        <div class="parts-code-unknown-body">
-          <span class="parts-code-unknown-text">${r("parts_code_unknown",e).replace("{code}",s)}</span>
-          ${this._isOperator||i.length===0?u:l`
-            <div class="parts-code-add-row">
-              <select class="parts-code-target" aria-label=${r("parts_code_choose",e)}
-                @change=${a=>{this._partsCodeTarget=a.target.value}}>
-                <option value="" ?selected=${!this._partsCodeTarget}>${r("parts_code_choose",e)}</option>
-                ${i.map(a=>{let c=`${a.entry_id}|${a.part_id}`;return l`<option value=${c} ?selected=${this._partsCodeTarget===c}>${a.name}${a.object_name?` \xB7 ${a.object_name}`:""}</option>`})}
-              </select>
-              <ha-button appearance="filled" class="parts-code-add" .disabled=${!this._partsCodeTarget}
-                @click=${()=>{this._addPartCode(s)}}>${r("parts_code_add",e)}</ha-button>
-            </div>`}
-        </div>
-      </div>`}async _addPartCode(t){let e=(this._allParts??[]).find(s=>`${s.entry_id}|${s.part_id}`===this._partsCodeTarget);!e||await U(this,{type:"maintenance_supporter/part/update",entry_id:e.entry_id,part_id:e.part_id,name:e.name,alt_gtins:[...e.alt_gtins??[],t]},{lang:this._lang,onError:s=>this._showToast(s)})===void 0||(this._partsCodeTarget="",this._partsFindPending=!0,await this._loadAllParts(),this._loadData())}_renderAllAreas(){let t=this._lang;return this._ensureAreaUi(),l`
-      <div class="sibling-views">
-        <button class="sibling-view-chip" @click=${()=>this._showAllObjects()}>
-          <ha-icon icon="mdi:devices"></ha-icon> ${r("all_objects",t)}
-        </button>
-        <button class="sibling-view-chip" @click=${()=>this._showAllParts()}>
-          <ha-icon icon="mdi:package-variant-closed"></ha-icon> ${r("all_parts",t)}
-        </button>
-      </div>
-      <maintenance-areas-view
-        .hass=${this.hass}
-        .objects=${this._objects}
-        .showArchived=${this._showArchived}
-        .currencySymbol=${this._currencySymbol}
-        @open-area=${e=>this._showArea(e.detail.areaKey)}
-        @archived-toggle=${()=>{this._showArchived=!this._showArchived}}
-      ></maintenance-areas-view>
-    `}_renderArea(){if(!this._selectedAreaId)return u;let t=this._lang;return this._ensureAreaUi(),l`
-      <maintenance-area-view
-        .hass=${this.hass}
-        .areaKey=${this._selectedAreaId}
-        .objects=${this._objects}
-        .showArchived=${this._showArchived}
-        .currencySymbol=${this._currencySymbol}
-        .userName=${e=>this._userService?.getUserName(e)??null}
-        @open-object=${e=>this._showObject(e.detail.entryId)}
-        @open-task=${e=>this._showTask(e.detail.entryId,e.detail.taskId)}
-      ></maintenance-area-view>
-    `}_exportPartsCsv(){let t=this._allParts||[],e=c=>{let d=c==null?"":String(c);return/[",\n;]/.test(d)?`"${d.replace(/"/g,'""')}"`:d},s=[["name","object","stock","unit","reorder_threshold","unit_cost","storage_location","vendor","used_by"].join(",")];for(let c of t)s.push([e(c.name),e(c.object_name),e(c.stock),e(c.unit),e(c.reorder_threshold),e(c.cost),e(c.storage_location),e(c.vendor),e(c.consumers.map(d=>`${d.object_name??""}/${d.task_name??d.task_id}\xD7${d.quantity}`).join(" | "))].join(","));let a=yt();xi(s.join(`
-`),`maintenance_parts_${a}.csv`,"text/csv;charset=utf-8")}async _exportObjectsCsv(){let t=await U(this,{type:"maintenance_supporter/objects/csv"},{onError:i=>this._showToast(i)});if(!t)return;let e=yt();xi(t.csv,`maintenance_objects_${e}.csv`,"text/csv;charset=utf-8")}_renderObjectsTable(t){let e=this._lang,i=this._objectsTableColumns,s=this._objTableSort;s&&fs(t,this._objColumnCompare(s.key,s.dir));let a=wa(t,d=>this._objTreeOpen.has(d)),c=t.children.size>0;return l`
-      <div class="objects-table-wrap">
-        <table class="objects-table">
-          <thead>
-            <tr>
-              ${this._objBulkMode?l`<th class="oc-bulk"></th>`:u}
-              ${i.map(d=>{let h=Ln.find(g=>g.key===d);if(!h||h.key==="actions")return l`<th class="oc-${d}"></th>`;let p=s?.key===d;return l`<th class="oc-${d}" aria-sort=${p?s.dir==="asc"?"ascending":"descending":"none"}>
-                  <button class="area-sort ${p?"active":""}" title=${r("sort_label",e)} @click=${()=>this._setObjTableSort(d)}>
-                    ${r(h.labelKey,e)}
-                    ${p?l`<ha-icon icon=${s.dir==="asc"?"mdi:arrow-up":"mdi:arrow-down"}></ha-icon>`:u}
-                  </button>
-                </th>`})}
-            </tr>
-          </thead>
-          <tbody>
-            ${a.map(({obj:d,depth:h})=>l`
-              <tr class="objects-table-row${this._objBulkMode&&this._objBulkSelected.has(d.entry_id)?" bulk-selected":""}${h?" sub-object-row":""}"
-                data-entry-id=${d.entry_id}
-                @click=${()=>this._objBulkMode?this._toggleObjBulk(d.entry_id):this._showObject(d.entry_id)}>
-                ${this._objBulkMode?l`<td class="oc-bulk"><input type="checkbox" .checked=${this._objBulkSelected.has(d.entry_id)}
-                      @click=${p=>p.stopPropagation()} @change=${()=>this._toggleObjBulk(d.entry_id)} /></td>`:u}
-                ${i.map(p=>p==="name"?this._renderObjectNameCell(d,e,h,t.children.get(d.entry_id)?.length??0,c):this._renderObjectCell(p,d,e))}
-              </tr>
-            `)}
-          </tbody>
-        </table>
-      </div>
-    `}_setObjTableSort(t){let e=this._objTableSort;this._objTableSort=t===null?null:e?.key===t?{key:t,dir:e.dir==="asc"?"desc":"asc"}:{key:t,dir:t==="task_count"?"desc":"asc"};let i=this._objTableSort;Y(L.objectTableSort,i?`${i.key}:${i.dir}`:"")}_objColumnValue(t,e){let i=e.object;switch(t){case"name":return i.name;case"ref_no":return Xt(i)||null;case"area_id":return i.area_id&&Ei(i.area_id,this.hass?.areas,"")||null;case"documentation_url":return vt(i.documentation_url)||(i.manual_docs||[]).length?1:null;case"notes":return cr(i.notes)||null;case"task_count":return e.tasks.length;default:{let s=i[t];return typeof s=="string"&&s.trim()?s:null}}}_objColumnCompare(t,e){let i=e==="asc"?1:-1,s=(a,c)=>a.object.name.localeCompare(c.object.name,this._lang);return(a,c)=>{let d=this._objColumnValue(t,a),h=this._objColumnValue(t,c);return d===null||h===null?d===h?s(a,c):d===null?1:-1:(typeof d=="number"&&typeof h=="number"?d-h:String(d).localeCompare(String(h),this._lang,{numeric:!0,sensitivity:"base"}))*i||s(a,c)}}_renderObjectNameCell(t,e,i=0,s=0,a=!1){let c=t.object,d=this._objTreeOpen.has(t.entry_id),h=d?r("sub_objects_hide",e):r("sub_objects_show",e);return l`<td class="oc-name" style=${i?`padding-left: ${12+i*22}px`:""}>
-      ${s?l`<button class="object-tree-toggle" type="button" aria-expanded=${d?"true":"false"}
-            aria-label=${h} title=${h}
-            @click=${p=>{p.stopPropagation(),this._toggleObjTree(t.entry_id)}}
-            ><ha-icon icon=${d?"mdi:chevron-down":"mdi:chevron-right"}></ha-icon></button>`:a?l`<span class="object-tree-spacer"></span>`:u}
-      <span class="objects-table-name">${this._objRef(c)}${c.name}</span>
-      ${s&&!d?l`<span class="object-tree-count" title=${r("sub_objects",e)}>${s}</span>`:u}
-      ${c.document_count?l`<span class="doc-badge" title="${Zr(c.document_count,e)}">
-            <ha-icon icon="mdi:paperclip"></ha-icon>${c.document_count}
-          </span>`:u}
-    </td>`}_toggleObjTree(t){let e=new Set(this._objTreeOpen);e.has(t)?e.delete(t):e.add(t),this._objTreeOpen=e,Y(L.objectTreeOpen,JSON.stringify([...e]))}_renderObjectCell(t,e,i){let s=e.object;switch(t){case"name":return this._renderObjectNameCell(e,i);case"manufacturer":return l`<td class="oc-manufacturer">${s.manufacturer||"\u2014"}</td>`;case"model":return l`<td class="oc-model">${s.model||"\u2014"}</td>`;case"serial_number":return l`<td class="oc-serial_number">${s.serial_number||"\u2014"}</td>`;case"installation_date":return l`<td class="oc-installation_date">${s.installation_date?q(s.installation_date,i):"\u2014"}</td>`;case"warranty_expiry":return l`<td class="oc-warranty_expiry">${this._renderWarrantyCell(s.warranty_expiry,i)}</td>`;case"area_id":{let a=Ei(s.area_id,this.hass?.areas,"\u2014");return l`<td class="oc-area_id">${a}</td>`}case"documentation_url":{let a=(s.manual_docs||[])[0];return l`<td class="oc-documentation_url">${vt(s.documentation_url)?l`<a href=${s.documentation_url} target="_blank" rel="noopener noreferrer"
-                @click=${c=>c.stopPropagation()}><ha-icon icon="mdi:file-document-outline"></ha-icon></a>`:a?l`<a href="#" title=${a.title}
-                  @click=${c=>{c.preventDefault(),c.stopPropagation(),this._openManualDoc(a)}}
-                  ><ha-icon icon="mdi:file-document-outline"></ha-icon></a>`:"\u2014"}</td>`}case"notes":{let a=cr(s.notes);return l`<td class="oc-notes" title=${a}>${a||"\u2014"}</td>`}case"task_count":return l`<td class="oc-task_count">${e.tasks.length}</td>`;case"ref_no":return l`<td class="oc-ref_no">${Xt(s)?`#${Xt(s)}`:"\u2014"}</td>`;case"actions":return l`<td class="oc-actions">
-          <button type="button" class="row-icon-btn obj-table-qr" title="${r("qr_code",i)}" aria-label=${r("qr_code",i)}
-            @click=${a=>{a.stopPropagation(),this._openQrForObject(e.entry_id,s.name)}}><ha-svg-icon .path=${bn}></ha-svg-icon></button>
-        </td>`;default:return l`<td></td>`}}_renderWarrantyCell(t,e){let i=kr(t);return i.kind==="none"?l`<span class="warranty-none">—</span>`:l`<span class="warranty-chip warranty-${i.kind}">${this._warrantyLabel(i,t,e)}</span>`}async _onSettingsChanged(){await this._loadData()}_renderGroupsSection(){if(!this._features.groups)return u;let t=Object.entries(this._groups),e=this._lang;return l`
-      <div class="groups-section">
-        <div class="groups-header">
-          <h3>${r("groups",e)}</h3>
-          <ha-button appearance="plain" @click=${()=>this._openGroupCreate()}>
-            ${r("new_group",e)}
-          </ha-button>
-        </div>
-        ${t.length===0?l`<div class="hint">${r("no_groups",e)}</div>`:l`
-            <div class="groups-grid">
-              ${t.map(([i,s])=>{let a=s.task_refs.map(c=>this._getTask(c.entry_id,c.task_id)?.name).filter(Boolean);return l`
-                  <div class="group-card">
-                    <div class="group-card-head">
-                      <div class="group-card-name">${s.name}</div>
-                      <div class="group-card-actions">
-                        <ha-icon-button title="${r("edit",e)}" @click=${()=>this._openGroupEdit(i)}>
-                          <ha-svg-icon path="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"></ha-svg-icon>
-                        </ha-icon-button>
-                        <ha-icon-button title="${r("delete",e)}" @click=${()=>this._deleteGroup(i,s.name)}>
-                          <ha-svg-icon path="M19 4h-3.5l-1-1h-5l-1 1H5v2h14M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12z"></ha-svg-icon>
-                        </ha-icon-button>
-                      </div>
-                    </div>
-                    ${s.description?l`<div class="group-card-desc">${s.description}</div>`:u}
-                    <div class="group-card-tasks">
-                      ${a.length>0?a.map(c=>l`<span class="group-task-chip">${c}</span>`):l`<span style="font-size:12px;color:var(--secondary-text-color)">${r("no_tasks_short",e)}</span>`}
-                    </div>
-                  </div>
-                `})}
-            </div>
-          `}
-      </div>
-    `}_openGroupCreate(){this.shadowRoot.querySelector("maintenance-group-dialog")?.openCreate()}_openGroupEdit(t){let e=this._groups[t];e&&this.shadowRoot.querySelector("maintenance-group-dialog")?.openEdit(t,e)}async _deleteGroup(t,e){await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:r("delete_group",this._lang),message:r("delete_group_confirm",this._lang).replace("{name}",e),confirmText:r("delete",this._lang),danger:!0})&&await this._runAction({type:"maintenance_supporter/group/delete",group_id:t})}_renderBudgetTiles(){let t=this._budget;if(!t)return u;let e=this._lang,i=this._currencySymbol,s=(a,c,d)=>{if(d!==null){let{pct:h,level:p}=Sl(c,d,t.alert_threshold_pct),g={danger:"var(--error-color, #f44336)",warning:"var(--warning-color, #ff9800)",ok:"var(--success-color, #4caf50)"}[p];return l`
-          <div class="stat-item budget-tile" title="${a}: ${tt(c,i,e)} / ${tt(d,i,e)}">
-            <span class="stat-value budget-tile-value">${tt(c,i,e)}</span>
-            <span class="budget-tile-max">/ ${tt(d,i,e)}</span>
-            <div class="budget-tile-bar"><div style="width:${h}%; background:${g}"></div></div>
-            <span class="stat-label">${a}</span>
-          </div>
-        `}return l`
-        <div class="stat-item budget-tile" title="${a}: ${tt(c,i,e)}">
-          <span class="stat-value budget-tile-value">${tt(c,i,e)}</span>
-          <span class="stat-label">${a}</span>
-        </div>
-      `};return l`
-      ${s(r("budget_monthly",e),t.monthly_spent||0,t.monthly_budget>0?t.monthly_budget:null)}
-      ${s(r("budget_yearly",e),t.yearly_spent||0,t.yearly_budget>0?t.yearly_budget:null)}
-    `}_renderRows(t){let e=this._splitActive(),i=[this._lang,_i(this._lang),this.hass?.locale,this._bulkMode,this._bulkSelected,e&&this._selectedEntryId,e&&this._selectedTaskId,e,this._miniStatsData,this._actionLoading,this._rowActionStyle,this.narrow,this.tight];return Ya(t,Qr,s=>Xa([s,...i],()=>this._renderOverviewRow(s)))}_renderOverviewRow(t){let e=this._lang,i=t.schedule_type==="time_based"||t.cycle_days?ws(t):0,s=i>0,a=0,c=Yi.ok,d=!1;if(s&&t.days_until_due!==null){let f=ks(t.interval_days,t.days_until_due,t.interval_unit,i);a=f.pct,d=f.overflow,t.status==="overdue"?c=Yi.overdue:t.status==="due_soon"&&(c=Yi.due_soon)}let h=t.area_id?this.hass?.areas?.[t.area_id]?.name:null,p=this._peopleOf(t).filter(f=>f!==null),g=t.group_names.length>0||h||p.length>0,m=this._bulkMode&&this._bulkSelected.has(this._bulkKey(t));return l`
-      <div class="task-row${t.enabled?"":" task-disabled"}${m?" bulk-selected":""}${this._splitActive()&&t.entry_id===this._selectedEntryId&&t.task_id===this._selectedTaskId?" selected":""}">
-        ${this._bulkMode?l`
-          <label class="cell bulk-check" @click=${f=>f.stopPropagation()}>
-            <input type="checkbox" .checked=${m} @change=${()=>this._toggleBulkRow(t)} />
-          </label>
-        `:u}
-        <span class="cell-badges">
-          ${this._statusBadge(t)}
-          ${t.enabled?u:l`<span class="badge-disabled">${r("disabled",e)}</span>`}
-          ${t.nfc_tag_id?l`<span class="nfc-badge" title="${r("nfc_linked",e)}"><ha-svg-icon .path=${rr}></ha-svg-icon></span>`:u}
-          ${t.priority==="high"?l`<span class="priority-badge priority-high" title="${r("priority_high",e)}"><ha-svg-icon .path=${er}></ha-svg-icon></span>`:u}
-          ${t.priority==="low"?l`<span class="priority-badge priority-low" title="${r("priority_low",e)}"><ha-svg-icon .path=${gn}></ha-svg-icon></span>`:u}
-        </span>
-        <span class="row-head">
-          <span class="cell object-name" @click=${f=>{f.stopPropagation(),this._showObject(t.entry_id)}}>${t.object_name}</span>
-          <span class="cell task-name" @click=${()=>this._showTask(t.entry_id,t.task_id)}>${this._listRef(t.entry_id,t.task_id)}${Pe(t.task_name,t.next_event_titles,t.trigger_detail)}</span>
-        </span>
-        <span class="task-sub${g?"":" task-sub-empty"}">
-          ${t.group_names.length>0?l`
-            <span class="sub-chip" title="${r("groups",e)}">
-              <ha-svg-icon .path=${ir}></ha-svg-icon>${t.group_names.join(", ")}
-            </span>`:u}
-          ${h?l`
-            <span class="sub-chip">
-              <ha-svg-icon .path=${sr}></ha-svg-icon>${h}
-            </span>`:u}
-          ${hr(p,"sub-chip")}
-          ${(t.labels||[]).map(f=>l`
-            <span class="sub-chip label-chip" title="${r("labels",e)}">
-              <ha-svg-icon .path=${vn}></ha-svg-icon>${f}
-            </span>`)}
-        </span>
-        <span class="cell type">${ar(t.type,e)}</span>
-        <span class="due-cell" @click=${()=>this._showTask(t.entry_id,t.task_id)}>
-          ${Nr(t.days_until_due,t.last_performed,e)}
-          ${s?l`<div class="days-bar"><div class="days-bar-fill${d?" overflow":""}" style="width:${a}%;background:${c}"></div></div>`:u}
-          ${t.trigger_config?Hr(t,{trend:zr(t,this._miniStatsData),lang:e}):!s&&t.trigger_active?l`<span style="color:var(--maint-triggered-color);font-weight:600">⚡</span>`:u}
-          ${Lr(t,this._miniStatsData,this._lang)}
-        </span>
-        ${this._renderRowActions(e,()=>this._openCompleteDialogForRow(t),()=>this._promptSkipTask(t.entry_id,t.task_id),t.allow_skip,this._isQuick(t),Ti(t),ae(t))}
-      </div>
-    `}_actionStyle(){return this._rowActionStyle}async _dismissRowActionNotice(t){let e={row_action_notice_pending:!1};t&&(e.row_action_style="icons"),await U(this,{type:"maintenance_supporter/global/update",settings:e},{onError:s=>this._showToast(s)})!==void 0&&(this._rowActionNotice=!1,t&&(this._rowActionStyle="icons",mr("icons")),gs())}_renderRowActions(t,e,i,s=!0,a=!1,c=!1,d=!1){if(d)return l`<span class="row-actions"></span>`;if(c)return l`<span class="row-actions"><span class="self-completing" title=${r("completes_itself_help",t)}>${r("completes_itself",t)}</span></span>`;let h=this._actionStyle(),p=a?tr:Ki,g=a?r("qr_action_quick_complete",t):r("complete",t);return h==="buttons"||h==="buttons_compact"?h==="buttons_compact"&&(this.narrow||this.tight)?l`
-          <span class="row-actions as-buttons compact">
-            <ha-button size="small" appearance="accent" variant="success" title="${g}" aria-label="${g}" @click=${f=>{f.stopPropagation(),e()}}>
-              <ha-svg-icon .path=${p}></ha-svg-icon>
-            </ha-button>
-            ${s?l`
-              <ha-button size="small" appearance="outlined" variant="warning" title="${r("skip",t)}" aria-label="${r("skip",t)}" ?disabled=${this._actionLoading} @click=${f=>{f.stopPropagation(),i?.()}}>
-                <ha-svg-icon .path=${Gi}></ha-svg-icon>
-              </ha-button>`:u}
-          </span>`:l`
-        <span class="row-actions as-buttons">
-          <ha-button size="small" appearance="accent" variant="success" title="${g}" @click=${f=>{f.stopPropagation(),e()}}>
-            <ha-svg-icon slot="start" .path=${Ki}></ha-svg-icon>${r("complete",t)}
-          </ha-button>
-          ${s?l`
-            <ha-button size="small" appearance="outlined" variant="warning" title="${r("skip",t)}" ?disabled=${this._actionLoading} @click=${f=>{f.stopPropagation(),i?.()}}>
-              <ha-svg-icon slot="start" .path=${Gi}></ha-svg-icon>${r("skip",t)}
-            </ha-button>`:u}
-        </span>`:l`
-      <span class="row-actions">
-        <button type="button" class="row-icon-btn btn-complete${a?" quick":""}" title="${g}" aria-label=${g}
-          @click=${m=>{m.stopPropagation(),e()}}><ha-svg-icon .path=${a?tr:Ki}></ha-svg-icon></button>
-        ${s?l`
-          <button type="button" class="row-icon-btn btn-skip" title="${r("skip",t)}" aria-label=${r("skip",t)} ?disabled=${this._actionLoading}
-            @click=${m=>{m.stopPropagation(),i?.()}}><ha-svg-icon .path=${Gi}></ha-svg-icon></button>`:u}
-      </span>`}_isQuick(t){return Oe(this._getTask(t.entry_id,t.task_id))}_openCompleteDialogForRow(t){let i=this._objects.find(s=>s.entry_id===t.entry_id)?.tasks.find(s=>s.id===t.task_id);this._openCompleteDialog(t.entry_id,t.task_id,t.task_name,this._features.checklists?i?.checklist:void 0,this._features.adaptive&&!!i?.adaptive_config?.enabled)}_renderObjectDetail(){if(!this._selectedEntryId)return u;let t=this._getObject(this._selectedEntryId);if(!t)return l`<p>Object not found.</p>`;this._objectWarmedUp=!0;let e=this._renderObjectPage(t);if(!this._objectSplitActive())return e;let i=this._selectedTaskId&&this._getTask(t.entry_id,this._selectedTaskId);return l`
-      <div class="split-layout object-split">
-        <div class="split-list">${e}</div>
-        <div class="split-pane">
-          ${i?this._renderTaskDetail():l`<div class="split-pane-empty"><ha-icon icon="mdi:cursor-default-click-outline"></ha-icon><p>${r("split_select_hint",this._lang)}</p></div>`}
-        </div>
-      </div>
-    `}_renderObjectPage(t,e=!1){let i=t.object,s=e?"":t.entry_id,a=this._lang,c=this._isOperator,d=t.tasks.filter(E=>E.archived).length,h=t.tasks.filter(E=>this._showArchived||!E.archived),p=this._arrangeObjects(this._objects.filter(E=>E.entry_id===t.entry_id||this._showArchived||!E.object.archived)),g=p.children.get(t.entry_id)??[],m=!c&&gr(t),f=l`
-        <div class="detail-header">
-          <h2>${i.name} ${We(Xt(i),r("ref_number",a))}</h2>
-          <div class="action-buttons">
-            ${c?u:l`
-              <ha-button appearance="filled" @click=${()=>{this._ui("maintenance-task-dialog").then(E=>E?.openCreate(t.entry_id))}}>${r("add_task",a)}</ha-button>
-              <ha-button appearance="plain" @click=${()=>{this._ui("maintenance-object-dialog").then(E=>E?.openEdit(t.entry_id,i))}}>${r("edit",a)}</ha-button>
-            `}
-            <div class="more-menu-wrapper">
-              ${Lt()?It(l`<ha-icon-button slot="trigger" .disabled=${this._actionLoading} .label=${r("more_actions",a)} .path=${El}></ha-icon-button>`,this._objMenuEntries(t,m,c,a,!0)):l`<ha-icon-button .disabled=${this._actionLoading} .label=${r("more_actions",a)} .path=${El} @click=${()=>this._toggleObjMenu()}></ha-icon-button>
-                  ${this._objMenuOpen?He(this._objMenuEntries(t,m,c,a,!1),()=>this._closeObjMenu()):u}
-                  ${this._subObjMenu==="more"&&m?this._renderSubObjMenu(t.entry_id,a):u}`}
-            </div>
-          </div>
-        </div>
-        ${i.paused?l`<p class="meta paused-meta">
-              <ha-icon icon="mdi:pause-circle-outline"></ha-icon>
-              ${r("object_paused_badge",a)}${i.paused_until?l` — ${r("paused_until_label",a)} ${q(i.paused_until,a)}`:u}
-            </p>`:u}
-    `,y=l`
-        ${i.manufacturer||i.model?l`<p class="meta">${[i.manufacturer,i.model].filter(Boolean).join(" ")}</p>`:u}
-        ${i.serial_number?l`<p class="meta">${r("serial_number_label",a)}: ${i.serial_number}</p>`:u}
-        ${this._renderLineageLink(i.predecessor_entry_id,r("object_replaces",a))}
-        ${this._renderLineageLink(i.replaced_by_entry_id,r("object_replaced_by",a))}
-        ${i.area_id?l`<p class="meta">${r("area",a)}:
-              <a href="#" class="object-area-link" @click=${E=>{E.preventDefault(),this._showArea(i.area_id)}}
-                >${pr(i.area_id,this.hass?.areas,r("no_area",a))}</a></p>`:u}
-        ${i.place?l`<p class="meta place-meta">
-              <ha-icon icon="mdi:map-marker-outline"></ha-icon>
-              ${r("filter_place",a)}: ${i.place_name||i.place}${i.remind_on_site?l` · ${r("remind_on_site",a)}`:u}
-              ${i.place_missing?l`<span class="place-missing-badge">${r("place_missing",a)}</span>`:u}
-            </p>`:u}
-        ${vt(i.documentation_url)?l`<p class="meta">${r("documentation_url_label",a)}:
-              <a href=${i.documentation_url} target="_blank" rel="noopener noreferrer">${i.documentation_url}</a>
-            </p>`:(i.manual_docs||[]).length?l`<p class="meta">${r("documentation_url_label",a)}:
-                ${i.manual_docs.slice(0,3).map((E,O)=>l`${O>0?" \xB7 ":""}<a href="#"
-                    @click=${S=>{S.preventDefault(),this._openManualDoc(E)}}>${E.title}</a>`)}${i.manual_docs.length>3?l` … +${i.manual_docs.length-3}`:u}
-              </p>`:u}
-        ${i.installation_date?l`<p class="meta">${r("installed",a)}: ${q(i.installation_date,a)}</p>`:u}
-        ${i.warranty_expiry?this._renderWarrantyMeta(i.warranty_expiry,a):u}
-        ${i.notes?l`<div class="object-notes">
-              <div class="object-notes-label">${r("object_notes_label",a)}</div>
-              <div class="object-notes-body">${ns(i.notes)}</div>
-            </div>`:u}
-    `,k=l`
-        ${g.length?this._renderObjectSection("children",r("sub_objects",a),g.length,()=>l`
-        <h3 class="sub-objects-head"><span>${r("sub_objects",a)} (${g.length})</span>${m?l`
-          <span class="sub-object-add-wrap">
-            ${Lt()?It(l`<ha-button slot="trigger" appearance="plain" class="add-sub-object">
-                    <ha-icon icon="mdi:plus"></ha-icon> ${r("add_sub_object",a)}
-                    <ha-icon icon="mdi:menu-down"></ha-icon>
-                  </ha-button>`,this._subObjEntries(t.entry_id,a),{placement:"bottom-start"}):l`<ha-button appearance="plain" class="add-sub-object" @click=${()=>this._toggleSubObjMenu("head")}>
-                  <ha-icon icon="mdi:plus"></ha-icon> ${r("add_sub_object",a)}
-                  <ha-icon icon="mdi:menu-down"></ha-icon>
-                </ha-button>
-                ${this._subObjMenu==="head"?this._renderSubObjMenu(t.entry_id,a):u}`}
-          </span>`:u}</h3>
-        <div class="objects-grid sub-objects">${g.map(E=>this._renderObjectCard(E,p))}</div>
-        `):u}
-    `,x=l`
-        ${this._renderObjectSection("tasks",r("tasks",a),h.length,()=>l`
-        <h3>${r("tasks",a)} (${h.length})${d>0?l`
-          <ha-button
-            class="archived-toggle ${this._showArchived?"active":""}"
-            appearance="plain"
-            @click=${()=>{this._showArchived=!this._showArchived}}
-          >
-            <ha-icon icon="mdi:archive-outline"></ha-icon>
-            ${this._showArchived?r("hide_archived",a):`${r("show_archived",a)} (${d})`}
-          </ha-button>`:u}</h3>
-        ${t.tasks.length===0?l`<div class="empty-state-centered">
-              <p class="empty">${r("no_tasks_yet",a)}</p>
-              <ha-button appearance="filled" @click=${()=>{this._ui("maintenance-task-dialog").then(E=>E?.openCreate(t.entry_id))}}>${r("add_first_task",a)}</ha-button>
-            </div>`:l`<div class="task-table object-tasks">${[...h].sort((E,O)=>be(E.status)-be(O.status)||(E.days_until_due??99999)-(O.days_until_due??99999)).map(E=>l`
-              <div class="task-row${E.enabled?"":" task-disabled"}${this._objectSplitActive()&&E.id===this._selectedTaskId?" selected":""}">
-                <span class="cell-badges">
-                  ${this._statusBadge(E)}
-                  ${E.enabled?u:l`<span class="badge-disabled">${r("disabled",a)}</span>`}
-                  ${E.nfc_tag_id?l`<span class="nfc-badge" title="${r("nfc_linked",a)}"><ha-icon icon="mdi:nfc-variant"></ha-icon></span>`:u}
-                  ${E.document_count?l`<span class="doc-badge" title="${Zr(E.document_count,a)}"><ha-icon icon="mdi:paperclip"></ha-icon>${E.document_count}</span>`:u}
-                </span>
-                <span class="cell task-name" @click=${()=>this._showTask(t.entry_id,E.id)}>${this._listRef(t.entry_id,E.id)}${Pe(E.name,E.next_event_titles,ji(E,this._lang))}</span>
-                <span class="task-sub${ye(E).length?"":" task-sub-empty"}">${Kr(E,O=>this._userService?.getUserName(O)??null,O=>this._userService?.getPerson(O)??null)}</span>
-                <span class="cell type">${ar(E.type,a)}</span>
-                <span class="due-cell" @click=${()=>this._showTask(t.entry_id,E.id)}>
-                  ${Nr(E.days_until_due,E.last_performed,a)}
-                  ${E.trigger_config?Hr(E,{trend:zr(E,this._miniStatsData),lang:a}):u}
-                  ${Lr(E,this._miniStatsData,this._lang)}
-                </span>
-                ${this._renderRowActions(a,()=>this._openCompleteDialog(t.entry_id,E.id,E.name,this._features.checklists?E.checklist:void 0,this._features.adaptive&&!!E.adaptive_config?.enabled),()=>this._promptSkipTask(t.entry_id,E.id),E.allow_skip,Oe(E),Ti(E),ae(E))}
-              </div>
-            `)}</div>`}
-        `)}
-    `,$=l`
-        ${this._renderObjectSection("documents",r("documents",a),typeof i.document_count=="number"?i.document_count:null,()=>l`
-        <maintenance-documents-section
-          .hass=${this.hass}
-          .entryId=${s}
-          .canWrite=${!c}
-        ></maintenance-documents-section>
-        `)}
-    `,b=l`
-        ${(t.parts||[]).length||!c?this._renderObjectSection("parts",r("parts_section",a),(t.parts||[]).length,()=>l`
-        <maintenance-parts-section
-          .hass=${this.hass}
-          .entryId=${s}
-          .parts=${t.parts||[]}
-          .canWrite=${!c}
-          .currencySymbol=${this._currencySymbol}
-          .partsCostMode=${this._partsCostMode}
-          .fleet=${!!i.battery_fleet}
-          .moveTargets=${this._objects.filter(E=>E.entry_id!==s&&!E.object.battery_fleet&&!E.object.archived_at).map(E=>({entry_id:E.entry_id,name:E.object.name})).sort((E,O)=>E.name.localeCompare(O.name))}
-          @parts-changed=${()=>this._loadData()}
-        ></maintenance-parts-section>
-        `):u}
-    `,j=l`
-        ${t.tasks.some(E=>(E.times_performed||0)>0||(E.history||[]).length>0)?this._renderObjectSection("history",r("object_history_section",a),null,()=>l`
-        <maintenance-object-history-section
-          .hass=${this.hass}
-          .entryId=${s}
-          .object=${i}
-          .tasks=${t.tasks}
-          .currencySymbol=${this._currencySymbol}
-          .userName=${E=>this._userService?.getUserName(E)??null}
-          @open-task=${E=>this._showTask(t.entry_id,E.detail.taskId)}
-        ></maintenance-object-history-section>
-        `):u}
-    `,w=!!(i.manufacturer||i.model||i.serial_number||i.predecessor_entry_id||i.replaced_by_entry_id||i.area_id||i.place||vt(i.documentation_url)||(i.manual_docs||[]).length||i.installation_date||i.warranty_expiry||i.notes),A=i.template_id&&!c?l`<maintenance-template-updates .hass=${this.hass} .entryId=${s}
-          @template-updates-applied=${()=>this._loadData()}></maintenance-template-updates>`:u,D=this.wide&&gt()?l`${f}${A}
-          <div class="object-columns">
-            <div class="object-col">${k}${x}${j}</div>
-            <div class="object-col">${w?l`<div class="object-meta">${y}</div>`:u}${$}${b}</div>
-          </div>`:l`${f}${A}${y}${k}${x}${$}${b}${j}`;return l`<div class="detail-section">${D}</div>`}_renderObjectSection(t,e,i,s){let a=this._lang,c=this._objectSectionOverride===t||!this._objectSectionsCollapsed.has(t),d=c?r("section_collapse",a):r("section_expand",a);return l`
-      <div class="obj-section ${t} ${c?"open":"collapsed"}" data-section=${t}>
-        <button class="obj-section-toggle" type="button"
-          aria-expanded=${c?"true":"false"}
-          aria-label=${d} title=${d}
-          @click=${()=>this._toggleObjectSection(t)}>
-          <ha-icon icon=${c?"mdi:chevron-up":"mdi:chevron-down"}></ha-icon>
-        </button>
-        ${c?l`<div class="obj-section-body">${s()}</div>`:l`<h3 class="obj-section-title" @click=${()=>this._toggleObjectSection(t)}>
-              ${e}${i!==null?l`<span class="obj-section-count">${i}</span>`:u}
-            </h3>`}
-      </div>
-    `}_renderNewMenu(t,e=!1){let i=a=>l`
-      <ha-button appearance=${e?"accent":"filled"} class="new-menu-button${e?" ms-fab":""}" size=${e?"large":u} slot=${a?"trigger":u}
-        @click=${a?u:c=>{c.stopPropagation(),this._toggleNewMenu()}}>
-        <ha-icon icon="mdi:plus"></ha-icon> ${r("add",t)}
-        <ha-icon icon="mdi:menu-down"></ha-icon>
-      </ha-button>`,s=[{label:r("new_task",t),icon:"mdi:clipboard-plus-outline",action:()=>{this._ui("maintenance-task-dialog").then(a=>a?.openCreate("",this._objects))}},{label:r("new_object",t).replace(/^\+\s*/,""),icon:"mdi:package-variant-closed-plus",action:()=>{this._ui("maintenance-object-dialog").then(a=>a?.openCreate())}},{label:r("templates_from",t),icon:"mdi:view-grid-plus-outline",action:()=>{this._openTemplateGallery()}},"divider",{label:r("adopt_problem_button",t),icon:"mdi:alert-circle-check-outline",action:()=>this._openAdoptProblemSensors()},{label:r("setups_button",t),icon:"mdi:auto-fix",action:()=>this._openSuggestedSetups()},this._batteryFleetSetupAvailable&&{label:r("battery_fleet_setup_button",t),icon:"mdi:battery-sync",action:()=>{this._setupBatteryFleet()}}];return l`
-      <div class="new-menu-wrapper${e?" ms-fab-wrapper":""}">
-        ${Lt()?It(i(!0),s,e?{placement:"top-end"}:{}):l`${i(!1)}${this._newMenuOpen?He(s,()=>this._closeNewMenu(),"new-menu-popup"):u}`}
-      </div>
-    `}_togglePopup(t,e,i){let s=!e();i(s),this._dropPopupCloser(t),s&&setTimeout(()=>{if(!e())return;let a=()=>{i(!1),this._dropPopupCloser(t)};this._popupClosers.set(t,a),document.addEventListener("click",a)},0)}_dropPopupCloser(t){let e=this._popupClosers.get(t);e&&document.removeEventListener("click",e),this._popupClosers.delete(t)}_toggleNewMenu(){this._togglePopup("new",()=>this._newMenuOpen,t=>{this._newMenuOpen=t})}_closeNewMenu(){this._newMenuOpen=!1}_isYoungInstall(){let t=this._objects.filter(i=>!i.object?.battery_fleet),e=t.reduce((i,s)=>i+s.tasks.length,0);return t.length<3&&e<8}_gsDismissed(){try{return new Set(JSON.parse(rt(L.gettingStartedDismissed)||"[]"))}catch{return new Set}}_dismissGettingStarted(t){let e=this._gsDismissed();e.add(t);try{Y(L.gettingStartedDismissed,JSON.stringify([...e]))}catch{}this.requestUpdate()}_maybeLoadResetOffers(){this._resetOffersLoaded||(this._resetOffersLoaded=!0,this.hass.connection.sendMessagePromise({type:"maintenance_supporter/integration_setups/reset_offers"}).then(t=>{this._resetOffersCount=(t.offers||[]).length}).catch(()=>{this._resetOffersCount=0}))}_maybeLoadGettingStarted(){this._maybeLoadResetOffers(),!(this._gsLoaded||!this._isYoungInstall())&&(this._gsLoaded=!0,this.hass.connection.sendMessagePromise({type:"maintenance_supporter/integration_setups/discover"}).then(t=>{this._gsSetupsCount=(t.setups||[]).length}).catch(()=>{this._gsSetupsCount=0}),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/problem_sensors/discover"}).then(t=>{this._gsAdoptCount=(t.sensors||[]).length}).catch(()=>{this._gsAdoptCount=0}))}_renderGettingStartedChips(t){let e=this._gsDismissed(),i=this._isYoungInstall(),s=[];return i&&this._gsSetupsCount>0&&!e.has("setups")&&s.push({id:"setups",icon:"mdi:auto-fix",text:mt("gs_setups_chip","gs_setups_chip_one",this._gsSetupsCount,t),run:()=>this._openSuggestedSetups()}),i&&this._gsAdoptCount>0&&!e.has("adopt")&&s.push({id:"adopt",icon:"mdi:alert-circle-check-outline",text:mt("gs_adopt_chip","gs_adopt_chip_one",this._gsAdoptCount,t),run:()=>this._openAdoptProblemSensors()}),this._resetOffersCount>0&&!e.has("resets")&&s.push({id:"resets",icon:"mdi:counter",text:mt("gs_reset_chip","gs_reset_chip_one",this._resetOffersCount,t),run:()=>this._openSuggestedSetups()}),this._batteryFleetSetupAvailable&&!e.has("fleet")&&s.push({id:"fleet",icon:"mdi:battery-sync",text:r("gs_fleet_chip",t),run:()=>this._setupBatteryFleet()}),s.length===0?u:l`
-      <div class="gs-chips-wrap">
-        <div class="gs-chips-label">${r("gs_label",t)}</div>
-        <div class="gs-chips">
-          ${s.map(a=>l`
-            <div class="gs-chip" @click=${()=>a.run()}>
-              <ha-icon icon="${a.icon}"></ha-icon>
-              <span>${a.text}</span>
-              <span class="gs-chip-x" title="${r("dismiss",t)}"
-                @click=${c=>{c.stopPropagation(),this._dismissGettingStarted(a.id)}}>
-                <ha-icon icon="mdi:close"></ha-icon>
-              </span>
-            </div>
-          `)}
-        </div>
-      </div>
-    `}_toggleObjMenu(){this._togglePopup("object",()=>this._objMenuOpen,t=>{this._objMenuOpen=t})}_closeObjMenu(){this._objMenuOpen=!1}_toggleMoreMenu(){this._togglePopup("more",()=>this._moreMenuOpen,t=>{this._moreMenuOpen=t})}_closeMoreMenu(){this._moreMenuOpen=!1}get _sparklineCtx(){return{lang:this._lang,hass:this.hass,detailStatsData:this._detailStatsData,hasStatsService:!!this._statsService,historyFallbackIds:this._statsService?.historyFallbackIds,isCounterEntity:de,rangeDays:this._chartRangeDays,setRangeDays:t=>this._setChartRange(t),hideOutliers:this._hideOutliers,setHideOutliers:t=>this._setHideOutliers(t),entryId:this._selectedEntryId??void 0}}_toggleSection(t){let e=new Set(this._collapsedSections);e.has(t)?e.delete(t):e.add(t),this._collapsedSections=e;try{Y(L.collapsedSections,JSON.stringify([...e]))}catch{}}_historyCtx(){let t=this._selectedEntryId&&this._selectedTaskId?this._getObject(this._selectedEntryId)?.tasks.find(a=>a.id===this._selectedTaskId):void 0,e=this._fullHistory,i=e&&e.entryId===this._selectedEntryId&&e.taskId===this._selectedTaskId&&e.entries.length>(t?.history||[]).length?e.entries:t?.history||[],s=i.filter(a=>a.reading_value!=null).sort((a,c)=>a.timestamp.localeCompare(c.timestamp));return{lang:this._lang,hass:this.hass,filter:this._historyFilter,search:this._historySearch,currencySymbol:this._currencySymbol,setFilter:a=>{this._historyFilter=a},setSearch:a=>{this._historySearch=a},openEdit:this._isOperator?void 0:a=>this._openHistoryEdit(a),readingUnit:t?.reading_unit??null,triggerUnit:we(this.hass,t)||null,stateRule:Si(t),task:t?{trigger_config:t.trigger_config,history:i}:null,taskRef:re(this._selectedEntryId?this._getObject(this._selectedEntryId)?.object:null,t),phaseNames:Object.fromEntries(Object.entries(t?.phases||{}).map(([a,c])=>[a,c.name])),readingDelta:a=>{let c=s.findIndex(d=>d.timestamp===a.timestamp);return c<=0?null:a.reading_value-s[c-1].reading_value},readingSlotDelta:(a,c)=>Gn(i,a,c)}}_taskDetailCtx(t=this._selectedEntryId,e=this._selectedTaskId){let i=this._getObject(t);return{lang:this._lang,hass:this.hass,entryId:t,taskId:e,objectName:i?.object.name||"",taskRef:re(i?.object,i?.tasks.find(s=>s.id===e)),objectDocUrl:i?.object?.documentation_url??null,objectManualDocs:i?.object?.manual_docs??[],openManualDoc:s=>this._openManualDoc(s),setChecklistItem:(s,a)=>this._setChecklistItem(t,e,s,a),setPhaseCursor:s=>{this._runAction({type:"maintenance_supporter/task/set_phase",entry_id:t,task_id:e,cursor:s})},isOperator:this._isOperator,actionLoading:this._actionLoading,moreMenuOpen:this._moreMenuOpen,activeTab:this._activeTab,features:this._features,mirrorTodoDefault:this._mirrorTodoDefault,todoPersonLists:this._todoPersonLists,objectMirrorLists:i?.object.mirror_todo_entities??[],currencySymbol:this._currencySymbol,collapsedSections:this._collapsedSections,costDurationToggle:this._costDurationToggle,suggestionDismissed:this._dismissedSuggestions.has(`${t}_${e}`),sparkline:this._sparklineCtx,history:this._historyCtx(),getUserName:s=>this._userService?.getUserName(s)??null,getPerson:s=>this._userService?.getPerson(s)??null,setActiveTab:s=>{this._activeTab=s},toggleSection:s=>this._toggleSection(s),setCostDurationToggle:s=>{this._costDurationToggle=s},showTaskView:()=>this._showFullTaskPage(t,e),showObject:()=>this._showObject(t),toggleMoreMenu:()=>this._toggleMoreMenu(),closeMoreMenu:()=>this._closeMoreMenu(),openEdit:s=>{this._ui("maintenance-task-dialog").then(a=>a?.openEdit(t,s))},openComplete:(s,a)=>this._openCompleteDialog(t,e,s.name,this._features.checklists?s.checklist:void 0,this._features.adaptive&&!!s.adaptive_config?.enabled,a),promptSkip:()=>this._promptSkipTask(t,e),toggleArchive:s=>this._toggleArchiveTask(t,e,s),togglePause:s=>this._togglePauseTask(t,e,s),openQr:s=>this._openQrForTask(t,e,i?.object.name||"",s),duplicateTask:()=>this._duplicateTask(t,e),moveTask:()=>this._moveTask(t,e),promptReset:()=>this._promptResetTask(t,e),promptPostpone:()=>this._promptPostponeTask(t,e),snoozeTask:()=>this._snoozeTask(t,e),printWorksheet:()=>this._printTaskWorksheet(t,e),deleteTask:()=>this._deleteTask(t,e),applySuggestion:s=>this._applySuggestion(t,e,s),reanalyze:()=>this._reanalyzeInterval(t,e),dismissSuggestion:()=>this._dismissSuggestion(t,e),openSeasonalOverrides:s=>this._openSeasonalOverrides(s)}}async _fetchFullHistory(t,e){let i;try{i=await ms(this.hass,t,e)}catch{i=null}this._selectedEntryId===t&&this._selectedTaskId===e&&(this._fullHistory=i?{entryId:t,taskId:e,entries:i}:null)}_renderTaskDetail(){if(!this._selectedEntryId||!this._selectedTaskId)return u;let t=this._getTask(this._selectedEntryId,this._selectedTaskId);if(!t)return l`<p>Task not found.</p>`;let e=this._fullHistory,i=e&&e.entryId===this._selectedEntryId&&e.taskId===this._selectedTaskId&&e.entries.length>(t.history||[]).length?{...t,history:e.entries}:t;return l`<maintenance-task-detail-view
-      .task=${i}
-      .ctx=${this._taskDetailCtx()}
-    ></maintenance-task-detail-view>`}_openHistoryEdit(t){if(!this._selectedEntryId||!this._selectedTaskId)return;let e=this._getTask(this._selectedEntryId,this._selectedTaskId),i=ba(this._selectedEntryId,this._selectedTaskId,t,e);this.shadowRoot?.querySelector("maintenance-history-edit-dialog")?.openEdit(i)}};C.styles=[Ye,ps,so,si],_([T({attribute:!1})],C.prototype,"hass",2),_([T({type:Boolean,reflect:!0})],C.prototype,"narrow",2),_([T({type:Boolean,reflect:!0})],C.prototype,"tight",2),_([T({type:Boolean,reflect:!0})],C.prototype,"split",2),_([T({type:Boolean,reflect:!0})],C.prototype,"wide",2),_([T({attribute:!1})],C.prototype,"panel",2),_([T({type:Boolean,reflect:!0})],C.prototype,"embedded",2),_([T({attribute:!1})],C.prototype,"presets",2),_([v()],C.prototype,"_objects",2),_([v()],C.prototype,"_stats",2),_([v()],C.prototype,"_view",2),_([v()],C.prototype,"_allParts",2),_([v()],C.prototype,"_partsQuery",2),_([v()],C.prototype,"_partsCodeTarget",2),_([v()],C.prototype,"_partsForm",2),_([v()],C.prototype,"_selectedEntryId",2),_([v()],C.prototype,"_selectedTaskId",2),_([v()],C.prototype,"_selectedAreaId",2),_([v()],C.prototype,"_filterStatus",2),_([v()],C.prototype,"_filterUser",2),_([v()],C.prototype,"_filterLabel",2),_([v()],C.prototype,"_filterPlace",2),_([v()],C.prototype,"_filterPriority",2),_([v()],C.prototype,"_savedViews",2),_([v()],C.prototype,"_activeViewId",2),_([v()],C.prototype,"_unsub",2),_([v()],C.prototype,"_chartRangeDays",2),_([v()],C.prototype,"_hideOutliers",2),_([v()],C.prototype,"_historyFilter",2),_([v()],C.prototype,"_budget",2),_([v()],C.prototype,"_groups",2),_([v()],C.prototype,"_detailStatsData",2),_([v()],C.prototype,"_miniStatsData",2),_([v()],C.prototype,"_features",2),_([v()],C.prototype,"_adminPanelUserIds",2),_([v()],C.prototype,"_operatorWriteEnabled",2),_([v()],C.prototype,"_defaultWarningDays",2),_([v()],C.prototype,"_mirrorTodoDefault",2),_([v()],C.prototype,"_todoPersonLists",2),_([v()],C.prototype,"_rowActionStyle",2),_([v()],C.prototype,"_refsInLists",2),_([v()],C.prototype,"_partsCostMode",2),_([v()],C.prototype,"_rowActionNotice",2),_([v()],C.prototype,"_actionLoading",2),_([v()],C.prototype,"_moreMenuOpen",2),_([v()],C.prototype,"_objMenuOpen",2),_([v()],C.prototype,"_subObjMenu",2),_([v()],C.prototype,"_toastMessage",2),_([v()],C.prototype,"_toastKind",2),_([v()],C.prototype,"_toastUndo",2),_([v()],C.prototype,"_toastActionLabel",2),_([v()],C.prototype,"_filtersOpen",2),_([v()],C.prototype,"_listSearch",2),_([v()],C.prototype,"_filterPaneOpen",2),_([v()],C.prototype,"_paneSections",2),_([v()],C.prototype,"_newMenuOpen",2),_([v()],C.prototype,"_gsSetupsCount",2),_([v()],C.prototype,"_gsAdoptCount",2),_([v()],C.prototype,"_resetOffersCount",2),_([v()],C.prototype,"_batteryFleetSetupAvailable",2),_([v()],C.prototype,"_staleBundle",2),_([v()],C.prototype,"_mixedVersions",2),_([v()],C.prototype,"_restartPendingVersion",2),_([v()],C.prototype,"_overviewTab",2),_([v()],C.prototype,"_activeTab",2),_([v()],C.prototype,"_costDurationToggle",2),_([v()],C.prototype,"_historySearch",2),_([v()],C.prototype,"_sortMode",2),_([v()],C.prototype,"_objectSortMode",2),_([v()],C.prototype,"_objTableSort",2),_([v()],C.prototype,"_groupByMode",2),_([v()],C.prototype,"_objectViewMode",2),_([v()],C.prototype,"_objectsTableColumns",2),_([v()],C.prototype,"_showArchived",2),_([v()],C.prototype,"_bulkMode",2),_([v()],C.prototype,"_bulkSelected",2),_([v()],C.prototype,"_objBulkMode",2),_([v()],C.prototype,"_objBulkSelected",2),_([v()],C.prototype,"_bulkMenuOpen",2),_([v()],C.prototype,"_virtStart",2),_([v()],C.prototype,"_virtEnd",2),_([v()],C.prototype,"_virtGroupWin",2),_([v()],C.prototype,"_collapsedGroups",2),_([v()],C.prototype,"_collapsedSections",2),_([v()],C.prototype,"_objectSectionsCollapsed",2),_([v()],C.prototype,"_objectSectionOverride",2),_([v()],C.prototype,"_objTreeOpen",2),_([v()],C.prototype,"_paletteOpen",2),_([v()],C.prototype,"_paletteQuery",2),_([v()],C.prototype,"_paletteActive",2),_([v()],C.prototype,"_searchRemote",2),_([v()],C.prototype,"_templateGalleryOpen",2),_([v()],C.prototype,"_templates",2),_([v()],C.prototype,"_homeProfile",2),_([v()],C.prototype,"_templateCategories",2),_([v()],C.prototype,"_templateBusy",2),_([v()],C.prototype,"_templateParentId",2),_([v()],C.prototype,"_templatePreview",2),_([v()],C.prototype,"_templatePicked",2),_([v()],C.prototype,"_fullHistory",2),C=_([dn("maintenance-supporter-panel")],C);export{C as MaintenanceSupporterPanel};
+      ${this._palette.render()}
+      ${this._gallery.render()}
+    `}_renderView(){return this._view==="overview"?Sc(this):this._view==="all_objects"?tc(this):[this._view==="all_parts"?Tc(this):this._view==="all_areas"?Wl(this):this._view==="area"?Kl(this):this._view==="object"?vc(this):yi(this)]}_statusBadge(e){return Or(e,this._lang)}_setOverviewTab(e){this._overviewTab=e;try{X(z.overviewTab,e)}catch{}this._scrollContentToTop()}_peopleOf(e){return We(e).map(t=>this._userService?.getPerson(t)??null)}_toggleFilterPane(){this._filterPaneOpen=!this._filterPaneOpen,X(z.filterPane,this._filterPaneOpen?"1":"")}_setGroupBy(e){this._groupByMode=e,this._activeViewId="",X(z.groupBy,e)}_setSortMode(e){this._sortMode=e,this._activeViewId="",X(z.taskSort,e)}_onListSearchInput(e){this._listSearchDraft=e,clearTimeout(this._listSearchTimer),this._listSearchTimer=window.setTimeout(()=>this._setListSearch(this._listSearchDraft),uu)}_setListSearch(e){clearTimeout(this._listSearchTimer),this._listSearchDraft=e,this._listSearch=e}_clearFilters(){this._filterStatus="",this._filterUser=null,this._filterLabel=null,this._filterPlace="",this._filterPriority="",this._activeViewId=""}async _onSettingsChanged(){await this._loadData()}_togglePopup(e,t,r){let s=!t();r(s),this._dropPopupCloser(e),s&&setTimeout(()=>{if(!t())return;let o=()=>{r(!1),this._dropPopupCloser(e)};this._popupClosers.set(e,o),document.addEventListener("click",o)},0)}_dropPopupCloser(e){let t=this._popupClosers.get(e);t&&document.removeEventListener("click",t),this._popupClosers.delete(e)}_toggleNewMenu(){this._togglePopup("new",()=>this._newMenuOpen,e=>{this._newMenuOpen=e})}_closeNewMenu(){this._newMenuOpen=!1}_isYoungInstall(){let e=this._objects.filter(r=>!r.object?.battery_fleet),t=e.reduce((r,s)=>r+s.tasks.length,0);return e.length<3&&t<8}_maybeLoadResetOffers(){this._resetOffersLoaded||(this._resetOffersLoaded=!0,this.hass.connection.sendMessagePromise({type:"maintenance_supporter/integration_setups/reset_offers"}).then(e=>{this._resetOffersCount=(e.offers||[]).length}).catch(()=>{this._resetOffersCount=0}))}_maybeLoadGettingStarted(){this._maybeLoadResetOffers(),!(this._gsLoaded||!this._isYoungInstall())&&(this._gsLoaded=!0,this.hass.connection.sendMessagePromise({type:"maintenance_supporter/integration_setups/discover"}).then(e=>{this._gsSetupsCount=(e.setups||[]).length}).catch(()=>{this._gsSetupsCount=0}),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/problem_sensors/discover"}).then(e=>{this._gsAdoptCount=(e.sensors||[]).length}).catch(()=>{this._gsAdoptCount=0}))}_toggleObjMenu(){this._togglePopup("object",()=>this._objMenuOpen,e=>{this._objMenuOpen=e})}_closeObjMenu(){this._objMenuOpen=!1}_toggleMoreMenu(){this._togglePopup("more",()=>this._moreMenuOpen,e=>{this._moreMenuOpen=e})}_closeMoreMenu(){this._moreMenuOpen=!1}_toggleSection(e){let t=new Set(this._collapsedSections);t.has(e)?t.delete(e):t.add(e),this._collapsedSections=t;try{X(z.collapsedSections,JSON.stringify([...t]))}catch{}}async _fetchFullHistory(e,t){let r;try{r=await xr(this.hass,e,t)}catch{r=null}this._selectedEntryId===e&&this._selectedTaskId===t&&(this._fullHistory=r?{entryId:e,taskId:t,entries:r}:null)}_openHistoryEdit(e){if(!this._selectedEntryId||!this._selectedTaskId)return;let t=this._getTask(this._selectedEntryId,this._selectedTaskId),r=Na(this._selectedEntryId,this._selectedTaskId,e,t);this.shadowRoot?.querySelector("maintenance-history-edit-dialog")?.openEdit(r)}};R.styles=[Xt,mr,Co,oi],_([S({attribute:!1})],R.prototype,"hass",2),_([S({type:Boolean,reflect:!0})],R.prototype,"narrow",2),_([S({type:Boolean,reflect:!0})],R.prototype,"tight",2),_([S({type:Boolean,reflect:!0})],R.prototype,"split",2),_([S({type:Boolean,reflect:!0})],R.prototype,"wide",2),_([S({attribute:!1})],R.prototype,"panel",2),_([S({type:Boolean,reflect:!0})],R.prototype,"embedded",2),_([S({attribute:!1})],R.prototype,"presets",2),_([v()],R.prototype,"_objects",2),_([v()],R.prototype,"_stats",2),_([v()],R.prototype,"_view",2),_([v()],R.prototype,"_allParts",2),_([v()],R.prototype,"_partsQuery",2),_([v()],R.prototype,"_partsCodeTarget",2),_([v()],R.prototype,"_partsForm",2),_([v()],R.prototype,"_selectedEntryId",2),_([v()],R.prototype,"_selectedTaskId",2),_([v()],R.prototype,"_selectedAreaId",2),_([v()],R.prototype,"_filterStatus",2),_([v()],R.prototype,"_filterUser",2),_([v()],R.prototype,"_filterLabel",2),_([v()],R.prototype,"_filterPlace",2),_([v()],R.prototype,"_filterPriority",2),_([v()],R.prototype,"_savedViews",2),_([v()],R.prototype,"_activeViewId",2),_([v()],R.prototype,"_unsub",2),_([v()],R.prototype,"_chartRangeDays",2),_([v()],R.prototype,"_hideOutliers",2),_([v()],R.prototype,"_historyFilter",2),_([v()],R.prototype,"_budget",2),_([v()],R.prototype,"_groups",2),_([v()],R.prototype,"_detailStatsData",2),_([v()],R.prototype,"_miniStatsData",2),_([v()],R.prototype,"_features",2),_([v()],R.prototype,"_adminPanelUserIds",2),_([v()],R.prototype,"_operatorWriteEnabled",2),_([v()],R.prototype,"_defaultWarningDays",2),_([v()],R.prototype,"_mirrorTodoDefault",2),_([v()],R.prototype,"_todoPersonLists",2),_([v()],R.prototype,"_rowActionStyle",2),_([v()],R.prototype,"_refsInLists",2),_([v()],R.prototype,"_partsCostMode",2),_([v()],R.prototype,"_actionLoading",2),_([v()],R.prototype,"_moreMenuOpen",2),_([v()],R.prototype,"_objMenuOpen",2),_([v()],R.prototype,"_subObjMenu",2),_([v()],R.prototype,"_listSearch",2),_([v()],R.prototype,"_filterPaneOpen",2),_([v()],R.prototype,"_paneSections",2),_([v()],R.prototype,"_newMenuOpen",2),_([v()],R.prototype,"_gsSetupsCount",2),_([v()],R.prototype,"_gsAdoptCount",2),_([v()],R.prototype,"_resetOffersCount",2),_([v()],R.prototype,"_batteryFleetSetupAvailable",2),_([v()],R.prototype,"_staleBundle",2),_([v()],R.prototype,"_mixedVersions",2),_([v()],R.prototype,"_restartPendingVersion",2),_([v()],R.prototype,"_overviewTab",2),_([v()],R.prototype,"_activeTab",2),_([v()],R.prototype,"_costDurationToggle",2),_([v()],R.prototype,"_historySearch",2),_([v()],R.prototype,"_sortMode",2),_([v()],R.prototype,"_objectSortMode",2),_([v()],R.prototype,"_objTableSort",2),_([v()],R.prototype,"_groupByMode",2),_([v()],R.prototype,"_objectViewMode",2),_([v()],R.prototype,"_objectsTableColumns",2),_([v()],R.prototype,"_showArchived",2),_([v()],R.prototype,"_collapsedGroups",2),_([v()],R.prototype,"_collapsedSections",2),_([v()],R.prototype,"_objectSectionsCollapsed",2),_([v()],R.prototype,"_objectSectionOverride",2),_([v()],R.prototype,"_objTreeOpen",2),_([v()],R.prototype,"_fullHistory",2),R=_([Ds("maintenance-supporter-panel")],R);export{R as MaintenanceSupporterPanel};
 /*! Bundled license information:
 
-lit-html/directives/repeat.js:
 lit-html/directives/cache.js:
+lit-html/directives/repeat.js:
   (**
    * @license
    * Copyright 2017 Google LLC
-   * SPDX-License-Identifier: BSD-3-Clause
-   *)
-
-lit-html/directives/guard.js:
-  (**
-   * @license
-   * Copyright 2018 Google LLC
    * SPDX-License-Identifier: BSD-3-Clause
    *)
 
@@ -9089,6 +8886,13 @@ lit-html/directives/keyed.js:
   (**
    * @license
    * Copyright 2021 Google LLC
+   * SPDX-License-Identifier: BSD-3-Clause
+   *)
+
+lit-html/directives/guard.js:
+  (**
+   * @license
+   * Copyright 2018 Google LLC
    * SPDX-License-Identifier: BSD-3-Clause
    *)
 */

@@ -15,7 +15,7 @@ import type { MaintenancePartsSection } from "../components/parts-section";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { MaintenancePart } from "../types";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
-import { createMockHass } from "./_test-utils.js";
+import { createMockHass, openTaskSection } from "./_test-utils.js";
 
 describe("parts: notes", () => {
   const PART: MaintenancePart = { id: "p1", name: "HEPA filter", stock: 2, notes: "Order two — one always cracks" };
@@ -90,9 +90,11 @@ describe("task dialog: quick-complete default feedback", () => {
       quick_complete_defaults: { feedback: "not_sure" },
     } as never);
     await el.updateComplete;
+    // Quick complete and its prefill sit in the "Completing it" section.
+    await openTaskSection(el, "completion");
     const select = [...el.shadowRoot!.querySelectorAll<HTMLSelectElement>("select")]
       .find((s) => [...s.options].some((o) => o.value === "not_sure"))!;
-    expect(select, "the defaults' feedback select offers not_sure").to.exist;
+    expect(!!select, "the defaults' feedback select offers not_sure").to.equal(true);
     expect(select.value).to.equal("not_sure");
     await (el as unknown as { _save(): Promise<void> })._save();
     const msg = sent.find((m) => m.type === "maintenance_supporter/task/update") as Record<string, { feedback?: string }>;

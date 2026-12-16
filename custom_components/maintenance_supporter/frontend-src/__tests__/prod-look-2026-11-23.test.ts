@@ -1,9 +1,9 @@
 /**
  * Prod look 2026-11-23: what moved after the first draw, and what read wrong.
  *
- *   - a list was drawn with the default labelled buttons and changed to the
- *     household's icons when the settings arrived: the panel and the card
- *     start with the style this browser last read;
+ *   - a list was drawn in the default row style and changed to the household's
+ *     when the settings arrived: the panel starts with the style this browser
+ *     last read;
  *   - the two budget tiles joined the strip a few frames after the counts:
  *     the skeleton cache keeps what stood around the rows;
  *   - the due date jumped when a "completes itself" row scrolled into a
@@ -42,19 +42,21 @@ describe("prod look 2026-11-23: the first draw wears the household's row style",
   beforeEach(forget);
   afterEach(forget);
 
-  it("a browser that never read a style starts with icons and keeps what the server said", () => {
-    expect(rememberedRowActionStyle()).to.equal("icons");
+  it("a browser that never read a style starts with the default and keeps what the server said", () => {
+    expect(rememberedRowActionStyle()).to.equal("buttons_compact");
     rememberRowActionStyle("buttons");
     expect(rememberedRowActionStyle()).to.equal("buttons");
     rememberRowActionStyle("no such style");
     expect(rememberedRowActionStyle(), "an unknown style is not kept").to.equal("buttons");
-    localStorage.setItem(LS_KEYS.rowActionStyle, "garbage");
-    expect(rememberedRowActionStyle(), "a stored value that is no style").to.equal("icons");
+    for (const gone of ["garbage", "icons"]) {
+      localStorage.setItem(LS_KEYS.rowActionStyle, gone);
+      expect(rememberedRowActionStyle(), `${gone} is no style`).to.equal("buttons_compact");
+    }
   });
 
   it("a settings read remembers the style; a failed read does not", async () => {
     const ok = createMockHass({
-      handlers: { "maintenance_supporter/settings": () => ({ features: {}, general: { row_action_style: "buttons", row_action_style_set: true } }) },
+      handlers: { "maintenance_supporter/settings": () => ({ features: {}, general: { row_action_style: "buttons" } }) },
     });
     expect((await fetchSettingsOnce(ok.hass as never)).rowActionStyle).to.equal("buttons");
     expect(localStorage.getItem(LS_KEYS.rowActionStyle)).to.equal("buttons");
@@ -67,7 +69,7 @@ describe("prod look 2026-11-23: the first draw wears the household's row style",
 
   it("the panel draws its rows in the remembered style before the settings answer", async () => {
     resetTaskSeq();
-    for (const [style, selector] of [["buttons", ".row-actions.as-buttons ha-button"], ["icons", ".row-actions button.row-icon-btn"]] as const) {
+    for (const [style, round] of [["buttons", false], ["buttons_compact", true]] as const) {
       forget();
       localStorage.setItem(LS_KEYS.rowActionStyle, style);
       // The settings never answer: what the rows wear is the first draw.
@@ -80,21 +82,16 @@ describe("prod look 2026-11-23: the first draw wears the household's row style",
       // or, as here, are drawn once the objects are assigned by hand.
       p._objects = [obj("e1", [task({ status: "overdue", days_until_due: -3 })])];
       p._overviewTab = "dashboard";
+      p.narrow = true;
       await p.updateComplete;
       await waitUntil(() => !!sr(p).querySelector(".task-row:not(.virt-sizer)"), "a row is drawn");
-      expect(sr(p).querySelector(`.task-row:not(.virt-sizer) ${selector}`), `${style}: ${selector}`).to.not.equal(null);
+      const actions = sr(p).querySelector(".task-row:not(.virt-sizer) .row-actions")!;
+      expect(actions.classList.contains("compact"), `${style}: round buttons on a phone`).to.equal(round);
+      expect(actions.querySelectorAll("ha-button").length).to.equal(2);
       p.remove();
     }
   });
 
-  it("the card starts with it too", () => {
-    localStorage.setItem(LS_KEYS.rowActionStyle, "buttons");
-    const card = document.createElement("maintenance-supporter-card") as HTMLElement & { _globalRowStyle: string };
-    expect(card._globalRowStyle).to.equal("buttons");
-    forget();
-    const fresh = document.createElement("maintenance-supporter-card") as HTMLElement & { _globalRowStyle: string };
-    expect(fresh._globalRowStyle).to.equal("icons");
-  });
 });
 
 describe("prod look 2026-11-23: the skeleton cache keeps what stood around the rows", () => {
@@ -102,16 +99,16 @@ describe("prod look 2026-11-23: the skeleton cache keeps what stood around the r
   afterEach(forget);
 
   it("the extras travel with the entry; an entry without them reads as before", () => {
-    writeObjectsCache([{ entry_id: "e1" }], null, true);
+    writeObjectsCache([{ entry_id: "e1" }], null);
     expect(readObjectsCache()!.extras).to.equal(undefined);
-    writeObjectsCache([{ entry_id: "e1" }], null, true, { refsInLists: true, budget: { monthly_spent: 12 } });
+    writeObjectsCache([{ entry_id: "e1" }], null, { refsInLists: true, budget: { monthly_spent: 12 } });
     expect(readObjectsCache<unknown, unknown, { refsInLists: boolean }>()!.extras).to.deep.equal({ refsInLists: true, budget: { monthly_spent: 12 } });
   });
 
   it("the panel's first draw has the budget tiles of the last visit", async () => {
     resetTaskSeq();
     const objects = [obj("e1", [task()])];
-    writeObjectsCache(objects, { total_objects: 1, total_tasks: 1, overdue: 0, due_soon: 0, triggered: 0, ok: 1 }, true, {
+    writeObjectsCache(objects, { total_objects: 1, total_tasks: 1, overdue: 0, due_soon: 0, triggered: 0, ok: 1 }, {
       features: { budget: true },
       budget: { monthly_spent: 12, monthly_budget: 0, yearly_spent: 345, yearly_budget: 0, alert_threshold_pct: 80 },
       refsInLists: true,
@@ -149,7 +146,6 @@ describe("prod look 2026-11-23: a long list keeps its columns while it scrolls",
 
   it("the sizer row carries the longest names and both kinds of row action", async () => {
     resetTaskSeq();
-    localStorage.setItem(LS_KEYS.rowActionStyle, "icons");
     const tasks = Array.from({ length: 139 }, () => task());
     tasks.push(task({ name: "The one task with by far the longest name of this whole list" }));
     // Its sensor completes it: the row says so instead of buttons.
@@ -160,7 +156,6 @@ describe("prod look 2026-11-23: a long list keeps its columns while it scrolls",
     const { el } = await mountPanel([obj("e1", tasks, "Workshop compressor")]);
     const p = el as Panel;
     p._overviewTab = "dashboard";
-    p._rowActionStyle = "icons";
     await p.updateComplete;
     await waitUntil(() => !!sr(p).querySelector(".task-row.virt-sizer"), "the list is virtual");
     const sizer = sr(p).querySelector(".task-row.virt-sizer")!;
@@ -171,8 +166,7 @@ describe("prod look 2026-11-23: a long list keeps its columns while it scrolls",
       expect(sizer.querySelectorAll(".cell.task-name > span").length).to.equal(3);
     }
     const actions = sizer.querySelector(".row-actions.virt-actions")!;
-    expect(actions.querySelector("button.row-icon-btn.btn-complete"), "the buttons a plain row has").to.not.equal(null);
-    expect(actions.querySelector("button.row-icon-btn.btn-skip")).to.not.equal(null);
+    expect(actions.querySelectorAll("ha-button").length, "the buttons a plain row has").to.equal(2);
     expect(actions.querySelector(".self-completing"), "the words of a row that completes itself").to.not.equal(null);
     // The same number of cells as a data row, or the tracks would not match.
     const row = sr(p).querySelector(".task-row:not(.virt-sizer)")!;

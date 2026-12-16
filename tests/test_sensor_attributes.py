@@ -799,7 +799,6 @@ _ATTR_EXEMPT = {
     "readings": "slot definitions (#161 phase 2) — the VALUES surface as last_readings; defs ride the WS payload",
     "consumes_parts": "structured part links; the parts surfaces own this",
     "checklist": "structured list — recorder bloat; served via WS",
-    "labels": "list; candidate for exposure if automations need it (#134 follow-up)",
     "mirror_todo_entities": "D#183 mirror-target entity ids — plumbing config, not routable state; served via WS",
     "weekday_assignees": "D#284 the person per weekday — the responsible person it yields is the attribute; the map is served via WS",
     "mirror_todo_use_default": "#231 opt-out of the default to-do lists — plumbing config, not routable state; served via WS",

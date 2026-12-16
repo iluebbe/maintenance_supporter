@@ -14,7 +14,8 @@ H10).
 * the one file, in the field ``file``, goes to a temporary file in pieces, up
   to the limit the view names; before its first byte is read the view is asked
   (``before_file``) with what the form has said so far and the file's type,
-  and may refuse;
+  and may refuse; it is asked once more (``after_head``) when the file's
+  first bytes are there, which say what the file is (helpers/file_kind);
 * a form of more than :data:`MAX_FORM_PARTS` parts, a second file or an
   encoded part is refused.
 
@@ -31,6 +32,8 @@ from typing import IO
 
 from aiohttp import BodyPartReader, hdrs, web
 from homeassistant.core import HomeAssistant
+
+from .file_kind import HEAD_BYTES
 
 #: Parts of one form: the file, the object, a title, a description, a purpose
 #: and as many tags as a document may have, with room to spare.
@@ -62,6 +65,8 @@ class UploadForm:
     file: IO[bytes] | None = None
     filename: str | None = None
     content_type: str = "application/octet-stream"
+    #: The file's first bytes (at most file_kind.HEAD_BYTES).
+    head: bytes = b""
 
     def get(self, name: str) -> str | None:
         """The first value sent under ``name``."""
@@ -94,14 +99,37 @@ async def _read_text(part: BodyPartReader) -> str | None:
         raise UploadRefused(HTTPStatus.BAD_REQUEST, "Malformed form") from err
 
 
-async def _spool(hass: HomeAssistant, part: BodyPartReader, target: IO[bytes], max_bytes: int) -> None:
-    """Copy the file part into ``target``, at most ``max_bytes`` of it."""
+async def _spool(
+    hass: HomeAssistant, part: BodyPartReader, form: UploadForm, max_bytes: int, after_head: Callable[[UploadForm], None] | None
+) -> None:
+    """Copy the file part into ``form.file``, at most ``max_bytes`` of it.
+
+    ``form.head`` gets the file's first bytes, and ``after_head`` is asked
+    as soon as they are there (or the file has ended): a sender who names a
+    photo and sends something else is refused after a kilobyte, not after
+    the hundred megabytes a file may have.
+    """
+    target = form.file
+    assert target is not None
     size = 0
+    head = bytearray()
+    asked = False
     while chunk := await part.read_chunk(_FILE_CHUNK_BYTES):
         size += len(chunk)
         if size > max_bytes:
             raise UploadRefused(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "File too large")
+        if not asked:
+            head.extend(chunk[: HEAD_BYTES - len(head)])
+            if len(head) >= HEAD_BYTES:
+                asked = True
+                form.head = bytes(head)
+                if after_head is not None:
+                    after_head(form)
         await hass.async_add_executor_job(target.write, chunk)
+    if not asked:
+        form.head = bytes(head)
+        if after_head is not None:
+            after_head(form)
     await hass.async_add_executor_job(target.seek, 0)
 
 
@@ -111,12 +139,17 @@ async def async_read_upload_form(
     *,
     max_file_bytes: int,
     before_file: Callable[[UploadForm, str], None] | None = None,
+    after_head: Callable[[UploadForm], None] | None = None,
 ) -> UploadForm:
     """Read ``request``'s multipart form. Raises :class:`UploadRefused`.
 
     ``before_file(form, content_type)`` is called when the file part begins,
     with the fields read so far and the file's type in lower case; it refuses
     by raising :class:`UploadRefused`, and then nothing of the file is read.
+
+    ``after_head(form)`` is called when ``form.head`` holds the file's first
+    bytes. It may refuse the same way, and may set ``form.content_type`` to
+    what the file is.
     """
     form = UploadForm()
     if request.content_type != "multipart/form-data":
@@ -152,7 +185,7 @@ async def async_read_upload_form(
             form.filename = part.filename
             form.content_type = content_type
             form.file = await hass.async_add_executor_job(tempfile.TemporaryFile)
-            await _spool(hass, part, form.file, max_file_bytes)
+            await _spool(hass, part, form, max_file_bytes, after_head)
     except ValueError as err:  # aiohttp's word for a form it cannot parse
         await form.async_close(hass)
         raise UploadRefused(HTTPStatus.BAD_REQUEST, "Malformed form") from err

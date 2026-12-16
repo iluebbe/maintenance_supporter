@@ -217,6 +217,7 @@
     }
   ],
   "trigger_entity_state": "available",
+  "trigger_problem": null,
   "type": "service",
   "upcoming_dates": [],
   "upcoming_turns": [

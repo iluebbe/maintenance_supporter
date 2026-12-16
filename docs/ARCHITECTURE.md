@@ -2,7 +2,14 @@
 
 A Home Assistant custom integration for tracking, scheduling, and predicting maintenance of household objects and devices. Combines time-based scheduling, sensor-driven triggers, adaptive ML algorithms, and environmental correlation for intelligent maintenance management.
 
-**Version:** 2.126.1 | 392 source files (206 Python + 186 TypeScript) | **98% test coverage** (7,165 backend tests + 2,371 frontend tests)
+**Version:** 2.127.0 | 475 source files (225 Python + 250 TypeScript) | **98% test coverage** (8,354 backend tests + 2,627 frontend tests)
+
+This document is the map: what exists and where. The reasons behind the rules a change has to keep are in the design notes:
+
+- [design/architecture.md](design/architecture.md): the layers and what may import what, where a rule lives so that every surface keeps it, and why task mutations need no lock.
+- [design/frontend-architecture.md](design/frontend-architecture.md): one element out of many modules, a `render()` without effects, the redraw gate, state shared across bundles.
+- [design/security.md](design/security.md): who may do what (the three tiers), the HTTP views, uploads, links and what the diagnostics leave out.
+- [design/mutation-testing.md](design/mutation-testing.md): the mutation check and its job in CI.
 
 ---
 
@@ -18,25 +25,25 @@ A Home Assistant custom integration for tracking, scheduling, and predicting mai
                                    v
 +-------------------+    +-------------------+    +-------------------+
 |   Services API    |--->|   Coordinator     |--->|   Sensor Entities |
-| (14 services:     |    | (per object)      |    | (status/next-due/ |
+| (27 services:     |    | (per object)      |    | (status/next-due/ |
 |  complete, skip,  |    | - status compute  |    |  days-until-due   |
-|  reset,           |    | - trigger mgmt    |    |  per task; parts, |
-|  export_data,     |    | - predictions     |    |  summary, fleet,  |
-|  add_object,      |    |                   |    |  doc storage)     |
-|  add_task,        |    |                   |    +-------------------+
-|  update_task,     |    |                   |    +-------------------+
-|  delete_task,     |    |                   +--->| Binary Sensor     |
-|  list_tasks,      |    |                   |    | (per task)        |
-|  part_restock,    |    |                   |    | - is_on = problem |
-|  part_use,        |    |                   |    |                   |
-|  part_purchase,   |    |                   |    +-------------------+
-|  part_ready_again,|    |                   |
-|  part_dispose)    |    |                   |
+|  reset, snooze,   |    | - trigger mgmt    |    |  per task; parts, |
+|  postpone; pause  |    | - predictions     |    |  summary, fleet,  |
+|  and resume; add, |    |                   |    |  doc storage)     |
+|  update, delete   |    |                   |    +-------------------+
+|  and list objects |    |                   |    +-------------------+
+|  and tasks; the   |    |                   +--->| Binary Sensor     |
+|  vacation; the    |    |                   |    | (per task)        |
+|  spare-part       |    |                   |    | - is_on = problem |
+|  actions and      |    |                   |    |                   |
+|  orders;          |    |                   |    +-------------------+
+|  export_data.     |    |                   |
+|  services.yaml)   |    |                   |
 +-------------------+    |                   |
                          |                   |
 +-------------------+    | - history         |    +-------------------+
 |   WebSocket API   |--->|                   +--->|  Button Entities  |
-| (119 commands)    |    +--------+----------+    | (complete / skip /|
+| (120 commands)    |    +--------+----------+    | (complete / skip /|
 | - CRUD objects    |             |          |    |  reset, per task) |
 | - statistics      |             |          |    +-------------------+
 | - subscribe       |             |          |    +-------------------+
@@ -64,7 +71,7 @@ A Home Assistant custom integration for tracking, scheduling, and predicting mai
 |    strategy       |    | - interval_analyzer (EWA + Weibull)
 +-------------------+    | - sensor_predictor (degradation + env)
                          | - entity_analyzer (stats + discovery)
-                         | - signatures/ (289 integrations, 604 signals)
+                         | - signatures/ (290 integrations, 607 signals)
                          | - battery_fleet, documents, parts, saved_views
                          | - notification_manager, csv_handler, qr_generator
                          +-------------------+
@@ -196,104 +203,111 @@ drifted. The descriptions are hand-written.
 
 ```
 custom_components/maintenance_supporter/
-├── __init__.py                  (1,112 lines)  Setup / unload / removal of the entries, async_migrate_entry, the shared runtime
-├── services.py                  (1,043 lines)  The service actions: schemas and handlers, registered from async_setup
-├── listeners.py                   (408 lines)  Integration-wide event listeners: notification buttons, NFC tags, registry changes,
+├── __init__.py                  (1,096 lines)  Setup / unload / removal of the entries, async_migrate_entry, the shared runtime
+├── services.py                  (1,334 lines)  The service actions: schemas and handlers, registered from async_setup
+├── listeners.py                   (414 lines)  Integration-wide event listeners: notification buttons, NFC tags, registry changes,
 │                                               deleted users
-├── daily_jobs.py                  (359 lines)  Timers: retention sweep, the 08:00 digest / warranty / lead-time reminders (made up after a later start), noon retry
-├── const.py                     (1,130 lines)  Constants, enums, defaults, PLATFORMS
-├── coordinator.py               (2,733 lines)  DataUpdateCoordinator per object
-├── storage.py                     (840 lines)  Per-entry Store (dynamic state, migration, part stock)
-├── parts_runtime.py             (1,227 lines)  Spare-parts driver: consume/restock, declarative buy-task reconcile
+├── daily_jobs.py                  (360 lines)  Timers: retention sweep, the 08:00 digest / warranty / lead-time reminders (made up after a later start), noon retry
+├── const.py                     (1,166 lines)  Constants, enums, defaults, PLATFORMS
+├── coordinator.py                  (63 lines)  DataUpdateCoordinator per object: the class, put together from the four parts below
+├── coordinator_base.py            (375 lines)  What every part of the object coordinator shares: its state and the task accessors
+├── coordinator_lifecycle.py     (1,148 lines)  What a person or an automation does to a task: complete, skip, reset, postpone, undo
+├── coordinator_refresh.py       (1,086 lines)  The object coordinator's refresh and status engine
+├── coordinator_triggers.py        (254 lines)  The object coordinator's bridge to the trigger entities
+├── storage.py                     (896 lines)  Per-entry Store (dynamic state, migration, part stock)
+├── parts_runtime.py             (1,228 lines)  Spare-parts driver: consume/restock, declarative buy-task reconcile
 ├── shopping_sync.py               (402 lines)  2.67: mirrors auto buy tasks into a user-picked todo.* list (own-rows uid map)
 │
-├── config_flow.py                 (947 lines)  Initial setup flow + templates
+├── config_flow.py                 (921 lines)  Initial setup flow + templates
 ├── config_flow_helpers.py         (372 lines)  Shared config flow utilities
 ├── config_flow_options.py          (13 lines)  Options dispatcher
-├── config_flow_options_global.py (1,906 lines)  Global settings (general incl. currency, notifications, budgets, panel access)
+├── config_flow_options_global.py (1,919 lines)  Global settings (general incl. currency, notifications, budgets, panel access)
 ├── config_flow_options_task.py     (30 lines)  Per-object task options flow — a dispatcher assembled from the mixins below
 │   ├── …_task_base.py             (243 lines)  Shared state + threshold-floor (B1) helpers
 │   ├── …_task_add.py               (96 lines)  Add-task steps of the options flow, on the shared config_flow_schedule.py
 │   ├── …_task_crud.py             (762 lines)  Manage / edit / delete / checklist steps
-│   ├── …_task_trigger.py          (544 lines)  Trigger edit / summary / remove steps
+│   ├── …_task_trigger.py          (565 lines)  Trigger edit / summary / remove steps
 │   ├── …_task_adaptive.py         (195 lines)  Adaptive-scheduling step + schema
 │   └── …_task_object.py           (165 lines)  Object-settings (metadata) step
-├── config_flow_trigger.py       (1,334 lines)  TriggerConfigMixin for trigger UI
+├── config_flow_trigger.py       (1,431 lines)  TriggerConfigMixin for trigger UI
 ├── config_flow_schedule.py        (442 lines)  Add-task + schedule-kind steps shared by BOTH task-creation flows
 ├── trigger.py                      (56 lines)  Purpose-specific automation triggers (HA 2026.7+, import-guarded)
 ├── condition.py                    (46 lines)  Purpose-specific automation conditions (HA 2026.7+, import-guarded)
 │
 │                                               Five platforms (const.PLATFORMS):
-├── sensor.py                    (1,157 lines)  MaintenanceSensor (enum, per task), MaintenanceNextDueSensor,
+├── sensor.py                    (1,176 lines)  MaintenanceSensor (enum, per task), MaintenanceNextDueSensor,
 │                                               MaintenanceDaysUntilDueSensor (numeric countdown, disabled by default),
 │                                               MaintenanceSummarySensor, PartStockSensor, PartsToReorderSensor,
 │                                               BatteryFleetLowSensor, DocumentStorageSensor (per-area cost: entity/area_cost.py)
 ├── binary_sensor.py               (165 lines)  MaintenanceBinarySensor (problem, per task)
 ├── button.py                      (132 lines)  Complete / Skip / Reset buttons per task (no global buttons)
-├── calendar.py                    (987 lines)  MaintenanceCalendar (global, all tasks)
+├── calendar.py                    (537 lines)  MaintenanceCalendar (global, all tasks)
 ├── todo.py                        (179 lines)  Global to-do list aggregating every active task
-├── entity/                      (3,893 lines)  14 files — Entity bases shared by the platforms, the per-area cost sensors, the trigger engine
+├── entity/                      (4,187 lines)  15 files — Entity bases shared by the platforms, the per-area cost sensors, the trigger engine
 │   ├── entity_base.py             (136 lines)  CoordinatorEntity base class
 │   ├── summary_coordinator.py     (123 lines)  No-poll coordinator behind the global summary sensors
 │   ├── area_cost.py               (281 lines)  Maintenance cost per Home Assistant area as sensors (#191)
 │   ├── id_change.py                (27 lines)  In-place entity_id changes (Home Assistant 2026.11, #214)
-│   └── triggers/                (3,319 lines)  9 files — The trigger engine: one class per trigger type
-│       ├── __init__.py            (272 lines)  Factory: create_triggers(), multi-entity
-│       ├── base_trigger.py        (652 lines)  Abstract base with availability tracking
+│   └── triggers/                (3,613 lines)  10 files — The trigger engine: one class per trigger type
+│       ├── __init__.py            (279 lines)  Factory: create_triggers(), multi-entity
+│       ├── base_trigger.py        (674 lines)  Abstract base with availability tracking
 │       ├── threshold.py           (183 lines)  Value above/below trigger
 │       ├── counter.py             (277 lines)  Accumulated value trigger
-│       ├── state_change.py        (588 lines)  State transition counter
-│       ├── runtime.py             (434 lines)  Accumulated operating hours trigger
+│       ├── state_change.py        (629 lines)  State transition counter
+│       ├── runtime.py             (439 lines)  Accumulated operating hours trigger
 │       ├── compound.py            (560 lines)  AND/OR compound trigger
 │       ├── due_date.py            (100 lines)  Due-date trigger: the device reports WHEN the maintenance is due
-│       └── idle.py                (253 lines)  Idle trigger (D#275): nothing happened for N days
+│       ├── idle.py                (254 lines)  Idle trigger (D#275): nothing happened for N days
+│       └── template.py            (218 lines)  Template trigger: active while a template is true
 │
-├── websocket/                  (11,842 lines)  119 commands, 25 files — split by domain; tasks.py re-exports the task modules drawn under it
-│   ├── __init__.py                (992 lines)  Shared helpers + registration
-│   ├── objects.py               (1,191 lines)  14 commands: objects, object, object/create, object/update, object/delete,
+├── websocket/                  (12,334 lines)  120 commands, 27 files — split by domain; tasks.py re-exports the task modules drawn under it
+│   ├── __init__.py                (988 lines)  Shared helpers + registration
+│   ├── objects.py                 (974 lines)  14 commands: objects, object, object/create, object/update, object/delete,
 │   │                                           object/delete_preview, object/duplicate, object/from_template, object/archive,
 │   │                                           object/unarchive, object/pause, object/resume, object/replace, entity/attributes
 │   ├── tasks.py                    (78 lines)  Backward-compat re-export shim (no handlers of its own)
-│   │   ├── tasks_actions.py       (644 lines)  9 commands: task/complete, task/quick_complete, task/undo, task/skip, task/reset,
+│   │   ├── tasks_actions.py       (658 lines)  9 commands: task/complete, task/quick_complete, task/undo, task/skip, task/reset,
 │   │   │                                       task/set_phase, task/postpone, task/snooze, task/checklist_progress
-│   │   ├── tasks_crud.py        (1,148 lines)  5 commands: task/create, task/update, task/delete, task/duplicate, task/move
-│   │   ├── tasks_history.py       (373 lines)  2 commands: task/history/update, task/history/delete
-│   │   ├── tasks_lifecycle.py     (373 lines)  7 commands: task/archive, task/pause, task/resume, task/unarchive, task/list,
+│   │   ├── tasks_crud.py        (1,191 lines)  5 commands: task/create, task/update, task/delete, task/duplicate, task/move
+│   │   ├── tasks_history.py       (374 lines)  2 commands: task/history/update, task/history/delete
+│   │   ├── tasks_lifecycle.py     (340 lines)  7 commands: task/archive, task/pause, task/resume, task/unarchive, task/list,
 │   │   │                                       task/history, task/trace
-│   │   └── tasks_validation.py    (451 lines)  Shared task-payload validation (no handlers)
+│   │   └── tasks_validation.py    (543 lines)  Shared task-payload validation (no handlers)
 │   ├── groups.py                  (176 lines)  4 commands: groups, group/create, group/update, group/delete
-│   ├── analysis.py                (279 lines)  5 commands: task/analyze_interval, task/apply_suggestion, task/seasonal_overrides,
+│   ├── analysis.py                (280 lines)  5 commands: task/analyze_interval, task/apply_suggestion, task/seasonal_overrides,
 │   │                                           task/set_environmental_entity, task/set_adaptive
 │   ├── users.py                   (178 lines)  3 commands: users/list, task/assign_user, tasks/by_user
-│   ├── io.py                    (2,070 lines)  11 commands: version, templates, export, csv/export, csv/history, objects/csv, csv/import,
+│   ├── io.py                      (897 lines)  11 commands: version, templates, export, csv/export, csv/history, objects/csv, csv/import,
 │   │                                           settings/export, json/import, qr/generate, qr/batch_generate
-│   ├── dashboard.py               (854 lines)  8 commands: settings, statistics, subscribe, schedule/preview, budget_status,
+│   ├── dashboard.py               (856 lines)  8 commands: settings, statistics, subscribe, schedule/preview, budget_status,
 │   │                                           global/update, global/test_notification, notify/user_targets
-│   ├── vacation.py                (206 lines)  4 commands: vacation/state, vacation/update, vacation/preview, vacation/end_now
-│   ├── parts.py                   (686 lines)  12 commands: part/create, part/update, part/delete, part/move, part/restock, part/use,
+│   ├── vacation.py                (149 lines)  4 commands: vacation/state, vacation/update, vacation/preview, vacation/end_now
+│   ├── parts.py                   (687 lines)  12 commands: part/create, part/update, part/delete, part/move, part/restock, part/use,
 │   │                                           part/purchase, part/ready_again, part/dispose, part/order, part/order_cancel,
 │   │                                           parts/overview
 │   ├── documents.py               (492 lines)  8 commands: documents/list, documents/storage, documents/add_link, documents/update,
 │   │                                           documents/delete, documents/discard_upload, documents/search, search
-│   ├── problem_sensors.py         (248 lines)  3 commands: problem_sensors/discover, problem_sensors/preview, problem_sensors/adopt
+│   ├── problem_sensors.py         (249 lines)  3 commands: problem_sensors/discover, problem_sensors/preview, problem_sensors/adopt
 │   ├── saved_views.py             (101 lines)  3 commands: views/list, views/save, views/delete
 │   ├── battery_fleet.py           (331 lines)  11 commands: battery_fleet/overview, battery_fleet/status, battery_fleet/overview_history,
 │   │                                           battery_fleet/setup, battery_fleet/set_excluded, battery_fleet/set_included,
 │   │                                           battery_fleet/set_track_self_charging, battery_fleet/set_due_without_sensor,
 │   │                                           battery_fleet/set_ask_cells, battery_fleet/mark_replaced, battery_fleet/record_replacement
-│   ├── integration_setups.py      (280 lines)  5 commands: integration_setups/discover, integration_setups/preview,
+│   ├── integration_setups.py      (281 lines)  5 commands: integration_setups/discover, integration_setups/preview,
 │   │                                           integration_setups/adopt, integration_setups/reset_offers, integration_setups/wire_resets
 │   ├── tags.py                     (52 lines)  1 command: tags/list
-│   ├── adopt_batch.py             (139 lines)  Batch scaffolding shared by the two adopt endpoints (DRY audit 2026-09-26 B)
+│   ├── adopt_batch.py             (149 lines)  Batch scaffolding shared by the two adopt endpoints (DRY audit 2026-09-26 B)
 │   ├── reference_numbers.py        (46 lines)  1 command: reference_numbers/compact
 │   ├── tasks_bulk.py              (184 lines)  1 command: tasks/update_many
-│   └── template_updates.py        (270 lines)  2 commands: template_updates, template_updates/apply
+│   ├── template_updates.py        (270 lines)  2 commands: template_updates, template_updates/apply
+│   ├── print_pages.py              (70 lines)  1 command: print/stash
+│   └── io_import.py             (1,740 lines)  What an import does with a file (the JSON/YAML backup and the CSV)
 │
-├── views.py                       (434 lines)  Four authenticated HTTP views: DocumentUploadView,
+├── views.py                       (541 lines)  Four authenticated HTTP views: DocumentUploadView,
 │                                               DocumentServeView, DocumentExcerptView, DocumentsArchiveView
-├── intent.py                    (1,038 lines)  8 intents: ListTasks, CompleteTask, TaskInstructions, TaskDue, SnoozeTask, PartStock,
+├── intent.py                    (1,039 lines)  8 intents: ListTasks, CompleteTask, TaskInstructions, TaskDue, SnoozeTask, PartStock,
 │                                               PostponeTask, SkipTask
-├── intent_household.py            (564 lines)  7 intents: RecordReading, AddNote, WhoseTurn, ShoppingList, BoughtPart, LowBatteries, Undo
+├── intent_household.py            (565 lines)  7 intents: RecordReading, AddNote, WhoseTurn, ShoppingList, BoughtPart, LowBatteries, Undo
 ├── logbook.py                     (329 lines)  Localized activity-timeline descriptions for lifecycle events
 ├── panel.py                       (144 lines)  Sidebar panel registration
 ├── frontend/                                  Built esbuild output (committed)
@@ -306,36 +320,36 @@ custom_components/maintenance_supporter/
 │   ├── strategy/                              Code-split dashboard strategy + content-hashed chunks/
 │   ├── locales/{22 non-EN}.json               Runtime-fetched UI translations
 │   └── vendor/pdf.min.mjs, pdf.worker.min.mjs pdf.js for the work sheet's manual excerpt
-├── frontend-src/               (61,114 lines)  186 files — TypeScript sources, built into frontend/ by `node esbuild.mjs` (not automatic)
-│   ├── maintenance-panel.ts     (6,853 lines)  Panel shell: today / dashboard / calendar / settings tabs,
+├── frontend-src/               (63,290 lines)  250 files — TypeScript sources, built into frontend/ by `node esbuild.mjs` (not automatic)
+│   ├── maintenance-panel.ts     (2,567 lines)  Panel shell: today / dashboard / calendar / settings tabs,
 │   │                                           object detail, task detail, all-objects, deep-link router
 │   ├── maintenance-dashboard-strategy.ts (1,285 lines)  Auto-generated dashboard strategy + 4 section strategies
-│   ├── maintenance-card.ts        (963 lines)  Lovelace card
-│   ├── maintenance-calendar-card.ts (886 lines)  Calendar card (object filter, #83)
-│   ├── maintenance-card-editor.ts (526 lines)  Visual editor of the Lovelace card
+│   ├── maintenance-card.ts        (961 lines)  Lovelace card
+│   ├── maintenance-calendar-card.ts (871 lines)  Calendar card (object filter, #83)
+│   ├── maintenance-card-editor.ts (575 lines)  Visual editor of the Lovelace card
 │   ├── maintenance-strategy-shim.ts (448 lines)  Zero-import boot shim: defines the dashboard AND the four
 │   │                                           section strategy tags synchronously (lazy-loads the bundle on
 │   │                                           first generate(); v2.73.0), picker entries, scoped-registry self-heal
-│   ├── panel-styles.ts          (2,725 lines)  Panel-specific CSS
+│   ├── panel-styles.ts          (2,679 lines)  Panel-specific CSS
 │   ├── calendar-styles.ts         (304 lines)  Calendar-card CSS
-│   ├── styles.ts                (2,204 lines)  Shared CSS, i18n runtime loader (bundled EN + on-demand fetch
+│   ├── styles.ts                (2,202 lines)  Shared CSS, i18n runtime loader (bundled EN + on-demand fetch
 │   │                                           of the other 21) + shared helpers; the ONLY module that formats
 │   │                                           dates, times and numbers (HA profile date_format/time_format/
 │   │                                           number_format via the __msDateTimePrefs singleton) — tripwired
 │   │                                           by __tests__/profile-format-single-source.test.ts (#163);
 │   │                                           chart-utils px() is the one sanctioned toFixed (SVG geometry)
-│   ├── types.ts                   (842 lines)  TypeScript interfaces
+│   ├── types.ts                   (852 lines)  TypeScript interfaces
 │   ├── statistics-service.ts      (320 lines)  WS statistics cache
 │   ├── user-service.ts            (131 lines)  HA user list cache
-│   ├── dialog-mount.ts            (386 lines)  Lazy dialog mounting (open*Dialog helpers)
-│   ├── ws-errors.ts               (284 lines)  WS error → localized message mapping
+│   ├── dialog-mount.ts            (379 lines)  Lazy dialog mounting (open*Dialog helpers)
+│   ├── ws-errors.ts               (286 lines)  WS error → localized message mapping
 │   ├── ds-entry.ts                 (58 lines)  Design-sync bundle entry
 │   ├── ds-host-stubs.ts           (287 lines)  Design-sync host-element fallbacks
 │   ├── ds-mdi-map.ts              (204 lines)  Design-sync previews: mdi icon paths for every `mdi:*` name the frontend uses
-│   ├── ds-preview-kit.ts          (230 lines)  Design-sync preview kit: a demo household behind a mock `hass`
+│   ├── ds-preview-kit.ts          (231 lines)  Design-sync preview kit: a demo household behind a mock `hass`
 │   ├── maintenance-panel-card.ts  (369 lines)  The whole panel as a Lovelace card (#174)
 │   ├── status-constants.ts        (110 lines)  Status colors + icons — THE single source for every renderer
-│   ├── helpers/                (11,301 lines)  106 files — Pure functions and small services shared by the panel, the cards and the dialogs
+│   ├── helpers/                (11,624 lines)  111 files — Pure functions and small services shared by the panel, the cards and the dialogs
 │   │   ├── calendar-bucket.ts     (510 lines)  Pure 7/14/30/365-day projection, 5 occurrences max per task, no projection for sensor-based
 │   │   ├── notes-markdown.ts      (143 lines)  Notes rendering (ha-markdown hand-off)
 │   │   ├── bundle-version.ts       (55 lines)  Stale-bundle guard; the versions of our bundles running in the window
@@ -351,7 +365,7 @@ custom_components/maintenance_supporter/
 │   │   ├── date-parse.ts           (72 lines)  Typed date entry (forum #23): what a person types → `YYYY-MM-DD`
 │   │   ├── document-categories.ts  (44 lines)  Document category tags + icons for the documents section and the task-documents card
 │   │   ├── document-filter.ts      (72 lines)  Local filter for a loaded document list (#171) — the object page's documents section and a task's linked documents
-│   │   ├── document-url.ts        (107 lines)  Signed URLs for the document API — the one `auth/sign_path` implementation
+│   │   ├── document-url.ts        (200 lines)  Signed URLs for the document API — the one `auth/sign_path` implementation
 │   │   ├── download.ts             (50 lines)  Download a text payload as a file — Companion-app safe
 │   │   ├── duration.ts             (18 lines)  Minutes typed into a duration field → what the server stores
 │   │   ├── event-titles.ts         (61 lines)  #189: titles of the calendar events behind a calendar-driven task's next due date
@@ -365,11 +379,11 @@ custom_components/maintenance_supporter/
 │   │   ├── import-format.ts        (93 lines)  Which importer a pasted export belongs to (Settings → Import)
 │   │   ├── interval.ts             (57 lines)  Unit-aware interval math (issue #59) for the frontend's progress bars and calendar projection stepping; a calendar schedule's cycle (#274)
 │   │   ├── locale-core.ts         (209 lines)  Locale store + lookup without Lit and without the English table (the dashboard strategy translates too), tables per bundle version
-│   │   ├── modal-shell.ts         (115 lines)  Modal frame of the dialogs that are not <ha-dialog> (history-entry editor, object / task dialogs)
+│   │   ├── modal-shell.ts         (116 lines)  Modal frame of the dialogs that are not <ha-dialog> (history-entry editor, object / task dialogs)
 │   │   ├── notify-icons.ts         (20 lines)  #185: default push-notification icon per maintenance type (twin of helpers/notify_icons.py)
 │   │   ├── object-columns.ts       (67 lines)  (#67) Objects-table column catalog
-│   │   ├── object-history.ts      (205 lines)  Object lifecycle history (#138): every task's history merged into one chronological record
-│   │   ├── objects-cache.ts        (70 lines)  Skeleton-from-cache: the last known objects payload in localStorage
+│   │   ├── object-history.ts      (217 lines)  Object lifecycle history (#138): every task's history merged into one chronological record
+│   │   ├── objects-cache.ts        (63 lines)  Skeleton-from-cache: the last known objects payload in localStorage
 │   │   ├── overview-tabs.ts         (7 lines)  The overview's tabs — one list for the sidebar panel and the panel-as-card editor
 │   │   ├── parts-cost.ts           (88 lines)  What spare parts cost, and when that counts (#104, #98 follow-up)
 │   │   ├── permissions.ts          (54 lines)  Who may do what — the frontend twin of the three backend tiers (helpers/permissions.py)
@@ -384,7 +398,7 @@ custom_components/maintenance_supporter/
 │   │   ├── search-match.ts        (196 lines)  Tolerant text matching (#171) — the TypeScript twin of helpers/search_match.py
 │   │   ├── service-record.ts      (345 lines)  Printable object service record (#138, #170): every completed maintenance of all tasks
 │   │   ├── setting-ranges.ts       (77 lines)  Bounds of the integer global settings — mirror of helpers/settings_registry.py
-│   │   ├── settings-cache.ts      (230 lines)  Household settings the surfaces outside the panel read once per page (`window.__msSettingsCache`)
+│   │   ├── settings-cache.ts      (207 lines)  Household settings the surfaces outside the panel read once per page (`window.__msSettingsCache`)
 │   │   ├── shared-parts.ts        (140 lines)  Rendering task→part links when the pool may belong to ANOTHER object (#111)
 │   │   ├── snooze.ts               (30 lines)  What a snooze did, in words (#193)
 │   │   ├── sticky-pane.ts         (108 lines)  Scroll-aware docking for the master-detail task pane (split view)
@@ -399,8 +413,8 @@ custom_components/maintenance_supporter/
 │   │   ├── ws-run.ts              (154 lines)  One WS round-trip with its error routed to the surface's own feedback (toast / error line)
 │   │   ├── ha-time.ts             (258 lines)  Home Assistant's clock: the time zone behind every date the UI computes or shows
 │   │   ├── undo-completion.ts      (99 lines)  Undo a completion the current person just made — the panel's and the dashboard card's toast action (2026-10)
-│   │   ├── trigger-entities.ts    (102 lines)  The entities a stored trigger watches, in either stored shape
-│   │   ├── assignees.ts            (26 lines)  Who a task is meant for: the one rule every person filter reads
+│   │   ├── trigger-entities.ts    (103 lines)  The entities a stored trigger watches, in either stored shape
+│   │   ├── assignees.ts            (30 lines)  Who a task is meant for: the one rule every person filter reads
 │   │   ├── vacation-phase.ts       (25 lines)  Where a vacation stands — one rule for the panel's settings and the Lovelace vacation card
 │   │   ├── budget-level.ts         (23 lines)  How full a budget is and how loudly to say it — the panel's budget tiles and the dashboard's budget card
 │   │   ├── part-reuse.ts            (9 lines)  A reusable part's waiting pile in words (#208): "2 charging", "1 to sharpen" — the parts list and the battery fleet's charging row share it
@@ -410,29 +424,29 @@ custom_components/maintenance_supporter/
 │   │   ├── object-tree.ts         (151 lines)  #225: objects inside other objects
 │   │   ├── quick-complete.ts       (68 lines)  #233: *Quick complete*, a task that completes without a dialog
 │   │   ├── mirror-lists.ts         (76 lines)  The to-do lists a task can be mirrored into (D#183, #231): the rule both pickers apply, Settings' default lists and the …
-│   │   ├── task-rules.ts          (504 lines)  Beta task editor: the dialog's state as rule rows (one sentence each), the add picker's choices, device suggestions
-│   │   ├── task-trace.ts          (757 lines)  Beta task trace: the journal and the history merged and split into due cycles
+│   │   ├── task-rules.ts          (529 lines)  Task editor: the dialog's state as rule rows (one sentence each), the add picker's choices, device suggestions
+│   │   ├── task-trace.ts          (757 lines)  Task trace: the journal and the history merged and split into due cycles
 │   │   ├── top-layer.ts            (59 lines)  Lifts the panel's own overlays into the top layer, above HA 2026.11's docked sidebar
-│   │   ├── beta-ui.ts              (80 lines)  The new look (Settings › Advanced features › New look and task editor; `advanced_beta_editor_visible`, on by default since 2026-11-01): with it on, every …
-│   │   ├── check-field.ts          (37 lines)  A checkbox with its label: our `<label><input type="checkbox">…</label>` (classic — the markup each place had, box …
-│   │   ├── collapsible.ts          (34 lines)  A section that folds: our `<details>` (classic), or with the beta UI Home Assistant's ha-expansion-panel (HA's chevron, …
-│   │   ├── menu.ts                 (64 lines)  A popup menu listed once and drawn two ways: our own `.popup-menu` (classic), or with the beta UI Home Assistant's …
-│   │   ├── notice.ts               (14 lines)  A message in a form or dialog — an error, a warning: our `.error` box (classic), or with the beta UI Home Assistant's …
-│   │   ├── select-field.ts         (54 lines)  A dropdown whose `<option>` template is written once: a native `<select>` (classic — the same element each place had), …
-│   │   ├── tab-bar.ts              (44 lines)  A row of tabs: our `.tab-bar` of `.tab`s (classic), or with the beta UI Home Assistant's ha-tab-group (HA's indicator, …
+│   │   ├── check-field.ts          (37 lines)  A checkbox with its label: Home Assistant's ha-checkbox, or a plain `<label><input type="checkbox">` where HA has not registered it
+│   │   ├── collapsible.ts          (34 lines)  A section that folds: Home Assistant's ha-expansion-panel, or a plain `<details>` where HA has not registered it
+│   │   ├── menu.ts                 (64 lines)  A popup menu listed once: Home Assistant's ha-dropdown, or our own `.popup-menu` where HA has not registered it
+│   │   ├── notice.ts               (14 lines)  A message in a form or dialog (error, warning): Home Assistant's ha-alert, or our `.error` box where HA has not registered it
+│   │   ├── select-field.ts         (54 lines)  A dropdown whose `<option>` template is written once: Home Assistant's ha-select (through ms-ha-select), or a native `<select>` where HA has not registered it
+│   │   ├── tab-bar.ts              (45 lines)  A row of tabs: Home Assistant's ha-tab-group, or our `.tab-bar` of `.tab`s where HA has not registered it
+│   │   ├── ha-has.ts               (16 lines)  `haHas(tag)`: whether Home Assistant has registered an element; what each field wrapper asks before it draws HA's component or its own plain markup
 │   │   ├── delete-task.ts          (32 lines)  The question before a task is deleted, the same in the panel and in the card's quick actions
-│   │   ├── hass-changes.ts         (79 lines)  Which `hass` changes a surface has to redraw for
+│   │   ├── hass-changes.ts        (124 lines)  Which `hass` changes a surface has to redraw for
 │   │   ├── trigger-value.ts        (98 lines)  A trigger firing's value, as the history and the trace show it
 │   │   ├── objects-fetch.ts        (72 lines)  The first `objects` and `statistics` requests of the surfaces on a dashboard, shared
 │   │   ├── objects-hub.ts         (169 lines)  One objects subscription per connection, shared by the cards on a page
-│   │   ├── completes-itself.ts     (60 lines)  Whether only its sensor completes a task right now (D#250): its rows say so, its reminders drop Complete and Skip
+│   │   ├── completes-itself.ts     (70 lines)  Whether only its sensor completes a task right now (D#250): its rows say so, its reminders drop Complete and Skip
 │   │   ├── notification-languages.ts (42 lines)  The languages the notifications can speak, each by its own name (#251)
 │   │   ├── notification-texts.ts   (64 lines)  A task's own notification texts: kinds, placeholders, cleaning (#252)
-│   │   ├── trigger-fields.ts      (108 lines)  The per-type fields of one sensor rule as the task dialog edits them: string-typed like the form inputs, coerced on save
+│   │   ├── trigger-fields.ts      (132 lines)  The per-type fields of one sensor rule as the task dialog edits them: string-typed like the form inputs, coerced on save
 │   │   ├── live-subscription.ts   (141 lines)  A subscription that outlasts Home Assistant restarts (#258)
 │   │   ├── delete-object-message.ts (39 lines)  The delete-object confirmation text, with what the delete hands on (D#256)
 │   │   ├── span-text.ts            (15 lines)  A span of time as people say it
-│   │   ├── state-timeline.ts      (424 lines)  A rule as a timeline: when each sensor, each AND/OR condition and the result were in their alert state, when a sensor could not be reached, and when the task was done
+│   │   ├── state-timeline.ts      (439 lines)  A rule as a timeline: when each sensor, each AND/OR condition and the result were in their alert state, when a sensor could not be reached, and when the task was done
 │   │   ├── runtime-days.ts         (86 lines)  A runtime rule's hours per day, booked as entity/triggers/runtime.py books them
 │   │   ├── order-mail.ts           (84 lines)  Several parts ordered by e-mail in one message, one per supplier address (#265)
 │   │   ├── rotation-turns.ts       (72 lines)  D#284: a rotation by weekday, and whose turn the coming dates are
@@ -440,10 +454,15 @@ custom_components/maintenance_supporter/
 │   │   ├── stand-in.ts             (92 lines)  Standing in on a rotation (#293): what the completion dialog shows
 │   │   ├── part-codes.ts          (114 lines)  A part's barcodes, and finding a part by one (#294)
 │   │   ├── part-expiry.ts          (96 lines)  Expiry dates of a part's stock (discussion #292)
-│   │   ├── document-link.ts       (126 lines)  The link a person uses where code cannot open a new tab (#299)
-│   │   └── typed-value.ts          (47 lines)  `.value=${typed(state)}`: the value binding of a field the user types into
-│   ├── renderers/               (2,940 lines)  11 files — Pure lit-html render functions of the task views and the charts
-│   │   ├── task-detail.ts         (658 lines)  The task detail view (header, ⋮ menu, sections) as a function of its context
+│   │   ├── document-link.ts       (127 lines)  The link a person uses where code cannot open a new tab (#299)
+│   │   ├── typed-value.ts          (47 lines)  `.value=${typed(state)}`: the value binding of a field the user types into
+│   │   ├── date-fields.ts          (24 lines)  The date fields of a form, asked before it saves
+│   │   ├── controller-state.ts     (47 lines)  Reactive state for a Lit ReactiveController
+│   │   ├── state-list.ts           (52 lines)  A state rule's From and To side each name one state or several (#167 follow-up): `"off"` or `["off", "standby"]`
+│   │   ├── dialog-title.ts         (51 lines)  A dialog title that ends in an ellipsis when it does not fit
+│   │   └── task-revision.ts        (11 lines)  What makes a view of a task's record load again: its trigger state or its history changed
+│   ├── renderers/               (2,896 lines)  11 files — Pure lit-html render functions of the task views and the charts
+│   │   ├── task-detail.ts         (654 lines)  The task detail view (header, ⋮ menu, sections) as a function of its context
 │   │   ├── chart-utils.ts         (124 lines)  Shared chart helpers: nice axis ticks and consistent number/date formats
 │   │   ├── charts.ts              (167 lines)  Cost/duration chart renderers (task detail)
 │   │   ├── history.ts             (273 lines)  Task history sub-view: filter chips + search + the timeline of entries
@@ -451,35 +470,35 @@ custom_components/maintenance_supporter/
 │   │   ├── progress.ts            (391 lines)  Progress renderers shared by the dashboard rows, the object-detail view and the task-detail overview tab
 │   │   ├── recommendation.ts       (49 lines)  Shared recommendation-card visuals (bars + confidence badge)
 │   │   ├── seasonal.ts            (118 lines)  Seasonal factor chart renderers
-│   │   ├── sparkline.ts           (800 lines)  Trigger section renderer (task detail)
+│   │   ├── sparkline.ts           (760 lines)  Trigger section renderer (task detail)
 │   │   ├── status.ts              (103 lines)  A task's status as the user sees it — THE derivation for every surface
 │   │   └── weibull.ts             (188 lines)  Weibull reliability analysis renderers
-│   ├── components/             (27,458 lines)  49 files — Lit elements: dialogs, sections, views, cards
-│   │   ├── task-dialog.ts       (4,971 lines)  Add/edit task (schedule kinds, triggers, checklist, assignees)
-│   │   ├── settings-view.ts     (3,175 lines)  In-panel global settings editor
-│   │   ├── task-quick-actions-dialog.ts (1,002 lines)  Task ⋮ menu
+│   ├── components/             (22,080 lines)  50 files — Lit elements: dialogs, sections, views, cards
+│   │   ├── task-dialog.ts       (1,341 lines)  Add/edit task (schedule kinds, triggers, checklist, assignees)
+│   │   ├── settings-view.ts     (1,098 lines)  In-panel global settings editor
+│   │   ├── task-quick-actions-dialog.ts (1,011 lines)  Task ⋮ menu
 │   │   ├── documents-section.ts   (758 lines)  Object-detail documents/manuals section
-│   │   ├── parts-section.ts     (1,387 lines)  Object-detail spare-parts section; ticks parts for one order e-mail
-│   │   ├── complete-dialog.ts   (1,167 lines)  Mark task complete
-│   │   ├── qr-dialog.ts           (520 lines)  QR code generation
+│   │   ├── parts-section.ts     (1,434 lines)  Object-detail spare-parts section; ticks parts for one order e-mail
+│   │   ├── complete-dialog.ts   (1,160 lines)  Mark task complete
+│   │   ├── qr-dialog.ts           (525 lines)  QR code generation
 │   │   ├── adopt-problem-sensors-dialog.ts (634 lines)  Adopt HA problem sensors
 │   │   ├── battery-fleet-section.ts (1,457 lines)  Task-detail battery-fleet section
 │   │   ├── trigger-chart.ts       (405 lines)  Responsive sensor-history chart of the task detail
 │   │   ├── storage-section-card.ts (397 lines)  Document-storage overview card (panel overview)
-│   │   ├── task-documents.ts      (401 lines)  Documents linked to a task — or (v2.26) to a spare part
+│   │   ├── task-documents.ts      (402 lines)  Documents linked to a task — or (v2.26) to a spare part
 │   │   ├── suggested-setups-dialog.ts (520 lines)  Signature-catalog discovery UI
 │   │   ├── groups-section-card.ts (344 lines)  Interactive groups section card (dashboard strategy)
-│   │   ├── vacation-section-card.ts (363 lines)  Interactive vacation section card (dashboard strategy)
+│   │   ├── vacation-section-card.ts (370 lines)  Interactive vacation section card (dashboard strategy)
 │   │   ├── object-quick-actions-dialog.ts (377 lines)  Object ⋮ menu
-│   │   ├── object-dialog.ts       (532 lines)  Add/edit object
+│   │   ├── object-dialog.ts       (536 lines)  Add/edit object
 │   │   ├── budget-section-card.ts (302 lines)  Interactive budget section card (dashboard strategy)
 │   │   ├── history-edit-dialog.ts (699 lines)  Timestamp / notes / cost / duration / parts / photos (#161)
-│   │   ├── saved-views-dialog.ts  (215 lines)  Named panel filter/sort/group views
-│   │   ├── group-dialog.ts        (245 lines)  Create / edit a maintenance group
-│   │   ├── seasonal-overrides-dialog.ts (196 lines)  Manual seasonal factors (12 months)
-│   │   ├── confirm-dialog.ts      (199 lines)  Generic confirmation dialog
-│   │   ├── ms-date-field.ts       (473 lines)  Date/time/datetime input over <ha-selector> — follows the HA profile format (#163)
-│   │   ├── ms-textfield.ts        (176 lines)  Drop-in for <ha-textfield> that renders even where HA has not loaded it yet (#50)
+│   │   ├── saved-views-dialog.ts  (219 lines)  Named panel filter/sort/group views
+│   │   ├── group-dialog.ts        (244 lines)  Create / edit a maintenance group
+│   │   ├── seasonal-overrides-dialog.ts (197 lines)  Manual seasonal factors (12 months)
+│   │   ├── confirm-dialog.ts      (236 lines)  Generic confirmation dialog
+│   │   ├── ms-date-field.ts       (498 lines)  Date/time/datetime input over <ha-selector> — follows the HA profile format (#163)
+│   │   ├── ms-textfield.ts        (177 lines)  Drop-in for <ha-textfield> that renders even where HA has not loaded it yet (#50)
 │   │   ├── section-card-shared-styles.ts (77 lines)  Shared CSS of the vacation / budget / groups section cards
 │   │   ├── history-photo.ts        (74 lines)  Thumbnail of a completion photo in the task history
 │   │   ├── task-detail-view.ts     (37 lines)  Thin host element over renderers/task-detail.ts
@@ -490,58 +509,62 @@ custom_components/maintenance_supporter/
 │   │   ├── ms-photo-picker.ts     (172 lines)  <ms-photo-picker> — the "Take photo" / "Choose photos" pair (#161)
 │   │   ├── object-history-section.ts (511 lines)  Object lifecycle history section (#138): the object's cross-task service booklet
 │   │   ├── required-completion-labels.ts (27 lines)  Labels of the details a task can demand on completion (mirror of helpers/completion_requirements.py)
-│   │   ├── bulk-edit-dialog.ts    (279 lines)  Several tasks changed at once (discussion #199): who is assigned, their labels, and the few settings that make sense in bulk
+│   │   ├── bulk-edit-dialog.ts    (278 lines)  Several tasks changed at once (discussion #199): who is assigned, their labels, and the few settings that make sense in bulk
 │   │   ├── ms-cost-input.ts       (110 lines)  A cost that may be a credit (#200): a Cost | Credit switch and the amount
 │   │   ├── ms-part-use.ts         (208 lines)  #226: the Use pill, for some of a part used outside a task
-│   │   ├── ms-part-purchase.ts    (365 lines)  #238: the Bought… pill, for a purchase recorded at any time
-│   │   ├── task-rules-styles.ts   (378 lines)  Beta task editor styles: rule rows, sidebar, add picker, new-task start screen
-│   │   ├── task-trace-view.ts     (559 lines)  <maintenance-task-trace>: the task page's Trace tab (the new look), one due cycle at a time
-│   │   ├── ms-ha-select.ts         (81 lines)  ms-ha-select — the beta UI's dropdown: Home Assistant's ha-select fed by `<option>` children, so one options template …
-│   │   ├── template-updates.ts    (256 lines)  What an object's template has learned since (D#85, 2.118): a line on the object page when the template changed a task …
+│   │   ├── ms-part-purchase.ts    (361 lines)  #238: the Bought… pill, for a purchase recorded at any time
+│   │   ├── task-rules-styles.ts   (378 lines)  Task editor styles: rule rows, sidebar, add picker, new-task start screen
+│   │   ├── task-trace-view.ts     (572 lines)  <maintenance-task-trace>: the task page's Trace tab, one due cycle at a time
+│   │   ├── ms-ha-select.ts         (81 lines)  ms-ha-select: Home Assistant's ha-select fed by `<option>` children, so one options template serves HA's dropdown and the native select standing in for it
+│   │   ├── template-updates.ts    (255 lines)  What an object's template has learned since (D#85, 2.118): a line on the object page when the template changed a task …
 │   │   ├── part-pill-styles.ts    (158 lines)  The small rounded action of a part row (*Used*, *Bought*): one look for both, which each kept a copy of it (DRY audit 2026-10-30, FE6-B10)
 │   │   ├── state-timeline.ts      (698 lines)  A state, code or AND/OR rule as a timeline: the result, its conditions and sensors, the newest report in words, a magnifier for short alerts
 │   │   ├── runtime-bars.ts        (184 lines)  A runtime rule's chart: hours run per day as bars, the services marked, the mean and the time to the target
 │   │   ├── parts-card.ts          (226 lines)  Parts card (#294): the spare parts of a household, or of a few objects, on a dashboard
 │   │   ├── parts-list.ts          (536 lines)  Spare parts as a short list: the body of the parts card (#294)
-│   │   └── ms-part-quick-form.ts  (207 lines)  The small form behind a part's other actions on the parts shelf: *Ordered…* (#261), *Dispose* (#218) and *Adjust stock*
-│   └── __tests__/              (50,674 lines)  294 files — Web Test Runner specs in real Chromium (`npm test`); fixtures/ holds the task-summary contract
+│   │   ├── ms-part-quick-form.ts  (203 lines)  The small form behind a part's other actions on the parts shelf: *Ordered…* (#261), *Dispose* (#218) and *Adjust stock*
+│   │   └── ms-state-chips.ts      (193 lines)  ms-state-chips — one state or several, typed (#167 follow-up)
+│   ├── __tests__/              (56,524 lines)  314 files — Web Test Runner specs in real Chromium (`npm test`); fixtures/ holds the task-summary contract
+│   ├── panel/                   (4,637 lines)  19 files — The panel's views and controllers, one module each: overview, object and task pages, list toolbar, deep links
+│   ├── settings/                (2,633 lines)  20 files — The settings view's sections, one module each
+│   └── task-dialog/             (4,301 lines)  19 files — The task dialog's sections, its form state and its save payload
 │
-├── helpers/                    (42,056 lines)  119 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
-│   ├── notification_manager.py  (3,594 lines)  Multi-channel notification system
-│   ├── notify_hooks.py            (426 lines)  The one send hook (#165): event `maintenance_supporter_notification`, extra-data template, event-only delivery
+├── helpers/                    (42,458 lines)  126 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
+│   ├── notification_manager.py  (2,478 lines)  Multi-channel notification system
+│   ├── notify_hooks.py            (438 lines)  The one send hook (#165): event `maintenance_supporter_notification`, extra-data template, event-only delivery
 │   ├── notify_icons.py             (98 lines)  Notification icons (#185): defaults per maintenance type / kind / fleet, `notify_icon_for`, `is_valid_icon`
 │   ├── qrcodegen.py               (702 lines)  Vendored QR library (Nayuki, MIT) — excluded from coverage
 │   ├── interval_analyzer.py       (698 lines)  EWA + Weibull + seasonal analysis (pure Python)
-│   ├── schedule.py              (1,174 lines)  Schedule value object (discriminated-union recurrence) + adapters
+│   ├── schedule.py              (1,178 lines)  Schedule value object (discriminated-union recurrence) + adapters
 │   ├── calendar_source.py         (270 lines)  Calendar-entity occurrences (#187): `calendar.get_events` prefetch, 15-min cache in hass.data, provider for the pure engine
 │   ├── sensor_predictor.py        (936 lines)  Degradation + environmental correlation
-│   ├── documents.py             (1,174 lines)  Content-addressed manual/PDF storage + web links
-│   ├── document_text.py           (491 lines)  Full-text index over the blobs: pypdf text layer → sidecar + inverted index (#171)
+│   ├── documents.py             (1,193 lines)  Content-addressed manual/PDF storage + web links
+│   ├── document_text.py           (696 lines)  Full-text index over the blobs: pypdf text layer → sidecar + inverted index (#171)
 │   ├── search_match.py            (325 lines)  Tolerant matcher (fold, digraph variants, one-edit typos, AND rule) — TS twin in the panel
-│   ├── reference_numbers.py       (316 lines)  Object / task / completion reference numbers (#170): counters, creation-order assignment
-│   ├── battery_fleet.py         (1,994 lines)  Battery Notes aggregation, native-battery fallback, forecast
-│   ├── parts.py                 (1,163 lines)  Spare-parts rules: GTIN, stock transitions, buy-task reconciler
+│   ├── reference_numbers.py       (317 lines)  Object / task / completion reference numbers (#170): counters, creation-order assignment
+│   ├── battery_fleet.py         (1,995 lines)  Battery Notes aggregation, native-battery fallback, forecast
+│   ├── parts.py                 (1,164 lines)  Spare-parts rules: GTIN, stock transitions, buy-task reconciler
 │   ├── shared_parts.py            (471 lines)  Pools shared across objects (#111): borrower lookup, owner-deletion transfer
-│   ├── todo_mirror.py             (718 lines)  TodoMirror (2.87, D#183): per-task `mirror_todo_entities`, else the global
+│   ├── todo_mirror.py             (727 lines)  TodoMirror (2.87, D#183): per-task `mirror_todo_entities`, else the global
 │   │                                           `mirror_todo_default_entities` unless `mirror_todo_use_default` is false (#231), rows kept
 │   │                                           in sync from the coordinator refresh, with the next due date on lists that take one; a
 │   │                                           state-change listener + 2 s debounce completes the task through the chokepoint with
 │   │                                           source `todo_mirror` (Store task state `todo_mirror`)
 │   ├── intent_speech.py           (228 lines)  What the voice intents SAY, per language (assist_sentences/responses/)
 │   ├── assist_sentences.py        (184 lines)  Installs the shipped Assist sentence files into <config>/custom_sentences/
-│   ├── sanitize.py                (785 lines)  Defensive config-flow input sanitization (incl. rotation seeding)
-│   ├── csv_handler.py             (710 lines)  CSV import/export
-│   ├── vacation.py                (395 lines)  Vacation mode
-│   ├── battery_fleet_setup.py   (1,464 lines)  One-click fleet object + parts + single aggregate task
-│   ├── doc_archive.py             (630 lines)  Documents ZIP archive (the export that carries file contents)
-│   ├── problem_sensors.py         (296 lines)  Adopt HA `device_class: problem` sensors as triggered tasks
+│   ├── sanitize.py                (786 lines)  Defensive config-flow input sanitization (incl. rotation seeding)
+│   ├── csv_handler.py             (711 lines)  CSV import/export
+│   ├── vacation.py                (396 lines)  Vacation mode
+│   ├── battery_fleet_setup.py   (1,472 lines)  One-click fleet object + parts + single aggregate task
+│   ├── doc_archive.py             (647 lines)  Documents ZIP archive (the export that carries file contents)
+│   ├── problem_sensors.py         (312 lines)  Adopt HA `device_class: problem` sensors as triggered tasks
 │   ├── entity_attributes.py       (239 lines)  Domain→attribute mapping for trigger setup
 │   ├── entity_analyzer.py         (211 lines)  Entity discovery + recorder stats
 │   ├── retention.py               (250 lines)  Archive & auto-delete retention sweep
-│   ├── trigger_fallback.py        (442 lines)  Per-type fallback evaluators for the coordinator refresh
-│   ├── settings_registry.py       (331 lines)  Single source of truth for global-setting validation
+│   ├── trigger_fallback.py        (484 lines)  Per-type fallback evaluators for the coordinator refresh
+│   ├── settings_registry.py       (333 lines)  Single source of truth for global-setting validation
 │   ├── dates.py                   (380 lines)  Pure calendar math: add_interval, nth-weekday, day-of-month clamping
-│   ├── entity_rename.py           (291 lines)  Rewrites entity_id references when HA renames an entity
+│   ├── entity_rename.py           (297 lines)  Rewrites entity_id references when HA renames an entity
 │   ├── workday.py                 (182 lines)  Business-day provider bridging HA's Workday integration
 │   ├── qr_generator.py            (173 lines)  QR code URL builder + SVG generator
 │   ├── saved_views.py             (182 lines)  Named, shared panel-filter views
@@ -551,13 +574,13 @@ custom_components/maintenance_supporter/
 │   ├── object_names.py            (123 lines)  One object-name rule (by slug, current names) + a free config-entry unique id
 │   ├── url_safety.py              (111 lines)  Which stored links are safe (http/https, path-relative) — shared by WS, flows, imports
 │   ├── aggregate.py               (336 lines)  compute_status_counts — the single KPI source; merged_tasks, stores, object ids
-│   ├── i18n.py                    (128 lines)  normalize_language_code (pt-br is its own table key)
+│   ├── i18n.py                    (129 lines)  normalize_language_code (pt-br is its own table key)
 │   ├── integration_signatures.py   (28 lines)  Compatibility shim → signatures/
-│   ├── catalog_heal.py            (297 lines)  Repairs catalog-adopted triggers a later signature fix invalidated (AC runtime states, hOn filters, Dreame tank filter, robot sensor lead)
+│   ├── catalog_heal.py            (298 lines)  Repairs catalog-adopted triggers a later signature fix invalidated (AC runtime states, hOn filters, Dreame tank filter, robot sensor lead)
 │   ├── climate.py                 (236 lines)  Offline climate of the home location: Köppen class + coldest/warmest month → traits (freeze, snow, hot_humid, termites, cyclone …), hemisphere flip
 │   ├── home_profile.py            (403 lines)  House vs apartment from floors/areas/entities, `home_type` override, country, region (`home_region` override), radon countries, earthquake / Gulf-coast freeze boxes, Australia-wide bushfire/termites, equipment from integrations (UPS: NUT/apcupsd)
 │   ├── region.py                  (171 lines)  Offline state / province / region of the home location (ISO 3166-2): two-level grid from Natural Earth admin-1, nearest region on the coast
-│   ├── reading_slots.py           (238 lines)  #161 phase 2: reading slots — sanitize [{id,name,unit}], textarea form, resolve {id: value} / {name: value} into the entry snapshot, sensor attrs
+│   ├── reading_slots.py           (239 lines)  #161 phase 2: reading slots — sanitize [{id,name,unit}], textarea form, resolve {id: value} / {name: value} into the entry snapshot, sensor attrs
 │   ├── reset_wiring.py            (220 lines)  Completion presses the integration's counter reset (2.95); offers + wiring for existing tasks
 │   ├── task_origin.py             (222 lines)  Task fingerprint `origin` (2.95): catalog duty / problem sensor / template task; setup backfill
 │   ├── adopt_match.py             (214 lines)  Adoption without duplicates (2.94)
@@ -573,12 +596,12 @@ custom_components/maintenance_supporter/
 │   ├── entry_tasks.py             (120 lines)  Single write chokepoint for task dicts in ConfigEntry.data
 │   ├── global_options.py          (198 lines)  Cross-entry lookups for the global config entry's options, the one merge-and-save
 │   │                                           write, the group clean-up
-│   ├── history.py                 (165 lines)  Tiny history-entry helpers shared by everything that reads a task's log
+│   ├── history.py                 (166 lines)  Tiny history-entry helpers shared by everything that reads a task's log
 │   ├── import_mapping.py          (442 lines)  Moving a backup to another instance: what ids cannot carry, names do
 │   ├── intent_match.py            (289 lines)  Matching a spoken name to a task or a spare part
 │   ├── issues.py                  (130 lines)  Repair-issue ids: ONE spelling per kind, and the purge that keeps them from outliving what they are about
 │   ├── least_squares.py            (36 lines)  Ordinary least-squares line fit — the one used by the analysers
-│   ├── managed_timer.py           (214 lines)  ManagedTimer — the one-shot / interval / retry / task plumbing every timer-owning class used to hand-roll (DRY audit 2026-09)
+│   ├── managed_timer.py           (219 lines)  ManagedTimer — the one-shot / interval / retry / task plumbing every timer-owning class used to hand-roll (DRY audit 2026-09)
 │   ├── member_display.py          (117 lines)  Household member display: initials + colour per HA user (#169 follow-up)
 │   ├── notification_gates.py      (174 lines)  The per-task notification gates, in one place
 │   ├── notification_ids.py        (124 lines)  The wire formats of a notification — one builder (and parser) each
@@ -589,39 +612,46 @@ custom_components/maintenance_supporter/
 │   ├── status.py                  (170 lines)  The task-status ladder — ONE implementation for the model and the dict twin
 │   ├── task_fields.py             (152 lines)  Single source of truth for task-field enums + numeric ranges
 │   ├── template_usage.py          (121 lines)  Which templates this home already uses — "already set up" (v2.94)
-│   ├── voice_undo.py              (382 lines)  Undo the last thing somebody did by voice
-│   ├── ws_errors.py                (89 lines)  WS refusals the panel shows in the user's language (i18n audit 2026-09-27)
+│   ├── voice_undo.py              (433 lines)  Undo the last thing somebody did by voice
+│   ├── ws_errors.py               (107 lines)  WS refusals the panel shows in the user's language (i18n audit 2026-09-27)
 │   ├── places.py                  (289 lines)  Places: where an object is maintained — an HA zone, home by default
-│   ├── assignees.py               (200 lines)  Who a task is meant for: the one rule every per-person surface reads
+│   ├── assignees.py               (217 lines)  Who a task is meant for: the one rule every per-person surface reads
 │   ├── update_state.py             (58 lines)  An update installed on disk that Home Assistant does not run yet
 │   ├── prediction_cache.py         (80 lines)  Hourly cache for the recorder half of the sensor prediction
 │   ├── trigger_detail.py          (116 lines)  The trigger detail (#228): what a triggered task is about, in its own words
 │   ├── complete_when.py           (143 lines)  Complete a task when another entity changes to a state (D#229)
 │   ├── user_orphans.py            (152 lines)  Deleted HA users still named: task assignments pruned, admin-panel allowlist as repairs
 │   ├── object_create.py            (98 lines)  Create an object's config entry (object/create, add_object, adoption, battery hub)
-│   ├── settings_sanitize.py       (346 lines)  A settings write checked against the registry (global/update, settings import, options flow)
+│   ├── settings_sanitize.py       (353 lines)  A settings write checked against the registry (global/update, settings import, options flow)
 │   ├── task_persist.py            (724 lines)  Task writes: create / persist / update / move / delete with side-state, adaptive config
 │   ├── rounding.py                 (26 lines)  Two decimals the way the panel rounds them
-│   ├── task_trace.py              (209 lines)  Task traces (the new look): what happened to a task, cycle by cycle
-│   ├── template_fingerprint.py     (58 lines)  The fields a template manages on a task, and their fingerprints (2.118)
+│   ├── task_trace.py              (203 lines)  Task traces: what happened to a task, cycle by cycle
+│   ├── template_fingerprint.py     (59 lines)  The fields a template manages on a task, and their fingerprints (2.118)
 │   ├── template_updates.py        (366 lines)  What a template has learned since a task was made from it (D#85)
 │   ├── task_apply.py              (252 lines)  Making a task edit take effect, without reloading the object where it can
 │   ├── completes_itself.py         (83 lines)  Backend twin of completes-itself.ts: a task its sensor completes gets no Complete and Skip buttons on its reminders (D#250)
-│   ├── state_match.py              (11 lines)  How a state rule compares an entity's state with the one it names: case and the blanks around it do not count ("Finished " is "finished")
+│   ├── state_match.py              (73 lines)  How a state rule compares an entity's state with the one it names: case and the blanks around it do not count ("Finished " is "finished")
 │   ├── object_ready.py             (43 lines)  Waiting out an object's reload before acting on one of its tasks
 │   ├── rotation_turns.py          (233 lines)  Whose turn a shared task is, now and next (D#284)
-│   ├── upload_form.py             (162 lines)  An upload's form, read piece by piece
-│   └── signatures/              (7,756 lines)  19 files — Suggested-setups catalog: 289 integrations / 604 signatures
+│   ├── upload_form.py             (195 lines)  An upload's form, read piece by piece
+│   ├── file_kind.py               (110 lines)  What an uploaded file is, by its first bytes
+│   ├── new_object_payload.py       (72 lines)  What the ``websocket`` flow step stores for a new object
+│   ├── print_pages.py             (171 lines)  Pages to print, kept for a few minutes for whoever cannot open a tab
+│   ├── numbers.py                 (127 lines)  What counts as a number, in one place
+│   ├── notification_walk.py       (146 lines)  The walk: after a reminder's button, the next task at once
+│   ├── string_tables.py           (108 lines)  The texts the integration writes itself, per language, shipped as JSON
+│   ├── template_rule.py           (212 lines)  The template rule (trigger type ``template``): what a render means
+│   └── signatures/              (7,790 lines)  19 files — Suggested-setups catalog: 290 integrations / 607 signatures
 │       ├── _model.py              (516 lines)  IntegrationSignature / ConsumableSignature + matcher mechanics
 │       ├── _discovery.py          (391 lines)  Entity-registry scan → per-duty setup proposals
 │       ├── _registry.py            (30 lines)  Merge + duplicate-domain guard
 │       ├── _shared.py             (293 lines)  Signatures shared verbatim by several integrations (DRY audit 2026-09-26 B)
-│       ├── air.py               (1,010 lines)  Air treatment — purifiers, ACs and HRV/ventilation filters
+│       ├── air.py               (1,019 lines)  Air treatment — purifiers, ACs and HRV/ventilation filters
 │       ├── cars.py                (705 lines)  Cars and EVs — odometer-driven service duties
 │       ├── garden.py              (659 lines)  Robot lawn mowers, irrigation and pool/spa water care
 │       ├── heating.py             (650 lines)  Boilers, heating & water treatment
 │       ├── home_it.py             (221 lines)  NAS, home IT & safety detectors
-│       ├── kitchen.py           (1,075 lines)  Kitchen & household appliances incl. espresso machines
+│       ├── kitchen.py           (1,100 lines)  Kitchen & household appliances incl. espresso machines
 │       ├── locks.py               (298 lines)  Smart locks — cycle-count lubrication duties
 │       ├── personal.py             (95 lines)  Personal-care devices
 │       ├── pets.py                (203 lines)  Pet tech — feeders, fountains, litter boxes
@@ -631,24 +661,25 @@ custom_components/maintenance_supporter/
 │       ├── wallboxes.py           (196 lines)  EV chargers — cable/plug inspection by delivered energy
 │       └── xiaomi.py               (66 lines)  Xiaomi ecosystem integrations (MIoT / Xiaomi Home) — multi-category
 │
-├── models/                      (1,502 lines)  7 files — Task, object and maintenance-type models, the typed data shapes, the coordinator's task result,
+├── models/                      (1,513 lines)  7 files — Task, object and maintenance-type models, the typed data shapes, the coordinator's task result,
 │   │                                           an entry's runtime data
-│   ├── maintenance_task.py        (859 lines)  Task: schedule, triggers, history, status, on_complete_action,
+│   ├── maintenance_task.py        (861 lines)  Task: schedule, triggers, history, status, on_complete_action,
 │   │                                           quick_complete_defaults, assignee_pool + rotation_strategy
 │   ├── maintenance_object.py      (118 lines)  Object: name, area, manufacturer, model, serial_number,
 │   │                                           installation_date, warranty_expiry (#67), documentation_url, notes
 │   ├── maintenance_type.py         (86 lines)  Predefined maintenance categories
-│   ├── shapes.py                  (310 lines)  The JSON shapes the integration stores and serves, as TypedDicts
-│   ├── task_result.py              (87 lines)  What the coordinator publishes per task: the task, plus what one refresh computed
+│   ├── shapes.py                  (313 lines)  The JSON shapes the integration stores and serves, as TypedDicts
+│   ├── task_result.py              (93 lines)  What the coordinator publishes per task: the task, plus what one refresh computed
 │   └── runtime_data.py             (28 lines)  entry.runtime_data (MaintenanceSupporterData) and the typed ConfigEntry
+├── domain/                        (640 lines)  5 files — The changes a user can make, each written once
 │
 ├── templates.py                 (3,303 lines)  98 object templates in 10 categories (vehicle, home, building, household,
 │                                               appliance, garden, pool, tech, pets, health)
 ├── templates_i18n.py           (24,427 lines)  Translations for the template catalog (largest module)
 ├── repairs.py                     (832 lines)  Repair flows: missing trigger entity, orphan admin-panel-user,
 │                                               stale on_complete_action entity
-├── diagnostics.py                 (258 lines)  Integration diagnostics with PII redaction
-├── export.py                      (436 lines)  JSON/YAML data export
+├── diagnostics.py                 (274 lines)  Integration diagnostics with PII redaction
+├── export.py                      (437 lines)  JSON/YAML data export
 ├── templates_history.py         (2,689 lines)  What the built-in templates used to say, generated by scripts/build_template_history.py from the git history and frozen (2.118)
 │
 ├── manifest.json                            Integration metadata
@@ -695,7 +726,7 @@ Coordinator refresh (every 5 min)
 
 ### Trigger Lifecycle
 ```
-Task has trigger_config with entity_id(s)
+Task has trigger_config with entity_id(s) (a template rule: with value_template, see Trigger System)
   └─> sensor.async_added_to_hass()
       ├─ Merge trigger_config with Store runtime (_trigger_state)
       └─> create_triggers(type, entity_ids) → list of trigger instances
@@ -756,7 +787,7 @@ Service call or WebSocket command
 
 ## Trigger System
 
-Abstract factory pattern with six implementations:
+Abstract factory pattern with eight implementations:
 
 | Type | Trigger Condition | Config |
 |------|-------------------|--------|
@@ -766,6 +797,7 @@ Abstract factory pattern with six implementations:
 | **Runtime** | Accumulated ON-time reaches target hours | `trigger_runtime_hours`, `on_states` |
 | **Due date** | The date the entity reports comes within N days (a point-in-time timer, no state change needed) | `trigger_days_before` |
 | **Idle** (D#275) | No change, or unavailable, for N days (a timer from when the quiet began, kept across restarts) | `trigger_idle_days`, `trigger_idle_mode` |
+| **Template** | A template the user wrote gives true (only a real boolean is an answer; no entity of its own) | `value_template` |
 | **Compound** | Multiple conditions combined with AND/OR | `compound_logic`, `conditions[]` |
 
 All triggers share:
@@ -776,6 +808,13 @@ All triggers share:
 - Threshold triggers with `trigger_for_minutes` persist their `exceeded_since` timestamp to the Store. On HA restart, the recovery path in `ThresholdTrigger.__init__` computes elapsed time and either triggers immediately or starts a timer with the remaining duration
 - Fallback evaluation in coordinator during periodic refresh
 - Attribute-based triggering (monitor an entity attribute instead of state)
+
+TemplateTrigger differs from the entity-bound kinds:
+- No entity of its own: the factory builds one trigger without `entity_id`, there is no availability tracking, no repair issue and no chart
+- Home Assistant's template tracker (`async_track_template_result`, strict) does the listening; the result is classified by `helpers/template_rule.py`, which the check at save, the live trigger and the coordinator's fallback share
+- A result that is no boolean, a render error, or a false while an entity the template read has no state moves nothing: the rule keeps its state and the reason is published as `trigger_problem`
+- The tracker reports a result only when it differs from the one before (compared with `==`, so `1` equals `True`): while there is no answer the trigger listens to the entities the template read itself, and after a completion it looks again once the cooldown is over
+- A new or changed template needs an administrator on the WebSocket paths (`tasks_crud._refuse_template_writer`)
 
 RuntimeTrigger additionally:
 - Persists `accumulated_seconds` + `on_since` to Store for restart recovery
@@ -838,7 +877,7 @@ The recorder half is cached per coordinator in `helpers/prediction_cache.py`: th
 
 ## Signature Catalog & Suggested Setups
 
-Popular integrations already expose the wear signals a maintenance task wants — a Roborock reports *filter time left*, a Brother printer its *drum remaining life*. `helpers/signatures/` turns that into a curated catalog so discovery can propose an object **with its trigger pre-wired** instead of a bare calendar interval. It currently holds **289 integrations / 604 verified signatures** across 14 category data modules (air, cars, garden, heating, home_it, kitchen, locks, personal, pets, printers, transports, vacuums, wallboxes, xiaomi); `_registry.py` merges them and raises on a duplicate domain, `_model.py` holds the dataclasses and matcher mechanics, `_discovery.py` does the entity-registry scan. The generated human-readable table is `docs/INTEGRATIONS.md`.
+Popular integrations already expose the wear signals a maintenance task wants — a Roborock reports *filter time left*, a Brother printer its *drum remaining life*. `helpers/signatures/` turns that into a curated catalog so discovery can propose an object **with its trigger pre-wired** instead of a bare calendar interval. It currently holds **290 integrations / 607 verified signatures** across 14 category data modules (air, cars, garden, heating, home_it, kitchen, locks, personal, pets, printers, transports, vacuums, wallboxes, xiaomi); `_registry.py` merges them and raises on a duplicate domain, `_model.py` holds the dataclasses and matcher mechanics, `_discovery.py` does the entity-registry scan. The generated human-readable table is `docs/INTEGRATIONS.md`.
 
 **Per-duty, not per-device.** A signature describes one *duty* (`ConsumableSignature`) — replace filter, replace main brush, descale — and each duty carries its own direction semantics, which decide the trigger the adoption builds:
 
@@ -906,7 +945,7 @@ The coordinator's action methods are the single action layer; each of these is a
 
 **Build:** esbuild (TypeScript → ESM, minified)
 **Framework:** LitElement 3 with decorators
-**Four single-file bundles** (the card bundle also carries the panel-card wrapper, #174) — `maintenance-panel.js` (~568 KB), `maintenance-card.js` (~263 KB), `maintenance-calendar-card.js` (~103 KB), `maintenance-strategy-shim.js` (~3.6 KB, the dashboard-strategy self-heal shim) — plus the code-split `maintenance-dashboard-strategy.js` entry (~14 KB, output to `strategy/` with content-hashed chunks). UI translations are no longer bundled (only `en.json` is); the other 22 languages load at runtime from `frontend/locales/`, which is what shrank these bundles ~50–80%.
+**Three code-split entries and a shim.** `maintenance-panel.js` (~620 KB, plus ~950 KB of chunks in `panel-chunks/` that load when a view or dialog first needs them), `maintenance-card.js` (~38 KB) and `maintenance-calendar-card.js` (~33 KB), which share the chunks in `card-chunks/` (~820 KB; the card entry also carries the panel-card wrapper, #174), the `maintenance-dashboard-strategy.js` entry (~16 KB, in `strategy/` with content-hashed chunks) and `maintenance-strategy-shim.js` (~5 KB, the dashboard-strategy self-heal shim). A build clears the three chunk folders before it writes them, so a commit after a build adds the new chunk files and removes the old ones. UI translations are not bundled (only `en.json` is); the other 23 languages load at runtime from `frontend/locales/`.
 
 **Stale-bundle handshake.** HA serves the panel JS with cache headers, so after an upgrade a browser can hold a bundle that is older than the backend it talks to — the failure mode is a silent one (a call whose new field the old bundle never sends). esbuild stamps the integration version it built from into `__MS_BUNDLE_VERSION__` (`helpers/bundle-version.ts`); on connect the panel asks the backend for its manifest version via the `maintenance_supporter/version` WS command and compares. A mismatch sets `_staleBundle`, which renders a reload banner. The comparison is deliberately conservative: dev builds (`"dev"`) and a missing server version never flag.
 
@@ -917,6 +956,8 @@ The coordinator's action methods are the single action layer; each of these is a
 **The panel as a card (2.84, #174).** `maintenance-panel-card.ts` (in the card bundle) defines `maintenance-supporter-panel-card`: a plain custom element that lazy-imports the panel bundle from the URL HA registered for the sidebar panel (`hass.panels["maintenance-supporter"].config._panel_custom.module_url`) — the same module instance, so `maintenance-supporter-panel` is defined once whichever surface loads first — and mounts one panel element with `embedded = true`, `presets` (`tab` / `view` from the card config) and `narrow` derived from the card's width (870 px, HA's own breakpoint). The panel keeps its bounded box with `.content` as the scroller, so the card gives it a definite height: the viewport below the card's top edge (measured on mount / resize, never on scroll) or the configured `height`. Embedded mode in the panel: no `ha-menu-button`, no safe-area padding on `.panel`, `_onLocationChanged` accepts the dashboard's path, and the presets open a tab / saved view once without persisting the choice.
 
 ### Panel Views
+Since 2.127.0 there is one look. The lists are Home Assistant's list page: search, *Filters*, *Group by* and *Sort by* sit in one toolbar (`panel/list-toolbar.ts`), menus, dialogs, dropdowns and folding sections are Home Assistant's own elements, each behind a wrapper that falls back to a plain element where Home Assistant has not registered its one (`helpers/ha-has.ts`). The views are render modules under `panel/` (see [design/frontend-architecture.md](design/frontend-architecture.md)).
+
 1. **Overview (Today tab)**: The default-adjacent triage view — overdue-or-triggered, due today, and the next seven days, each row claimed by exactly one section so nothing appears twice; renders an "all caught up" empty state.
 2. **Overview (Dashboard tab, default)**: Statistics dashboard, group list, budget status, sparklines, user filter
 3. **Overview (Calendar tab, 1.5.0+)**: Rolling-list view of upcoming maintenance with a window-chip toggle (7 / 14 / 30 / **365** days, the year view collapses empty days). Pure client-side bucketing via `helpers/calendar-bucket.ts` reading the existing `maintenance_supporter/subscribe` payload — no backend WS endpoint. Time-based tasks project up to 5 occurrences per task per window at 55 % opacity; sensor-based tasks show only their current `next_due` (no projection). Per-event source icon (`mdi:clock-outline` time-based, `mdi:trending-up` sensor-based; 1.5.1+) and a *"predicted · {high|medium|low} confidence"* pill (1.5.1+) sourced from `threshold_prediction_confidence`. Visible in operator mode (read-only).
@@ -930,7 +971,7 @@ The active overview tab persists in `localStorage`; **saved views** (`components
 ### Sort & Group-By (1.0.44+)
 - **Tasks view sort modes:** `due_date / object / type / task_name / area / assigned_user / group`. Comparator built in `_taskRows` getter; reuses TaskRow's `area_id`, `responsible_user_id`, and `group_names` fields populated by 1.0.42's chip work — no extra server data plumbing.
 - **Objects view sort modes:** `alphabetical (default) / due_soonest / task_count`.
-- **Group-by:** `none (default) / area / group / user`. Tasks/objects render inside `<details>` blocks with icon + count, all open by default. Empty/unassigned items collected into a trailing "Unassigned" / "No area" section. Selection persists in `localStorage`.
+- **Group-by:** `none (default) / area / group / user / object`. Each group has a header row with icon and count that folds its rows (`_collapsedGroups`), all open by default; a long task list draws only the rows in view (`panel/virtual-list-controller.ts`). Empty/unassigned items collected into a trailing "Unassigned" / "No area" section. Selection persists in `localStorage`.
 
 ### Operator Mode + Per-User Panel Access (1.0.44+; server-enforced + opt-in 2.8.4)
 Read-only end-user view derived from HA user role, an explicit per-user allowlist, and a master write-delegation switch. The same rule is mirrored on client and server:
@@ -968,12 +1009,12 @@ user_may_write =  user.is_admin || (operator_write_enabled && user.id in admin_p
 
 ### Dialogs
 
-Thirteen dialog components live in `frontend-src/components/`. Most are mounted lazily through `dialog-mount.ts` (an `open*Dialog()` helper per dialog) so they stay out of the panel's first paint and, where code-split, out of the initial bundle.
+Fourteen dialog components live in `frontend-src/components/`. Most are mounted lazily through `dialog-mount.ts` (an `open*Dialog()` helper per dialog) so they stay out of the panel's first paint and, where code-split, out of the initial bundle.
 
 | Dialog | Purpose |
 |---|---|
 | `object-dialog` | Object create/edit |
-| `task-dialog` | Task create/edit (schedule kinds, trigger configuration, checklist, responsible user / assignee pool). Since 1.0.44 it accepts an optional list of objects; with no `entry_id` preset it renders an Object selector, so a task can be created from the Tasks view without navigating into an object first |
+| `task-dialog` | Task create/edit as a list of rule rows (task, schedule, sensor rule, completion, people, notifications, to-do lists), each opening its section beside or below the list; the sections, the form state and the save payload are modules under `task-dialog/`. Since 1.0.44 it accepts an optional list of objects; with no `entry_id` preset it renders an Object selector, so a task can be created from the Tasks view without navigating into an object first |
 | `complete-dialog` | Mark task complete (notes, cost, duration, checklist, feedback) |
 | `confirm-dialog` | Generic confirmation |
 | `qr-dialog` | QR code generation (print, download SVG) |
@@ -981,6 +1022,7 @@ Thirteen dialog components live in `frontend-src/components/`. Most are mounted 
 | `history-edit-dialog` | Edit an existing history entry |
 | `seasonal-overrides-dialog` | 12-month seasonal factor editor (0.1–5.0 per month, empty = learned) |
 | `saved-views-dialog` | Manage named panel filter/sort/group views |
+| `bulk-edit-dialog` | Change several selected tasks at once |
 | `adopt-problem-sensors-dialog` | Adopt HA `device_class: problem` sensors as triggered tasks |
 | `suggested-setups-dialog` | Signature-catalog discovery → one-click adoption |
 | `task-quick-actions-dialog` | The per-task ⋮ menu |
@@ -1005,7 +1047,7 @@ Multi-channel notification with:
 - **Test notification**: Available via Options Flow and `global/test_notification` WS command to verify service config
 - **Your own notification rule** (2.80, #165): every send — status change, repeat, lead-time reminder, bundle, digest, warranty, budget alert and the test — goes through `helpers/notify_hooks.async_emit_and_dispatch`. It renders the `notify_extra_data` template (HA `Template`, JSON or YAML result, must be a mapping; a failure is logged once and ignored) into the payload's `data`, fires `maintenance_supporter_notification` with the notification context (`notification_context`: kind, status, object/task refs, priority, due data, deep link, target, title, message, data) and then either sends via `async_dispatch_notify` or — with `notify_event_only` — stops after the event, reporting success so the rate limiting still counts the send. The manager's gating (intervals, quiet hours, daily cap) sits BEFORE the hook, so the event inherits it. Event-only needs no notify service: `_resolve_and_send` hands the hook an empty target (2.81, #173)
 - **Per-task mute** (2.81, #173): `notify_enabled: false` on a task (stored only when false, like `allow_skip`) is filtered in `coordinator._async_notify_status_changes` — after the status/snooze filter and before the bundle threshold, so a muted task neither rides in a bundle nor forces one — and skipped by the lead-time reminders. The flag lives in `entry.data`, which the computed task result (model dict) drops, hence the lookup by task id
-- **Completion notifications** (2.83, #173 follow-up): the `completed` kind — an *activity* notification (household news, nothing to do). `coordinator.complete_maintenance` names its `source` (every surface passes one: panel, qr, nfc, button, todo, voice, notification_action, shopping_list, todo_mirror, service, auto_recovery, auto_entity — the event `maintenance_supporter_task_completed` carries it too) and, for the latest completion only (a backfill is bookkeeping), calls `NotificationManager.async_task_completed`. Setting `notify_completed`: `off` (default) / `automatic` (only sources with no person acting on the spot: shopping_list, service, auto_recovery, auto_entity) / `all`. Routed to the household service only — never to the responsible person's devices, the one who just pressed Complete needs no push — and gated by the per-task mute, the scope view, quiet hours and the daily cap; no repeat, no snooze. The message names the reason and, when known, the actor; the event adds `reason`, `completed_by`, `completed_by_name`, `completed_at`
+- **Completion notifications** (2.83, #173 follow-up): the `completed` kind — an *activity* notification (household news, nothing to do). `coordinator.complete_maintenance` names its `source` (every surface passes one: panel, qr, nfc, button, todo, voice, notification_action, shopping_list, todo_mirror, service, auto_recovery, auto_entity — the event `maintenance_supporter_task_completed` carries it too) and, for the latest completion only (a backfill is bookkeeping), calls `NotificationManager.async_task_completed`. Setting `notify_completed`: `off` (default) / `automatic` (only sources with no person acting on the spot: shopping_list, service, auto_recovery, auto_entity) / `all`. Routed to the household service and, with `notify_completed_people` (2.127, D#298: `household` default / `others` / `everyone`), also to the own notify services of the task's people (`helpers/assignees.task_people`: the pool and the responsible person, the same before and after a rotation is handed on; `others` leaves out `completed_by`, `everyone` adds them where they are none of the task's people, deactivated accounts get nothing, a service the household message reaches anyway is skipped). Those are copies of one notification: `async_emit_and_dispatch(…, emit=False)` sends them without a second event (and sends nothing in event-only mode), and the completion counts once against the daily cap. Without a household service the people's phones are a target of their own. Gated by the per-task mute, the scope view, quiet hours and the daily cap; no repeat, no snooze. The message names the reason and, when known, the actor; the event adds `reason`, `completed_by`, `completed_by_name`, `completed_at`
 - **Trigger flips reach the notifier now** (2.81, #175): `BaseTrigger._on_trigger_activated/_deactivated` (and the compound twin) call `coordinator.async_request_refresh()` — debounced by HA's ten-second cooldown — because the status-change notification is decided in the coordinator refresh; before, a flip waited for the next 5-minute tick (0–5 min latency). A real activation edge also calls `coordinator.note_trigger_edge()`, lifting the 10-minute post-completion cooldown (which guards only the fallback sweep) so the refresh keeps the fresh latch. A state-change trigger reports a counted transition as such an edge too (D#229, 2.110): it never ran the base trigger's recovery path, so a new episode right after a completion stayed hidden for the cooldown's ten minutes
 - **Done when** (2.110, D#229): `helpers/complete_when.async_track_complete_when` keeps one state listener per object entry (set up after its first refresh, removed with it; a task edit reloads the entry) on the tasks' `complete_when` entities. It matches only a real change INTO the state (not an appearance, not a return from unavailable/unknown) and hands it to `coordinator.async_auto_complete_from_entity`, which completes only a due task (`NOTIFIABLE_STATUSES`) through the shared automatic path `_async_auto_complete` (inert gate, 120-s guard) with `source="auto_entity"`. `trigger_hold_until_done` keeps a single-shot state-change latch through the entity leaving its alert state, live and at the restart reconcile; only `reset()` ends it
 
@@ -1018,7 +1060,7 @@ Every notification is one **kind**, and every kind belongs to a **category** tha
 | **reminder** | Personal and actionable: something is (about to be) due | the responsible person's devices, else the household service | Complete / Skip / Snooze buttons |
 | **summary** | A household overview of several tasks | household service | open the panel |
 | **alert** | Household, informational with urgency (money, warranty) | household service | — |
-| **activity** | Household news: something happened, nothing to do | household service, never the actor | — |
+| **activity** | Household news: something happened, nothing to do | household service; the task's people on their own phones when `notify_completed_people` says so | — |
 | **test** | The Settings *Send test* button | whatever the user picked | — |
 
 | Kind | Category | Routing | Switched on by | Gates |
@@ -1031,7 +1073,7 @@ Every notification is one **kind**, and every kind belongs to a **category** tha
 | `part_expiry` | alert | household | a part's expiry date | `enabled`, `target` |
 | `budget` | alert | household | budget_alerts_enabled + threshold | `enabled`, `target`, `quiet_hours`, `daily_cap` |
 | `quiet_end` | summary | personal | quiet_hours_enabled | `enabled`, `target`, `daily_cap` |
-| `completed` | activity | household | notify_completed (off / automatic / all) | `enabled`, `target`, `kind_enabled`, `task_mute`, `scope`, `quiet_hours`, `daily_cap` |
+| `completed` | activity | household | notify_completed (off / automatic / all); notify_completed_people adds the task's people | `enabled`, `target`, `kind_enabled`, `task_mute`, `scope`, `quiet_hours`, `daily_cap` |
 | `place_arrival` | reminder | personal | an object's place (advanced_places_visible) | `enabled`, `target`, `task_mute`, `snooze`, `quiet_hours` |
 | `test` | test | household | — | `target` |
 
@@ -1079,7 +1121,7 @@ Every `maintenance_supporter_notification` event — and the `notify_extra_data`
 
 ## WebSocket API
 
-119 commands organized by function. The authoritative inventory (command → permission tier) is `tests/test_ws_permission_matrix.py`, which fails if a handler is added without a tier.
+120 commands organized by function. The authoritative inventory (command → permission tier) is `tests/test_ws_permission_matrix.py`, which fails if a handler is added without a tier.
 
 **History payload diet (perf):** task summaries in `objects`/`task/list` carry only the most recent `_HISTORY_WINDOW` (20) history entries plus `history_count` — full histories made the list payload scale with history depth (906 KB at 40 entries/task, store cap 500). The detail view fetches the complete record lazily via `task/history` when a task is opened; a data refresh while a task is open refetches. Benchmarked by the committed harness `e2e/perf-seed.mjs` (prod-scale seed via `json/import`, real history entries) + `e2e/perf-panel.mjs` (cold-load timeline, per-WS payload bytes, long tasks; one subprocess per run and a single in-page evaluate per page — the remote playwright run-server wedges on more, see the script headers).
 
@@ -1121,7 +1163,7 @@ All write commands fire events for subscription updates.
 
 ### Frontend Coverage
 
-The backend exposes 119 WS commands; most are consumed by the Lit panel. A couple (`task/list`, `templates`) are genuinely obsolete for the panel but kept as public API.
+The backend exposes 120 WS commands; most are consumed by the Lit panel. A couple (`task/list`, `templates`) are genuinely obsolete for the panel but kept as public API.
 
 | Endpoint | Status | Linked Feature Flag | UI Location |
 |---|---|---|---|
@@ -1192,7 +1234,7 @@ The rules that are easiest to regress are tripwired:
 
 ## Test Coverage
 
-**7,165 tests** across **422 test files** with **98% code coverage** (plus a 2,371-test frontend suite in real Chromium across 291 spec files, the 34-scenario journey suite, and the live e2e scripts under `e2e/`).
+**8,354 tests** across **457 test files** with **98% code coverage** (plus a 2,627-test frontend suite in real Chromium across 310 spec files, the 34-scenario journey suite, and the live e2e scripts under `e2e/`).
 
 ### Coverage policy
 

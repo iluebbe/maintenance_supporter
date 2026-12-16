@@ -315,7 +315,7 @@ async def test_n10_4_a_completion_without_a_task_sensor_is_where_the_quiet_start
 
     host = coordinator._trigger_hosts.pop(TASK_ID_1)
     with monkeypatch.context() as during_reload:
-        during_reload.setattr("custom_components.maintenance_supporter.coordinator.async_dispatcher_send", MagicMock())
+        during_reload.setattr("custom_components.maintenance_supporter.coordinator_base.async_dispatcher_send", MagicMock())
         await coordinator.complete_maintenance(TASK_ID_1)
     coordinator._trigger_hosts[TASK_ID_1] = host
     assert store.get_trigger_runtime(TASK_ID_1) == {}, "the start on record is gone"

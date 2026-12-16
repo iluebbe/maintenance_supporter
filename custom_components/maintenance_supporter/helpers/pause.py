@@ -167,10 +167,10 @@ def reanchor_recurring_task(
     Dynamic state lives in the Store when the entry has one; *task_data* is the
     static ConfigEntry dict. Pass both where available: the modifiers are
     cleared from BOTH because ``MaintenanceStore.merge_task_data`` lets a
-    static value win when the Store has none, and an IMPORT (websocket/io.py)
-    can still write ``due_override`` into static entry data after migration has
-    already run. ``last_performed`` is only written to *task_data* in the
-    legacy (no-Store) shape.
+    static value win when the Store has none, and an IMPORT
+    (websocket/io_import.py) can still write ``due_override`` into static
+    entry data after migration has already run. ``last_performed`` is only
+    written to *task_data* in the legacy (no-Store) shape.
 
     Callers own the "is this task recurring?" test and the Store save.
     """

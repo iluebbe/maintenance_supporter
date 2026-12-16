@@ -275,7 +275,7 @@ export class MaintenanceBudgetSectionCard extends LitElement {
       flex: 1; min-width: 0; width: 100%; box-sizing: border-box; padding: 6px 32px 6px 8px; font-size: 13px;
       background: var(--secondary-background-color, #2c2c2c);
       color: var(--primary-text-color);
-      border: 1px solid var(--divider-color); border-radius: var(--ms-radius-6, 6px);
+      border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-md, 8px);
       font-family: inherit;
     }
     .input-suffix {

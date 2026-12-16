@@ -19,6 +19,8 @@ from ..const import DOMAIN, MAX_TASKS_PER_OBJECT
 if TYPE_CHECKING:
     from homeassistant.components.websocket_api.connection import ActiveConnection
 
+    from ..domain.errors import DomainError
+
 
 def send_translated_error(
     connection: ActiveConnection,
@@ -73,6 +75,22 @@ def send_archived_object_error(connection: ActiveConnection, msg_id: int) -> Non
     """Refuse a new task on an archived object: it is hidden, and its tasks
     would still notify (bug audit 2026-09-26)."""
     send_translated_error(connection, msg_id, "archived", "An archived object cannot get new tasks", translation_key="archived_no_new_tasks")
+
+
+def send_domain_error(connection: ActiveConnection, msg_id: int, err: DomainError) -> None:
+    """Answer a command with a change the domain refused: its code, its
+    English text, and its translation where it has one."""
+    if err.translation_key is None:
+        connection.send_error(msg_id, err.code, err.message)
+        return
+    send_translated_error(
+        connection,
+        msg_id,
+        err.code,
+        err.message,
+        translation_key=err.translation_key,
+        translation_placeholders=err.translation_placeholders,
+    )
 
 
 def send_exception_error(connection: ActiveConnection, msg_id: int, err: HomeAssistantError, fallback_code: str) -> None:

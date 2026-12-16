@@ -18,19 +18,42 @@ import math
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Protocol
 
 from homeassistant.util import dt as dt_util
 
-from ..const import CONF_TRIGGER_IDLE_DAYS, CONF_TRIGGER_IDLE_MODE, IDLE_UNAVAILABLE, UNAVAILABLE_STATES
+from ..const import (
+    CONF_TRIGGER_IDLE_DAYS,
+    CONF_TRIGGER_IDLE_MODE,
+    CONF_TRIGGER_VALUE_TEMPLATE,
+    IDLE_UNAVAILABLE,
+    UNAVAILABLE_STATES,
+)
 from ..models.shapes import TriggerConfig
 from .dates import days_until, due_instant, parse_persisted_utc
+from .numbers import is_number
 
 if TYPE_CHECKING:
     from homeassistant.core import State
 
 # A state lookup — hass.states.get, injected so the evaluators stay pure.
 StateGetter = Callable[[str], "State | None"]
+
+
+class TemplateAnswer(Protocol):
+    """What a render of a template rule says (helpers/template_rule's
+    TemplateVerdict): true, false or nothing, and then why."""
+
+    @property
+    def verdict(self) -> bool | None: ...
+
+    @property
+    def problem(self) -> str | None: ...
+
+
+# A render of a template rule's text, injected like the state lookup
+# (helpers/template_rule.render_verdict with hass bound).
+TemplateRenderer = Callable[[str], TemplateAnswer]
 
 
 @dataclass(slots=True)  # pragma: no mutate (slots is memory, not behaviour)
@@ -44,6 +67,8 @@ class FallbackResult:
 
     current_value: float | None = None
     active: bool | None = None
+    #: Why a template rule gives no verdict right now (the panel shows it).
+    problem: str | None = None
 
 
 def _aggregate(per_entity: list[bool], entity_logic: str) -> bool:
@@ -351,6 +376,23 @@ def evaluate_due_date(
     return FallbackResult(current_value=soonest, active=_aggregate_known(per_entity, entity_logic))
 
 
+def evaluate_template(render: TemplateRenderer, trigger_config: TriggerConfig | Mapping[str, Any]) -> FallbackResult:
+    """A template rule: its template rendered now (``render``), by the
+    rules of helpers/template_rule. Without a verdict (a result that is
+    not true or false, a render error, a false while an entity it read
+    has no state) the latch stays as it is and the reason goes to the
+    panel.
+    """
+    raw = trigger_config.get(CONF_TRIGGER_VALUE_TEMPLATE)
+    text = raw.strip() if isinstance(raw, str) else ""
+    if not text:
+        return FallbackResult(problem="no template")
+    verdict = render(text)
+    if verdict.verdict is None:
+        return FallbackResult(problem=verdict.problem)
+    return FallbackResult(current_value=1.0 if verdict.verdict else 0.0, active=verdict.verdict)
+
+
 def evaluate_idle(
     get_state: StateGetter,
     trigger_config: TriggerConfig,
@@ -365,7 +407,7 @@ def evaluate_idle(
     N10-3)."""
     trigger_state = trigger_config.get("_trigger_state", {})
     raw_days = trigger_config.get(CONF_TRIGGER_IDLE_DAYS)
-    idle_days = float(raw_days) if isinstance(raw_days, int | float) and not isinstance(raw_days, bool) and raw_days > 0 else 7.0
+    idle_days = float(raw_days) if is_number(raw_days) and raw_days > 0 else 7.0
     watches_outage = trigger_config.get(CONF_TRIGGER_IDLE_MODE) == IDLE_UNAVAILABLE
 
     per_entity: list[bool | None] = []
@@ -424,7 +466,7 @@ def evaluate_runtime(
                 # #149: per-session cap — the open window contributes at most
                 # what the session may still book (mirrors the live tracker).
                 cap = trigger_config.get("trigger_runtime_max_session_seconds")
-                if isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0:
+                if is_number(cap) and cap > 0:
                     booked = es.get("session_booked_seconds") or 0.0
                     ongoing = min(ongoing, max(0.0, float(cap) - float(booked)))
                 total += ongoing

@@ -7,7 +7,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/settings-view.js";
 import type { MaintenanceSettingsView } from "../components/settings-view";
-import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass } from "./_test-utils.js";
+import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, captureToasts, createMockHass } from "./_test-utils.js";
 import { setLocale } from "../styles";
 import ja from "../locales/ja.json";
 
@@ -69,7 +69,10 @@ describe("settings: default thresholds (#146)", () => {
     await new Promise((r) => setTimeout(r, 50));
     await el.updateComplete;
     const sr = el.shadowRoot!;
-    const toast = () => sr.querySelector(".settings-toast")?.textContent?.trim() ?? "";
+    // Home Assistant's toast (a hass-notification event): the settings
+    // have none of their own.
+    const toasts = captureToasts(el);
+    const toast = () => toasts[toasts.length - 1]?.message ?? "";
     const set = async (input: HTMLInputElement, v: string) => {
       input.value = v;
       input.dispatchEvent(new Event("change"));

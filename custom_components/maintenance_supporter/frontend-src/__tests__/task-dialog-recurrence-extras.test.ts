@@ -7,7 +7,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountDialog(): Promise<{ el: MaintenanceTaskDialog; sent: SentMessage[] }> {
   const { hass, sent } = createMockHass({
@@ -95,12 +95,16 @@ describe("task-dialog recurrence extras (season / finite series)", () => {
     const { el } = await mountDialog();
     await el.openCreate("e");
     (el as any)._scheduleType = "time_based";
-    await el.updateComplete;
+    await openTaskSection(el, "schedule");
     expect(el.shadowRoot!.querySelectorAll(".season-chip").length).to.equal(12);
     expect(el.shadowRoot!.querySelector('select option[value="count"]')).to.exist;
 
     (el as any)._scheduleType = "one_time";
     await el.updateComplete;
+    // The schedule's section is still the open one: the chips are gone
+    // because of the kind, not because nothing is drawn.
+    expect(!!el.shadowRoot!.querySelector(".schedule-section .due-date-field"), "the one-time schedule is in view").to.equal(true);
     expect(el.shadowRoot!.querySelectorAll(".season-chip").length).to.equal(0);
+    expect(!!el.shadowRoot!.querySelector('select option[value="count"]'), "no series end either").to.equal(false);
   });
 });

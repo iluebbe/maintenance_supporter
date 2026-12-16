@@ -1,5 +1,5 @@
 /**
- * The beta UI's sensor rule on the task page (renderers/sparkline.ts
+ * The sensor rule on the task page (renderers/sparkline.ts
  * renderSensorRule): Home Assistant's entities-card vocabulary instead of
  * raw entity ids.
  *
@@ -8,8 +8,7 @@
  * right, the state badge when HA has it, more-info on a tap and on Enter,
  * no entity id in the visible text, "Show more" into HA's history of every
  * sensor of the rule, the any/all subtitle, the progress kept for counters,
- * and no event-value line for a state change without history. Classic
- * (beta off) keeps the old card.
+ * and no event-value line for a state change without history.
  */
 
 import { expect } from "@open-wc/testing";
@@ -17,7 +16,6 @@ import { render } from "lit";
 import { renderTriggerSection, ruleSensors, type SparklineContext } from "../renderers/sparkline.js";
 import { conditionText } from "../helpers/task-rules";
 import { withUnit } from "../styles";
-import { setBetaUi } from "../helpers/beta-ui";
 import type { HomeAssistant, MaintenanceTask, StatisticsPoint, TriggerConfig } from "../types";
 
 const STATES: Record<string, { state: string; attributes: Record<string, unknown> }> = {
@@ -72,10 +70,8 @@ const DEHUM: TriggerConfig = {
   ],
 };
 
-describe("beta sensor rule (task page)", () => {
-  beforeEach(() => setBetaUi(true));
+describe("sensor rule (task page)", () => {
   afterEach(() => {
-    setBetaUi(false);
     document.body.querySelectorAll(".sensor-rule-host").forEach((d) => d.remove());
   });
 
@@ -97,7 +93,7 @@ describe("beta sensor rule (task page)", () => {
     expect(rows[0].querySelector(".sensor-cond")!.textContent).to.equal("below 60%");
     expect(rows[0].querySelector(".sensor-state")!.textContent).to.equal("F(60.1 %)");
     expect(host.querySelector(".sensor-rule")!.textContent).not.to.contain("sensor.hvac_airflow");
-    expect(host.querySelector(".trigger-entity-id")).to.equal(null);
+    expect(!!host.querySelector(".trigger-entity-id"), "no entity id line").to.equal(false);
   });
 
   it("a compound lists every condition's sensor with its own condition and an any/all line", () => {
@@ -157,7 +153,7 @@ describe("beta sensor rule (task page)", () => {
       history: [{ type: "completed", timestamp: "2026-01-01T10:00:00", trigger_value: 1 }, { type: "completed", timestamp: "2026-06-01T10:00:00", trigger_value: 0 }],
     });
     const host = mount(t, c);
-    expect(host.querySelector("maintenance-trigger-chart")).to.equal(null);
+    expect(!!host.querySelector("maintenance-trigger-chart"), "no chart").to.equal(false);
     expect(host.querySelector(".sensor-state")!.textContent).to.equal("F(paper_jam)");
   });
 
@@ -193,13 +189,6 @@ describe("beta sensor rule (task page)", () => {
     const far = mount(task({ ...AIRFLOW, trigger_below: 5 }), c);
     expect(far.querySelectorAll(".sensor-trend-limit").length).to.equal(0);
     const none = mount(task({ type: "state_change", entity_id: "sensor.printer_status", trigger_to_state: "paper_jam" }));
-    expect(none.querySelector(".sensor-trend")).to.equal(null);
-  });
-
-  it("classic (beta off) keeps the old trigger card", () => {
-    setBetaUi(false);
-    const host = mount(task(AIRFLOW));
-    expect(host.querySelector(".sensor-rule")).to.equal(null);
-    expect(host.querySelector(".trigger-entity-id")!.textContent).to.contain("sensor.hvac_airflow");
+    expect(!!none.querySelector(".sensor-trend"), "no trend").to.equal(false);
   });
 });

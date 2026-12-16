@@ -53,12 +53,9 @@ try {
     dlg._triggerType = "threshold";
     dlg._triggerBelow = "3";
     dlg._triggerEquals = "360";
-    // The new look (2.116): past the start screen, the sensor rule's fields
-    // open in the sidebar.
-    if (dlg._betaStep !== undefined && window.__msBetaUi) {
-      dlg._betaStep = "form";
-      dlg._ruleSel = "trigger";
-    }
+    // Past the start screen, the sensor rule's fields open in the sidebar.
+    dlg._betaStep = "form";
+    dlg._ruleSel = "trigger";
     await dlg._fetchEntityAttributes?.("sensor.filter_days_left");
     await dlg.updateComplete;
     await wait(1200);

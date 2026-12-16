@@ -1,0 +1,19 @@
+{
+  "type": "Type",
+  "interval": "Intervalle",
+  "interval_days": "{days} jours",
+  "cal_last": "Dernier",
+  "cal_day": "Jour",
+  "last_performed": "Dernière exécution",
+  "due": "Échéance",
+  "never": "Jamais",
+  "manually_triggered": "Tâche de maintenance déclenchée manuellement",
+  "sensor_triggered": "Déclencheur capteur activé pour {name}",
+  "cleaning": "Nettoyage",
+  "inspection": "Inspection",
+  "replacement": "Remplacement",
+  "calibration": "Étalonnage",
+  "service": "Service",
+  "reading": "Relevé",
+  "custom": "Personnalisé"
+}

@@ -20,13 +20,13 @@
     "@web/test-runner-playwright": "^1.0.2",
     "esbuild": "^0.28.2",
     "lit": "^3.3.3",
+    "playwright": "1.65",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "pdfjs-dist": "^4.10.38",
-    "playwright": "1.65"
+    "pdfjs-dist": "^4.10.38"
   },
   "overrides": {
     "esbuild": "$esbuild",

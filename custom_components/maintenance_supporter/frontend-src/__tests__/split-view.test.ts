@@ -1,8 +1,8 @@
 /**
  * Master-detail split (2026-09-01): on panels ≥1500px the dashboard keeps the
  * task list on the left and docks the task detail on the right — clicking a
- * task no longer switches the view. Below the threshold the classic full-page
- * navigation is untouched.
+ * task no longer switches the view. Below the threshold a task still opens
+ * as a page of its own.
  */
 
 import { expect, waitUntil } from "@open-wc/testing";
@@ -104,11 +104,18 @@ describe("master-detail split (wide dashboard)", () => {
     expect(getComputedStyle(pane).position).to.equal("sticky");
     expect(content.scrollHeight, "the list scrolls inside .content").to.be.greaterThan(content.clientHeight + 200);
 
+    // To the list's last row at the foot of the scroller. (Not the page's
+    // end: below the list come the room for the create button and what
+    // else the overview shows, and there the pane leaves with its list.)
+    const layout = sr.querySelector<HTMLElement>(".split-layout")!;
     content.scrollTop = content.scrollHeight;
     await new Promise((res) => requestAnimationFrame(() => setTimeout(res, 30)));
+    content.scrollTop -= content.getBoundingClientRect().bottom - layout.getBoundingClientRect().bottom;
+    await new Promise((res) => requestAnimationFrame(() => setTimeout(res, 30)));
     const c = content.getBoundingClientRect();
+    expect(Math.abs(layout.getBoundingClientRect().bottom - c.bottom), "the list's end at the scroller's foot").to.be.below(2);
     const p = pane.getBoundingClientRect();
-    // Scrolled to the very end the pane (short detail → top-sticky) is
+    // Scrolled to the list's end the pane (short detail → top-sticky) is
     // still inside the scroller's viewport — the old behaviour left it at
     // the top of the document, 9000px above.
     expect(p.top, "pane top inside viewport").to.be.at.least(c.top - 1);
@@ -153,10 +160,12 @@ describe("master-detail split (wide dashboard)", () => {
     expect(p.top).to.be.below(c.top + 40);
   });
 
-  it("grouped list: the first group card is level with the docked pane", async () => {
+  it("grouped list: the list's top edge is level with the docked pane", async () => {
     // .group-section carries a 12px vertical margin; inside the grid it does
-    // not collapse, so without the split override the first card started
-    // 12px below the pane's top edge.
+    // not collapse, so the first card started 12px below the pane's top edge
+    // and the two columns read as misaligned. The list now starts with the
+    // table's header row: that row is what stands level with the pane, and
+    // the first group card follows under it.
     const el = await mountAt(1700);
     (el as unknown as { _groupByMode: string })._groupByMode = "object";
     await el.updateComplete;
@@ -165,9 +174,14 @@ describe("master-detail split (wide dashboard)", () => {
     (sr.querySelector(".task-row .cell.task-name") as HTMLElement).click();
     await el.updateComplete;
     await waitUntil(() => !!sr.querySelector(".split-pane maintenance-task-detail-view"), "detail docked");
+    const table = sr.querySelector(".split-list .task-table.grouped")!;
+    expect(table.firstElementChild!.classList.contains("task-head"), "the header row leads the list").to.equal(true);
+    const head = table.firstElementChild!.getBoundingClientRect();
     const card = sr.querySelector(".split-list .group-section")!.getBoundingClientRect();
     const pane = sr.querySelector(".split-pane")!.getBoundingClientRect();
-    expect(Math.abs(card.top - pane.top), "top edges level").to.be.below(1);
+    expect(Math.abs(head.top - pane.top), "top edges level").to.be.below(1);
+    expect(card.top, "the first card under the header row").to.be.at.least(head.bottom);
+    expect(card.top - head.bottom, "at the sections' own gap, no more").to.be.at.most(12.5);
   });
 
   it("<1500px: clicking a task still opens the full task page", async () => {

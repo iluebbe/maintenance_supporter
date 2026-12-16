@@ -164,14 +164,18 @@ export class MaintenanceSavedViewsDialog extends LitElement {
     }
     .save-row {
       display: flex;
+      /* On a 320 px phone Save goes under the field: beside it the field
+         pushed the button past the edge, or shrank to three letters. */
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
     .name-input {
-      flex: 1;
+      flex: 1 1 120px;
+      min-width: 0;
       padding: 8px 10px;
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       background: var(--card-background-color, #fff);
       color: var(--primary-text-color);
       font-size: 14px;
@@ -191,7 +195,7 @@ export class MaintenanceSavedViewsDialog extends LitElement {
       gap: 10px;
       padding: 6px 8px;
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
     }
     .row-name {
       font-size: 14px;

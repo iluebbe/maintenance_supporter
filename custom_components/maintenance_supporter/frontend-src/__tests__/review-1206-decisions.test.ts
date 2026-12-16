@@ -19,7 +19,8 @@ import type { MaintenanceSettingsView } from "../components/settings-view";
 import { buildRuleRows, scheduleSentence, type RuleDraft } from "../helpers/task-rules.js";
 import { emptyTypeFields } from "../helpers/trigger-fields.js";
 import { alertRule, segmentsOf, type AlertRule, type RecordedState } from "../helpers/state-timeline.js";
-import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass } from "./_test-utils.js";
+import { formatDate } from "../styles";
+import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass, openTaskSection } from "./_test-utils.js";
 
 // ─── A one-time task with a sensor rule ────────────────────────────────────
 
@@ -31,7 +32,6 @@ interface Priv {
   _scheduleType: string;
   _intervalDays: string;
   _dueDate: string;
-  _ruleSel: string | null;
 }
 
 const RULE_TASK = {
@@ -47,10 +47,10 @@ const RULE_TASK = {
   trigger_config: { type: "threshold", entity_id: "sensor.level", entity_ids: ["sensor.level"], trigger_below: 10 },
 };
 
-async function edit(task: Record<string, unknown>, beta: boolean) {
+async function edit(task: Record<string, unknown>) {
   const mock = createMockHass({});
   const el = await fixture<MaintenanceTaskDialog>(
-    html`<maintenance-task-dialog .hass=${mock.hass} .betaEditor=${beta}></maintenance-task-dialog>`,
+    html`<maintenance-task-dialog .hass=${mock.hass}></maintenance-task-dialog>`,
   );
   await el.openEdit("e1", task as never);
   await el.updateComplete;
@@ -75,60 +75,54 @@ function draft(over: Partial<RuleDraft> = {}): RuleDraft {
 const CTX = { lang: "en", entityName: (id: string) => id, userName: (id: string) => id };
 
 describe("a one-time task with a sensor rule keeps its date in the task dialog", () => {
-  for (const beta of [false, true]) {
-    const look = beta ? "new look" : "classic";
+  it("sends the date back on a save that leaves the schedule alone", async () => {
+    const { p } = await edit(RULE_TASK);
+    const data = p._savePayload();
+    expect(data.schedule_type).to.equal("sensor_based");
+    expect(data.due_date, "null here made the task a manual one").to.equal("2027-01-05");
+    expect(data.interval_days).to.equal(null);
+    // Since 2026-12-07 the date is said as the nested schedule too: the
+    // flat date alone holds only for a task stored as a one-time task, and
+    // the editor makes such a task from any other (phase1-editor.test.ts).
+    expect(data.schedule).to.deep.equal({ kind: "one_time", due_date: "2027-01-05" });
+    expect(p._previewScheduleDict()).to.deep.equal({ kind: "one_time", due_date: "2027-01-05" });
+  });
 
-    it(`sends the date back on a save that leaves the schedule alone (${look})`, async () => {
-      const { p } = await edit(RULE_TASK, beta);
-      const data = p._savePayload();
-      expect(data.schedule_type).to.equal("sensor_based");
-      expect(data.due_date, "null here made the task a manual one").to.equal("2027-01-05");
-      expect(data.interval_days).to.equal(null);
-      expect(data.schedule, "no nested schedule: the flat date is the message").to.equal(undefined);
-      expect(p._previewScheduleDict()).to.deep.equal({ kind: "one_time", due_date: "2027-01-05" });
-    });
+  it("shows the date as a field that can be changed and emptied", async () => {
+    const { el, p, root } = await edit(RULE_TASK);
+    await openTaskSection(el, "schedule");
+    const field = root().querySelector<HTMLElement & { value: string }>(".schedule-section ms-date-field.due-date-field");
+    expect(field !== null, "the date field of the schedule section").to.equal(true);
+    expect(field!.value).to.equal("2027-01-05");
+    field!.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "2027-02-01" } }));
+    await el.updateComplete;
+    expect(p._savePayload().due_date).to.equal("2027-02-01");
+    field!.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "" } }));
+    await el.updateComplete;
+    expect(p._savePayload().due_date, "an emptied field takes the date away").to.equal(null);
+    expect(root().querySelector(".schedule-section ms-date-field.due-date-field") !== null, "the field stays, to type a date anew").to.equal(true);
+  });
 
-    it(`shows the date as a field that can be changed and emptied (${look})`, async () => {
-      const { el, p, root } = await edit(RULE_TASK, beta);
-      if (beta) {
-        p._ruleSel = "schedule";
-        await el.updateComplete;
-      }
-      const field = root().querySelector<HTMLElement & { value: string }>(".schedule-section ms-date-field.due-date-field");
-      expect(field !== null, "the date field of the schedule section").to.equal(true);
-      expect(field!.value).to.equal("2027-01-05");
-      field!.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "2027-02-01" } }));
-      await el.updateComplete;
-      expect(p._savePayload().due_date).to.equal("2027-02-01");
-      field!.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "" } }));
-      await el.updateComplete;
-      expect(p._savePayload().due_date, "an emptied field takes the date away").to.equal(null);
-      expect(root().querySelector(".schedule-section ms-date-field.due-date-field") !== null, "the field stays, to type a date anew").to.equal(true);
-    });
+  it("a safety interval takes the date's place, another type starts over", async () => {
+    const { el, p, root } = await edit(RULE_TASK);
+    p._intervalDays = "90";
+    await el.updateComplete;
+    const withInterval = p._savePayload();
+    expect(withInterval.due_date).to.equal(null);
+    expect(withInterval.interval_days).to.equal(90);
+    await openTaskSection(el, "schedule");
+    expect(root().querySelector(".rules-sidebar.open .schedule-section") !== null, "the schedule's section is open").to.equal(true);
+    expect(root().querySelector(".schedule-section ms-date-field.due-date-field") === null, "no date field beside an interval").to.equal(true);
 
-    it(`a safety interval takes the date's place, another type starts over (${look})`, async () => {
-      const { el, p, root } = await edit(RULE_TASK, beta);
-      p._intervalDays = "90";
-      await el.updateComplete;
-      const withInterval = p._savePayload();
-      expect(withInterval.due_date).to.equal(null);
-      expect(withInterval.interval_days).to.equal(90);
-      if (beta) {
-        p._ruleSel = "schedule";
-        await el.updateComplete;
-      }
-      expect(root().querySelector(".schedule-section ms-date-field.due-date-field") === null, "no date field beside an interval").to.equal(true);
+    p._intervalDays = "";
+    p._setScheduleType("manual");
+    p._setScheduleType("sensor_based");
+    await el.updateComplete;
+    expect(p._savePayload().due_date, "a type picked by hand does not bring the date back").to.equal(null);
+  });
 
-      p._intervalDays = "";
-      p._setScheduleType("manual");
-      p._setScheduleType("sensor_based");
-      await el.updateComplete;
-      expect(p._savePayload().due_date, "a type picked by hand does not bring the date back").to.equal(null);
-    });
-  }
-
-  it("is a row of its own in the new look, with a remove button that takes the date away", async () => {
-    const { el, p, root } = await edit(RULE_TASK, true);
+  it("is a row of its own, with a remove button that takes the date away", async () => {
+    const { el, p, root } = await edit(RULE_TASK);
     const row = root().querySelector<HTMLElement>('.rule-row[data-row="schedule"]');
     expect(row !== null).to.equal(true);
     expect(row!.querySelector(".rule-text")!.textContent).to.match(/Once, on .*2027/);
@@ -144,7 +138,7 @@ describe("a one-time task with a sensor rule keeps its date in the task dialog",
   });
 
   it("removing the sensor rule leaves a plain one-time task with its date (follow-up F1)", async () => {
-    const { el, p, root } = await edit(RULE_TASK, true);
+    const { el, p, root } = await edit(RULE_TASK);
     const remove = root().querySelector<HTMLElement>('.rule-row[data-row="trigger"] .rule-remove');
     expect(remove !== null, "the sensor rule can be removed").to.equal(true);
     remove!.click();
@@ -163,7 +157,7 @@ describe("a one-time task with a sensor rule keeps its date in the task dialog",
   });
 
   it("removing the sensor rule beside a safety interval or an emptied date is as before (follow-up F1)", async () => {
-    const interval = await edit(RULE_TASK, true);
+    const interval = await edit(RULE_TASK);
     interval.p._intervalDays = "90";
     await interval.el.updateComplete;
     interval.p._removeRule("trigger");
@@ -171,22 +165,22 @@ describe("a one-time task with a sensor rule keeps its date in the task dialog",
     expect(interval.p._savePayload().interval_days).to.equal(90);
     expect(interval.p._savePayload().due_date).to.equal(null);
 
-    const emptied = await edit(RULE_TASK, true);
+    const emptied = await edit(RULE_TASK);
     emptied.p._dueDate = "";
     await emptied.el.updateComplete;
     emptied.p._removeRule("trigger");
     expect(emptied.p._savePayload().schedule_type, "no date left to keep").to.equal("manual");
 
-    const plain = await edit({ ...RULE_TASK, due_date: null, schedule: { kind: "manual" } }, true);
+    const plain = await edit({ ...RULE_TASK, due_date: null, schedule: { kind: "manual" } });
     plain.p._removeRule("trigger");
     expect(plain.p._savePayload().schedule_type).to.equal("manual");
   });
 
   it("leaves a plain sensor task and a plain one-time task as they were", async () => {
-    const sensor = await edit({ ...RULE_TASK, due_date: null, schedule: { kind: "manual" } }, true);
+    const sensor = await edit({ ...RULE_TASK, due_date: null, schedule: { kind: "manual" } });
     expect(sensor.p._savePayload().due_date).to.equal(null);
     expect(sensor.root().querySelector('.rule-row[data-row="schedule"] .rule-remove') === null).to.equal(true);
-    const once = await edit({ ...RULE_TASK, schedule_type: "one_time", trigger_config: null }, true);
+    const once = await edit({ ...RULE_TASK, schedule_type: "one_time", trigger_config: null });
     const data = once.p._savePayload();
     expect(data.schedule_type).to.equal("one_time");
     expect(data.due_date).to.equal("2027-01-05");
@@ -198,7 +192,7 @@ describe("a one-time task with a sensor rule keeps its date in the task dialog",
   it("reads as its date in the rule rows, and as the safety interval once there is one", () => {
     expect(scheduleSentence(draft({ dueDate: "2027-01-05" }), "en")).to.match(/^Once, on .*2027/);
     expect(scheduleSentence(draft(), "en")).to.equal("Only when the sensor rule says so");
-    expect(scheduleSentence(draft({ dueDate: "2027-01-05", intervalDays: "90" }), "en")).to.contain("whichever comes first");
+    expect(scheduleSentence(draft({ dueDate: "2027-01-05", intervalDays: "90" }), "en")).to.contain("At the latest every 90 days");
     const row = (d: RuleDraft) => buildRuleRows(d, CTX).find((r) => r.id === "schedule")!;
     expect(row(draft({ dueDate: "2027-01-05" }))).to.deep.include({ removable: true, icon: "mdi:calendar-check" });
     expect(row(draft()).removable).to.equal(false);
@@ -258,7 +252,9 @@ describe("vacation preview: what falls due before the departure", () => {
     const names = (list: Element) => [...list.querySelectorAll(".vac-preview-name")].map((n) => n.textContent!.replace(/\s+/g, " ").trim());
     expect(names(lists[0])).to.deep.equal(["Pool · Before"]);
     expect(names(lists[1])).to.deep.equal(["Pool · Away one", "Pool · Away two"]);
-    expect(lists[0].querySelector(".vac-preview-events")!.textContent).to.contain("2099-06-04").and.to.contain("2099-06-07");
+    // Written as dates are elsewhere in the panel (2026-12-14), not as ISO text.
+    expect(lists[0].querySelector(".vac-preview-events")!.textContent)
+      .to.contain(formatDate("2099-06-04", "en")).and.to.contain(formatDate("2099-06-07", "en"));
     // Each task once, with its buttons.
     expect(section.querySelectorAll(".vac-preview-row").length).to.equal(3);
     expect(lists[0].querySelectorAll(".vac-preview-actions button").length).to.equal(3);

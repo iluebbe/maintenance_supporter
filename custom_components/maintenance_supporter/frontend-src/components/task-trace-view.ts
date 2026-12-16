@@ -1,4 +1,4 @@
-/** <maintenance-task-trace> — the task detail's Trace tab (the new look):
+/** <maintenance-task-trace> — the task detail's Trace tab:
  *  one due cycle at a time, like a HA automation trace is one run, with its
  *  result on top (how it ended, how long after it was due, the reminders
  *  and snoozes it took). Each step is one line, its node on the rail at the
@@ -33,6 +33,7 @@ import { downloadTextFile } from "../helpers/download";
 import { haToday } from "../helpers/ha-time";
 import { entityName, isStateRule, ruleSensors, triggerEntityIds, triggerUnit } from "../helpers/trigger-entities";
 import { renderHistoryEntry } from "../renderers/history";
+import { taskRevision } from "../helpers/task-revision";
 
 const OLDER_PATH = "M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z";
 const NEWER_PATH = "M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z";
@@ -43,7 +44,7 @@ const DOWNLOAD_PATH = "M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z";
 const ACTIVITY_BEFORE_MS = 60 * 60_000;
 const ACTIVITY_AFTER_MS = 15 * 60_000;
 
-type TraceAnswer = { enabled?: boolean; events?: TraceEvent[]; history?: HistoryEntry[] };
+type TraceAnswer = { events?: TraceEvent[]; history?: HistoryEntry[] };
 type ActivityState = "loading" | "failed" | ActivityRow[];
 
 /** A gap under a minute is the same moment; it gets no "later". */
@@ -59,7 +60,6 @@ export class MaintenanceTaskTrace extends LitElement {
   @property({ attribute: false }) public taskRef: string | null = null;
   /** Who completed: the panel's user service. */
   @property({ attribute: false }) public userName: (userId: string) => string | null = () => null;
-  @state() private _enabled = true;
   @state() private _cycles: TraceCycle[] | null = null;
   /** Index into _cycles; -1 = the newest. */
   @state() private _index = -1;
@@ -71,26 +71,42 @@ export class MaintenanceTaskTrace extends LitElement {
   /** The sensors' recorded states around an opened step, by cycle/step. */
   @state() private _activity = new Map<string, ActivityState>();
   private _loadedFor = "";
+  /** The task's revision the record on screen was loaded for. */
+  private _loadedRevision = "";
 
   protected updated(): void {
     const key = `${this.entryId}/${this.taskId}`;
-    if (this.hass && this.entryId && this.taskId && key !== this._loadedFor) {
+    if (!this.hass || !this.entryId || !this.taskId) return;
+    const revision = taskRevision(this.task);
+    if (key !== this._loadedFor) {
       this._loadedFor = key;
+      this._loadedRevision = revision;
       void this._load();
+    } else if (revision !== this._loadedRevision) {
+      // The task triggered, ended or got a history entry while the tab was
+      // open: the record is read again, in place.
+      this._loadedRevision = revision;
+      void this._load(true);
     }
   }
 
   /** Only the answer for the task on screen may land: Back then Forward
    *  reuses this element, and the older task's slower answer showed its
-   *  cycles on the newer task's page (bug audit 2026-11-08, E8-7). */
-  private async _load(): Promise<void> {
+   *  cycles on the newer task's page (bug audit 2026-11-08, E8-7).
+   *  `quiet`: the same task, read again; what is on screen stays until the
+   *  answer is there, an older cycle that was paged to stays the one shown,
+   *  and a failed read changes nothing. */
+  private async _load(quiet = false): Promise<void> {
     const key = this._loadedFor;
-    this._cycles = null;
-    this._failed = false;
-    this._index = -1;
-    this._sel = -1;
-    this._raw = null;
-    this._activity = new Map();
+    const before = this._cycles?.length ?? 0;
+    if (!quiet) {
+      this._cycles = null;
+      this._failed = false;
+      this._index = -1;
+      this._sel = -1;
+      this._raw = null;
+      this._activity = new Map();
+    }
     try {
       const res = await this.hass.connection.sendMessagePromise<TraceAnswer>({
         type: "maintenance_supporter/task/trace",
@@ -99,15 +115,18 @@ export class MaintenanceTaskTrace extends LitElement {
       });
       if (key !== this._loadedFor) return;
       this._raw = res ?? {};
-      this._enabled = res?.enabled !== false;
       this._cycles = buildCycles(res?.events ?? [], res?.history ?? [], langOf(this.hass), {
         triggerUnit: triggerUnit(this.hass, this.task) || undefined,
         stateRule: isStateRule(this.task),
         entityName: (id) => entityName(this.hass, id),
         sensors: triggerEntityIds(this.task?.trigger_config).length,
       });
+      this._failed = false;
+      // The newest cycle is another one now: the step that was open is its
+      // predecessor's.
+      if (quiet && this._index < 0 && this._cycles.length !== before) this._sel = -1;
     } catch {
-      if (key !== this._loadedFor) return;
+      if (key !== this._loadedFor || quiet) return;
       this._failed = true;
       this._cycles = [];
     }
@@ -138,7 +157,6 @@ export class MaintenanceTaskTrace extends LitElement {
       ? `${formatDateTime(cycle.start, L)} – ${cycle.closed ? formatDateTime(cycle.end, L) : t("beta_trace_current", L)}`
       : t("beta_trace_current", L);
     return html`
-      ${!this._enabled ? html`<div class="trace-note trace-off">${t("beta_trace_off", L)}</div>` : nothing}
       ${this._failed ? html`<div class="trace-note">${t("beta_trace_load_failed", L)}</div>` : nothing}
       <div class="trace-cycles">
         <ha-icon-button class="trace-older" .path=${OLDER_PATH} .label=${t("beta_trace_older", L)} .disabled=${index <= 0}
@@ -323,11 +341,6 @@ export class MaintenanceTaskTrace extends LitElement {
       color: var(--secondary-text-color);
       font-size: 14px;
     }
-    .trace-off {
-      border: 1px dashed var(--divider-color);
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
     .trace-cycles {
       display: flex;
       align-items: center;
@@ -352,7 +365,7 @@ export class MaintenanceTaskTrace extends LitElement {
       margin: 0 8px 12px;
       padding: 8px 12px;
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       font-size: 14px;
     }
     .trace-result ha-icon {
@@ -437,7 +450,7 @@ export class MaintenanceTaskTrace extends LitElement {
       display: grid;
       place-items: center;
       border: 2px solid var(--divider-color);
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       background: var(--card-background-color, #fff);
       color: var(--secondary-text-color);
       --mdc-icon-size: 18px;

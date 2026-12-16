@@ -10,7 +10,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountDialog(): Promise<{ el: MaintenanceTaskDialog; sent: SentMessage[] }> {
   const { hass, sent } = createMockHass({
@@ -91,7 +91,7 @@ describe("task-dialog calendar kinds (Phase 4)", () => {
     const { el } = await mountDialog();
     await el.openCreate("e");
     (el as any)._scheduleType = "weekdays";
-    await el.updateComplete;
+    await openTaskSection(el, "schedule");
     const chips = el.shadowRoot!.querySelectorAll(".weekday-chip");
     expect(chips.length).to.equal(7);
   });

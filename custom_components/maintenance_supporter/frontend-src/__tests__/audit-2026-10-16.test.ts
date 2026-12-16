@@ -14,7 +14,7 @@ import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import { uploadCompletionPhoto, uploadDocument } from "../helpers/photo-upload.js";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, task as panelTask } from "./_panel-utils.js";
 
 type Panel = HTMLElement & Record<string, unknown> & { updateComplete: Promise<unknown> };
@@ -114,7 +114,7 @@ describe("G1: the task dialog keeps a month restriction", () => {
   it("the month chips show the restriction and clearing them sends months: []", async () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e", YEARLY as never);
-    await el.updateComplete;
+    await openTaskSection(el, "schedule");
     const chips = [...el.shadowRoot!.querySelectorAll<HTMLButtonElement>(".cal-month-chips .season-chip")];
     expect(chips).to.have.length(12);
     expect(chips.map((c) => c.classList.contains("selected"))).to.deep.equal(

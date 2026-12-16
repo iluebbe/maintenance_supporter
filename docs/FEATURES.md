@@ -47,7 +47,10 @@ in the rotation:
 ![Duty rotation](images/gifs/duty-rotation.gif)
 
 **A printable report per object**, in the object's ⋮ menu — print it or save it
-as a PDF:
+as a PDF. In Home Assistant's iOS and macOS apps, which give a page no window
+of its own, the report (like the service booklet, the worksheets and the QR
+sheets) comes as a link that opens in the system browser and holds for five
+minutes (2.127+):
 
 ![Object report](images/gifs/object-report.gif)
 
@@ -328,9 +331,8 @@ the same record for ten minutes.
 ![The toast after a Complete](images/undo-toast.png)
 
 ### Trace (2.117+)
-With the new look (*New look and task editor* under *Settings → Advanced
-features*, on by default) every task page has a **Trace** tab next to
-*History*, read like one of Home Assistant's automation traces. It shows one
+Every task page has a **Trace** tab next to *History*, read like one of
+Home Assistant's automation traces. It shows one
 due cycle at a time; the arrows step to the older ones. The cycle opens with
 its result: how it ended, how long after the task was due it was done, how
 long the cycle took, and how many reminders and snoozes it needed. Below come
@@ -341,8 +343,9 @@ a step opens its details, and *Activity around this step* lists what Home
 Assistant recorded of the rule's sensors around it. A rule that lets go by
 itself ends its cycle too (2.119+): *Ended by itself*, with what ended it
 (*Trigger ended: v2026.11.0 installed*). *Download trace* saves the task's
-trace as a JSON file for a bug report. Traces are recorded while the new
-look is on.
+trace as a JSON file for a bug report. Until 2.127.0 traces were recorded
+only while the new look was on, so an install that used the classic look
+starts its traces with that version.
 
 ![The Trace tab: a cycle a sensor rule opened and a quick complete ended](images/task-trace.png)
 
@@ -700,7 +703,7 @@ devices they sit on), type an existing object's name and they join it.
 
 **Suggested setups** (in the dashboard's *Add ▾* menu) discovers devices of supported integrations
 whose consumable sensors can drive maintenance tasks and sets them up in one
-click. The catalog currently covers **289 integrations with 604 verified
+click. The catalog currently covers **290 integrations with 607 verified
 signatures** — vacuums, mowers, kitchen appliances, printers, cars (including
 Škoda/Audi service countdowns straight from the vehicle), air purifiers,
 heating and water treatment, locks, pet tech and more; the complete,
@@ -988,8 +991,8 @@ least one battery device is present and the fleet isn't set up yet.
 ### Saved filter views
 Name a combination of the panel task-list filters — status, responsible user,
 **label**, **priority** (#134), archived, plus sort and group-by — and reapply
-the whole set in one tap from the *Views* section of the filter pane (the
-classic look: the toolbar's dropdown) (e.g. *"Kitchen overdue"*,
+the whole set in one tap from the *Views* section of the filter pane
+(e.g. *"Kitchen overdue"*,
 *"Unassigned this week"*, *"High priority"*). Views are **shared** across
 everyone who opens the panel and persist across restarts; save the current
 filters or manage/delete existing views from the same dialog. Hand-editing any
@@ -1000,7 +1003,9 @@ label/user/priority filters (display-only dimensions are ignored) — a *"High
 priority"* view scoped there sends urgent tasks to your phone while a daily
 digest automation covers the rest. And the **Lovelace card** can be scoped to a
 view (`view_id` option / editor dropdown): the view's status/user/label/priority
-filters apply on top of the card's own config.
+filters apply on top of the card's own config. For a person alone the card needs
+no view: its *People* filter (`filter_users`, 2.127+) takes the people to show,
+or *Whoever is looking at the card*.
 
 ![A saved view applied from the filter pane: Anna's tasks, with Anna ticked under User](images/saved-view.png)
 
@@ -1231,6 +1236,7 @@ where doing it is all there is to record.
 - **Task work sheet** (2.21+): a printable one-pager per task from the ⋮-menu — details, the checklist as tick boxes, notes, and a QR pair (open / complete); if a linked PDF manual has a page hint for the task, a server-cut excerpt ("from page X, 4 pages") prints alongside
 - **Template-gallery curation** (2.21+): hide individual built-in templates from the "From template" pickers via Settings → Template gallery — a growing catalog never clutters your picker; re-enable any time. Since 2.27 the gallery is **clustered by category group** with an enabled-count and a per-group toggle-all ("no pool? one click hides both pool templates")
 - **Meter readings** (2.20+): the *Reading* task type records a value on every completion — set a per-task unit (kWh, m³, …), enter the reading in the complete dialog, and the history timeline shows each value with its delta vs the previous reading. Also available on the `complete` service for automations (`reading_value`)
+- **A value on any kind of task** (2.127+, D#313): the odometer at a service, the hour meter at an oil change. *Completing it → Record a value on completion* in the task dialog takes a unit (one value) or named readings on every task type; the completion dialog then asks for them, they stay optional, and the history shows each value with its unit and the difference to the one before. On a *Reading* task the same fields sit in the open
 - **Several named readings per task** (2.75+, #161): a *Reading* task can declare **reading slots** — one row per meter ("Water cold | m³", "Electricity | kWh", up to 20) in the task dialog or the options flow. The complete dialog then shows one field per slot with the previous value as a hint (and a warning when the new value is lower), the history timeline lists every slot with its delta against the last completion that recorded *that* slot (a meter skipped once doesn't break the chain), and the history entry's edit dialog can correct or fill in values afterwards. Names and units are snapshotted on each entry, so renaming a slot later never rewrites old history. The task sensor exposes the newest values as `last_readings` (`{name: value}` — keyed by the slot name, so renaming a slot changes the template key; `last_reading` for single-value tasks) and the `complete` service takes `reading_values` keyed by reading name. Once a task has slots, the single `reading_value` is refused on every path (`reading_slots_required`) so an entry never carries both shapes
 - **Seasonal pause** (2.20+): pause a whole object (pool, lawn mower, AC) for the off-season — tasks read *Paused*, schedules freeze, nothing notifies, the calendar and To-do list skip them, but the object and its history stay fully visible. Optionally set an auto-resume date; resuming (manually or automatically) restarts every recurring task with a fresh cycle instead of months of fake overdue. **One task can be paused on its own** (2.96+, discussion #193) from its ⋮ menu — for items used in rotation, whose filter comes out of use for a while: the task reads *Paused* (with the resume date, if one was set), the object's other tasks keep running, and resuming starts a fresh cycle from that day. Resuming the object leaves a task paused on its own paused
 - **Replace an object** (2.20+): when a machine dies, *Replace…* retires it in place (archived, history and costs stay browsable) and creates the new unit pre-filled — same tasks (fresh counters), documents carried over, installation date set to today, serial number and warranty cleared for the new machine's own data. The two object pages link each other — *Replaces: …* on the new unit, *Replaced by: …* on the retired one (2.96+). The dialog asks for the new unit's **Home Assistant device** (2.96+): keep the current one (a controller that stays, or a new unit not yet in Home Assistant), pick the new unit's device — sensor triggers, completion actions such as a counter reset, and catalog-adopted tasks move to the matching entities of that device, and a note names any that could not be matched — or none. Linking a different device later in the object's settings moves the wiring the same way
@@ -1258,7 +1264,7 @@ where doing it is all there is to record.
 - **Mirror a task into your own to-do lists** (2.87+, D#183): the task dialog's *Mirror into to-do lists* takes up to five `todo.*` lists (the children's list, the parents' list, Bring!, a Local To-do …). While the task is due — due soon, overdue or triggered — one item *Object: Task* sits on every chosen list; checking it off in **any** of them completes the task here (completion reason *from a mirrored to-do list*) and removes it from all of them. Completing, skipping, resetting, archiving or pausing in Maintenance Supporter removes the items too, and a row deleted by hand comes back while the task is still due — Maintenance Supporter stays the single source of truth. Its own `todo.maintenance` cannot be a target; a list that does not exist yet is picked up when it appears
 - **Default to-do lists** (2.110+, #231): *Settings → General → Default to-do lists for tasks* names up to five lists that every task without lists of its own goes onto while it is due, so a new task lands there without being set up, whichever way it was created (dialog, template, voice, import). In the task dialog the field then asks *Default lists*, *Other lists* (the task's own, which replace the default ones) or *Not on any to-do list*. Changing the default lists moves the items of every task that uses them; the task page's to-do badge names the lists a task goes onto
 - **To-do lists have a row of their own** (2.125+, #273): in the task editor the lists are their own rule row and section (*On to-do lists while due* with the lists as chips), no longer the last field of the notifications
-- **Due dates on mirrored items** (2.110+, #231): on a list that takes due dates (CalDAV and iCloud Reminders, Google Tasks, Local To-do, Todoist, …) the item carries the task's next due date and follows it when it moves, after a postpone, a changed interval or a moving prediction. A date changed by hand on the list stays until the task's own date changes. Lists without due dates get the plain item as before
+- **Due dates on mirrored items** (2.110+, #231): on a list that takes due dates (CalDAV and iCloud Reminders, Google Tasks, Local To-do, Todoist, …) the item carries the task's next due date and follows it when it moves, after a postpone, a changed interval or a moving prediction. A task that only follows a sensor has no date; while its rule is active the item carries the day the rule became active (2.127+, #296), so a list sorted by date shows it with the overdue items. The same goes for the integration's own to-do list. A date changed by hand on the list stays until the task's own date changes. Lists without due dates get the plain item as before
 - **An object's to-do lists** (2.125+, #273): the object dialog's *To-do lists for its tasks* sends all of the object's tasks to its own lists (the garden's, the aquarium's) instead of the default lists; a task's own lists still come first. The task dialog names them (*This object's lists: Garden*)
 - **A person's own to-do list** (2.125+, #273): *Settings → General → People's own to-do lists* gives each person a list, for example their iCloud Reminders. The tasks meant for them (theirs, or shared with them without a rotation; with a rotation, whoever's turn it is) also go onto it while due, and a tick there completes the task as them, so the history knows who called the technician. A tick on a shared list names nobody
 
@@ -1312,12 +1318,13 @@ where doing it is all there is to record.
 ### Sensor-Based Triggers
 - **Threshold**: trigger when a sensor value exceeds or falls below a limit — or equals (`=`) / deviates from (`≠`) a discrete level such as a filter stage or error code (with optional duration)
 - **Counter**: trigger when accumulated value reaches a target (absolute or delta mode). In delta mode a reading below the starting value counts as the counter's own reset (a device-side reset, a meter rollover) once the next reading is below it too, or after two minutes without a higher one; a single odd reading such as a momentary 0 changes nothing (2.104+)
-- **State change**: trigger after a number of state transitions (e.g., on/off cycles); the entity can also be a plant (`plant.*`, ok/problem). An optional *for (minutes)* hold (#136) makes a transition count only once the new state has held that long — flappy problem sensors stop firing on second-long night-time flickers, and a flicker never counts as an appliance cycle. 0 (default) counts every change immediately, so sensors that pulse only briefly keep working. The hold window survives restarts and is also offered when adopting problem sensors.
+- **State change**: trigger after a number of state transitions (e.g., on/off cycles); the entity can also be a plant (`plant.*`, ok/problem). The From and To side each take one state or several (2.127+, #167): *to error or stuck* fires on the first of them, not again when the device moves from one to the other, and recovers when it leaves both. An optional *for (minutes)* hold (#136) makes a transition count only once the new state has held that long — flappy problem sensors stop firing on second-long night-time flickers, and a flicker never counts as an appliance cycle. 0 (default) counts every change immediately, so sensors that pulse only briefly keep working. The hold window survives restarts and is also offered when adopting problem sensors.
 - **Runtime**: trigger after accumulated operating hours (e.g., 500h of compressor runtime) — with an optional per-session cap so a sensor stuck ON (lost connection, restart) cannot book a whole night as runtime (2.71+)
 - **Due date** (2.96+): for a sensor that reports *when* the maintenance is due — a timestamp or date such as a purifier's *Filter change due*. The task becomes due N days before that date (0 = on the date itself) and fires on time even though the sensor keeps reporting the same date until then. When the device moves its date forward — usually its own *filter changed* button, which can be the task's completion action — the trigger clears and, with *auto-complete on recovery*, the task records the completion
 - **Nothing happens for days** (2.125+, D#275): the task becomes due once an entity has not changed for N days (a door latch that has not reported in a week, irrigation that has not run in 14 days, a rain sensor that stayed dry), or, as a kind of its own, once it has been unavailable that long (a sensor at the edge of its range may drop out for minutes; one gone for a week needs a visit). Unavailable in between is no change; the count starts again with the next change and with a completion, and survives a restart
 
   ![A rule that waits until the gate latch has not changed for 7 days](images/task-idle-trigger.png)
+- **Template** (2.127+): for a condition that no single reading says (two sensors compared with each other, a calculation, a reading together with the time of year), the rule is a Home Assistant template you write. The task is due while the template is true and stops being due when it turns false, like a threshold while the value is past its limit. The template must give true or false, for example `{{ states('sensor.filter_hours') | float(0) > 500 }}`. A text such as `on`, a number or an error is no answer: the rule then keeps its state, and the task page says why under the template. A new or changed template is tried once when the task is saved, and refused at its field when it gives no true or false. A false does not count while an entity the template read is unavailable or unknown, so a sensor that drops out neither ends the rule nor records the task as done. *Record the task as done* when the template is false again and *Keep the task triggered until it is done* work as for a threshold. What a template rule does not have: a chart (the task page shows the template and its current answer, because there is no entity whose history could be drawn), a hold time (*for minutes*), and a place among the conditions of a compound rule. **The alternative that also gives a history chart** is a template binary sensor (*Settings › Devices & services › Helpers › Template*) with an ordinary on/off rule on it: the helper has a history, shows in the chart and can be one condition of a compound. Only an administrator can write or change a template, also where other people may edit tasks, because a template can read every state in Home Assistant; everyone who may edit tasks can still change the rest of such a task. When an entity is renamed, the text of a template is not rewritten (Home Assistant does not rewrite templates either)
 - **Compound**: combine multiple conditions with AND/OR logic (e.g., threshold AND runtime); *auto-complete on recovery* works here too (2.104+)
 - Multi-entity support for all trigger types (any/all entity logic)
 - **Trigger ∧ interval combinator**: a trigger task can also carry a safety interval — by default whichever is met first makes the task due; with the `all` combinator the task only becomes due once the trigger fired *and* the interval elapsed (the interval acts as a minimum age, e.g. "when the sensor says so, but never more often than every 3 months"); its due date is then the later of the two, the sensor's predicted date when there is one (2.121+, #260)
@@ -1362,13 +1369,15 @@ where doing it is all there is to record.
 - **Warranty-expiry reminders** (2.17+): opt-in one-time reminder N days before an object's warranty runs out
 - **Weekly digest** (2.15+): opt-in Monday-morning summary of what's overdue / due this week
 - Notification bundling (group multiple due tasks into one message)
+- **Send the next task after a button** (2.127+, *Settings › Notifications*, off by default): a tap on Complete, Skip or Snooze on a reminder brings the reminder of the next most urgent task of the same people at once, so several due tasks can be gone through from the phone one after the other. Quiet hours, the vacation, a snooze and the daily limit still apply
 - Daily notification limits — fair and priority-aware (2.85+): the last 10 % of the limit are kept for high-priority tasks and low-priority tasks stop at 20 %; a task turned away yesterday and never served goes first today; a task that already got a message today yields its repeat to tasks still waiting; within one object's refresh high-priority tasks are announced first
 - Mobile actionable notifications via Companion App: Complete, Skip, Snooze
 - **A reminder leaves the phones once its task no longer needs doing**: completed, skipped or reset anywhere, and since 2.113 (#239) also when its sensor recovers on its own or it is postponed. A task still due by its schedule keeps it. Companion app phones and the persistent notification card are cleared; other services cannot take a message back
 - **Your own notification rule** (2.80+, #165) — every notification the integration is about to send also fires the event `maintenance_supporter_notification` (kind, status, object and task with their reference numbers, priority, due data, the notify target, title, message and the payload's `data`), so an automation can route it anywhere — into a notification hub such as Ticker, or straight to Telegram / Pushover with their own fields. Two settings under *Settings → Notifications → Your own notification rule*: **Only fire the event, send nothing myself** hands the whole delivery to your automation (repeat intervals, quiet hours and the daily cap still decide *when* the event fires), and **Extra notification data (template)** — JSON or YAML with Jinja, rendered with the same variables — is merged into every notify call's `data` (your keys win), which is how a Ticker `category`, a Pushover `priority` or a Telegram `parse_mode` rides along without an integration-specific option. The *Send test* button walks the same path, so both can be verified from Settings. Since 2.84 (#178) the event and the template also carry the task's **labels** and **notes**, the object's **area**, the task type and schedule kind, the last completion, the task's status-sensor entity id and the trigger entity — everything an automation needs to route or format on its own; the full field table is in the architecture docs, and *Send test* fills sample values for all of them. Both settings also sit in the integration's *Configure* dialog → *Notification Settings* (2.81+), and event-only needs **no notify service** at all — the event is the delivery (2.81+, #173)
 
   ![Settings: your own notification rule](images/notification-rule.png)
-- **Completion notifications** (2.83+, #173 follow-up) — opt-in household news when a task is completed, with the reason (*completed in the panel*, *via QR scan*, *via NFC tag*, *from the to-do list*, *checked off in a mirrored to-do list*, *by voice*, *from the notification button*, *checked off the shopping list*, *by a service call*, *sensor recovered*) and, when known, who did it. *Automatic completions only* announces just the ones nobody made on the spot — sensor recovery, shopping-list check-off, an automation's service call — which is the mode for "tell me when the house did something by itself"; *All completions* is the shared household log on the phone. Sent to the household service only (the person who just pressed Complete needs no push), respects the per-task mute, the scope view, quiet hours and the daily cap, and walks the same notification event as everything else (`kind: completed`, `category: activity`, `reason`). Settings → Notifications → *Completion notifications*
+- **Completion notifications** (2.83+, #173 follow-up) — opt-in household news when a task is completed, with the reason (*completed in the panel*, *via QR scan*, *via NFC tag*, *from the to-do list*, *checked off in a mirrored to-do list*, *by voice*, *from the notification button*, *checked off the shopping list*, *by a service call*, *sensor recovered*) and, when known, who did it. *Automatic completions only* announces just the ones nobody made on the spot — sensor recovery, shopping-list check-off, an automation's service call — which is the mode for "tell me when the house did something by itself"; *All completions* is the shared household log on the phone. Sent to the household service, respects the per-task mute, the scope view, quiet hours and the daily cap, and walks the same notification event as everything else (`kind: completed`, `category: activity`, `reason`). Settings → Notifications → *Completion notifications*
+- **Completion news for the people of a shared task** (2.127+, discussion #298): a second setting, *Completion news for the task's people*, sends the same message to the own phones of the people a task belongs to: everyone it is shared with (on a rotation, everyone who takes turns) and its responsible person. *Also the task's other people* leaves out whoever completed it, so the others learn that the bins are out. *Also everyone of the task, and always whoever completed it* tells that person too, also on a task that is not theirs, which gives a confirmation after an NFC scan and lets a task's own text say *Thank {person} for watering me* to all of them. A completion no person made (a sensor, an automation) leaves nobody out, a deactivated account gets nothing, and a phone the household message reaches anyway gets it once. The rules are those of the household message: the mode above, the per-task mute, the scope view, quiet hours and the daily limit, against which one completion counts once however many phones it reaches. It is one notification event per completion, and with *Only fire the event* your automation remains the whole delivery. No household service is needed for it: like reminders, the message reaches the people's phones without one. Default: the household service only, as before
 - **No notifications for this task** (2.81+, #173) — a checkbox in the task dialog (next to the skip lock) mutes one task: no status notifications, repeats, lead-time reminders and no seat in a bundle (it does not count toward the bundle threshold either). The dashboard, its entities and the weekly digest are unaffected; the task header shows a bell-off badge
 - **Notification icons** (2.89+, #185) — reminders sent to the Companion app carry an icon that matches the task: cleaning tasks get a broom, inspections a magnifier, replacements the swap arrows, calibrations a tuner, service a wrench, readings a counter, the battery fleet a battery, and summaries, warranty and budget alerts, the quiet-hours catch-up, completions and the Settings test send have their own. Any task can override its icon (*Notification icon* in the task dialog or the options-flow task editor, any `mdi:` name; the dialog previews it and names the default that applies when it is empty). Android renders the icon; iOS ignores it. Your own *Extra notification data* template keeps the last word — a `notification_icon` key there is never overwritten — and the `maintenance_supporter_notification` event carries the resolved icon in `data` so automations can reuse it
 
@@ -1499,6 +1508,7 @@ announcement, the shopping list at the store) are in
 Export all three files on the old instance (*Settings → Import / Export*): **Export JSON** (with history), **Export settings (JSON)** and **Download documents ZIP**. On the new instance, import the two JSON files (either order) and then **Restore documents ZIP**.
 
 - **Everything travels** — objects, tasks with every setting, history (costs, notes, readings, used parts, completion photos), spare parts with their stock, the documents with their task and part links, reference numbers, the battery fleet with its replacement history, and the settings. A test moves a seeded instance to a fresh one on every change and compares every stored value.
+- **Check first** (2.127+) — the *Check first* button beside *Import* sends the pasted text through the importer without writing anything and shows the same lists an import shows: how many objects it would create, which it would leave out and why, what it would drop inside an object and whose assignments it would remove. An import creates object after object and cannot be taken back as a whole, so try it before the first import on a new instance. The text stays in the field.
 - **Only new objects are added** — an import never changes an object that is there. An object whose name exists already is left out and named below the import box with the reason, as is an entry the importer could not read; the pasted text stays, so it can be corrected and sent again. To add tasks to an existing object, use its page, or give the object another name in the file. What the other objects of the file say about an object that is left out still holds for the one that is there (2.126.1): a child keeps it as its parent, a task keeps its parts from that object's shelf (matched by the part's name) and a replacement the object it replaced, so sending the text again completes an import that stopped half way. A link that finds nothing is listed with the object that lost it.
 - **People are matched by name** — Home Assistant user ids exist only on the instance that created them, so the exports name the people they point at, and the import maps assignments, rotations, "completed by" and a saved view's person onto the users of the new instance **with the same name**. Create those users before importing. Anyone the import cannot match (no user, or two with that name) is listed after the import; their task assignments are removed, as for a deleted user.
 - **Devices are matched by what the integration calls them** — an object's device link and a task adopted from a suggested setup point at Home Assistant device ids, which every installation mints anew; the export names the devices by their integration identifiers and connections (an ESPHome device has only its MAC address), and the import links the objects to the same appliances on the new instance once their integrations are set up there (set them up before importing). Discovery then recognises the adopted duties instead of offering the appliance again.
@@ -1514,7 +1524,9 @@ Utility Meters/Water meter reading/2026-09-12 hot-water.jpg
 manifest.json   ← what the restore reads; keep it next to the folders
 ```
 
-Archives from before 2.96 (files stored as `blobs/<hash>`) still restore.
+Archives from before 2.96 (files stored as `blobs/<hash>`) still restore. An
+object takes at most 100 documents, completion photos aside; a restore that
+would go beyond leaves the rest out and says how many (2.127+).
 
 ### Frontend
 - **Sidebar panel** with dashboard overview, object details, task history, analytics, and in-panel **settings editor**
@@ -1537,7 +1549,7 @@ Archives from before 2.96 (files stored as `blobs/<hash>`) still restore.
 - Localized UI in **all 24 languages across all three surfaces** (since 1.4.2; 22 since 2.42, Slovak since 2.125, Traditional Chinese since 2.126): English, German, Spanish, French, Italian, Dutch, Portuguese, Brazilian Portuguese, Russian, Ukrainian, Polish, Czech, Slovak, Swedish, Simplified Chinese, Traditional Chinese, Danish, Finnish, Norwegian Bokmål, Japanese, Hindi, Hungarian, Korean, Turkish — covers panel UI, HA config-flow + Repairs UI, and phone notification messages
 
 ### WebSocket API
-- 119 commands for full CRUD operations on objects, tasks, triggers, groups, spare parts (create / update / delete / restock / use / purchase), vacation mode, completion actions, quick-complete, and document management (list / upload-link / update / delete / discard an unattached photo / storage summary / search)
+- 120 commands for full CRUD operations on objects, tasks, triggers, groups, spare parts (create / update / delete / restock / use / purchase), vacation mode, completion actions, quick-complete, and document management (list / upload-link / update / delete / discard an unattached photo / storage summary / search)
 - Global settings update and test notification via WS
 - Real-time subscription for live updates
 - User assignment and listing
@@ -1566,8 +1578,8 @@ Archives from before 2.96 (files stored as `blobs/<hash>`) still restore.
 
 Each sensor entity exposes attributes grouped by function. Only stable values are exposed as entity attributes (to avoid excessive recorder writes); fast-changing trigger values are served via the WebSocket `subscribe` endpoint instead (see below).
 
-- **Core**: `maintenance_type`, `schedule_type`, `interval_days`, `interval_unit`, `interval_anchor`, `due_date`, `warning_days`, `last_performed`, `next_due`, `next_event_titles` (2.92+, #189 — calendar-entity schedules only: the titles of the events behind `next_due`, e.g. `["Residual waste", "Paper"]`; absent otherwise), `days_until_due`, `parent_object`, `times_performed`, `total_cost`, `average_duration`, `notes`, `documentation_url`, `priority` (#134 — route automations on it: `state_attr(..., 'priority') == 'high'`; tasks without an explicit value read `normal`), `responsible_user_id` and `responsible_user` (#210: the Home Assistant user id and the person entity of whoever is responsible, on a rotation whose turn it is; `null` while nobody is), `shared_with` (the person entities under *Shared with*), `assigned_user_ids` and `assigned_persons` (#232: who the task is meant for, the responsible person, else everyone it is shared with; the people its reminders reach and whose *My Tasks* list it)
-- **Trigger** (only when a trigger is configured): `trigger_type`, `trigger_active`, plus type-specific fields (e.g. `trigger_above` / `trigger_below` / `trigger_for_minutes`, `trigger_target_value`, …)
+- **Core**: `maintenance_type`, `schedule_type`, `interval_days`, `interval_unit`, `interval_anchor`, `due_date`, `warning_days`, `last_performed`, `next_due`, `next_event_titles` (2.92+, #189 — calendar-entity schedules only: the titles of the events behind `next_due`, e.g. `["Residual waste", "Paper"]`; absent otherwise), `days_until_due`, `parent_object`, `times_performed`, `total_cost`, `average_duration`, `notes`, `documentation_url`, `priority` (#134 — route automations on it: `state_attr(..., 'priority') == 'high'`; tasks without an explicit value read `normal`), `labels` (2.127+, D#316: the task's labels as a list, empty without any, so a template can pick tasks by one: `selectattr('attributes.labels', 'contains', 'vacuum')`), `responsible_user_id` and `responsible_user` (#210: the Home Assistant user id and the person entity of whoever is responsible, on a rotation whose turn it is; `null` while nobody is), `shared_with` (the person entities under *Shared with*), `assigned_user_ids` and `assigned_persons` (#232: who the task is meant for, the responsible person, else everyone it is shared with; the people its reminders reach and whose *My Tasks* list it)
+- **Trigger** (only when a trigger is configured): `trigger_type`, `trigger_active`, plus type-specific fields (e.g. `trigger_above` / `trigger_below` / `trigger_for_minutes`, `trigger_target_value`, …). A template rule (2.127+) has `trigger_problem`: why the template gives no answer right now, empty while it does. The template text itself is not an attribute
 - **Adaptive** (only when adaptive scheduling is enabled): `suggested_interval`, `interval_confidence`, `adaptive_scheduling_enabled`, `seasonal_factor`, `seasonal_reason`
 - **Weibull** (after 5+ completions): `weibull_beta`, `weibull_eta`, `weibull_r_squared`, `weibull_beta_interpretation`, `confidence_interval_low`, `confidence_interval_high`
 
@@ -1661,7 +1673,33 @@ when left out) for the used ones of a reusable part. They need
 write access like the panel's buttons, accept several parts at once, book
 nothing unless every entity is a part's stock sensor, and return the new counts
 when asked for a response.
-For the full WebSocket API (119 commands), see [Architecture — WebSocket API](ARCHITECTURE.md#websocket-api).
+What the panel's buttons do beyond completing is there for automations too
+(2.127+). Each action runs the same code as its button, so a refusal, a
+history entry and an event are the same on both ways:
+
+| Action | Takes | Who may call it |
+|---|---|---|
+| `snooze_task` | the task's sensor (one or several) | everyone |
+| `postpone_task` | the task's sensor, `until` (a day, not in the past) | everyone |
+| `pause_task` / `resume_task` | the task's sensor, for a pause optionally `until` | write access |
+| `pause_object` / `resume_object` | the object (`entry_id`), for a pause optionally `until` | write access |
+| `update_object` | the object and the fields to change (name, area, manufacturer, model, serial number, the two dates, documentation URL, notes); an empty value clears a field | write access |
+| `delete_object` | the object | write access |
+| `set_vacation` | any of `enabled`, `start`, `end`, `buffer_days` | admins |
+| `part_order` / `part_order_cancel` | the part's stock sensor; an order optionally `quantity`, `expected_date`, `note` | write access |
+| `list_objects` | nothing; returns each object's `entry_id`, name, area, whether paused or archived, and how many of its tasks are due soon, overdue or triggered | everyone |
+| `list_parts` | optionally `entry_id` and `low_only`; returns each part's stock sensor, stock, unit, reorder level, whether low and an open order | everyone |
+
+"Write access" is the panel's rule: admins, or operators when delegation is
+on. The rule holds for a call a person makes; an automation runs without a
+user and is not held to it. An action over several tasks or parts checks all
+of them first and does nothing when one is not ours. `update_object` leaves
+the link to a Home Assistant device and the object's to-do lists to the
+panel, and `delete_object` asks nothing: the object goes with its tasks,
+parts, documents and history. See
+[Examples](EXAMPLES.md#pause-for-the-season-order-a-part-switch-the-vacation-on-2127).
+
+For the full WebSocket API (120 commands), see [Architecture — WebSocket API](ARCHITECTURE.md#websocket-api).
 
 ### Voice & Assist (2.26+)
 

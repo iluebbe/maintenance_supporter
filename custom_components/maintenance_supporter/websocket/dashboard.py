@@ -27,7 +27,6 @@ from ..const import (
     CONF_ACTION_SNOOZE_ENABLED,
     CONF_ADMIN_PANEL_USER_IDS,
     CONF_ADVANCED_ADAPTIVE,
-    CONF_ADVANCED_BETA_EDITOR,
     CONF_ADVANCED_BUDGET,
     CONF_ADVANCED_CHECKLISTS,
     CONF_ADVANCED_COMPLETION_ACTIONS,
@@ -63,8 +62,10 @@ from ..const import (
     CONF_NOTIFICATION_LANGUAGE,
     CONF_NOTIFICATION_TITLE_PREFIX,
     CONF_NOTIFICATION_TITLE_STYLE,
+    CONF_NOTIFICATION_WALK_ENABLED,
     CONF_NOTIFICATIONS_ENABLED,
     CONF_NOTIFY_COMPLETED,
+    CONF_NOTIFY_COMPLETED_PEOPLE,
     CONF_NOTIFY_DUE_SOON_ENABLED,
     CONF_NOTIFY_DUE_SOON_INTERVAL,
     CONF_NOTIFY_EVENT_ONLY,
@@ -90,8 +91,6 @@ from ..const import (
     CONF_QUIET_HOURS_WEEKEND_START,
     CONF_REF_NUMBERS_IN_LISTS,
     CONF_REMINDER_LEAD_DAYS,
-    CONF_ROW_ACTION_NOTICE,
-    CONF_ROW_ACTION_STYLE,
     CONF_SHARED_DEVICE_USER_IDS,
     CONF_SHOPPING_LIST_ENTITY,
     CONF_SNOOZE_DURATION_HOURS,
@@ -117,7 +116,9 @@ from ..helpers.notify_targets import build_notify_targets
 from ..helpers.parts import default_search_template
 from ..helpers.schedule import KIND_CALENDAR, Schedule, cycle_state, preview_occurrences
 from ..helpers.settings_registry import (
+    RETIRED_SETTING_KEYS,
     setting_default,
+    shown_row_action_style,
 )
 from ..helpers.settings_sanitize import settings_write_refusal
 from ..helpers.vacation import VacationState
@@ -188,7 +189,10 @@ def _build_full_settings(
             "schedule_time": _opt(options, CONF_ADVANCED_SCHEDULE_TIME),
             "completion_actions": _opt(options, CONF_ADVANCED_COMPLETION_ACTIONS),
             "places": _opt(options, CONF_ADVANCED_PLACES),
-            "beta_editor": _opt(options, CONF_ADVANCED_BETA_EDITOR),
+            # No setting any more (the classic look left with 2.127.0). A
+            # browser tab that still runs an older bundle reads it to choose
+            # its look: true keeps that tab on the look this version has.
+            "beta_editor": True,
         },
         # Top-level (not a feature toggle, not a bool): list of HA user IDs
         # whose UI gets the full admin panel even though they're not HA admins.
@@ -258,15 +262,9 @@ def _build_full_settings(
             # <config>/custom_sentences/ (the only place the classic
             # conversation agent reads them from).
             "install_assist_sentences": _opt(options, CONF_INSTALL_ASSIST_SENTENCES),
-            # #145: task-row action style + the one-time "new look" notice
-            # (set by the 5→6 migration for existing installs, cleared by the
-            # panel banner).
-            "row_action_style": _opt(options, CONF_ROW_ACTION_STYLE),
-            # Whether the household picked a style or still has the default:
-            # with the beta UI the default rows are icons, as in Home
-            # Assistant's tables, while a style someone chose stays.
-            "row_action_style_set": CONF_ROW_ACTION_STYLE in options,
-            "row_action_notice_pending": _opt(options, CONF_ROW_ACTION_NOTICE),
+            # #145: how task rows show Complete / Skip, never a stored style
+            # that is gone.
+            "row_action_style": shown_row_action_style(options),
             "ref_numbers_in_lists": bool(_opt(options, CONF_REF_NUMBERS_IN_LISTS)),
         },
         "notifications": {
@@ -287,6 +285,8 @@ def _build_full_settings(
             "max_per_day": _opt(options, CONF_MAX_NOTIFICATIONS_PER_DAY),
             "bundling_enabled": _opt(options, CONF_NOTIFICATION_BUNDLING_ENABLED),
             "bundle_threshold": _opt(options, CONF_NOTIFICATION_BUNDLE_THRESHOLD),
+            # After a reminder's button the next task's reminder at once.
+            "walk_enabled": _opt(options, CONF_NOTIFICATION_WALK_ENABLED),
             # v1.4.0 (#44): default keeps backwards-compatible per-status titles
             "title_style": _opt(options, CONF_NOTIFICATION_TITLE_STYLE),
             # D#248: in front of every title, any style ("" = none).
@@ -295,6 +295,8 @@ def _build_full_settings(
             "language": _opt(options, CONF_NOTIFICATION_LANGUAGE),
             # #173 follow-up: completion notifications (off | automatic | all).
             "completed": _opt(options, CONF_NOTIFY_COMPLETED),
+            # D#298: who else hears of a completion (household | others | everyone).
+            "completed_people": _opt(options, CONF_NOTIFY_COMPLETED_PEOPLE),
             # Multiple lead-time reminders (days before due); [] = off.
             "reminder_lead_days": _opt(options, CONF_REMINDER_LEAD_DAYS),
             # v2.26: notification routing — saved-view id scoping which
@@ -757,7 +759,7 @@ async def ws_update_global_settings(
         # in English, in every language (bug audit 2026-10-17, W-13).
         connection.send_error(msg["id"], refusal[1], refusal[1].replace("_", " "))
         return
-    if not filtered:
+    if not filtered and not (set(settings_input) & RETIRED_SETTING_KEYS):
         connection.send_error(msg["id"], "invalid_input", "No valid setting keys provided")
         return
 

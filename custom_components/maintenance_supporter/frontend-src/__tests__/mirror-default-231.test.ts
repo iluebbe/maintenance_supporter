@@ -6,6 +6,9 @@
  * choice and saves exactly one meaning; without defaults it stays the plain
  * picker and keeps an earlier opt-out; the task page names the lists a task
  * goes onto, the default ones as such.
+ *
+ * In the task dialog the lists have a section of their own ("To-do lists"),
+ * which the dialog tests open first.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -14,7 +17,7 @@ import "../components/settings-view.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { MaintenanceSettingsView } from "../components/settings-view";
 import { parseSettings } from "../helpers/settings-cache.js";
-import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, type SentMessage, createMockHass } from "./_test-utils.js";
+import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 const STATES = {
@@ -75,8 +78,9 @@ describe("default to-do lists (#231): the task dialog", () => {
     const { el, sent } = await mountDialog([]);
     await el.openEdit("e", { ...baseTask, mirror_todo_use_default: false } as never);
     await el.updateComplete;
+    await openTaskSection(el, "todo");
     expect(radios(el).length).to.equal(0);
-    expect(el.shadowRoot!.querySelector(".mirror-todo-field ha-form")).to.not.equal(null);
+    expect(!!el.shadowRoot!.querySelector(".todo-section .mirror-todo-field ha-form"), "the picker").to.equal(true);
     await el._save();
     expect(lastUpdate(sent).mirror_todo_entities).to.deep.equal([]);
     expect(lastUpdate(sent).mirror_todo_use_default).to.equal(false);
@@ -91,23 +95,29 @@ describe("default to-do lists (#231): the task dialog", () => {
     const { el } = await mountDialog(["todo.cloud"]);
     await el.openEdit("e", { ...baseTask } as never);
     await el.updateComplete;
+    await openTaskSection(el, "todo");
     expect(radios(el).map((r) => r.value)).to.deep.equal(["default", "own", "none"]);
     expect(radios(el).find((r) => r.checked)!.value).to.equal("default");
     expect(el.shadowRoot!.querySelector(".mirror-todo-choice")!.textContent).to.contain("Default lists: Cloud reminders");
-    expect(el.shadowRoot!.querySelector(".mirror-todo-field ha-form"), "no picker for the default").to.equal(null);
+    expect(!!el.shadowRoot!.querySelector(".mirror-todo-field ha-form"), "no picker for the default").to.equal(false);
+    expect(!!el.shadowRoot!.querySelector(".mirror-todo-field .field-help"), "the hint for the default").to.equal(true);
 
     await el.openEdit("e", { ...baseTask, mirror_todo_entities: ["todo.family"] } as never);
     await el.updateComplete;
+    await openTaskSection(el, "todo");
     expect(radios(el).find((r) => r.checked)!.value).to.equal("own");
-    expect(el.shadowRoot!.querySelector(".mirror-todo-field ha-form"), "the picker for other lists").to.not.equal(null);
+    expect(!!el.shadowRoot!.querySelector(".mirror-todo-field ha-form"), "the picker for other lists").to.equal(true);
 
     await el.openEdit("e", { ...baseTask, mirror_todo_use_default: false } as never);
     await el.updateComplete;
+    await openTaskSection(el, "todo");
     expect(radios(el).find((r) => r.checked)!.value).to.equal("none");
-    expect(el.shadowRoot!.querySelector(".mirror-todo-field .field-help"), "no hint for none").to.equal(null);
+    expect(!!el.shadowRoot!.querySelector(".mirror-todo-field .field-help"), "no hint for none").to.equal(false);
 
+    // A new task starts on the start screen; its To-do lists section says the same.
     await el.openCreate("e");
     await el.updateComplete;
+    await openTaskSection(el, "todo");
     expect(radios(el).find((r) => r.checked)!.value).to.equal("default");
   });
 
@@ -117,6 +127,7 @@ describe("default to-do lists (#231): the task dialog", () => {
     const saveWith = async (choice: string, entities?: string[]) => {
       await el.openEdit("e", { ...baseTask, mirror_todo_entities: ["todo.family"] } as never);
       await el.updateComplete;
+      await openTaskSection(el, "todo");
       await choose(el, choice);
       if (entities) el._mirrorTodoEntities = entities;
       await el._save();

@@ -42,7 +42,7 @@ import { browserTimeZone, minuteIn, ymdIn } from "../helpers/ha-time.js";
 import { PART_QTY_RANGE, SCHEDULE_OFFSET_MAX_DAYS } from "../helpers/setting-ranges.js";
 import "../components/settings-view.js";
 import type { MaintenanceSettingsView } from "../components/settings-view";
-import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass, type SentMessage } from "./_test-utils.js";
+import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, captureToasts, createMockHass, type SentMessage } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 type Manifest = Record<string, string>;
@@ -166,18 +166,19 @@ describe("DRY round 4 (frontend)", () => {
         },
       );
       const p = el as unknown as {
-        _objBulkSelected: Set<string>; _objBulkArchive: () => void; _toastMessage: string;
-        _toastUndo: (() => void) | null; updateComplete: Promise<unknown>;
+        _bulk: { objSelected: Set<string>; objArchive: () => void }; updateComplete: Promise<unknown>;
       };
-      p._objBulkSelected = new Set(["e1", "e2"]);
-      p._objBulkArchive();
+      const toasts = captureToasts(el);
+      p._bulk.objSelected = new Set(["e1", "e2"]);
+      p._bulk.objArchive();
       await new Promise((r) => setTimeout(r, 60));
-      expect(p._toastMessage).to.equal(bulkResultMessage(
-        t("bulk_objects_archived", "en").replace("{n}", "1"),
+      expect(toasts.map((x) => x.message)).to.deep.equal([bulkResultMessage(
+        t("bulk_objects_archived_one", "en"),
         [{ item: "e2", message: describeWsError(refusal, "en") }],
         "en",
-      ));
-      p._toastUndo!();
+      )]);
+      expect(toasts[0].action?.text, "the toast's button is Undo").to.equal(t("undo", "en"));
+      toasts[0].action!.action();
       await new Promise((r) => setTimeout(r, 40));
       const undone = (sent as Array<Record<string, unknown>>)
         .filter((m) => m.type === "maintenance_supporter/object/unarchive").map((m) => m.entry_id);
@@ -199,14 +200,23 @@ describe("DRY round 4 (frontend)", () => {
 
     it("the panel's status filter offers STATUS_ORDER (it had due soon before triggered)", async () => {
       resetTaskSeq();
+      localStorage.removeItem("msp-filter-pane");
       const { el } = await mountPanel([obj("e1", [task({ status: "triggered" }), task({ status: "overdue" })])]);
       const panel = el as unknown as { _overviewTab: string; _filterStatus: string; updateComplete: Promise<unknown> };
       panel._overviewTab = "dashboard";
       panel._filterStatus = "triggered";
       await panel.updateComplete;
-      const select = [...sr(el).querySelectorAll("select")].find((s) => [...s.options].some((o) => o.value === "overdue"))!;
-      expect([...select.options].map((o) => o.value)).to.deep.equal(["", ...STATUS_ORDER]);
-      expect(select.value, "the active filter stays selected").to.equal("triggered");
+      // The Filters chip opens the pane; the status filter is one of its sections.
+      sr(el).querySelector<HTMLElement>(".ms-toolbar .ms-chip")!.click();
+      await panel.updateComplete;
+      localStorage.removeItem("msp-filter-pane"); // the open pane is remembered: not for the next test
+      const section = [...sr(el).querySelectorAll(".ms-filter-pane .ms-pane-section")]
+        .find((s) => s.querySelector(".ms-pane-section-head")!.textContent!.includes(t("beta_filter_status", "en")))!;
+      const options = [...section.querySelectorAll(".ms-pane-option")];
+      expect(options.map((o) => o.querySelector(".ms-pane-option-label")!.textContent!.trim()))
+        .to.deep.equal(STATUS_ORDER.map((s) => t(s, "en")));
+      expect(options.map((o) => o.getAttribute("aria-checked")), "the active filter stays ticked")
+        .to.deep.equal(STATUS_ORDER.map((s) => (s === "triggered" ? "true" : "false")));
     });
   });
 
@@ -214,16 +224,15 @@ describe("DRY round 4 (frontend)", () => {
   describe("settings-cache parseSettings is the one parser", () => {
     it("range-checks the warning days, normalises the row style, reads the panel's fields", () => {
       const s = parseSettings({
-        general: { default_warning_days: 999, row_action_style: "bogus", row_action_notice_pending: true, ref_numbers_in_lists: true },
+        general: { default_warning_days: 999, row_action_style: "bogus", ref_numbers_in_lists: true },
         objects_table_columns: ["name", "area"],
       });
       expect(s.defaultWarningDays).to.equal(FALLBACK_SETTINGS.defaultWarningDays);
       expect(s.rowActionStyle).to.equal("buttons_compact");
-      expect(s.rowActionNoticePending).to.equal(true);
       expect(s.refsInLists).to.equal(true);
       expect(s.objectsTableColumns).to.deep.equal(["name", "area"]);
-      expect(parseSettings({ general: { default_warning_days: 0, row_action_style: "icons" } })).to.deep.include({
-        defaultWarningDays: 0, rowActionStyle: "icons",
+      expect(parseSettings({ general: { default_warning_days: 0, row_action_style: "buttons" } })).to.deep.include({
+        defaultWarningDays: 0, rowActionStyle: "buttons",
       });
       expect(parseSettings(null)).to.deep.equal(FALLBACK_SETTINGS);
     });
@@ -431,9 +440,9 @@ describe("DRY round 4 (frontend)", () => {
       const input = document.createElement("input");
       input.type = "file";
       Object.defineProperty(input, "files", { value: [new File(["x"], "docs.zip")] });
+      const toasts = captureToasts(el);
       await (el as unknown as { _importDocsArchive: (e: Event) => Promise<void> })._importDocsArchive({ target: input } as never);
-      const toast = (el as unknown as { _toast: string })._toast;
-      expect(toast).to.equal(t("docs_archive_too_large", "en").replace("{max}", "500 MB"));
+      expect(toasts.map((x) => x.message)).to.deep.equal([t("docs_archive_too_large", "en").replace("{max}", "500 MB")]);
       expect(DOCS_ARCHIVE_MAX_BYTES).to.equal(500 * 1024 * 1024);
     });
   });
@@ -497,7 +506,11 @@ describe("DRY round 4 (frontend)", () => {
     });
 
     it("one bulk loop in the panel, which reports the failures", async () => {
-      const panel = (await sources())["maintenance-panel.ts"];
+      // The panel is its shell and the modules in panel/ (the loop lives
+      // with the bulk actions, in their controller).
+      const src = await sources();
+      const panel = Object.keys(src).filter((p) => p === "maintenance-panel.ts" || p.startsWith("panel/")).map((p) => src[p]).join("\n");
+      expect(panel).to.contain("class BulkActionsController");
       expect(panel).to.not.contain("keep going; report the successful count");
       expect(panel.match(/runWsEach\(/g)?.length, "one runWsEach call").to.equal(1);
     });

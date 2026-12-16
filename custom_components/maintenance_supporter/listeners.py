@@ -45,6 +45,7 @@ from .helpers.entity_rename import rewrite_object, rewrite_store, rewrite_tasks
 from .helpers.global_options import get_global_entry
 from .helpers.history import cycle_token
 from .helpers.notification_ids import action_cycle, parse_action_id
+from .helpers.notification_walk import async_walk_on
 from .helpers.object_ready import async_wait_object_ready
 from .helpers.pause import is_task_inert
 from .helpers.todo_mirror import schedule_rearm as _rearm_todo_mirror
@@ -117,7 +118,10 @@ async def _handle_notification_action(hass: HomeAssistant, event: Event) -> None
             _LOGGER.info("Snoozing task %s via notification action", task_id)
             if nm is not None:
                 nm.snooze_task(entry_id, task_id)
-            return  # Snooze: keep notification visible for later reminder
+            # Snooze: keep notification visible for later reminder; the
+            # walk goes on to the next task.
+            await async_walk_on(hass, nm, audience=reminded_user_ids, after=(entry_id, task_id))
+            return
     except ServiceValidationError as err:
         # The task demands details a notification button cannot capture.
         # Not an error in our code — log it plainly and deliberately do
@@ -144,6 +148,8 @@ async def _handle_notification_action(hass: HomeAssistant, event: Event) -> None
     if nm is not None and nm.sent_marks(entry_id, task_id)[0] == sent_before:
         await nm.async_dismiss_task_notification(task_id, user_ids=reminded_user_ids)
         nm.clear_task_state(entry_id, task_id)
+    # The walk: the next most urgent task of the same people, at once.
+    await async_walk_on(hass, nm, audience=reminded_user_ids, after=(entry_id, task_id))
 
 
 async def _handle_tag_scanned(hass: HomeAssistant, event: Event) -> None:

@@ -10,6 +10,7 @@ regressions (e.g. issue #69).
 | Spec | Story | CI |
 |------|-------|----|
 | `specs/lifecycle.spec.ts` | **The full life of an object**, driven through the **Maintenance panel** (`/maintenance-supporter`): create it via the dialog → a seeded overdue task surfaces → completing it records history and resets the cycle → archiving hides it → deleting removes it. | ✅ `e2e-lifecycle` job |
+| `specs/dialogs.spec.ts` | **The central dialogs by real clicks and keystrokes**, on a desktop (1400 px) and on a phone (390 px): the create button's menu and the object dialog; a new task from the start screen through the rule rows to Save; completing from a task's row, Home Assistant's toast and its Undo. What a click did is read back over the API; a dialog that leaves the window or a page that scrolls sideways fails. | 🟡 `e2e-lifecycle` job, not blocking yet |
 | `specs/onboarding.spec.ts` | A new user opens the auto-dashboard with **zero objects** (#69): empty-state renders, **"Add object" opens the dialog**, the page **does not self-heal-bounce**, "Open Maintenance panel" navigates. | ⚠️ local-only (see below) |
 
 ## Why the lifecycle drives the panel
@@ -56,6 +57,13 @@ wiring to CI.
 with `retries: 2`. It is a **hard gate** since its record on CI Linux (60 master
 runs without a failed step, 2026-10), next to the unit suite (`npm test`), and
 uploads traces on failure. The migration round trip below gates the same way.
+
+The config has three projects. `chromium` is the gate above (Desktop Chrome's
+1280 x 720, every spec but the dialogs). `desktop-1400` and `phone-390` run
+the lifecycle and the dialogs at those widths; CI runs them in a second step
+(`--project=desktop-1400 --project=phone-390`), which gates the job like the
+first (green in Docker in five rounds without retries, 2026-12). Name a project
+when you run a spec by hand, or all three run.
 
 ## Environment knobs
 

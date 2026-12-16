@@ -59,7 +59,12 @@ def test_panel_dialog_knows_every_allowlisted_key() -> None:
     class. A new engine/adopt field must land in task-dialog.ts (field,
     hydration or carry) in the same change that allowlists it.
     """
-    src = (COMPONENT / "frontend-src" / "components" / "task-dialog.ts").read_text(encoding="utf-8")
+    # The dialog is the element and the modules it is split into
+    # (frontend-src/task-dialog/: its form state, save payload and sections).
+    frontend = COMPONENT / "frontend-src"
+    sources = [frontend / "components" / "task-dialog.ts", *sorted((frontend / "task-dialog").glob("*.ts"))]
+    assert len(sources) > 1, "the dialog's modules (frontend-src/task-dialog/) were not found"
+    src = "\n".join(p.read_text(encoding="utf-8") for p in sources)
     missing = sorted(k for k in _TRIGGER_ALLOWED_KEYS if not _source_knows_key(src, k))
     assert not missing, (
         f"task-dialog.ts does not reference allowlisted trigger keys {missing} — "

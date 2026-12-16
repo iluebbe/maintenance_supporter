@@ -42,6 +42,7 @@ from .helpers.coordinator_data import task_results
 from .helpers.global_options import entry_option, get_global_entry
 from .helpers.notification_gates import task_may_notify
 from .helpers.notify_hooks import KIND_LEAD_TIME
+from .helpers.numbers import is_whole
 from .helpers.parts import PART_EXPIRY_WARNING_DAYS
 from .helpers.pause import is_task_inert
 from .helpers.phases import task_label
@@ -147,7 +148,7 @@ async def async_maybe_send_lead_reminders(hass: HomeAssistant) -> None:
     if global_entry is None:
         return
     leads_raw = entry_option(global_entry, CONF_REMINDER_LEAD_DAYS) or []
-    leads = {v for v in leads_raw if isinstance(v, int) and not isinstance(v, bool)}
+    leads = {v for v in leads_raw if is_whole(v)}
     if not leads:
         return
 

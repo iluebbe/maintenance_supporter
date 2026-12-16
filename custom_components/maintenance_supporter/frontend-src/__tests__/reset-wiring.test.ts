@@ -5,7 +5,8 @@
  * button gets switched on), existing tasks are offered in their own section
  * with a before/after line, only ticked offers are wired, the panel hears
  * about it, and the task dialog keeps the "not when the task completes
- * itself" flag of a completion action.
+ * itself" flag of a completion action (in the dialog's "Completing it"
+ * section, which those tests open).
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -13,7 +14,7 @@ import "../components/suggested-setups-dialog.js";
 import "../components/task-dialog.js";
 import type { MaintenanceSuggestedSetupsDialog } from "../components/suggested-setups-dialog";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 const VACUUM = {
   device_id: "dev_s8", device_name: "Roborock S8", area_name: "Hall",
@@ -152,6 +153,7 @@ describe("task dialog: a completion action that skips automatic completions (2.9
     const { el, sent } = await mountTaskDialog();
     await el.openEdit("e", TASK as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
     const box = el.shadowRoot!.querySelector<HTMLInputElement>("label.ca-skip-auto input")!;
     expect(box.checked).to.equal(true);
     await (el as any)._save();
@@ -163,6 +165,7 @@ describe("task dialog: a completion action that skips automatic completions (2.9
     const { el, sent } = await mountTaskDialog();
     await el.openEdit("e", TASK as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
     const box = el.shadowRoot!.querySelector<HTMLInputElement>("label.ca-skip-auto input")!;
     box.click();
     await el.updateComplete;
@@ -187,6 +190,7 @@ describe("task dialog: a wired reset stays visible without the completion-action
       on_complete_action: { service: "button.press", target: { entity_id: "button.s8_reset_main_brush" }, skip_auto: true },
     } as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
     expect(el.shadowRoot!.querySelectorAll("details.ca-section")).to.have.length(1);
     el.shadowRoot!.querySelector<HTMLInputElement>("label.ca-skip-auto input")!.click();
     await el.updateComplete;
@@ -200,6 +204,8 @@ describe("task dialog: a wired reset stays visible without the completion-action
     // the next task without an action: no section, no leftover flag
     await el.openEdit("e", { id: "t2", name: "Other", type: "custom", schedule_type: "time_based", interval_days: 30, warning_days: 7, enabled: true } as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
+    expect(!!el.shadowRoot!.querySelector(".completion-section .quick-complete-switch"), "Completing it is open").to.equal(true);
     expect(el.shadowRoot!.querySelectorAll("details.ca-section")).to.have.length(0);
     expect((el as any)._actionSkipAuto).to.equal(false);
   });

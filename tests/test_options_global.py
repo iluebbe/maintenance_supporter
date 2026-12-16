@@ -589,6 +589,8 @@ async def test_options_flow_notification_settings_submit(
         CONF_MAX_NOTIFICATIONS_PER_DAY,
         CONF_NOTIFICATION_BUNDLE_THRESHOLD,
         CONF_NOTIFICATION_BUNDLING_ENABLED,
+        CONF_NOTIFICATION_WALK_ENABLED,
+        CONF_NOTIFY_COMPLETED_PEOPLE,
         CONF_NOTIFY_DUE_SOON_ENABLED,
         CONF_NOTIFY_DUE_SOON_INTERVAL,
         CONF_NOTIFY_OVERDUE_ENABLED,
@@ -624,9 +626,13 @@ async def test_options_flow_notification_settings_submit(
             CONF_MAX_NOTIFICATIONS_PER_DAY: 10,
             CONF_NOTIFICATION_BUNDLING_ENABLED: False,
             CONF_NOTIFICATION_BUNDLE_THRESHOLD: 2,
+            CONF_NOTIFICATION_WALK_ENABLED: True,
+            CONF_NOTIFY_COMPLETED_PEOPLE: "others",
         },
     )
     assert result["type"] == FlowResultType.MENU
+    assert global_entry_with_notifications.options[CONF_NOTIFICATION_WALK_ENABLED] is True
+    assert global_entry_with_notifications.options[CONF_NOTIFY_COMPLETED_PEOPLE] == "others"
 
 
 # ============================================================================

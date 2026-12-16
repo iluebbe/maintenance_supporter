@@ -4,8 +4,10 @@
  * Pins the frontend halves:
  *   - the helper (entry snapshot, last value per slot, per-slot delta that
  *     skips a meter not read in between, editor clean-up)
- *   - the task dialog hydrates + re-emits `readings`, rows add/remove, and a
- *     non-reading task always sends [] (server-side clear)
+ *   - the task dialog hydrates + re-emits `readings`, rows add/remove (in
+ *     its "Completing it" section, on every kind of task since D#313:
+ *     readings-any-type.test.ts), and a task without slots sends []
+ *     (server-side clear)
  *   - the complete dialog renders one field per slot with the last value as
  *     hint, warns below the last value, sends `reading_values` keyed by slot
  *     id (unread meters omitted) and never the scalar
@@ -36,7 +38,7 @@ import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { MaintenanceCompleteDialog } from "../components/complete-dialog";
 import type { HistoryEntryDraft, MaintenanceHistoryEditDialog } from "../components/history-edit-dialog";
 import type { HistoryEntry, MaintenanceTask } from "../types";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 const SLOTS = [
   { id: "cold", name: "Water cold", unit: "m³" },
@@ -111,6 +113,9 @@ describe("task-dialog reading slots editor (#161 phase 2)", () => {
       interval_days: 30, warning_days: 7, enabled: true, ...taskOver,
     } as never);
     await el.updateComplete;
+    // The slots editor sits in "Completing it"; the dialog opens with no section open.
+    await openTaskSection(el, "completion");
+    expect(!!el.shadowRoot!.querySelector(".completion-section"), "Completing it is open").to.equal(true);
     if (mutate) { mutate(el); await el.updateComplete; }
     // Row count (and the duplicate-name hint) BEFORE save — a successful save
     // closes (empties) the dialog.
@@ -150,13 +155,13 @@ describe("task-dialog reading slots editor (#161 phase 2)", () => {
     });
     expect(rows).to.equal(2);
     expect(dupHint, "duplicate-name hint shown before save").to.equal(true);
-    expect(el.shadowRoot!.querySelector(".reading-dup"), "dialog is closed after save").to.equal(null);
+    expect(!!el.shadowRoot!.querySelector(".reading-dup"), "dialog is closed after save").to.equal(false);
     expect(update.readings).to.deep.equal([{ id: "cold", name: "Water cold", unit: null }]);
   });
 
-  it("a non-reading task hides the editor but never wipes stored slots on save", async () => {
+  it("a non-reading task shows its stored slots too (D#313) and never wipes them on save", async () => {
     const { rows, update } = await openAndSave({ type: "cleaning", readings: SLOTS });
-    expect(rows).to.equal(0);
+    expect(rows).to.equal(3);
     expect(update.readings).to.deep.equal(SLOTS);
     const { update: none } = await openAndSave({ type: "cleaning" });
     expect(none.readings).to.deep.equal([]);

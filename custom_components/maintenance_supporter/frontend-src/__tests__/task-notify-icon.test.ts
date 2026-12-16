@@ -6,7 +6,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountDialog(): Promise<{ el: MaintenanceTaskDialog; sent: SentMessage[] }> {
   const { hass, sent } = createMockHass({
@@ -27,7 +27,7 @@ describe("task dialog: notification icon (#185)", () => {
   it("sends null when empty and names the type default in the hint", async () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e1", baseTask as never);
-    await el.updateComplete;
+    await openTaskSection(el, "notifications");
     const help = el.shadowRoot!.querySelector(".notify-icon-help")!;
     expect(help.textContent).to.contain("mdi:broom");
     expect(help.querySelector("ha-icon")!.getAttribute("icon")).to.equal("mdi:broom");
@@ -39,7 +39,7 @@ describe("task dialog: notification icon (#185)", () => {
   it("hydrates a stored override and sends it back trimmed; the preview follows it", async () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e1", { ...baseTask, notify_icon: "mdi:air-filter" } as never);
-    await el.updateComplete;
+    await openTaskSection(el, "notifications");
     expect((el as unknown as Priv)._notifyIcon).to.equal("mdi:air-filter");
     expect(el.shadowRoot!.querySelector(".notify-icon-help ha-icon")!.getAttribute("icon")).to.equal("mdi:air-filter");
     (el as unknown as Priv)._notifyIcon = " mdi:leaf ";

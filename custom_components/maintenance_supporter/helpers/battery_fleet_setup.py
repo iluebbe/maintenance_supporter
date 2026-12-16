@@ -57,6 +57,7 @@ from .battery_lifetime import cell_size, charged_kind
 from .entry_tasks import write_task, write_tasks
 from .global_options import get_default_warning_days
 from .i18n import normalize_language, request_language
+from .numbers import is_number
 from .parts import PART_REF_FIELD, iter_part_links, map_part_link_lists, map_used_parts, normalize_part
 from .task_persist import async_persist_task
 from .trigger_fallback import threshold_limits_overlap
@@ -952,6 +953,13 @@ async def _reconcile_fleet_task(hass: HomeAssistant, entry: ConfigEntry, lang: s
 
     obj = entry.data.get(CONF_OBJECT, {})
     await async_persist_task(hass, entry, _fleet_task(obj.get("id", ""), lang, warning_days=get_default_warning_days(hass)))
+    # The deleted task's log of past swaps and the cells each battery holds
+    # were set aside by the Store: the new task goes on from them, and the
+    # learned lifetimes with it (they used to start over).
+    made = find_fleet_task(entry)
+    store = store_of(entry)
+    if made is not None and store is not None and store.adopt_kept_fleet_state(made[0]):
+        await store.async_save()
     return True
 
 
@@ -1194,7 +1202,7 @@ def _qty_sum(a: Any, b: Any) -> int | float:
     """Sum two link quantities (default 1 each); stays an int when both are."""
 
     def _num(x: Any) -> int | float:
-        if isinstance(x, bool) or not isinstance(x, (int, float)):
+        if not is_number(x):
             return 1
         return x
 

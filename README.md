@@ -3,7 +3,7 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
 [![Active installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.maintenance_supporter.total&label=active%20installs&color=41BDF5&logo=home-assistant)](https://analytics.home-assistant.io/)
 [![GitHub Release](https://img.shields.io/github/v/release/iluebbe/maintenance_supporter)](https://github.com/iluebbe/maintenance_supporter/releases)
-[![Tests](https://img.shields.io/badge/tests-8000%2B_passed-brightgreen)](https://github.com/iluebbe/maintenance_supporter/blob/master/docs/ARCHITECTURE.md#test-coverage)
+[![Tests](https://img.shields.io/badge/tests-10000%2B_passed-brightgreen)](https://github.com/iluebbe/maintenance_supporter/blob/master/docs/ARCHITECTURE.md#test-coverage)
 [![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen)](https://github.com/iluebbe/maintenance_supporter/blob/master/docs/ARCHITECTURE.md#test-coverage)
 [![Community Forum](https://img.shields.io/badge/Community-Forum-41BDF5.svg)](https://community.home-assistant.io/t/custom-integration-maintenance-supporter-sensor-triggered-adaptive-maintenance-for-your-home/995556)
 
@@ -133,12 +133,12 @@ for you — always previewing before it writes.
 
 | Area | What you get | Details |
 |---|---|---|
-| **Suggested setups** | 289 integrations / 604 verified signatures with pre-wired sensor triggers — boilers, vacuums, cars, locks, printers, purifiers and more; completing a task presses the device's own counter reset where it has one (2.95) | [Supported integrations](docs/INTEGRATIONS.md) |
+| **Suggested setups** | 290 integrations / 607 verified signatures with pre-wired sensor triggers — boilers, vacuums, cars, locks, printers, purifiers and more; completing a task presses the device's own counter reset where it has one (2.95) | [Supported integrations](docs/INTEGRATIONS.md) |
 | **Battery fleet** | One task for all 30–70+ batteries — grouped shopping list, discharge-trend forecast with per-battery sparklines, mark-all-replaced, spare-part stock; rechargeables are tracked for charging, never shopped. Best with [Battery Notes](https://github.com/andrew-codechimp/HA-Battery-Notes); native `device_class: battery` devices work too (degraded) | [Features → Battery Fleet](https://github.com/iluebbe/maintenance_supporter/blob/master/docs/FEATURES.md#battery-fleet-battery-notes-or-native) |
 | **Scheduling** | Intervals (days→years), calendar patterns (weekdays, nth weekday, day of month, last/business day ±offset), the events of a Home Assistant calendar entity (once per event — waste collection), one-time, manual; seasonal month windows, finite series (ends after N times / on a date), postpone a single occurrence; drift-free planned anchoring; time-of-day precision (Advanced Features); live "next three dates" preview while editing | [Features → Task Management](docs/FEATURES.md#task-management) |
-| **Sensor triggers** | Threshold, counter, runtime, state-change, compound (AND/OR), multi-entity; auto-complete on sensor recovery; adopt HA `device_class: problem` sensors as tasks | [Features → Triggers](docs/FEATURES.md#sensor-based-triggers) |
+| **Sensor triggers** | Threshold, counter, runtime, state-change (one state or several), nothing happening for N days (idle), a due date the device reports, compound (AND/OR), a template for everything else, multi-entity; auto-complete on sensor recovery; adopt HA `device_class: problem` sensors as tasks | [Features → Triggers](docs/FEATURES.md#sensor-based-triggers) |
 | **Adaptive scheduling** | Learns real intervals (EWA + Weibull), seasonal factors, feedback loop — switched on in Settings → Advanced Features; sensor degradation predictions run for every sensor task | [Features → Adaptive](docs/FEATURES.md#adaptive-scheduling) |
-| **Notifications** | Any `notify.*` target, per-user routing, actionable mobile buttons, icons per maintenance type (overridable per task), quiet hours, bundling, lead-time reminders, weekly digest, warranty reminders, vacation mode | [Features → Notifications](docs/FEATURES.md#notifications) |
+| **Notifications** | Any `notify.*` target, per-user routing, actionable mobile buttons, icons per maintenance type (overridable per task), quiet hours, bundling, lead-time reminders, weekly digest, warranty reminders, vacation mode, the next reminder right after a button, completion news for the people of a shared task | [Features → Notifications](docs/FEATURES.md#notifications) |
 | **Places** | An object can live at another Home Assistant zone (allotment, holiday home, boat): its reminders wait until somebody is there, and whoever arrives gets a message with what is due | [Features → Places](docs/FEATURES.md#places-maintenance-away-from-home) |
 | **Household** | Objects inside objects (both cars inside *Vehicles*), priorities, labels, checklists (Advanced Features), user assignment + rotation (whose turn it is shows on the card), operator (read-only) mode, native To-do entity, Markdown notes on tasks and objects | [Features → Task Management](docs/FEATURES.md#task-management) |
 | **History & money** | Full history with cost/duration/photos, Missed-vs-skipped, budgets + alerts (Advanced Features), PDF report per object, history + costs per area with an area report (2.95), CSV/JSON import & export | [Features → Areas](docs/FEATURES.md#areas-295-191) |
@@ -159,12 +159,14 @@ count what needs attention, alongside *parts to reorder*, *batteries to
 replace* and *document storage*; spare parts get their own **stock
 sensors**, a **calendar** entity feeds your calendar cards, and a **to-do**
 entity mirrors open work. Lifecycle **events** (`…_task_completed`,
-`…_trigger_activated`, …) fire on every path, and fourteen **services** —
-`complete` / `skip` / `reset` / `export_data`, full task CRUD
-(`add_object`, `add_task`, `update_task`, `delete_task`, `list_tasks`) and
-the spare-part actions (`part_restock`, `part_use`, `part_purchase`,
-`part_ready_again`, `part_dispose`) —
-cover scripting. 15 **Assist intents** answer *"what maintenance is due?"*
+`…_trigger_activated`, …) fire on every path, and 27 **services** cover
+scripting: `complete` / `skip` / `reset` / `snooze_task` / `postpone_task`,
+pausing and resuming a task or an object, objects and tasks (`add_object`,
+`update_object`, `delete_object`, `list_objects`, `add_task`, `update_task`,
+`delete_task`, `list_tasks`), the vacation (`set_vacation`), the spare-part
+actions (`part_restock`, `part_use`, `part_purchase`, `part_order`,
+`part_order_cancel`, `part_ready_again`, `part_dispose`, `list_parts`) and
+`export_data`. 15 **Assist intents** answer *"what maintenance is due?"*
 (this week, in the kitchen), complete, skip, postpone or snooze tasks, record
 readings and notes, read out instructions, say whose turn it is, check stock,
 what to buy and which batteries are low, and undo a misheard command
@@ -190,7 +192,7 @@ with copy-paste automations: [EXAMPLES.md](docs/EXAMPLES.md).
 | [CONFIGURATION.md](docs/CONFIGURATION.md) | Every configurable parameter (global, per-object, per-task, triggers) |
 | [EXAMPLES.md](docs/EXAMPLES.md) | Use-case recipes, automation YAML, cards & dashboard strategies |
 | [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Known limitations, common issues, debug logging, uninstalling |
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Internals: data flow, trigger engine, WebSocket API (119 commands), tests |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Internals: data flow, trigger engine, WebSocket API (120 commands), tests |
 | [ROADMAP.md](https://github.com/iluebbe/maintenance_supporter/blob/master/ROADMAP.md) | What's planned and what shipped — ideas welcome via [Discussions](https://github.com/iluebbe/maintenance_supporter/discussions) |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 

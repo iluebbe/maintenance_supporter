@@ -7,9 +7,9 @@ import { t, langOf } from "../styles";
 import { runWs } from "../helpers/ws-run";
 import { SEASONAL_FACTOR_RANGE } from "../helpers/setting-ranges";
 import type { HomeAssistant } from "../types";
-import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { notice } from "../helpers/notice";
 import { typed } from "../helpers/typed-value";
+import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
 
 const MONTH_KEYS = [
   "month_jan", "month_feb", "month_mar", "month_apr",
@@ -105,8 +105,8 @@ export class SeasonalOverridesDialog extends LitElement {
     const L = this._lang;
     // Our own title element: Home Assistant's dialog draws no `heading`.
     return html`
-      <ha-dialog open .headerTitle=${headerTitle(t("seasonal_overrides_title", L))} @closed=${this._close}>
-        ${titleLine(t("seasonal_overrides_title", L))}
+      <ha-dialog open .headerTitle=${headerTitleProp(t("seasonal_overrides_title", L))} .accessibleLabel=${accessibleLabelProp(t("seasonal_overrides_title", L))} @closed=${this._close}>
+        ${dialogTitleSlot(t("seasonal_overrides_title", L))}
         <div class="content">
           <p class="hint">${t("seasonal_overrides_hint", L)}</p>
           ${this._error ? notice("error", this._error) : nothing}
@@ -143,9 +143,10 @@ export class SeasonalOverridesDialog extends LitElement {
   }
 
   static styles = css`
-    .dialog-title { font-size: 18px; font-weight: 500; padding-bottom: 12px; }
     .content {
-      min-width: 320px;
+      /* Never wider than a 320 px phone leaves beside the dialog's own
+         24 px on each side: the fixed floor cut the fields off there. */
+      min-width: min(320px, calc(100vw - 48px));
       max-width: 480px;
     }
     .hint {

@@ -1,0 +1,19 @@
+{
+  "type": "類型",
+  "interval": "間隔",
+  "interval_days": "{days} 天",
+  "cal_last": "最後",
+  "cal_day": "日",
+  "last_performed": "最後執行時間",
+  "due": "到期",
+  "never": "從未",
+  "manually_triggered": "手動觸發維護任務",
+  "sensor_triggered": "{name} 的感測器觸發器已啟動",
+  "cleaning": "清潔",
+  "inspection": "檢查",
+  "replacement": "更換",
+  "calibration": "校準",
+  "service": "服務",
+  "reading": "讀數",
+  "custom": "自訂"
+}

@@ -17,7 +17,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.maintenance_supporter.const import CONF_ADVANCED_BETA_EDITOR, CONF_QUIET_HOURS_ENABLED
+from custom_components.maintenance_supporter.const import CONF_QUIET_HOURS_ENABLED
 from custom_components.maintenance_supporter.helpers.task_trace import KIND_TRIGGER_CLEARED, get_trace
 from custom_components.maintenance_supporter.websocket.io import _sanitize_history
 from custom_components.maintenance_supporter.websocket.tasks import ws_task_trace, ws_update_task
@@ -38,7 +38,7 @@ PRESSURE = "sensor.tyre_pressure"
 
 
 async def _setup(hass: HomeAssistant, task: dict[str, Any]) -> MockConfigEntry:
-    g = make_global_entry(hass, extra_data={CONF_ADVANCED_BETA_EDITOR: True, CONF_QUIET_HOURS_ENABLED: False})
+    g = make_global_entry(hass, extra_data={CONF_QUIET_HOURS_ENABLED: False})
     obj = make_object_entry(hass, tasks={TASK_ID_1: task})
     await setup_integration(hass, g, obj)
     return obj

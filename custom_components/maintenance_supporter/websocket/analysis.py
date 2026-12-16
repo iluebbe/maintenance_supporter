@@ -17,6 +17,7 @@ from ..const import (
     MAX_META_LENGTH,
 )
 from ..helpers.interval_analyzer import IntervalAnalyzer, hemisphere
+from ..helpers.numbers import not_bool_float
 from ..helpers.permissions import require_write
 from ..helpers.task_fields import INTERVAL_DAYS_RANGE
 from ..helpers.task_persist import async_persist_adaptive_config
@@ -231,7 +232,7 @@ async def ws_set_environmental_entity(
         vol.Required("task_id"): ID_FIELD,
         vol.Required("enabled"): bool,
         vol.Optional("ewa_alpha"): vol.All(
-            vol.Coerce(float), vol.Range(min=ADAPTIVE_EWA_ALPHA_RANGE[0], max=ADAPTIVE_EWA_ALPHA_RANGE[1])
+            not_bool_float, vol.Range(min=ADAPTIVE_EWA_ALPHA_RANGE[0], max=ADAPTIVE_EWA_ALPHA_RANGE[1])
         ),
         vol.Optional("min_interval_days"): vol.All(int, vol.Range(min=1, max=ADAPTIVE_MIN_INTERVAL_CAP_DAYS)),
         vol.Optional("max_interval_days"): vol.All(int, vol.Range(min=1, max=INTERVAL_DAYS_RANGE[1])),

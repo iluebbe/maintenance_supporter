@@ -1,10 +1,13 @@
-"""Row-action style setting + one-time "new look" notice (#145).
+"""Row-action style setting (#145).
 
-Task rows show Complete / Skip as HA buttons now. The style is a global
-setting (buttons_compact | buttons | icons); existing installs are told once
-via a panel banner that can switch back to icons. These pin the migration
-that raises the notice, the fresh-install path that does not, the enum guard
-on global/update and the settings payload.
+Task rows show Complete / Skip as HA buttons. The style is a global setting:
+``buttons_compact`` (round buttons without text on phones, the default) or
+``buttons`` (labelled everywhere). Until 2.127.0 there was a third style,
+plain icons, and from 2.116.0 on it was what rows showed while nobody had
+chosen one; a one-time panel banner told existing installs about the buttons.
+Pinned here: what a stored "icons" reads as, that nobody can store it any
+more, that the options form and the settings answer show the same style, and
+that the banner's flag is neither raised nor refused.
 """
 
 from __future__ import annotations
@@ -13,14 +16,14 @@ import json
 from pathlib import Path
 from typing import Any
 
+import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.maintenance_supporter import async_migrate_entry
 from custom_components.maintenance_supporter.const import (
-    CONF_ADVANCED_BETA_EDITOR,
-    CONF_ROW_ACTION_NOTICE,
+    CONF_DEFAULT_WARNING_DAYS,
     CONF_ROW_ACTION_STYLE,
     CONF_TASKS,
     DEFAULT_ROW_ACTION_STYLE,
@@ -50,21 +53,22 @@ def _global(minor: int) -> MockConfigEntry:
     return make_global_entry(None, minor_version=minor)
 
 
-async def test_existing_install_gets_the_notice_on_migration(hass: HomeAssistant) -> None:
-    """A hub entry below minor 6 is an existing install: the migration raises
-    the notice flag (and only that) and lands on minor 6."""
+#: The flag of the banner that is gone (2.127.0).
+NOTICE = "row_action_notice_pending"
+
+
+async def test_the_migration_to_minor_6_raises_no_banner_flag(hass: HomeAssistant) -> None:
+    """5 → 6 used to set the flag; the number stays, the flag does not."""
     entry = _global(5)
     entry.add_to_hass(hass)
     assert await async_migrate_entry(hass, entry) is True
     refreshed = hass.config_entries.async_get_entry(entry.entry_id)
     assert refreshed is not None
     assert refreshed.minor_version == 6
-    assert refreshed.options[CONF_ROW_ACTION_NOTICE] is True
-    # The style itself is NOT written: the default applies until the user chooses.
-    assert CONF_ROW_ACTION_STYLE not in refreshed.options
+    assert NOTICE not in refreshed.options and CONF_ROW_ACTION_STYLE not in refreshed.options
 
 
-async def test_object_entries_never_carry_the_notice(hass: HomeAssistant) -> None:
+async def test_an_object_entry_migrates_to_minor_6(hass: HomeAssistant) -> None:
     entry = MockConfigEntry(
         version=1, minor_version=5, domain=DOMAIN, title="Pool Pump",
         data=build_object_entry_data(tasks={TASK_ID_1: build_task_data()}),
@@ -75,74 +79,70 @@ async def test_object_entries_never_carry_the_notice(hass: HomeAssistant) -> Non
     refreshed = hass.config_entries.async_get_entry(entry.entry_id)
     assert refreshed is not None
     assert refreshed.minor_version == 6
-    assert CONF_ROW_ACTION_NOTICE not in refreshed.options
     assert TASK_ID_1 in refreshed.data[CONF_TASKS]
 
 
-async def test_fresh_install_has_no_notice(hass: HomeAssistant) -> None:
-    """A hub entry created at the current minor is untouched by the migration."""
-    entry = _global(6)
-    entry.add_to_hass(hass)
-    assert await async_migrate_entry(hass, entry) is True
-    refreshed = hass.config_entries.async_get_entry(entry.entry_id)
-    assert refreshed is not None
-    assert CONF_ROW_ACTION_NOTICE not in refreshed.options
-    assert refreshed.minor_version == 6
-
-
-async def test_settings_expose_style_default_and_notice(hass: HomeAssistant) -> None:
-    entry = _global(6)
-    entry.add_to_hass(hass)
-    await setup_integration(hass, entry)
+async def _general(hass: HomeAssistant) -> dict[str, Any]:
     conn = make_ws_connection()
     await call_ws_handler(ws_get_settings, hass, conn, {"id": 1, "type": "maintenance_supporter/settings"})
-    general = conn.send_result.call_args[0][1]["general"]
-    assert general["row_action_style"] == DEFAULT_ROW_ACTION_STYLE == "buttons_compact"
-    assert general["row_action_notice_pending"] is False
-    # Nobody chose yet: the beta UI shows icons then (the panel decides).
-    assert general["row_action_style_set"] is False
+    general: dict[str, Any] = conn.send_result.call_args[0][1]["general"]
+    return general
 
 
-async def test_update_validates_the_style_and_clears_the_notice(hass: HomeAssistant) -> None:
+@pytest.mark.parametrize(
+    ("options", "shown"),
+    [
+        ({}, "buttons_compact"),
+        ({CONF_ROW_ACTION_STYLE: "icons"}, "buttons_compact"),
+        ({CONF_ROW_ACTION_STYLE: "icons", NOTICE: True}, "buttons_compact"),
+        ({CONF_ROW_ACTION_STYLE: "buttons"}, "buttons"),
+    ],
+)
+async def test_the_settings_answer_names_a_style_that_exists(hass: HomeAssistant, options: dict[str, Any], shown: str) -> None:
     entry = _global(6)
     entry.add_to_hass(hass)
-    hass.config_entries.async_update_entry(entry, options={CONF_ROW_ACTION_NOTICE: True})
+    hass.config_entries.async_update_entry(entry, options={**entry.data, **options})
+    await setup_integration(hass, entry)
+    general = await _general(hass)
+    assert general["row_action_style"] == shown
+    assert NOTICE not in general
+    # A browser tab from before the update draws icons when it reads that
+    # nobody chose a style; without the field it takes the style above.
+    assert "row_action_style_set" not in general
+
+
+async def test_update_takes_the_two_styles_and_refuses_the_one_that_is_gone(hass: HomeAssistant) -> None:
+    entry = _global(6)
+    entry.add_to_hass(hass)
     await setup_integration(hass, entry)
 
-    async def update(settings: dict) -> dict:
+    async def update(settings: dict[str, Any]) -> Any:
         conn = make_ws_connection()
         await call_ws_handler(
             ws_update_global_settings, hass, conn,
             {"id": 1, "type": "maintenance_supporter/global/update", "settings": settings},
         )
-        assert not conn.send_error.called, conn.send_error.call_args
-        return conn.send_result.call_args[0][1]["general"]
+        return conn
 
-    # The banner's "back to icons": style + notice in one write.
-    general = await update({CONF_ROW_ACTION_STYLE: "icons", CONF_ROW_ACTION_NOTICE: False})
-    assert general["row_action_style"] == "icons" and general["row_action_notice_pending"] is False
-    assert general["row_action_style_set"] is True, "a style the household picked stays its own"
-    options = hass.config_entries.async_get_entry(entry.entry_id).options
-    assert options[CONF_ROW_ACTION_STYLE] == "icons" and options[CONF_ROW_ACTION_NOTICE] is False
-
-    # An unknown style is dropped by the enum guard; with nothing valid left
-    # the write is refused as invalid_input and the stored value stays.
-    conn = make_ws_connection()
-    await call_ws_handler(
-        ws_update_global_settings, hass, conn,
-        {"id": 2, "type": "maintenance_supporter/global/update", "settings": {CONF_ROW_ACTION_STYLE: "neon"}},
-    )
-    assert conn.send_error.called and conn.send_error.call_args[0][1] == "invalid_input"
-    assert hass.config_entries.async_get_entry(entry.entry_id).options[CONF_ROW_ACTION_STYLE] == "icons"
+    assert ROW_ACTION_STYLES == ("buttons_compact", "buttons") and DEFAULT_ROW_ACTION_STYLE == "buttons_compact"
     for style in ROW_ACTION_STYLES:
-        assert (await update({CONF_ROW_ACTION_STYLE: style}))["row_action_style"] == style
+        conn = await update({CONF_ROW_ACTION_STYLE: style})
+        assert conn.send_result.call_args[0][1]["general"]["row_action_style"] == style
+    for gone in ("icons", "neon"):
+        conn = await update({CONF_ROW_ACTION_STYLE: gone})
+        assert conn.send_error.called and conn.send_error.call_args[0][1] == "invalid_input"
+        assert entry.options[CONF_ROW_ACTION_STYLE] == "buttons"
+
+    # The banner of a tab that was open during the update: its "Keep
+    # buttons" writes the flag alone and is answered like a write that worked.
+    conn = await update({NOTICE: False})
+    assert not conn.send_error.called
+    assert NOTICE not in entry.options
 
 
-async def test_migration_carries_data_settings_into_options(hass: HomeAssistant) -> None:
-    """Older installs keep their settings in entry.data with empty options;
-    the notice must not mask them (every reader uses `options or data`)."""
-    from custom_components.maintenance_supporter.const import CONF_DEFAULT_WARNING_DAYS
-
+async def test_the_migration_leaves_settings_kept_in_data_readable(hass: HomeAssistant) -> None:
+    """Older installs keep their settings in entry.data with empty options
+    (every reader uses `options or data`)."""
     entry = MockConfigEntry(
         version=1, minor_version=5, domain=DOMAIN, title="Maintenance Supporter",
         data=build_global_entry_data(warning_days=11), source="user", unique_id=GLOBAL_UNIQUE_ID,
@@ -151,8 +151,7 @@ async def test_migration_carries_data_settings_into_options(hass: HomeAssistant)
     assert await async_migrate_entry(hass, entry) is True
     refreshed = hass.config_entries.async_get_entry(entry.entry_id)
     assert refreshed is not None
-    assert refreshed.options[CONF_ROW_ACTION_NOTICE] is True
-    assert refreshed.options[CONF_DEFAULT_WARNING_DAYS] == 11
+    assert (refreshed.options or refreshed.data)[CONF_DEFAULT_WARNING_DAYS] == 11
 
 
 _STYLE_VECTORS = (
@@ -167,8 +166,8 @@ _STYLE_VECTORS = (
 
 
 def test_the_options_flow_reads_the_style_as_the_panel_does() -> None:
-    """row-actions-beta-default.test.ts checks the same vectors against the
-    panel's effectiveRowActionStyle."""
+    """row-actions-default.test.ts checks the same vectors against the
+    panel's shownRowActionStyle."""
     vectors = json.loads(_STYLE_VECTORS.read_text(encoding="utf-8"))["vectors"]
     assert len(vectors) > 5
     for v in vectors:
@@ -185,34 +184,21 @@ def _style_default(result: dict[str, Any]) -> str:
     return marker.default()
 
 
-async def test_saving_general_keeps_the_new_look_icons(hass: HomeAssistant) -> None:
-    """BI7-A1 (DRY audit 2026-11-07): the General form offered the bare
-    default (compact buttons) and stored it on every save, so the new look's
-    icon rows turned into buttons. It shows the style the rows have, and
-    saving it unchanged keeps the style unchosen."""
-    g = make_global_entry(hass)
+@pytest.mark.parametrize("stored", [None, "icons"])
+async def test_the_general_form_offers_the_style_the_rows_have(hass: HomeAssistant, stored: str | None) -> None:
+    """With a style stored that is gone the form shows the default, and
+    saving it replaces the old value."""
+    g = make_global_entry(hass, options={CONF_ROW_ACTION_STYLE: stored} if stored else None)
     await setup_integration(hass, g)
     result = await _general_form(hass, g.entry_id)
-    assert _style_default(result) == "icons"
+    assert _style_default(result) == "buttons_compact"
+    marker = next(m for m in result["data_schema"].schema if str(m) == CONF_ROW_ACTION_STYLE)
+    assert result["data_schema"].schema[marker].config["options"] == ["buttons_compact", "buttons"]
     result = await hass.config_entries.options.async_configure(result["flow_id"], {})
     assert result["type"] == FlowResultType.MENU
-    assert CONF_ROW_ACTION_STYLE not in g.options
+    assert g.options[CONF_ROW_ACTION_STYLE] == "buttons_compact"
 
-    conn = make_ws_connection()
-    await call_ws_handler(ws_get_settings, hass, conn, {"id": 1, "type": "maintenance_supporter/settings"})
-    assert conn.send_result.call_args[0][1]["general"]["row_action_style_set"] is False
-
-    # A real choice is stored, and the form shows it from then on.
     result = await _general_form(hass, g.entry_id)
     await hass.config_entries.options.async_configure(result["flow_id"], {CONF_ROW_ACTION_STYLE: "buttons"})
     assert g.options[CONF_ROW_ACTION_STYLE] == "buttons"
     assert _style_default(await _general_form(hass, g.entry_id)) == "buttons"
-
-
-async def test_saving_general_in_the_classic_look_stores_nothing_either(hass: HomeAssistant) -> None:
-    g = make_global_entry(hass, options={CONF_ADVANCED_BETA_EDITOR: False})
-    await setup_integration(hass, g)
-    result = await _general_form(hass, g.entry_id)
-    assert _style_default(result) == DEFAULT_ROW_ACTION_STYLE
-    await hass.config_entries.options.async_configure(result["flow_id"], {})
-    assert CONF_ROW_ACTION_STYLE not in g.options

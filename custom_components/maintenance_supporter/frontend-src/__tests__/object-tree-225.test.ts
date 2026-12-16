@@ -296,7 +296,7 @@ describe("the object page of a tree (#225)", () => {
 
   it("select mode left on in All objects does not reach an object page", async () => {
     const el = await page("gar");
-    (el as unknown as { _objBulkMode: boolean })._objBulkMode = true;
+    (el as unknown as { _bulk: { objMode: boolean } })._bulk.objMode = true;
     await el.updateComplete;
     const card = sr(el).querySelector<HTMLElement>('.obj-section[data-section="children"] .object-card')!;
     expect(card.classList.contains("selectable")).to.equal(false);
@@ -305,12 +305,18 @@ describe("the object page of a tree (#225)", () => {
     expect(el._selectedEntryId, "the card opens the mower").to.equal("mow");
   });
 
-  it("a phone's breadcrumb names only the object it sits in", async () => {
+  it("a phone's breadcrumb is the object's name alone, and the back arrow goes to the object it sits in", async () => {
     const el = await page("blade");
     (el as unknown as { narrow: boolean }).narrow = true;
     await el.updateComplete;
+    // The title alone, as Home Assistant's sub-pages show it on a phone.
     const crumbs = sr(el).querySelector<HTMLElement>(".breadcrumbs")!;
-    expect(crumbs.textContent!.replace(/\s+/g, " ").trim()).to.equal("Maintenance / Mower / Blade set");
+    expect(crumbs.textContent!.replace(/\s+/g, " ").trim()).to.equal("Blade set");
+    sr(el).querySelector<HTMLElement>(".header ha-icon-button")!.click();
+    await el.updateComplete;
+    expect(el._view).to.equal("object");
+    expect(el._selectedEntryId, "up to the mower").to.equal("mow");
+    expect(sr(el).querySelector<HTMLElement>(".breadcrumbs")!.textContent!.replace(/\s+/g, " ").trim()).to.equal("Mower");
   });
 
   it("the ⋮ menu's Add sub-object opens the same choices in its place", async () => {
@@ -338,12 +344,12 @@ describe("Add sub-object: from a template, or an existing object (#225)", () => 
 
   type Chooser = Panel & {
     _moveHereChoices: (id: string) => Array<{ value: string; label: string }>;
-    _openTemplateGallery: (parent?: string | null) => Promise<void>;
+    _gallery: { show: (parent?: string | null) => Promise<void> };
   };
 
   async function page(id: string, objects = fleet()) {
     const { el, sent } = await mountPanel(objects, {
-      "maintenance_supporter/templates": () => ({ categories: {}, templates: [{ id: "home_hvac", name: "HVAC", category: "home", tasks: [{}] }] }),
+      "maintenance_supporter/templates": () => ({ categories: {}, templates: [{ id: "home_hvac", name: "HVAC", category: "home", tasks: [{ name: "Change the filter", interval_days: 90 }] }] }),
       "maintenance_supporter/object/from_template": () => ({ entry_id: "new-1" }),
       "maintenance_supporter/object/update": () => ({ success: true }),
     });
@@ -401,17 +407,26 @@ describe("Add sub-object: from a template, or an existing object (#225)", () => 
     const { el, sent } = await page("gar");
     await pick(el, "sub-object-template");
     expect(sr(el).querySelector(".template-parent-hint")!.textContent!.trim()).to.equal("The new object goes inside Garden.");
-    sr(el).querySelector<HTMLElement>(".template-card")!.click();
-    await settle(el);
-    const create = sent.find((m) => m.type === "maintenance_supporter/object/from_template")!;
-    expect(create).to.include({ template_id: "home_hvac", parent_entry_id: "gar" });
+    // A card opens the template's tasks; Create makes the object from there.
+    const created = () => sent.filter((m) => m.type === "maintenance_supporter/object/from_template");
+    const create = async () => {
+      const before = created().length;
+      sr(el).querySelector<HTMLElement>(".template-card")!.click();
+      await settle(el);
+      expect(created().length, "nothing created by the card alone").to.equal(before);
+      sr(el).querySelector<HTMLElement>(".template-preview .template-preview-create")!.click();
+      await settle(el);
+    };
+    await create();
+    const first = created()[0];
+    expect(first).to.include({ template_id: "home_hvac", parent_entry_id: "gar" });
+    expect(first.task_names).to.deep.equal(["Change the filter"]);
 
     // The New menu's gallery still makes a top-level object.
-    await el._openTemplateGallery();
+    await el._gallery.show();
     await settle(el);
     expect(sr(el).querySelector(".template-parent-hint") === null).to.equal(true);
-    sr(el).querySelector<HTMLElement>(".template-card")!.click();
-    await settle(el);
+    await create();
     const second = sent.filter((m) => m.type === "maintenance_supporter/object/from_template")[1];
     expect("parent_entry_id" in second).to.equal(false);
   });

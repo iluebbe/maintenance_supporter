@@ -61,7 +61,8 @@ export function triggerUnit(
  *  "Trigger value: 7 m³" beside a water meter (bug review 2026-12-05,
  *  F10-1). */
 export function isStateRule(task: { trigger_config?: TriggerConfig | null } | null | undefined): boolean {
-  return task?.trigger_config?.type === "state_change" || isIdleRule(task?.trigger_config);
+  // A template has no reading either: its value is only true or false.
+  return task?.trigger_config?.type === "state_change" || task?.trigger_config?.type === "template" || isIdleRule(task?.trigger_config);
 }
 
 /** A rule on "nothing happened for N days": its reading is the days of

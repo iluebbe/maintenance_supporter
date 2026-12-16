@@ -35,6 +35,7 @@ from .helpers.aggregate import store_of
 from .helpers.assignees import person_display_name
 from .helpers.entry_tasks import write_task
 from .helpers.i18n import DECIMAL_COMMA_LANGUAGES, normalize_language_code
+from .helpers.numbers import not_bool_float
 from .helpers.object_ready import async_wait_object_ready
 from .helpers.parts import MAX_PART_STOCK, is_part_low, packages_bought, restock_units
 from .helpers.permissions import user_can_write
@@ -409,7 +410,7 @@ class BoughtPartIntent(intent.IntentHandler):
     )
     slot_schema = {
         vol.Required("name"): cv.string,
-        vol.Optional("quantity"): vol.All(vol.Coerce(float), vol.Range(min=0.01, max=MAX_PART_STOCK)),
+        vol.Optional("quantity"): vol.All(not_bool_float, vol.Range(min=0.01, max=MAX_PART_STOCK)),
     }
 
     async def async_handle(self, intent_obj: intent.Intent) -> intent.IntentResponse:

@@ -1,0 +1,19 @@
+{
+  "type": "Type",
+  "interval": "Intervall",
+  "interval_days": "{days} dager",
+  "cal_last": "Siste",
+  "cal_day": "Dag",
+  "last_performed": "Sist utført",
+  "due": "Forfaller",
+  "never": "Aldri",
+  "manually_triggered": "Manuelt utløst vedlikeholdsoppgave",
+  "sensor_triggered": "Sensorutløst for {name}",
+  "cleaning": "Rengjøring",
+  "inspection": "Inspeksjon",
+  "replacement": "Utskifting",
+  "calibration": "Kalibrering",
+  "service": "Service",
+  "reading": "Avlesning",
+  "custom": "Egendefinert"
+}

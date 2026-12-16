@@ -36,6 +36,7 @@ from ..const import (
 )
 from ..models.maintenance_task import MaintenanceTask  # models import helpers
 from .dates import parse_iso_date, try_add_interval
+from .numbers import is_whole
 from .pause import is_task_inert
 from .status import effective_warning_days
 
@@ -146,7 +147,7 @@ def _coerce_buffer(value: Any) -> int:
 
 def valid_buffer_days(value: Any) -> int | None:
     """A buffer-days value within VACATION_BUFFER_DAYS_RANGE, else None."""
-    if isinstance(value, bool) or not isinstance(value, int):
+    if not is_whole(value):
         return None
     low, high = VACATION_BUFFER_DAYS_RANGE
     return value if low <= value <= high else None

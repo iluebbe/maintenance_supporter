@@ -95,6 +95,10 @@ export class MsDateField extends LitElement {
   @state() private _typing = false;
   @state() private _typed = "";
   @state() private _typedInvalid = false;
+  /** Something was typed since the text went into the input. A field that
+   *  only has the focus holds the date it showed when it got it, and its
+   *  form may have set another since: that text is no entry (settle). */
+  private _byHand = false;
   /** compact: the text is being edited (else it shows the value). */
   @state() private _editing = false;
   /** compact: Home Assistant's picker is in the DOM, out of sight. */
@@ -105,6 +109,19 @@ export class MsDateField extends LitElement {
   /** The text typed last is no date: a form does not book while it stands. */
   public get invalid(): boolean {
     return this._typedInvalid;
+  }
+
+  /** What leaving the field does, for a form that saves: an entry still
+   *  being typed is taken (a Save does not always come after the field's
+   *  blur: a click made by a script, a key). Only what was typed is one.
+   *  False while the entry is no date; it stays in the field then, in red
+   *  (helpers/date-fields). */
+  public settle(): boolean {
+    if (this._byHand) {
+      if (this.compact && this.kind === "date") this._commitCompact();
+      else this._commitTyped();
+    }
+    return !this._typedInvalid;
   }
 
   public override focus(): void {
@@ -132,6 +149,7 @@ export class MsDateField extends LitElement {
   private _onCompactFocus(e: Event): void {
     if (this._editing) return;
     this._typed = this.value ? formatDate(this.value, this.lang) : "";
+    this._byHand = false;
     this._editing = true;
     // typing replaces the date; the caret can still be placed by a click.
     // (the event's target is gone once it has been dispatched)
@@ -207,12 +225,19 @@ export class MsDateField extends LitElement {
 
   private _startTyping(): void {
     this._typed = this.value;
+    this._byHand = false;
     this._typedInvalid = false;
     this._typing = true;
     void this.updateComplete.then(() => this.shadowRoot?.querySelector<HTMLInputElement>("input.typed")?.focus());
   }
 
   private _commitTyped(): void {
+    // Not typing: the blur of an input that is being taken out of the page
+    // (Escape gave the entry up, Enter took it; the browser sends a blur for
+    // a focused input it removes), or a form asking a field nobody types
+    // in. The text typed last is no entry then: after Escape it was taken
+    // as the date after all, or marked the field as wrong.
+    if (!this._typing) return;
     if (!this._typed.trim()) {
       this._typing = false;
       return;
@@ -294,7 +319,7 @@ export class MsDateField extends LitElement {
                   ?disabled=${this.disabled}
                   aria-invalid=${this._typedInvalid ? "true" : "false"}
                   @focus=${this._onCompactFocus}
-                  @input=${(e: Event) => { this._typed = (e.target as HTMLInputElement).value; this._editing = true; this._typedInvalid = false; }}
+                  @input=${(e: Event) => { this._typed = (e.target as HTMLInputElement).value; this._byHand = true; this._editing = true; this._typedInvalid = false; }}
                   @keydown=${this._onCompactKey}
                   @blur=${this._commitCompact} />
                 ${this.clearable && this.value && !this.disabled
@@ -330,7 +355,7 @@ export class MsDateField extends LitElement {
                 .value=${this._typed}
                 placeholder=${formatDate("1978-03-15", this.lang)}
                 aria-invalid=${this._typedInvalid ? "true" : "false"}
-                @input=${(e: Event) => { this._typed = (e.target as HTMLInputElement).value; this._typedInvalid = false; }}
+                @input=${(e: Event) => { this._typed = (e.target as HTMLInputElement).value; this._byHand = true; this._typedInvalid = false; }}
                 @keydown=${this._onTypedKey}
                 @blur=${this._commitTyped} />`
             : html`<ha-selector

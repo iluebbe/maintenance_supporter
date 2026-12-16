@@ -12,11 +12,11 @@ import { property, state } from "lit/decorators.js";
 
 import type { HomeAssistant } from "../types";
 import { countText, formatRecurrence, formatUnit, langOf, monthName, t } from "../styles";
-import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { checkField } from "../helpers/check-field";
 import { notice } from "../helpers/notice";
 import { haToast } from "../helpers/toast";
 import { runWs } from "../helpers/ws-run";
+import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
 
 type Field = "name" | "notes" | "recurrence" | "warning_days";
 
@@ -172,8 +172,8 @@ export class MaintenanceTemplateUpdates extends LitElement {
     for (const c of u.changes) byTask.set(c.task_id, [...(byTask.get(c.task_id) || []), c]);
     const title = t("template_updates_title", L);
     return html`
-      <ha-dialog open .headerTitle=${headerTitle(title)} @closed=${() => { this._open = false; }}>
-        ${titleLine(title)}
+      <ha-dialog open .headerTitle=${headerTitleProp(title)} .accessibleLabel=${accessibleLabelProp(title)} @closed=${() => { this._open = false; }}>
+        ${dialogTitleSlot(title)}
         <div class="content">
           <p class="hint">${t("template_updates_hint", L)}</p>
           ${this._error ? notice("error", this._error) : nothing}
@@ -233,7 +233,6 @@ export class MaintenanceTemplateUpdates extends LitElement {
     }
     .tpl-banner ha-icon { color: var(--primary-color); --mdc-icon-size: 20px; flex: none; }
     .tpl-banner-text { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
-    .dialog-title { font-size: 18px; font-weight: 500; padding-bottom: 12px; }
     .content { min-width: min(320px, 100%); max-width: 560px; }
     .hint { color: var(--secondary-text-color); font-size: 13px; margin: 0 0 12px; }
     .tpl-task { margin: 0 0 14px; }

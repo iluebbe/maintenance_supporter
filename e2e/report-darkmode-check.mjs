@@ -61,7 +61,18 @@ async function grabReportHtml(page) {
     const realOpen = window.open, realCreate = URL.createObjectURL;
     URL.createObjectURL = (blob) => { captured = blob; return realCreate.call(URL, blob); };
     window.open = () => null;
-    try { panel._printObjectReport(entryId); } finally { window.open = realOpen; URL.createObjectURL = realCreate; }
+    // The object's ⋮ › Report, as a person opens it.
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    try {
+      panel._showObject(entryId);
+      await wait(2500);
+      panel.shadowRoot.querySelector(".more-menu-wrapper ha-icon-button").click();
+      await wait(1200);
+      const item = [...panel.shadowRoot.querySelectorAll(".more-menu-wrapper ha-dropdown-item")].find((el) => el.textContent.trim() === "Report");
+      if (!item) throw new Error("no Report in the object's menu");
+      item.click();
+      await wait(2000);
+    } finally { window.open = realOpen; URL.createObjectURL = realCreate; }
     if (!captured) throw new Error("no report blob produced");
     return await captured.text();
   })()`);

@@ -2,7 +2,8 @@
  * D#240: *Done when* also when the task is not due, and for at least some
  * minutes. Pins: the two options show once the rule has an entity, hydrate,
  * and are sent only when set (a cleared rule is still null); the task page's
- * badge names them.
+ * badge names them. The fields sit in the dialog's "Completing it" section,
+ * which each test that reads them opens first.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -10,7 +11,7 @@ import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import { completeWhenTitle } from "../renderers/task-detail.js";
 import { setLocale } from "../styles.js";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 type Dialog = HTMLElement & {
@@ -50,6 +51,7 @@ describe("Done when, also when not due and for at least (D#240): the dialog", ()
     const { el, sent } = await mountDialog();
     await el.openEdit("e", tidyTask({ entity_id: VACUUM, to_state: "cleaning", any_time: true, for_minutes: 5 }) as never);
     await settle(el);
+    await openTaskSection(el, "completion");
     const field = el.shadowRoot!.querySelector(".complete-when-field")!;
     const anyTime = field.querySelector<HTMLInputElement>(".complete-when-any-time input")!;
     expect(anyTime.checked, "hydrated").to.equal(true);
@@ -82,6 +84,7 @@ describe("Done when, also when not due and for at least (D#240): the dialog", ()
     const { el, sent } = await mountDialog();
     await el.openEdit("e", tidyTask({ entity_id: VACUUM, to_state: "cleaning" }) as never);
     await settle(el);
+    await openTaskSection(el, "completion");
     const field = el.shadowRoot!.querySelector(".complete-when-for") as HTMLElement & { max: string };
     expect(field.getAttribute("max")).to.equal("1440");
     el._completeWhenFor = "1441";
@@ -101,6 +104,8 @@ describe("Done when, also when not due and for at least (D#240): the dialog", ()
     await settle(el);
     expect(el._completeWhenAnyTime).to.equal(false);
     expect(el._completeWhenFor).to.equal("");
+    await openTaskSection(el, "completion");
+    expect(!!el.shadowRoot!.querySelector(".completion-section .complete-when-field"), "the Done when field is drawn").to.equal(true);
     expect(el.shadowRoot!.querySelector(".complete-when-any-time") === null).to.equal(true);
     expect(el.shadowRoot!.querySelector(".complete-when-for") === null).to.equal(true);
   });

@@ -40,6 +40,7 @@ from ...const import (
 )
 from ...helpers.dates import stamp_instant
 from ...helpers.managed_timer import ManagedTimer
+from ...helpers.numbers import is_number
 from .base_trigger import BaseTrigger
 
 if TYPE_CHECKING:
@@ -64,7 +65,7 @@ class IdleTrigger(BaseTrigger):
     def __init__(self, hass: HomeAssistant, entity: TriggerHost, trigger_config: dict[str, Any]) -> None:
         super().__init__(hass, entity, trigger_config)
         days = trigger_config.get(CONF_TRIGGER_IDLE_DAYS)
-        self._idle_days = float(days) if isinstance(days, int | float) and not isinstance(days, bool) and days > 0 else 7.0
+        self._idle_days = float(days) if is_number(days) and days > 0 else 7.0
         mode = trigger_config.get(CONF_TRIGGER_IDLE_MODE)
         self._mode = mode if mode in IDLE_MODES else IDLE_NO_CHANGE
         self._since: datetime | None = _parse(trigger_config.get("trigger_idle_since"))

@@ -18,7 +18,7 @@ export type ScheduleType = "time_based" | "sensor_based" | "one_time" | "manual"
 /** TaskSchedule.kind — the flat kinds plus the calendar kinds. */
 export type ScheduleKind = "interval" | "one_time" | "manual" | CalendarKind;
 /** const.TriggerType */
-export type TriggerType = "threshold" | "counter" | "state_change" | "runtime" | "due_date" | "idle" | "compound";
+export type TriggerType = "threshold" | "counter" | "state_change" | "runtime" | "due_date" | "idle" | "template" | "compound";
 export type IntervalUnit = "days" | "weeks" | "months" | "years";
 export type DocumentKind = "file" | "weblink";
 export type Confidence = "low" | "medium" | "high";
@@ -126,8 +126,9 @@ export interface TriggerConfig {
   trigger_target_value?: number;
   trigger_delta_mode?: boolean;
   trigger_baseline_value?: number | null;
-  trigger_from_state?: string | null;
-  trigger_to_state?: string | null;
+  /** One state, or several (#167 follow-up; helpers/state-list.ts). */
+  trigger_from_state?: string | string[] | null;
+  trigger_to_state?: string | string[] | null;
   trigger_target_changes?: number;
   /** D#229: a single-shot state change stays triggered until the task is done. */
   trigger_hold_until_done?: boolean;
@@ -136,6 +137,9 @@ export interface TriggerConfig {
   /** D#275: quiet for this many days; what counts as quiet. */
   trigger_idle_days?: number;
   trigger_idle_mode?: "no_change" | "unavailable";
+  /** A template rule: the Jinja text that must give true or false. It
+   *  watches no entity of its own. */
+  value_template?: string;
   trigger_days_before?: number;
   /** #149: a single session books at most this many seconds. */
   trigger_runtime_max_session_seconds?: number;
@@ -393,6 +397,10 @@ export interface MaintenanceTask {
   trigger_current_delta?: number | null;
   trigger_baseline_value?: number | null;
   trigger_entity_state?: string;
+  /** A template rule that gives no answer: why (a result that is not true
+   *  or false, an error, an entity without a state). Gone with the next
+   *  answer. */
+  trigger_problem?: string | null;
   times_performed: number;
   /** Net of credits (#200): a negative cost is money back. */
   total_cost: number;
@@ -567,8 +575,8 @@ export interface SavedView {
 export interface CardConfig {
   type: string;
   title?: string;
-  /** #145: how the row's Complete action looks. Omit to follow the global
-   *  "Task row actions" setting (buttons unless the household chose icons). */
+  /** #145: how the row's Complete action looks: the labelled button
+   *  (also when omitted), or a bare check / open circle (#234). */
   action_style?: "icons" | "buttons";
   show_header?: boolean;
   max_items?: number;
@@ -604,6 +612,11 @@ export interface CardConfig {
   // Priorities to limit the card to (#134): low|normal|high. Same OR
   // semantics; a task without an explicit priority counts as "normal".
   filter_priority?: string[];
+  // People to limit the card to (#310): HA user ids, and `current_user` for
+  // whoever is looking at the card. A task passes when it is meant for at
+  // least one of them (its responsible person; with nobody responsible,
+  // everyone it is shared with). A task without a person never matches.
+  filter_users?: string[];
   // HA area ids to limit the card to (C8). A task passes when its parent
   // OBJECT sits in one of these areas — same OR semantics as filter_objects,
   // and ANDed with every other filter. Objects without an area never match a
@@ -654,9 +667,6 @@ export interface AdvancedFeatures {
   completion_actions: boolean;
   /** 2026-10: an object's place (an HA zone) and "remind only on site". */
   places: boolean;
-  /** 2026-10 beta: the task editor as rule rows with a sidebar, the new-task
-   *  start screen, the template preview and the task trace. */
-  beta_editor: boolean;
 }
 
 /** A single point in a recorder statistics time series. */

@@ -151,7 +151,7 @@ describe("settings: home region (2.94)", () => {
 describe("panel gallery: recommendations", () => {
   it("lists recommended templates first with reasons and moves untypical ones to the end", async () => {
     const { el } = await mountPanel([obj("e1", [task()])], { "maintenance_supporter/templates": () => TEMPLATES });
-    await (el as any)._openTemplateGallery();
+    await (el as any)._gallery.show();
     await el.updateComplete;
     const root = sr(el);
     const rec = root.querySelector(".template-cat.recommended")!;
@@ -174,7 +174,7 @@ describe("panel gallery: recommendations", () => {
   it("always shows the legal-guidance line, recommendations or not", async () => {
     const plain = { ...TEMPLATES, templates: TEMPLATES.templates.map((tpl) => ({ ...tpl, recommended: false })) };
     const { el } = await mountPanel([obj("e1", [task()])], { "maintenance_supporter/templates": () => plain });
-    await (el as any)._openTemplateGallery();
+    await (el as any)._gallery.show();
     await el.updateComplete;
     const line = sr(el).querySelector(".template-legal")!;
     expect(line, "legal hint rendered").to.exist;
@@ -184,7 +184,7 @@ describe("panel gallery: recommendations", () => {
   it("shows no recommended section without recommendations", async () => {
     const plain = { ...TEMPLATES, templates: TEMPLATES.templates.map((tpl) => ({ ...tpl, recommended: false })) };
     const { el } = await mountPanel([obj("e1", [task()])], { "maintenance_supporter/templates": () => plain });
-    await (el as any)._openTemplateGallery();
+    await (el as any)._gallery.show();
     await el.updateComplete;
     expect(sr(el).querySelector(".template-cat.recommended")).to.equal(null);
   });

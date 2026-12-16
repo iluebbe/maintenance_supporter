@@ -1,6 +1,8 @@
 /**
- * Lovelace card: the Complete action follows `action_style` when the card
- * sets it, otherwise the household's "Task row actions" setting (#145).
+ * Lovelace card: Complete is the labelled button the task rows have (#145);
+ * a card set to `action_style: icons` shows the round check, or the open
+ * circle to tick off (#234). The household's row style says only whether a
+ * phone's task list has round buttons, and changes nothing on a card.
  */
 
 import { expect, fixture, html, waitUntil } from "@open-wc/testing";
@@ -48,41 +50,22 @@ const iconButtons = (el: MaintenanceSupporterCard) => el.shadowRoot!.querySelect
 describe("card action_style (#145)", () => {
   beforeEach(() => __resetSettingsCacheForTests());
 
-  it("follows the household setting: buttons_compact → labelled HA button", async () => {
-    const el = await mount({}, "buttons_compact");
-    await waitUntil(() => haButtons(el) === 1, "ha-button rendered");
-    expect(iconButtons(el)).to.equal(0);
+  it("shows the labelled button, whatever the household's row style is", async () => {
+    for (const style of ["buttons_compact", "buttons", "icons"]) {
+      __resetSettingsCacheForTests();
+      const el = await mount({}, style);
+      expect(haButtons(el), style).to.equal(1);
+      expect(iconButtons(el), style).to.equal(0);
+    }
   });
 
-  it("follows the household setting: icons → classic check icon", async () => {
-    const el = await mount({}, "icons");
-    expect(iconButtons(el)).to.equal(1);
-    expect(haButtons(el)).to.equal(0);
-  });
-
-  it("the card's own action_style wins over the household setting", async () => {
+  it("the card's own action_style: icons shows the round check", async () => {
     const icons = await mount({ action_style: "icons" }, "buttons_compact");
-    await new Promise((r) => setTimeout(r, 40));
     expect(iconButtons(icons)).to.equal(1);
     expect(haButtons(icons)).to.equal(0);
-
-    const buttons = await mount({ action_style: "buttons" }, "icons");
-    await new Promise((r) => setTimeout(r, 40));
+    const buttons = await mount({ action_style: "buttons" }, "buttons_compact");
     expect(haButtons(buttons)).to.equal(1);
     expect(iconButtons(buttons)).to.equal(0);
-  });
-
-  it("follows a style change made elsewhere on the page once the cache is invalidated", async () => {
-    // Bug review 2026-09-04: the settings-view invalidates the page-wide
-    // cache after global/update; the card's next load fetches fresh.
-    const el = await mount({}, "icons");
-    expect(iconButtons(el)).to.equal(1);
-
-    __resetSettingsCacheForTests();
-    el.hass = mockHass("buttons_compact") as never;
-    await (el as unknown as { _loadData: () => Promise<void> })._loadData();
-    await waitUntil(() => haButtons(el) === 1, "card re-styled without a reload");
-    expect(iconButtons(el)).to.equal(0);
   });
 
   it("show_actions: false hides both forms", async () => {

@@ -82,8 +82,8 @@ def test_every_backend_history_note_is_translated_by_the_frontend() -> None:
     for rel, pattern in (
         ("listeners.py", r'reason="(Skipped from [^"]+)"'),
         ("button.py", r'reason="(Skipped from [^"]+)"'),
-        ("coordinator.py", r'notes="(Sensor trigger activated)"'),
-        ("coordinator.py", r'notes = "(Auto-completed: sensor recovered)"'),
+        ("coordinator_lifecycle.py", r'notes="(Sensor trigger activated)"'),
+        ("coordinator_lifecycle.py", r'notes = "(Auto-completed: sensor recovered)"'),
         ("websocket/tasks_crud.py", r'"notes": "(Initial value set during task creation)"'),
     ):
         found = re.findall(pattern, (COMPONENT / rel).read_text(encoding="utf-8"))
@@ -102,8 +102,8 @@ def test_every_backend_history_note_is_translated_by_the_frontend() -> None:
     ):
         assert fragment in table, fragment
     for rel, needle in (
-        ("coordinator.py", 'f"Auto-completed: sensor recovered ('),
-        ("coordinator.py", 'f"Auto-completed: {entity_name} changed to {'),
+        ("coordinator_lifecycle.py", 'f"Auto-completed: sensor recovered ('),
+        ("coordinator_lifecycle.py", 'f"Auto-completed: {entity_name} changed to {'),
         ("models/maintenance_task.py", 'f"Reset to {'),
         ("repairs.py", 'f"Trigger entity replaced: {'),
         ("repairs.py", 'f"Sensor trigger removed (entity was: {'),

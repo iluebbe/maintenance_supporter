@@ -11,7 +11,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { createMockHass } from "./_test-utils.js";
+import { createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountDialog(): Promise<MaintenanceTaskDialog> {
   const { hass } = createMockHass({ states: { "sensor.odometer": { state: "27100" } } });
@@ -40,7 +40,7 @@ describe("task-dialog delta start-value field (#102)", () => {
       },
       trigger_baseline_value: 27000, // live anchor from the read-model
     } as any);
-    await el.updateComplete;
+    await openTaskSection(el, "trigger");
 
     const helps = [...el.shadowRoot!.querySelectorAll(".field-help")]
       .map((n) => n.textContent ?? "")
@@ -57,12 +57,12 @@ describe("task-dialog delta start-value field (#102)", () => {
     (el as any)._scheduleType = "sensor_based";
     (el as any)._triggerType = "counter";
     (el as any)._triggerDeltaMode = true;
-    await el.updateComplete;
+    await openTaskSection(el, "trigger");
 
     const helps = [...el.shadowRoot!.querySelectorAll(".field-help")]
       .map((n) => n.textContent ?? "")
       .join(" | ");
     expect(helps).to.contain("count from the current value");
-    expect(el.shadowRoot!.querySelector(".baseline-effective")).to.equal(null);
+    expect(!!el.shadowRoot!.querySelector(".baseline-effective"), "no effective line").to.equal(false);
   });
 });

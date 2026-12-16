@@ -378,7 +378,7 @@ def test_round17b_entries_cite_their_branch_heads() -> None:
     ):
         catalog = SIGNATURES[domain]
         # A weekly drift check re-dives an entry, and it bears that date then (#289).
-        verified = {"proxmoxve": "2026-11-23"}.get(domain, "2026-10-25")
+        verified = {"proxmoxve": "2026-11-23", "hubitat": "2026-12-16"}.get(domain, "2026-10-25")
         assert catalog.verified.startswith(f"{verified} @ "), domain
         assert catalog.source, domain
     # The Modbus integration is left out on purpose (an overdue uint32

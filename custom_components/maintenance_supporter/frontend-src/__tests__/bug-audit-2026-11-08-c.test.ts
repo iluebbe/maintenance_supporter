@@ -32,7 +32,7 @@ import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { MaintenanceObjectQuickActionsDialog } from "../components/object-quick-actions-dialog";
 import { liveObjects, watchObjects } from "../helpers/objects-hub.js";
 import { RETRY_MS } from "../helpers/live-subscription.js";
-import { createMockHass, type CreateMockHassOptions } from "./_test-utils.js";
+import { createMockHass, openTaskSection, type CreateMockHassOptions } from "./_test-utils.js";
 
 const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 
@@ -58,20 +58,22 @@ interface DialogPriv {
 async function mountDialog(opts: CreateMockHassOptions = {}) {
   const mock = createMockHass(opts);
   const el = await fixture<MaintenanceTaskDialog>(
-    html`<maintenance-task-dialog .hass=${mock.hass} .betaEditor=${false}></maintenance-task-dialog>`,
+    html`<maintenance-task-dialog .hass=${mock.hass}></maintenance-task-dialog>`,
   );
   return { el, p: el as unknown as DialogPriv, root: () => el.shadowRoot!, ...mock };
 }
 
 const TASK = { id: "t1", name: "Descale", type: "cleaning", schedule_type: "time_based", interval_days: 30, warning_days: 7, enabled: true };
 
+// Adaptive scheduling folds inside the schedule section, the phases and the
+// shared parts inside the completion section.
 describe("E8-3: the other sections do not fold shut while they are edited either", () => {
   const isOpen = (root: ShadowRoot, cls: string) => (root.querySelector(`details.${cls}`) as HTMLDetailsElement | null)?.open === true;
 
   it("adaptive scheduling: switching it off keeps its section open", async () => {
     const { el, p, root } = await mountDialog();
     await el.openEdit("e1", { ...TASK, adaptive_config: { enabled: true } } as never);
-    await el.updateComplete;
+    await openTaskSection(el, "schedule");
     expect(isOpen(root(), "adaptive-section"), "open on a task that has it on").to.be.true;
     p._adaptiveEnabled = false;
     await el.updateComplete;
@@ -81,7 +83,7 @@ describe("E8-3: the other sections do not fold shut while they are edited either
   it("phases: removing the last one keeps the section, and its Add button, open", async () => {
     const { el, p, root } = await mountDialog();
     await el.openEdit("e1", { ...TASK, phases: { p1: { name: "Rinse" } }, phase_sequence: ["p1"] } as never);
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
     expect(isOpen(root(), "phases-section"), "open on a task with phases").to.be.true;
     p._removePhaseDef("p1");
     await el.updateComplete;
@@ -92,7 +94,7 @@ describe("E8-3: the other sections do not fold shut while they are edited either
     const other = { entry_id: "e2", object: { id: "o2", name: "Shed" }, tasks: [], parts: [{ id: "p9", name: "Grease" }] };
     const { el, p, root } = await mountDialog({ handlers: { "maintenance_supporter/objects": () => ({ objects: [other] }) } });
     await el.openEdit("e1", { ...TASK, consumes_parts: [{ entry_id: "e2", part_id: "p9", quantity: 1 }] } as never);
-    await el.updateComplete;
+    await openTaskSection(el, "completion");
     expect(isOpen(root(), "shared-pools"), "open on a task that draws on a shared part").to.be.true;
     p._consumesParts = {};
     await el.updateComplete;
@@ -104,8 +106,8 @@ describe("E8-3: the other sections do not fold shut while they are edited either
     const { el, root } = await mountDialog({ handlers: { "maintenance_supporter/objects": () => ({ objects: [other] }) } });
     el.adaptiveFeature = true;
     await el.openEdit("e1", TASK as never);
-    await el.updateComplete;
-    for (const cls of ["adaptive-section", "phases-section", "shared-pools"]) {
+    for (const [section, cls] of [["schedule", "adaptive-section"], ["completion", "phases-section"], ["completion", "shared-pools"]] as const) {
+      await openTaskSection(el, section);
       expect(!!root().querySelector(`details.${cls}`), `${cls} is there`).to.be.true;
       expect(isOpen(root(), cls), `${cls} starts closed`).to.be.false;
     }

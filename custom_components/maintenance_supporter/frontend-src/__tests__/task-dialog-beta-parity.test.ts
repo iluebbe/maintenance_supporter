@@ -1,15 +1,18 @@
 /**
- * The beta task editor offers every setting of the classic dialog (no
- * regression, 2026-10-31). For tasks that use every field — each schedule
- * kind, each sensor rule, reading tasks, phases, parts of this and of other
- * objects, a completion action, adaptive scheduling, people and rotation,
- * to-do lists with and without household defaults, a new task — with every
- * feature switched on:
+ * The task editor's rows only show a task: looking changes nothing
+ * (2026-10-31). For tasks that use every field (each schedule kind, each
+ * sensor rule, reading tasks, phases, parts of this and of other objects, a
+ * completion action, adaptive scheduling, people and rotation, to-do lists
+ * with and without household defaults), with every feature switched on:
+ * every section has its row, and clicking through every row (and the rule
+ * picker) and saving sends exactly what saving the freshly opened dialog
+ * sends.
  *
- *   - every control of the classic form (input, select, picker, button, link)
- *     is in one of the beta's row sections, as often as the classic shows it;
- *   - clicking through every row (and the rule picker) and saving sends
- *     exactly what saving the classic form sends: looking changes nothing.
+ * Until 2.127.0 this file compared the editor with the classic form, which
+ * drew every section at once: the same controls, the same save. The classic
+ * form is gone, and with it the inventory of its controls. Its save was the
+ * save of an opened, untouched dialog, which is what the rows are compared
+ * with now.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -23,7 +26,7 @@ const OBJECTS = [
   { entry_id: "e3", object: { name: "Dryer" } },
 ];
 
-interface Opts { beta: boolean; tags?: boolean; parts?: boolean; mirrorDefault?: string[]; create?: boolean }
+interface Opts { tags?: boolean; parts?: boolean; mirrorDefault?: string[]; create?: boolean }
 
 const settle = async (el: MaintenanceTaskDialog) => {
   for (let i = 0; i < 3; i++) {
@@ -32,7 +35,7 @@ const settle = async (el: MaintenanceTaskDialog) => {
   }
 };
 
-async function open(task: Record<string, unknown>, opts: Opts) {
+async function open(task: Record<string, unknown>, opts: Opts = {}) {
   const mock = createMockHass({
     handlers: {
       "maintenance_supporter/users/list": () => ({ users: USERS }),
@@ -47,7 +50,7 @@ async function open(task: Record<string, unknown>, opts: Opts) {
     },
   });
   const el = await fixture<MaintenanceTaskDialog>(html`
-    <maintenance-task-dialog .hass=${mock.hass} .betaEditor=${opts.beta}
+    <maintenance-task-dialog .hass=${mock.hass}
       .checklistsEnabled=${true} .scheduleTimeEnabled=${true} .completionActionsEnabled=${true}
       .adaptiveFeature=${true} .seasonalFeature=${true} .environmentalFeature=${true}
       .mirrorTodoDefault=${opts.mirrorDefault ?? []}></maintenance-task-dialog>`);
@@ -57,40 +60,17 @@ async function open(task: Record<string, unknown>, opts: Opts) {
   return { el, root: el.shadowRoot!, sent: mock.sent as Array<Record<string, unknown>>, save: () => (el as unknown as { _save(): Promise<void> })._save() };
 }
 
-const CONTROLS = "input, select, textarea, button, ms-textfield, ms-date-field, ha-icon-picker, ha-form, ha-selector, ha-entity-picker, ha-button, ha-icon-button, ha-switch, ha-service-picker, ha-textfield, a[href]";
-
-/** A control as the user meets it: what it is and what it is labelled. */
-function keyOf(el: Element): string {
-  const attr = (n: string) => el.getAttribute(n) ?? "";
-  const tag = el.localName;
-  const text = tag === "button" || tag === "ha-button" || tag === "a" ? el.textContent ?? "" : "";
-  const label = attr("label") || attr("aria-label") || el.closest("label")?.textContent || text || attr("helper") || attr("placeholder") || attr("title");
-  const schema = tag === "ha-form"
-    ? JSON.stringify(((el as unknown as { schema?: Array<{ name: string }> }).schema ?? []).map((s) => s.name))
-    : "";
-  const cls = (el.getAttribute("class") ?? "").split(/\s+/).filter((c) => c && c !== "selected").sort().join(".");
-  return [tag, attr("type"), attr("kind"), cls, label.replace(/\s+/g, " ").trim(), schema, attr("type") === "radio" ? attr("value") : ""].join(" | ");
-}
-
-function inventory(container: Element | null | undefined, into = new Map<string, number>()): Map<string, number> {
-  for (const el of container?.querySelectorAll(CONTROLS) ?? []) {
-    const k = keyOf(el);
-    into.set(k, (into.get(k) ?? 0) + 1);
-  }
-  return into;
-}
-
-/** Opens every row's section in turn (and the rule picker), collecting the
- *  controls of each. */
-async function clickThrough(el: MaintenanceTaskDialog, root: ShadowRoot): Promise<Map<string, number>> {
-  const total = new Map<string, number>();
+/** Opens every row's section in turn (and the rule picker), with real
+ *  clicks. Returns the rows it opened. */
+async function clickThrough(el: MaintenanceTaskDialog, root: ShadowRoot): Promise<string[]> {
+  const opened: string[] = [];
   const ids = [...root.querySelectorAll(".rule-row")].map((r) => r.getAttribute("data-row")!);
   for (const id of ids) {
     const main = root.querySelector<HTMLElement>(`.rule-row[data-row="${id}"] .rule-main`)!;
     // A new task from scratch opens with its first row open: a click would close it.
     if (main.getAttribute("aria-expanded") !== "true") main.click();
     await settle(el);
-    inventory(root.querySelector(".rules-sidebar.open .sidebar-body"), total);
+    if (root.querySelector(`.rule-row[data-row="${id}"].selected`) && root.querySelector(".rules-sidebar.open .sidebar-body")) opened.push(id);
     main.click();
     await el.updateComplete;
   }
@@ -103,11 +83,8 @@ async function clickThrough(el: MaintenanceTaskDialog, root: ShadowRoot): Promis
     add.click();
     await el.updateComplete;
   }
-  return total;
+  return opened;
 }
-
-const missingIn = (classic: Map<string, number>, beta: Map<string, number>) =>
-  [...classic].filter(([k, n]) => (beta.get(k) ?? 0) < n).map(([k, n]) => `${k}  (classic ${n}, beta ${beta.get(k) ?? 0})`);
 
 const sensor = (tc: Record<string, unknown>, extra: Record<string, unknown> = {}) => ({ schedule_type: "sensor_based", trigger_config: tc, ...extra });
 
@@ -166,23 +143,22 @@ const FIXTURES: Array<{ name: string; task: Record<string, unknown>; opts?: Part
   { name: "a manual meter reading", task: { schedule_type: "manual", type: "reading", reading_unit: "kWh", readings: [{ id: "r1", name: "Meter", unit: "kWh" }] } },
 ];
 
-describe("beta task editor: every setting of the classic dialog", () => {
+describe("task editor: looking through the rows changes nothing", () => {
   for (const fx of FIXTURES) {
-    it(`${fx.name}: the same controls`, async () => {
-      const classic = await open(fx.task, { beta: false, ...fx.opts });
-      const want = inventory(classic.root.querySelector(".content"));
-      expect([...want.values()].reduce((a, b) => a + b, 0), "the classic form rendered").to.be.above(15);
-      const beta = await open(fx.task, { beta: true, ...fx.opts });
-      const got = await clickThrough(beta.el, beta.root);
-      const missing = missingIn(want, got);
-      expect(missing, `missing in the beta:\n${missing.join("\n")}`).to.deep.equal([]);
-    });
-
-    it(`${fx.name}: looking through every row saves what the classic saves`, async () => {
+    it(`${fx.name}: looking through every row saves what the untouched dialog saves`, async () => {
       const runs: Array<Array<Record<string, unknown>>> = [];
-      for (const beta of [false, true]) {
-        const m = await open(fx.task, { beta, ...fx.opts });
-        if (beta) await clickThrough(m.el, m.root);
+      for (const look of [false, true]) {
+        const m = await open(fx.task, fx.opts);
+        if (look) {
+          // Every section of the dialog has its row (the classic form drew
+          // them all at once; the sensor rule's only for a sensor task).
+          const rows = [...m.root.querySelectorAll(".rule-row")].map((r) => r.getAttribute("data-row")!);
+          expect(rows, "a row for every section").to.deep.equal([
+            "task", "schedule", ...(fx.task.schedule_type === "sensor_based" ? ["trigger"] : []),
+            "completion", "people", "notifications", "todo",
+          ]);
+          expect(await clickThrough(m.el, m.root), "every row opened its section").to.deep.equal(rows);
+        }
         const from = m.sent.length;
         await m.save();
         runs.push(m.sent.slice(from));
@@ -192,16 +168,17 @@ describe("beta task editor: every setting of the classic dialog", () => {
     });
   }
 
-  it("a new task: the object, the name and every other field (after the start screen)", async () => {
-    const classic = await open({}, { beta: false, create: true });
-    const want = inventory(classic.root.querySelector(".content"));
-    const beta = await open({}, { beta: true, create: true });
-    expect(beta.root.querySelector(".chooser"), "the start screen first").to.exist;
-    expect(!!beta.root.querySelector(".beta-content select"), "the object picker on the start screen").to.equal(true);
-    beta.root.querySelector<HTMLElement>(".chooser-scratch")!.click();
-    await settle(beta.el);
-    const got = await clickThrough(beta.el, beta.root);
-    const missing = missingIn(want, got);
-    expect(missing, `missing in the beta:\n${missing.join("\n")}`).to.deep.equal([]);
+  it("a new task: the object on the start screen, the rows after it", async () => {
+    const m = await open({}, { create: true });
+    expect(!!m.root.querySelector(".chooser"), "the start screen first").to.equal(true);
+    expect(!!m.root.querySelector(".beta-content select"), "the object picker on the start screen").to.equal(true);
+    expect(m.root.querySelectorAll(".rule-row").length, "no rows yet").to.equal(0);
+    m.root.querySelector<HTMLElement>(".chooser-scratch")!.click();
+    await settle(m.el);
+    expect(!!m.root.querySelector(".chooser"), "the start screen is left").to.equal(false);
+    const rows = [...m.root.querySelectorAll(".rule-row")].map((r) => r.getAttribute("data-row")!);
+    expect(rows, "a row for every section").to.deep.equal(["task", "schedule", "completion", "people", "notifications", "todo"]);
+    expect(m.root.querySelector('.rule-row[data-row="task"] .rule-main')!.getAttribute("aria-expanded"), "and open").to.equal("true");
+    expect(await clickThrough(m.el, m.root), "every row opens its section").to.deep.equal(rows);
   });
 });

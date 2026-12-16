@@ -38,7 +38,7 @@ describe("skip lock + group-by object (#150)", () => {
     const actions = sr.querySelector(".task-row .row-actions")!;
     expect(actions.textContent).to.contain("Complete");
     expect(actions.textContent).to.not.contain("Skip");
-    expect(actions.querySelector(".btn-skip")).to.equal(null);
+    expect(actions.querySelectorAll("ha-button").length).to.equal(1);
   });
 
   it("default (no flag) keeps the Skip action", async () => {

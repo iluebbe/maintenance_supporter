@@ -14,7 +14,7 @@
  *       "when used" sets the part's price and counts nothing.
  */
 import { chromium } from "@playwright/test";
-import { haLogin, watchdog, wsClient } from "./ws-client.mjs";
+import { haLogin, toastInit, watchdog, wsClient } from "./ws-client.mjs";
 
 const REST = process.env.HA_REST || "http://127.0.0.1:8131";
 const HA = process.env.HA_BROWSER || "http://ha-shots:8123";
@@ -75,6 +75,7 @@ try {
         hassUrl: ha, clientId: ha + "/", expires: Date.now() + 9e11, refresh_token: "",
       }));
     }, { t: token, ha: HA });
+    await page.addInitScript(toastInit);
     await page.goto(`${HA}/maintenance-supporter?entry_id=${encodeURIComponent(created.entry_id)}`, { waitUntil: "domcontentloaded", timeout: 30000 });
     const findPanel = `(() => {
       const st = [document.documentElement]; let n = 0;
@@ -111,8 +112,8 @@ try {
       const buttons = d.shadowRoot.querySelectorAll(".dialog-actions ha-button");
       buttons[buttons.length - 1].click();
     })()`);
-    await page.waitForFunction(`(() => { const p = ${findPanel}; return p && p._toastMessage && /moved/.test(p._toastMessage); })()`, null, { timeout: 30000 });
-    const toast = await page.evaluate(`(${findPanel})._toastMessage`);
+    await page.waitForFunction(() => /moved/.test(window.__msToast?.message || ""), null, { timeout: 30000 });
+    const toast = await page.evaluate(() => window.__msToast.message);
     assert(/· 2 sensor links moved/.test(toast), `the toast says what moved ("${toast}")`);
     await ctx.close();
   } finally {

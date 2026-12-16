@@ -44,9 +44,9 @@ from .helpers.entity_rename import migrate_object_unique_ids
 from .helpers.global_options import get_global_entry
 from .helpers.home_profile import async_home_profile
 from .helpers.i18n import normalize_language
+from .helpers.new_object_payload import shaped_object, shaped_tasks_and_parts
 from .helpers.notify_targets import validate_notify_service
 from .helpers.object_names import name_changed_onto_taken, name_taken, object_unique_id
-from .helpers.parts import PartValidationError, normalize_part, portable_order, portable_stock
 from .helpers.sanitize import cap_object_fields, cap_task_fields
 from .helpers.schedule import normalize_task_storage
 from .helpers.task_fields import WARNING_DAYS_RANGE
@@ -490,8 +490,9 @@ class MaintenanceSupporterConfigFlow(ScheduleStepsMixin, TriggerConfigMixin, Con
         if user_input is None:
             return self.async_abort(reason="missing_data")
 
-        obj_data = dict(user_input.get(CONF_OBJECT, {}))
-        cap_object_fields(obj_data)
+        # The shaping is helpers/new_object_payload, which an import's dry
+        # run goes through too: what it reports is what this step does.
+        obj_data = shaped_object(user_input)
         object_name = obj_data.get(CONF_OBJECT_NAME, "Unknown")
 
         # A replacement may reuse the name of the object it retires.
@@ -503,44 +504,7 @@ class MaintenanceSupporterConfigFlow(ScheduleStepsMixin, TriggerConfigMixin, Con
 
         obj_data.setdefault("task_ids", [])
 
-        # Stamp `created_at` on imported tasks that lack it so next_due has a
-        # stable anchor (issue #30). Imports from CSV/JSON go through this
-        # chokepoint regardless of format. Cap every task's strings so
-        # imports can't bypass the WS-schema length limits.
-        today_iso = dt_util.now().date().isoformat()
-        tasks = dict(user_input.get(CONF_TASKS, {}))
-        for task_id, td in list(tasks.items()):
-            if not isinstance(td, dict):
-                continue
-            new_td = dict(td)
-            if "created_at" not in new_td:
-                new_td["created_at"] = today_iso
-            # The completion action's owner survives: this step only receives
-            # server-built task dicts — object duplicate / replace copy stored
-            # tasks, and the JSON import stamps the importing admin itself
-            # (a file-supplied owner is never kept). Stripping it here made a
-            # copied operator action run with system rights (bug audit
-            # 2026-09-27).
-            cap_task_fields(new_td, keep_action_owner=True)
-            # Store recurrence in the canonical nested `schedule` shape — this is
-            # the CSV/JSON import chokepoint (schedule-model v2).
-            tasks[task_id] = normalize_task_storage(new_td)
-
-        # Spare parts: re-validate each imported definition through the same
-        # normalizer the WS CRUD uses (bad entries are dropped, not fatal).
-        parts_in = user_input.get("parts")
-        parts: dict[str, dict[str, Any]] = {}
-        if isinstance(parts_in, dict):
-            for pid, praw in parts_in.items():
-                try:
-                    part = normalize_part({**praw, "id": pid})
-                except (PartValidationError, TypeError):
-                    continue
-                # A backup's stock rides along; the entry's first setup moves
-                # it into the Store.
-                part.update(portable_stock(part, praw))
-                part.update(portable_order(praw))
-                parts[part["id"]] = part
+        tasks, parts = shaped_tasks_and_parts(user_input, dt_util.now().date().isoformat())
 
         data: dict[str, Any] = {
             CONF_OBJECT: obj_data,
@@ -712,6 +676,7 @@ class MaintenanceSupporterConfigFlow(ScheduleStepsMixin, TriggerConfigMixin, Con
             due_date_step=self.async_step_trigger_due_date,
             compound_step=self.async_step_compound_logic,
             idle_step=self.async_step_trigger_idle,
+            template_step=self.async_step_trigger_template,
         )
 
     async def async_step_trigger_threshold(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -765,6 +730,15 @@ class MaintenanceSupporterConfigFlow(ScheduleStepsMixin, TriggerConfigMixin, Con
         return await self._trigger_idle_config(
             user_input,
             step_id="trigger_idle",
+            on_complete=self._save_task_and_return,
+        )
+
+    async def async_step_trigger_template(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Configure a template rule."""
+        self._on_cancel = lambda: self.async_step_trigger_type()
+        return await self._trigger_template_config(
+            user_input,
+            step_id="trigger_template",
             on_complete=self._save_task_and_return,
         )
 

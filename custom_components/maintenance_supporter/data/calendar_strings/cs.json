@@ -1,0 +1,19 @@
+{
+  "type": "Typ",
+  "interval": "Interval",
+  "interval_days": "{days} dní",
+  "cal_last": "Poslední",
+  "cal_day": "Den",
+  "last_performed": "Naposledy provedeno",
+  "due": "Termín",
+  "never": "Nikdy",
+  "manually_triggered": "Ručně spuštěná úloha údržby",
+  "sensor_triggered": "Spuštěno senzorem pro {name}",
+  "cleaning": "Čištění",
+  "inspection": "Kontrola",
+  "replacement": "Výměna",
+  "calibration": "Kalibrace",
+  "service": "Servis",
+  "reading": "Odečet",
+  "custom": "Vlastní"
+}

@@ -26,6 +26,7 @@ from ..helpers.completion_photos import (
 )
 from ..helpers.completion_requirements import own_photo_doc_ids
 from ..helpers.dates import stamp_instant
+from ..helpers.numbers import not_bool_float, not_bool_int
 from ..helpers.parts_cost import mark_link_bases
 from ..helpers.permissions import require_write
 from ..helpers.phases import clamp_phase_cursor
@@ -69,14 +70,14 @@ from . import (
         # Patch fields — all optional; absent fields stay unchanged.
         vol.Optional("timestamp"): vol.All(str, vol.Length(max=MAX_TIMESTAMP_LENGTH)),
         vol.Optional("notes"): vol.Any(vol.All(str, vol.Length(max=MAX_TEXT_LENGTH)), None),
-        vol.Optional("cost"): vol.Any(vol.All(vol.Coerce(float), vol.Range(min=MIN_COST, max=MAX_COST)), None),
-        vol.Optional("duration"): vol.Any(vol.All(vol.Coerce(int), vol.Range(min=0, max=MAX_DURATION_MINUTES)), None),
+        vol.Optional("cost"): vol.Any(vol.All(not_bool_float, vol.Range(min=MIN_COST, max=MAX_COST)), None),
+        vol.Optional("duration"): vol.Any(vol.All(not_bool_int, vol.Range(min=0, max=MAX_DURATION_MINUTES)), None),
         vol.Optional("completed_by"): vol.Any(vol.All(str, vol.Length(max=MAX_META_LENGTH)), None),
         # Recorded readings (#161 phase 2): a typo among nine meter values is
         # likely, and nothing downstream depends on the entry being frozen.
         # The scalar patches like the other fields; the slot map REPLACES the
         # snapshot (None value = that meter unread), ids validated in the handler.
-        vol.Optional("reading_value"): vol.Any(vol.All(vol.Coerce(float), vol.Range(min=-1e12, max=1e12)), None),
+        vol.Optional("reading_value"): vol.Any(vol.All(not_bool_float, vol.Range(min=-1e12, max=1e12)), None),
         vol.Optional("reading_values"): READING_VALUES_FIELD,
         # #130: edit the entry's part consumption. The stock is reconciled by
         # the per-part DELTA against the entry's previous used_parts; None (or

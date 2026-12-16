@@ -6,7 +6,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountDialog(): Promise<{ el: MaintenanceTaskDialog; sent: SentMessage[] }> {
   const { hass, sent } = createMockHass({
@@ -31,7 +31,7 @@ describe("task dialog: no notifications for this task (#173)", () => {
   it("hydrates unticked for a task without the flag and sends notify_enabled=true", async () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e1", baseTask as never);
-    await el.updateComplete;
+    await openTaskSection(el, "notifications");
     expect(muteBox(el).checked).to.equal(false);
     await (el as unknown as { _save: () => Promise<void> })._save();
     const update = sent.find((m) => m.type === "maintenance_supporter/task/update") as unknown as Record<string, unknown>;
@@ -41,7 +41,7 @@ describe("task dialog: no notifications for this task (#173)", () => {
   it("ticking the box sends notify_enabled=false and shows the help text", async () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e1", baseTask as never);
-    await el.updateComplete;
+    await openTaskSection(el, "notifications");
     muteBox(el).click();
     await el.updateComplete;
     expect(el.shadowRoot!.textContent).to.contain("No reminders for this task");
@@ -53,7 +53,7 @@ describe("task dialog: no notifications for this task (#173)", () => {
   it("hydrates ticked for a muted task", async () => {
     const { el } = await mountDialog();
     await el.openEdit("e1", { ...baseTask, notify_enabled: false } as never);
-    await el.updateComplete;
+    await openTaskSection(el, "notifications");
     expect(muteBox(el).checked).to.equal(true);
   });
 });

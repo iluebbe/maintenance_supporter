@@ -14,6 +14,7 @@
 import { expect } from "@open-wc/testing";
 import type { MaintenanceCompleteDialog } from "../components/complete-dialog";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
+import { captureToasts } from "./_test-utils.js";
 
 function setDeepLink(query: string) {
   history.replaceState(null, "", `${window.location.pathname}?${query}`);
@@ -161,6 +162,9 @@ describe("panel deep links (QR scan routing)", () => {
 
   it("any other quick_complete refusal relays the server's message", async () => {
     setDeepLink("entry_id=e1&task_id=t1&action=quick_complete");
+    // The link is routed while the panel mounts: listen where Home Assistant
+    // does, above the panel, before it is there.
+    const toasts = captureToasts(window);
     const { el } = await mountPanel(
       [obj("e1", [task({ name: "Early" })])],
       {
@@ -173,7 +177,9 @@ describe("panel deep links (QR scan routing)", () => {
     await settleRaf(el);
     // The known code gives the localized headline; the server's detail
     // (which says more than the code) follows in parentheses.
-    const toast = (el as unknown as { _toastMessage: string })._toastMessage;
+    expect(toasts.length, "one toast, handed to Home Assistant").to.equal(1);
+    const toast = toasts[0].message;
+    expect(toasts[0].action, "nothing to undo").to.equal(undefined);
     expect(toast).to.match(/^Too early — /);
     expect(toast).to.include("(Earliest completion is 2026-09-01)");
     const dlg = completeDialog(el);

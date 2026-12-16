@@ -605,7 +605,7 @@ export class MsCameraCapture extends LitElement {
     .details textarea {
       display: block; box-sizing: border-box; width: 100%; margin: 6px 0;
       font: 11px/1.35 monospace; color: #fff; background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--ms-radius-6, 6px); padding: 6px; resize: vertical;
+      border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--ha-border-radius-md, 8px); padding: 6px; resize: vertical;
     }
     .copy { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); padding: 6px 14px; font-size: 13px; }
     .shoot { background: var(--primary-color, #03a9f4); color: #fff; border: none; font-weight: 600; }

@@ -15,7 +15,7 @@ import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import { formatRecurrence } from "../styles";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountDialog(): Promise<{ el: MaintenanceTaskDialog; sent: SentMessage[] }> {
   const { hass, sent } = createMockHass({
@@ -38,8 +38,8 @@ describe("task-dialog calendar entity kind (#187)", () => {
   it("offers the kind in the schedule-type select", async () => {
     const { el } = await mountDialog();
     await el.openCreate("e");
-    await el.updateComplete;
-    const options = [...el.shadowRoot!.querySelectorAll<HTMLOptionElement>("option")].map((o) => o.value);
+    await openTaskSection(el, "schedule");
+    const options = [...el.shadowRoot!.querySelectorAll<HTMLOptionElement>(".schedule-section option")].map((o) => o.value);
     expect(options).to.include("calendar");
   });
 
@@ -60,18 +60,18 @@ describe("task-dialog calendar entity kind (#187)", () => {
     const { el } = await mountDialog();
     await el.openCreate("e");
     (el as any)._scheduleType = "calendar";
-    await el.updateComplete;
+    await openTaskSection(el, "schedule");
     const form = el.shadowRoot!.querySelector<HTMLElement & { schema: any[] }>("ha-form.calendar-entity-form");
     expect(form, "calendar entity ha-form").to.exist;
     expect(form!.schema[0].selector).to.deep.equal({ entity: { domain: "calendar" } });
-    expect(el.shadowRoot!.querySelector("ha-entity-picker")).to.equal(null);
+    expect(!!el.shadowRoot!.querySelector("ha-entity-picker"), "no bare ha-entity-picker").to.equal(false);
   });
 
   it("picking a calendar in the form updates the state", async () => {
     const { el } = await mountDialog();
     await el.openCreate("e");
     (el as any)._scheduleType = "calendar";
-    await el.updateComplete;
+    await openTaskSection(el, "schedule");
     const form = el.shadowRoot!.querySelector("ha-form.calendar-entity-form")!;
     form.dispatchEvent(new CustomEvent("value-changed", { detail: { value: { calendar_entity: " calendar.paper " } } }));
     expect((el as any)._calendarEntity).to.equal("calendar.paper");

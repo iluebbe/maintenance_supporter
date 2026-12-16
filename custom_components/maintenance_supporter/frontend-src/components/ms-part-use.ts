@@ -18,7 +18,7 @@
 
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import { t, langOf } from "../styles";
+import { t, langOf, unitLabel } from "../styles";
 import { runWs } from "../helpers/ws-run";
 import type { HomeAssistant, MaintenancePart } from "../types";
 import { notice } from "../helpers/notice";
@@ -146,7 +146,7 @@ export class MsPartUse extends LitElement {
                 @input=${(e: Event) => (this._qty = (e.target as HTMLInputElement).value)}
                 @keydown=${commitOnEnter(() => void this._use(), () => this._close())}
               />
-              ${this.sparePart.unit ? html`<span class="unit">${this.sparePart.unit}</span>` : nothing}
+              ${this.sparePart.unit ? html`<span class="unit">${unitLabel(this.sparePart.unit, L)}</span>` : nothing}
             </span>
           </label>
           <span class="actions">

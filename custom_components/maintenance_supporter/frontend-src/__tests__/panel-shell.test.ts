@@ -2,6 +2,10 @@ import { expect } from "@open-wc/testing";
 import { setViewport } from "@web/test-runner-commands";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 import { addDaysIso, haToday } from "../helpers/ha-time";
+
+/** The toolbar's selection chip (the tick-boxes icon beside Filters). */
+const selectionChip = (el: HTMLElement) => sr(el).querySelector<HTMLElement>(".ms-toolbar .ms-chip.icon-only")!;
+
 describe("panel shell", () => {
   beforeEach(() => {
     resetTaskSeq();
@@ -21,9 +25,11 @@ describe("panel shell", () => {
     ]);
 
     // Enter bulk mode.
-    sr(el).querySelector<HTMLElement>(".bulk-toggle")!.click();
+    expect(selectionChip(el).getAttribute("aria-pressed")).to.equal("false");
+    selectionChip(el).click();
     await el.updateComplete;
     expect(sr(el).querySelector(".bulk-bar"), "bulk bar visible").to.exist;
+    expect(selectionChip(el).getAttribute("aria-pressed")).to.equal("true");
 
     // Select all → exactly the 3 visible (non-archived) rows get checkboxes.
     sr(el).querySelector<HTMLInputElement>(".bulk-selectall input")!.click();
@@ -52,7 +58,7 @@ describe("panel shell", () => {
       obj("e1", [task({ name: "One" }), task({ name: "Two" }), task({ name: "Three" })]),
     ]);
 
-    sr(el).querySelector<HTMLElement>(".bulk-toggle")!.click();
+    selectionChip(el).click();
     await el.updateComplete;
 
     // Tick rows 1 and 3 via their row checkboxes.
@@ -221,26 +227,71 @@ describe("panel shell", () => {
     );
     await new Promise((r) => setTimeout(r, 30));
     await el.updateComplete;
-    const userSelect = () =>
-      [...sr(el).querySelectorAll<HTMLSelectElement>("select")].find((s) => s.querySelector('option[value="current_user"]'))!;
+    // The filters live in the pane behind the Filters chip.
+    sr(el).querySelector<HTMLElement>(".ms-toolbar .ms-chip")!.click();
+    await el.updateComplete;
+    // The pane's person section: the one that offers "My Tasks".
+    const label = (o: Element) => o.querySelector(".ms-pane-option-label")!.textContent!.trim();
+    const userOptions = () => {
+      const section = [...sr(el).querySelectorAll(".ms-filter-pane .ms-pane-section")]
+        .find((s) => [...s.querySelectorAll(".ms-pane-option")].some((o) => label(o) === "My Tasks"))!;
+      return [...section.querySelectorAll<HTMLButtonElement>(".ms-pane-option")];
+    };
+    const ticked = () => userOptions().filter((o) => o.getAttribute("aria-checked") === "true").map(label);
     // Everyone responsible for a task, by name — not people without tasks.
-    expect([...userSelect().options].map((o) => o.textContent!.trim()).slice(2)).to.deep.equal(["Anna", "Ben"]);
+    expect(userOptions().map(label)).to.deep.equal(["My Tasks", "Anna", "Ben"]);
+    expect(ticked()).to.deep.equal([]);
 
-    // A saved view that narrows to one person shows that person — the select
+    // A saved view that narrows to one person shows that person — the filter
     // used to stay blank because only "All" and "My tasks" existed.
     (el as unknown as { _applyView(id: string): void })._applyView("v-anna");
     await el.updateComplete;
-    expect(userSelect().selectedOptions[0].textContent!.trim()).to.equal("Anna");
+    expect(ticked()).to.deep.equal(["Anna"]);
     const rows = [...sr(el).querySelectorAll(".task-name")].map((n) => n.textContent!.trim());
     expect(rows.some((r) => r.includes("Hers"))).to.equal(true);
     expect(rows.some((r) => r.includes("His") || r.includes("Nobody"))).to.equal(false);
 
     // Picking a person by hand filters the same way.
-    const sel = userSelect();
-    sel.value = "u-ben";
-    sel.dispatchEvent(new Event("change"));
+    userOptions().find((o) => label(o) === "Ben")!.click();
     await el.updateComplete;
     expect((el as unknown as { _filterUser: string | null })._filterUser).to.equal("u-ben");
+    expect(ticked()).to.deep.equal(["Ben"]);
+  });
+
+  it("without Home Assistant's dropdown, Group by and Sort by are plain dropdowns in the toolbar", async () => {
+    // This file registers none of Home Assistant's elements: the toolbar's
+    // two menus fall back to the browser's select, so a core that lacks
+    // ha-dropdown can still group and sort (overview-beta-toolbar.test.ts
+    // has the chips).
+    expect(!!customElements.get("ha-dropdown"), "no ha-dropdown here").to.equal(false);
+    const { el } = await mountPanel([
+      obj("e1", [task({ name: "Zeta", days_until_due: 1 })], "Boiler"),
+      obj("e2", [task({ name: "Alpha", days_until_due: 5 })], "Car"),
+    ]);
+    const p = el as unknown as { _sortMode: string; _groupByMode: string; updateComplete: Promise<unknown> };
+    const bar = sr(el).querySelector(".ms-toolbar")!;
+    expect(bar.querySelectorAll("ha-dropdown").length, "no menu that would not open").to.equal(0);
+    const group = bar.querySelector<HTMLSelectElement>(".filter-field.ms-toolbar-group select")!;
+    const sort = bar.querySelector<HTMLSelectElement>(".filter-field.ms-toolbar-sort select")!;
+    expect(group.value).to.equal("none");
+    expect(sort.value).to.equal("due_date");
+    expect([...sort.options].map((o) => o.value)).to.include.members(["due_date", "object", "task_name"]);
+    const names = () => [...sr(el).querySelectorAll(".task-table .task-row:not(.virt-sizer) .cell.task-name")].map((n) => n.textContent!.trim());
+    expect(names()).to.deep.equal(["Zeta", "Alpha"]);
+
+    sort.value = "task_name";
+    sort.dispatchEvent(new Event("change"));
+    await p.updateComplete;
+    expect(p._sortMode).to.equal("task_name");
+    expect(localStorage.getItem("maintenance_supporter_sort")).to.equal("task_name");
+    expect(names()).to.deep.equal(["Alpha", "Zeta"]);
+
+    group.value = "object";
+    group.dispatchEvent(new Event("change"));
+    await p.updateComplete;
+    expect(p._groupByMode).to.equal("object");
+    expect(localStorage.getItem("maintenance_supporter_groupby")).to.equal("object");
+    expect(!!sr(el).querySelector(".task-table.grouped"), "the list is grouped").to.equal(true);
   });
 
   it("Today person chip stays readable on a phone next to a long object name (#169)", async () => {

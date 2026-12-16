@@ -130,16 +130,16 @@ await shoot("bulk-edit.png", async ({ d }) => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const panel = window.__panel;
   const root = panel.shadowRoot;
-  // The panel's own toggle: the classic button and the new look's toolbar chip call it.
-  panel._toggleBulkMode();
+  // The panel's own toggle: the toolbar's selection chip calls it.
+  panel._bulk.toggleMode();
   await panel.updateComplete;
   await sleep(300);
   for (const box of [...root.querySelectorAll("label.cell.bulk-check input")].slice(0, 3)) {
     box.click();
     await panel.updateComplete;
   }
-  // Select mode's ⋮ › Edit… (a popup menu, or HA's dropdown in the new look).
-  void panel._bulkEdit("edit", panel._rowsFiltered(true));
+  // Select mode's ⋮ › Edit… (an item of HA's dropdown).
+  void panel._bulk.edit("edit", panel._rowsFiltered(true));
   let dlg = null;
   for (let i = 0; i < 20 && !dlg?.shadowRoot?.querySelector("input.set-priority"); i++) {
     await sleep(250);
@@ -161,7 +161,7 @@ await shoot("bulk-edit.png", async ({ d }) => {
   eval(d);
   const root = window.__panel.shadowRoot;
   const dlg = root.querySelector("maintenance-bulk-edit-dialog");
-  return window.__panel._bulkSelected.size === 3 && dlg?.shadowRoot?.querySelector("select.priority")?.value === "high";
+  return window.__panel._bulk.selected.size === 3 && dlg?.shadowRoot?.querySelector("select.priority")?.value === "high";
 } });
 
 await ctx.close();

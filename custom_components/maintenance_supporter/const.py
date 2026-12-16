@@ -136,15 +136,14 @@ CONF_PANEL_ENABLED: Final = "panel_enabled"
 DEFAULT_PANEL_ENABLED: Final = True
 CONF_PANEL_TITLE: Final = "panel_title"
 # #145: how task rows show Complete / Skip — HA buttons that collapse to
-# icon-only on phones (default), labelled buttons everywhere, or the classic
-# icon pair. The notice flag is set ONCE by the 5→6 migration for existing
-# installs so the panel can announce the new look with a "back to icons" button.
+# round ones without text on phones (default), or labelled buttons everywhere.
+# "icons", a third style until 2.127.0, may still be stored or arrive with a
+# backup; it reads as the default (helpers/settings_registry).
 CONF_ROW_ACTION_STYLE: Final = "row_action_style"
-CONF_ROW_ACTION_NOTICE: Final = "row_action_notice_pending"
 # #170 round 2: show the reference numbers (#8, #8.3) in front of object and
 # task names in every list, not only on the detail pages.
 CONF_REF_NUMBERS_IN_LISTS: Final = "ref_numbers_in_lists"
-ROW_ACTION_STYLES: tuple[str, ...] = ("buttons_compact", "buttons", "icons")
+ROW_ACTION_STYLES: tuple[str, ...] = ("buttons_compact", "buttons")
 DEFAULT_ROW_ACTION_STYLE: Final = "buttons_compact"
 # #146: household defaults for the "low" thresholds that discovery and the
 # battery fleet used to hard-code. Consumables: the catalog floor for
@@ -177,10 +176,11 @@ CONF_ADVANCED_COMPLETION_ACTIONS: Final = "advanced_completion_actions_visible"
 # 2026-10: shows the object's place (an HA zone) and "remind only on site" in
 # the panel. Visibility only, like the others: a place set before keeps working.
 CONF_ADVANCED_PLACES: Final = "advanced_places_visible"
-# 2026-10 beta: the task dialog as rule rows with a sidebar (the HA 2026.11
-# automation editor's way), a start screen for new tasks, a template preview
-# and the task trace. Off: everything as before; traces are recorded only
-# while it is on.
+# Retired with 2.127.0: the switch between the new look and the classic one.
+# The classic look is gone, so the key is no setting any more. An entry's
+# options, a backup and a browser tab of an older version may still carry
+# it: each of them is read past it (helpers/settings_registry
+# RETIRED_SETTING_KEYS).
 CONF_ADVANCED_BETA_EDITOR: Final = "advanced_beta_editor_visible"
 
 # Panel-access overrides: HA user IDs who get the full admin panel despite
@@ -318,6 +318,9 @@ CONF_MAX_NOTIFICATIONS_PER_DAY: Final = "max_notifications_per_day"
 # --- Config Keys: Notification Bundling ---
 CONF_NOTIFICATION_BUNDLING_ENABLED: Final = "notification_bundling_enabled"
 CONF_NOTIFICATION_BUNDLE_THRESHOLD: Final = "notification_bundle_threshold"
+# A tap on a reminder's button sends the next most urgent task's reminder
+# at once (helpers/notification_walk).
+CONF_NOTIFICATION_WALK_ENABLED: Final = "notification_walk_enabled"
 
 # --- Config Keys: Notification Title (v1.4.0 #44) ---
 # How to format the notification title.
@@ -381,6 +384,14 @@ NOTIFICATION_TITLE_STYLES = ("default", "object_name", "task_name")
 # service call), or every completion.
 CONF_NOTIFY_COMPLETED: Final = "notify_completed"
 NOTIFY_COMPLETED_MODES = ("off", "automatic", "all")
+# D#298: who else hears of a completion besides the household service: nobody,
+# the other people of the task (its rotation or *Shared with* and its
+# responsible person) on their own phones, or the person who completed it too.
+CONF_NOTIFY_COMPLETED_PEOPLE: Final = "notify_completed_people"
+NOTIFY_COMPLETED_PEOPLE_HOUSEHOLD: Final = "household"
+NOTIFY_COMPLETED_PEOPLE_OTHERS: Final = "others"
+NOTIFY_COMPLETED_PEOPLE_EVERYONE: Final = "everyone"
+NOTIFY_COMPLETED_PEOPLE_MODES = (NOTIFY_COMPLETED_PEOPLE_HOUSEHOLD, NOTIFY_COMPLETED_PEOPLE_OTHERS, NOTIFY_COMPLETED_PEOPLE_EVERYONE)
 # Completion sources (``complete_maintenance(source=…)``): where a completion
 # came from. The "automatic" ones had no person acting on the spot.
 COMPLETION_SOURCES = (
@@ -432,6 +443,10 @@ MIRROR_TODO_ENTITY_PATTERN: Final = r"^todo\.[a-z0-9_]+$"
 # as {"entity_id", "to_state"}; the state is capped like an attribute name.
 CONF_TASK_COMPLETE_WHEN: Final = "complete_when"
 MAX_COMPLETE_WHEN_STATE_LENGTH: Final = 255
+# #167 follow-up: a state rule's From and To side each name one state or
+# several (helpers/state_match.py): this many at most, each capped like the
+# state above.
+MAX_TRIGGER_STATES: Final = 8
 # How much of a state or a version a trigger firing's history entry and the
 # trace keep (an update entity's versions, a state rule's transition).
 HISTORY_DETAIL_CHARS: Final = 100
@@ -692,6 +707,10 @@ CONF_TRIGGER_IDLE_MODE: Final = "trigger_idle_mode"
 IDLE_NO_CHANGE: Final = "no_change"
 IDLE_UNAVAILABLE: Final = "unavailable"
 IDLE_MODES: Final = (IDLE_NO_CHANGE, IDLE_UNAVAILABLE)
+# The template rule: a Jinja template that gives true or false. It watches
+# no entity of its own; the cap is the one of the other template the user
+# writes (MAX_NOTIFY_EXTRA_DATA_LENGTH).
+CONF_TRIGGER_VALUE_TEMPLATE: Final = "value_template"
 
 # --- Config Keys: Adaptive Scheduling ---
 CONF_ADAPTIVE_CONFIG: Final = "adaptive_config"
@@ -856,6 +875,21 @@ SERVICE_PART_DISPOSE: Final = "part_dispose"
 SERVICE_PART_USE: Final = "part_use"
 # #238: spare parts bought, with what was paid and when.
 SERVICE_PART_PURCHASE: Final = "part_purchase"
+# The changes an automation could not make before: each is the panel's
+# action, through the same function (domain/, parts_runtime, coordinator).
+SERVICE_SNOOZE_TASK: Final = "snooze_task"
+SERVICE_POSTPONE_TASK: Final = "postpone_task"
+SERVICE_PAUSE_TASK: Final = "pause_task"
+SERVICE_RESUME_TASK: Final = "resume_task"
+SERVICE_PAUSE_OBJECT: Final = "pause_object"
+SERVICE_RESUME_OBJECT: Final = "resume_object"
+SERVICE_SET_VACATION: Final = "set_vacation"
+SERVICE_UPDATE_OBJECT: Final = "update_object"
+SERVICE_DELETE_OBJECT: Final = "delete_object"
+SERVICE_PART_ORDER: Final = "part_order"
+SERVICE_PART_ORDER_CANCEL: Final = "part_order_cancel"
+SERVICE_LIST_OBJECTS: Final = "list_objects"
+SERVICE_LIST_PARTS: Final = "list_parts"
 
 
 class MaintenanceStatus(StrEnum):
@@ -932,6 +966,8 @@ class TriggerType(StrEnum):
     DUE_DATE = "due_date"
     # D#275: nothing happened for N days (no change, or unavailable).
     IDLE = "idle"
+    # A template that gives true or false: active while it is true.
+    TEMPLATE = "template"
     COMPOUND = "compound"
 
 

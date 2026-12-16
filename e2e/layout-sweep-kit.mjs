@@ -1,5 +1,5 @@
 /** Shared parts of the screen-size sweeps (live-screen-sizes-sweep.mjs for
- * every panel surface, live-beta-editor-viewports.mjs for the beta editor):
+ * every panel surface, live-beta-editor-viewports.mjs for the task editor):
  * ONE device list, the in-page layout measurement, the tap check and the
  * result log. */
 
@@ -70,10 +70,14 @@ export function contextOptions(browserName, device, lang) {
 export function inspect(root, opts) {
   const out = { past: [], spilled: [], hidden: [] };
   const name = (el) => `${el.tagName.toLowerCase()}${[...(el.classList || [])].slice(0, 2).map((c) => "." + c).join("")}`;
-  const visit = (node, clipped) => {
-    for (const el of node.children) check(el, clipped);
+  // Inside the shadow root of one of Home Assistant's own components
+  // nothing is ours: its checkbox draws a 28 px control in a 16 px span
+  // without a class, which read as one of our spans.
+  const foreignHost = (el) => /^(HA|WA|MD|MWC)-/.test(el.tagName);
+  const visit = (node, clipped, foreign = false) => {
+    for (const el of node.children) check(el, clipped, foreign);
   };
-  const check = (el, clippedAbove) => {
+  const check = (el, clippedAbove, foreign) => {
     const cs = getComputedStyle(el);
     if (cs.display === "none") return;
     const clipped = clippedAbove && cs.position !== "fixed";
@@ -81,13 +85,13 @@ export function inspect(root, opts) {
       const r = el.getBoundingClientRect();
       if (!clipped && r.width > 0 && (r.right > opts.width + 1 || r.left < -1)) out.past.push(`${name(el)} ${Math.round(r.left)}..${Math.round(r.right)}`);
       if (el.clientWidth) {
-        if (cs.overflowX === "visible" && cs.display !== "contents" && el.scrollWidth > el.clientWidth + 1) out.spilled.push(`${name(el)} ${el.scrollWidth}>${el.clientWidth}`);
+        if (!foreign && cs.overflowX === "visible" && cs.display !== "contents" && el.scrollWidth > el.clientWidth + 1) out.spilled.push(`${name(el)} ${el.scrollWidth}>${el.clientWidth}`);
         if (opts.boxes.some((sel) => el.matches?.(sel)) && el.scrollWidth > el.clientWidth + 1) out.hidden.push(`${name(el)} ${el.scrollWidth}>${el.clientWidth}`);
       }
     }
     const below = clipped || cs.overflowX !== "visible";
-    if (el.shadowRoot) visit(el.shadowRoot, below);
-    visit(el, below);
+    if (el.shadowRoot) visit(el.shadowRoot, below, foreign || foreignHost(el));
+    visit(el, below, foreign);
   };
   visit(root.shadowRoot || root, false);
   return out;

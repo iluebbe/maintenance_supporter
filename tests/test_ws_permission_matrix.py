@@ -154,6 +154,9 @@ _EXPECTED_TIERS: dict[str, str] = {
     "maintenance_supporter/version": "read",
     "maintenance_supporter/views/list": "read",
     "maintenance_supporter/tags/list": "read",
+    # Phase 3: a page to print for whoever cannot open a tab; it comes back
+    # to its sender only.
+    "maintenance_supporter/print/stash": "read",
     "maintenance_supporter/task/analyze_interval": "read",
     "maintenance_supporter/task/checklist_progress": "read",
     "maintenance_supporter/task/complete": "read",

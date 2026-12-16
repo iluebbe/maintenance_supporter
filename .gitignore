@@ -96,3 +96,9 @@ custom_components/maintenance_supporter/frontend-src/dist-ds/
 # two-instance migration round trip (e2e/migration/run.mjs): containers config + snapshots
 e2e/migration/.run/
 e2e/timelapse/.run/
+
+# One-off scripts of live checks and their screenshots (kept locally)
+e2e/.probe-*
+e2e/.shot-*
+e2e/.shots-*
+.coverage

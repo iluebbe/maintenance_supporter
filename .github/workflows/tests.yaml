@@ -183,6 +183,33 @@ jobs:
       - name: Run tests
         run: pytest tests/ -n auto --dist loadfile --cov=custom_components/maintenance_supporter --cov-report=term-missing --cov-fail-under=98
 
+  # Line coverage says a test ran a line; a mutation run asks whether a test
+  # would notice the line being wrong (docs/design/mutation-testing.md). Over
+  # the pure-logic modules a pull request changed (scripts/mutation_targets.json
+  # maps each to its tests), with a score to hold. It reports and does not
+  # block, on purpose; mutation.yaml runs all modules once a week.
+  mutation:
+    name: Mutation score of changed pure-logic modules (reports only)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The base branch too: the run compares against it.
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: bash .github/scripts/install-ha-test-deps.sh stable
+      # Four mutants side by side (the runner's four cores), each in a copy.
+      - name: Mutate what the pull request changed
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python scripts/mutation_check.py --targets scripts/mutation_targets.json --changed-against "origin/$BASE_REF" --min-score 80 --jobs 4
+
   # The container jobs below run beside pytest, not after it: none of them
   # needs its result, and waiting added ~2.5 minutes to every run.
   docker-smoke:
@@ -364,7 +391,7 @@ jobs:
     name: E2E lifecycle (real HA panel + browser)
     runs-on: ubuntu-latest
     needs: [frontend-build]
-    timeout-minutes: 14
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -429,7 +456,19 @@ jobs:
         working-directory: e2e
         env:
           E2E_HA_URL: http://localhost:8123
-        run: xvfb-run --auto-servernum npm test -- specs/lifecycle.spec.ts --headed
+        run: xvfb-run --auto-servernum npm test -- specs/lifecycle.spec.ts --headed --project=chromium
+
+      # The lifecycle again and the central dialogs (create menu, object,
+      # task and complete dialog, by real clicks) at 1400 px and at 390 px.
+      - name: Run E2E dialogs + lifecycle at 1400 px and 390 px
+        # Its own limit, inside the job's: a hanging run ends here, and the
+        # report below is still uploaded. A clean run takes about four minutes;
+        # the rest is for a slow runner and a retry.
+        timeout-minutes: 10
+        working-directory: e2e
+        env:
+          E2E_HA_URL: http://localhost:8123
+        run: xvfb-run --auto-servernum npm test -- --headed --project=desktop-1400 --project=phone-390
 
       - name: Upload Playwright report + traces on failure
         if: failure()

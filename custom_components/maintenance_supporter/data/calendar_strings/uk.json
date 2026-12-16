@@ -1,0 +1,19 @@
+{
+  "type": "Тип",
+  "interval": "Інтервал",
+  "interval_days": "{days} днів",
+  "cal_last": "Останній",
+  "cal_day": "День",
+  "last_performed": "Останнє виконання",
+  "due": "Термін",
+  "never": "Ніколи",
+  "manually_triggered": "Завдання обслуговування запущено вручну",
+  "sensor_triggered": "Спрацював сенсорний тригер для {name}",
+  "cleaning": "Очищення",
+  "inspection": "Огляд",
+  "replacement": "Заміна",
+  "calibration": "Калібрування",
+  "service": "Сервіс",
+  "reading": "Показання",
+  "custom": "Власний"
+}

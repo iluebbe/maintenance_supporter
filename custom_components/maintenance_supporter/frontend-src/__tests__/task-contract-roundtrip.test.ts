@@ -129,6 +129,8 @@ const READONLY = new Set([
   "trigger_detail_numbers",
   "trigger_current_value",
   "trigger_entity_state",
+  // A template rule without an answer: why — computed.
+  "trigger_problem",
   "trigger_current_delta",
   "trigger_baseline_value",
   "times_performed",

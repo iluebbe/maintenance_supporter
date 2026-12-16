@@ -103,6 +103,8 @@ NOTIFICATION_KINDS: dict[str, KindSpec] = {
     # reminder it has no retry, so quiet hours and the cap do not hold it.
     KIND_PART_EXPIRY: KindSpec(KIND_PART_EXPIRY, "alert", "a part's expiry date", frozenset({"enabled", "target"}), "household"),
     KIND_BUDGET: KindSpec(KIND_BUDGET, "alert", "budget_alerts_enabled + threshold", frozenset({"enabled", "target", "quiet_hours", "daily_cap"}), "household"),
+    # D#298: household news first. ``notify_completed_people`` adds the task's
+    # people on their own phones: the same gates, and one event per completion.
     KIND_COMPLETED: KindSpec(KIND_COMPLETED, "activity", "notify_completed (off | automatic | all)", frozenset({"enabled", "target", "kind_enabled", "task_mute", "scope", "quiet_hours", "daily_cap"}), "household"),
     # One message per recipient for what the quiet hours held back — sent at
     # the first send attempt after they end (instead of a burst of single
@@ -384,9 +386,17 @@ async def async_emit_and_dispatch(
     context: Mapping[str, Any],
     *,
     blocking: bool = False,
+    emit: bool = True,
 ) -> bool:
     """Fire the notification event, merge the extra data, then send — unless
-    the user routes everything themselves (``notify_event_only``)."""
+    the user routes everything themselves (``notify_event_only``).
+
+    ``emit=False`` sends a further copy of news whose event was fired
+    already (D#298: a completion goes to the household service and to the
+    task's people, and is one event). The copy carries the same prefix and
+    icon, and the extra data rendered for its own ``target``. In event-only
+    mode the one event was the whole delivery, so no copy is sent.
+    """
     from .notification_manager import async_dispatch_notify
 
     payload = dict(service_data)
@@ -413,14 +423,16 @@ async def async_emit_and_dispatch(
             data = {**data, **extra}
     if data:
         payload["data"] = data
-    spec = NOTIFICATION_KINDS.get(str(context.get("kind") or ""))
-    hass.bus.async_fire(
-        EVENT_NOTIFICATION,
-        {**context, "category": spec.category if spec else None, "target": target or None, "title": payload.get("title"), "message": payload.get("message"), "data": data},
-    )
+    if emit:
+        spec = NOTIFICATION_KINDS.get(str(context.get("kind") or ""))
+        hass.bus.async_fire(
+            EVENT_NOTIFICATION,
+            {**context, "category": spec.category if spec else None, "target": target or None, "title": payload.get("title"), "message": payload.get("message"), "data": data},
+        )
     if global_option(hass, CONF_NOTIFY_EVENT_ONLY):
         _LOGGER.debug("notify_event_only: event fired, nothing sent to %s", target or "(no service)")
-        return True
+        # The event is the delivery: of the news itself, not of a copy.
+        return emit
     if not target:
         return False
     return await async_dispatch_notify(hass, target, payload, blocking=blocking)

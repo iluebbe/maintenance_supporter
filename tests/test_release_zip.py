@@ -93,6 +93,9 @@ def test_the_texts_of_every_language_ship(release: tuple[Path, set[str]]) -> Non
         assert f"translations/{language}.json" in names, language
     for language in _FRONTEND_LANGUAGES:
         assert f"assist_sentences/responses/{language}.json" in names, language
+        # what a reminder and a calendar event say (helpers/string_tables.py)
+        assert f"data/notification_strings/{language}.json" in names, language
+        assert f"data/calendar_strings/{language}.json" in names, language
     sentences = {path.relative_to(_COMPONENT).as_posix() for path in (_COMPONENT / "assist_sentences").rglob("*.yaml")}
     assert sentences and sentences <= names, "without them the classic voice agent matches none of our intents"
 

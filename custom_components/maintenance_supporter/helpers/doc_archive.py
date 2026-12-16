@@ -44,7 +44,7 @@ from typing import IO, Any
 
 from homeassistant.core import HomeAssistant
 
-from ..const import CONF_OBJECT, CONF_PARTS, CONF_TASKS, DOCUMENT_STORE_KEY, DOMAIN, GLOBAL_UNIQUE_ID
+from ..const import CONF_OBJECT, CONF_PARTS, CONF_TASKS, DOCUMENT_STORE_KEY, DOMAIN, GLOBAL_UNIQUE_ID, MAX_DOCS_PER_OBJECT
 from ..export import object_entries
 from .aggregate import merged_tasks
 from .completion_photos import history_photo_ids
@@ -536,6 +536,8 @@ async def import_documents_archive(hass: HomeAssistant, data: bytes | IO[bytes])
 
     docs_created = 0
     objects_matched = 0
+    # Documents that found no room on their object (an upload's cap).
+    left_out: list[str] = []
     # old → new document ids across every restored object, so history photos
     # and part doc links that pointed at the archived ids follow (the JSON
     # importer does the same for its own restore).
@@ -608,8 +610,19 @@ async def import_documents_archive(hass: HomeAssistant, data: bytes | IO[bytes])
                 valid_task_ids = _object_task_ids(hass, target)
                 identity = {tid: tid for tid in valid_task_ids}
                 part_identity = {pid: pid for pid in _object_part_ids(hass, target)}
+                # As many as an upload or a JSON import gives an object: the
+                # archive is a file from outside, and one made by hand put
+                # any number of documents into the store every object shares
+                # (review 2026-12-06, L5b, deferred there).
                 docs_created += await store.async_import_documents(
-                    target, fresh, task_id_map=identity, part_id_map=part_identity, id_map=doc_id_map
+                    target,
+                    fresh,
+                    task_id_map=identity,
+                    part_id_map=part_identity,
+                    id_map=doc_id_map,
+                    capped=True,
+                    cap_as_exported=True,
+                    left_out=left_out,
                 )
     if doc_id_map:
         await async_rewrite_doc_refs(hass, lambda old: doc_id_map.get(old, old))
@@ -621,6 +634,10 @@ async def import_documents_archive(hass: HomeAssistant, data: bytes | IO[bytes])
     }
     if files_missing:
         result["files_missing"] = files_missing
+    if left_out:
+        result["documents_left_out"] = len(left_out)
+        result["documents_cap"] = MAX_DOCS_PER_OBJECT
+        _LOGGER.warning("Documents archive: %d document(s) left out, an object takes at most %d", len(left_out), MAX_DOCS_PER_OBJECT)
     # The files of an object that matched nothing here stay on disk: a JSON
     # import run after this restore still attaches them, and the storage
     # repair reclaims them otherwise. The result used to read as a plain

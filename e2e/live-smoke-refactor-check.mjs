@@ -17,7 +17,7 @@
  * data stays untouched.
  */
 import { chromium } from "@playwright/test";
-import { hassTokensInit, loadToken, watchdog, wsClient } from "./ws-client.mjs";
+import { hassTokensInit, loadToken, toastInit, watchdog, wsClient } from "./ws-client.mjs";
 
 const HA = "http://ha-maint:8123", REST = "http://127.0.0.1:8125", PW_WS = "ws://127.0.0.1:3000/";
 const log = (...a) => console.log(...a);
@@ -62,6 +62,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } });
   const p = await ctx.newPage();
   await p.addInitScript(hassTokensInit, { t: token, ha: HA });
+  await p.addInitScript(toastInit);
   await p.goto(HA + "/maintenance-supporter", { waitUntil: "domcontentloaded", timeout: 30000 });
   let mounted = false;
   for (let i = 0; i < 30 && !mounted; i++) {
@@ -76,7 +77,8 @@ try {
 
   const toastText = async (tries = 8) => {
     for (let i = 0; i < tries; i++) {
-      const t = await p.evaluate(() => String((window.__panel && window.__panel._toastMessage) || ""));
+      // Read once: the next step waits for a toast of its own.
+      const t = await p.evaluate(() => { const said = window.__msToast?.message || ""; window.__msToast = null; return said; });
       if (t) return t;
       await p.waitForTimeout(700);
     }
@@ -111,8 +113,7 @@ try {
   // 4. Archive → Undo toast → undo.
   await p.evaluate(({ e }) => window.__panel._toggleArchiveObject(e, false), { e: entryId });
   await p.waitForTimeout(1500);
-  await toastText();
-  const undo = await p.evaluate(() => !!(window.__panel._toastUndo || /archiv/i.test(String(window.__panel._toastMessage || ""))));
+  const undo = await p.evaluate(() => !!window.__msToast?.undo);
   assert(undo, "archive shows the undo toast");
   const archived = await api.send({ type: "maintenance_supporter/object", entry_id: entryId });
   assert(archived.object.archived_at, "object archived");

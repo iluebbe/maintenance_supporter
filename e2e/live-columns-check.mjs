@@ -1,8 +1,8 @@
 /** The panel's tables with their column views, live: the objects table
  * (the columns chosen under Settings › Objects table columns, #67), the
  * dashboard's task table (one subgrid, the bulk column, grouped) and the
- * all-parts table, in the classic look and with the beta UI, at the sizes
- * where the table is shown and where it gives way to cards.
+ * all-parts table, at the sizes where the table is shown and where it
+ * gives way to cards.
  *
  * The column choice itself is clicked in Settings and read back; the other
  * column sets are stored over the API. Per table it checks:
@@ -21,7 +21,7 @@
  * Usage (playwright-server on 127.0.0.1:3000):
  *   HA_REST=http://127.0.0.1:8164 HA_BROWSER=http://ms-timelapse-large:8123 HA_USER=owner HA_PASS=… \
  *     node e2e/live-columns-check.mjs
- *   MODES=beta,classic BROWSERS=chromium,webkit VIEWPORTS=fhd-1920,desktop-1440,ipad-air-landscape,laptop-1280,phone-390
+ *   BROWSERS=chromium,webkit VIEWPORTS=fhd-1920,desktop-1440,ipad-air-landscape,laptop-1280,phone-390
  *   SHOTS_DIR=… keeps a picture of every table state.
  */
 import { createRequire } from "module";
@@ -35,7 +35,6 @@ const REST = process.env.HA_REST || "http://127.0.0.1:8125";
 const HA = process.env.HA_BROWSER || "http://ha-maint:8123";
 const D = "maintenance_supporter";
 const SHOTS = process.env.SHOTS_DIR || "";
-const MODES = (process.env.MODES || "beta,classic").split(",");
 const BROWSERS = (process.env.BROWSERS || "chromium").split(",");
 const VIEWPORTS = pickDevices(process.env.VIEWPORTS || "fhd-1920,desktop-1440,laptop-1280,ipad-air-landscape,phone-390");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -49,7 +48,6 @@ const api = await wsClient(REST, token);
 const ws = (type, extra = {}) => api.send({ type: `${D}/${type}`, ...extra });
 const settingsBefore = await ws("settings");
 const colsBefore = settingsBefore.objects_table_columns ?? null;
-const betaBefore = !!settingsBefore.features?.beta_editor;
 
 const ALL = ["name", "ref_no", "manufacturer", "model", "serial_number", "installation_date", "warranty_expiry", "area_id", "documentation_url", "notes", "task_count", "actions"];
 const SETS = {
@@ -154,9 +152,8 @@ function measureTaskGrid() {
   return { problems: [...new Set(problems)].slice(0, 8), rows: rows.length };
 }
 
-async function runCombo(mode, browserName, vp) {
-  const combo = `${mode} ${browserName}/${vp.name}`;
-  await ws("global/update", { settings: { advanced_beta_editor_visible: mode === "beta" } });
+async function runCombo(browserName, vp) {
+  const combo = `${browserName}/${vp.name}`;
   const browser = await pw[browserName].connect("ws://127.0.0.1:3000/");
   const ctx = await browser.newContext({ ...contextOptions(browserName, vp, "en"), locale: "en-US" });
   await ctx.addInitScript(hassTokensInit, { t: token, ha: HA });
@@ -182,7 +179,7 @@ async function runCombo(mode, browserName, vp) {
     await panel.locator(".stats-bar .stat-item").first().waitFor({ timeout: 60_000 });
     await sleep(2000);
 
-    // The column choice, clicked in Settings (once per mode, on a desktop).
+    // The column choice, clicked in Settings (once, on a desktop).
     if (vp.name === "desktop-1440" && browserName === "chromium") {
       const problems = [];
       await tap(panel.locator("ha-tab-group ha-tab, ha-tab, .tab, [role=tab]").filter({ hasText: /^\s*Settings\s*$/ }).first());
@@ -254,9 +251,9 @@ async function runCombo(mode, browserName, vp) {
       }
     }
 
-    // The dashboard task table: flat, select mode, grouped. The new look's
-    // selection toggle is the chip in the list's toolbar (HA's list pages).
-    const selectToggle = () => panel.locator(mode === "beta" ? ".ms-toolbar .ms-chip.icon-only" : ".bulk-toggle").first();
+    // The dashboard task table: flat, select mode, grouped. The selection
+    // toggle is the chip in the list's toolbar (HA's list pages).
+    const selectToggle = () => panel.locator(".ms-toolbar .ms-chip.icon-only").first();
     await freshVisit();
     await panel.locator(".stats-bar .stat-item").first().waitFor({ timeout: 60_000 });
     await sleep(1500);
@@ -265,7 +262,6 @@ async function runCombo(mode, browserName, vp) {
     let g = await page.evaluate(measureTaskGrid);
     record(combo, `task table (${g.rows ?? 0} rows)`, g.missing ? ["no task table"] : g.problems);
     await shot("tasks");
-    if (await panel.locator(".filter-bar.collapsed").count()) await tap(panel.locator(".mobile-toggle").first());
     await tap(selectToggle());
     await sleep(800);
     g = await page.evaluate(measureTaskGrid);
@@ -301,10 +297,8 @@ async function runCombo(mode, browserName, vp) {
   }
 }
 
-for (const mode of MODES) {
-  for (const b of BROWSERS) for (const vp of VIEWPORTS) await runCombo(mode, b, vp);
-}
-await ws("global/update", { settings: { advanced_beta_editor_visible: betaBefore, ...(colsBefore ? { objects_table_columns: colsBefore } : {}) } });
+for (const b of BROWSERS) for (const vp of VIEWPORTS) await runCombo(b, vp);
+if (colsBefore) await ws("global/update", { settings: { objects_table_columns: colsBefore } });
 api.close();
 log(`\n${results.length - failures.length}/${results.length} checks passed`);
 if (failures.length) log("FAILURES:\n  " + failures.join("\n  "));

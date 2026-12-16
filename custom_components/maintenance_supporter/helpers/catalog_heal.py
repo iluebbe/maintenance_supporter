@@ -53,6 +53,7 @@ from homeassistant.helpers import entity_registry as er
 
 from ..const import CONF_TASKS, CONF_TRIGGER_CONFIG
 from ..entity.triggers import normalize_entity_ids, primary_entity_id
+from .numbers import is_number
 
 # platform → the on_states the OLD catalog wrote (the broken shape a heal
 # recognises — history, so spelled out). The healed states are read from the
@@ -220,7 +221,7 @@ def _healed_lead_time_trigger(hass: HomeAssistant, tc: Mapping[str, Any]) -> dic
     if tc.get("type") != "threshold" or tc.get("trigger_above") is not None:
         return None
     below = tc.get("trigger_below")
-    if not isinstance(below, int | float) or isinstance(below, bool):
+    if not is_number(below):
         return None
 
     entity_ids = normalize_entity_ids(dict(tc))

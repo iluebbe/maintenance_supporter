@@ -176,11 +176,14 @@ class ManagedTimer:
         name: str | None = None,
         background: bool = False,
         cancel_on_close: bool = True,
+        eager_start: bool = True,
     ) -> asyncio.Task[Any] | None:
         """Create a task for ``coro`` and remember it; ``close`` cancels the
         ones created with ``cancel_on_close`` (the default). After ``close``
         the coroutine is closed unawaited and None is returned. ``background``
-        uses HA's background-task pool (never blocks ``async_block_till_done``)."""
+        uses HA's background-task pool (never blocks ``async_block_till_done``).
+        ``eager_start=False`` starts the task on the next loop pass instead of
+        running it up to its first wait inside the caller."""
         if self._closed:
             _LOGGER.debug("%s: task %s dropped — timer closed", self._name, name or "")
             coro.close()
@@ -188,8 +191,10 @@ class ManagedTimer:
         task_name = name or f"{self._name} task"
         if background:
             task = self._hass.async_create_background_task(coro, task_name)
-        else:
+        elif eager_start:
             task = self._hass.async_create_task(coro, task_name)
+        else:
+            task = self._hass.async_create_task(coro, task_name, eager_start=False)
         if cancel_on_close and not task.done():
             self._tasks.add(task)
             task.add_done_callback(self._tasks.discard)

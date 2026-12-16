@@ -6,12 +6,15 @@
  * not from zero, and restarts after each completion). Pins: the hint renders
  * with the live value + computed due point, updates per trigger type, and
  * stays absent when no entity/state is available.
+ *
+ * The hint is in the sensor rule's section (the row "trigger"), which the
+ * tests open: the dialog shows one section at a time.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { createMockHass } from "./_test-utils.js";
+import { createMockHass, openTaskSection } from "./_test-utils.js";
 
 async function mountCreate(states: Record<string, unknown>, language = "en"): Promise<MaintenanceTaskDialog> {
   const { hass } = createMockHass({ states, language });
@@ -21,7 +24,8 @@ async function mountCreate(states: Record<string, unknown>, language = "en"): Pr
   el.openCreate("e1", []);
   await el.updateComplete;
   (el as any)._scheduleType = "sensor_based";
-  await el.updateComplete;
+  // Past the start screen, on the sensor rule's section.
+  await openTaskSection(el, "trigger");
   return el;
 }
 
@@ -137,6 +141,7 @@ describe("task-dialog live trigger hint", () => {
     (el as any)._triggerType = "threshold";
     (el as any)._triggerAbove = "1.5"; // target set, but NO entity
     await el.updateComplete;
+    expect(!!el.shadowRoot!.querySelector(".rules-sidebar.open .trigger-section"), "the sensor rule's section is open").to.equal(true);
     expect(hint(el)).to.equal(null);
 
     (el as any)._triggerEntityId = "sensor.pressure";
@@ -157,7 +162,7 @@ describe("task-dialog live trigger hint", () => {
     el.openCreate("e1", []);
     await el.updateComplete;
     (el as any)._scheduleType = "sensor_based";
-    await el.updateComplete;
+    await openTaskSection(el, "trigger");
     (el as any)._name = "Replace batteries";
     (el as any)._triggerEntityId = "sensor.low_count";
     (el as any)._triggerEntityIds = ["sensor.low_count"];
@@ -166,7 +171,7 @@ describe("task-dialog live trigger hint", () => {
     (el as any)._triggerBelow = "5";
     await el.updateComplete;
     const warn = el.shadowRoot!.querySelector(".trigger-live-hint.warn");
-    expect(warn, "overlap warning rendered").to.not.equal(null);
+    expect(!!warn, "overlap warning rendered").to.equal(true);
     expect(warn!.textContent).to.include("can never recover");
     // The regular hint still lists both limits above the warning.
     expect(hint(el)).to.include("0 batteries");
@@ -178,10 +183,10 @@ describe("task-dialog live trigger hint", () => {
     // A real band (below < above) or equal limits carry no warning.
     (el as any)._triggerBelow = "0";
     await el.updateComplete;
-    expect(el.shadowRoot!.querySelector(".trigger-live-hint.warn")).to.equal(null);
+    expect(!!el.shadowRoot!.querySelector(".trigger-live-hint.warn")).to.equal(false);
     (el as any)._triggerAbove = "5";
     await el.updateComplete;
-    expect(el.shadowRoot!.querySelector(".trigger-live-hint.warn")).to.equal(null);
+    expect(!!el.shadowRoot!.querySelector(".trigger-live-hint.warn")).to.equal(false);
   });
 
   it("editing a delta task uses the since-last-completion wording (baseline is not the current reading)", async () => {
@@ -199,7 +204,7 @@ describe("task-dialog live trigger hint", () => {
         trigger_target_value: 100, trigger_delta_mode: true,
       },
     } as any);
-    await el.updateComplete;
+    await openTaskSection(el, "trigger");
     const text = hint(el)!;
     expect(text, "hint rendered in edit mode").to.not.equal(null);
     // Must NOT claim the count starts at the current reading (the stored

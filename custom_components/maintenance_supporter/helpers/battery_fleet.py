@@ -41,6 +41,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 
 from ..const import DEFAULT_BATTERY_LOW_PERCENT
+from .numbers import is_number
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -696,7 +697,7 @@ def sanitize_low_latch(raw: Any) -> dict[str, dict[str, Any]]:
         last = entry.get("last_replaced")
         out[key] = {"at": at.strip()[:40], "last_replaced": last[:40] if isinstance(last, str) else None}
         threshold = entry.get("threshold")
-        if isinstance(threshold, (int, float)) and not isinstance(threshold, bool) and 0 <= threshold <= 100:
+        if is_number(threshold) and 0 <= threshold <= 100:
             out[key]["threshold"] = float(threshold)
     return out
 
@@ -1628,7 +1629,7 @@ def battery_notes_summary(hass: HomeAssistant) -> dict[str, Any] | None:
     for domain in ("sensor", "binary_sensor"):
         for state in hass.states.async_all(domain):
             raw = state.attributes.get("battery_low_threshold")
-            if not isinstance(raw, (int, float)) or isinstance(raw, bool):
+            if not is_number(raw):
                 continue
             reg = ent_reg.async_get(state.entity_id)
             device_id = reg.device_id if reg else None

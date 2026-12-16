@@ -63,7 +63,6 @@ export interface TaskDetailContext {
   isOperator: boolean;
   actionLoading: boolean;
   moreMenuOpen: boolean;
-  /** "trace" only with the beta editor on (2026-10). */
   activeTab: "overview" | "history" | "trace";
   features: AdvancedFeatures;
   /** #231: the to-do mirror's default lists — a task without its own shows them. */
@@ -244,7 +243,7 @@ function renderTabBar(ctx: TaskDetailContext) {
   return tabBar([
     { key: "overview", label: t("overview", L) },
     { key: "history", label: t("history", L) },
-    ctx.features.beta_editor && { key: "trace", label: t("beta_trace", L), cls: "trace-tab" },
+    { key: "trace", label: t("beta_trace", L), cls: "trace-tab" },
   ], ctx.activeTab, (tab) => ctx.setActiveTab(tab));
 }
 
@@ -614,13 +613,10 @@ function renderTabContent(task: MaintenanceTask, ctx: TaskDetailContext) {
     case "history":
       return renderHistoryTab(task, ctx);
     case "trace":
-      // Beta (2026-10): switched off while the tab was open, it is the overview again.
-      return ctx.features.beta_editor
-        ? html`<div class="tab-content trace-tab-content">
-            <maintenance-task-trace .hass=${ctx.hass} .entryId=${ctx.entryId} .taskId=${ctx.taskId} .task=${task}
-              .currencySymbol=${ctx.currencySymbol} .taskRef=${ctx.taskRef ?? null} .userName=${ctx.getUserName}></maintenance-task-trace>
-          </div>`
-        : renderOverviewTab(task, ctx);
+      return html`<div class="tab-content trace-tab-content">
+          <maintenance-task-trace .hass=${ctx.hass} .entryId=${ctx.entryId} .taskId=${ctx.taskId} .task=${task}
+            .currencySymbol=${ctx.currencySymbol} .taskRef=${ctx.taskRef ?? null} .userName=${ctx.getUserName}></maintenance-task-trace>
+        </div>`;
     default:
       return nothing;
   }

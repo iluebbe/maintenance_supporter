@@ -115,7 +115,7 @@
           "schedule_type": "Typ harmonogramu",
           "custom_icon": "Ikona zadania",
           "go_back": "Wróć",
-          "reading_unit": "Jednostka odczytu (dla zadań odczytu, np. kWh)"
+          "reading_unit": "Jednostka odczytu (np. kWh, km)"
         },
         "data_description": {
           "name": "Opisowa nazwa tego zadania (np. „Czyszczenie filtra”, „Wymiana oleju”).",
@@ -371,6 +371,27 @@
           "go_back": "Wróć do wyboru typu wyzwalacza bez zapisywania."
         }
       },
+      "trigger_template": {
+        "title": "Reguła z szablonu",
+        "description": "Zadanie jest wymagane, dopóki ten szablon jest prawdziwy. Szablon musi dawać prawdę lub fałsz, na przykład:\n\n`{example}`\n\nReguła z szablonu nie obserwuje własnej encji.",
+        "data": {
+          "value_template": "Szablon",
+          "interval_days": "Interwał bezpieczeństwa",
+          "interval_unit": "Jednostka interwału",
+          "trigger_combinator": "Połącz wyzwalacz i interwał",
+          "warning_days": "Dni ostrzeżenia przed terminem",
+          "go_back": "Wróć",
+          "auto_complete_on_recovery": "Zakończ automatycznie, gdy czujnik wróci do normy"
+        },
+        "data_description": {
+          "value_template": "Tekst taki jak on, liczba albo błąd nie jest odpowiedzią: zadanie zostaje wtedy bez zmian. Fałsz się nie liczy, dopóki encja odczytywana przez szablon jest niedostępna.",
+          "interval_days": "Opcjonalny interwał bezpieczeństwa oparty na czasie, oprócz wyzwalacza czujnika.",
+          "interval_unit": "Jednostka interwału: dni, tygodnie, miesiące lub lata. Miesiące i lata podążają za kalendarzem.",
+          "trigger_combinator": "Co pierwsze (domyślnie): wyzwalacz lub upłynięty interwał czyni zadanie wymagalnym. Oba wymagane: zadanie staje się wymagalne dopiero, gdy wyzwalacz zadziałał i interwał upłynął.",
+          "warning_days": "Liczba dni przed terminem, w której wyświetlane jest ostrzeżenie.",
+          "go_back": "Wróć do wyboru typu wyzwalacza bez zapisywania."
+        }
+      },
       "compound_logic": {
         "title": "Wyzwalacz złożony",
         "description": "Wybierz, w jaki sposób wiele warunków ma być łączonych.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Ten tag NFC jest już powiązany z innym zadaniem.",
       "invalid_shopping_list_entity": "Lista zakupów musi być encją listy zadań (todo.…).",
       "invalid_schedule": "Harmonogram jest niekompletny — wybierz co najmniej jeden dzień tygodnia (lub kalendarz dla zadania sterowanego kalendarzem).",
-      "invalid_delta_target": "Przy zliczaniu skumulowanego użycia (tryb delta) wartość docelowa musi być większa od 0."
+      "invalid_delta_target": "Przy zliczaniu skumulowanego użycia (tryb delta) wartość docelowa musi być większa od 0.",
+      "template_missing": "Wpisz szablon. Stały tekst nigdy się nie zmienia, więc nie może być regułą.",
+      "template_too_long": "Szablon jest za długi (najwyżej {max} znaków).",
+      "template_invalid": "Szablon nie działa: {reason}",
+      "template_not_boolean": "Szablon daje {result}, a nie prawdę lub fałsz."
     },
     "abort": {
       "already_configured": "Ten obiekt konserwacji jest już skonfigurowany.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Listy kontrolne",
           "advanced_schedule_time_visible": "Harmonogram z porą dnia",
           "advanced_completion_actions_visible": "Akcje po zakończeniu",
-          "advanced_places_visible": "Miejsca",
-          "advanced_beta_editor_visible": "Nowy wygląd i edytor zadań"
+          "advanced_places_visible": "Miejsca"
         },
         "data_description": {
           "advanced_adaptive_visible": "Pokaż EWA, analizę Weibulla i sugestie interwałów dla zadań.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Pokaż listy kontrolne zadań do realizacji krok po kroku.",
           "advanced_schedule_time_visible": "Zezwalaj zadaniom stać się przeterminowanymi o określonej porze dnia zamiast o północy.",
           "advanced_completion_actions_visible": "Akcja HA per zadanie po zakończeniu + QR szybkiego zakończenia z predefiniowanymi wartościami.",
-          "advanced_places_visible": "Obiekty w innym miejscu (strefa Home Assistant): przypomnienia tylko wtedy, gdy ktoś tam jest, i wiadomość po przybyciu.",
-          "advanced_beta_editor_visible": "Kontrolki Home Assistant w całym panelu, zadania jako reguły jak w edytorze automatyzacji i śledzenie każdego zadania. Domyślnie włączone; wyłącz, aby wrócić do klasycznego wyglądu."
+          "advanced_places_visible": "Obiekty w innym miejscu (strefa Home Assistant): przypomnienia tylko wtedy, gdy ktoś tam jest, i wiadomość po przybyciu."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Maks. powiadomień dziennie",
           "notification_bundling_enabled": "Łącz powiadomienia",
           "notification_bundle_threshold": "Próg łączenia",
+          "notification_walk_enabled": "Po naciśnięciu przycisku wyślij następne zadanie",
           "notification_title_style": "Styl tytułu powiadomienia",
           "notification_title_prefix": "Prefiks tytułu powiadomienia",
           "notification_language": "Język powiadomień",
           "notify_completed": "Powiadomienia o wykonaniu",
+          "notify_completed_people": "Wiadomość o wykonaniu dla osób zadania",
           "notify_event_only": "Tylko wyzwalaj zdarzenie, nic nie wysyłaj",
           "notify_extra_data": "Dodatkowe dane powiadomienia (szablon)",
           "reminder_lead_days": "Dodatkowe przypomnienia (dni przed terminem)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Maksymalna liczba powiadomień dziennie. Ustaw 0 dla nieograniczonej liczby.",
           "notification_bundling_enabled": "Wyślij jedno zbiorcze powiadomienie, gdy wiele zadań wymaga uwagi.",
           "notification_bundle_threshold": "Minimalna liczba zadań do wyzwolenia łączonego powiadomienia.",
+          "notification_walk_enabled": "Po Wykonaj, Pomiń lub Drzemka w przypomnieniu przypomnienie o następnym najpilniejszym zadaniu przychodzi od razu, a nie dopiero po własnym interwale. Dzięki temu listę można przejść z telefonu. Godziny ciszy, tryb urlopowy i dzienny limit nadal obowiązują.",
           "notification_title_style": "Co pojawia się jako TYTUŁ powiadomienia. Domyślnie zachowywany jest tekst dla statusu (np. „Konserwacja przeterminowana!”). Nazwa obiektu / zadania pomaga, gdy telefon układa powiadomienia w stos.",
           "notification_title_prefix": "Umieszczany przed tytułem każdego powiadomienia, w każdym stylu, np. nazwa domu, gdy telefon dostaje przypomnienia z więcej niż jednego Home Assistant. Puste = bez prefiksu.",
           "notification_language": "Język tytułów, treści i przycisków powiadomień. Język Home Assistanta = jak dotąd. Panel pozostaje w języku każdej osoby.",
           "notify_completed": "Wiadomość dla domowników, gdy zadanie zostanie wykonane, z powodem (panel, skan QR/NFC, lista zadań, głos, powrót czujnika do normy…). „Tylko automatyczne” zgłasza wyłącznie wykonania, których nikt nie zrobił na miejscu: powrót czujnika, odhaczenie na liście zakupów, wywołanie usługi przez automatyzację.",
+          "notify_completed_people": "Dla zadania z osobami (rotacja, „Współdzielone z” lub osoba odpowiedzialna): dostają wiadomość o wykonaniu także na własne telefony. Przy „pozostałe osoby” pomijana jest osoba, która wykonała zadanie. Przy „wszystkie osoby” osoba, która wykonała zadanie, dostaje wiadomość zawsze, także gdy to nie jej zadanie. Godziny ciszy, wyciszenie zadania i dzienny limit obowiązują jak dla wiadomości domowej, a jedno wykonanie liczy się raz. Bez efektu, dopóki powiadomienia o wykonaniu są wyłączone.",
           "notify_event_only": "Każde powiadomienie wyzwala zdarzenie maintenance_supporter_notification. Z tą opcją całą dostawę przejmuje Twoja automatyzacja — interwały powtórzeń, ciche godziny i dzienny limit nadal decydują, kiedy zdarzenie się pojawi.",
           "notify_extra_data": "JSON lub YAML z Jinja, scalane z data każdego wywołania notify (Twoje klucze mają pierwszeństwo). Zmienne: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Wyprzedzenia rozdzielone przecinkami, np. 14, 3, 0 — w każdym wskazanym dniu wysyłane jest dodatkowe przypomnienie. Puste = wyłączone.",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "ID tagu NFC",
           "go_back": "Wróć",
           "interval_anchor": "Punkt odniesienia interwału",
-          "reading_unit": "Jednostka odczytu (dla zadań odczytu, np. kWh)",
+          "reading_unit": "Jednostka odczytu (np. kWh, km)",
           "readings_text": "Odczyty (jeden w wierszu: Nazwa | Jednostka)",
           "season_months": "Okno sezonowe (miesiace)",
           "ends_count": "Konczy sie po (liczbie razy)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Typ harmonogramu",
           "custom_icon": "Ikona zadania",
           "go_back": "Wróć",
-          "reading_unit": "Jednostka odczytu (dla zadań odczytu, np. kWh)"
+          "reading_unit": "Jednostka odczytu (np. kWh, km)"
         },
         "data_description": {
           "name": "Opisowa nazwa tego zadania (np. „Czyszczenie filtra”, „Wymiana oleju”).",
@@ -1317,6 +1344,26 @@
           "warning_days": "Liczba dni przed terminem, w której wyświetlane jest ostrzeżenie."
         }
       },
+      "opt_trigger_template": {
+        "title": "Reguła z szablonu",
+        "description": "Zadanie jest wymagane, dopóki ten szablon jest prawdziwy. Szablon musi dawać prawdę lub fałsz, na przykład:\n\n`{example}`\n\nReguła z szablonu nie obserwuje własnej encji.",
+        "data": {
+          "value_template": "Szablon",
+          "interval_days": "Interwał bezpieczeństwa",
+          "interval_unit": "Jednostka interwału",
+          "trigger_combinator": "Połącz wyzwalacz i interwał",
+          "warning_days": "Dni ostrzeżenia przed terminem",
+          "go_back": "Wróć",
+          "auto_complete_on_recovery": "Zakończ automatycznie, gdy czujnik wróci do normy"
+        },
+        "data_description": {
+          "value_template": "Tekst taki jak on, liczba albo błąd nie jest odpowiedzią: zadanie zostaje wtedy bez zmian. Fałsz się nie liczy, dopóki encja odczytywana przez szablon jest niedostępna.",
+          "interval_days": "Opcjonalny interwał bezpieczeństwa oparty na czasie, oprócz wyzwalacza czujnika.",
+          "interval_unit": "Jednostka interwału: dni, tygodnie, miesiące lub lata. Miesiące i lata podążają za kalendarzem.",
+          "trigger_combinator": "Co pierwsze (domyślnie): wyzwalacz lub upłynięty interwał czyni zadanie wymagalnym. Oba wymagane: zadanie staje się wymagalne dopiero, gdy wyzwalacz zadziałał i interwał upłynął.",
+          "warning_days": "Liczba dni przed terminem, w której wyświetlane jest ostrzeżenie."
+        }
+      },
       "object_settings": {
         "title": "Ustawienia obiektu",
         "description": "Edytuj szczegóły obiektu.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "Link wyszukiwania musi być adresem URL http(s) zawierającym {q}.",
       "invalid_schedule": "Harmonogram jest niekompletny — wybierz co najmniej jeden dzień tygodnia (lub kalendarz dla zadania sterowanego kalendarzem).",
       "invalid_delta_target": "Przy zliczaniu skumulowanego użycia (tryb delta) wartość docelowa musi być większa od 0.",
-      "invalid_reminder_lead_days": "Podaj pełne dni od 0 do 365, oddzielone przecinkami (np. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Podaj pełne dni od 0 do 365, oddzielone przecinkami (np. 14, 3, 0).",
+      "template_missing": "Wpisz szablon. Stały tekst nigdy się nie zmienia, więc nie może być regułą.",
+      "template_too_long": "Szablon jest za długi (najwyżej {max} znaków).",
+      "template_invalid": "Szablon nie działa: {reason}",
+      "template_not_boolean": "Szablon daje {result}, a nie prawdę lub fałsz."
     },
     "abort": {
       "entity_unavailable": "Wybrana encja jest teraz niedostępna. Spróbuj ponownie, gdy zgłosi stan.",
@@ -1795,6 +1846,7 @@
         "runtime": "Czas pracy",
         "due_date": "Termin (podawany przez czujnik)",
         "idle": "Bezczynność (od dni nic się nie dzieje)",
+        "template": "Szablon (prawda lub fałsz)",
         "compound": "Złożony (wiele warunków)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Wszystkie wykonania"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Tylko usługa domowa",
+        "others": "Także pozostałe osoby zadania",
+        "everyone": "Także wszystkie osoby zadania i zawsze ta, która je wykonała"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Domyślny (tytuł według statusu)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Przyciski (na telefonie tylko ikony)",
-        "buttons": "Przyciski z tekstem",
-        "icons": "Ikony (klasyczne)"
+        "buttons": "Przyciski z tekstem"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Ile przepadło na dobre. Bez wartości jedna."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Drzemka przypomnień",
+      "description": "Wycisza przypomnienia zadania na czas drzemki z ustawień. Termin i status pozostają bez zmian.",
+      "fields": {
+        "entity_id": {
+          "name": "Zadanie",
+          "description": "Czujnik jednego lub kilku zadań konserwacji."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Odłóż zadanie",
+      "description": "Przenosi bieżący termin zadania na późniejszy dzień. Rytm zadania pozostaje bez zmian, a następne wykonanie kończy odłożenie.",
+      "fields": {
+        "entity_id": {
+          "name": "Zadanie",
+          "description": "Czujnik jednego lub kilku zadań konserwacji."
+        },
+        "until": {
+          "name": "Nowy termin",
+          "description": "Dzień, na który przypada termin zadania zamiast dotychczasowego. Nie w przeszłości i najwyżej dziesięć lat naprzód."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Wstrzymaj zadanie",
+      "description": "Zamraża harmonogram zadania, dla czegoś, co przez pewien czas nie jest używane: termin nie nadchodzi, czujniki zadania nie są obserwowane i nie ma powiadomień, dopóki zadanie nie zostanie wznowione.",
+      "fields": {
+        "entity_id": {
+          "name": "Zadanie",
+          "description": "Czujnik jednego lub kilku zadań konserwacji."
+        },
+        "until": {
+          "name": "Wznów dnia",
+          "description": "Dzień, w którym wstrzymanie kończy się samo. Bez niego zadanie pozostaje wstrzymane, dopóki nie zostanie wznowione."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Wznów zadanie",
+      "description": "Kończy wstrzymanie zadania. Zadanie cykliczne zaczyna od dziś nowy cykl.",
+      "fields": {
+        "entity_id": {
+          "name": "Zadanie",
+          "description": "Czujnik jednego lub kilku zadań konserwacji."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Wstrzymaj obiekt",
+      "description": "Zamraża harmonogramy obiektu i wszystkich jego zadań, na przykład na zimę: żaden termin nie nadchodzi i nie ma powiadomień, dopóki obiekt nie zostanie wznowiony.",
+      "fields": {
+        "entry_id": {
+          "name": "Obiekt",
+          "description": "Obiekt konserwacji."
+        },
+        "until": {
+          "name": "Wznów dnia",
+          "description": "Dzień, w którym wstrzymanie kończy się samo. Bez niego obiekt pozostaje wstrzymany, dopóki nie zostanie wznowiony."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Wznów obiekt",
+      "description": "Kończy wstrzymanie obiektu. Jego zadania cykliczne zaczynają od dziś nowy cykl.",
+      "fields": {
+        "entry_id": {
+          "name": "Obiekt",
+          "description": "Obiekt konserwacji."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Ustaw tryb urlopowy",
+      "description": "Włącza lub wyłącza tryb urlopowy i ustawia jego daty. Powiadomienia są wstrzymane w czasie urlopu i bufora. Zmieniają się tylko podane pola.",
+      "fields": {
+        "enabled": {
+          "name": "Tryb urlopowy",
+          "description": "Czy tryb urlopowy jest włączony."
+        },
+        "start": {
+          "name": "Początek",
+          "description": "Pierwszy dzień urlopu."
+        },
+        "end": {
+          "name": "Koniec",
+          "description": "Ostatni dzień urlopu. Nie przed początkiem."
+        },
+        "buffer_days": {
+          "name": "Bufor (dni)",
+          "description": "Ile dni po powrocie powiadomienia pozostają wstrzymane."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Aktualizuj obiekt",
+      "description": "Zmienia dane obiektu konserwacji. Zmieniają się tylko podane pola.",
+      "fields": {
+        "entry_id": {
+          "name": "Obiekt",
+          "description": "Obiekt konserwacji."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Nazwa obiektu/urządzenia."
+        },
+        "area_id": {
+          "name": "Obszar",
+          "description": "Obszar, do którego przypisać urządzenie."
+        },
+        "manufacturer": {
+          "name": "Producent",
+          "description": "Producent obiektu."
+        },
+        "model": {
+          "name": "Model",
+          "description": "Nazwa lub numer modelu."
+        },
+        "serial_number": {
+          "name": "Numer seryjny",
+          "description": "Numer seryjny obiektu."
+        },
+        "installation_date": {
+          "name": "Data instalacji",
+          "description": "Kiedy ten obiekt został zainstalowany lub kupiony."
+        },
+        "warranty_expiry": {
+          "name": "Wygaśnięcie gwarancji",
+          "description": "Data końca gwarancji (do ewidencji majątku i przypomnień)."
+        },
+        "documentation_url": {
+          "name": "URL dokumentacji",
+          "description": "Link do instrukcji lub strony producenta; działa też link do aplikacji, np. obsidian://."
+        },
+        "notes": {
+          "name": "Notatki",
+          "description": "Notatki o obiekcie — numery części, procedury, przypomnienia ustawień, itp."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Usuń obiekt",
+      "description": "Usuwa obiekt konserwacji wraz ze wszystkimi jego zadaniami, częściami zamiennymi, dokumentami i historią. Nie można tego cofnąć. Rozważ zamiast tego archiwizację w panelu.",
+      "fields": {
+        "entry_id": {
+          "name": "Obiekt",
+          "description": "Obiekt konserwacji."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Zamówiono część zamienną",
+      "description": "Zamówiono część zamienną, która dotrze później: zamówienie jest odnotowane przy części, a jej przypomnienie o zakupie czeka na dostawę. Zaksięgowanie zakupu lub wykonanie przypomnienia zamyka zamówienie.",
+      "fields": {
+        "entity_id": {
+          "name": "Część zamienna",
+          "description": "Czujnik zapasu jednej lub kilku części zamiennych."
+        },
+        "quantity": {
+          "name": "Ilość",
+          "description": "Ile zamówiono: opakowania, jeśli część ma rozmiar opakowania, w przeciwnym razie jednostki. Jeśli pominięto, ilość uzupełnienia części."
+        },
+        "expected_date": {
+          "name": "Spodziewane dnia",
+          "description": "Dzień, w którym spodziewana jest dostawa. Przypomnienie o zakupie czeka do tego dnia."
+        },
+        "note": {
+          "name": "Notatka",
+          "description": "Notatka do zamówienia, np. sklep lub numer zamówienia."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Anuluj zamówienie części zamiennej",
+      "description": "Zamówienie nie doszło do skutku: część nie jest już zamówiona, a jej przypomnienie o zakupie znów ma termin, jeśli zapas jest niski.",
+      "fields": {
+        "entity_id": {
+          "name": "Część zamienna",
+          "description": "Czujnik zapasu jednej lub kilku części zamiennych."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Wyświetl obiekty",
+      "description": "Zwraca obiekty konserwacji (id, nazwa, obszar, czy wstrzymane lub zarchiwizowane oraz ile ich zadań ma wkrótce termin, jest zaległych lub wyzwolonych) dla automatyzacji i skryptów."
+    },
+    "list_parts": {
+      "name": "Wyświetl części zamienne",
+      "description": "Zwraca części zamienne (czujnik zapasu, nazwa, zapas, czy niski, otwarte zamówienie) dla automatyzacji i skryptów.",
+      "fields": {
+        "entry_id": {
+          "name": "Obiekt",
+          "description": "Zwraca tylko części zamienne tego obiektu konserwacji."
+        },
+        "low_only": {
+          "name": "Tylko z niskim zapasem",
+          "description": "Zwraca tylko części, których zapas jest równy progowi zamówienia lub niższy."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} jest częścią zamienną bez liczonego zapasu."
+    },
+    "already_paused": {
+      "message": "Już wstrzymano."
+    },
+    "not_paused": {
+      "message": "Nie wstrzymano."
+    },
+    "template_missing": {
+      "message": "Wpisz szablon. Stały tekst nigdy się nie zmienia, więc nie może być regułą."
+    },
+    "template_too_long": {
+      "message": "Szablon jest za długi (najwyżej {max} znaków)."
+    },
+    "template_invalid": {
+      "message": "Szablon nie działa: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Szablon daje {result}, a nie prawdę lub fałsz."
+    },
+    "template_admin_only": {
+      "message": "Tylko administrator może dodać lub zmienić regułę z szablonu."
     }
   },
   "triggers": {

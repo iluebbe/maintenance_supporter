@@ -28,7 +28,7 @@ import { areaLabel } from "../helpers/area-history";
 import { vacationPhase } from "../helpers/vacation-phase";
 import { buildTaskWorksheetHtml, type WorksheetLabels } from "../helpers/worksheet";
 import { STATUS_COLORS, formatCost, formatEntryCost, historyTypeColor } from "../styles";
-import { createMockHass } from "./_test-utils.js";
+import { createMockHass, openTaskSection } from "./_test-utils.js";
 
 const COMPLETE_TAG = "maintenance-complete-dialog";
 
@@ -180,8 +180,10 @@ describe("BI5-A5: Save waits for a one-time task's date", () => {
     priv._name = "Renew passport";
     priv._scheduleType = "one_time";
     priv._dueDate = "";
-    await el.updateComplete;
+    // Past the start screen (it has no Save), on the schedule's section.
+    await openTaskSection(el, "schedule");
     const save = () => [...el.shadowRoot!.querySelectorAll(".dialog-actions ha-button")].at(-1) as HTMLElement & { disabled: boolean };
+    expect(save().textContent?.trim(), "the last button is Save").to.equal("Save");
     expect(save().disabled).to.equal(true);
     await priv._save();
     expect(sent.filter((m) => m.type === "maintenance_supporter/task/create")).to.have.length(0);

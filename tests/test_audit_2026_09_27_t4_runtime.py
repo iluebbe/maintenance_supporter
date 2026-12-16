@@ -228,7 +228,7 @@ async def test_one_failing_task_is_contained_to_that_task(hass: HomeAssistant) -
             raise RuntimeError("corrupt task")
         return real(hass_, schedule, due)
 
-    with patch("custom_components.maintenance_supporter.coordinator.next_event_titles", _boom):
+    with patch("custom_components.maintenance_supporter.coordinator_refresh.next_event_titles", _boom):
         await coordinator.async_refresh()
     assert coordinator.last_update_success is True
     tasks = coordinator.data[CONF_TASKS]

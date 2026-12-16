@@ -115,7 +115,7 @@
           "schedule_type": "Zamanlama türü",
           "custom_icon": "Görev simgesi",
           "go_back": "Geri dön",
-          "reading_unit": "Okuma birimi (okuma görevleri için, örn. kWh)"
+          "reading_unit": "Okuma birimi (örn. kWh, km)"
         },
         "data_description": {
           "name": "Bu görev için açıklayıcı bir ad (örn. 'Filtre Temizliği', 'Yağ Değişimi').",
@@ -371,6 +371,27 @@
           "go_back": "Kaydetmeden tetikleyici türü seçimine dönün."
         }
       },
+      "trigger_template": {
+        "title": "Şablon kuralı",
+        "description": "Bu şablon doğru olduğu sürece görevin zamanı gelmiştir. Şablon doğru ya da yanlış vermelidir, örneğin:\n\n`{example}`\n\nBir şablon kuralı kendine ait bir varlığı izlemez.",
+        "data": {
+          "value_template": "Şablon",
+          "interval_days": "Güvenlik aralığı",
+          "interval_unit": "Aralık birimi",
+          "trigger_combinator": "Tetikleyici ve aralığı birleştir",
+          "warning_days": "Vadeden önce uyarı günleri",
+          "go_back": "Geri dön",
+          "auto_complete_on_recovery": "Sensör düzelince otomatik tamamla"
+        },
+        "data_description": {
+          "value_template": "on gibi bir metin, bir sayı ya da bir hata yanıt değildir: görev o zaman olduğu gibi kalır. Şablonun okuduğu bir varlık kullanılamıyorken yanlış sayılmaz.",
+          "interval_days": "Sensör tetikleyicisine ek olarak isteğe bağlı zamana dayalı güvenlik aralığı.",
+          "interval_unit": "Aralık birimi: gün, hafta, ay veya yıl. Ay ve yıl takvimi izler.",
+          "trigger_combinator": "İlk gerçekleşen (varsayılan): tetikleyici veya dolan aralık görevi vadesi gelmiş yapar. Her ikisi gerekli: görev ancak tetikleyici ateşlendiğinde ve aralık dolduğunda vadesi gelir.",
+          "warning_days": "Vade tarihinden kaç gün önce uyarı gösterileceği.",
+          "go_back": "Kaydetmeden tetikleyici türü seçimine dönün."
+        }
+      },
       "compound_logic": {
         "title": "Bileşik Tetikleyici",
         "description": "Birden çok koşulun nasıl birleştirileceğini seçin.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Bu NFC etiketi zaten başka bir göreve bağlı.",
       "invalid_shopping_list_entity": "Alışveriş listesi bir yapılacaklar varlığı olmalıdır (todo.…).",
       "invalid_schedule": "Zamanlama eksik — en az bir haftanın gününü seçin (veya takvime bağlı bir görev için bir takvim).",
-      "invalid_delta_target": "Birikmiş kullanım sayılırken (delta modu) hedef değer 0'dan büyük olmalıdır."
+      "invalid_delta_target": "Birikmiş kullanım sayılırken (delta modu) hedef değer 0'dan büyük olmalıdır.",
+      "template_missing": "Bir şablon girin. Sabit bir metin hiç değişmez, bu yüzden kural olamaz.",
+      "template_too_long": "Şablon çok uzun (en fazla {max} karakter).",
+      "template_invalid": "Şablon çalışmıyor: {reason}",
+      "template_not_boolean": "Şablon {result} veriyor, doğru ya da yanlış değil."
     },
     "abort": {
       "already_configured": "Bu bakım nesnesi zaten yapılandırılmış.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Kontrol Listeleri",
           "advanced_schedule_time_visible": "Günün saatine göre zamanlama",
           "advanced_completion_actions_visible": "Tamamlama eylemleri",
-          "advanced_places_visible": "Yerler",
-          "advanced_beta_editor_visible": "Yeni görünüm ve görev düzenleyici"
+          "advanced_places_visible": "Yerler"
         },
         "data_description": {
           "advanced_adaptive_visible": "Görevler için EWA, Weibull analizi ve aralık önerilerini göster.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Adım adım tamamlama için görev kontrol listelerini göster.",
           "advanced_schedule_time_visible": "Görevlerin gece yarısı yerine günün belirli bir saatinde gecikmiş duruma geçmesine izin ver.",
           "advanced_completion_actions_visible": "Görev başına tamamlamada HA eylemi + önceden ayarlı değerlerle hızlı tamamlama QR'ı.",
-          "advanced_places_visible": "Başka bir yerde (Home Assistant bölgesi) bakımı yapılan nesneler: hatırlatmalar yalnızca biri oradayken, varışta bir mesaj.",
-          "advanced_beta_editor_visible": "Panelin tamamında Home Assistant'ın kendi denetimleri, otomasyon düzenleyicisindeki gibi kurallar olarak görevler ve her görevin izi. Varsayılan olarak açık; klasik görünüm için kapatın."
+          "advanced_places_visible": "Başka bir yerde (Home Assistant bölgesi) bakımı yapılan nesneler: hatırlatmalar yalnızca biri oradayken, varışta bir mesaj."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Günlük en fazla bildirim",
           "notification_bundling_enabled": "Bildirimleri grupla",
           "notification_bundle_threshold": "Gruplama eşiği",
+          "notification_walk_enabled": "Bir düğmeden sonra sıradaki görevi gönder",
           "notification_title_style": "Bildirim başlığı stili",
           "notification_title_prefix": "Bildirim başlığı ön eki",
           "notification_language": "Bildirim dili",
           "notify_completed": "Tamamlama bildirimleri",
+          "notify_completed_people": "Görevin kişilerine tamamlama haberi",
           "notify_event_only": "Yalnızca olayı tetikle, kendim hiçbir şey gönderme",
           "notify_extra_data": "Ek bildirim verisi (şablon)",
           "reminder_lead_days": "Ek hatırlatmalar (vadeden gün önce)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Günlük en fazla bildirim sayısı. Sınırsız için 0 yapın.",
           "notification_bundling_enabled": "Birden çok görev ilgi gerektirdiğinde tek bir özet bildirimi gönder.",
           "notification_bundle_threshold": "Gruplanmış bildirimi tetiklemek için gereken en az görev sayısı.",
+          "notification_walk_enabled": "Bir hatırlatmada Tamamla, Atla veya Ertele'ye basıldıktan sonra sıradaki en acil görevin hatırlatması kendi aralığını beklemeden hemen gönderilir. Böylece liste telefondan sırayla bitirilebilir. Sessiz saatler, tatil modu ve günlük sınır geçerli olmaya devam eder.",
           "notification_title_style": "Bildirimin BAŞLIĞI olarak ne görüneceği. Varsayılan, duruma özgü metni korur (örn. 'Bakım gecikti!'). Nesne adı / Görev adı, telefon bildirimleri üst üste yığıldığında yardımcı olur.",
           "notification_title_prefix": "Her başlık stilinde her bildirimin başlığının önüne eklenir; örneğin telefon birden fazla Home Assistant'tan hatırlatma alıyorsa evin adı. Boş = ön ek yok.",
           "notification_language": "Bildirimlerin başlık, metin ve düğmelerinin dili. Home Assistant dili = şimdiye kadarki gibi. Panel her kişinin kendi dilinde kalır.",
           "notify_completed": "Bir görev tamamlandığında ev halkına nedeniyle birlikte haber verir (panel, QR/NFC tarama, yapılacaklar listesi, ses, sensör toparlanması…). \"Yalnızca otomatik\" sadece kimsenin yerinde yapmadığı tamamlamaları bildirir: sensör toparlanması, alışveriş listesinde işaretleme, bir otomasyonun servis çağrısı.",
+          "notify_completed_people": "Kişileri olan bir görev için (rotasyon, \"Paylaşılanlar\" veya sorumlu kişi): tamamlama haberini kendi telefonlarından da alırlar. \"Diğer kişiler\" seçildiğinde görevi tamamlayan dışarıda kalır. \"Herkes\" seçildiğinde görevi tamamlayan, görev kendisinin olmasa bile haberi her zaman alır. Sessiz saatler, görevin sessize alınması ve günlük sınır ev mesajındaki gibi geçerlidir ve bir tamamlama bir kez sayılır. Tamamlama bildirimleri kapalıyken etkisi yoktur.",
           "notify_event_only": "Her bildirim maintenance_supporter_notification olayını tetikler. Bu açıkken teslimatın tamamını otomasyonun üstlenir — tekrar aralıkları, sessiz saatler ve günlük sınır olayın ne zaman geleceğine karar vermeye devam eder.",
           "notify_extra_data": "Jinja içeren JSON veya YAML, her notify çağrısının data alanına birleştirilir (senin anahtarların kazanır). Değişkenler: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Virgülle ayrılmış süreler, örn. 14, 3, 0 — eşleşen her günde bir ek hatırlatma gönderilir. Boş = kapalı.",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC etiket kimliği",
           "go_back": "Geri dön",
           "interval_anchor": "Aralık dayanağı",
-          "reading_unit": "Okuma birimi (okuma görevleri için, örn. kWh)",
+          "reading_unit": "Okuma birimi (örn. kWh, km)",
           "readings_text": "Sayaç okumaları (her satıra bir: Ad | Birim)",
           "season_months": "Mevsimsel pencere (aylar)",
           "ends_count": "Şu kadar tekrardan sonra biter",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Zamanlama türü",
           "custom_icon": "Görev simgesi",
           "go_back": "Geri dön",
-          "reading_unit": "Okuma birimi (okuma görevleri için, örn. kWh)"
+          "reading_unit": "Okuma birimi (örn. kWh, km)"
         },
         "data_description": {
           "name": "Bu görev için açıklayıcı bir ad (örn. 'Filtre Temizliği', 'Yağ Değişimi').",
@@ -1317,6 +1344,26 @@
           "warning_days": "Vade tarihinden kaç gün önce uyarı gösterileceği."
         }
       },
+      "opt_trigger_template": {
+        "title": "Şablon kuralı",
+        "description": "Bu şablon doğru olduğu sürece görevin zamanı gelmiştir. Şablon doğru ya da yanlış vermelidir, örneğin:\n\n`{example}`\n\nBir şablon kuralı kendine ait bir varlığı izlemez.",
+        "data": {
+          "value_template": "Şablon",
+          "interval_days": "Güvenlik aralığı",
+          "interval_unit": "Aralık birimi",
+          "trigger_combinator": "Tetikleyici ve aralığı birleştir",
+          "warning_days": "Vadeden önce uyarı günleri",
+          "go_back": "Geri dön",
+          "auto_complete_on_recovery": "Sensör düzelince otomatik tamamla"
+        },
+        "data_description": {
+          "value_template": "on gibi bir metin, bir sayı ya da bir hata yanıt değildir: görev o zaman olduğu gibi kalır. Şablonun okuduğu bir varlık kullanılamıyorken yanlış sayılmaz.",
+          "interval_days": "Sensör tetikleyicisine ek olarak isteğe bağlı zamana dayalı güvenlik aralığı.",
+          "interval_unit": "Aralık birimi: gün, hafta, ay veya yıl. Ay ve yıl takvimi izler.",
+          "trigger_combinator": "İlk gerçekleşen (varsayılan): tetikleyici veya dolan aralık görevi vadesi gelmiş yapar. Her ikisi gerekli: görev ancak tetikleyici ateşlendiğinde ve aralık dolduğunda vadesi gelir.",
+          "warning_days": "Vade tarihinden kaç gün önce uyarı gösterileceği."
+        }
+      },
       "object_settings": {
         "title": "Nesne Ayarları",
         "description": "Nesne ayrıntılarını düzenleyin.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "Arama bağlantısı {q} içeren bir http(s) URL olmalıdır.",
       "invalid_schedule": "Zamanlama eksik — en az bir haftanın gününü seçin (veya takvime bağlı bir görev için bir takvim).",
       "invalid_delta_target": "Birikmiş kullanım sayılırken (delta modu) hedef değer 0'dan büyük olmalıdır.",
-      "invalid_reminder_lead_days": "0 ile 365 arasında tam günleri virgülle ayırarak girin (ör. 14, 3, 0)."
+      "invalid_reminder_lead_days": "0 ile 365 arasında tam günleri virgülle ayırarak girin (ör. 14, 3, 0).",
+      "template_missing": "Bir şablon girin. Sabit bir metin hiç değişmez, bu yüzden kural olamaz.",
+      "template_too_long": "Şablon çok uzun (en fazla {max} karakter).",
+      "template_invalid": "Şablon çalışmıyor: {reason}",
+      "template_not_boolean": "Şablon {result} veriyor, doğru ya da yanlış değil."
     },
     "abort": {
       "entity_unavailable": "Seçilen varlık şu anda kullanılamıyor. Bir durum bildirdiğinde tekrar deneyin.",
@@ -1795,6 +1846,7 @@
         "runtime": "Çalışma Süresi",
         "due_date": "Son tarih (bir sensör bildirir)",
         "idle": "Hareketsizlik (günlerdir bir şey yok)",
+        "template": "Şablon (doğru ya da yanlış)",
         "compound": "Bileşik (Birden Çok Koşul)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Tüm tamamlamalar"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Yalnızca ev servisi",
+        "others": "Görevin diğer kişilerine de",
+        "everyone": "Görevin herkesine de, tamamlayana her zaman"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Varsayılan (duruma özgü başlık)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Düğmeler (telefonda yalnızca simgeler)",
-        "buttons": "Metinli düğmeler",
-        "icons": "Simgeler (klasik)"
+        "buttons": "Metinli düğmeler"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Kaç tanesi tamamen gitti. Boş bırakılırsa bir."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Hatırlatıcıları ertele",
+      "description": "Bir görevin hatırlatıcılarını ayarlardaki erteleme süresi boyunca sessize alır. Vade tarihi ve durum olduğu gibi kalır.",
+      "fields": {
+        "entity_id": {
+          "name": "Görev",
+          "description": "Bir veya daha fazla bakım görevinin sensörü."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Görevi ötele",
+      "description": "Bir görevin geçerli vade tarihini daha sonraki bir güne taşır. Görevin ritmi olduğu gibi kalır ve bir sonraki tamamlama ötelemeyi sona erdirir.",
+      "fields": {
+        "entity_id": {
+          "name": "Görev",
+          "description": "Bir veya daha fazla bakım görevinin sensörü."
+        },
+        "until": {
+          "name": "Yeni vade tarihi",
+          "description": "Görevin bunun yerine vadesinin geleceği gün. Geçmişte olamaz ve en fazla on yıl ileride olabilir."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Görevi duraklat",
+      "description": "Bir süre kullanılmayan bir şey için görevin planını dondurur: devam ettirilene kadar görevin vadesi gelmez, sensörleri izlenmez ve hiçbir bildirim gönderilmez.",
+      "fields": {
+        "entity_id": {
+          "name": "Görev",
+          "description": "Bir veya daha fazla bakım görevinin sensörü."
+        },
+        "until": {
+          "name": "Devam tarihi",
+          "description": "Duraklatmanın kendiliğinden sona erdiği gün. Belirtilmezse görev, devam ettirilene kadar duraklatılmış kalır."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Görevi devam ettir",
+      "description": "Bir görevin duraklatmasını sona erdirir. Yinelenen bir görev bugünden itibaren yeni bir döngüye başlar.",
+      "fields": {
+        "entity_id": {
+          "name": "Görev",
+          "description": "Bir veya daha fazla bakım görevinin sensörü."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Nesneyi duraklat",
+      "description": "Bir nesnenin ve tüm görevlerinin planlarını dondurur, örneğin kış boyunca: devam ettirilene kadar hiçbir şeyin vadesi gelmez ve hiçbir bildirim gönderilmez.",
+      "fields": {
+        "entry_id": {
+          "name": "Nesne",
+          "description": "Bakım nesnesi."
+        },
+        "until": {
+          "name": "Devam tarihi",
+          "description": "Duraklatmanın kendiliğinden sona erdiği gün. Belirtilmezse nesne, devam ettirilene kadar duraklatılmış kalır."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Nesneyi devam ettir",
+      "description": "Bir nesnenin duraklatmasını sona erdirir. Yinelenen görevleri bugünden itibaren yeni bir döngüye başlar.",
+      "fields": {
+        "entry_id": {
+          "name": "Nesne",
+          "description": "Bakım nesnesi."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Tatil modunu ayarla",
+      "description": "Tatil modunu açar veya kapatır ve tarihlerini ayarlar. Bildirimler tatil süresi ve tampon boyunca duraklatılır. Yalnızca sağlanan alanlar değişir.",
+      "fields": {
+        "enabled": {
+          "name": "Tatil modu",
+          "description": "Tatil modunun açık olup olmadığı."
+        },
+        "start": {
+          "name": "Başlangıç",
+          "description": "Tatilin ilk günü."
+        },
+        "end": {
+          "name": "Bitiş",
+          "description": "Tatilin son günü. Başlangıçtan önce olamaz."
+        },
+        "buffer_days": {
+          "name": "Tampon (gün)",
+          "description": "Dönüşten sonra bildirimlerin kaç gün daha duraklatılmış kalacağı."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Nesneyi güncelle",
+      "description": "Bir bakım nesnesinin ayrıntılarını değiştirir. Yalnızca sağlanan alanlar değişir.",
+      "fields": {
+        "entry_id": {
+          "name": "Nesne",
+          "description": "Bakım nesnesi."
+        },
+        "name": {
+          "name": "Ad",
+          "description": "Nesnenin/cihazın adı."
+        },
+        "area_id": {
+          "name": "Alan",
+          "description": "Cihazın atanacağı alan."
+        },
+        "manufacturer": {
+          "name": "Üretici",
+          "description": "Nesnenin üreticisi."
+        },
+        "model": {
+          "name": "Model",
+          "description": "Model adı veya numarası."
+        },
+        "serial_number": {
+          "name": "Seri numarası",
+          "description": "Nesnenin seri numarası."
+        },
+        "installation_date": {
+          "name": "Kurulum tarihi",
+          "description": "Bu nesnenin kurulduğu veya satın alındığı tarih."
+        },
+        "warranty_expiry": {
+          "name": "Garanti bitişi",
+          "description": "Garanti bitiş tarihi (varlık takibi ve hatırlatmalar için kullanılır)."
+        },
+        "documentation_url": {
+          "name": "Dokümantasyon URL'si",
+          "description": "Bir kılavuza veya satıcı sayfasına bağlantı; obsidian:// gibi bir uygulama bağlantısı da olur."
+        },
+        "notes": {
+          "name": "Notlar",
+          "description": "Nesne hakkında serbest biçimli notlar — parça numaraları, prosedürler, ayar hatırlatmaları vb."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Nesneyi sil",
+      "description": "Bir bakım nesnesini tüm görevleri, yedek parçaları, belgeleri ve geçmişiyle birlikte siler. Bu işlem geri alınamaz. Bunun yerine panelde arşivlemeyi düşünün.",
+      "fields": {
+        "entry_id": {
+          "name": "Nesne",
+          "description": "Bakım nesnesi."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Yedek parça sipariş edildi",
+      "description": "Bir yedek parça sipariş edildi ve daha sonra gelecek: sipariş parçaya not edilir ve satın alma hatırlatıcısı teslimatı bekler. Satın almanın kaydedilmesi veya hatırlatıcının tamamlanması siparişi kapatır.",
+      "fields": {
+        "entity_id": {
+          "name": "Yedek parça",
+          "description": "Bir veya daha fazla yedek parçanın stok sensörü."
+        },
+        "quantity": {
+          "name": "Miktar",
+          "description": "Kaç tane sipariş edildiği: parçanın paket boyutu varsa paket, yoksa birim. Boş bırakılırsa parçanın tamamlama miktarı."
+        },
+        "expected_date": {
+          "name": "Beklenen tarih",
+          "description": "Teslimatın beklendiği gün. Satın alma hatırlatıcısı o zamana kadar bekler."
+        },
+        "note": {
+          "name": "Not",
+          "description": "Siparişle ilgili bir not, örneğin mağaza veya sipariş numarası."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Yedek parça siparişini iptal et",
+      "description": "Sipariş gerçekleşmedi: parça artık siparişte değil ve stok azsa satın alma hatırlatıcısının vadesi yeniden gelir.",
+      "fields": {
+        "entity_id": {
+          "name": "Yedek parça",
+          "description": "Bir veya daha fazla yedek parçanın stok sensörü."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Nesneleri listele",
+      "description": "Otomasyonlar ve betikler için bakım nesnelerini (kimlik, ad, alan, duraklatılmış veya arşivlenmiş olup olmadığı ve görevlerinden kaçının yaklaşan, gecikmiş veya tetiklenmiş olduğu) döndürür."
+    },
+    "list_parts": {
+      "name": "Yedek parçaları listele",
+      "description": "Otomasyonlar ve betikler için yedek parçaları (stok sensörü, ad, stok, az olup olmadığı, açık bir sipariş) döndürür.",
+      "fields": {
+        "entry_id": {
+          "name": "Nesne",
+          "description": "Yalnızca bu bakım nesnesinin yedek parçalarını döndürür."
+        },
+        "low_only": {
+          "name": "Yalnızca azalanlar",
+          "description": "Yalnızca stoku sipariş eşiğinde veya altında olan parçaları döndürür."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} sayılan stoku olmayan bir yedek parça."
+    },
+    "already_paused": {
+      "message": "Zaten duraklatılmış."
+    },
+    "not_paused": {
+      "message": "Duraklatılmamış."
+    },
+    "template_missing": {
+      "message": "Bir şablon girin. Sabit bir metin hiç değişmez, bu yüzden kural olamaz."
+    },
+    "template_too_long": {
+      "message": "Şablon çok uzun (en fazla {max} karakter)."
+    },
+    "template_invalid": {
+      "message": "Şablon çalışmıyor: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Şablon {result} veriyor, doğru ya da yanlış değil."
+    },
+    "template_admin_only": {
+      "message": "Bir şablon kuralını yalnızca bir yönetici ekleyebilir veya değiştirebilir."
     }
   },
   "triggers": {

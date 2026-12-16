@@ -253,6 +253,9 @@ class MaintenanceSensor(MaintenanceEntity, SensorEntity):
             # (state_attr(..., 'priority') == 'high'). Always present — tasks
             # without an explicit value are "normal", the model default.
             "priority": task.get("priority") or DEFAULT_TASK_PRIORITY,
+            # D#316: the task's labels, so a template can pick tasks by one
+            # ('vacuum' in state_attr(..., 'labels')). Always a list.
+            "labels": [label for label in (task.get("labels") or []) if isinstance(label, str)],
             # #210 / #232: who it is for, the same fields list_tasks rows
             # carry, so an automation or a dashboard template can pick one
             # person's tasks (responsible, shared with, and who it is meant
@@ -309,6 +312,10 @@ class MaintenanceSensor(MaintenanceEntity, SensorEntity):
                 attrs["trigger_days_before"] = trigger_config.get("trigger_days_before", 0)
             elif ttype == "idle":
                 attrs["trigger_idle_days"] = trigger_config.get("trigger_idle_days")
+            elif ttype == "template":
+                # The template itself stays out of the attributes (it is the
+                # user's text, and the recorder would keep every edit).
+                attrs["trigger_problem"] = result.trigger_problem
             elif ttype == "compound":
                 attrs["compound_logic"] = trigger_config.get("compound_logic") or "AND"
                 conditions = trigger_config.get("conditions", [])
@@ -412,10 +419,11 @@ class MaintenanceSensor(MaintenanceEntity, SensorEntity):
         if not trigger_config:
             return
 
-        # Compound triggers have entity_ids inside conditions, not at top level
-        is_compound = trigger_config.get("type") == "compound"
+        # Compound triggers have entity_ids inside conditions, not at top
+        # level, and a template rule has none at all.
+        own_entities = trigger_config.get("type") not in ("compound", "template")
         entity_ids = normalize_entity_ids(trigger_config)
-        if not entity_ids and not is_compound:
+        if not entity_ids and own_entities:
             return
 
         try:
@@ -439,7 +447,7 @@ class MaintenanceSensor(MaintenanceEntity, SensorEntity):
             _LOGGER.debug(
                 "Trigger setup for %s monitoring %s",
                 self.entity_id,
-                entity_ids if not is_compound else "[compound]",
+                entity_ids if own_entities else f"[{trigger_config.get('type')}]",
             )
         except (HomeAssistantError, ValueError, TypeError, KeyError):
             _LOGGER.exception("Failed to set up triggers for %s", self.entity_id)
@@ -560,6 +568,17 @@ class MaintenanceSensor(MaintenanceEntity, SensorEntity):
         if new_status != old_status or result.trigger_active != prev_active:
             self.async_write_ha_state()
         return prev_active and not result.trigger_active
+
+    @callback
+    def async_note_trigger_problem(self, problem: str | None) -> None:
+        """A template rule gives no answer, and why (None: it answers again).
+        Shown at once, like the status the trigger sets; the coordinator's
+        next refresh renders the template itself and carries its own."""
+        result = self._task_result
+        if result is None or result.trigger_problem == problem:
+            return
+        result.trigger_problem = problem
+        self.async_write_ha_state()
 
     def _aggregate(self, entity_logic: str, states: dict[str, bool] | None = None) -> bool:
         """The task-level latch of a multi-entity trigger ("all" / "any")."""

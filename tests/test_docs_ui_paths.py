@@ -12,7 +12,8 @@ that had changed ("Shopping search URL" reads "Shopping search link").
 Checked: every path that starts at the panel's Settings, at the Add ▾ menu,
 at a ⋮ menu or at the integration's Configure dialog. The step after
 Settings must be a section of the panel's Settings page (an <h3> of
-settings-view.ts); every later step a label of the panel
+settings-view.ts or of its section modules in settings/); every later step a
+label of the panel
 (frontend-src/locales/en.json); after Configure, a label of the options flow
 (strings.json). Paths through Home Assistant's own pages (Settings →
 Devices & services → …) carry Home Assistant's labels and are checked from
@@ -99,7 +100,11 @@ def _strings(node: object) -> list[str]:
 def _labels() -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
     """(Settings sections, panel labels, options-flow labels)."""
     en = json.loads((_COMPONENT / "frontend-src" / "locales" / "en.json").read_text(encoding="utf-8"))
-    view = (_COMPONENT / "frontend-src" / "components" / "settings-view.ts").read_text(encoding="utf-8")
+    # The page's sections are drawn by one module each (frontend-src/settings/).
+    src = _COMPONENT / "frontend-src"
+    view = "\n".join(
+        p.read_text(encoding="utf-8") for p in (src / "components" / "settings-view.ts", *sorted((src / "settings").glob("*.ts")))
+    )
     sections = [en[key] for key in re.findall(r'<h3[^>]*>\s*\$\{t\("([a-z_]+)"', view)]
     assert len(sections) >= 10, "settings-view.ts sections not found — update this test's section pattern"
     options = json.loads((_COMPONENT / "strings.json").read_text(encoding="utf-8"))["options"]

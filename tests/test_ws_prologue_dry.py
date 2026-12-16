@@ -252,7 +252,9 @@ def test_no_inline_task_prologue_in_ws_handlers() -> None:
 
 
 def test_date_fromisoformat_only_in_parse_helper() -> None:
-    """``date.fromisoformat`` in the WS layer is ``_parse_iso_date``'s job.
+    """``date.fromisoformat`` in the WS layer is ``_parse_iso_date``'s job,
+    and that hands the string to ``domain.errors.parse_day`` (the one place
+    a refused day gets its error, for every surface).
 
     Documented exceptions: ``dashboard.py`` (schedule preview — out of this
     round's scope) and ``helpers.dates.parse_iso_date`` for non-WS-error
@@ -261,11 +263,12 @@ def test_date_fromisoformat_only_in_parse_helper() -> None:
     offenders = {
         name: len(pattern.findall(text))
         for name, text in _ws_sources().items()
-        if pattern.search(text) and name not in ("__init__.py", "dashboard.py")
+        if pattern.search(text) and name != "dashboard.py"
     }
     assert not offenders, f"inline date.fromisoformat in websocket/: {offenders} — use _parse_iso_date / parse_iso_date"
-    init_text = _ws_sources()["__init__.py"]
-    assert len(pattern.findall(init_text)) == 1, "exactly one date.fromisoformat call: inside _parse_iso_date"
+    domain = (Path(__file__).parent.parent / "custom_components" / "maintenance_supporter" / "domain").glob("*.py")
+    calls = {path.name: len(pattern.findall(path.read_text(encoding="utf-8"))) for path in domain}
+    assert {name: n for name, n in calls.items() if n} == {"errors.py": 1}, "exactly one date.fromisoformat call: inside parse_day"
 
 
 def test_store_reach_only_via_get_store() -> None:

@@ -3,7 +3,8 @@
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import { t, langOf } from "./styles";
-import type { HomeAssistant, CardConfig, MaintenanceObjectResponse, SavedView } from "./types";
+import type { HomeAssistant, CardConfig, HAUser, MaintenanceObjectResponse, SavedView } from "./types";
+import { CURRENT_USER } from "./helpers/assignees";
 import { STATUS_ORDER } from "./status-constants";
 import { TASK_PRIORITIES_HIGH_FIRST } from "./helpers/task-choices";
 // #234: HA loads ha-textfield lazily; in the card editor it could stay an
@@ -17,6 +18,7 @@ export class MaintenanceSupporterCardEditor extends LitElement {
   @state() private _loadingObjects = true;
   @state() private _loadError = false;
   @state() private _views: SavedView[] = [];
+  @state() private _users: HAUser[] = [];
 
   private _objectsLoaded = false;
 
@@ -57,6 +59,15 @@ export class MaintenanceSupporterCardEditor extends LitElement {
       this._views = res.views || [];
     } catch {
       this._views = [];
+    }
+    // The people for the person filter (#310); best-effort like the views.
+    try {
+      const res = await this.hass.connection.sendMessagePromise({
+        type: "maintenance_supporter/users/list",
+      }) as { users: HAUser[] };
+      this._users = res.users || [];
+    } catch {
+      this._users = [];
     }
   }
 
@@ -109,7 +120,7 @@ export class MaintenanceSupporterCardEditor extends LitElement {
   }
 
   /** A configured value that matches nothing any more — only unticked. */
-  private _dropStale(key: "filter_objects" | "filter_labels", value: string): void {
+  private _dropStale(key: "filter_objects" | "filter_labels" | "filter_users", value: string): void {
     this._valueChanged(key, (this._config[key] || []).filter((v) => v !== value));
   }
 
@@ -125,6 +136,12 @@ export class MaintenanceSupporterCardEditor extends LitElement {
     this._valueChanged("filter_areas", [...current]);
   }
 
+  private _toggleUser(userId: string, on: boolean): void {
+    const current = new Set(this._config.filter_users || []);
+    if (on) current.add(userId); else current.delete(userId);
+    this._valueChanged("filter_users", [...current]);
+  }
+
   private _togglePriority(priority: string, on: boolean): void {
     const current = new Set(this._config.filter_priority || []);
     if (on) current.add(priority); else current.delete(priority);
@@ -132,12 +149,15 @@ export class MaintenanceSupporterCardEditor extends LitElement {
   }
 
   private _onEntitiesChanged = (e: CustomEvent<{ value: string[] }>): void => {
+    // The selector's own event stops here: its `value` would read as the
+    // card's whole config one level up.
+    e.stopPropagation();
     this._valueChanged("entity_ids", e.detail.value || []);
   };
 
   /** A configured object or label that no longer exists: shown struck
    *  through and ticked, so it can be unticked. */
-  private _staleRow(key: "filter_objects" | "filter_labels", value: string) {
+  private _staleRow(key: "filter_objects" | "filter_labels" | "filter_users", value: string) {
     return html`
       <label class="object-row stale">
         <input type="checkbox" .checked=${true} @change=${() => this._dropStale(key, value)} />
@@ -179,6 +199,12 @@ export class MaintenanceSupporterCardEditor extends LitElement {
       .sort((a, b) => a.name.localeCompare(b.name));
     const selectedLabels = new Set(this._config.filter_labels || []);
     const selectedPriorities = new Set(this._config.filter_priority || []);
+    // People (#310): the household's accounts, with "whoever is looking" on
+    // top. An id nobody carries any more stays visible to be unticked.
+    const selectedUsers = new Set(this._config.filter_users || []);
+    const userRows = [...this._users].sort((a, b) => a.name.localeCompare(b.name));
+    const knownUsers = new Set([CURRENT_USER, ...this._users.map((u) => u.id)]);
+    const staleUsers = this._users.length ? [...selectedUsers].filter((v) => !knownUsers.has(v)) : [];
     // Labels are free-form per task, so the picker offers exactly the ones in
     // use — an empty list simply hides the section.
     const labelNames = [
@@ -300,19 +326,46 @@ export class MaintenanceSupporterCardEditor extends LitElement {
           </div>
           <div class="field-help">${t("card_filter_priority_help", L)}</div>
         </div>
+        ${userRows.length > 0 || selectedUsers.size > 0 ? html`
+        <div class="field users-field">
+          <div class="field-label">${t("task_section_people", L)}</div>
+          <div class="object-list">
+            <label class="object-row">
+              <input type="checkbox" data-user=${CURRENT_USER}
+                .checked=${selectedUsers.has(CURRENT_USER)}
+                @change=${(e: Event) => this._toggleUser(CURRENT_USER, (e.target as HTMLInputElement).checked)} />
+              <span>${t("card_filter_users_me", L)}</span>
+            </label>
+            ${userRows.map((u) => html`
+              <label class="object-row">
+                <input type="checkbox" data-user=${u.id}
+                  .checked=${selectedUsers.has(u.id)}
+                  @change=${(e: Event) => this._toggleUser(u.id, (e.target as HTMLInputElement).checked)} />
+                <span>${u.name}</span>
+              </label>
+            `)}
+            ${staleUsers.map((value) => this._staleRow("filter_users", value))}
+          </div>
+          <div class="field-help">${t("card_filter_users_help", L)}</div>
+        </div>` : nothing}
 
         <!-- Entity-id filter (HA-native pattern). Limited to our integration's
-             sensor + binary_sensor entities via includeEntities so the picker
-             stays usable on installs with thousands of entities. -->
+             sensor + binary_sensor entities so the picker stays usable on
+             installs with thousands of entities. Through ha-selector, which
+             the dashboard editor has registered and which loads the picker
+             itself: ha-entities-picker is not registered there, and the
+             field was a label with nothing under it (browser walkthrough
+             2026-12-13). -->
         <div class="field">
           <div class="field-label">${t("card_filter_entities", L)}</div>
-          <ha-entities-picker
+          <ha-selector
+            class="entity-filter"
             .hass=${this.hass}
+            .selector=${{ entity: { multiple: true, include_entities: ourEntities } }}
             .value=${this._config.entity_ids || []}
-            .includeDomains=${["sensor", "binary_sensor"]}
-            .includeEntities=${ourEntities}
+            .required=${false}
             @value-changed=${this._onEntitiesChanged}
-          ></ha-entities-picker>
+          ></ha-selector>
           <div class="field-help">${t("card_filter_entities_help", L)}</div>
         </div>
 
@@ -371,14 +424,10 @@ export class MaintenanceSupporterCardEditor extends LitElement {
         <label class="editor-select">
           <span>${t("card_action_style", L)}</span>
           <select
-            .value=${this._config.action_style ?? ""}
-            @change=${(e: Event) => {
-              const v = (e.target as HTMLSelectElement).value;
-              this._valueChanged("action_style", v === "" ? undefined : v);
-            }}
+            .value=${this._config.action_style === "icons" ? "icons" : ""}
+            @change=${(e: Event) => this._valueChanged("action_style", (e.target as HTMLSelectElement).value || undefined)}
           >
-            <option value="" ?selected=${!this._config.action_style}>${t("row_actions_follow", L)}</option>
-            <option value="buttons" ?selected=${this._config.action_style === "buttons"}>${t("row_actions_buttons", L)}</option>
+            <option value="" ?selected=${this._config.action_style !== "icons"}>${t("row_actions_buttons", L)}</option>
             <option value="icons" ?selected=${this._config.action_style === "icons"}>${t("row_actions_icons", L)}</option>
           </select>
         </label>

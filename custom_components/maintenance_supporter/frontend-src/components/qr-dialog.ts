@@ -13,9 +13,10 @@ import { ellipsize, formatCost, formatDuration, langOf, t } from "../styles";
 import { quickCompleteValues, type QuickCompleteValues } from "../helpers/quick-complete";
 import { downloadTextFile } from "../helpers/download";
 // document.write contexts: the apostrophe too (its own copy left it out).
+import { offerPrintLink } from "../helpers/document-url";
 import { escapeHtml } from "../helpers/html-escape";
-import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { notice } from "../helpers/notice";
+import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
 
 interface QrResult {
   svg_data_uri: string;
@@ -202,13 +203,6 @@ export class MaintenanceQrDialog extends LitElement {
       .join(" ");
     const w = window.open("", "_blank", "width=600,height=500");
     const L = this._dialogLang;
-    if (!w) {
-      // No window (Home Assistant's iOS and macOS apps, a popup blocker):
-      // Print did nothing at all (review 2026-12-06, L7f). Said in the
-      // dialog, which stays open with the codes and their downloads.
-      this._printNote = t("print_no_tab", L);
-      return;
-    }
     this._printNote = "";
     const safeTitle = escapeHtml(title);
     const safeSub = escapeHtml(subtitle);
@@ -219,7 +213,9 @@ export class MaintenanceQrDialog extends LitElement {
     const completeLabel = escapeHtml(t("qr_action_complete", L));
     const quickLabel = escapeHtml(t("qr_action_quick_complete", L));
 
-    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8">
+    // `live`: in a window of our own the sheet asks for the print dialog
+    // itself. The page the server gives back runs no script.
+    const sheet = (live: boolean): string => `<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <title>${safeTitle}</title>
 <style>
@@ -241,7 +237,7 @@ export class MaintenanceQrDialog extends LitElement {
 ${safeSub ? `<div class="sub">${safeSub}</div>` : ""}
 <div class="qr-row">
   <div class="qr-col">
-    <img src="${sanitizeDataUri(this._viewResult.svg_data_uri)}" alt="QR Info" />
+    <img src="${sanitizeDataUri(r.svg_data_uri)}" alt="QR Info" />
     <div class="qr-label">${viewLabel}</div>
   </div>
   ${hasComplete ? `<div class="qr-col">
@@ -253,9 +249,21 @@ ${safeSub ? `<div class="sub">${safeSub}</div>` : ""}
     <div class="qr-label">${quickLabel}</div>
   </div>` : ""}
 </div>
-<div class="url">${escapeHtml(this._viewResult.url)}</div>
-<script>setTimeout(()=>window.print(),300)<\/script>
-</body></html>`);
+<div class="url">${escapeHtml(r.url)}</div>
+${live ? "<script>setTimeout(()=>window.print(),300)<\/script>" : ""}
+</body></html>`;
+    if (!w) {
+      // No window (Home Assistant's iOS and macOS apps, a popup blocker):
+      // Print did nothing at all (review 2026-12-06, L7f). The sheet is
+      // left with the server and offered as a link; where that fails it is
+      // said in the dialog, which stays open with the codes and their
+      // downloads.
+      void offerPrintLink(this.hass, sheet(false), L, false).then((offered) => {
+        if (!offered) this._printNote = t("print_no_tab", L);
+      });
+      return;
+    }
+    w.document.write(sheet(true));
     w.document.close();
   }
 
@@ -289,8 +297,8 @@ ${safeSub ? `<div class="sub">${safeSub}</div>` : ""}
       : `${t("qr_code", L)}: ${this._objectName}`;
     const hasResults = !!this._viewResult;
     return html`
-      <ha-dialog open .headerTitle=${headerTitle(heading)} @closed=${this._close}>
-        ${titleLine(heading)}
+      <ha-dialog open .headerTitle=${headerTitleProp(heading)} .accessibleLabel=${accessibleLabelProp(heading)} @closed=${this._close}>
+        ${dialogTitleSlot(heading)}
         <div class="content">
           ${this._loading
             ? html`<div class="loading">${t("qr_generating", L)}</div>`
@@ -383,17 +391,14 @@ ${safeSub ? `<div class="sub">${safeSub}</div>` : ""}
   }
 
   static styles = css`
-    .dialog-title {
-      font-size: 18px;
-      font-weight: 500;
-      padding-bottom: 12px;
-    }
     .content {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
-      min-width: 300px;
+      /* Never wider than a 320 px phone leaves beside the dialog's own
+         24 px on each side: the fixed floor cut the fields off there. */
+      min-width: min(300px, calc(100vw - 48px));
     }
     .dialog-actions {
       display: flex;
@@ -489,7 +494,7 @@ ${safeSub ? `<div class="sub">${safeSub}</div>` : ""}
       display: flex;
       gap: 4px;
       background: var(--divider-color, #e0e0e0);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       padding: 3px;
     }
     .toggle-btn {

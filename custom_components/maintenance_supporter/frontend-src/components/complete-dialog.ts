@@ -16,12 +16,11 @@ import { PhotoUploadController, type ReleasedUploads } from "../helpers/photo-up
 import { haToast } from "../helpers/toast";
 import { parseDurationMinutes } from "../helpers/duration";
 import "./ms-date-field";
-import type { MsDateField } from "./ms-date-field";
+import { focusInvalidDate } from "../helpers/date-fields";
 import "./ms-cost-input";
 import "./ms-photo-picker";
 import { photoPickerStyles } from "./ms-photo-picker";
 import type { QuickCompleteValues } from "../helpers/quick-complete";
-import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { notice } from "../helpers/notice";
 import { checkField } from "../helpers/check-field";
 import { awayOf, defaultDoneBy, doneByChoices, keepsTurnFor, type RotatingTask } from "../helpers/stand-in";
@@ -30,6 +29,7 @@ import { personOf, renderPersonAvatar } from "../helpers/person";
 import { UserService } from "../user-service";
 import { personStyles } from "../styles";
 import { typed } from "../helpers/typed-value";
+import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
 
 /** The server's bounds (websocket USED_PARTS_FIELD quantity / task/complete
  *  restock_quantity) — validated on save with a message, never dropped.
@@ -317,11 +317,7 @@ export class MaintenanceCompleteDialog extends LitElement {
     this._photos.clearError();
     // A date typed wrong says so under its field: the purchase is not booked
     // with the date that stood there before.
-    const wrongDate = this.shadowRoot?.querySelector<MsDateField>(".restock-expires ms-date-field");
-    if (wrongDate?.invalid) {
-      wrongDate.focus();
-      return;
-    }
+    if (focusInvalidDate(this.shadowRoot)) return;
     const data: Record<string, unknown> = {
       type: "maintenance_supporter/task/complete",
       entry_id: this.entryId,
@@ -649,8 +645,8 @@ export class MaintenanceCompleteDialog extends LitElement {
     const L = this.lang || langOf(this.hass);
     const error = this._error || this._photos.errorText(L);
     return html`
-      <ha-dialog open .headerTitle=${headerTitle(`${t("complete_title", L)}${this.taskName}`)} @closed=${this._close}>
-        ${titleLine(`${t("complete_title", L)}${this.taskName}`)}
+      <ha-dialog open .headerTitle=${headerTitleProp(`${t("complete_title", L)}${this.taskName}`)} .accessibleLabel=${accessibleLabelProp(`${t("complete_title", L)}${this.taskName}`)} @closed=${this._close}>
+        ${dialogTitleSlot(`${t("complete_title", L)}${this.taskName}`)}
         ${this.phaseLabel ? html`<div class="phase-line">${t("phase_current", L)}: ${this.phaseLabel}</div>` : nothing}
         ${this.requireTagScan && !this.viaTagScan ? html`<div class="scan-required-note">${t("require_tag_scan_hint", L)}</div>` : nothing}
         <div class="content">
@@ -668,7 +664,7 @@ export class MaintenanceCompleteDialog extends LitElement {
                 <span class="field-label">${t("readings_section", L)}</span>
                 ${this.readings.map((slot) => this._renderReadingField(slot, L))}
               </div>`
-            : this.taskType === "reading"
+            : this.taskType === "reading" || this.readingUnit
             ? html`
               <label class="field">
                 <span class="field-label">${t("reading_value_label", L)}${this.readingUnit ? ` (${this.readingUnit})` : ""}</span>
@@ -882,15 +878,10 @@ export class MaintenanceCompleteDialog extends LitElement {
       text-decoration: underline dotted;
       text-underline-offset: 2px;
     }
-    .dialog-title {
-      font-size: 18px;
-      font-weight: 500;
-      padding-bottom: 12px;
-    }
     .scan-required-note {
       margin: -4px 0 12px;
       padding: 8px 10px;
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       background: rgba(255, 152, 0, 0.12);
       color: var(--primary-text-color);
       font-size: 13px;
@@ -905,7 +896,9 @@ export class MaintenanceCompleteDialog extends LitElement {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      min-width: 300px;
+      /* Never wider than a 320 px phone leaves beside the dialog's own
+         24 px on each side: the fixed floor cut the fields off there. */
+      min-width: min(300px, calc(100vw - 48px));
     }
     .dialog-actions {
       display: flex;
@@ -933,7 +926,7 @@ export class MaintenanceCompleteDialog extends LitElement {
        unlabelled foreign pool is indistinguishable from an own part. */
     .used-part-owner { color: var(--secondary-text-color); }
     .used-part-qty {
-      width: 76px; padding: 6px 8px; border-radius: var(--ms-radius-6, 6px); font: inherit; font-size: 14px;
+      width: 76px; padding: 6px 8px; border-radius: var(--ha-border-radius-md, 8px); font: inherit; font-size: 14px;
       border: 1px solid var(--divider-color);
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color);

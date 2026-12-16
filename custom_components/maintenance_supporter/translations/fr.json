@@ -115,7 +115,7 @@
           "schedule_type": "Type de planification",
           "custom_icon": "Icône de tâche",
           "go_back": "Retour",
-          "reading_unit": "Unité de relevé (pour les tâches de relevé, p. ex. kWh)"
+          "reading_unit": "Unité de relevé (p. ex. kWh, km)"
         },
         "data_description": {
           "name": "Un nom descriptif pour cette tâche (ex. : 'Nettoyage filtre', 'Vidange').",
@@ -371,6 +371,27 @@
           "go_back": "Retourner à la sélection du type de déclencheur sans sauvegarder."
         }
       },
+      "trigger_template": {
+        "title": "Règle par modèle",
+        "description": "La tâche est due tant que ce modèle est vrai. Le modèle doit donner vrai ou faux, par exemple :\n\n`{example}`\n\nUne règle par modèle ne surveille aucune entité propre.",
+        "data": {
+          "value_template": "Modèle",
+          "interval_days": "Intervalle de sécurité",
+          "interval_unit": "Unité d'intervalle",
+          "trigger_combinator": "Combiner déclencheur et intervalle",
+          "warning_days": "Jours d'avertissement avant échéance",
+          "go_back": "Retour",
+          "auto_complete_on_recovery": "Terminer automatiquement quand le capteur se rétablit"
+        },
+        "data_description": {
+          "value_template": "Un texte comme on, un nombre ou une erreur n'est pas une réponse : la tâche reste alors telle quelle. Un faux ne compte pas tant qu'une entité lue par le modèle est indisponible.",
+          "interval_days": "Intervalle de sécurité temporel optionnel en plus du déclencheur capteur.",
+          "interval_unit": "Unité de l'intervalle : jours, semaines, mois ou années. Les mois et années suivent le calendrier.",
+          "trigger_combinator": "Premier atteint (défaut) : le déclencheur ou l'intervalle écoulé rend la tâche due. Les deux requis : la tâche n'est due qu'une fois le déclencheur activé et l'intervalle écoulé.",
+          "warning_days": "Nombre de jours avant l'échéance pour afficher un avertissement.",
+          "go_back": "Retourner à la sélection du type de déclencheur sans sauvegarder."
+        }
+      },
       "compound_logic": {
         "title": "Déclencheur composé",
         "description": "Choisissez comment combiner les conditions multiples.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Ce tag NFC est déjà lié à une autre tâche.",
       "invalid_shopping_list_entity": "La liste de courses doit être une entité de tâches (todo.…).",
       "invalid_schedule": "Le planning est incomplet — choisissez au moins un jour de la semaine (ou un calendrier pour une tâche pilotée par calendrier).",
-      "invalid_delta_target": "En mode delta (comptage de l'usage cumulé), la valeur cible doit être supérieure à 0."
+      "invalid_delta_target": "En mode delta (comptage de l'usage cumulé), la valeur cible doit être supérieure à 0.",
+      "template_missing": "Saisissez un modèle. Un texte fixe ne change jamais et ne peut donc pas être une règle.",
+      "template_too_long": "Le modèle est trop long ({max} caractères au maximum).",
+      "template_invalid": "Le modèle ne fonctionne pas : {reason}",
+      "template_not_boolean": "Le modèle donne {result}, et non vrai ou faux."
     },
     "abort": {
       "already_configured": "Cet objet de maintenance est déjà configuré.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Listes de contrôle",
           "advanced_schedule_time_visible": "Planification à l'heure",
           "advanced_completion_actions_visible": "Actions de finalisation",
-          "advanced_places_visible": "Lieux",
-          "advanced_beta_editor_visible": "Nouvelle interface et éditeur de tâches"
+          "advanced_places_visible": "Lieux"
         },
         "data_description": {
           "advanced_adaptive_visible": "Afficher l'analyse EWA, Weibull et les suggestions d'intervalle pour les tâches.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Afficher les listes de contrôle pour la réalisation étape par étape des tâches.",
           "advanced_schedule_time_visible": "Permettre aux tâches d'arriver à échéance à une heure précise plutôt qu'à minuit.",
           "advanced_completion_actions_visible": "Action HA par tâche lors de la finalisation + QR de finalisation rapide avec valeurs pré-définies.",
-          "advanced_places_visible": "Objets entretenus à un autre endroit (une zone Home Assistant) : rappels seulement quand quelqu'un y est, et un message à l'arrivée.",
-          "advanced_beta_editor_visible": "Les commandes de Home Assistant dans tout le panneau, les tâches sous forme de règles comme dans l'éditeur d'automatisations, et une trace de chaque tâche. Activé par défaut ; désactivez-le pour l'interface classique."
+          "advanced_places_visible": "Objets entretenus à un autre endroit (une zone Home Assistant) : rappels seulement quand quelqu'un y est, et un message à l'arrivée."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Notifications max par jour",
           "notification_bundling_enabled": "Regrouper les notifications",
           "notification_bundle_threshold": "Seuil de regroupement",
+          "notification_walk_enabled": "Envoyer la tâche suivante après un bouton",
           "notification_title_style": "Style du titre de notification",
           "notification_title_prefix": "Préfixe du titre de notification",
           "notification_language": "Langue des notifications",
           "notify_completed": "Notifications d'achèvement",
+          "notify_completed_people": "Info d'achèvement pour les personnes de la tâche",
           "notify_event_only": "Déclencher seulement l'événement, ne rien envoyer moi-même",
           "notify_extra_data": "Données de notification supplémentaires (modèle)",
           "reminder_lead_days": "Rappels supplémentaires (jours avant l'échéance)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Nombre maximum de notifications par jour. Définir à 0 pour illimité.",
           "notification_bundling_enabled": "Envoyer une notification résumée lorsque plusieurs tâches nécessitent attention.",
           "notification_bundle_threshold": "Nombre minimum de tâches pour déclencher une notification groupée.",
+          "notification_walk_enabled": "Après Terminé, Passer ou Rappeler plus tard sur un rappel, le rappel de la tâche la plus urgente suivante est envoyé tout de suite au lieu d'attendre son propre intervalle. La liste se parcourt ainsi depuis le téléphone. Les heures de silence, le mode vacances et la limite quotidienne s'appliquent toujours.",
           "notification_title_style": "Ce qui apparaît comme TITRE de la notification. Par défaut, le texte par statut est conservé (p. ex. « Maintenance en retard ! »). Nom de l'objet / tâche aide quand le téléphone empile les notifications.",
           "notification_title_prefix": "Placé devant le titre de chaque notification, quel que soit le style, p. ex. le nom du logement quand le téléphone reçoit des rappels de plusieurs Home Assistant. Vide = aucun préfixe.",
           "notification_language": "La langue des titres, textes et boutons des notifications. Langue de Home Assistant = comme avant. Le panneau garde la langue de chaque personne.",
           "notify_completed": "Une info pour le foyer quand une tâche est terminée, avec la raison (panneau, scan QR/NFC, liste de tâches, voix, retour du capteur…). « Automatiques seulement » n'annonce que les achèvements que personne n'a faits sur place : retour du capteur, case cochée dans la liste de courses, appel de service d'une automatisation.",
+          "notify_completed_people": "Pour une tâche avec des personnes (une rotation, « Partagée avec » ou une personne responsable) : elles reçoivent aussi l'info d'achèvement sur leurs propres téléphones. Avec « les autres personnes », celle qui a terminé la tâche est laissée de côté. Avec « toutes les personnes », celle qui a terminé la tâche reçoit toujours l'info, même si la tâche n'est pas la sienne. Les heures calmes, la mise en sourdine de la tâche et le plafond quotidien s'appliquent comme pour le message du foyer, et un achèvement compte une fois. Sans effet tant que les notifications d'achèvement sont désactivées.",
           "notify_event_only": "Chaque notification déclenche l'événement maintenance_supporter_notification. Avec cette option, votre automatisation assure toute la livraison — les intervalles de rappel, les heures calmes et la limite quotidienne décident toujours du moment de l'événement.",
           "notify_extra_data": "JSON ou YAML avec Jinja, fusionné dans les data de chaque appel notify (vos clés l'emportent). Variables : kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Délais séparés par des virgules, p. ex. 14, 3, 0 — un rappel supplémentaire est envoyé chaque jour correspondant. Vide = désactivé.",
@@ -740,14 +767,14 @@
         "data": {
           "action_complete_enabled": "Afficher le bouton 'Terminer'",
           "action_skip_enabled": "Afficher le bouton 'Passer'",
-          "action_snooze_enabled": "Afficher le bouton 'Reporter'",
+          "action_snooze_enabled": "Afficher le bouton 'Rappeler plus tard'",
           "snooze_duration_hours": "Durée du report (heures)"
         },
         "data_description": {
           "action_complete_enabled": "Ajoute un bouton pour marquer la tâche comme terminée directement depuis la notification.",
           "action_skip_enabled": "Ajoute un bouton pour passer le cycle de maintenance actuel depuis la notification.",
           "action_snooze_enabled": "Ajoute un bouton pour reporter le rappel de notification.",
-          "snooze_duration_hours": "Durée du report des notifications lorsque le bouton reporter est pressé."
+          "snooze_duration_hours": "Durée du report des notifications lorsque le bouton « Rappeler plus tard » est pressé."
         }
       },
       "budget_settings": {
@@ -845,7 +872,7 @@
           "nfc_tag_id": "ID de tag NFC",
           "go_back": "Retour",
           "interval_anchor": "Ancrage d'intervalle",
-          "reading_unit": "Unité de relevé (pour les tâches de relevé, p. ex. kWh)",
+          "reading_unit": "Unité de relevé (p. ex. kWh, km)",
           "readings_text": "Relevés (un par ligne : Nom | Unité)",
           "season_months": "Fenetre saisonniere (mois)",
           "ends_count": "Se termine apres (nombre de fois)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Type de planification",
           "custom_icon": "Icône de tâche",
           "go_back": "Retour",
-          "reading_unit": "Unité de relevé (pour les tâches de relevé, p. ex. kWh)"
+          "reading_unit": "Unité de relevé (p. ex. kWh, km)"
         },
         "data_description": {
           "name": "Un nom descriptif pour cette tâche (ex. 'Nettoyage du filtre', 'Vidange').",
@@ -1317,6 +1344,26 @@
           "warning_days": "Nombre de jours avant l'échéance pour afficher un avertissement."
         }
       },
+      "opt_trigger_template": {
+        "title": "Règle par modèle",
+        "description": "La tâche est due tant que ce modèle est vrai. Le modèle doit donner vrai ou faux, par exemple :\n\n`{example}`\n\nUne règle par modèle ne surveille aucune entité propre.",
+        "data": {
+          "value_template": "Modèle",
+          "interval_days": "Intervalle de sécurité",
+          "interval_unit": "Unité d'intervalle",
+          "trigger_combinator": "Combiner déclencheur et intervalle",
+          "warning_days": "Jours d'avertissement avant échéance",
+          "go_back": "Retour",
+          "auto_complete_on_recovery": "Terminer automatiquement quand le capteur se rétablit"
+        },
+        "data_description": {
+          "value_template": "Un texte comme on, un nombre ou une erreur n'est pas une réponse : la tâche reste alors telle quelle. Un faux ne compte pas tant qu'une entité lue par le modèle est indisponible.",
+          "interval_days": "Intervalle de sécurité basé sur le temps en plus du déclencheur du capteur.",
+          "interval_unit": "Unité de l'intervalle : jours, semaines, mois ou années. Les mois et années suivent le calendrier.",
+          "trigger_combinator": "Premier atteint (défaut) : le déclencheur ou l'intervalle écoulé rend la tâche due. Les deux requis : la tâche n'est due qu'une fois le déclencheur activé et l'intervalle écoulé.",
+          "warning_days": "Nombre de jours avant l'échéance pour afficher un avertissement."
+        }
+      },
       "object_settings": {
         "title": "Paramètres de l'objet",
         "description": "Modifier les détails de l'objet.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "Le lien de recherche doit être une URL http(s) contenant {q}.",
       "invalid_schedule": "Le planning est incomplet — choisissez au moins un jour de la semaine (ou un calendrier pour une tâche pilotée par calendrier).",
       "invalid_delta_target": "En mode delta (comptage de l'usage cumulé), la valeur cible doit être supérieure à 0.",
-      "invalid_reminder_lead_days": "Saisissez des jours entiers entre 0 et 365, séparés par des virgules (ex. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Saisissez des jours entiers entre 0 et 365, séparés par des virgules (ex. 14, 3, 0).",
+      "template_missing": "Saisissez un modèle. Un texte fixe ne change jamais et ne peut donc pas être une règle.",
+      "template_too_long": "Le modèle est trop long ({max} caractères au maximum).",
+      "template_invalid": "Le modèle ne fonctionne pas : {reason}",
+      "template_not_boolean": "Le modèle donne {result}, et non vrai ou faux."
     },
     "abort": {
       "entity_unavailable": "L'entité sélectionnée n'est pas disponible pour le moment. Réessayez lorsqu'elle signale un état.",
@@ -1795,6 +1846,7 @@
         "runtime": "Temps de fonctionnement",
         "due_date": "Date d'échéance (indiquée par un capteur)",
         "idle": "Inactivité (rien depuis des jours)",
+        "template": "Modèle (vrai ou faux)",
         "compound": "Composé (Conditions Multiples)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Tous les achèvements"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Service du foyer seulement",
+        "others": "Aussi les autres personnes de la tâche",
+        "everyone": "Aussi toutes les personnes de la tâche, et toujours celle qui l'a terminée"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Par défaut (titre par statut)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Boutons (icônes seules sur téléphone)",
-        "buttons": "Boutons avec texte",
-        "icons": "Icônes (classique)"
+        "buttons": "Boutons avec texte"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Combien sont définitivement perdus. Un si omis."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Couper les rappels un moment",
+      "description": "Coupe les rappels d'une tâche pendant la durée de report définie dans les paramètres. La date d'échéance et le statut restent inchangés.",
+      "fields": {
+        "entity_id": {
+          "name": "Tâche",
+          "description": "Le capteur d'une ou plusieurs tâches de maintenance."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Reporter la tâche",
+      "description": "Déplace la date d'échéance actuelle d'une tâche à un jour ultérieur. Le rythme de la tâche reste le même, et la prochaine réalisation met fin au report.",
+      "fields": {
+        "entity_id": {
+          "name": "Tâche",
+          "description": "Le capteur d'une ou plusieurs tâches de maintenance."
+        },
+        "until": {
+          "name": "Nouvelle date d'échéance",
+          "description": "Le jour où la tâche arrive à échéance à la place. Pas dans le passé et au plus dix ans plus tard."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Mettre la tâche en pause",
+      "description": "Fige la planification d'une tâche, pour quelque chose qui ne sert pas pendant un moment : elle n'arrive pas à échéance, ses capteurs ne sont pas surveillés et aucune notification n'est envoyée jusqu'à sa reprise.",
+      "fields": {
+        "entity_id": {
+          "name": "Tâche",
+          "description": "Le capteur d'une ou plusieurs tâches de maintenance."
+        },
+        "until": {
+          "name": "Reprendre le",
+          "description": "Le jour où la pause se termine d'elle-même. Sans cette date, la tâche reste en pause jusqu'à sa reprise."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Reprendre la tâche",
+      "description": "Met fin à la pause d'une tâche. Une tâche récurrente démarre un nouveau cycle à partir d'aujourd'hui.",
+      "fields": {
+        "entity_id": {
+          "name": "Tâche",
+          "description": "Le capteur d'une ou plusieurs tâches de maintenance."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Mettre l'objet en pause",
+      "description": "Fige les planifications d'un objet et de toutes ses tâches, par exemple pendant l'hiver : rien n'arrive à échéance et aucune notification n'est envoyée jusqu'à sa reprise.",
+      "fields": {
+        "entry_id": {
+          "name": "Objet",
+          "description": "L'objet de maintenance."
+        },
+        "until": {
+          "name": "Reprendre le",
+          "description": "Le jour où la pause se termine d'elle-même. Sans cette date, l'objet reste en pause jusqu'à sa reprise."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Reprendre l'objet",
+      "description": "Met fin à la pause d'un objet. Ses tâches récurrentes démarrent un nouveau cycle à partir d'aujourd'hui.",
+      "fields": {
+        "entry_id": {
+          "name": "Objet",
+          "description": "L'objet de maintenance."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Régler le mode vacances",
+      "description": "Active ou désactive le mode vacances et règle ses dates. Les notifications sont en pause pendant la période et le tampon. Seuls les champs fournis changent.",
+      "fields": {
+        "enabled": {
+          "name": "Mode vacances",
+          "description": "Indique si le mode vacances est activé."
+        },
+        "start": {
+          "name": "Début",
+          "description": "Le premier jour des vacances."
+        },
+        "end": {
+          "name": "Fin",
+          "description": "Le dernier jour des vacances. Pas avant le début."
+        },
+        "buffer_days": {
+          "name": "Tampon (jours)",
+          "description": "Pendant combien de jours après le retour les notifications restent en pause."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Mettre à jour l'objet",
+      "description": "Modifie les informations d'un objet de maintenance. Seuls les champs fournis changent.",
+      "fields": {
+        "entry_id": {
+          "name": "Objet",
+          "description": "L'objet de maintenance."
+        },
+        "name": {
+          "name": "Nom",
+          "description": "Nom de l'objet/appareil."
+        },
+        "area_id": {
+          "name": "Zone",
+          "description": "Zone à laquelle affecter l'appareil."
+        },
+        "manufacturer": {
+          "name": "Fabricant",
+          "description": "Le fabricant de l'objet."
+        },
+        "model": {
+          "name": "Modèle",
+          "description": "Le nom ou numéro de modèle."
+        },
+        "serial_number": {
+          "name": "Numéro de série",
+          "description": "Le numéro de série de l'objet."
+        },
+        "installation_date": {
+          "name": "Date d'installation",
+          "description": "Date d'installation ou d'achat de cet objet."
+        },
+        "warranty_expiry": {
+          "name": "Fin de garantie",
+          "description": "Date de fin de garantie (pour le suivi des biens et les rappels)."
+        },
+        "documentation_url": {
+          "name": "URL de documentation",
+          "description": "Lien vers un manuel ou une page du fabricant ; un lien d'application comme obsidian:// fonctionne aussi."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Notes libres sur l'objet — numéros de pièces, procédures, rappels de réglages, etc."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Supprimer l'objet",
+      "description": "Supprime un objet de maintenance avec toutes ses tâches, ses pièces de rechange, ses documents et son historique. Irréversible. Envisagez plutôt de l'archiver dans le panneau.",
+      "fields": {
+        "entry_id": {
+          "name": "Objet",
+          "description": "L'objet de maintenance."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Pièce de rechange commandée",
+      "description": "Une pièce de rechange a été commandée et arrivera plus tard : la commande est notée sur la pièce et son rappel d'achat attend la livraison. Enregistrer l'achat, ou terminer le rappel, clôt la commande.",
+      "fields": {
+        "entity_id": {
+          "name": "Pièce de rechange",
+          "description": "Le capteur de stock d'une ou plusieurs pièces de rechange."
+        },
+        "quantity": {
+          "name": "Quantité",
+          "description": "Combien ont été commandées : des paquets si la pièce a une taille de paquet, sinon des unités. La quantité de réapprovisionnement de la pièce si omis."
+        },
+        "expected_date": {
+          "name": "Livraison prévue le",
+          "description": "Le jour où la livraison est prévue. Le rappel d'achat attend jusque-là."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Une note sur la commande, comme le magasin ou le numéro de commande."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Annuler la commande de pièce de rechange",
+      "description": "La commande n'a pas abouti : la pièce n'est plus en commande, et son rappel d'achat redevient dû si le stock est bas.",
+      "fields": {
+        "entity_id": {
+          "name": "Pièce de rechange",
+          "description": "Le capteur de stock d'une ou plusieurs pièces de rechange."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Lister les objets",
+      "description": "Renvoie les objets de maintenance (id, nom, zone, en pause ou archivé, et combien de leurs tâches sont bientôt dues, en retard ou déclenchées) pour les automatisations et les scripts."
+    },
+    "list_parts": {
+      "name": "Lister les pièces de rechange",
+      "description": "Renvoie les pièces de rechange (capteur de stock, nom, stock, stock bas ou non, une commande en cours) pour les automatisations et les scripts.",
+      "fields": {
+        "entry_id": {
+          "name": "Objet",
+          "description": "Ne renvoie que les pièces de rechange de cet objet de maintenance."
+        },
+        "low_only": {
+          "name": "Stock bas uniquement",
+          "description": "Ne renvoie que les pièces dont le stock est au seuil de réapprovisionnement ou en dessous."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} est une pièce de rechange sans stock suivi."
+    },
+    "already_paused": {
+      "message": "Déjà en pause."
+    },
+    "not_paused": {
+      "message": "Pas en pause."
+    },
+    "template_missing": {
+      "message": "Saisissez un modèle. Un texte fixe ne change jamais et ne peut donc pas être une règle."
+    },
+    "template_too_long": {
+      "message": "Le modèle est trop long ({max} caractères au maximum)."
+    },
+    "template_invalid": {
+      "message": "Le modèle ne fonctionne pas : {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Le modèle donne {result}, et non vrai ou faux."
+    },
+    "template_admin_only": {
+      "message": "Seul un administrateur peut ajouter ou modifier une règle par modèle."
     }
   },
   "triggers": {

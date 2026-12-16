@@ -30,7 +30,27 @@ from custom_components.maintenance_supporter.helpers.settings_registry import IN
 _FRONTEND = Path(__file__).resolve().parents[1] / "custom_components" / "maintenance_supporter" / "frontend-src"
 _OBJECT_COLUMNS_TS = _FRONTEND / "helpers" / "object-columns.ts"
 _SETTINGS_VIEW_TS = _FRONTEND / "components" / "settings-view.ts"
+
+
+def _settings_view_source() -> str:
+    """The settings page: the element and the modules it is split into (frontend-src/settings/)."""
+    return "\n".join(p.read_text(encoding="utf-8") for p in (_SETTINGS_VIEW_TS, *sorted((_FRONTEND / "settings").glob("*.ts"))))
+
 _TASK_DIALOG_TS = _FRONTEND / "components" / "task-dialog.ts"
+
+
+def _task_dialog_source() -> str:
+    """The task dialog: the element and the modules it is split into (frontend-src/task-dialog/)."""
+    return "\n".join(p.read_text(encoding="utf-8") for p in (_TASK_DIALOG_TS, *sorted((_FRONTEND / "task-dialog").glob("*.ts"))))
+
+
+def _task_dialog_block(anchor: str) -> str:
+    """One list of the dialog's vocabulary (task-dialog/vocab.ts): declared once."""
+    src = _task_dialog_source()
+    assert src.count(anchor) == 1, f"one `{anchor}` for the task dialog (task-dialog/vocab.ts)"
+    return _block(src, anchor)
+
+
 _STYLES_TS = _FRONTEND / "styles.ts"
 _SETTING_RANGES_TS = _FRONTEND / "helpers" / "setting-ranges.ts"
 _TASK_CHOICES_TS = _FRONTEND / "helpers" / "task-choices.ts"
@@ -67,24 +87,23 @@ def test_ts_default_columns_match_const_defaults() -> None:
 
 
 def test_ts_currencies_match_const_budget_currencies() -> None:
-    src = _SETTINGS_VIEW_TS.read_text(encoding="utf-8")
+    src = _settings_view_source()
+    assert src.count("const CURRENCIES") == 1, "one CURRENCIES list for the settings page (settings/section-general.ts)"
     block = _block(src, "const CURRENCIES")
     ts_currencies = _quoted_strings(block)
-    assert ts_currencies == list(BUDGET_CURRENCIES), "settings-view.ts CURRENCIES drifted from const.BUDGET_CURRENCIES keys"
+    assert ts_currencies == list(BUDGET_CURRENCIES), "the settings page's CURRENCIES drifted from const.BUDGET_CURRENCIES keys"
 
 
 def test_ts_maintenance_type_keys_match_enum() -> None:
     """task-dialog MAINTENANCE_TYPE_KEYS must equal the Python enum (order incl.)."""
-    src = _TASK_DIALOG_TS.read_text(encoding="utf-8")
-    keys = _quoted_strings(_block(src, "const MAINTENANCE_TYPE_KEYS"))
+    keys = _quoted_strings(_task_dialog_block("const MAINTENANCE_TYPE_KEYS"))
     assert keys == [e.value for e in MaintenanceTypeEnum], "task-dialog.ts MAINTENANCE_TYPE_KEYS drifted from MaintenanceTypeEnum"
 
 
 def test_ts_trigger_type_keys_match_enum() -> None:
     """TRIGGER_TYPE_KEYS = the non-compound trigger types; the WITH_COMPOUND
     superset = the full enum."""
-    src = _TASK_DIALOG_TS.read_text(encoding="utf-8")
-    flat = _quoted_strings(_block(src, "const TRIGGER_TYPE_KEYS ="))
+    flat = _quoted_strings(_task_dialog_block("const TRIGGER_TYPE_KEYS ="))
     all_types = [t.value for t in TriggerType]
     assert flat == [t for t in all_types if t != TriggerType.COMPOUND], (
         "task-dialog.ts TRIGGER_TYPE_KEYS drifted from TriggerType (minus compound)"
@@ -179,8 +198,7 @@ def test_python_enum_surfaces_share_task_fields_source() -> None:
 def test_ts_schedule_type_keys_cover_every_enum_value() -> None:
     """SCHEDULE_TYPE_KEYS mixes ScheduleType values with calendar kinds; it must
     at least offer every ScheduleType value so no schedule kind is unreachable."""
-    src = _TASK_DIALOG_TS.read_text(encoding="utf-8")
-    keys = set(_quoted_strings(_block(src, "const SCHEDULE_TYPE_KEYS")))
+    keys = set(_quoted_strings(_task_dialog_block("const SCHEDULE_TYPE_KEYS")))
     missing = {s.value for s in ScheduleType} - keys
     assert not missing, f"SCHEDULE_TYPE_KEYS is missing ScheduleType values: {missing}"
 
@@ -390,6 +408,11 @@ def test_every_top_level_surface_loads_locale() -> None:
 _PANEL_TS = _FRONTEND / "maintenance-panel.ts"
 
 
+def _panel_source() -> str:
+    """The panel: its shell and the modules it is split into (frontend-src/panel/)."""
+    return "\n".join(p.read_text(encoding="utf-8") for p in (_PANEL_TS, *sorted((_FRONTEND / "panel").glob("*.ts"))))
+
+
 def test_ts_saved_view_sort_group_allowlists_match_python() -> None:
     """The panel validates a saved view's sort_mode / group_by (localStorage, a
     saved view, a `?sort=` deep link) against the module-level SORT_MODES /
@@ -404,11 +427,11 @@ def test_ts_saved_view_sort_group_allowlists_match_python() -> None:
         VALID_SORT_MODES,
     )
 
-    src = _PANEL_TS.read_text(encoding="utf-8")
+    src = _panel_source()
 
     def const_values(name: str) -> set[str]:
         m = re.search(rf"const {name}\b[^=]*=\s*\[([^\]]*)\]", src)
-        assert m, f"const {name} = [...] not found in maintenance-panel.ts"
+        assert m, f"const {name} = [...] not found in maintenance-panel.ts or panel/*.ts"
         return set(re.findall(r'"([^"]+)"', m.group(1)))
 
     assert const_values("SORT_MODES") == set(VALID_SORT_MODES)
@@ -460,11 +483,12 @@ def test_ws_command_names_frontend_subset_of_backend() -> None:
 
 
 def test_settings_view_keys_subset_of_allowed() -> None:
-    """Every key settings-view.ts writes via _updateSetting must be an allowed
-    global-settings key — otherwise the UI offers a control the backend rejects."""
+    """Every key the settings page (settings-view.ts and its section modules)
+    writes via _updateSetting must be an allowed global-settings key —
+    otherwise the UI offers a control the backend rejects."""
     from custom_components.maintenance_supporter.helpers.settings_registry import ALLOWED_SETTING_KEYS
 
-    src = _SETTINGS_VIEW_TS.read_text(encoding="utf-8")
+    src = _settings_view_source()
     written = set(re.findall(r'_updateSetting\(\s*"([a-z_][a-z_0-9]*)"', src))
     assert written, "no _updateSetting(\"key\", …) calls parsed from settings-view.ts"
     unknown = written - set(ALLOWED_SETTING_KEYS)
@@ -764,6 +788,16 @@ def test_ts_mirror_list_cap_matches_backend() -> None:
     assert m and int(m.group(1)) == MAX_MIRROR_TODO_LISTS, "mirror-lists.ts MAX_MIRROR_TODO_LISTS drifted from const.py"
 
 
+def test_ts_trigger_state_cap_matches_backend() -> None:
+    """#167 follow-up: the task dialog takes as many From / To states per side
+    as the WebSocket validation does (a ninth would be refused on save)."""
+    from custom_components.maintenance_supporter.const import MAX_TRIGGER_STATES
+
+    src = (_FRONTEND / "helpers" / "state-list.ts").read_text(encoding="utf-8")
+    m = re.search(r"export const MAX_TRIGGER_STATES = (\d+);", src)
+    assert m and int(m.group(1)) == MAX_TRIGGER_STATES, "state-list.ts MAX_TRIGGER_STATES drifted from const.py"
+
+
 def test_ts_notification_languages_match_backend() -> None:
     """#251: the panel offers exactly the notification tables' languages, each
     by the name the options flow shows, in the same order."""
@@ -851,14 +885,18 @@ def test_ts_trace_labels_every_edited_task_field() -> None:
 def test_ts_settings_fallback_features_are_the_server_defaults() -> None:
     """DRY audit 2026-11-07 (X7-A3): a card or dialog whose settings read
     fails runs on FALLBACK_SETTINGS. Its features said the new look was off,
-    the server's default is on: the classic look came up on a failed read."""
+    the server's default is on: the classic look came up on a failed read.
+    The look is no feature any more (2.127.0): the server still sends
+    ``beta_editor: true`` for browser tabs on an older bundle, the panel
+    reads past it."""
     from custom_components.maintenance_supporter.websocket.dashboard import _build_full_settings
 
     src = (_FRONTEND / "helpers" / "settings-cache.ts").read_text(encoding="utf-8")
     block = re.search(r"export const FALLBACK_SETTINGS: SettingsCache = \{.*?features: \{(.*?)\},", src, re.S)
     assert block, "FALLBACK_SETTINGS.features not found in settings-cache.ts"
     fallback = {k: v == "true" for k, v in re.findall(r"([a-z_]+): (true|false)", block.group(1))}
-    server = _build_full_settings({})["features"]
+    server = dict(_build_full_settings({})["features"])
+    assert server.pop("beta_editor") is True
     assert fallback == server
 
 
@@ -901,7 +939,7 @@ def test_ts_trace_knows_every_event_kind_and_done_when_result() -> None:
 def test_ts_title_prefix_field_takes_what_the_server_keeps() -> None:
     from custom_components.maintenance_supporter.const import MAX_NOTIFICATION_TITLE_PREFIX_LENGTH
 
-    m = re.search(r'class="notify-title-prefix"[^>]*maxlength="(\d+)"', _SETTINGS_VIEW_TS.read_text(encoding="utf-8"))
+    m = re.search(r'class="notify-title-prefix"[^>]*maxlength="(\d+)"', _settings_view_source())
     assert m, "the title-prefix input lost its maxlength"
     assert int(m.group(1)) == MAX_NOTIFICATION_TITLE_PREFIX_LENGTH
 
@@ -931,6 +969,11 @@ _PKG_DIR = _FRONTEND.parent
 _RAISED_KEY_RE = re.compile(r'ServiceValidationError\([^)]*?translation_key="([a-z_]+)"', re.S)
 
 
+# The coordinator is cut into coordinator*.py parts; a refusal is raised in
+# the lifecycle part or in the shared base.
+_COORDINATOR_PARTS = tuple(sorted(path.name for path in _PKG_DIR.glob("coordinator*.py")))
+
+
 def _raised_translation_keys(*modules: str) -> set[str]:
     keys: set[str] = set()
     for name in modules:
@@ -947,9 +990,9 @@ def test_quick_complete_opens_the_dialog_on_codes_the_server_sends() -> None:
     m = re.search(r"export const NEEDS_DIALOG = new Set\(\[([^\]]+)\]\)", src)
     assert m, "NEEDS_DIALOG not found in quick-complete.ts"
     codes = set(_quoted_strings(m.group(1)))
-    sent = _backend_error_codes() | _raised_translation_keys("coordinator.py")
+    sent = _backend_error_codes() | _raised_translation_keys(*_COORDINATOR_PARTS)
     assert codes and codes <= sent, f"codes the server never sends: {sorted(codes - sent)}"
-    panel = (_FRONTEND / "maintenance-panel.ts").read_text(encoding="utf-8")
+    panel = _panel_source()
     assert '"completion_details_required"' not in panel, "the panel keeps no list of its own"
 
 
@@ -962,7 +1005,7 @@ def test_a_raised_refusal_has_its_words() -> None:
     X6-B4)."""
     strings = json.loads((_PKG_DIR / "strings.json").read_text(encoding="utf-8"))
     exceptions = set(strings.get("exceptions") or {})
-    raised = _raised_translation_keys("coordinator.py", "parts_runtime.py")
+    raised = _raised_translation_keys(*_COORDINATOR_PARTS, "parts_runtime.py")
     assert len(raised) >= 8, f"raise scan looks broken: {sorted(raised)}"
     missing = raised - exceptions
     assert not missing, f"raised without a strings.json exceptions entry: {sorted(missing)}"

@@ -30,7 +30,7 @@ import "../components/task-dialog.js";
 import { COMPLETE_WHEN_FOR_MINUTES_RANGE, TRIGGER_FOR_MINUTES_RANGE } from "../helpers/setting-ranges";
 import { conditionText } from "../helpers/task-rules";
 import { taskTitleText, triggerDetailText } from "../helpers/event-titles";
-import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass } from "./_test-utils.js";
+import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass, openTaskSection } from "./_test-utils.js";
 
 const TODAY = "2026-11-12";
 
@@ -280,17 +280,18 @@ describe("delete object: where shared parts go (D#256)", () => {
   });
 
   it("names the parts and their new owner", async () => {
-    const text = await deleteObjectMessage(host({ parts_handover: { new_owner: "Kitchen", parts: ["Dust bags", "Filter"] } }), "e1", "en");
-    expect(text).to.include("Delete this object");
+    const text = await deleteObjectMessage(host({ parts_handover: { new_owner: "Kitchen", parts: ["Dust bags", "Filter"] } }), "e1", "Vacuum", "en");
+    expect(text).to.include("Delete “Vacuum” and all its tasks?");
     expect(text).to.include("Kitchen");
     expect(text).to.include("Dust bags, Filter");
   });
 
   it("asks the plain question when nothing moves or the preview fails", async () => {
-    const plain = await deleteObjectMessage(host({ parts_handover: null }), "e1", "en");
+    const plain = await deleteObjectMessage(host({ parts_handover: null }), "e1", "Vacuum $& cleaner", "en");
+    expect(plain, "the name as it is").to.equal("Delete “Vacuum $& cleaner” and all its tasks?");
     expect(plain).to.not.include("Kitchen");
-    expect(await deleteObjectMessage(host(null, true), "e1", "en")).to.equal(plain);
-    expect(await deleteObjectMessage(host(null), null, "en")).to.equal(plain);
+    expect(await deleteObjectMessage(host(null, true), "e1", "Vacuum $& cleaner", "en")).to.equal(plain);
+    expect(await deleteObjectMessage(host(null), null, "Vacuum $& cleaner", "en")).to.equal(plain);
   });
 });
 
@@ -352,7 +353,8 @@ describe("sensor rule: a hold of days (#255)", () => {
       trigger_config: { type: "threshold", entity_id: "sensor.outdoor_temp", entity_ids: ["sensor.outdoor_temp"], trigger_above: 3, trigger_for_minutes: forMinutes },
     } as never);
     await new Promise((r) => setTimeout(r, 30));
-    await el.updateComplete;
+    // The hold and its readable line are fields of the sensor rule's section.
+    await openTaskSection(el, "trigger");
     return el;
   }
 

@@ -32,6 +32,24 @@ ELECTROLUX_WATER_FILTER_STATE = ConsumableSignature(
     resets=(("waterfilterstate", "waterfilterstatereset"),),
 )
 
+# The HACS Electrolux integration under both of its domains ('electrolux' up
+# to 3.9.1, 'electrolux_custom' from 4.0.0): the same capabilities, the same
+# keys.
+ELECTROLUX_FILTER_LIFE = ConsumableSignature(
+    ("filterlife", "filterlife_1", "filterlife_2"),
+    "Replace Filter",
+    "percent_left",
+    per_entity=True,
+)
+# Fridge air filter / AC HEPA filter — one appliance never has both.
+ELECTROLUX_AIR_FILTER_STATE = ConsumableSignature(
+    ("airfilterstate", "hepafilterstate"),
+    "Replace Filter",
+    "event_present",
+    on_states=("Change",),
+    resets=(("airfilterstate", "airfilterstatereset"), ("hepafilterstate", "hepafilterreset")),
+)
+
 SIGNATURES: dict[str, IntegrationSignature] = {
     "lg_thinq": IntegrationSignature(
         name="LG ThinQ",
@@ -564,8 +582,12 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "electrolux": IntegrationSignature(
         name="Electrolux (OCP API)",
-        verified="2026-09-25 @ TTLucian/ha-electrolux main (HACS default; not the electrolux_status domain); filter states 2026-09-27 @ 60b28fa",
+        verified=(
+            "2026-12-09 @ TTLucian/ha-electrolux 3.9.1 (the last release under this domain; HACS default; "
+            "not the electrolux_status domain); filter states 2026-09-27 @ 60b28fa"
+        ),
         source=(
+            "4.0.0 moved the integration to the domain 'electrolux_custom', see there. "
             "HACS electrolux: entity.py sets translation_key = the lowercased "
             "capability name (fppn prefix stripped) → 'filterlife', "
             "'filterlife_1', 'filterlife_2'. catalogs/catalog_ap.py "
@@ -586,23 +608,26 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "filter and which of CLEAN / CHANGE the 'filterReset' button clears is "
             "not established."
         ),
-        tasks=(
-            ConsumableSignature(
-                ("filterlife", "filterlife_1", "filterlife_2"),
-                "Replace Filter",
-                "percent_left",
-                per_entity=True,
-            ),
-            ELECTROLUX_WATER_FILTER_STATE,
-            # Fridge air filter / AC HEPA filter — one appliance never has both.
-            ConsumableSignature(
-                ("airfilterstate", "hepafilterstate"),
-                "Replace Filter",
-                "event_present",
-                on_states=("Change",),
-                resets=(("airfilterstate", "airfilterstatereset"), ("hepafilterstate", "hepafilterreset")),
-            ),
+        tasks=(ELECTROLUX_FILTER_LIFE, ELECTROLUX_WATER_FILTER_STATE, ELECTROLUX_AIR_FILTER_STATE),
+    ),
+    # ─── Drift 2026-12-07 (#317): the HACS Electrolux integration under its new domain ───
+    "electrolux_custom": IntegrationSignature(
+        name="Electrolux Custom (OCP API)",
+        verified="2026-12-09 @ TTLucian/ha-electrolux main (fb57f28, 4.1.0)",
+        source=(
+            "HACS, the integration that used the domain 'electrolux' up to 3.9.1: 4.0.0 (d483863, "
+            "2026-12-03) renamed it to 'electrolux_custom' and moves its config entries over. The "
+            "capabilities and their keys are the ones described at 'electrolux': entity.py still "
+            "sets translation_key = the lowercased capability name with the fPPN prefix stripped "
+            "('filterlife', 'filterlife_1', 'filterlife_2'), catalogs/catalog_ap.py 'FilterLife' "
+            "and the pair 'FilterLife_1' / 'FilterLife_2', catalogs/catalog_cr.py "
+            "'waterFilterState' / 'airFilterState' with their reset capabilities, "
+            "catalogs/catalog_ac.py 'hepaFilterState' with 'hepaFilterReset', and sensor.py "
+            "native_value still title-cases string values ('CHANGE' → 'Change'; only the "
+            "applianceInfo identifiers are left as they are). The AC's main 'filterState' stays "
+            "unsigned for the reason given at 'electrolux'."
         ),
+        tasks=(ELECTROLUX_FILTER_LIFE, ELECTROLUX_WATER_FILTER_STATE, ELECTROLUX_AIR_FILTER_STATE),
     ),
     "ge_home": IntegrationSignature(
         name="GE Home (SmartHQ)",

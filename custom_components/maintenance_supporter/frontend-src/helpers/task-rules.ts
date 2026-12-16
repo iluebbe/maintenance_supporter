@@ -5,7 +5,8 @@
  *  dialog owns the state and applies what the user picks. */
 
 import type { TriggerConfig, TriggerType } from "../types";
-import { calendarSuffix, formatDate, formatHold, formatNumber, formatUnit, t, weekdayName, withUnit } from "../styles";
+import { calendarSuffix, ellipsize, formatDate, formatHold, formatNumber, formatOrList, formatUnit, t, weekdayName, withUnit } from "../styles";
+import { stateList } from "./state-list";
 import { configFromTypeFields, type TriggerTypeFields } from "./trigger-fields";
 
 /** The rows the beta editor shows; each opens one section in the sidebar. */
@@ -87,7 +88,7 @@ export const CALENDAR_SCHEDULE_KINDS = ["weekdays", "nth_weekday", "day_of_month
 /** The schedule kinds the add picker offers, in this order. */
 export const ADD_SCHEDULE_KINDS = ["time_based", ...CALENDAR_SCHEDULE_KINDS, "one_time"];
 /** The sensor rule types the add picker offers, in this order. */
-export const ADD_TRIGGER_TYPES: TriggerType[] = ["threshold", "counter", "state_change", "runtime", "due_date", "idle", "compound"];
+export const ADD_TRIGGER_TYPES: TriggerType[] = ["threshold", "counter", "state_change", "runtime", "due_date", "idle", "template", "compound"];
 
 const SCHEDULE_ICONS: Record<string, string> = {
   time_based: "mdi:calendar-sync",
@@ -107,6 +108,7 @@ export const TRIGGER_ICONS: Record<string, string> = {
   runtime: "mdi:timer-outline",
   due_date: "mdi:calendar-alert",
   idle: "mdi:sleep",
+  template: "mdi:code-braces",
   compound: "mdi:set-center",
 };
 
@@ -192,6 +194,10 @@ export function triggerSentence(d: RuleDraft, lang: string): string {
     const key = d.compoundLogic === "OR" ? "beta_rules_any_of" : "beta_rules_all_of";
     return fill(t(key, L), { n: formatNumber(d.compoundCount, L) });
   }
+  // A template watches no entity: its text is the rule.
+  if (d.trigger.type === "template") {
+    return d.trigger.template.trim() ? conditionText(configFromTypeFields(d.trigger), null, L) : t("beta_rules_template_missing", L);
+  }
   if (!d.triggerEntityIds.length) return t("beta_rules_pick_entity", L);
   return conditionText(configFromTypeFields(d.trigger), d.triggerUnit, L);
 }
@@ -220,11 +226,12 @@ export function conditionText(tc: TriggerConfig, unit: string | null | undefined
       }));
       break;
     case "state_change": {
-      const from = (tc.trigger_from_state ?? "").trim();
-      const to = (tc.trigger_to_state ?? "").trim();
-      if (from) parts.push(fill(t("beta_rules_changes_from", L), { state: from }));
-      if (to) parts.push(fill(t("beta_rules_changes_to", L), { state: to }));
-      if (!from && !to) parts.push(t("beta_rules_changes", L));
+      // One state or several on each side: "changes from off or standby".
+      const from = stateList(tc.trigger_from_state);
+      const to = stateList(tc.trigger_to_state);
+      if (from.length) parts.push(fill(t("beta_rules_changes_from", L), { state: formatOrList(from, L) }));
+      if (to.length) parts.push(fill(t("beta_rules_changes_to", L), { state: formatOrList(to, L) }));
+      if (!from.length && !to.length) parts.push(t("beta_rules_changes", L));
       if (tc.trigger_target_changes && tc.trigger_target_changes > 1) parts.push(fill(t("beta_rules_times", L), { n: formatNumber(tc.trigger_target_changes, L) }));
       break;
     }
@@ -241,6 +248,10 @@ export function conditionText(tc: TriggerConfig, unit: string | null | undefined
       parts.push(fill(t(tc.trigger_idle_mode === "unavailable" ? "beta_rules_idle_unavailable" : "beta_rules_idle_no_change", L), {
         interval: formatUnit(tc.trigger_idle_days ?? 7, "day", L),
       }));
+      break;
+    case "template":
+      // The text itself, shortened: two template rules differ only there.
+      parts.push(`${t("trigger_type_template", L)}: ${ellipsize((tc.value_template ?? "").replace(/\s+/g, " ").trim(), 60)}`);
       break;
   }
   if ((type === "threshold" || type === "state_change") && tc.trigger_for_minutes && tc.trigger_for_minutes > 0) {
@@ -298,13 +309,16 @@ export function buildRuleRows(d: RuleDraft, ctx: RuleContext): RuleRow[] {
   });
   if (sensor) {
     const compound = d.trigger.type === "compound";
-    const ids = compound ? d.compoundEntityIds : d.triggerEntityIds;
+    // A template rule has no entities of its own (the form may still hold
+    // those of the type it was switched from).
+    const template = d.trigger.type === "template";
+    const ids = compound ? d.compoundEntityIds : template ? [] : d.triggerEntityIds;
     rows.push({
       id: "trigger",
       icon: TRIGGER_ICONS[d.trigger.type] ?? "mdi:gauge",
       text: triggerSentence(d, L),
       chips: [...new Set(ids)].map((id) => ctx.entityName(id)),
-      badges: !compound && d.triggerEntityIds.length > 1
+      badges: !compound && !template && d.triggerEntityIds.length > 1
         ? [t(d.entityLogic === "all" ? "entity_logic_all" : "entity_logic_any", L)]
         : [],
       removable: true,
@@ -352,10 +366,14 @@ export interface RuleChoice {
 /** The rule types the add picker offers for the current rules, with what
  *  each does: a sensor-based task gets a safety interval or a second sensor
  *  rule (a compound), a date-only task becomes sensor-based (an interval
- *  stays as its safety interval) or swaps its schedule. */
-export function ruleChoices(d: { scheduleType: string; intervalDays: string; triggerType: TriggerType }): RuleChoice[] {
+ *  stays as its safety interval, the date of a one-time task as its date)
+ *  or swaps its schedule. `dueDate`: the date of a one-time task, or the
+ *  one a sensor-based task kept from being one. */
+export function ruleChoices(d: { scheduleType: string; intervalDays: string; triggerType: TriggerType; dueDate?: string; canTemplate?: boolean }): RuleChoice[] {
   const sensor = d.scheduleType === "sensor_based";
   const hasInterval = parseInt(d.intervalDays, 10) > 0;
+  // What a sensor rule leaves standing beside it: nothing is replaced then.
+  const keptBySensor = d.scheduleType === "time_based" || d.scheduleType === "manual" || (d.scheduleType === "one_time" && !!d.dueDate);
   const out: RuleChoice[] = [];
   for (const kind of ADD_SCHEDULE_KINDS) {
     if (kind === d.scheduleType) continue;
@@ -364,6 +382,9 @@ export function ruleChoices(d: { scheduleType: string; intervalDays: string; tri
       if (kind === "time_based") {
         if (hasInterval) continue;
         effect = "safety";
+      } else if (kind === "one_time" && d.dueDate) {
+        // The date it kept is its schedule: it is a one-time task already.
+        continue;
       } else {
         effect = "replace";
       }
@@ -374,9 +395,13 @@ export function ruleChoices(d: { scheduleType: string; intervalDays: string; tri
   }
   for (const type of ADD_TRIGGER_TYPES) {
     if (sensor && type === "compound") continue;
+    // A template is a rule of its own: it joins no sensor rule and none
+    // joins it (the server refuses it as a condition), and only an
+    // administrator writes one (`canTemplate`).
+    if (type === "template" ? sensor || !d.canTemplate : sensor && d.triggerType === "template") continue;
     let effect: RuleEffect;
     if (sensor) effect = "combine";
-    else effect = d.scheduleType === "time_based" || d.scheduleType === "manual" ? "set" : "replace";
+    else effect = keptBySensor ? "set" : "replace";
     out.push({ kind: "trigger", value: type, icon: TRIGGER_ICONS[type], effect });
   }
   return out;

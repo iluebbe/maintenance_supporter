@@ -7,6 +7,10 @@
  * filter. A task with neither matches no person filter.
  */
 
+/** Stands for whoever is logged in, in a saved view's person and in the
+ *  task card's `filter_users` (#310): resolved on the screen that shows it. */
+export const CURRENT_USER = "current_user";
+
 export interface AssignedTask {
   responsible_user_id?: string | null;
   assignee_pool?: string[] | null;

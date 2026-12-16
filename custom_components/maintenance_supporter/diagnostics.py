@@ -46,6 +46,8 @@ TO_REDACT = {
     # shop's search address can carry a token.
     "notify_extra_data",
     "notification_texts",
+    # A template rule's template: the user's text, with entity ids in it.
+    "value_template",
     "part_search_url_template",
     "admin_panel_user_ids",
     "shared_device_user_ids",
@@ -62,6 +64,20 @@ TO_REDACT = {
     # The HA user an on-complete action runs as (a user UUID, bug audit
     # 2026-09-26) — see also _redact_actions for the action's payload.
     "configured_by",
+    # Found when every stored field was checked against this list
+    # (tests/test_diagnostics_redaction_completeness.py): who completed a
+    # task and for whom (user ids in the history), the note on a part
+    # order, the slug of a task's name, and two texts from the settings.
+    "completed_by",
+    "stood_in_for",
+    "note",
+    "entity_slug",
+    "notification_title_prefix",
+    "panel_title",
+    # A notification text of the user's own; also redacted as a whole
+    # under notification_texts.
+    "title",
+    "message",
 }
 
 REDACTED = "**REDACTED**"
@@ -252,7 +268,7 @@ def _check_data_quality(data: Mapping[str, Any]) -> list[str]:
 
         trigger = task.get("trigger_config")
         # A trigger stored with only the plural entity_ids has an entity too.
-        if trigger and trigger.get("type") != "compound" and not normalize_entity_ids(trigger):
+        if trigger and trigger.get("type") not in ("compound", "template") and not normalize_entity_ids(trigger):
             warnings.append(f"Task {task_id} has trigger config but no entity")
 
     return warnings

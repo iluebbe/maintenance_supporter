@@ -13,7 +13,7 @@ Every request carries a client-assigned integer `id`.
 
 Payloads below are the `result` object.
 
-All 119 WebSocket commands the integration registers are covered here. Their
+All 120 WebSocket commands the integration registers are covered here. Their
 authorization tiers are frozen in `tests/test_ws_permission_matrix.py` — that
 test is the inventory of record; this file is its prose companion (and
 `tests/test_docs_counts_in_sync.py` keeps the counts quoted here honest).
@@ -47,6 +47,9 @@ through (e.g. free-form maps).
   `json/import`, `csv/import`), vacation writes (`vacation/update`, `vacation/end_now`).
   **The escalation boundary** — an operator can never enable
   `operator_write_enabled` or edit `admin_panel_user_ids`.
+- One field is stricter than its command (2.127): a new or changed
+  `trigger_config.value_template` (a template rule) in `task/create` and
+  `task/update` needs an **admin**, whatever the operator setting.
 - No gate (any authenticated user): all read commands + `task/complete`,
   `task/quick_complete`, `task/undo` (the caller's OWN last completion only),
   `task/skip`, `task/reset`, `task/postpone`,
@@ -172,6 +175,13 @@ restored. One level per person, ten minutes; errors `nothing_to_undo` (another
 task, expired, nothing remembered) and `changed_since` (the task changed
 meanwhile). Answer `action_ran: true` when the task has a completion action —
 that one already ran and stays.
+
+Both `task/complete` and `task/undo` take an optional `batch` (a mark of up
+to 64 characters, 2026-12): the rows of a bulk run sent with one mark are kept
+together for their person (up to 500, ten minutes, a new mark replaces the
+run), and `task/undo` with that mark takes back the row of the task it names
+instead of the one last completion. Undo rows that drew on the same spare
+part newest first, or the earlier ones answer `changed_since`.
 
 `task/history/update` `{entry_id, task_id, original_timestamp (req — the
 entry's timestamp exactly as stored; it identifies the entry), ...patch}`
@@ -382,7 +392,7 @@ region and change, and local regulations take precedence.
 all of the template's tasks** in one call; `language` (the user's UI language)
 localizes the created object and task names, else the server language;
 `parent_entry_id` (2.109+) creates it inside that object (`invalid_parent` when it is none).
-`task_names` (2026-10, the beta editor's template preview) creates only those
+`task_names` (2026-10, the template preview) creates only those
 tasks, named as `templates` lists them in that `language`; none of them in the
 template → `invalid_input`. `object/duplicate` `{entry_id}` → `{entry_id}`.
 
@@ -611,8 +621,10 @@ status?}`, `edited` `{fields, changes?: {field: [before, after]}}` (every
 way of editing: the dialog, `tasks/update_many`, the `update_task` action,
 the options flow, a template's changes; a field sent as its default is no
 edit), `trigger_cleared` `{entity?, state?, value?, installed?, latest?}`
-(the sensor rule let go of the task by itself); at most 200 per task. They
-are recorded only while `advanced_beta_editor_visible` is on (`enabled`).
+(the sensor rule let go of the task by itself); at most 200 per task.
+`enabled` is always `true` since 2.127.0 (until then the trace was recorded
+only while the new look was on); it stays in the answer for browser tabs on
+an older version.
 Error: `not_found`.
 
 ### `tasks/by_user` — read (self) / write (others)
@@ -659,10 +671,13 @@ another user's assignments need write permission, else `unauthorized`.
 ## trigger_config (sensor triggers only)
 
 Free-form dict, whitelisted + validated server-side. Types:
-`threshold` (default), `counter`, `state_change`, `runtime`, `compound`.
+`threshold` (default), `counter`, `state_change`, `runtime`, `due_date`,
+`idle`, `template`, `compound`.
 Any key outside the whitelist is stripped.
 
-**Common keys** (all non-compound types):
+**Common keys** (all types but `compound`; a `template` rule takes only
+`auto_complete_on_recovery`, `trigger_hold_until_done` and
+`trigger_combinator` of them, it has no entity):
 - `entity_ids`: `list[str]` — canonical, ≥1 entity required. (`entity_id` single
   is legacy; auto-filled from `entity_ids[0]`.) Non-existent entity → warning.
 - `entity_logic`: `"any"` | `"all"` (multi-entity aggregation; default `any`)
@@ -696,7 +711,15 @@ target`; baseline captured at setup (best for odometers / ever-increasing meters
 ### `state_change`
 `{"type":"state_change","entity_ids":["sensor.dishwasher"],"trigger_from_state":"running","trigger_to_state":"clean","trigger_target_changes":30}`
 Fires after `trigger_target_changes` matching transitions (default 1). Null/empty
-`from`/`to` match any state (lowercased on save). `trigger_for_minutes` (#136,
+`from`/`to` match any state (lowercased on save). Each of the two is a string
+or a list of up to 8 strings (2.127+, #167; each at most 255 characters):
+`"trigger_to_state":["error","stuck"]`. A transition counts when old is in
+`from` (or `from` is empty) AND new is in `to` (or `to` is empty); with only
+one side given, a move between two of its states does not count, and a latch
+recovers when the entity leaves all `to` states (or is back in any `from`
+state). A list of one is stored as the plain string, an empty list as no
+value; more than 8, an over-long state or a non-string is refused. The same
+holds for a `state_change` condition of a compound. `trigger_for_minutes` (#136,
 default 0) makes a transition count only once the new state has HELD that long
 — the flicker filter for flappy problem sensors and phantom appliance cycles;
 0 counts immediately (some sensors pulse only briefly). The hold window
@@ -731,10 +754,39 @@ Nothing happened for N days. `trigger_idle_days` **required**, whole 1..3650.
 starts again with the next change or the entity coming back, and with a
 completion; when the quiet began survives a restart (trigger runtime).
 
+### `template` (2.127)
+`{"type":"template","value_template":"{{ states('sensor.filter_hours') | float(0) > 500 }}"}`
+Active while the template is true; it ends when the template turns false.
+`value_template` **required**: a string with a template in it (a fixed text is
+refused), at most 2000 characters, valid syntax. No `entity_ids`, no
+`attribute`: those and the other types' keys are stripped. `trigger_for_minutes`
+is refused (unless 0).
+- Only a real true or false is an answer. `on`, `1`, `none`, a list or a render
+  error (strict: an undefined variable is one) is none; a false is held back
+  while an entity the template read is unavailable, unknown or missing. Without
+  an answer the rule keeps its state and the task summary's `trigger_problem`
+  (string, else null) says why. `trigger_current_value` is 1 for true, 0 for
+  false.
+- A NEW or CHANGED template is rendered once at save: no true or false, or a
+  render error → `invalid_trigger_config` with `translation_key`
+  `template_not_boolean` / `template_invalid` (`template_missing`,
+  `template_too_long` for the shape). An unchanged template is not rendered
+  again, so other fields can be edited while a sensor is unavailable. Before
+  you send one, make sure it gives true or false right now; for a value being
+  LOW use `| float` without a default (a default would read as true when the
+  sensor drops out).
+- **Admin only**: a new or changed `value_template` from a non-admin is
+  refused with `unauthorized` (`translation_key` `template_admin_only`), also
+  with operator writes on. A non-admin may update the task's other fields and
+  send the rule back unchanged.
+- Never a condition of a `compound`. No chart, no entity-missing repair; an
+  entity rename does not rewrite the template.
+
 ### `compound`
 `{"type":"compound","compound_logic":"OR","conditions":[ {…}, {…} ]}`
 `compound_logic`: `"AND"`|`"OR"` (default AND). `conditions`: ≥2 non-compound
-trigger dicts (threshold/counter/state_change/runtime/due_date), each validated
+trigger dicts (threshold/counter/state_change/runtime/due_date/idle, never
+`template`), each validated
 recursively and may carry its own `entity_ids`+`entity_logic`. **No nested
 compound.** Two-level aggregation: within a condition (`entity_logic`), across
 conditions (`compound_logic`). UI caps at 5 conditions.
@@ -873,11 +925,11 @@ values dropped. Keys relevant to setup:
   (bool, default false; 2.88, #181) — when a low battery rises above the
   recovery threshold, record the replacement in Battery Notes and consume the
   type part automatically (no note / rechargeable / level-less rows never)
-- `row_action_style` (`buttons_compact` | `buttons` | `icons`; 2.69) — how task
-  rows show Complete/Skip (HA buttons, icon-only on phones; labelled everywhere;
-  classic icons). `row_action_notice_pending` (bool) is the one-time "new look"
-  banner flag the 5→6 migration raises for existing installs; the panel's
-  banner clears it (optionally together with `row_action_style: "icons"`).
+- `row_action_style` (`buttons_compact` | `buttons`; 2.69) — how task rows show
+  Complete/Skip: buttons that lose their word in a phone's list, or keep it
+  everywhere. `icons`, a third style until 2.127, is refused; a stored one is
+  answered as `buttons_compact`. A write of the retired banner flag
+  `row_action_notice_pending` is answered as a success and stores nothing
 - `shopping_list_entity` (str; a `todo.*` entity id, `""` = off) — 2.67: mirrors
   the auto buy reminders into that to-do list; check-off completes + restocks
 - `mirror_todo_default_entities` (list of `todo.*` ids, ≤5, `[]` = off; 2.110,
@@ -909,8 +961,14 @@ values dropped. Keys relevant to setup:
   fires for EVERY send (status, lead_time, bundle, digest, warranty, budget,
   test) with the same fields plus `target`, `title`, `message`, `data`.
 - `notify_completed` (str; 2.83, #173 follow-up) — `off` | `automatic` | `all`: completion
-  notifications (activity kind, household service only) with the reason from the
+  notifications (activity kind, household service) with the reason from the
   completion's `source`; the settings response echoes `notifications.completed`
+- `notify_completed_people` (str; 2.127, D#298) — `household` | `others` | `everyone`:
+  who else gets the completion notification, on their own phones: nobody, the
+  other people of the task (pool + responsible person, without `completed_by`),
+  or all of them and always `completed_by`, also on a task that is not theirs;
+  no effect while `notify_completed` is `off`; echoed as
+  `notifications.completed_people`
 - `battery_lifetime_months` (2.83): `{type: months}` per-type typical lifetime overrides (canonical Battery Notes types, 1–240); the settings response echoes `general.battery_lifetime_months` and a computed `general.battery_lifetimes` catalog `[{type, months, source: override|table|default, default_months, override_months, learned_models: [{model, model_key, months, samples}], in_fleet}]`. `battery_fleet/overview` rows carry `lifetime_months` / `lifetime_source` (override | learned_device | learned_model | table | default) / `lifetime_samples` / `model_key`.
 - `notify_{due_soon,overdue,triggered}_enabled` (bool) + `_interval_hours` (0..720)
 - `quiet_hours_enabled`, `quiet_hours_start`/`end` ("HH:MM")
@@ -979,6 +1037,20 @@ service"), for grouped panel lists and grouped notifications.
   `{qrs:[{entry_id,task_id,object_name,task_name,action,svg}], total}`. Omitted
   filters mean "all" at that level. Capped at 200 QRs per call (`too_many`).
 
+### `print/stash` — read (any signed-in user) — a printable page for the apps (2.127+)
+`{html:str}` or `{gzip:str}` (the page as a gzip stream in base64; one of the
+two) → `{page_id, expires_in}`. A page is kept packed: at most 2 MB packed and
+16 MB unpacked (`page_too_large` beyond; `invalid_format` for what is no gzip
+stream). `html` alone carries at most 2 MB, which a sheet of some seventy QR
+codes already exceeds, so pack anything large. The
+iOS and macOS apps give a page no window, so the panel hands a generated page
+(report, service booklet, worksheet, QR sheet) to the server and offers a link
+to `GET /api/maintenance_supporter/print/{page_id}` (sign it with
+`auth/sign_path`). Served from memory for 300 seconds to the user who stashed
+it (anyone else gets 404), three pages per user, with `Content-Encoding: gzip`
+and under a policy that runs no script and loads nothing but the page's own
+images. Nothing is stored.
+
 ## Reference numbers
 
 Objects, tasks and completions carry stable reference numbers (`ref_no`: `8`,
@@ -1024,7 +1096,7 @@ otherwise). The `export_data` action writes the same table with
 admin-gated.
 
 ### `json/import` — admin — restore JSON **or YAML**
-`{json_content:str}` (accepts JSON and YAML) → `{imported: [{entry_id, name,
+`{json_content:str, dry_run?:bool}` (accepts JSON and YAML) → `{imported: [{entry_id, name,
 task_count, warnings?}], total, created, errors?, settings_applied?,
 unmatched_users?}`. New ids are generated; parts/consumes links are remapped.
 People are matched **by name** to the users of this instance (assignments,
@@ -1046,7 +1118,32 @@ target, the `mirror_todo_default_entities` lists) stay out. Re-import via
 `json/import`.
 
 ### `csv/import` — admin — restore flat CSV
-`{csv_content:str}` → `{created, ...}`.
+`{csv_content:str, dry_run?:bool}` → `{created, ...}`.
+
+### `dry_run: true` — try an import first (2.127+)
+Both imports take `dry_run: true`: the same handler runs with every write left
+out (no object, no document, no setting, no log line) and answers what the
+import would, with two additions: `dry_run: true` and `problems`, one row per
+finding in the order of the file:
+
+```json
+{"path": "objects[3].tasks[1].trigger_config", "object": "Pump",
+ "severity": "warning", "reason": "Oil: trigger dropped — not a mapping"}
+```
+
+`path` counts from 0 as the file does and names the field where it is known
+(`objects[0].parts[2]`, `objects[4].object.name`, `objects[1].documents`), the
+object otherwise. `severity` is `error` for an object that would not be created
+(`reason` is the `errors[].reason` of an import: `already_configured`,
+`missing name`, …) and `warning` for one that would be, with something dropped
+or changed. `imported[].entry_id` is absent: nothing was created. An answer
+without `dry_run: true` was an import (a server before 2.127 refuses the
+unknown key with `invalid_format`; it does not import). **Always run the dry run before an import an
+assistant generated, and show the person the problems**: an import creates
+object after object and cannot be taken back as a whole. Not mirrored: each
+document record is only counted against the limit of 100 per object, and a
+to-do list of an object planned earlier in the same file is not yet known as
+one of the integration's own.
 
 ### Documents archive (ZIP with file contents) — HTTP, admin
 Not WebSocket — the blobs are binary. `GET /api/maintenance_supporter/documents/archive`
@@ -1056,7 +1153,9 @@ under their category (`Family Car/Manuals/…pdf`), completion photos in their
 task's folder named by the day, web links in `Links.txt`. Version-1 archives
 (`blobs/<sha256>`) still import. Fetch via a signed path (`auth/sign_path`). `POST` the same URL with multipart
 `file=<zip>` restores blobs and re-attaches metadata (matches objects by id,
-then by name for a cross-instance restore; idempotent). This is the one export
+then by name for a cross-instance restore; idempotent). An object takes at most
+100 documents (completion photos do not count); what goes beyond is left out
+and counted in the answer (`documents_left_out`, with `documents_cap`, 2.127+). This is the one export
 that carries uploaded file *contents* — pair it with a JSON export for a
 complete, portable backup.
 
@@ -1132,7 +1231,7 @@ sweep, and a non-writer can have at most 20 of them per object waiting.
 ## Suggested setups — the shipped signature catalog
 
 **Use this before hand-rolling discovery.** The integration ships a catalog of
-**289 integrations / 604 verified signatures** (`helpers/signatures/`, every
+**290 integrations / 607 verified signatures** (`helpers/signatures/`, every
 entry read against the integration's own source) that maps consumable and wear
 entities onto maintenance duties. Discovery runs **server-side**: it walks the
 entity registry, applies the model/sibling/unit gates, hides duties already

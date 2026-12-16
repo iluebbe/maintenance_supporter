@@ -20,7 +20,6 @@ from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service
 
 from custom_components.maintenance_supporter.const import (
-    CONF_ADVANCED_BETA_EDITOR,
     CONF_QUIET_HOURS_ENABLED,
     CONF_TASKS,
     DOMAIN,
@@ -50,7 +49,7 @@ from .conftest import (
     setup_integration,
 )
 
-BETA_ON = {CONF_ADVANCED_BETA_EDITOR: True, CONF_QUIET_HOURS_ENABLED: False}
+QUIET_OFF = {CONF_QUIET_HOURS_ENABLED: False}
 DOOR = "binary_sensor.washer_door"
 
 
@@ -68,9 +67,10 @@ def _kinds(hass: HomeAssistant, entry: MockConfigEntry) -> list[str]:
     return [e["kind"] for e in _events(hass, entry)]
 
 
-async def _setup(hass: HomeAssistant, task: dict[str, Any], *, beta: bool = True) -> MockConfigEntry:
-    # Switched off explicitly: the new look is the default since 2026-11-01.
-    g = make_global_entry(hass, extra_data=BETA_ON if beta else {CONF_ADVANCED_BETA_EDITOR: False, CONF_QUIET_HOURS_ENABLED: False})
+async def _setup(hass: HomeAssistant, task: dict[str, Any], *, classic: bool = False) -> MockConfigEntry:
+    # ``classic``: an install that had the classic look on still carries the
+    # retired key; the trace is recorded there as well since 2.127.0.
+    g = make_global_entry(hass, extra_data={**QUIET_OFF, **({"advanced_beta_editor_visible": False} if classic else {})})
     obj = make_object_entry(hass, tasks={TASK_ID_1: task})
     await setup_integration(hass, g, obj)
     return obj
@@ -81,8 +81,9 @@ def _overdue_task(**kw: Any) -> dict[str, Any]:
     return build_task_data(interval_days=30, last_performed=last, **kw)
 
 
-async def test_nothing_is_recorded_while_the_beta_is_off(hass: HomeAssistant) -> None:
-    obj = await _setup(hass, _overdue_task(), beta=False)
+async def test_the_trace_is_recorded_where_the_classic_look_was_on(hass: HomeAssistant) -> None:
+    """Until 2.127.0 nothing was recorded while the new look was off."""
+    obj = await _setup(hass, _overdue_task(), classic=True)
     coordinator = _coordinator(hass, obj)
     nm = hass.data[DOMAIN][NOTIFICATION_MANAGER_KEY]
 
@@ -90,7 +91,8 @@ async def test_nothing_is_recorded_while_the_beta_is_off(hass: HomeAssistant) ->
     await coordinator.complete_maintenance(TASK_ID_1)
     await hass.async_block_till_done()
 
-    assert _events(hass, obj) == []
+    assert "snoozed" in _kinds(hass, obj)
+    assert "status" in _kinds(hass, obj)
 
 
 async def test_a_status_change_is_traced_but_not_the_first_status_seen(hass: HomeAssistant) -> None:
@@ -140,7 +142,7 @@ async def test_snooze_and_reminders_on_and_off_the_phones_are_traced(hass: HomeA
 async def test_a_sent_status_reminder_is_traced(hass: HomeAssistant) -> None:
     async_mock_service(hass, "notify", "mobile_app_phone")
     set_sensor_state(hass, "sensor.moisture", "50")
-    g = make_global_entry(hass, notifications_enabled=True, notify_service="notify.mobile_app_phone", extra_data=BETA_ON)
+    g = make_global_entry(hass, notifications_enabled=True, notify_service="notify.mobile_app_phone", extra_data=QUIET_OFF)
     task = build_task_data(
         schedule_type="sensor_based",
         interval_days=None,
@@ -327,7 +329,7 @@ async def test_a_template_creates_only_the_tasks_ticked_in_its_preview(hass: Hom
     from custom_components.maintenance_supporter.websocket.io import ws_get_templates
     from custom_components.maintenance_supporter.websocket.objects import ws_create_from_template
 
-    g = make_global_entry(hass, extra_data=BETA_ON)
+    g = make_global_entry(hass, extra_data=QUIET_OFF)
     await setup_integration(hass, g)
     conn = make_ws_connection()
     await call_ws_handler(ws_get_templates, hass, conn, {"id": 1, "type": "maintenance_supporter/templates", "language": "en"})
@@ -367,7 +369,7 @@ async def test_every_template_lists_the_task_names_it_builds(
 
     hass.config.country = country
     hass.config.latitude = latitude
-    g = make_global_entry(hass, extra_data=BETA_ON)
+    g = make_global_entry(hass, extra_data=QUIET_OFF)
     await setup_integration(hass, g)
     conn = make_ws_connection()
     await call_ws_handler(ws_get_templates, hass, conn, {"id": 1, "type": "maintenance_supporter/templates", "language": language})

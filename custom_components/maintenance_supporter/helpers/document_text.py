@@ -27,6 +27,7 @@ import asyncio
 import bisect
 import logging
 import os
+import zlib
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -52,6 +53,22 @@ EXTRACT_VERSION = 2
 #: Caps keep a single 800-page manual from eating the executor and the RAM.
 MAX_PAGES = 150
 MAX_CHARS = 120_000
+#: Unpacked bytes of drawing instructions (the page's own, the forms it draws
+#: and its fonts' character maps) one page may carry and still be read.
+#: pypdf turns every instruction into objects before it looks for text.
+#: Measured on pypdf 6.21.4, per megabyte: 20 to 50 MB of memory and half a
+#: second for a drawing; its own limit (two million instructions) is reached
+#: near 4 MB of the densest instructions, at 210 MB. A page of text carries
+#: some ten kilobytes, an exploded drawing in a manual 2.5 MB.
+MAX_PAGE_CONTENT_BYTES = 4 * 1024 * 1024
+#: The same over a whole document: reading stops there, like at MAX_PAGES.
+MAX_DOC_CONTENT_BYTES = 32 * 1024 * 1024
+#: How deep a form may draw another form and still be measured.
+_MAX_FORM_DEPTH = 8
+#: How often a blob is tried whose reading never came to an end (the process
+#: died under it: out of memory, power). Once more, then it is left alone:
+#: a file that brings Home Assistant down would do so after every start.
+MAX_INTERRUPTED_TRIES = 2
 #: Page separator inside a sidecar; the page of an offset = separators before it + 1.
 PAGE_BREAK = "\f"
 
@@ -87,11 +104,121 @@ def text_sidecar_path(hass: HomeAssistant, digest: str) -> Path:
     return Path(hass.config.path(DOMAIN, DOCS_SUBDIR, TEXT_SUBDIR)) / f"{digest}.txt"
 
 
+def _stream_bytes(stream: Any, room: int) -> int:
+    """How many bytes a PDF stream unpacks to, counted up to ``room + 1``.
+
+    A stream packed with Flate alone (nearly all of them) is unpacked only
+    as far as the count goes, so measuring a page that is far too large
+    costs no more than a page that just fits. Anything else is unpacked by
+    pypdf, within its own limits.
+    """
+    raw = getattr(stream, "_data", None)
+    if not isinstance(raw, (bytes, bytearray)):
+        return 0
+    packing = stream.get("/Filter")
+    if packing is not None and hasattr(packing, "get_object"):
+        packing = packing.get_object()
+    names = [str(name) for name in packing] if isinstance(packing, list) else ([str(packing)] if packing is not None else [])
+    if not names:
+        return len(raw)
+    if names in (["/FlateDecode"], ["/Fl"]):
+        try:
+            # Never 0, which would mean "all of it".
+            return len(zlib.decompressobj().decompress(bytes(raw), max(room, 0) + 1))
+        except zlib.error:
+            pass  # damaged: pypdf has ways around it, and limits of its own
+    return len(stream.get_data())
+
+
+def _page_content_bytes(page: Any, limit: int) -> int:
+    """What reading ``page`` makes pypdf unpack and take apart: the page's
+    instructions, those of the forms it draws (and the forms those draw) and
+    its fonts' character maps. Counted up to just past ``limit``; a page
+    that cannot be measured counts as too large."""
+    total = 0
+    seen: set[int] = set()
+
+    def resolved(value: Any) -> Any:
+        return value.get_object() if hasattr(value, "get_object") else value
+
+    def add(stream: Any) -> None:
+        nonlocal total
+        stream = resolved(stream)
+        if stream is None or id(stream) in seen or not hasattr(stream, "get_data"):
+            return
+        seen.add(id(stream))
+        total += _stream_bytes(stream, limit - total)
+
+    def resources(holder: Any, depth: int) -> None:
+        found: Any = resolved(holder.get("/Resources")) if hasattr(holder, "get") else None
+        if found is None or not hasattr(found, "get"):
+            return
+        fonts = resolved(found.get("/Font"))
+        for font in fonts.values() if hasattr(fonts, "values") else ():
+            font = resolved(font)
+            if hasattr(font, "get"):
+                add(font.get("/ToUnicode"))
+                add(font.get("/Encoding"))
+        forms = resolved(found.get("/XObject"))
+        for form in forms.values() if hasattr(forms, "values") else ():
+            form = resolved(form)
+            if total > limit:
+                return
+            if not hasattr(form, "get") or str(form.get("/Subtype")) != "/Form" or id(form) in seen:
+                continue
+            add(form)
+            if depth < _MAX_FORM_DEPTH:
+                resources(form, depth + 1)
+
+    try:
+        contents = resolved(page.get("/Contents"))
+        for stream in contents if isinstance(contents, list) else [contents]:
+            add(stream)
+            if total > limit:
+                return total
+        resources(page, 0)
+    except Exception as err:  # noqa: BLE001 - a page that cannot be measured is not read
+        _LOGGER.debug("A PDF page could not be measured: %s", err)
+        return limit + 1
+    return total
+
+
+class _EnoughText(Exception):
+    """A page has given more text than is kept."""
+
+
+def _page_text(page: Any, room: int) -> str:
+    """The text of ``page``, as far as ``room`` characters need it.
+
+    pypdf puts a page's text together piece by piece, and slower the longer
+    it gets: a page of 2 MB of text instructions took 17 seconds and one of
+    8 MB four minutes, for text that was cut to ``room`` afterwards. The
+    pieces are counted as they come and the page is left once it has given
+    twice what is kept (blanks are folded later, so more is taken than
+    kept).
+    """
+    pieces: list[str] = []
+    taken = 0
+
+    def piece(text: str, *_where: Any) -> None:
+        nonlocal taken
+        pieces.append(text)
+        taken += len(text)
+        if taken > 2 * room + 2048:
+            raise _EnoughText
+
+    try:
+        return page.extract_text(visitor_text=piece) or ""
+    except _EnoughText:
+        return "".join(pieces)
+
+
 def extract_text_sync(path: Path, mime: str) -> dict[str, Any]:
     """Extract the text layer of a blob (executor-only).
 
-    Returns ``{status, text, pages, indexed_pages, chars}``; ``text`` uses
-    :data:`PAGE_BREAK` between pages and collapsed whitespace within.
+    Returns ``{status, text, pages, indexed_pages, chars}``, and
+    ``skipped_pages`` when pages were left unread for their size; ``text``
+    uses :data:`PAGE_BREAK` between pages and collapsed whitespace within.
     """
     mime = (mime or "").lower()
     if mime.startswith("text/"):
@@ -112,6 +239,8 @@ def extract_text_sync(path: Path, mime: str) -> dict[str, Any]:
 
         pages: list[str] = []
         chars = 0
+        content_bytes = 0
+        skipped = 0
         # An open file, not the path: pypdf reads a path into memory whole,
         # a file only as far as the pages it extracts (manuals go up to 100 MB).
         with path.open("rb") as handle:
@@ -123,10 +252,22 @@ def extract_text_sync(path: Path, mime: str) -> dict[str, Any]:
                     return {"status": STATUS_ERROR, "text": "", "pages": 0, "indexed_pages": 0, "chars": 0}
             total = len(reader.pages)
             for i, page in enumerate(reader.pages):
-                if i >= MAX_PAGES or chars >= MAX_CHARS:
+                if i >= MAX_PAGES or chars >= MAX_CHARS or content_bytes >= MAX_DOC_CONTENT_BYTES:
                     break
+                # Measured before it is read: the text was cut to MAX_CHARS
+                # only after pypdf had unpacked and taken apart all of the
+                # page, and a page made for it held a gigabyte of memory
+                # (deferred from the bug audit 2026-09-12).
+                page_bytes = _page_content_bytes(page, MAX_PAGE_CONTENT_BYTES)
+                if page_bytes > MAX_PAGE_CONTENT_BYTES:
+                    # Left out, its place kept: the pages after it keep
+                    # their numbers.
+                    skipped += 1
+                    pages.append("")
+                    continue
+                content_bytes += page_bytes
                 try:
-                    page_text = " ".join((page.extract_text() or "").split())
+                    page_text = " ".join(_page_text(page, MAX_CHARS - chars).split())
                 except Exception:  # noqa: BLE001 — a broken page must not sink the document
                     page_text = ""
                 if chars + len(page_text) > MAX_CHARS:
@@ -135,16 +276,47 @@ def extract_text_sync(path: Path, mime: str) -> dict[str, Any]:
                 chars += len(page_text)
         text = PAGE_BREAK.join(pages)
         has_words = sum(1 for w in words(text[:50_000]) if len(w) >= 2) >= 3
-        return {
+        result: dict[str, Any] = {
             "status": STATUS_TEXT if has_words else STATUS_EMPTY,
             "text": text if has_words else "",
             "pages": total,
             "indexed_pages": len(pages),
             "chars": chars if has_words else 0,
         }
+        if skipped:
+            result["skipped_pages"] = skipped
+            _LOGGER.info("Document text: %d page(s) of %s are too large to read and were left out", skipped, path.name[:12])
+        return result
     except Exception as err:  # noqa: BLE001 — corrupt PDFs are user data, log and move on
         _LOGGER.debug("Text extraction failed for %s: %s", path.name, err)
         return {"status": STATUS_ERROR, "text": "", "pages": 0, "indexed_pages": 0, "chars": 0}
+
+
+def scored_words(vocab: list[str], variants: tuple[str, ...]) -> list[tuple[str, int]]:
+    """The words of ``vocab`` (sorted) that one token of a query matches,
+    each with its score. Plain data in, plain data out: run in a worker,
+    the costly part of a search (a pass over the whole vocabulary for the
+    substring and typo candidates, and a score for each candidate)."""
+    candidates: set[str] = set()
+    for tok in variants:
+        if not tok:
+            continue
+        # Prefix range via bisect (covers exact too).
+        lo = bisect.bisect_left(vocab, tok)
+        hi = bisect.bisect_left(vocab, tok + "￿")
+        candidates.update(vocab[lo:hi])
+        # The matcher's own rule, so a two-character Chinese query reaches
+        # the run it sits in (review 2026-12-06, H1).
+        if substring_allowed(tok):
+            # Substring + typo candidates: a linear pass over the vocabulary.
+            n = len(tok)
+            for w in vocab:
+                if tok in w or (n >= 5 and abs(len(w) - n) <= 1) or (n >= 5 and len(w) > n and w[0] == tok[0]):
+                    candidates.add(w)
+    scored = [(w, s) for w in candidates if (s := word_score(variants, w)) > 0]
+    # A set has no order: the same query gives the same answer every time.
+    scored.sort()
+    return scored
 
 
 class DocumentTextIndex:
@@ -188,6 +360,10 @@ class DocumentTextIndex:
         m = self._meta.get(digest)
         if m is None or not _is_current(m):
             return True
+        # A reading that never came to an end is tried once more, not for
+        # ever (see _begin_reading).
+        if m.get("interrupted"):
+            return int(m.get("tries") or 1) < MAX_INTERRUPTED_TRIES
         # An error recorded before the file check (``seen``) may have been a
         # missing file, not an unreadable one: tried once more (F4).
         return m.get("status") == STATUS_ERROR and not m.get("seen")
@@ -288,7 +464,16 @@ class DocumentTextIndex:
             # recorded, the restore's own schedule or the next backfill tries.
             if not await self.hass.async_add_executor_job(path.is_file):
                 return None
-            result = await self.hass.async_add_executor_job(extract_text_sync, path, str(blob.get("mime") or ""))
+            await self._begin_reading(digest)
+            try:
+                result = await self.hass.async_add_executor_job(extract_text_sync, path, str(blob.get("mime") or ""))
+            except asyncio.CancelledError:
+                # Stopped in an orderly way (Home Assistant shuts down, the
+                # integration is unloaded): nothing went wrong with the file.
+                # Any other end (no memory left) stays on record as a try.
+                self._meta.pop(digest, None)
+                self._meta_store.async_delay_save(lambda: {"blobs": self._meta}, 1)
+                raise
             text = result.pop("text", "")
             # Deleted while it was read (a long PDF): the sidecar and the
             # meta written now belonged to nothing and stayed for good (bug
@@ -307,6 +492,30 @@ class DocumentTextIndex:
             self._meta[digest] = meta
             await self._async_save_meta()
             return meta
+
+    async def _begin_reading(self, digest: str) -> None:
+        """Put on record that ``digest`` is being read, before it is.
+
+        The record is replaced when the reading ends. It stays only when the
+        process dies under it, and then says how often that happened: a file
+        that takes Home Assistant down (memory) was read again two minutes
+        after every start, a crash each time. It is tried
+        :data:`MAX_INTERRUPTED_TRIES` times (the first end may have been a
+        power cut) and then counted as unreadable.
+        """
+        before = self._meta.get(digest) or {}
+        tries = int(before.get("tries") or 0) + 1 if before.get("interrupted") else 1
+        self._meta[digest] = {
+            "status": STATUS_ERROR,
+            "pages": 0,
+            "indexed_pages": 0,
+            "chars": 0,
+            "v": EXTRACT_VERSION,
+            "seen": True,
+            "interrupted": True,
+            "tries": tries,
+        }
+        await self._async_save_meta()
 
     @callback
     def schedule(self, digest: str) -> None:
@@ -392,7 +601,8 @@ class DocumentTextIndex:
         indexed = no_text = unsupported = pending = 0
         for digest in self.store.blobs:
             m = self._meta.get(digest)
-            if m is None or not _is_current(m):
+            # Being read right now, or about to be tried once more.
+            if m is None or not _is_current(m) or (m.get("interrupted") and self._needs_extraction(digest)):
                 pending += 1
             elif m.get("status") == STATUS_TEXT:
                 indexed += 1
@@ -414,31 +624,16 @@ class DocumentTextIndex:
 
     def _match_words(self, variants: tuple[str, ...]) -> dict[str, tuple[int, str]]:
         """All indexed words a token matches → {digest: (best score, word)}."""
+        return self._hits_of(scored_words(self._vocabulary(), variants))
+
+    def _hits_of(self, scored: list[tuple[str, int]]) -> dict[str, tuple[int, str]]:
+        """The documents behind the words :func:`scored_words` found →
+        {digest: (best score, word)}. On the event loop, which owns the
+        index: a word that left it since the vocabulary was read is passed
+        over."""
         hits: dict[str, tuple[int, str]] = {}
-        vocab = self._vocabulary()
-        candidates: set[str] = set()
-        for tok in variants:
-            if not tok:
-                continue
-            # Prefix range via bisect (covers exact too).
-            lo = bisect.bisect_left(vocab, tok)
-            hi = bisect.bisect_left(vocab, tok + "￿")
-            candidates.update(vocab[lo:hi])
-            # The matcher's own rule, so a two-character Chinese query reaches
-            # the run it sits in (review 2026-12-06, H1).
-            if substring_allowed(tok):
-                # Substring + typo candidates: a linear pass over the vocabulary —
-                # tens of thousands of words at most, well under a millisecond
-                # per token in CPython for the length filter alone.
-                n = len(tok)
-                for w in vocab:
-                    if tok in w or (n >= 5 and abs(len(w) - n) <= 1) or (n >= 5 and len(w) > n and w[0] == tok[0]):
-                        candidates.add(w)
-        for w in candidates:
-            s = word_score(variants, w)
-            if s <= 0:
-                continue
-            for digest, count in self._index[w].items():
+        for w, s in scored:
+            for digest, count in (self._index.get(w) or {}).items():
                 bonus = min(count, 5)  # a term that recurs is more "about" that term
                 cur = hits.get(digest)
                 total = s * 10 + bonus
@@ -452,9 +647,19 @@ class DocumentTextIndex:
         if not tokens:
             return []
         await self.async_ensure_loaded()
+        # The words are scored off the event loop. Measured on the dev
+        # machine (tests/test_document_search_latency.py holds the shape):
+        # a query of three words took 42 ms against 50,000 indexed words and
+        # 230 ms against 200,000, a large library of manuals in several
+        # languages, and several times that on a small board; the search
+        # runs while the person types. The vocabulary is a list that is
+        # replaced, never changed, when the index changes: the worker reads
+        # its own copy of the moment.
+        vocab = self._vocabulary()
+        scored = await self.hass.async_add_executor_job(lambda: [scored_words(vocab, variants) for variants in tokens])
         per_digest: dict[str, tuple[int, list[str]]] = {}
-        for i, variants in enumerate(tokens):
-            hits = self._match_words(variants)
+        for i, found in enumerate(scored):
+            hits = self._hits_of(found)
             if i == 0:
                 per_digest = {d: (s, [w]) for d, (s, w) in hits.items()}
             else:

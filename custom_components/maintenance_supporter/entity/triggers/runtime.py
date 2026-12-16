@@ -31,6 +31,7 @@ if TYPE_CHECKING:
 from homeassistant.util import dt as dt_util
 
 from ...helpers.dates import parse_persisted_utc
+from ...helpers.numbers import is_number
 from .base_trigger import BaseTrigger
 
 _LOGGER = logging.getLogger(__name__)
@@ -65,7 +66,7 @@ class RuntimeTrigger(BaseTrigger):
         # (lost connection, restart while "running").
         raw_cap = trigger_config.get("trigger_runtime_max_session_seconds")
         self._max_session: float | None = (
-            float(raw_cap) if isinstance(raw_cap, (int, float)) and not isinstance(raw_cap, bool) and raw_cap > 0 else None
+            float(raw_cap) if is_number(raw_cap) and raw_cap > 0 else None
         )
         # Seconds the CURRENT session already booked. Persisted, because the
         # 5-minute periodic persist resets the on_since window — the cap is
@@ -372,8 +373,12 @@ class RuntimeTrigger(BaseTrigger):
 
     def _persist_runtime_soon(self) -> None:
         """Fire-and-forget persist, owned by the trigger (cancelled at teardown;
-        the Store write itself happens synchronously at task start)."""
-        self._track(self._persist_runtime())
+        the Store write itself happens synchronously at task start). Through
+        the shared helper: a reading that arrives while Home Assistant boots
+        is written once it has started, with the values of that moment. One
+        that arrives while it shuts down is not written; the start time
+        stored last lets the next setup book the gap."""
+        self._persist_soon(self._persist_runtime)
 
     async def _persist_runtime(self) -> None:
         """Persist accumulated runtime and on_since to the Store."""

@@ -80,31 +80,6 @@ export const panelStyles = css`
     gap: 8px;
   }
 
-  /* Narrow-viewport disclosure (UX 2026-07): the collapsed class is only
-     ever set when the host is narrow — desktop always renders inline. */
-  .filter-bar.collapsed {
-    display: none;
-  }
-
-  .mobile-controls {
-    display: flex;
-    gap: 8px;
-    padding: 8px 0 0;
-  }
-
-  .mobile-controls .mobile-toggle,
-  .mobile-controls .new-menu-wrapper {
-    flex: 1;
-  }
-
-  .mobile-controls .new-menu-wrapper .new-menu-button {
-    width: 100%;
-  }
-
-  .mobile-controls .mobile-toggle.active {
-    --ha-button-background: var(--primary-color);
-  }
-
   /* #125: the one "New" menu that replaced the six-button actions bar. */
   .new-menu-wrapper {
     position: relative;
@@ -166,20 +141,7 @@ export const panelStyles = css`
     padding-left: 2px;
   }
 
-  /* Saved-views "save" icon-button sits in the select row: size it to the
-     select (36px) so its icon centres on the select, not 6px above it.
-     HA ≥2025.11 sizes ha-icon-button via --ha-icon-button-size (the old
-     --mdc-icon-button-size is a no-op there); older cores the other way
-     round, so declare both. */
-  .views-save-btn {
-    --ha-icon-button-size: 36px;
-    --mdc-icon-button-size: 36px;
-    --mdc-icon-size: 20px;
-    color: var(--secondary-text-color);
-    margin: 0 -2px 0 -4px;
-  }
-
-  /* ── Beta overview as Home Assistant's list pages (Settings › Entities,
+  /* ── The overview as Home Assistant's list pages (Settings › Entities,
      2026.11, measured): a 56-px toolbar of 32-px chips with a 10-px radius,
      12-px labels and 16-px gaps; the filter pane beside the list, 250 px,
      its head as tall as the toolbar; the table's header row; the create
@@ -389,13 +351,30 @@ export const panelStyles = css`
     z-index: 5;
   }
   .ms-fab { box-shadow: var(--ha-box-shadow-l, 0 4px 12px rgba(0, 0, 0, 0.24)); border-radius: 16px; }
+  /* Where Home Assistant's dropdown is missing the create menu is our own
+     popup. From the button in the window's corner it opens upwards and
+     ends at the button's right edge: below the button is outside the
+     window (and on a phone the popup's left edge went with the button's). */
+  .ms-fab-wrapper .popup-menu,
+  :host([narrow]) .ms-fab-wrapper .popup-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
   :host([narrow]) .ms-toolbar { flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+  /* A tight panel that is not narrow (an 880 px window beside the sidebar):
+     in German the sort dropdown stood past the edge. What does not fit goes
+     to a second line; where everything fits nothing changes. */
+  :host([tight]:not([narrow])) .ms-toolbar { flex-wrap: wrap; row-gap: 8px; padding: 8px 0; }
   :host([narrow]) .ms-search { order: 5; flex-basis: 100%; }
   :host([narrow]) .ms-list-layout.with-pane { grid-template-columns: minmax(0, 1fr); }
   :host([narrow]) .ms-filter-pane { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--divider-color); }
   :host([narrow]) .ms-list-layout.with-pane .ms-list-main { padding-left: 0; }
 
-  /* Beta: Home Assistant's select, its label inside — as wide as the native
+  /* Home Assistant's select, its label inside — as wide as the native
      one reads (the floor below), wrapping like it. */
   .filter-bar ms-ha-select { display: block; min-width: 160px; }
   :host([narrow]) .filter-bar ms-ha-select { min-width: 0; width: 100%; }
@@ -456,13 +435,6 @@ export const panelStyles = css`
        line. The label is the taller item, so this does not move it inside
        the pill. */
     :host(:not([narrow]):not([tight])) .task-row .status-label { align-self: baseline; }
-    /* Icon-only actions have no text, so they would hang off their bottom
-       edge. A zero-width character in their vertical middle gives the pair
-       a baseline, and the buttons centre on the text line. */
-    :host(:not([narrow]):not([tight])) .row-actions:not(.as-buttons)::before {
-      content: "\\200b";
-      margin-inline-end: -2px;
-    }
   }
 
   /* Virtualized task table (large installs): only the scroll window of rows
@@ -625,14 +597,14 @@ export const panelStyles = css`
     .split-list .task-table.bulk { grid-template-columns: auto auto var(--ms-object-track, fit-content(360px)) fit-content(720px) 150px auto minmax(0, 1fr); }
   }
 
-  /* The object page as master-detail (beta, from 1500 px): its task list has
+  /* The object page as master-detail (from 1500 px): its task list has
      no object column, so inside the split it is badges, name, due date and
      buttons (the shared split template would shift every cell one track). */
   .split-list .task-table.object-tasks { grid-template-columns: auto minmax(120px, 1fr) 150px auto; }
   @media (min-width: 2400px) {
     .split-list .task-table.object-tasks { grid-template-columns: auto fit-content(720px) 150px auto minmax(0, 1fr); }
   }
-  /* From 2200 px of panel (beta): the work on the left (sub-objects, tasks,
+  /* From 2200 px of panel: the work on the left (sub-objects, tasks,
      history), what the object is and has on the right (its data, documents,
      parts), side by side instead of one long column. */
   .object-columns {
@@ -646,14 +618,9 @@ export const panelStyles = css`
     padding: 12px 16px;
     margin-bottom: 16px;
     border: 1px solid var(--divider-color);
-    border-radius: var(--ms-radius-10, 12px);
+    border-radius: var(--ha-border-radius-lg, 12px);
   }
   .object-meta .meta:first-child { margin-top: 0; }
-  /* Grouped list: the section cards carry a 12px vertical margin that does
-     not collapse inside the grid, so the first card sat 12px below the
-     pane's top edge and the two cards read as misaligned. Level them. */
-  .split-list .task-table.grouped > .group-section:first-child,
-  .split-list .task-table.grouped > .virt-sizer:first-child + .group-section { margin-top: 0; }
   /* The pane never scrolls on its own: it is as tall as the detail and
      docks scroll-aware (helpers/sticky-pane sets top/margin-top inline) —
      top edge while scrolling up, bottom edge while scrolling down, so a
@@ -699,7 +666,7 @@ export const panelStyles = css`
   /* Collapsible analysis sections on the task-detail overview tab. The header
      owns the title, so the wrapped card's own title row is hidden to avoid
      showing it twice. */
-  .collapsible { margin: 8px 0; border: 1px solid var(--divider-color); border-radius: var(--ms-radius-10, 10px); overflow: hidden; }
+  .collapsible { margin: 8px 0; border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-lg, 12px); overflow: hidden; }
   .collapsible-head {
     display: flex; align-items: center; gap: 8px; width: 100%;
     font: inherit; font-weight: 600; font-size: 14px; text-align: left;
@@ -758,7 +725,6 @@ export const panelStyles = css`
   /* The row actions are the shared _renderRowActions markup (Complete only,
      no Skip on Today); .row-actions carries the icon/button sizing. */
   .today-row .row-actions { flex: none; }
-  .today-row .btn-complete { color: var(--success-color, #4caf50); }
   :host([narrow]) .today-row .row-actions.as-buttons ha-button,
   :host([tight]) .today-row .row-actions.as-buttons ha-button { min-width: 0; --ha-button-height: 36px; }
   .today-empty {
@@ -798,7 +764,7 @@ export const panelStyles = css`
   .palette-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .palette-label { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .palette-sub { margin-left: auto; color: var(--secondary-text-color); font-size: 12.5px; flex: none; padding-left: 10px; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .palette-page { flex: none; font-size: 11.5px; padding: 1px 7px; border-radius: var(--ms-radius-10, 10px); background: color-mix(in srgb, var(--primary-color) 14%, transparent); color: var(--primary-color); }
+  .palette-page { flex: none; font-size: 11.5px; padding: 1px 7px; border-radius: var(--ha-border-radius-lg, 12px); background: color-mix(in srgb, var(--primary-color) 14%, transparent); color: var(--primary-color); }
   .palette-snippet { font-size: 12.5px; color: var(--secondary-text-color); margin-top: 2px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .palette-group { padding: 10px 16px 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--secondary-text-color); }
   .palette-group + .palette-item { border-top: none; }
@@ -827,19 +793,21 @@ export const panelStyles = css`
   .template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
   .template-card {
     display: flex; flex-direction: column; gap: 4px; text-align: left; cursor: pointer;
-    padding: 12px 14px; border: 1px solid var(--divider-color); border-radius: var(--ms-radius-10, 10px);
+    padding: 12px 14px; border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-lg, 12px);
     background: var(--card-background-color); font: inherit; color: var(--primary-text-color);
   }
   .template-card:hover { border-color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 6%, transparent); }
   .template-card[disabled] { opacity: .5; pointer-events: none; }
-  .template-card-name { font-weight: 600; font-size: 14px; }
+  /* A long word ("Geschirrspülmaschine") breaks instead of standing past
+     its card. */
+  .template-card-name { font-weight: 600; font-size: 14px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
   .template-card-count { font-size: 12px; color: var(--secondary-text-color); }
   /* v2.93: recommendations from the home profile. */
   .template-cat.recommended .template-cat-head { color: var(--primary-color); }
   .template-cat-hint { font-size: 12px; color: var(--secondary-text-color); margin: -4px 0 8px; }
   .template-card-reasons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
   .template-card-reason {
-    font-size: 11px; padding: 1px 6px; border-radius: var(--ms-radius-10, 10px);
+    font-size: 11px; padding: 1px 6px; border-radius: var(--ha-border-radius-lg, 12px);
     background: color-mix(in srgb, var(--primary-color) 12%, transparent); color: var(--primary-text-color);
   }
   .template-card.not-typical { opacity: .6; }
@@ -930,7 +898,7 @@ export const panelStyles = css`
     gap: 4px;
     white-space: nowrap;
     padding: 2px 8px;
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     background: var(--secondary-background-color, rgba(127, 127, 127, 0.1));
     line-height: 1.4;
     /* A single chip wider than the squeezed track truncates instead of
@@ -970,16 +938,8 @@ export const panelStyles = css`
     --ha-icon-button-size: 32px;
     --mdc-icon-size: 20px;
   }
-  .row-actions ha-icon-button,
-  .row-actions .row-icon-btn {
-    --ha-icon-button-size: 44px;
-    --mdc-icon-button-size: 44px;
-    --mdc-icon-size: 26px;
-  }
-
-  /* DESIGN PROTOTYPE (#145 wish 1): labelled, colour-coded action buttons
-     instead of bare icons. Complete = filled success pill, Skip = outlined
-     warning (orange) pill; both keep the icon as a leading glyph. */
+  /* #145: Complete = filled success pill, Skip = outlined warning (orange)
+     pill; both keep the icon as a leading glyph. */
   .row-actions.as-buttons { gap: 4px; }
   .row-actions.as-buttons ha-button {
     --ha-button-font-size: 13px;
@@ -1208,7 +1168,7 @@ export const panelStyles = css`
   .warranty-chip {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 12px;
     font-weight: 500;
     white-space: nowrap;
@@ -1289,7 +1249,7 @@ export const panelStyles = css`
     margin: 1px 4px 1px 0;
     padding: 1px 8px;
     border: 1px solid var(--divider-color);
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 12px;
     color: var(--secondary-text-color);
   }
@@ -1418,7 +1378,7 @@ export const panelStyles = css`
   }
   .doc-badge {
     display: inline-flex; align-items: center; gap: 2px; vertical-align: middle;
-    margin-left: 8px; padding: 1px 7px 1px 5px; border-radius: var(--ms-radius-10, 10px);
+    margin-left: 8px; padding: 1px 7px 1px 5px; border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 12px; font-weight: 600;
     background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
     color: var(--secondary-text-color, #888);
@@ -1435,6 +1395,13 @@ export const panelStyles = css`
     color: var(--info-color, #2196f3); font-weight: 500;
   }
   .paused-meta ha-icon { --mdc-icon-size: 16px; }
+  /* An archived object's page said nowhere that it is archived, and went on
+     offering "+ Task", which the server refuses there. */
+  .archived-meta {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--secondary-text-color); font-weight: 500;
+  }
+  .archived-meta ha-icon { --mdc-icon-size: 16px; }
   /* 2026-10 places: the object's place on its detail page. */
   .place-meta {
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
@@ -1465,7 +1432,7 @@ export const panelStyles = css`
   .area-sort ha-icon { --mdc-icon-size: 14px; }
   .area-row-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color); margin-right: 8px; vertical-align: middle; }
   .area-count {
-    display: inline-block; min-width: 20px; padding: 0 7px; border-radius: var(--ms-radius-10, 10px);
+    display: inline-block; min-width: 20px; padding: 0 7px; border-radius: var(--ha-border-radius-lg, 12px);
     text-align: center; font-size: 12px; font-weight: 600;
     background: var(--secondary-background-color); color: var(--secondary-text-color);
   }
@@ -1616,7 +1583,7 @@ export const panelStyles = css`
     margin-left: 8px;
     background: var(--secondary-background-color, #e8e8e8);
     color: var(--secondary-text-color);
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 11px;
     font-weight: 500;
   }
@@ -1734,7 +1701,7 @@ export const panelStyles = css`
     border-bottom: 2px solid var(--divider-color);
     margin-bottom: 16px;
   }
-  /* Beta UI: HA's ha-tab-group draws its own track and indicator. */
+  /* HA's ha-tab-group draws its own track and indicator. */
   .tab-bar.ha-tabs {
     align-items: center;
     border-bottom: 0;
@@ -1780,10 +1747,13 @@ export const panelStyles = css`
   /* As many cards in a row as fit, the rest in the next: seven in one row on
      a full page, two rows in a docked task beside the list (seven fixed
      columns ran 5 px past a 635 px pane at 1920 with the filter pane open,
-     clip check 2026-11-01). */
+     clip check 2026-11-01). A tile is at least as wide as its longest
+     one-word value needs: at 112 px the German "Sensorbasiert" (100 px of
+     text in 96 px of tile) lost its last letter to a second line (browser
+     walkthrough 2026-12-12). */
   .kpi-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
     /* The tiles of one line share three rows (label, value, note), so a
        label that wraps ("ZULETZT DURCHGEFÜHRT") takes its second line in
        every tile and the values stay on one line: its own value sat 13 px
@@ -2426,6 +2396,11 @@ export const panelStyles = css`
     grid-column: 4;
     grid-row: 2;
   }
+  /* The word that stands in for the buttons (D#250) may take two lines on
+     a phone. On one line "Erledigt sich selbst" was wider than both buttons,
+     and the shared track pushed every row of a 320 px list past the edge
+     (size sweep 2026-12-10). Where there is room it stays on one line. */
+  :host([narrow]) .row-actions .self-completing { white-space: normal; text-align: right; line-height: 1.25; padding: 0 2px; }
   /* Prototype: on phones the two labelled pills stack, so the row keeps its
      deterministic column X-positions and neither label gets truncated. */
   /* Labelled buttons stack when the row cannot hold them side by side:
@@ -2441,7 +2416,7 @@ export const panelStyles = css`
   :host([tight]) .row-actions.as-buttons ha-button { --ha-button-font-size: 12px; }
   /* buttons_compact: the labelled buttons collapse to two icon-only
      ha-buttons side by side (solid green Complete, outlined orange Skip) —
-     the colour carries the meaning, the row keeps the icon-era height.
+     the colour carries the meaning, the row keeps its height.
      --wa-form-control-padding-inline is the wa-button inset HA's ha-button
      forwards (16 px default -> a 58 px pill around a 20 px glyph). */
   :host([narrow]) .row-actions.as-buttons.compact,
@@ -2518,6 +2493,14 @@ export const panelStyles = css`
       column-gap: 6px;
     }
     :host([narrow]) .task-row { padding: 12px 8px; }
+  }
+  /* The narrowest phones (320 px): an object's own task list stands 24 px
+     in from the page's edge, and the 64 px floor of the chips' track pushed
+     Skip past it. The chips wrap, so their track may get narrower. */
+  @media (max-width: 343px) {
+    :host([narrow]) .task-table {
+      grid-template-columns: auto minmax(40px, 1fr) 84px auto;
+    }
   }
 
   :host([narrow]) .detail-header {
@@ -2689,35 +2672,6 @@ export const panelStyles = css`
 
   /* ha-button handles variant="danger" natively */
 
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--error-color, #f44336);
-    color: #fff;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-size: 14px;
-    z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0,0,0,.3);
-    animation: toast-in .3s ease;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  /* 2.95: confirmations are neutral like HA's own toasts; red is for errors. */
-  .toast.info { background: var(--ms-toast-info-bg, #323232); }
-  .toast-undo {
-    font: inherit; font-weight: 600; color: #fff; cursor: pointer;
-    background: transparent; border: 1px solid rgba(255,255,255,.6);
-    border-radius: var(--ms-radius-6, 6px); padding: 4px 12px; text-transform: uppercase; font-size: 12.5px;
-  }
-  .toast-undo:hover { background: rgba(255,255,255,.15); }
-  @keyframes toast-in {
-    from { opacity: 0; transform: translateX(-50%) translateY(16px); }
-    to { opacity: 1; transform: translateX(-50%) translateY(0); }
-  }
   @keyframes backdrop-in {
     from { opacity: 0; }
     to { opacity: 1; }

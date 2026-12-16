@@ -13,7 +13,7 @@ import type { MaintenanceObjectHistorySection } from "../components/object-histo
 import type { MaintenanceObjectQuickActionsDialog } from "../components/object-quick-actions-dialog";
 import { clickOnActivationKey } from "../helpers/keyboard";
 import { describeWsError } from "../ws-errors";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, type TaskSection, createMockHass, openTaskSection } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 const tick = (ms = 20) => new Promise((r) => setTimeout(r, ms));
@@ -130,10 +130,26 @@ describe("P-12 task dialog: every control has a name", () => {
     ];
     priv._readings = [{ id: "r1", name: "Hours", unit: "h" }];
     priv._scheduleType = "time_based";
-    await el.updateComplete;
     const root = el.shadowRoot!;
-    const unnamed = [...root.querySelectorAll("select")].filter((s) => !s.getAttribute("aria-label") && !s.closest("label"));
-    expect(unnamed.map((u) => u.outerHTML.slice(0, 120)), "selects without a name").to.deep.equal([]);
+    // The dialog shows one section at a time: every section is opened in turn.
+    const sections: TaskSection[] = ["task", "schedule", "completion", "people", "notifications", "todo"];
+    const unnamed: string[] = [];
+    const selectsIn: Record<string, number> = {};
+    for (const section of sections) {
+      await openTaskSection(el, section);
+      const selects = [...root.querySelectorAll("select")];
+      selectsIn[section] = selects.length;
+      unnamed.push(...selects
+        .filter((s) => !s.getAttribute("aria-label") && !s.closest("label"))
+        .map((u) => `${section}: ${u.outerHTML.slice(0, 120)}`));
+    }
+    expect(unnamed, "selects without a name").to.deep.equal([]);
+    // Type and priority, schedule type + unit + anchor, the phase's part, the responsible person.
+    expect(selectsIn.task, "selects of the task section").to.be.at.least(2);
+    expect(selectsIn.schedule, "selects of the schedule section").to.be.at.least(3);
+    expect(selectsIn.completion, "selects of the completion section").to.be.at.least(1);
+    expect(selectsIn.people, "selects of the people section").to.be.at.least(1);
+    await openTaskSection(el, "completion");
     expect(root.querySelector(".phase-part")!.getAttribute("aria-label")).to.equal("Spare part");
     expect(root.querySelector(".phase-qty")!.getAttribute("aria-label")).to.equal("Quantity");
     const removers = [...root.querySelectorAll("ha-icon-button.phase-remove")] as Array<HTMLElement & { label?: string }>;

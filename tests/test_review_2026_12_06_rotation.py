@@ -31,7 +31,9 @@ from .conftest import TASK_ID_1, call_ws_handler, make_ws_connection
 from .test_bug_audit_2026_11_14 import _coordinator, _late_weekly
 from .test_bug_review_2026_12_05_behaviour import ANNA, LENA, MUM, _rota
 
-COORDINATOR = "custom_components.maintenance_supporter.coordinator"
+# complete_maintenance lives in the lifecycle part of the coordinator: the
+# names it looks up are patched there.
+COORDINATOR = "custom_components.maintenance_supporter.coordinator_lifecycle"
 
 
 def _days(of_due: str, others: str, due: date) -> list[str]:

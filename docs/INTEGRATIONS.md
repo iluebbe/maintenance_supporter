@@ -636,6 +636,9 @@ due/auto-complete and un-adopt/re-adopt behave.
 | Electrolux (OCP API) | `electrolux` | Replace Filter | below the household consumable floor (default 10 %) | one task per entity |
 |  |  | Replace Water Filter | while the appliance reports 'Change' | completing presses `waterfilterstatereset` |
 |  |  | Replace Filter | while the appliance reports 'Change' | completing presses `airfilterstatereset`/`hepafilterreset` |
+| Electrolux Custom (OCP API) | `electrolux_custom` | Replace Filter | below the household consumable floor (default 10 %) | one task per entity |
+|  |  | Replace Water Filter | while the appliance reports 'Change' | completing presses `waterfilterstatereset` |
+|  |  | Replace Filter | while the appliance reports 'Change' | completing presses `airfilterstatereset`/`hepafilterreset` |
 | GE Home (SmartHQ) | `ge_home` | Replace Water Filter | below the household consumable floor (default 10 %) |  |
 | Candy Simply-Fi | `candy` | Clean Tub | every 30 units (counter delta) |  |
 |  |  | Descaling | below 1 | completing presses `wash_maint_limescale_reset` |
@@ -816,6 +819,6 @@ due/auto-complete and un-adopt/re-adopt behave.
 
 ---
 
-**289 integrations / 604 verified signatures.**
+**290 integrations / 607 verified signatures.**
 Missing yours? Suggest it in
 [discussion #101](https://github.com/iluebbe/maintenance_supporter/discussions/101).

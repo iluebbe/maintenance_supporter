@@ -44,6 +44,7 @@ from .dates import (
     parse_iso_date,
     roll_back_to_business_day,
 )
+from .numbers import is_whole
 
 if TYPE_CHECKING:
     from ..models.shapes import TaskSchedule
@@ -485,9 +486,9 @@ class Schedule:
         if d is None or not self.season_months or d.month in self.season_months:
             return d
         year, month = d.year, d.month
-        for _ in range(24):
+        for _ in range(24):  # pragma: no mutate (two years; the exact bound means nothing)
             month += 1
-            if month > 12:
+            if month > 12:  # pragma: no mutate (a month 13 is in no season: the next round has January)
                 month, year = 1, year + 1
             if month not in self.season_months:
                 continue
@@ -592,7 +593,7 @@ class Schedule:
             d = occurrence(k)
             if d.month in self.season_months:
                 return d
-            if (d - first).days > 731:
+            if (d - first).days > 731:  # pragma: no mutate (two years; the exact bound means nothing)
                 return first
             k += 1
 
@@ -627,7 +628,7 @@ class Schedule:
         offset = timedelta(days=self.offset_days)
         search = ref - offset
         search_inclusive = inclusive
-        for _ in range(6):
+        for _ in range(6):  # pragma: no mutate (a few tries; the exact bound means nothing)
             base = self._base_occurrence(search, inclusive=search_inclusive)
             if base is None:
                 return None
@@ -823,7 +824,7 @@ def cycle_state(task: Mapping[str, Any]) -> dict[str, Any]:
     raw_day = task.get("planned_day")
     return {
         "last_planned_due": parse_iso_date(task.get("last_planned_due")) if isinstance(task.get("last_planned_due"), str) else None,
-        "planned_day": raw_day if isinstance(raw_day, int) and not isinstance(raw_day, bool) else None,
+        "planned_day": raw_day if is_whole(raw_day) else None,
         "due_override": parse_iso_date(task.get("due_override")) if isinstance(task.get("due_override"), str) else None,
         "created_at": parse_iso_date(str(task.get("created_at"))[:10]) if isinstance(task.get("created_at"), str) else None,
     }
@@ -882,8 +883,8 @@ def preview_occurrences(
             # ended its series — only a finite one has.
             series_ended = schedule.kind != KIND_CALENDAR or schedule.is_finite()
             break
-        if occurrences and nxt <= occurrences[-1]:  # pragma: no cover
-            break  # safety net: the engine must advance — never loop
+        if occurrences and nxt <= occurrences[-1]:  # pragma: no cover  # pragma: no mutate (never reached)
+            break  # safety net: the engine must advance — never loop  # pragma: no mutate (never reached)
         occurrences.append(nxt)
         grid = (schedule.next_due(**state) or nxt) if override is not None else nxt
         # A task never done is planned from the day it was made, as the
@@ -1093,6 +1094,9 @@ def normalize_task_storage(task: Mapping[str, Any]) -> dict[str, Any]:
     # "sensor_based" is what such a task reads as, so the task dialog sends
     # it back on every save: the task stays one-time then too, unless the
     # edit takes the date away (an explicit null) or gives it an interval.
+    # (Since 2.127.0 the dialog names the nested one-time schedule as well,
+    # which is read before this rule: that is what makes a new task, or one
+    # with another stored schedule, a one-time task with a rule.)
     # An interval ends the one-time reading without a type as well: the
     # update_task action with interval_days alone made such a task an
     # interval task before, and had its interval dropped by the first

@@ -13,11 +13,39 @@ mutant that exits green is a **survivor**: a behaviour the suite cannot see.
 ./scripts/mutation-run.sh trigger_fallback   # one module (substring match)
 ```
 
+`--jobs N` runs N mutants side by side, each job in a copy of its own (with one
+job the module is mutated in place and put back). Home Assistant is imported
+once, and the tests of every mutant run in a fork of that process: most of a
+run was the import before. On Windows, which cannot fork, each mutant still
+starts a Python of its own.
+
 The script runs inside the `ha-maint` dev container on a **work copy** under
 `/tmp/mutwork` — the bind-mounted repo is never mutated, so an aborted run
 cannot leave a mutant in the working tree. JSON reports land in
-`.mutation/` (gitignored). This is a **periodic audit, not a CI gate**: run
-it when a pure-logic helper changes substantially, or once a release cycle.
+`.mutation/` (gitignored). Run it when a pure-logic helper changes
+substantially, or once a release cycle.
+
+## In CI
+
+A pull request runs the same runner over the target modules it changed (a
+changed test file of a target counts too) and holds each to a score of 80 %:
+
+```bash
+python scripts/mutation_check.py --targets scripts/mutation_targets.json \
+  --changed-against origin/master --min-score 80
+```
+
+`--changed-against REF` keeps the run to what differs from `REF`, so a pull
+request that touches no target costs seconds. `--min-score N` fails the run
+when a module scores below `N`, or when its mapped tests are red on the
+unchanged code (a verdict from red tests means nothing). The job reports and
+does not block (`continue-on-error`).
+
+Once a week, and on demand, `.github/workflows/mutation.yaml` runs all target
+modules with the same score to hold, because a change pushed to master passes
+no pull request. A module below the score turns that run red; it blocks
+nothing. Its report, with the line of every survivor, is kept as an artifact
+for 30 days.
 
 ## Scope
 
@@ -28,6 +56,14 @@ retention, saved-view matching, …) — mutating coordinator/WS plumbing would
 mostly measure the HA harness, not our logic. When adding a helper, map the
 narrowest test set that covers it; the runner verifies the mapping is green
 on the ORIGINAL code before trusting any verdict.
+
+The order of the test files matters for the time a run takes: pytest stops at
+the first failure, so the file that sees the most mutants comes first. For
+most modules that is `tests/test_mutation_boundaries.py` (for the schedule
+`tests/test_mutation_boundaries_schedule.py`). Both hold what earlier runs
+found nobody testing, use plain values and leave the Home Assistant fixtures
+out, so a case costs milliseconds. A survivor worth a test usually gets one
+there.
 
 ## Equivalent mutants
 
@@ -106,7 +142,35 @@ scores **98%** with the one quasi-equivalent survivor pragma'd → 100%.
 | dates.py | 68 | 35% (44 survivors) | mapping widened to include the schedule tests (they exercise the month/weekday math); re-score with the next run, then pin the rest |
 | threshold_calculator.py | 39 | **0%** (39 survivors) | **backlog** — the module has ONE smoke test (empty-suggestions path); the suggestion math itself is unpinned |
 
-The survivor lists live in the `.mutation/` reports. The status-ladder pin
+All of the backlog was pinned in December (below). The survivor lists live in
+the `.mutation/` reports. The status-ladder pin
 run also surfaced one behaviour worth stating: with the `all` combinator a
 latched trigger one day before the interval matures reads DUE_SOON — the
 time ladder keeps warning, only TRIGGERED waits for both legs.
+
+## Second full run (2026-12-16), before the weekly one
+
+The modules had grown since August and the mapping had not followed, so the
+first run with the weekly settings was red: rules added to a module were
+tested in files the mapping did not name, and the August backlog was still
+open. What was really untested is in `tests/test_mutation_boundaries.py` and
+`tests/test_mutation_boundaries_schedule.py` now.
+
+| module | mutants | before | after |
+|---|---|---|---|
+| trigger_fallback.py | 141 | 56% | **100%** |
+| status.py | 41 | 76% | **100%** |
+| saved_views.py | 46 | 85% | **100%** |
+| schedule.py | 350 | 72% (August) | **97%** |
+| retention.py | 53 | 50% (August) | **96%** |
+| threshold_calculator.py | 39 | 0% (August) | **100%** |
+| dates.py | 104 | 35% (August) | **97%** |
+| completion_requirements.py | 43 | 40% | **98%** |
+| numbers.py | 11 | 100% | **100%** |
+
+Of the 15 survivors 13 change nothing that can be seen (a comparison at a
+value that cannot occur, or where both sides give the same). Two are left as
+they are: a date written `2026-3-10` by a sensor is not read as one, and the
+number of unattached photos an object may hold is only a limit. The search
+bounds that mean nothing in particular carry the pragma. The run took a
+quarter of an hour with seven jobs.

@@ -867,9 +867,9 @@ async function shot(name, page = p) {
 
 // Open the task dialog in edit mode for a named task, optionally scrolling a
 // section heading into view (matched by rendered text).
-// `rule`: the new look (2.116) edits a task as rule rows; the row's fields
-// open in the sidebar (task | schedule | trigger | completion | people |
-// notifications), where the scroll target is then looked for.
+// `rule`: a task is edited as rule rows; the row's fields open in the
+// sidebar (task | schedule | trigger | completion | people | notifications),
+// where the scroll target is then looked for.
 async function openTaskDialog(objName, taskName, scrollToText, retry = false, rule = null) {
   await p.evaluate(({ finder, objName, taskName, scrollToText, rule }) => {
     eval(finder);
@@ -887,19 +887,19 @@ async function openTaskDialog(objName, taskName, scrollToText, retry = false, ru
       }, 500);
     }
     if (scrollToText) {
-      // The action + quick-complete sections are collapsed <details> — open
-      // the matching one and scroll its summary into view. Plain section
+      // The action section is folded (Home Assistant's ha-expansion-panel):
+      // open the matching one and scroll its header into view. Plain section
       // headings (h3, e.g. "Sensor trigger" since #216) match too: since the
       // dialog grew (entity pickers, adaptive section) the default scroll
       // position no longer happens to show the trigger area.
       setTimeout(() => {
         const targets = [
-          ...dlg.shadowRoot.querySelectorAll("details > summary"),
+          ...dlg.shadowRoot.querySelectorAll("ha-expansion-panel > [slot=header]"),
           ...dlg.shadowRoot.querySelectorAll("h3"),
         ];
         for (const el of targets) {
           if (new RegExp(scrollToText, "i").test(el.textContent || "")) {
-            if (el.tagName === "SUMMARY") el.parentElement.open = true;
+            if (el.parentElement.tagName === "HA-EXPANSION-PANEL") el.parentElement.expanded = true;
             el.scrollIntoView({ block: "start" });
             break;
           }
@@ -1226,17 +1226,20 @@ await step("all-parts.png", async () => {
 
 // 8c. (2.89, #188) Select mode in All objects — two objects ticked, the bar offers Delete / Archive
 await step("objects-bulk-select.png", async () => {
+  await openPanel("dashboard");
   await p.evaluate(({ finder }) => {
     eval(finder);
     const panel = window.__panel;
     panel._view = "all_objects";
     panel._objectViewMode = "cards";
-    panel._objBulkMode = true;
-    panel._objBulkSelected = new Set(panel._objects.filter((o) => /Pool Pump|Washing Machine/.test(o.object.name)).map((o) => o.entry_id));
+    panel._bulk.objMode = true;
+    panel._bulk.objSelected = new Set(panel._objects.filter((o) => /Pool Pump|Washing Machine/.test(o.object.name)).map((o) => o.entry_id));
   }, { finder: deepFindPanel });
   await p.waitForTimeout(1500);
+  const ticked = await p.evaluate(() => window.__panel.shadowRoot.querySelectorAll(".object-card.bulk-selected").length);
+  if (ticked !== 2) throw new Error(`two objects should be ticked, the page shows ${ticked}`);
   await shot("objects-bulk-select.png");
-  await p.evaluate(({ finder }) => { eval(finder); window.__panel._objBulkMode = false; window.__panel._objBulkSelected = new Set(); }, { finder: deepFindPanel });
+  await p.evaluate(({ finder }) => { eval(finder); window.__panel._bulk.objMode = false; window.__panel._bulk.objSelected = new Set(); }, { finder: deepFindPanel });
 });
 
 // 8d. (2.89, #187) Task dialog — a calendar entity as the schedule, next dates from its events
@@ -1318,15 +1321,14 @@ await step("task-dialog-quick-complete.png", async () => {
   const found = await p.evaluate(({ finder }) => {
     eval(finder);
     const dlg = window.__panel.shadowRoot.querySelector("maintenance-task-dialog");
-    // The new look: HA's ha-checkbox and ha-expansion-panel in the
-    // completion rule's sidebar; classic: an input and a <details>.
+    // HA's ha-checkbox and ha-expansion-panel in the completion rule's
+    // sidebar.
     const sw = dlg?.shadowRoot?.querySelector(".quick-complete-switch");
     const fold = dlg?.shadowRoot?.querySelector(".quick-complete-values");
     if (!sw || !fold) return false;
-    if (fold.tagName === "HA-EXPANSION-PANEL") fold.expanded = true;
-    else fold.open = true;
+    fold.expanded = true;
     sw.scrollIntoView({ block: "start" });
-    return (sw.querySelector("ha-checkbox") ?? sw.querySelector("input"))?.checked === true;
+    return sw.querySelector("ha-checkbox")?.checked === true;
   }, { finder: deepFindPanel });
   if (!found) throw new Error("the Quick complete switch is not on for Replace Filter");
   await p.waitForTimeout(800);

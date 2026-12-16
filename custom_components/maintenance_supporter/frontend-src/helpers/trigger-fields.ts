@@ -4,6 +4,7 @@
  *  through these rules only. */
 
 import type { TriggerConfig, TriggerType } from "../types";
+import { fieldStates, statesField, storedStates } from "./state-list";
 
 /** The per-type trigger fields BOTH editors own — the flat trigger form and
  *  every compound condition. The flat form used to hydrate and serialize
@@ -21,6 +22,7 @@ export interface TriggerTypeFields {
   forMinutes: string;
   targetValue: string;
   deltaMode: boolean;
+  /** One state, or several with one per line (helpers/state-list.ts). */
   fromState: string;
   toState: string;
   targetChanges: string;
@@ -30,6 +32,8 @@ export interface TriggerTypeFields {
   /** D#275: quiet for this many days; no change (default) or unavailable. */
   idleDays: string;
   idleMode: "no_change" | "unavailable";
+  /** A template rule's Jinja text. */
+  template: string;
 }
 
 /** The fields of a new, empty rule. */
@@ -39,7 +43,7 @@ export function emptyTypeFields(): TriggerTypeFields {
     equals: "", notEquals: "", forMinutes: "0",
     targetValue: "", deltaMode: false, fromState: "", toState: "",
     targetChanges: "", runtimeHours: "", onStates: "", daysBefore: "0",
-    idleDays: "7", idleMode: "no_change",
+    idleDays: "7", idleMode: "no_change", template: "",
   };
 }
 
@@ -55,20 +59,26 @@ export function typeFieldsFromConfig(c: TriggerConfig): TriggerTypeFields {
     forMinutes: c.trigger_for_minutes?.toString() ?? "0",
     targetValue: c.trigger_target_value?.toString() ?? "",
     deltaMode: c.trigger_delta_mode || false,
-    fromState: c.trigger_from_state || "",
-    toState: c.trigger_to_state || "",
+    fromState: statesField(c.trigger_from_state),
+    toState: statesField(c.trigger_to_state),
     targetChanges: c.trigger_target_changes?.toString() ?? "",
     runtimeHours: c.trigger_runtime_hours?.toString() ?? "",
     onStates: (c.trigger_on_states || []).join(", "),
     daysBefore: c.trigger_days_before?.toString() ?? "0",
     idleDays: c.trigger_idle_days?.toString() ?? "7",
     idleMode: c.trigger_idle_mode === "unavailable" ? "unavailable" : "no_change",
+    template: typeof c.value_template === "string" ? c.value_template : "",
   };
 }
 
 /** Form → storage: writes the shared per-type fields onto `c` (only the
  *  ones the type uses; unparsable numbers are left out). */
 export function applyTypeFields(c: TriggerConfig, d: TriggerTypeFields): void {
+  if (d.type === "template") {
+    // A template watches no entity: no attribute, nothing but its text.
+    c.value_template = d.template.trim();
+    return;
+  }
   if (d.attribute) c.attribute = d.attribute;
   const forMinutes = parseInt(d.forMinutes, 10);
   if (d.type === "threshold") {
@@ -81,8 +91,11 @@ export function applyTypeFields(c: TriggerConfig, d: TriggerTypeFields): void {
     const v = parseFloat(d.targetValue); if (!isNaN(v)) c.trigger_target_value = v;
     c.trigger_delta_mode = d.deltaMode;
   } else if (d.type === "state_change") {
-    if (d.fromState) c.trigger_from_state = d.fromState;
-    if (d.toState) c.trigger_to_state = d.toState;
+    // One state as the plain string, several as a list (#167 follow-up).
+    const from = storedStates(fieldStates(d.fromState));
+    if (from !== undefined) c.trigger_from_state = from;
+    const to = storedStates(fieldStates(d.toState));
+    if (to !== undefined) c.trigger_to_state = to;
     const n = parseInt(d.targetChanges, 10); if (!isNaN(n)) c.trigger_target_changes = n;
     // #136: the new state must hold this long before a change counts.
     if (!isNaN(forMinutes)) c.trigger_for_minutes = forMinutes;
@@ -105,4 +118,15 @@ export function configFromTypeFields(d: TriggerTypeFields): TriggerConfig {
   const c = { type: d.type } as TriggerConfig;
   applyTypeFields(c, d);
   return c;
+}
+
+/** The keys the server refuses a template rule's text with (strings.json
+ *  `exceptions`; helpers/template_rule.py and websocket/tasks_crud.py). */
+const TEMPLATE_REFUSAL_KEYS = new Set(["template_missing", "template_too_long", "template_invalid", "template_not_boolean", "template_admin_only"]);
+
+/** Whether a refused save is about the template rule's text: the dialog
+ *  shows such a refusal at the template field. */
+export function isTemplateRefusal(error: unknown): boolean {
+  const e = (typeof error === "object" && error !== null ? error : {}) as { translation_key?: string; error?: { translation_key?: string } };
+  return TEMPLATE_REFUSAL_KEYS.has(e.translation_key ?? e.error?.translation_key ?? "");
 }

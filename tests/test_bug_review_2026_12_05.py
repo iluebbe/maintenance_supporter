@@ -10,6 +10,7 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 import pytest
 from freezegun import freeze_time
@@ -407,12 +408,12 @@ async def test_n10_3_a_reload_keeps_the_push_of_a_quiet_task(hass: HomeAssistant
         await first_refresh(self)
         seen.append(str(self.data[CONF_TASKS][TASK_ID_1].status))
 
-    coordinator_type.async_config_entry_first_refresh = watched  # type: ignore[method-assign]
-    try:
+    # patch.object takes the name off the class again: the method is inherited,
+    # and one assigned back would stay behind as the class's own.
+    with patch.object(coordinator_type, "async_config_entry_first_refresh", watched):
         await hass.config_entries.async_reload(obj.entry_id)
         await hass.async_block_till_done()
-    finally:
-        coordinator_type.async_config_entry_first_refresh = first_refresh  # type: ignore[method-assign]
+    assert "async_config_entry_first_refresh" not in vars(coordinator_type)
     assert seen == [MaintenanceStatus.TRIGGERED], "the first refresh, before the live trigger is back"
     await _refresh(hass, obj)
     assert _status(hass, obj) == MaintenanceStatus.TRIGGERED

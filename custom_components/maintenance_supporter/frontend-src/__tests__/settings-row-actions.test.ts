@@ -1,5 +1,5 @@
 /**
- * Settings → General: the "Task row actions" select offers the three styles
+ * Settings → General: the "Task row actions" select offers the two styles
  * and writes `row_action_style` through global/update (#145).
  */
 
@@ -10,7 +10,7 @@ import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass } from "./_
 import { fetchSettingsOnce } from "../helpers/settings-cache.js";
 
 describe("settings: task row actions (#145)", () => {
-  it("offers buttons_compact / buttons / icons and saves the choice", async () => {
+  it("offers buttons_compact / buttons and saves the choice", async () => {
     const updates: Record<string, unknown>[] = [];
     let general: Record<string, unknown> = { ...DEFAULT_SETTINGS_RESPONSE.general, row_action_style: "buttons_compact" };
     const { hass } = createMockHass({
@@ -33,17 +33,17 @@ describe("settings: task row actions (#145)", () => {
       [...s.options].some((o) => o.value === "buttons_compact"),
     );
     expect(sel, "row-actions select rendered").to.exist;
-    expect([...sel!.options].map((o) => o.value)).to.deep.equal(["buttons_compact", "buttons", "icons"]);
+    expect([...sel!.options].map((o) => o.value)).to.deep.equal(["buttons_compact", "buttons"]);
     expect(sel!.value).to.equal("buttons_compact");
 
     // Bug review 2026-09-04: the card's page-wide settings cache must not
     // keep serving the old style after the save.
     expect((await fetchSettingsOnce(hass as never)).rowActionStyle, "cache primed").to.equal("buttons_compact");
 
-    sel!.value = "icons";
+    sel!.value = "buttons";
     sel!.dispatchEvent(new Event("change"));
     await new Promise((r) => setTimeout(r, 30));
-    expect(updates).to.deep.equal([{ row_action_style: "icons" }]);
-    expect((await fetchSettingsOnce(hass as never)).rowActionStyle, "cache dropped by the save").to.equal("icons");
+    expect(updates).to.deep.equal([{ row_action_style: "buttons" }]);
+    expect((await fetchSettingsOnce(hass as never)).rowActionStyle, "cache dropped by the save").to.equal("buttons");
   });
 });

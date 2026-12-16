@@ -1,0 +1,19 @@
+{
+  "type": "Type",
+  "interval": "Interval",
+  "interval_days": "{days} dagen",
+  "cal_last": "Laatste",
+  "cal_day": "Dag",
+  "last_performed": "Laatst uitgevoerd",
+  "due": "Vervalt",
+  "never": "Nooit",
+  "manually_triggered": "Handmatig geactiveerde onderhoudstaak",
+  "sensor_triggered": "Sensortrigger geactiveerd voor {name}",
+  "cleaning": "Reiniging",
+  "inspection": "Inspectie",
+  "replacement": "Vervanging",
+  "calibration": "Kalibratie",
+  "service": "Service",
+  "reading": "Aflezing",
+  "custom": "Aangepast"
+}

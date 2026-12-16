@@ -17,7 +17,6 @@
  */
 
 import type { HomeAssistant } from "../types";
-import { setBetaUi, setBetaUiDefault } from "./beta-ui";
 import { NO_DELEGATION, type WriteAccess } from "./permissions";
 import { SETTING_INT_RANGES } from "./setting-ranges";
 import { LS_KEYS, lsGet, lsSet } from "./storage-keys";
@@ -28,10 +27,9 @@ export interface SettingsCache {
     adaptive: boolean; seasonal: boolean;
     environmental: boolean; budget: boolean; groups: boolean;
     checklists: boolean; schedule_time: boolean; completion_actions: boolean; places: boolean;
-    beta_editor: boolean;
   };
   defaultWarningDays: number;
-  /** #145: global "Task row actions" style (buttons_compact | buttons | icons). */
+  /** #145: global "Task row actions" style (buttons_compact | buttons). */
   rowActionStyle: string;
   /** Operator-write delegation (helpers/permissions.canWrite) — the
    *  Lovelace dialogs and section cards gate Edit/Delete on it like the
@@ -40,8 +38,6 @@ export interface SettingsCache {
   /** Currency display for amounts outside the panel (quick-actions stats,
    *  the complete dialog's cost suggestion). */
   budget: { currency_symbol?: string; currency_decimals?: number } | null;
-  /** #145: the one-time "row actions changed" banner is still due. */
-  rowActionNoticePending: boolean;
   /** #170: reference numbers shown in the lists. */
   refsInLists: boolean;
   /** The objects table's column choice as stored — the panel runs it through
@@ -58,7 +54,7 @@ export interface SettingsCache {
 }
 
 /** The row-action styles the settings view offers (#145). */
-export const ROW_ACTION_STYLES = ["buttons_compact", "buttons", "icons"] as const;
+export const ROW_ACTION_STYLES = ["buttons_compact", "buttons"] as const;
 
 /** THE parser of the `maintenance_supporter/settings` answer for every
  *  surface that reads it — the panel as much as the Lovelace dialogs and
@@ -69,20 +65,22 @@ export const ROW_ACTION_STYLES = ["buttons_compact", "buttons", "icons"] as cons
 export function parseSettings(r: SettingsWire | null | undefined): SettingsCache {
   const [dwdMin, dwdMax] = SETTING_INT_RANGES.default_warning_days;
   const dwd = r?.general?.default_warning_days;
-  const features = { ...FALLBACK_SETTINGS.features, ...(r?.features ?? {}) };
+  // The server still sends `beta_editor` (true) for browser tabs on an older
+  // bundle: the classic look's switch, no feature here any more.
+  const { beta_editor: _retired, ...sent } = (r?.features ?? {}) as Partial<SettingsCache["features"]> & { beta_editor?: unknown };
+  const features = { ...FALLBACK_SETTINGS.features, ...sent };
   return {
     features,
     defaultWarningDays:
       typeof dwd === "number" && Number.isFinite(dwd) && dwd >= dwdMin && dwd <= dwdMax
         ? dwd
         : FALLBACK_SETTINGS.defaultWarningDays,
-    rowActionStyle: effectiveRowActionStyle(r?.general?.row_action_style, r?.general?.row_action_style_set, features.beta_editor),
+    rowActionStyle: shownRowActionStyle(r?.general?.row_action_style),
     access: {
       operatorWriteEnabled: r?.operator_write_enabled === true,
       operatorIds: Array.isArray(r?.admin_panel_user_ids) ? r!.admin_panel_user_ids!.filter((x) => typeof x === "string") : [],
     },
     budget: r?.budget ?? null,
-    rowActionNoticePending: r?.general?.row_action_notice_pending === true,
     refsInLists: r?.general?.ref_numbers_in_lists === true,
     objectsTableColumns: Array.isArray(r?.objects_table_columns) ? r!.objects_table_columns : undefined,
     partsCostMode: partsCostModeOf(r?.budget?.parts_cost_mode),
@@ -99,12 +97,11 @@ function personListsOf(raw: unknown): Record<string, string> {
   return Object.fromEntries(Object.entries(raw as Record<string, unknown>).filter((e): e is [string, string] => typeof e[1] === "string" && !!e[1]));
 }
 
-/** How task rows show Complete / Skip: the household's choice; while nobody
- *  has chosen, icons with the beta UI (Home Assistant's tables carry icons,
- *  not labelled buttons — user decision 2026-11-01), else the default. An
- *  older server that does not say whether it was chosen counts as chosen. */
-export function effectiveRowActionStyle(style: string | undefined, chosen: boolean | undefined, beta: boolean): string {
-  if (chosen === false && beta) return "icons";
+/** How task rows show Complete / Skip: the household's choice, and the
+ *  default where nobody chose or a style is stored that is gone ("icons",
+ *  until 2.127.0). The twin of shown_row_action_style
+ *  (helpers/settings_registry.py). */
+export function shownRowActionStyle(style: string | null | undefined): string {
   return (ROW_ACTION_STYLES as readonly string[]).includes(style ?? "") ? (style as string) : FALLBACK_SETTINGS.rowActionStyle;
 }
 
@@ -113,8 +110,6 @@ export interface SettingsWire {
   general?: {
     default_warning_days?: number;
     row_action_style?: string;
-    row_action_style_set?: boolean;
-    row_action_notice_pending?: boolean;
     ref_numbers_in_lists?: boolean;
     mirror_todo_default_entities?: string[];
     todo_person_lists?: Record<string, string>;
@@ -126,19 +121,16 @@ export interface SettingsWire {
 }
 
 export const FALLBACK_SETTINGS: SettingsCache = {
-  // The server's defaults (tests/test_frontend_const_parity.py): the new
-  // look is on unless switched off, and a failed read showed the classic
-  // one (DRY audit 2026-11-07, X7-A3).
+  // The server's defaults (tests/test_frontend_const_parity.py).
   features: {
     adaptive: false, seasonal: false,
     environmental: false, budget: false, groups: false,
-    checklists: false, schedule_time: false, completion_actions: false, places: false, beta_editor: true,
+    checklists: false, schedule_time: false, completion_actions: false, places: false,
   },
   defaultWarningDays: 7,
   rowActionStyle: "buttons_compact",
   access: NO_DELEGATION,
   budget: null,
-  rowActionNoticePending: false,
   refsInLists: false,
   objectsTableColumns: undefined,
   partsCostMode: "purchase",
@@ -146,25 +138,14 @@ export const FALLBACK_SETTINGS: SettingsCache = {
   todoPersonLists: {},
 };
 
-/** What a surface works with when the settings could not be read: the
- *  server's defaults, so the new look, with the row actions it shows while
- *  nobody chose a style. The failed read set neither, and kept labelled
- *  buttons (bug audit 2026-11-08, C8-3). */
-export const UNREAD_SETTINGS: SettingsCache = {
-  ...FALLBACK_SETTINGS,
-  rowActionStyle: effectiveRowActionStyle(undefined, false, FALLBACK_SETTINGS.features.beta_editor),
-};
-
 /** The row-action style this browser last read from the server, for the
  *  first draw. A list is drawn before the settings answer is in (the panel
- *  paints the last visit's rows at once, a card gets its objects from the
- *  page's subscription), and until then it wore the default: labelled
- *  buttons for a few frames, then the household's icons, with every column
- *  right of them jumping (prod look 2026-11-23). A browser that never read
- *  a style starts with the one nobody has chosen yet gets. */
+ *  paints the last visit's rows at once), and until then it wore the
+ *  default: one style for a few frames, then the household's, with every
+ *  column right of the buttons jumping (prod look 2026-11-23). A browser
+ *  that never read a style starts with the default. */
 export function rememberedRowActionStyle(): string {
-  const saved = lsGet(LS_KEYS.rowActionStyle);
-  return (ROW_ACTION_STYLES as readonly string[]).includes(saved ?? "") ? (saved as string) : UNREAD_SETTINGS.rowActionStyle;
+  return shownRowActionStyle(lsGet(LS_KEYS.rowActionStyle));
 }
 
 /** Keep what the server said (never the fallback of a failed read). */
@@ -207,17 +188,13 @@ export function fetchSettingsOnce(hass: HomeAssistant): Promise<SettingsCache> {
   const p: Promise<SettingsCache> = askSettingsLite(hass)
     .then((r) => {
       const parsed = parseSettings(r);
-      // Cards and the dialogs mounted on dashboards read the beta UI here.
-      setBetaUi(parsed.features.beta_editor);
       rememberRowActionStyle(parsed.rowActionStyle);
       return parsed;
     })
     .catch(() => {
       // Only drop OUR promise — an invalidate + refetch may have replaced it.
       if (s.promise === p) s.promise = null;
-      // A read that worked (the panel's, another card's) keeps its look.
-      setBetaUiDefault(UNREAD_SETTINGS.features.beta_editor);
-      return UNREAD_SETTINGS;
+      return FALLBACK_SETTINGS;
     });
   s.promise = p;
   return p;

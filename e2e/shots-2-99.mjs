@@ -164,8 +164,8 @@ try {
     panel._view = "overview";
     if (panel._setOverviewTab) panel._setOverviewTab("dashboard");
     panel._filterPlace = zone;
-    // The new look (2.116) shows the place filter in the pane beside the list.
-    if (window.__msBetaUi && !panel._filterPaneOpen) panel._toggleFilterPane();
+    // The place filter shows in the pane beside the list (since 2.116).
+    if (!panel._filterPaneOpen) panel._toggleFilterPane();
   }, {
     height: 620,
     verify: ({ d, zone }) => {

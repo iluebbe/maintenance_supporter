@@ -7,7 +7,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/settings-view.js";
 import type { MaintenanceSettingsView } from "../components/settings-view";
-import { DEFAULT_FEATURES, createMockHass, type SentMessage } from "./_test-utils.js";
+import { DEFAULT_FEATURES, captureToasts, createMockHass, type SentMessage } from "./_test-utils.js";
 import type { MaintenanceConfirmDialog } from "../components/confirm-dialog";
 
 /** Answer the confirm dialog (helpers/confirm): the question asks there
@@ -48,6 +48,7 @@ describe("settings: compact reference numbers (#170)", () => {
 
   it("confirms, calls the command and reports the counts", async () => {
     const { el, sent } = await mount();
+    const toasts = captureToasts(el);
     const btn = el.shadowRoot!.querySelector<HTMLButtonElement>("button.compact-refs")!;
     expect(btn).to.exist;
     btn.click();
@@ -55,8 +56,8 @@ describe("settings: compact reference numbers (#170)", () => {
     await new Promise((r) => setTimeout(r, 30));
     await el.updateComplete;
     expect(sent.some((m) => m.type === "maintenance_supporter/reference_numbers/compact")).to.equal(true);
-    const toast = el.shadowRoot!.querySelector(".toast")?.textContent ?? el.shadowRoot!.textContent ?? "";
-    expect(toast).to.contain("3 objects");
+    // Reported in Home Assistant's toast (a hass-notification event).
+    expect(toasts.map((x) => x.message).join(" | ")).to.contain("3 objects");
   });
 
   it("sends nothing when the confirm is declined", async () => {

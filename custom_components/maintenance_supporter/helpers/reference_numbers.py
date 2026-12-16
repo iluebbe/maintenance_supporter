@@ -50,6 +50,7 @@ from ..const import CONF_OBJECT, CONF_TASKS, DOMAIN, GLOBAL_UNIQUE_ID
 from ..models.shapes import HistoryEntry
 from .dates import stamp_instant
 from .history import completed_entries
+from .numbers import is_whole
 
 if TYPE_CHECKING:
     from ..storage import MaintenanceStore
@@ -85,7 +86,7 @@ def parse_ref(text: str) -> tuple[int, int | None, int | None] | None:
 
 
 def _as_ref(value: Any) -> int | None:
-    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
+    return value if is_whole(value) and value > 0 else None
 
 
 def assign_task_refs(entry_data: dict[str, Any]) -> dict[str, Any] | None:

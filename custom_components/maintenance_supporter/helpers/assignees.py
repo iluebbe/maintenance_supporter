@@ -59,6 +59,23 @@ def task_user_ids(task: Mapping[str, Any]) -> list[str]:
     return shared_user_ids(task)
 
 
+def task_people(task: Mapping[str, Any]) -> list[str]:
+    """Everybody a task belongs to: the people under *Shared with* (on a
+    rotation, its members) and the responsible person, each once.
+
+    Wider than :func:`task_user_ids`, which names who has to do it now: on
+    a rotation that is whoever's turn it is, and these are all who take
+    turns. A completion hands a rotation on, so the person on duty is
+    another one before and after it; these people are the same either way
+    (discussion #298: the news that a task is done reaches them all).
+    """
+    people = shared_user_ids(task)
+    responsible = task.get("responsible_user_id")
+    if isinstance(responsible, str) and responsible and responsible not in people:
+        people.append(responsible)
+    return people
+
+
 def task_is_for(task: Mapping[str, Any], user_id: str | None) -> bool:
     """Is the task meant for this user — theirs, or shared with nobody on duty?"""
     return bool(user_id) and user_id in task_user_ids(task)

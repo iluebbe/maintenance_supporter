@@ -27,6 +27,7 @@ from uuid import uuid4
 from ..const import MAX_READING_UNIT_LENGTH
 from ..models.shapes import ReadingValue
 from .history import completed_entries
+from .numbers import is_number
 
 # Enough for a nine-meter round twice over; small enough to keep the
 # completion dialog and the sensor attribute readable.
@@ -116,7 +117,7 @@ def reading_slots_text(slots: Iterable[Mapping[str, Any]] | None) -> str:
 
 def _clean_value(raw: Any) -> float | None:
     """A finite number inside the reading range, else None."""
-    if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+    if not is_number(raw):
         return None
     value = float(raw)
     if not math.isfinite(value) or not READING_VALUE_RANGE[0] <= value <= READING_VALUE_RANGE[1]:

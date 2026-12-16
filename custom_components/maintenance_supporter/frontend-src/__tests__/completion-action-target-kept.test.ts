@@ -4,12 +4,15 @@
  * from the field dropped them on every save — a rename included (audit
  * 2026-09-28). An untouched field now sends the stored target back verbatim
  * and names what it keeps; picking another entity replaces it.
+ *
+ * The action sits in the dialog's "Completing it" section: the tests that
+ * read the hint open it first.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 
 const WIDE_TARGET = { entity_id: ["light.kitchen", "light.hall"], area_id: "garden", label_id: "outdoor" };
 
@@ -53,6 +56,7 @@ describe("task dialog keeps a completion action's full target", () => {
     const { el } = await mount();
     await el.openEdit("e", task(WIDE_TARGET) as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
     const hint = el.shadowRoot!.querySelector(".ca-target-more")!.textContent!;
     expect(hint).to.contain("Kitchen light, light.hall, Garden, outdoor");
   });
@@ -61,9 +65,12 @@ describe("task dialog keeps a completion action's full target", () => {
     const { el, sent } = await mount();
     await el.openEdit("e", task(WIDE_TARGET) as any);
     await el.updateComplete;
+    await openTaskSection(el, "completion");
+    expect(!!el.shadowRoot!.querySelector(".ca-target-more"), "the hint before the pick").to.equal(true);
     (el as any)._actionTargetEntity = "light.porch";
     await el.updateComplete;
-    expect(el.shadowRoot!.querySelector(".ca-target-more")).to.equal(null);
+    expect(!!el.shadowRoot!.querySelector(".ca-section .ca-domain-hint"), "the action's fields are drawn").to.equal(true);
+    expect(!!el.shadowRoot!.querySelector(".ca-target-more"), "no hint after the pick").to.equal(false);
     expect((await savedAction(el, sent)).target).to.deep.equal({ entity_id: "light.porch" });
   });
 
@@ -71,7 +78,9 @@ describe("task dialog keeps a completion action's full target", () => {
     const { el, sent } = await mount();
     await el.openEdit("e", task({ entity_id: ["light.kitchen"] }) as any);
     await el.updateComplete;
-    expect(el.shadowRoot!.querySelector(".ca-target-more")).to.equal(null);
+    await openTaskSection(el, "completion");
+    expect(!!el.shadowRoot!.querySelector(".ca-section .ca-domain-hint"), "the action's fields are drawn").to.equal(true);
+    expect(!!el.shadowRoot!.querySelector(".ca-target-more"), "no hint").to.equal(false);
     expect((await savedAction(el, sent)).target).to.deep.equal({ entity_id: ["light.kitchen"] });
   });
 });

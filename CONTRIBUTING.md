@@ -124,7 +124,7 @@ yourself: CI fails when the tree misses a module or its figures drifted.
 
 ## Translations
 
-Panel strings live in `custom_components/maintenance_supporter/frontend-src/locales/<lang>.json` (24 languages; runtime-loaded, only `en.json` is bundled). Config-flow strings live in `custom_components/maintenance_supporter/translations/<lang>.json`.
+Panel strings live in `custom_components/maintenance_supporter/frontend-src/locales/<lang>.json` (24 languages; runtime-loaded, only `en.json` is bundled). Config-flow strings live in `custom_components/maintenance_supporter/translations/<lang>.json`. The texts of the notifications and of the calendar events live in `custom_components/maintenance_supporter/data/notification_strings/<lang>.json` and `data/calendar_strings/<lang>.json` (lowercase codes: `pt-br`, `zh`, `zh-hant`); `tests/test_i18n.py` holds them to the same keys, placeholders and languages.
 
 When adding a key:
 

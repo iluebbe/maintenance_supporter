@@ -99,16 +99,10 @@ class CounterTrigger(BaseTrigger):
             # value is available (the source was unavailable at completion). (M4)
             self._baseline_value = value
             self._reset_pending = False
-            self.hass.async_create_task(
-                self._persist_baseline(),
-                eager_start=False,
-            )
+            self._persist_baseline_soon(eager_start=False)
         elif self._delta_mode and self._baseline_value is None:
             self._baseline_value = value
-            self.hass.async_create_task(
-                self._persist_baseline(),
-                eager_start=False,
-            )
+            self._persist_baseline_soon(eager_start=False)
             _LOGGER.debug(
                 "Counter baseline initialized on state change: %s = %s",
                 self.entity_id,
@@ -168,7 +162,7 @@ class CounterTrigger(BaseTrigger):
         self._baseline_value = min(self._drop_low, value)
         self._drop_low = None
         self._drop_timer.cancel()
-        self.hass.async_create_task(self._persist_baseline(), eager_start=False)
+        self._persist_baseline_soon(eager_start=False)
         return value - self._baseline_value >= self._target_value
 
     @callback
@@ -217,7 +211,7 @@ class CounterTrigger(BaseTrigger):
             self._reset_pending = False
             self._drop_low = None
             self._drop_timer.cancel()
-            self.hass.async_create_task(self._persist_baseline())
+            self._persist_baseline_soon()
             _LOGGER.debug(
                 "Counter baseline reset: %s = %s",
                 self.entity_id,
@@ -232,11 +226,17 @@ class CounterTrigger(BaseTrigger):
             # A drop seen before the outage belongs to the cycle just ended.
             self._drop_low = None
             self._drop_timer.cancel()
-            self.hass.async_create_task(self._persist_baseline())
+            self._persist_baseline_soon()
             _LOGGER.debug(
                 "Counter baseline reset deferred (source unavailable): %s",
                 self.entity_id,
             )
+
+    def _persist_baseline_soon(self, *, eager_start: bool = True) -> None:
+        """A new baseline must land: lost, the count since the last
+        completion starts at the old one again and the task just done
+        fires after the next restart."""
+        self._persist_soon(self._persist_baseline, must_land=True, eager_start=eager_start)
 
     async def _persist_baseline(self) -> None:
         """Persist baseline value to the Store for survival across restarts."""

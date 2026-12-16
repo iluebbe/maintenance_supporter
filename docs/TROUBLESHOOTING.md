@@ -8,6 +8,7 @@
 2. Check per-entity availability — the integration's diagnostics download (*Settings → Devices & services → Maintenance Supporter → ⋮ → Download diagnostics*) lists every trigger entity of every task, compound conditions included, as `available`, `unavailable` or `missing`. Right after a Home Assistant restart there is a 5-minute grace period (`startup`) after a Home Assistant restart: the source integration may not have published its states yet, so nothing is flagged as missing until the grace period is over — wait it out before troubleshooting further
 3. For threshold triggers with `trigger_for_minutes` > 0, the condition must hold continuously for that duration
 4. For compound triggers, check each condition's entity the same way (*Settings → Tools → States* shows the value each condition compares against); the task's trigger section in the panel lists the conditions and whether the whole trigger is active
+5. For a template rule (2.127+), open the task: its page shows the template and its current answer, and when there is none, why. Only a real true or false counts. *Waiting for … : no state* means a sensor the template reads is unavailable, unknown or missing, and a false is held back until it reports; *gave …, not true or false* means the template ends in a text or a number (compare it: `… | float > 50`); anything else is the render error itself, as *Settings → Tools → Template* shows it. A "below" comparison with a default (`| float(0) < 20`) turns true when its sensor drops out: leave the default away there
 
 ### Notifications Not Arriving
 
@@ -36,6 +37,19 @@ Symptom: an action that worked before (completing a task, saving a part) fails w
 Cause: HACS replaces the files right away, but Home Assistant keeps running the code it loaded at start until it restarts. A part of the integration that is loaded for the first time then comes from the new files and does not fit the old code still running. Nothing is saved when this happens.
 
 Fix: **restart Home Assistant**. HACS lists the pending restart under *Repairs*. The panel shows a banner while an update waits for the restart, and an action that fails this way says to restart instead of *Unknown error*. Both work from the version after the one that is running, since the running code has to know how to check.
+
+### The Switch *New look and task editor* Is Gone
+
+Since 2.127.0 there is one look: Home Assistant's own list page, dialogs,
+menus and dropdowns, and the task dialog as a list of rule rows. The switch
+under *Settings → Advanced Features* (and in the *Configure* dialog) went
+with the classic look; nothing has to be migrated, and a stored choice is
+ignored. Something else looks different on an install that used the classic
+look until then: every task page has the *Trace* tab, whose record starts
+with that version. With the same version the plain icons for *Complete* and
+*Skip* went from the task rows: every household has the buttons now, round
+ones without text in a phone's list (*Settings → General → Task row
+actions*).
 
 ### Sidebar Panel Not Visible
 
@@ -133,6 +147,7 @@ logger:
 - **Sensor prediction**: Degradation rate analysis requires 10+ hourly recorder data points (approximately 10+ hours of data)
 - **Runtime trigger**: Accumulated hours are persisted every 5 minutes. Up to 5 minutes of runtime may be lost on an unclean shutdown or crash
 - **Compound triggers**: No nesting — a compound trigger cannot contain another compound trigger as a condition
+- **Template rules** (2.127+): no history chart (a template binary sensor helper with an on/off rule has one), no hold time, not usable as a condition of a compound trigger, and an entity id in the text is not rewritten when the entity is renamed. Only an administrator can write or change the template
 - **Threshold debounce**: `trigger_for_minutes` timers are persisted and restored across HA restarts; however, the remaining duration is computed from wall-clock time, so large NTP jumps could cause premature or delayed triggering
 - **Budget tracking**: Numeric values only — the currency symbol is set in **General Settings** (1.4.9+, previously under Budget Settings; default: €). **19 currencies** supported (1.4.8+; NZD in 2.25, ZAR in 2.126): EUR, USD, GBP, JPY, CHF, CAD, AUD, NZD, CNY, INR, BRL, CZK, PLN, RUB, SEK, NOK, DKK, UAH, ZAR
 - **Spare parts** (2.23+): a "Buy …" task only creates itself when the part has **auto-create buy task** enabled, a **reorder threshold** set, and a **tracked stock** (a part without a stock value is a catalog-only entry — its stock sensor reads `unavailable` by design). Each part is owned by one object, but a task on **any** object can draw on it (2.44+) — pick it under *Parts from other objects* in the task dialog, and the one stock, threshold and "Buy …" reminder serve everyone. Two objects only keep independent stocks if you deliberately give each its own part

@@ -21,6 +21,7 @@ from homeassistant.helpers.storage import Store
 from .const import CONF_PARTS, CONF_TASKS, DEFAULT_MAX_HISTORY_ENTRIES, DOMAIN
 from .helpers.dates import local_date_from_iso
 from .helpers.history import latest_anchor_index, latest_anchor_stamp, trim_history
+from .helpers.numbers import is_number, is_whole
 from .helpers.parts import MAX_PART_STOCK, clean_batches, round_qty, take_from_batches
 from .helpers.pause import write_anchor
 from .models.shapes import AdaptiveConfig, HistoryEntry, StoredTask
@@ -74,6 +75,17 @@ _SPLIT_ONLY_TASK_FIELDS = (
     # D#213: the cells each battery holds (battery_fleet_setup.INSTALLED_CELLS_KEY).
     "battery_installed_cells",
 )
+
+# What the battery fleet knows about each battery, kept on its one task's
+# state: the log of past swaps (the learned lifetimes are computed from it)
+# and the cells each battery holds. Years of watching, and not the task's:
+# when the fleet task is deleted, :meth:`MaintenanceStore.remove_task` sets
+# them aside and the task the fleet makes next takes them over
+# (:meth:`MaintenanceStore.adopt_kept_fleet_state`). The open low episodes
+# and the once-a-day swap memory belong to the deleted task and go with it.
+# Literals for the reason above; pinned equal by a test.
+_KEPT_FLEET_FIELDS = ("battery_replacements", "battery_installed_cells")
+_KEPT_FLEET_STATE = "kept_fleet_state"
 
 # Flat trigger_config keys that should move to Store trigger_runtime
 _LEGACY_TRIGGER_RUNTIME_KEYS = (
@@ -221,7 +233,7 @@ class MaintenanceStore:
                     _LOGGER.warning("Dropping malformed %s for task %s", key, tid)
                     del state[key]
             pday = state.get("planned_day")
-            if pday is not None and (isinstance(pday, bool) or not isinstance(pday, int) or not 1 <= pday <= 31):
+            if pday is not None and (not is_whole(pday) or not 1 <= pday <= 31):
                 _LOGGER.warning("Dropping malformed planned_day for task %s", tid)
                 del state["planned_day"]
             clean[tid] = state
@@ -238,6 +250,18 @@ class MaintenanceStore:
                 for pid, state in parts.items()
                 if isinstance(state, dict)
             }
+        # What a deleted fleet task left for its successor: per-battery maps.
+        aside = data.get(_KEPT_FLEET_STATE)
+        if aside is not None:
+            maps: dict[str, dict[str, Any]] = (
+                {key: dict(aside[key]) for key in _KEPT_FLEET_FIELDS if isinstance(aside.get(key), dict) and aside[key]}
+                if isinstance(aside, dict)
+                else {}
+            )
+            if maps:
+                data[_KEPT_FLEET_STATE] = maps
+            else:
+                del data[_KEPT_FLEET_STATE]
         # The one-time repairs this object has had (see heal_done).
         heals = data.get("heals")
         if heals is not None:
@@ -298,8 +322,40 @@ class MaintenanceStore:
         state.setdefault("history", [])
 
     def remove_task(self, task_id: str) -> None:
-        """Remove all state for a deleted task."""
-        self._data.get("tasks", {}).pop(task_id, None)
+        """Remove all state for a deleted task. What the battery fleet
+        learned about its batteries is set aside for the task the fleet
+        makes next (``_KEPT_FLEET_FIELDS``)."""
+        state = self._data.get("tasks", {}).pop(task_id, None)
+        if isinstance(state, dict):
+            kept = {key: state[key] for key in _KEPT_FLEET_FIELDS if isinstance(state.get(key), dict) and state[key]}
+            if kept:
+                self._data[_KEPT_FLEET_STATE] = kept
+
+    def kept_fleet_state(self) -> dict[str, dict[str, Any]]:
+        """The LIVE per-battery maps a deleted fleet task left behind
+        (for a rename of the battery sensors they are keyed by)."""
+        kept: dict[str, dict[str, Any]] = self._data.get(_KEPT_FLEET_STATE) or {}
+        return kept
+
+    def adopt_kept_fleet_state(self, task_id: str) -> bool:
+        """Hand what a deleted fleet task left behind to its successor.
+        A battery the new task has logged since keeps its own entry.
+        True when something was handed over (save then)."""
+        kept = self._data.pop(_KEPT_FLEET_STATE, None)
+        if not isinstance(kept, dict) or task_id not in self._data.get("tasks", {}):
+            if kept is not None:
+                self._data[_KEPT_FLEET_STATE] = kept
+            return False
+        state = self._ensure_task(task_id)
+        adopted = False
+        for key in _KEPT_FLEET_FIELDS:
+            old = kept.get(key)
+            if not isinstance(old, dict) or not old:
+                continue
+            now = state.get(key)
+            state[key] = {**old, **(now if isinstance(now, dict) else {})}
+            adopted = True
+        return adopted
 
     def put_task_state(self, task_id: str, state: dict[str, Any]) -> None:
         """Replace a task's dynamic state wholesale — the task/move path carries
@@ -366,7 +422,7 @@ class MaintenanceStore:
         """On-hand count for a part, or None when inventory isn't tracked."""
         state = self._data.get("parts", {}).get(part_id, {})
         stock = state.get("stock")
-        return stock if isinstance(stock, (int, float)) and not isinstance(stock, bool) else None
+        return stock if is_number(stock) else None
 
     def all_part_stocks(self) -> dict[str, float | None]:
         """{part_id: stock} for every tracked part."""
@@ -393,7 +449,7 @@ class MaintenanceStore:
             # first; what comes in has no date until a purchase names one
             # (add_part_batch). Here, so every writer keeps the two in step.
             if state.get("batches"):
-                used = float(old) - float(new) if isinstance(old, (int, float)) and not isinstance(old, bool) else 0.0
+                used = float(old) - float(new) if is_number(old) else 0.0
                 kept = clean_batches(take_from_batches(clean_batches(state["batches"], MAX_PART_STOCK), max(0.0, used)), new)
                 if kept:
                     state["batches"] = kept
@@ -433,7 +489,7 @@ class MaintenanceStore:
         """How many used items of a reusable part wait to be ready again
         (#208: charged, sharpened, ...). 0 when none or not tracked."""
         value = self._data.get("parts", {}).get(part_id, {}).get("restoring")
-        return value if isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0 else 0
+        return value if is_number(value) and value > 0 else 0
 
     def set_part_restoring(self, part_id: str, count: float | None) -> None:
         """Set the waiting count, clamped like the stock. Only a tracked part
@@ -664,7 +720,7 @@ def _coerce_history_timestamp(entry: dict[str, Any]) -> dict[str, Any]:
         return entry
     fixed = dict(entry)
     fixed.pop("timestamp")
-    if isinstance(ts, (int, float)) and not isinstance(ts, bool):
+    if is_number(ts):
         try:
             fixed["timestamp"] = datetime.fromtimestamp(ts, tz=UTC).isoformat()
         except (OverflowError, OSError, ValueError):
@@ -808,9 +864,9 @@ async def async_migrate_to_store(
                 stock = part.pop("stock")
                 waiting = part.pop("restoring", None)
                 batches = part.pop("batches", None)
-                if isinstance(stock, (int, float)) and not isinstance(stock, bool) and stock >= 0:
+                if is_number(stock) and stock >= 0:
                     store.set_part_stock(part_id, stock)
-                    if isinstance(waiting, (int, float)) and not isinstance(waiting, bool):
+                    if is_number(waiting):
                         store.set_part_restoring(part_id, waiting)
                     # D#292: a backup's expiry dates.
                     store.set_part_batches(part_id, batches)

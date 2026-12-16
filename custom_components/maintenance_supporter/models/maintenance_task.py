@@ -21,6 +21,7 @@ from ..const import (
 )
 from ..helpers.dates import parse_iso_date, stamp_instant
 from ..helpers.history import completed_entries, finite_amount, latest_anchor_stamp, signed_amount, trim_history
+from ..helpers.numbers import is_whole
 from ..helpers.phases import clamp_phase_cursor, current_phase
 from ..helpers.rotation_turns import BY_WEEKDAY, pool_of, present, sanitize_weekday_assignees, weekday_turn
 from ..helpers.schedule import KIND_ONE_TIME, Schedule, read_legacy_fields
@@ -40,7 +41,7 @@ from .shapes import (
 
 def _planned_day_of(raw: Any) -> int | None:
     """``planned_day`` from stored data: a day of month, anything else None."""
-    return raw if isinstance(raw, int) and not isinstance(raw, bool) and 1 <= raw <= 31 else None
+    return raw if is_whole(raw) and 1 <= raw <= 31 else None
 
 
 @dataclass
@@ -159,6 +160,7 @@ class MaintenanceTask:
     # --- Runtime (not persisted) ---
     _trigger_active: bool = field(default=False, repr=False)
     _trigger_current_value: float | None = field(default=None, repr=False)
+    _trigger_problem: str | None = field(default=None, repr=False)
 
     # --- Computed Properties ---
 

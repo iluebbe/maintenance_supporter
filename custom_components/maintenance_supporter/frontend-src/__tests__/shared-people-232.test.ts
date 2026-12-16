@@ -18,7 +18,7 @@ import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { MaintenanceSupporterCard } from "../maintenance-card";
 import { renderPeopleChip, type PersonDisplay } from "../helpers/person";
 import { renderUserBadge } from "../renderers/task-detail";
-import { createMockHass } from "./_test-utils.js";
+import { createMockHass, openTaskSection } from "./_test-utils.js";
 
 const ANN: PersonDisplay = { id: "u_ann", name: "Ann", initials: "AN", color: "#1565c0" };
 const BEN: PersonDisplay = { id: "u_ben", name: "Ben", initials: "BE", color: "#2e7d32" };
@@ -114,15 +114,19 @@ describe("#232: sharing in bulk edit and the task dialog", () => {
     const el = await fixture<MaintenanceTaskDialog>(html`<maintenance-task-dialog .hass=${hass}></maintenance-task-dialog>`);
     const base = { id: "t1", name: "Clean gutters", type: "custom", schedule_type: "time_based", interval_days: 30, warning_days: 7, enabled: true };
     const hint = () => el.shadowRoot!.querySelector(".shared-responsible-wins");
-    await el.openEdit("e1", { ...base, responsible_user_id: null, assignee_pool: ["u_ann", "u_ben"] } as never);
-    await el.updateComplete;
+    // The dialog opens with no section: the people's fields are drawn once
+    // their row is open, so every absence below is read with the pool in view.
+    const openPeople = async (task: Record<string, unknown>) => {
+      await el.openEdit("e1", { ...base, ...task } as never);
+      await openTaskSection(el, "people");
+      expect(el.shadowRoot!.querySelectorAll(".assignee-pool .pool-item"), "the people section is open").to.have.length(2);
+    };
+    await openPeople({ responsible_user_id: null, assignee_pool: ["u_ann", "u_ben"] });
     expect(text(el.shadowRoot!.querySelector(".assignee-pool")?.parentElement?.querySelector("label"))).to.equal("Shared with");
-    expect(hint(), "nobody responsible: shared").to.equal(null);
-    await el.openEdit("e1", { ...base, responsible_user_id: "u_ann", assignee_pool: ["u_ann", "u_ben"] } as never);
-    await el.updateComplete;
+    expect(!!hint(), "nobody responsible: shared").to.equal(false);
+    await openPeople({ responsible_user_id: "u_ann", assignee_pool: ["u_ann", "u_ben"] });
     expect(text(hint())).to.contain("meant for them alone");
-    await el.openEdit("e1", { ...base, responsible_user_id: "u_ann", assignee_pool: ["u_ann", "u_ben"], rotation_strategy: "round_robin" } as never);
-    await el.updateComplete;
-    expect(hint(), "a rotation's person on duty").to.equal(null);
+    await openPeople({ responsible_user_id: "u_ann", assignee_pool: ["u_ann", "u_ben"], rotation_strategy: "round_robin" });
+    expect(!!hint(), "a rotation's person on duty").to.equal(false);
   });
 });

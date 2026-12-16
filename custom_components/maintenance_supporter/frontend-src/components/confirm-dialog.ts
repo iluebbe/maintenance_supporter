@@ -4,9 +4,9 @@ import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import type { HomeAssistant } from "../types";
 import { langOf, t, nativeFieldStyles } from "../styles";
-import { headerTitle, titleLine } from "../helpers/beta-ui";
 import { selectField, selectIsHa } from "../helpers/select-field";
 import { checkField } from "../helpers/check-field";
+import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
 
 export interface ConfirmOptions {
   title: string;
@@ -21,6 +21,12 @@ export interface PromptOptions extends ConfirmOptions {
   inputValue?: string;
   /** Render a <select> instead of a text input (task/move picks an object). */
   options?: { value: string; label: string }[];
+  /** Runs on Confirm in place of closing: resolves with what is wrong (it
+   *  is shown under the field and the dialog stays open, with what was
+   *  typed) or with null (the dialog closes, confirmed). The reschedule
+   *  prompt closed on an empty date without a word, and on a past one with
+   *  only a toast, the date gone (browser walkthrough 2026-12-13). */
+  submit?: (value: string) => Promise<string | null>;
 }
 
 export interface PromptResult {
@@ -53,6 +59,10 @@ export class MaintenanceConfirmDialog extends LitElement {
   @state() private _inputValue = "";
   @state() private _check = "";
   @state() private _checked = true;
+  /** What `submit` found wrong with the value. */
+  @state() private _error = "";
+  @state() private _busy = false;
+  private _submit: ((value: string) => Promise<string | null>) | null = null;
 
   private _resolve: ((value: boolean) => void) | null = null;
   private _promptResolve: ((value: PromptResult) => void) | null = null;
@@ -70,6 +80,9 @@ export class MaintenanceConfirmDialog extends LitElement {
     this._inputValue = opts.inputValue || "";
     this._check = opts.check || "";
     this._checked = true;
+    this._submit = opts.submit ?? null;
+    this._error = "";
+    this._busy = false;
     this._resolve = null;
     this._promptResolve = null;
     this._checkResolve = null;
@@ -103,7 +116,27 @@ export class MaintenanceConfirmDialog extends LitElement {
     this._resolve = null;
   }
 
-  private _confirmAction(): void {
+  private async _confirmAction(): Promise<void> {
+    if (this._submit && this._promptResolve) {
+      if (this._busy) return;
+      const asked = this._promptResolve;
+      this._busy = true;
+      let error: string | null = null;
+      try {
+        error = await this._submit(this._inputValue);
+      } finally {
+        // Another question asked meanwhile has its own flag.
+        if (this._promptResolve === asked) this._busy = false;
+      }
+      // Cancelled, or asked something else, while the answer was on its way.
+      if (!this._open || this._promptResolve !== asked) return;
+      if (error) {
+        this._error = error;
+        await this.updateComplete;
+        this.shadowRoot?.querySelector<HTMLElement>(".field-input")?.focus();
+        return;
+      }
+    }
     this._open = false;
     if (this._promptResolve) {
       this._promptResolve({ confirmed: true, value: this._inputValue });
@@ -119,8 +152,8 @@ export class MaintenanceConfirmDialog extends LitElement {
     if (!this._open) return nothing;
     const lang = langOf(this.hass);
     return html`
-      <ha-dialog open .headerTitle=${headerTitle(this._title)} @closed=${this._cancel}>
-        ${titleLine(this._title)}
+      <ha-dialog open .headerTitle=${headerTitleProp(this._title)} .accessibleLabel=${accessibleLabelProp(this._title)} @closed=${this._cancel}>
+        ${dialogTitleSlot(this._title)}
         <div class="content">
           ${this._message}
           ${this._check
@@ -140,9 +173,14 @@ export class MaintenanceConfirmDialog extends LitElement {
                   `)}`
                 : html`<input class="field-input"
                     type="${this._inputType || "text"}"
+                    aria-invalid=${this._error ? "true" : "false"}
                     .value=${this._inputValue}
-                    @input=${(e: Event) => (this._inputValue = (e.target as HTMLInputElement).value)} />`}
+                    @input=${(e: Event) => {
+                      this._inputValue = (e.target as HTMLInputElement).value;
+                      this._error = "";
+                    }} />`}
             </label>
+            ${this._error ? html`<div class="field-error" role="alert">${this._error}</div>` : nothing}
           ` : nothing}
         </div>
         <div class="dialog-actions">
@@ -152,6 +190,7 @@ export class MaintenanceConfirmDialog extends LitElement {
           <ha-button
             class="${this._danger ? "danger" : ""}"
             variant=${this._danger ? "danger" : "brand"}
+            .disabled=${this._busy}
             @click=${this._confirmAction}
           >
             ${this._confirmText}
@@ -162,18 +201,16 @@ export class MaintenanceConfirmDialog extends LitElement {
   }
 
   static styles = [nativeFieldStyles, css`
-    .dialog-title {
-      font-size: 18px;
-      font-weight: 500;
-      padding-bottom: 12px;
-    }
     /* shared native-field scaffold from nativeFieldStyles; the prompt input
        follows the message text, hence the extra top margin here */
     .field { margin-top: 12px; }
     .confirm-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .field-error { color: var(--error-color, #db4437); font-size: 13px; margin-top: -6px; }
     .content {
       padding: 8px 0;
-      min-width: 280px;
+      /* Never wider than a 320 px phone leaves beside the dialog's own
+         24 px on each side: the fixed floor cut the fields off there. */
+      min-width: min(280px, calc(100vw - 48px));
       line-height: 1.5;
       display: flex;
       flex-direction: column;

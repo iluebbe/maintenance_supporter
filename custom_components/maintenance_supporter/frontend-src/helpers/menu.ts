@@ -1,12 +1,12 @@
-/** A popup menu listed once and drawn two ways: our own `.popup-menu`
- *  (classic), or with the beta UI Home Assistant's ha-dropdown — its own
- *  placement inside the window (ours ran past a phone's edge and scrolled
- *  the page sideways), keyboard, focus and closing, HA's look, a red item
- *  for what destroys. ha-dropdown fires `wa-select` with the item; probed
- *  on 2026.7.2 … 2026.11 (helpers/beta-ui). */
+/** A popup menu listed once and drawn two ways: Home Assistant's
+ *  ha-dropdown — its own placement inside the window (ours ran past a
+ *  phone's edge and scrolled the page sideways), keyboard, focus and
+ *  closing, HA's look, a red item for what destroys — or, where HA has not
+ *  registered it (helpers/ha-has), our own `.popup-menu`. ha-dropdown fires
+ *  `wa-select` with the item; probed on 2026.7.2 … 2026.11. */
 
 import { html, nothing, type TemplateResult } from "lit";
-import { betaWith } from "./beta-ui";
+import { haHas } from "./ha-has";
 import { clickOnActivationKey } from "./keyboard";
 
 export interface MenuItem {
@@ -14,7 +14,7 @@ export interface MenuItem {
   action: () => void;
   /** An mdi icon before the label. */
   icon?: string;
-  /** The classic item's own class (tests and live checks find it by it). */
+  /** The item's own class (tests and live checks find it by it). */
   cls?: string;
   danger?: boolean;
   /** The choice in force (Group by / Sort by): marked like HA marks it. */
@@ -24,15 +24,15 @@ export interface MenuItem {
 /** An item, a divider, or nothing (not offered here). */
 export type MenuEntry = MenuItem | "divider" | null | false | undefined;
 
-/** The menu is Home Assistant's ha-dropdown (beta UI, HA has it). */
+/** The menu is Home Assistant's ha-dropdown (HA has registered it). */
 export function menuIsHa(): boolean {
-  return betaWith("ha-dropdown");
+  return haHas("ha-dropdown");
 }
 
 const present = (entries: MenuEntry[]): Array<MenuItem | "divider"> =>
   entries.filter((e): e is MenuItem | "divider" => !!e);
 
-/** Our popup (classic): `close` runs before each item's action. */
+/** Our own popup: `close` runs before each item's action. */
 export function renderPopupMenu(entries: MenuEntry[], close: () => void, cls = ""): TemplateResult {
   return html`
     <div class="popup-menu${cls ? " " + cls : ""}" role="menu" @keydown=${clickOnActivationKey} @click=${(e: Event) => e.stopPropagation()}>

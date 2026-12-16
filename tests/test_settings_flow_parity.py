@@ -33,7 +33,6 @@ from custom_components.maintenance_supporter.const import (
     CONF_OBJECTS_TABLE_COLUMNS,
     CONF_REF_NUMBERS_IN_LISTS,
     CONF_REMINDER_LEAD_DAYS,
-    CONF_ROW_ACTION_NOTICE,
     CONF_ROW_ACTION_STYLE,
     CONF_SAVED_FILTER_VIEWS,
     CONF_TASKS,
@@ -74,9 +73,6 @@ _EDITED_BY_STEP = {
     CONF_BATTERY_LIFETIME_MONTHS: "battery_lifetimes",  # one field per battery type
     CONF_TODO_PERSON_LISTS: "member_avatar",  # #273: each member's own to-do list, next to their avatar
 }
-# Not a preference: the one-time "new look" banner flag (#145), cleared by the
-# panel banner itself.
-_NOT_A_SETTING = {CONF_ROW_ACTION_NOTICE}
 
 
 async def _open_step(hass: HomeAssistant, entry_id: str, step: str) -> dict[str, Any]:
@@ -104,9 +100,9 @@ async def test_every_global_setting_is_editable_in_the_options_flow(hass: HomeAs
         if result["type"] == FlowResultType.FORM:
             steps_with_forms.add(result["step_id"])
             in_flow |= {str(getattr(m, "schema", m)) for m in result["data_schema"].schema}
-    missing = set(ALLOWED_SETTING_KEYS) - in_flow - set(_EDITED_BY_STEP) - _NOT_A_SETTING
+    missing = set(ALLOWED_SETTING_KEYS) - in_flow - set(_EDITED_BY_STEP)
     assert not missing, f"panel-only settings — add them to the options flow: {sorted(missing)}"
-    assert not (set(_EDITED_BY_STEP) | _NOT_A_SETTING) & in_flow, "allowlist is stale"
+    assert not set(_EDITED_BY_STEP) & in_flow, "allowlist is stale"
     # the dedicated steps exist (member_avatar sits behind member_avatars)
     assert {"member_avatars", "battery_lifetimes"} <= steps_with_forms
 
@@ -125,7 +121,7 @@ def test_every_global_setting_is_editable_in_the_panel() -> None:
         for p in src_root.rglob("*.ts")
         if "__tests__" not in p.parts and "node_modules" not in p.parts
     )
-    missing = {key for key in ALLOWED_SETTING_KEYS if f'"{key}"' not in source} - _NOT_A_SETTING
+    missing = {key for key in ALLOWED_SETTING_KEYS if f'"{key}"' not in source}
     assert not missing, f"Configure-dialog-only settings — add a panel control: {sorted(missing)}"
 
 

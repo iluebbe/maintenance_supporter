@@ -1,13 +1,14 @@
-/** Live check of the beta task editor (2026-10): the task dialog as rule rows
+/** Live check of the task editor (2026-10): the task dialog as rule rows
  * with a sidebar, the add-rule picker (by type and by the object's area or
  * device), removing rules, the new-task start screen, the template preview
  * and the Trace tab, through the real panel of a running Home Assistant.
  *
  * Every scenario changes a task through the UI and reads the stored task back
  * over the WebSocket API: what should change did, and nothing else did.
- * Entity, state and date pickers are HA's own components; the script answers
- * them the way they answer the dialog (a value-changed event on the picker),
- * everything else is clicked and typed.
+ * Entity, state and date pickers and the dropdowns are HA's own components;
+ * the script answers them the way they answer the dialog (a value-changed
+ * event on the picker, `selected` on ha-select), everything else is clicked
+ * and typed.
  *
  * Usage (playwright-server on 127.0.0.1:3000, see reference recipe):
  *   node e2e/live-beta-editor-check.mjs                       # ha-maint, docker/.env token
@@ -66,10 +67,6 @@ async function seed(entryId, fields) {
   await sleep(800);
   return res.task_id;
 }
-async function setBeta(on) {
-  await api.send({ type: `${D}/global/update`, settings: { advanced_beta_editor_visible: on } });
-  await sleep(1000);
-}
 
 // ── browser helpers ─────────────────────────────────────────────────────────
 const browser = await chromium.connect("ws://127.0.0.1:3000/");
@@ -101,14 +98,38 @@ async function fill(label, value) {
   await f.fill(String(value), { timeout: 10_000 });
   await sleep(200);
 }
-async function select(aria, value) {
-  await dlg().locator(`select[aria-label="${aria}"]`).first().selectOption(String(value), { timeout: 10_000 });
+/** A dropdown: HA's ha-select inside ms-ha-select, which carries the label
+ *  as a property and the options as its own <option> children. Answered the
+ *  way ha-select answers it, with `selected`. `value`: an option's value, or
+ *  `{ index }` for the option at that place. */
+async function select(label, value) {
+  const all = dlg().locator("ms-ha-select");
+  await all.first().waitFor({ state: "attached", timeout: 10_000 });
+  const index = await all.evaluateAll((els, l) => els.findIndex((e) => e.label === l), label);
+  if (index < 0) throw new Error(`no dropdown "${label}"`);
+  await all.nth(index).evaluate((el, v) => {
+    const opts = [...el.querySelectorAll("option")];
+    const opt = typeof v === "object" ? opts[v.index] : opts.find((o) => o.value === v);
+    if (!opt) throw new Error(`no option ${JSON.stringify(v)}`);
+    el.shadowRoot.querySelector("ha-select").dispatchEvent(new CustomEvent("selected", { detail: { value: opt.value } }));
+  }, typeof value === "object" ? value : String(value));
+  await sleep(200);
+}
+/** A checkbox: HA's ha-checkbox (the label is its content), clicked when
+ *  its state is not the wanted one. */
+async function setBox(box, on = true) {
+  await box.waitFor({ timeout: 10_000 });
+  if ((await box.evaluate((b) => !!b.checked)) !== on) await box.click({ timeout: 10_000 });
   await sleep(200);
 }
 async function tick(text, on = true) {
-  const box = dlg().locator("label", { hasText: text }).locator("input[type=checkbox]").first();
-  await box.setChecked(on, { timeout: 10_000 });
-  await sleep(200);
+  await setBox(dlg().locator("ha-checkbox", { hasText: text }).first(), on);
+}
+/** A folded part of the sidebar (HA's ha-expansion-panel), opened by its header. */
+async function unfold(sel) {
+  const fold = dlg().locator(`.rules-sidebar ${sel}`).first();
+  if (!(await fold.evaluate((d) => !!d.expanded))) await fold.locator("[slot=header]").first().click({ timeout: 10_000 });
+  await sleep(300);
 }
 /** HA's pickers (ha-form + selector) answer with value-changed; so does this. */
 async function pick(formSel, value, index = 0) {
@@ -146,7 +167,7 @@ async function saveDisabled() {
 async function save() {
   await saveBtn().click({ timeout: 10_000 });
   for (let i = 0; i < 40; i++) {
-    if (!(await dlg().locator(".beta-content, .content").count())) break;
+    if (!(await dlg().locator(".beta-content").count())) break;
     await sleep(250);
   }
   await sleep(1200);
@@ -155,14 +176,16 @@ async function cancel() {
   await dlg().locator(".dialog-actions ha-button[appearance=plain]").first().click({ timeout: 10_000 });
   await sleep(500);
 }
-/** Opens the task's page from a deep link and Edit from its ⋮ menu. */
+/** Opens the task's page from a deep link and Edit from its ⋮ menu (HA's
+ *  ha-dropdown). */
 async function openEditUi(entryId, taskId) {
   await page.goto(`${HA}/maintenance-supporter?entry_id=${entryId}&task_id=${taskId}`);
-  await page.locator("maintenance-supporter-panel .more-menu-wrapper ha-icon-button").first().waitFor({ timeout: 30_000 });
+  const more = page.locator("maintenance-supporter-panel .task-header-actions .more-menu-wrapper ha-icon-button").first();
+  await more.waitFor({ timeout: 30_000 });
   await sleep(1500);
-  await page.locator("maintenance-supporter-panel .more-menu-wrapper ha-icon-button").first().click();
+  await more.click();
   await sleep(400);
-  await page.locator("maintenance-supporter-panel .popup-menu [role=menuitem]", { hasText: /^Edit$/ }).first().click();
+  await page.locator("maintenance-supporter-panel .task-header-actions .more-menu-wrapper ha-dropdown-item", { hasText: /^\s*Edit\s*$/ }).first().click();
   await dlg().locator(".beta-content").waitFor({ timeout: 15_000 });
   await sleep(500);
 }
@@ -191,7 +214,7 @@ async function openCreateUi(entryId) {
 // ── checks ──────────────────────────────────────────────────────────────────
 const results = [];
 /** A trigger as stored, compared by meaning: key order aside, and a hold
- *  time of 0 (which every dialog save writes, the classic one too) is none. */
+ *  time of 0 (which every dialog save writes) is none. */
 function normTrigger(tc) {
   if (!tc || typeof tc !== "object") return tc ?? null;
   const out = {};
@@ -232,10 +255,6 @@ const eq = (label, got, want) => (JSON.stringify(got) === JSON.stringify(want) ?
 const all = (...msgs) => msgs.filter(Boolean).join("; ");
 
 // ── setup ───────────────────────────────────────────────────────────────────
-const settingsBefore = await api.send({ type: `${D}/settings` });
-const betaBefore = !!settingsBefore.features?.beta_editor;
-await setBeta(true);
-
 const states = Object.fromEntries((await api.send({ type: "get_states" })).map((s) => [s.entity_id, s]));
 const pickEntity = (pred, fallback) => Object.values(states).find(pred)?.entity_id || fallback;
 const NUM = pickEntity((s) => s.entity_id.startsWith("sensor.") && typeof s.attributes.unit_of_measurement === "string" && Number.isFinite(Number(s.state)), "sensor.sun_solar_elevation");
@@ -373,14 +392,19 @@ edit("compound: removing one of two leaves a plain rule", { schedule_type: "sens
   { type: "threshold", entity_id: NUM, entity_ids: [NUM], trigger_above: 3 }, { type: "state_change", entity_id: BIN, entity_ids: [BIN], trigger_to_state: "on" }] } }, ["trigger_config"], async () => {
   await row("trigger"); await click(".rules-sidebar .compound-condition >> nth=1 >> .icon-btn");
   const txt = await rowText("trigger");
-  if (txt !== "above 3") throw new Error(`row says ${txt}`);
+  // The row names the sensor's unit when it has one ("above 3%").
+  if (!/^above 3(?!\d)/.test(txt)) throw new Error(`row says ${txt}`);
 }, (t) => all(eq("type", t.trigger_config?.type, "threshold"), eq("above", t.trigger_config?.trigger_above, 3), eq("e", t.trigger_config?.entity_id, NUM)));
 edit("two entities, all must trigger", thresholdSeed, ["trigger_config"], async () => {
   await row("trigger");
   await pick(".rules-sidebar .trigger-section ha-form.entity-picker-form", { trigger_entities: [NUM, NUM2] });
   await select("Entity logic", "all");
 }, (t) => NUM === NUM2 ? "" : all(eq("ids", t.trigger_config?.entity_ids, [NUM, NUM2]), eq("logic", t.trigger_config?.entity_logic, "all")));
-edit("auto-complete on recovery", thresholdSeed, ["trigger_config"], async () => { await row("trigger"); await tick("Auto-complete when the sensor recovers"); }, (t) => eq("auto", t.trigger_config?.auto_complete_on_recovery, true));
+// A limit ends by itself, so the rule asks what then happens (one choice of three).
+edit("auto-complete on recovery", thresholdSeed, ["trigger_config"], async () => {
+  await row("trigger");
+  await dlg().locator(".rules-sidebar label.trigger-end-option", { hasText: "Record the task as done" }).locator("input").check();
+}, (t) => eq("auto", t.trigger_config?.auto_complete_on_recovery, true));
 edit("state latch: keep it until done", { schedule_type: "sensor_based", interval_days: null, trigger_config: { type: "state_change", entity_id: BIN, entity_ids: [BIN], trigger_to_state: "on" } }, ["trigger_config"], async () => {
   await row("trigger");
   await dlg().locator(".rules-sidebar label.trigger-end-option", { hasText: "Keep the task triggered until it is done" }).locator("input").check();
@@ -389,7 +413,7 @@ edit("validation: overlapping limits are refused", thresholdSeed, [], async () =
   await row("trigger"); await fill("Trigger above", 5); await fill("Trigger below", 10);
   await saveBtn().click();
   await sleep(600);
-  const err = await dlg().locator(".error").first().textContent().catch(() => "");
+  const err = await dlg().locator("ha-alert.notice-error").first().textContent().catch(() => "");
   if (!err) throw new Error("no error shown");
   await cancel();
   throw Object.assign(new Error("ok"), { skipSave: true });
@@ -410,15 +434,15 @@ edit("done when: any time", { complete_when: { entity_id: BIN, to_state: "on" } 
 edit("quick complete on", {}, ["quick_complete_defaults"], async () => { await row("completion"); await tick("Quick complete"); }, (t) => eq("qc", t.quick_complete_defaults, {}));
 edit("require notes and cost", {}, ["required_completion_fields"], async () => {
   await row("completion");
-  const opts = dlg().locator(".rules-sidebar .required-completion label.req-option input");
-  await opts.nth(0).check(); await opts.nth(1).check(); await sleep(300);
+  const opts = dlg().locator(".rules-sidebar .required-completion .req-option ha-checkbox");
+  await setBox(opts.nth(0)); await setBox(opts.nth(1)); await sleep(300);
 }, (t) => eq("n", (t.required_completion_fields || []).length, 2));
 edit("don't allow skipping", {}, ["allow_skip"], async () => { await row("completion"); await tick("Don't allow skipping"); }, (t) => eq("skip", t.allow_skip, false));
 edit("tag id + only by scanning", {}, ["nfc_tag_id", "require_tag_scan"], async () => {
   await row("completion");
   const tagField = dlg().locator('.rules-sidebar ms-textfield[label="NFC Tag ID (optional)"] input');
   if (await tagField.count()) await tagField.fill("beta-tag-1");
-  else await dlg().locator('.rules-sidebar select[aria-label="NFC Tag ID (optional)"]').selectOption({ index: 1 });
+  else await select("NFC Tag ID (optional)", { index: 1 });
   await tick("Only complete by scanning the tag");
 }, (t) => all(eq("scan", t.require_tag_scan, true), t.nfc_tag_id ? "" : "no tag stored"));
 
@@ -429,8 +453,8 @@ if (users.length >= 1) {
 if (users.length >= 2) {
   edit("shared with two, round-robin", {}, ["assignee_pool", "rotation_strategy", "responsible_user_id"], async () => {
     await row("people");
-    const boxes = dlg().locator(".rules-sidebar .assignee-pool input[type=checkbox]");
-    await boxes.nth(0).check(); await boxes.nth(1).check(); await sleep(300);
+    const boxes = dlg().locator(".rules-sidebar .assignee-pool ha-checkbox");
+    await setBox(boxes.nth(0)); await setBox(boxes.nth(1)); await sleep(300);
     await select("Rotation", "round_robin");
   }, (t) => all(eq("pool", (t.assignee_pool || []).length, 2), eq("rot", t.rotation_strategy, "round_robin")));
 }
@@ -442,13 +466,13 @@ edit("rename", {}, ["name"], async () => { await row("task"); await fill("Task n
 edit("type → inspection", {}, ["type"], async () => { await row("task"); await select("Maintenance type", "inspection"); }, (t) => eq("type", t.type, "inspection"));
 edit("notes", {}, ["notes"], async () => { await row("task"); await fill("Notes (optional)", "Drain into a flat tray first."); }, (t) => eq("notes", t.notes, "Drain into a flat tray first."));
 edit("priority high", {}, ["priority"], async () => {
-  await row("task"); await dlg().locator(".rules-sidebar details.details-section > summary").click(); await sleep(300); await select("Priority", "high");
+  await row("task"); await unfold(".details-section"); await select("Priority", "high");
 }, (t) => eq("prio", t.priority, "high"));
 edit("labels", {}, ["labels"], async () => {
-  await row("task"); await dlg().locator(".rules-sidebar details.details-section > summary").click(); await sleep(300); await fill("Labels", "laundry, monthly");
+  await row("task"); await unfold(".details-section"); await fill("Labels", "laundry, monthly");
 }, (t) => eq("labels", t.labels, ["laundry", "monthly"]));
 edit("documentation link", {}, ["documentation_url"], async () => {
-  await row("task"); await dlg().locator(".rules-sidebar details.details-section > summary").click(); await sleep(300); await fill("Documentation URL (optional)", "https://example.com/manual");
+  await row("task"); await unfold(".details-section"); await fill("Documentation URL (optional)", "https://example.com/manual");
 }, (t) => eq("url", t.documentation_url, "https://example.com/manual"));
 edit("disable the task", {}, ["enabled"], async () => { await row("task"); await tick("Task enabled", false); }, (t) => eq("enabled", t.enabled, false));
 edit("several changes at once", {}, ["name", "interval_days", "allow_skip", "notify_enabled"], async () => {
@@ -577,7 +601,7 @@ createScenario("new: from a sensor (start screen)", async () => {
   await row("task"); await fill("Task name", "From a sensor"); await save();
 }, (n) => all(eq("count", n.length, 1), eq("type", n[0]?.schedule_type, "sensor_based"), n[0]?.trigger_config ? "" : "no trigger"));
 
-// H. Trace, the toggle, phone width, series.
+// H. Trace, phone width, series.
 S.push(["trace: an edit, a snooze and a completion show in the Trace tab", async () => {
   const taskId = await seed(OBJ, T({ name: "Traced" }));
   await openEdit(OBJ, taskId); await row("schedule"); await fill("Interval", 33); await save();
@@ -589,7 +613,7 @@ S.push(["trace: an edit, a snooze and a completion show in the Trace tab", async
   const problems = [];
   if (!kinds.includes("edited")) problems.push(`journal: ${kinds.join(",")}`);
   await page.goto(`${HA}/maintenance-supporter?entry_id=${OBJ}&task_id=${taskId}`);
-  const tab = page.locator("maintenance-supporter-panel .tab.trace-tab");
+  const tab = page.locator("maintenance-supporter-panel .trace-tab").first();
   await tab.waitFor({ timeout: 30_000 }); await tab.click(); await sleep(2000);
   const steps = await page.locator("maintenance-task-trace .trace-step .trace-text").allTextContents();
   if (!steps.some((s) => s.startsWith("Completed"))) problems.push(`steps: ${steps.join(" | ")}`);
@@ -603,7 +627,7 @@ S.push(["trace: older and newer cycles", async () => {
   await api.send({ type: `${D}/task/skip`, entry_id: OBJ, task_id: taskId, reason: "check" }).catch(() => {});
   await sleep(1500);
   await page.goto(`${HA}/maintenance-supporter?entry_id=${OBJ}&task_id=${taskId}`);
-  const tab = page.locator("maintenance-supporter-panel .tab.trace-tab");
+  const tab = page.locator("maintenance-supporter-panel .trace-tab").first();
   await tab.waitFor({ timeout: 30_000 }); await tab.click(); await sleep(2000);
   // Both cycles fall in the same minute here, so the steps tell them apart, not the label.
   const steps = () => page.locator("maintenance-task-trace .trace-step .trace-text").allTextContents();
@@ -613,30 +637,6 @@ S.push(["trace: older and newer cycles", async () => {
   const problems = [];
   if (!newest.some((s) => s.startsWith("Skipped"))) problems.push(`newest: ${newest.join(" | ")}`);
   if (!older.some((s) => s.startsWith("Completed"))) problems.push(`older: ${older.join(" | ")}`);
-  return problems;
-}]);
-S.push(["toggle off: classic dialog, no Trace tab; on again: rows", async () => {
-  const taskId = await seed(OBJ, T({ name: "Toggled" }));
-  await setBeta(false);
-  await newPage();
-  await page.goto(`${HA}/maintenance-supporter?entry_id=${OBJ}&task_id=${taskId}`);
-  await page.locator("maintenance-supporter-panel .more-menu-wrapper ha-icon-button").first().waitFor({ timeout: 30_000 });
-  await sleep(1500);
-  const problems = [];
-  if (await page.locator("maintenance-supporter-panel .tab.trace-tab").count()) problems.push("Trace tab while off");
-  await page.locator("maintenance-supporter-panel .more-menu-wrapper ha-icon-button").first().click(); await sleep(300);
-  await page.locator("maintenance-supporter-panel .popup-menu [role=menuitem]", { hasText: /^Edit$/ }).first().click();
-  await sleep(1500);
-  if (await dlg().locator(".rules-layout").count()) problems.push("rows while off");
-  await dlg().locator('section.schedule-section ms-textfield[label="Interval"] input').fill("12"); await sleep(200);
-  await saveBtn().click(); await sleep(2000);
-  const t = await getTask(OBJ, taskId);
-  if (t.interval_days !== 12) problems.push(`classic save: ${t.interval_days}`);
-  await setBeta(true);
-  await newPage();
-  await openEditUi(OBJ, taskId);
-  if ((await rowText("schedule")) !== "Every 12 days") problems.push(`row: ${await rowText("schedule")}`);
-  await cancel();
   return problems;
 }]);
 S.push(["phone width: the sidebar below the row, save works", async () => {
@@ -685,15 +685,15 @@ S.push(["template preview: untick one, create the rest", async () => {
   const old = await objectByName(objName);
   if (old) await api.send({ type: `${D}/object/delete`, entry_id: old.entry_id });
   await page.goto(`${HA}/maintenance-supporter`); await sleep(3000);
-  await page.locator("maintenance-supporter-panel").evaluate((panel) => panel._openTemplateGallery());
+  await page.locator("maintenance-supporter-panel").evaluate((panel) => panel._gallery.show());
   await sleep(1500);
   // By the card's exact name: "Car" is also in "Lawn Care".
   const exact = new RegExp("^" + tpl.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$");
   await page.locator("maintenance-supporter-panel .template-card").filter({ has: page.locator(".template-card-name", { hasText: exact }) }).first().click();
   await sleep(600);
-  const boxes = page.locator("maintenance-supporter-panel .template-preview-task input");
+  const boxes = page.locator("maintenance-supporter-panel .template-preview-task ha-checkbox");
   const total = await boxes.count();
-  await boxes.nth(1).uncheck(); await sleep(300);
+  await setBox(boxes.nth(1), false); await sleep(300);
   const label = await page.locator("maintenance-supporter-panel .template-preview-create").textContent();
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/tpl-preview.png` });
   await page.locator("maintenance-supporter-panel .template-preview-create").click(); await sleep(4000);
@@ -706,11 +706,11 @@ S.push(["template preview: untick one, create the rest", async () => {
 }]);
 S.push(["template preview: nothing ticked, nothing to create", async () => {
   await page.goto(`${HA}/maintenance-supporter`); await sleep(3000);
-  await page.locator("maintenance-supporter-panel").evaluate((panel) => panel._openTemplateGallery());
+  await page.locator("maintenance-supporter-panel").evaluate((panel) => panel._gallery.show());
   await sleep(1500);
   await page.locator("maintenance-supporter-panel .template-card").first().click(); await sleep(600);
-  const boxes = page.locator("maintenance-supporter-panel .template-preview-task input");
-  for (let i = 0; i < (await boxes.count()); i++) await boxes.nth(i).uncheck();
+  const boxes = page.locator("maintenance-supporter-panel .template-preview-task ha-checkbox");
+  for (let i = 0; i < (await boxes.count()); i++) await setBox(boxes.nth(i), false);
   await sleep(300);
   const disabled = await page.locator("maintenance-supporter-panel .template-preview-create").evaluate((b) => !!b.disabled);
   const hint = await page.locator("maintenance-supporter-panel .template-preview-none").count();
@@ -732,14 +732,13 @@ for (const [name, run] of S) {
     problems = e.skipSave ? [] : [`error: ${e.message.split("\n")[0]}`];
     if (!e.skipSave && SHOTS) await page.screenshot({ path: `${SHOTS}/fail-${n}.png` }).catch(() => {});
     await page.keyboard.press("Escape").catch(() => {});
-    if (await dlg().locator(".beta-content, .content").count().catch(() => 0)) await cancel().catch(() => {});
+    if (await dlg().locator(".beta-content").count().catch(() => 0)) await cancel().catch(() => {});
   }
   results.push({ n, name, ok: problems.length === 0, problems });
   log(`${problems.length ? "FAIL" : "ok  "} ${String(n).padStart(2)} ${name}${problems.length ? "  — " + problems.join(" | ") : ""}`);
 }
 
 // ── teardown ────────────────────────────────────────────────────────────────
-await setBeta(betaBefore);
 if (!process.env.KEEP) for (const id of created) await api.send({ type: `${D}/object/delete`, entry_id: id }).catch(() => {});
 await browser.close();
 api.close();

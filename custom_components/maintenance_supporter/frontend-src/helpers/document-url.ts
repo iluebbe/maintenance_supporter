@@ -12,6 +12,7 @@ import type { HomeAssistant } from "../types";
 import { langOf, t } from "../styles";
 import { offerDocumentLink } from "./document-link";
 import { downloadUrl } from "./download";
+import { escapeHtml } from "./html-escape";
 import { haToast } from "./toast";
 
 /** How long a signed document path lives, in seconds. */
@@ -74,17 +75,19 @@ export async function downloadSignedDocument(hass: HomeAssistant, docId: string,
  * Without a usable tab it opens one itself, as before.
  *
  * No tab at all (Home Assistant's iOS and macOS apps give a page no window,
- * a browser may block every popup): the page said nothing and the print
- * button seemed dead. It says so now and answers false (review 2026-12-06,
- * L7f). The link `openSignedDocument` offers there is no way out for these
- * pages: the app hands a link's address to the browser, and a blob address
- * means nothing outside the page that made it. */
-export function openHtmlInNewTab(html: string, tab: Window | null = null, lang?: string): boolean {
+ * a browser may block every popup): the answer is false. A blob address is
+ * no way out there: the app hands a link's address to the browser, and a
+ * blob address means nothing outside the page that made it. With `hass` the
+ * page is left with the server and offered as a link (`offerPrintLink`);
+ * without it, or when that fails, a toast says that the page needs a tab
+ * (review 2026-12-06, L7f). */
+export function openHtmlInNewTab(html: string, tab: Window | null = null, lang?: string, hass?: HomeAssistant): boolean {
   const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
   const shown = tab && !tab.closed ? tab : window.open(url, "_blank");
   if (!shown) {
     URL.revokeObjectURL(url);
-    sayNoPrintTab(lang);
+    if (hass) void offerPrintLink(hass, html, lang || langOf(hass));
+    else sayNoPrintTab(lang);
     return false;
   }
   if (shown === tab) tab.location.href = url;
@@ -92,11 +95,101 @@ export function openHtmlInNewTab(html: string, tab: Window | null = null, lang?:
   return true;
 }
 
+/** The largest page the server keeps for printing, as it is sent and kept
+ *  (packed where the browser can pack), and unpacked: the TS twins of
+ *  helpers/print_pages.py MAX_PAGE_BYTES and MAX_PAGE_UNPACKED_BYTES
+ *  (tests/test_print_pages.py). A larger one is not sent: a WebSocket
+ *  message past four megabytes ends the connection. */
+export const PRINT_PAGE_MAX_BYTES = 2 * 1024 * 1024;
+export const PRINT_PAGE_MAX_UNPACKED_BYTES = 16 * 1024 * 1024;
+
+/** `page` packed (gzip), or null where the browser cannot pack (Safari
+ *  before 16.4) or packing fails. A sheet of QR codes is the reason: a code
+ *  is 29 kB of drawing, a household's two hundred are six megabytes, and
+ *  they pack to a tenth. */
+async function gzipped(page: Blob): Promise<Uint8Array | null> {
+  const Packer = (globalThis as { CompressionStream?: new (format: string) => unknown }).CompressionStream;
+  if (typeof Packer !== "function" || typeof page.stream !== "function") return null;
+  try {
+    const packed = page.stream().pipeThrough(new Packer("gzip") as ReadableWritablePair<Uint8Array, Uint8Array>);
+    return new Uint8Array(await new Response(packed).arrayBuffer());
+  } catch {
+    return null;
+  }
+}
+
+/** Bytes as base64, in pieces: `String.fromCharCode(...bytes)` of a
+ *  megabyte is more arguments than a call takes. */
+function base64Of(bytes: Uint8Array): string {
+  let text = "";
+  for (let at = 0; at < bytes.length; at += 0x8000) {
+    text += String.fromCharCode(...bytes.subarray(at, at + 0x8000));
+  }
+  return btoa(text);
+}
+
+class PageTooLarge extends Error {}
+
+/** A page to print with a line on how to print it, above everything else and
+ *  not printed. The page the server gives back runs no script (it has no
+ *  right at all under Home Assistant's address), so the print dialog does
+ *  not open by itself there. */
+export function withPrintHint(html: string, lang: string): string {
+  const hint =
+    `<div class="ms-print-hint" style="margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#eef4fb;color:#1a1a1a;` +
+    `font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:left">${escapeHtml(t("print_page_hint", lang))}</div>` +
+    `<style>@media print{.ms-print-hint{display:none!important}}</style>`;
+  const body = /<body[^>]*>/i.exec(html);
+  if (!body) return hint + html;
+  const at = body.index + body[0].length;
+  return html.slice(0, at) + hint + html.slice(at);
+}
+
+/** Leave a page to print with the server and offer its address as a link
+ *  (helpers/print_pages.py, views.py PrintPageView).
+ *
+ *  For where no tab opens: Home Assistant's iOS and macOS apps hand the
+ *  address of a new page to the browser, and a page that exists only in the
+ *  panel's memory has none (#299). The server keeps it for a few minutes and
+ *  gives it back under a signed address, to the one who left it only.
+ *
+ *  True when the link is on screen. Otherwise the toast says why not: the
+ *  page is too large (fewer items help), or it needs a tab as before (the
+ *  server is older than the panel, the connection is gone). `say: false`
+ *  leaves that to a caller with a place of its own for it. */
+export async function offerPrintLink(hass: HomeAssistant, html: string, lang: string, say = true): Promise<boolean> {
+  try {
+    const page = withPrintHint(html, lang);
+    const plain = new Blob([page]);
+    if (plain.size > PRINT_PAGE_MAX_UNPACKED_BYTES) throw new PageTooLarge();
+    const packed = await gzipped(plain);
+    if ((packed ? packed.byteLength : plain.size) > PRINT_PAGE_MAX_BYTES) throw new PageTooLarge();
+    const kept = await hass.connection.sendMessagePromise<{ page_id?: unknown; expires_in?: unknown }>({
+      type: "maintenance_supporter/print/stash",
+      ...(packed ? { gzip: base64Of(packed) } : { html: page }),
+    });
+    // An answer that names no page is no page: a link to nothing is worse
+    // than the toast.
+    if (typeof kept?.page_id !== "string" || !kept.page_id) throw new Error("no page");
+    const seconds = typeof kept.expires_in === "number" && kept.expires_in > 30 ? kept.expires_in : SIGNED_SECONDS;
+    const path = await signApiPath(hass, `/api/maintenance_supporter/print/${encodeURIComponent(kept.page_id)}`, seconds);
+    if (typeof path !== "string" || !path) throw new Error("no signature");
+    offerDocumentLink(new URL(path, window.location.origin).href, lang, (seconds - 20) * 1000, "print_open_no_tab");
+    return true;
+  } catch (err) {
+    // Too large is its own sentence: another browser would not help, fewer
+    // items do.
+    const tooLarge = err instanceof PageTooLarge || (err as { code?: unknown } | null)?.code === "page_too_large";
+    if (say) sayNoPrintTab(lang, tooLarge ? "print_page_too_large" : "print_no_tab");
+    return false;
+  }
+}
+
 /** Say that the page to print got no tab, in Home Assistant's own toast:
  *  every page these printables are opened from shows it. */
-function sayNoPrintTab(lang?: string): void {
+function sayNoPrintTab(lang?: string, textKey = "print_no_tab"): void {
   const root = document.querySelector<HTMLElement & { hass?: HomeAssistant }>("home-assistant");
-  haToast(root ?? window, t("print_no_tab", lang || langOf(root?.hass)));
+  haToast(root ?? window, t(textKey, lang || langOf(root?.hass)));
 }
 
 /** Open the blank tab a later `openHtmlInNewTab(html, tab)` fills — call it

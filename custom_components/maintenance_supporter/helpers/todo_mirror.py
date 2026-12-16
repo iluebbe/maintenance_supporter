@@ -265,8 +265,17 @@ def _with_current_people(stored: Any, computed: Mapping[str, Any]) -> Mapping[st
 
 def task_due_date(task_result: TaskResult | None) -> date | None:
     """The computed next due date of a task result, as the to-do rows carry
-    it — ours and the mirrored ones."""
-    due_iso = task_result.next_due if task_result is not None else None
+    it — ours and the mirrored ones.
+
+    A task that only follows a sensor has no date. While its rule is active
+    the row carries the day it became so (#296): on a list sorted by date it
+    stands with the overdue rows, not below every dated one.
+    """
+    if task_result is None:
+        return None
+    due_iso = task_result.next_due
+    if not isinstance(due_iso, str) and task_result.trigger_active:
+        due_iso = task_result.triggered_since
     if not isinstance(due_iso, str):
         return None
     try:

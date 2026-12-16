@@ -10,8 +10,9 @@
  * inline form (the ha-textfield-in-custom-panel trap), t() i18n.
  *
  * After a create/delete (entity set changes → backend reloads the entry) it
- * fires "parts-changed" so the panel re-fetches objects; stock adjustments
- * update the local copy from the WS response for instant feedback.
+ * fires "parts-changed" so the panel re-fetches objects; what a stock
+ * adjustment booked is shown at once from the WS response, laid over the
+ * part without writing into the panel's object (`_booked`).
  */
 
 import { LitElement, html, css, nothing } from "lit";
@@ -20,7 +21,7 @@ import { expiryChipStyles, renderExpiryChip } from "../helpers/part-expiry";
 import { isPartLink } from "../helpers/url";
 import { property, state } from "lit/decorators.js";
 import { keyed } from "lit/directives/keyed.js";
-import { t, ensureLocale, langOf, formatCost, formatDate, formatNumber, formatQty } from "../styles";
+import { t, ensureLocale, langOf, formatCost, formatDate, formatNumber, formatQty, storedUnit, unitLabel } from "../styles";
 import { reuseWaitingText } from "../helpers/part-reuse";
 import { runWs } from "../helpers/ws-run";
 import type { HomeAssistant, MaintenancePart } from "../types";
@@ -127,6 +128,19 @@ export class MaintenancePartsSection extends LitElement {
   @state() private _moveTo = "";
   /** #265: the parts ticked for an order e-mail. */
   @state() private _mailPick: ReadonlySet<string> = new Set();
+  /** What the server booked for a part since the parent last handed it
+   *  over, by part id: the counts after a correction, a use, a purchase,
+   *  "ready again" or a disposal, and an order placed or cancelled. Shown at
+   *  once; the panel's refresh follows (parts-changed). The counts were
+   *  written into the parent's objects, so whatever else drew the same
+   *  object changed with it without being told (phase 4). An entry stands
+   *  for the object it was booked on (`of`) and goes when the parent hands
+   *  over another one for that part. */
+  @state() private _booked: ReadonlyMap<string, { of: MaintenancePart; patch: Partial<MaintenancePart> }> = new Map();
+  /** `parts` with what was booked laid over it: what the section draws. */
+  private _shown: MaintenancePart[] = [];
+  /** The parent's object behind a part of `_shown` that was laid over. */
+  private readonly _sourceOf = new WeakMap<MaintenancePart, MaintenancePart>();
 
   private get _lang(): string {
     return langOf(this.hass);
@@ -145,6 +159,7 @@ export class MaintenancePartsSection extends LitElement {
    *  opened on. */
   protected willUpdate(changed: Map<string, unknown>): void {
     super.willUpdate(changed);
+    if (!this.hasUpdated || changed.has("parts") || changed.has("_booked")) this._layBooked();
     // The part whose edit form is open is gone (deleted or moved, here or
     // by somebody else). The form is drawn at its part's row, so it went
     // with the row, but still counted as open and kept "Add part" hidden
@@ -164,10 +179,44 @@ export class MaintenancePartsSection extends LitElement {
     this._error = "";
   }
 
+  /** `_shown` from `parts` and `_booked`. What was booked on an object the
+   *  parent no longer hands over is dropped: its newer object stands. A
+   *  part nothing was booked for is the parent's own object, unchanged. */
+  private _layBooked(): void {
+    let booked = this._booked;
+    if (booked.size) {
+      const current = new Set(this.parts);
+      const kept = new Map([...booked].filter(([, entry]) => current.has(entry.of)));
+      if (kept.size !== booked.size) this._booked = booked = kept;
+    }
+    this._shown = booked.size
+      ? this.parts.map((part) => {
+          const entry = booked.get(part.id);
+          if (!entry) return part;
+          const shown = { ...part, ...entry.patch };
+          this._sourceOf.set(shown, part);
+          return shown;
+        })
+      : this.parts;
+  }
+
+  /** The server booked this for `part`: shown at once, without writing to
+   *  the parent's object. `part` is a row's part (of `_shown`) or the
+   *  parent's own. Booked on an object the parent has replaced meanwhile,
+   *  it shows nothing, as a write to that object showed nothing. */
+  private _book(part: MaintenancePart, patch: Partial<MaintenancePart>): void {
+    const of = this._sourceOf.get(part) ?? part;
+    if (!this.parts.includes(of)) return;
+    const before = this._booked.get(of.id);
+    const next = new Map(this._booked);
+    next.set(of.id, { of, patch: { ...(before?.of === of ? before.patch : {}), ...patch } });
+    this._booked = next;
+  }
+
   /** #265: the parts that can go into an order e-mail. Ticking starts at two:
    *  a single one has its own e-mail behind its name. */
   private get _mailParts(): MaintenancePart[] {
-    const parts = this.parts.filter((p) => isMailOrderPart(p));
+    const parts = this._shown.filter((p) => isMailOrderPart(p));
     return parts.length >= 2 ? parts : [];
   }
 
@@ -255,7 +304,7 @@ export class MaintenancePartsSection extends LitElement {
       alt_gtins: altGtinsText(part.alt_gtins),
       storage_location: part.storage_location || "",
       product_url: part.product_url || "",
-      unit: part.unit || "",
+      unit: unitLabel(part.unit, this._lang) || "",
       cost: part.cost != null ? String(part.cost) : "",
       stock: part.stock != null ? String(part.stock) : "",
       reuse: part.reuse || "",
@@ -286,7 +335,7 @@ export class MaintenancePartsSection extends LitElement {
       alt_gtins: altGtinsList(f.alt_gtins),
       storage_location: f.storage_location.trim() || null,
       product_url: f.product_url.trim() || null,
-      unit: f.unit.trim() || null,
+      unit: storedUnit(f.unit, this._lang),
       cost: num(f.cost),
       stock: num(f.stock),
       reuse: f.reuse || null,
@@ -362,8 +411,7 @@ export class MaintenancePartsSection extends LitElement {
     if (result === undefined) return;
     this._closePartForm(part.id, "adjust");
     // Instant local feedback; the panel refresh follows via parts-changed.
-    part.stock = result?.stock;
-    this.requestUpdate();
+    this._book(part, { stock: result?.stock });
     this._notifyChanged();
   }
 
@@ -377,9 +425,7 @@ export class MaintenancePartsSection extends LitElement {
       part_id: part.id,
     });
     if (result) {
-      part.stock = result.stock;
-      part.restoring = result.restoring;
-      this.requestUpdate();
+      this._book(part, { stock: result.stock, restoring: result.restoring });
       this._notifyChanged();
     }
   }
@@ -397,18 +443,14 @@ export class MaintenancePartsSection extends LitElement {
     if (result === undefined) return;
     this._closePartForm(part.id, "dispose");
     if (result) {
-      part.stock = result.stock;
-      part.restoring = result.restoring;
-      this.requestUpdate();
+      this._book(part, { stock: result.stock, restoring: result.restoring });
       this._notifyChanged();
     }
   }
 
   /** #226: some used outside a task — the counts the server booked. */
   private _onUsed(part: MaintenancePart, detail: PartUsedDetail): void {
-    part.stock = detail.stock;
-    part.restoring = detail.restoring;
-    this.requestUpdate();
+    this._book(part, { stock: detail.stock, restoring: detail.restoring });
     this._notifyChanged();
   }
 
@@ -562,8 +604,7 @@ export class MaintenancePartsSection extends LitElement {
   /** #238: bought — the stock the server booked; the panel reloads for
    *  the done buy task and the spending. */
   private _onBought(part: MaintenancePart, detail: PartBoughtDetail): void {
-    part.stock = detail.stock;
-    this.requestUpdate();
+    this._book(part, { stock: detail.stock });
     this._notifyChanged();
   }
 
@@ -600,8 +641,7 @@ export class MaintenancePartsSection extends LitElement {
     });
     if (result === undefined) return;
     this._closePartForm(part.id, "order");
-    part.on_order = result?.on_order ?? { quantity: qty, expected: date || null };
-    this.requestUpdate();
+    this._book(part, { on_order: result?.on_order ?? { quantity: qty, expected: date || null } });
     this._notifyChanged();
   }
 
@@ -614,8 +654,7 @@ export class MaintenancePartsSection extends LitElement {
       part_id: part.id,
     });
     if (result === undefined) return;
-    part.on_order = null;
-    this.requestUpdate();
+    this._book(part, { on_order: null });
     this._notifyChanged();
   }
 
@@ -927,7 +966,7 @@ export class MaintenancePartsSection extends LitElement {
    *  both, so the chip stays hidden rather than showing a misleading 0. */
   private _inventoryValue(): number | null {
     let sum = 0, any = false;
-    for (const p of this.parts) {
+    for (const p of this._shown) {
       // Per unit: a package price spread over its contents (#98 follow-up).
       const cost = unitPrice(p);
       const stock = typeof p.stock === "number" ? p.stock : null;
@@ -960,7 +999,7 @@ export class MaintenancePartsSection extends LitElement {
       ${this._error && !this._errorInForm ? notice("error", this._error) : nothing}
       ${this._editing && !this._editing.id ? this._renderForm() : nothing}
       ${this._renderMailBar(mailParts)}
-      ${this.parts.map((part) => this._renderRow(part, mailParts.length > 0))}
+      ${this._shown.map((part) => this._renderRow(part, mailParts.length > 0))}
     `;
   }
 
@@ -1069,6 +1108,14 @@ export class MaintenancePartsSection extends LitElement {
       flex: none;
       white-space: nowrap;
     }
+    /* The narrowest phones (320 px, a fold's cover): the button below the
+       title. Beside a long title ("Teile & Verbrauchsmaterial") it stood
+       past the edge of the page. */
+    @container (max-width: 310px) {
+      .section-head {
+        flex-wrap: wrap;
+      }
+    }
     /* A phone: the value of the shelf below its title instead of beside it,
        where the title broke into three lines. */
     @container (max-width: 520px) {
@@ -1141,7 +1188,7 @@ export class MaintenancePartsSection extends LitElement {
     .stock-badge {
       font-size: 12px;
       padding: 1px 8px;
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       background: var(--secondary-background-color);
     }
     .stock-badge.low {
@@ -1171,7 +1218,7 @@ export class MaintenancePartsSection extends LitElement {
     .waiting-badge {
       font-size: 12px;
       padding: 1px 8px;
-      border-radius: var(--ms-radius-10, 10px);
+      border-radius: var(--ha-border-radius-lg, 12px);
       background: var(--secondary-background-color, #eee);
       color: var(--primary-text-color);
     }

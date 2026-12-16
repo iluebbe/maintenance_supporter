@@ -1,14 +1,13 @@
 /**
  * The questions that used the browser's own `window.confirm` (delete a
  * document, delete a spare part, compact the reference numbers) ask through
- * our confirm dialog for everyone, not only with the beta UI (2026-11), and a
- * destructive question shows its button in HA's danger variant (red) with
- * the beta off too: classic was blue because HA's button no longer reads the
- * old --mdc-theme-primary override.
+ * our confirm dialog for everyone (2026-11), and a destructive question
+ * shows its button in HA's danger variant (red): it was blue once because
+ * HA's button no longer reads the old --mdc-theme-primary override.
  *
- * Pins, with the beta UI OFF: window.confirm is never called; the dialog
- * is mounted with the question's text; its confirm button is
- * variant="danger"; yes sends the command, no sends nothing.
+ * Pins: window.confirm is never called; the dialog is mounted with the
+ * question's text; its confirm button is variant="danger"; yes sends the
+ * command, no sends nothing.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -18,7 +17,6 @@ import "../components/settings-view.js";
 import "../components/confirm-dialog.js";
 import type { MaintenanceConfirmDialog } from "../components/confirm-dialog";
 import type { MaintenancePart } from "../types";
-import { betaUi, setBetaUi } from "../helpers/beta-ui";
 import { t } from "../styles";
 import { DEFAULT_FEATURES, createMockHass, type SentMessage } from "./_test-utils.js";
 
@@ -39,10 +37,9 @@ function buttons(dlg: MaintenanceConfirmDialog): HTMLElement[] {
   return [...dlg.shadowRoot!.querySelectorAll<HTMLElement>(".dialog-actions ha-button")];
 }
 
-describe("confirm dialog for everyone (beta UI off)", () => {
+describe("confirm dialog for everyone", () => {
   const realConfirm = window.confirm;
   beforeEach(() => {
-    setBetaUi(false);
     window.confirm = () => { throw new Error("native confirm used"); };
   });
   afterEach(() => {
@@ -50,8 +47,7 @@ describe("confirm dialog for everyone (beta UI off)", () => {
     document.querySelectorAll("maintenance-confirm-dialog[data-ms-lovelace-confirm]").forEach((d) => d.remove());
   });
 
-  it("a destructive question shows a danger button without the beta", async () => {
-    expect(betaUi()).to.equal(false);
+  it("a destructive question shows a danger button", async () => {
     const dlg = await fixture<MaintenanceConfirmDialog>(html`<maintenance-confirm-dialog .hass=${{ language: "en" } as never}></maintenance-confirm-dialog>`);
     const asked = dlg.confirm({ title: "Delete", message: "Really?", confirmText: "Delete", danger: true });
     await dlg.updateComplete;

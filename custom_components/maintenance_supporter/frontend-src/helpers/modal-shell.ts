@@ -22,13 +22,14 @@
  *  Backdrop and frame sit in one top-layer popover (`helpers/top-layer`):
  *  inside the panel, HA 2026.11's docked sidebar covered their left side.
  *
- *  With the beta UI the frame is Home Assistant's own ha-adaptive-dialog:
- *  the title in HA's header beside the close button, a bottom sheet on a
- *  phone, HA's Escape and close button. The dialog then leaves out its own
- *  title line (`shellIsHa()`). */
+ *  Where Home Assistant has registered ha-adaptive-dialog the frame is
+ *  HA's own: the title in HA's header beside the close button, a bottom
+ *  sheet on a phone, HA's Escape and close button. The dialog then leaves
+ *  out its own title line (`shellIsHa()`). The hand-built frame above is
+ *  what stands in where the element is missing. */
 
 import { css, html, type TemplateResult } from "lit";
-import { betaWith } from "./beta-ui";
+import { haHas } from "./ha-has";
 import { topLayer, topLayerStyles } from "./top-layer";
 
 export const modalShellStyles = css`
@@ -54,7 +55,7 @@ export const modalShellStyles = css`
     display: flex; flex-direction: column; gap: var(--ms-modal-gap, 14px);
     z-index: calc(var(--ms-modal-z, 100) + 1);
   }
-  /* The beta UI's body inside ha-adaptive-dialog: the frame's column. */
+  /* The body inside ha-adaptive-dialog: the frame's column. */
   .ha-shell-body {
     display: flex; flex-direction: column; gap: var(--ms-modal-gap, 14px);
   }
@@ -80,14 +81,14 @@ export function closeOnEscape(e: KeyboardEvent, close: () => void): void {
   close();
 }
 
-/** The frame is Home Assistant's dialog (beta UI, HA has it): the title
+/** The frame is Home Assistant's dialog (HA has registered it): the title
  *  goes into its header, the dialog leaves out its own title line. */
 export function shellIsHa(): boolean {
-  return betaWith("ha-adaptive-dialog");
+  return haHas("ha-adaptive-dialog");
 }
 
-/** Backdrop (click = close) + the focusable dialog frame around `body`;
- *  with the beta UI HA's ha-adaptive-dialog with `title` in its header. */
+/** HA's ha-adaptive-dialog with `title` in its header; without it a
+ *  backdrop (click = close) + the focusable dialog frame around `body`. */
 export function renderModalShell(close: () => void, body: unknown, opts: { title?: string } = {}): TemplateResult {
   if (shellIsHa()) {
     // `closed` bubbles from HA components inside (a picker's list): only

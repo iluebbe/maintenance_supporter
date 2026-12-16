@@ -1,0 +1,19 @@
+{
+  "type": "Typ",
+  "interval": "Intervall",
+  "interval_days": "{days} dagar",
+  "cal_last": "Senaste",
+  "cal_day": "Dag",
+  "last_performed": "Senast utförd",
+  "due": "Förfaller",
+  "never": "Aldrig",
+  "manually_triggered": "Manuellt utlöst underhållsuppgift",
+  "sensor_triggered": "Sensorutlöst för {name}",
+  "cleaning": "Rengöring",
+  "inspection": "Inspektion",
+  "replacement": "Byte",
+  "calibration": "Kalibrering",
+  "service": "Service",
+  "reading": "Avläsning",
+  "custom": "Anpassad"
+}

@@ -16,7 +16,7 @@ from homeassistant.util import dt as dt_util
 
 from ...const import CONF_TRIGGER_HOLD_UNTIL_DONE, HISTORY_DETAIL_CHARS, UNAVAILABLE_STATES
 from ...helpers.managed_timer import ManagedTimer
-from ...helpers.state_match import norm_state
+from ...helpers.state_match import between_selected, norm_state, state_set
 
 if TYPE_CHECKING:
     from .base_trigger import TriggerHost
@@ -32,6 +32,13 @@ class StateChangeTrigger(BaseTrigger):
 
     Counts transitions matching from_state -> to_state pattern.
     Triggers when count reaches target_changes.
+
+    Each side names one state, several, or none (any state). A transition
+    counts when the old state is one of the From states and the new state is
+    one of the To states. With only one side given, a move between two of its
+    states does not count (#167 follow-up): "to error or stuck" fires from
+    any other state into one of the two, never from error to stuck, and
+    recovers on the way out of both.
     """
 
     # Setup saw no usable state -> reconcile on the first real one (#131).
@@ -63,8 +70,10 @@ class StateChangeTrigger(BaseTrigger):
         # user's casing, and HA states themselves can be capitalized
         # (input_select "Home") — normalizing BOTH sides at compare time is
         # the only variant that works for every surface combination.
-        self._from_state: str | None = norm_state(trigger_config.get("trigger_from_state"))
-        self._to_state: str | None = norm_state(trigger_config.get("trigger_to_state"))
+        # One state (the plain string), several (a list) or any (None) on
+        # each side: helpers/state_match.
+        self._from_states: frozenset[str] | None = state_set(trigger_config.get("trigger_from_state"))
+        self._to_states: frozenset[str] | None = state_set(trigger_config.get("trigger_to_state"))
         self._target_changes: int = trigger_config.get("trigger_target_changes", 1)
         # D#229: a single-shot latch that does NOT recover when the entity
         # leaves its alert state — the washer's "finished" lasts a minute, the
@@ -109,19 +118,22 @@ class StateChangeTrigger(BaseTrigger):
         when the entity leaves its alert state. What "alert" means follows
         the configured pattern:
 
-        - To-state set: alert == the To-state (leaving it recovers).
+        - To-state set: alert == the To-state (leaving it recovers). With
+          several To-states: any of them, so a move from one to another
+          recovers nothing and leaving them all does.
         - Only a From-state set ("from ok to any" — a dock/error sensor with
           a dozen fault states): alert == anything BUT the From-state, so the
-          latch recovers when the entity returns to it. Before #167 the
+          latch recovers when the entity returns to it (to any of them, with
+          several). Before #167 the
           recovery was hard-wired to the To-state and such a latch never
           cleared — although the dialog offers both fields as optional and
           auto-complete-on-recovery right next to them.
         - Neither set: no latch semantics (None) — a pure change counter.
         """
-        if self._to_state is not None:
-            return norm_state(state) == self._to_state
-        if self._from_state is not None:
-            return norm_state(state) != self._from_state
+        if self._to_states is not None:
+            return norm_state(state) in self._to_states
+        if self._from_states is not None:
+            return norm_state(state) not in self._from_states
         return None
 
     async def async_setup(self) -> None:
@@ -159,8 +171,8 @@ class StateChangeTrigger(BaseTrigger):
             self.entity_id,
             self._target_changes,
             self._change_count,
-            self._from_state,
-            self._to_state,
+            sorted(self._from_states) if self._from_states is not None else None,
+            sorted(self._to_states) if self._to_states is not None else None,
         )
 
     def _reconcile_persisted_latch(self, live_state: str) -> None:
@@ -245,10 +257,23 @@ class StateChangeTrigger(BaseTrigger):
 
     def _transition_matches(self, old: str | None, new: str) -> bool:
         """Whether *old* → *new* is the configured pattern (either side unset
-        matches any state)."""
-        if self._from_state is not None and norm_state(old) != self._from_state:
+        matches any state). With only one side given, a move between two of
+        its states is none: "to error or stuck" is entering the two, and
+        "from off or standby" leaving them."""
+        if self._from_states is not None and norm_state(old) not in self._from_states:
             return False
-        return self._to_state is None or norm_state(new) == self._to_state
+        if self._to_states is not None and norm_state(new) not in self._to_states:
+            return False
+        one_sided = self._to_states if self._from_states is None else self._from_states if self._to_states is None else None
+        return one_sided is None or not between_selected(one_sided, old, new)
+
+    def _still_holds(self, pending: str, live: str) -> bool:
+        """Whether the state a hold window waits on still holds: the entity
+        reads it, or moved on to another of the To-states (it stayed in the
+        states the rule waits for; with one To-state that is the same)."""
+        if norm_state(live) == norm_state(pending):
+            return True
+        return self._to_states is not None and between_selected(self._to_states, pending, live)
 
     def _installed_while_down(self) -> bool:
         """Whether an update entity's installed version differs from the one
@@ -277,9 +302,12 @@ class StateChangeTrigger(BaseTrigger):
         self._restored_pending_dt = None
         if self._for_minutes <= 0 or restored_dt is None or restored_state is None or self._triggered:
             return
-        if norm_state(live_state) != norm_state(restored_state):
+        if not self._still_holds(restored_state, live_state):
             self._persist_runtime_soon()
             return
+        if norm_state(live_state) != norm_state(restored_state):
+            # It went on to another of the To-states while nothing watched.
+            restored_state = live_state
         elapsed = (dt_util.utcnow() - restored_dt).total_seconds()
         if elapsed >= self._for_minutes * 60:
             _LOGGER.debug(
@@ -317,7 +345,7 @@ class StateChangeTrigger(BaseTrigger):
             return
         # Safety net: only commit while the state still holds.
         live = self.hass.states.get(self.entity_id)
-        if live is None or norm_state(live.state) != norm_state(pending):
+        if live is None or not self._still_holds(pending, live.state):
             self._persist_runtime_soon()
             return
         _LOGGER.debug(
@@ -445,7 +473,7 @@ class StateChangeTrigger(BaseTrigger):
                 and not self._triggered
                 and self._pending_state is None
                 and interrupted is not None
-                and norm_state(new_val) == norm_state(interrupted)
+                and self._still_holds(interrupted, new_val)
             ):
                 self._start_pending(new_val)
 
@@ -469,7 +497,20 @@ class StateChangeTrigger(BaseTrigger):
         # opens a fresh one) and invalidate a blip-interruption marker.
         if effective_old != new_val:
             self._interrupted_pending = None
-            self._clear_pending()
+            if (
+                self._pending_state is not None
+                and self._to_states is not None
+                and between_selected(self._to_states, effective_old, new_val)
+                and not self._transition_matches(effective_old, new_val)
+            ):
+                # From one To-state to another: the entity stayed in the
+                # states the rule waits for, so the window runs on (and the
+                # count, once it is over, names the state it ended in).
+                if self._pending_state != new_val:
+                    self._pending_state = new_val
+                    self._persist_runtime_soon()
+            else:
+                self._clear_pending()
 
         if self._transition_matches(effective_old, new_val) and effective_old != new_val:
             if self._for_minutes > 0:

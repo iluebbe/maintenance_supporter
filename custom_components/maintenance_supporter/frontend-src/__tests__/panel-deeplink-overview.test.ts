@@ -149,8 +149,15 @@ describe("overview deep links (#160)", () => {
     expect(el._sortMode).to.equal("object");
     expect(el._overviewTab).to.equal("dashboard");
     expect(localStorage.getItem("msp-overview-tab"), "implied tab persisted").to.equal("dashboard");
-    const option = sr(el).querySelector<HTMLOptionElement>("option[value='vgarden']");
-    expect(option?.selected, "view picked in the toolbar's view select").to.equal(true);
+    // The view is ticked where the views live: in the filter pane, behind
+    // the Filters chip, which counts the view and its label filter.
+    const chip = sr(el).querySelector<HTMLElement>(".ms-toolbar .ms-chip")!;
+    expect(chip.querySelector(".ms-chip-badge")?.textContent, "the chip counts what narrows the list").to.equal("2");
+    chip.click();
+    await el.updateComplete;
+    const ticked = [...sr(el).querySelectorAll(".ms-filter-pane .ms-pane-option[aria-checked='true'] .ms-pane-option-label")]
+      .map((o) => o.textContent!.trim());
+    expect(ticked, "the view and its label, ticked in the filter pane").to.deep.equal(["Garden Chores", "garden"]);
   });
 
   it("?view=<name> matches the saved view by name, case-insensitively", async () => {
@@ -162,7 +169,7 @@ describe("overview deep links (#160)", () => {
   it("explicit status overrides the saved view's filter", async () => {
     const { el } = await mount("view=vgarden&status=ok");
     expect(el._filterStatus).to.equal("ok");
-    // a manual filter change deselects the view, exactly like the toolbar does
+    // a manual filter change deselects the view, exactly like a tick in the filter pane does
     expect(el._activeViewId).to.equal("");
   });
 

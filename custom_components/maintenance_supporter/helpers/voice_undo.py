@@ -33,6 +33,14 @@ One level, per person (the Home Assistant user, or the satellite that heard
 it when there is no user), for ten minutes, in memory. If the task changed in
 between — somebody completed it in the panel — the undo refuses rather than
 overwrite that.
+
+The one exception to "one level" is the panel's bulk Complete: its rows are
+one action to the person who ticked them, and its toast had no Undo while a
+single Complete, bulk labels and bulk archive all had one (browser
+walkthrough 2026-12-13). Completions sent with the same ``batch`` mark are
+kept together under the person's key, and ``task/undo`` with that mark takes
+one of them back; the panel walks them newest first, so a part two rows drew
+on goes back in the order it went out. A new bulk run replaces the last one.
 """
 
 from __future__ import annotations
@@ -60,6 +68,11 @@ from .task_persist import async_delete_task
 UNDO_WINDOW = timedelta(minutes=10)
 
 _DATA_KEY = f"{DOMAIN}_voice_undo"
+#: The person's last bulk Complete: ``{who: (batch mark, [records])}``.
+_BATCH_KEY = f"{DOMAIN}_undo_batch"
+#: A bulk run is as long as the list it was ticked in; a snapshot per row is
+#: kept ten minutes, so the run is bounded all the same.
+MAX_BATCH_RECORDS = 500
 
 #: Store fields a voice action changes and an undo puts back. Not listed on
 #: purpose: trigger_runtime (live sensor progress, put back but never
@@ -193,16 +206,52 @@ def remember(
     remember_as(hass, actor(intent_obj), kind, before, **speech)
 
 
-def remember_as(hass: HomeAssistant, who: str, kind: str, before: Snapshot, **speech: Any) -> bool:
+def remember_as(
+    hass: HomeAssistant, who: str, kind: str, before: Snapshot, *, batch: str | None = None, **speech: Any
+) -> bool:
     """Record a finished action under the undo key ``who`` — when it changed
     anything. A double tap the completion guard swallowed changed nothing:
     remembering it would let its Undo claim to take back a completion that is
-    somebody else's (or the person's own previous one stays undoable)."""
+    somebody else's (or the person's own previous one stays undoable).
+    ``batch`` marks a row of a bulk run: kept with the run's other rows too
+    (see :func:`peek_batch`)."""
     after = capture(hass, before.entry_id, before.task_id)
     if (after.task, after.static, after.snooze, after.stocks, after.piles) == (before.task, before.static, before.snooze, before.stocks, before.piles):
         return False
-    hass.data.setdefault(_DATA_KEY, {})[who] = UndoRecord(kind=kind, at=dt_util.utcnow(), before=before, after=after, speech=speech)
+    record = UndoRecord(kind=kind, at=dt_util.utcnow(), before=before, after=after, speech=speech)
+    hass.data.setdefault(_DATA_KEY, {})[who] = record
+    if batch:
+        runs: dict[str, tuple[str, list[UndoRecord]]] = hass.data.setdefault(_BATCH_KEY, {})
+        held = runs.get(who)
+        if held is None or held[0] != batch:
+            held = runs[who] = (batch, [])
+        if len(held[1]) < MAX_BATCH_RECORDS:
+            held[1].append(record)
     return True
+
+
+def peek_batch(hass: HomeAssistant, who: str, batch: str, entry_id: str, task_id: str) -> UndoRecord | None:
+    """The record of one row of ``who``'s bulk run ``batch`` if it is still
+    within the window (kept): the newest one for that task."""
+    held: tuple[str, list[UndoRecord]] | None = hass.data.get(_BATCH_KEY, {}).get(who)
+    if held is None or held[0] != batch:
+        return None
+    for record in reversed(held[1]):
+        if record.before.entry_id == entry_id and record.before.task_id == task_id:
+            return None if dt_util.utcnow() - record.at > UNDO_WINDOW else record
+    return None
+
+
+def forget(hass: HomeAssistant, who: str, record: UndoRecord) -> None:
+    """Drop *record* wherever it is kept: an action is taken back once,
+    whether its own toast, the bulk run's or the voice asks."""
+    if hass.data.get(_DATA_KEY, {}).get(who) is record:
+        del hass.data[_DATA_KEY][who]
+    held: tuple[str, list[UndoRecord]] | None = hass.data.get(_BATCH_KEY, {}).get(who)
+    if held is not None:
+        held[1][:] = [kept for kept in held[1] if kept is not record]
+        if not held[1]:
+            del hass.data[_BATCH_KEY][who]
 
 
 def peek_as(hass: HomeAssistant, who: str) -> UndoRecord | None:
@@ -220,7 +269,9 @@ def pop(hass: HomeAssistant, intent_obj: intent.Intent) -> UndoRecord | None:
 
 def pop_as(hass: HomeAssistant, who: str) -> UndoRecord | None:
     """``who``'s last action if it is still within the window (and forget it)."""
-    record: UndoRecord | None = hass.data.get(_DATA_KEY, {}).pop(who, None)
+    record: UndoRecord | None = hass.data.get(_DATA_KEY, {}).get(who)
+    if record is not None:
+        forget(hass, who, record)
     if record is None or dt_util.utcnow() - record.at > UNDO_WINDOW:
         return None
     return record

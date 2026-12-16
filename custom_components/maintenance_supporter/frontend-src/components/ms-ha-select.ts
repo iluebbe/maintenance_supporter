@@ -1,6 +1,6 @@
-/** ms-ha-select — the beta UI's dropdown: Home Assistant's ha-select fed
- *  by `<option>` children, so one options template serves a native select
- *  (classic) and HA's (helpers/select-field).
+/** ms-ha-select — Home Assistant's ha-select fed by `<option>` children,
+ *  so one options template serves HA's dropdown and the native select that
+ *  stands in where ha-select is missing (helpers/select-field).
  *
  *  ha-select takes its options as data and is controlled: it fires
  *  `selected` with `{ value }` and leaves its value to the owner (probed on
@@ -19,7 +19,7 @@ interface HaSelectOption {
 
 /** ha-select reads "" as nothing chosen and shows only its label, so an
  *  "All" or "None" option with the value "" left the field looking empty
- *  (the beta overview's filters, 2026-11-01). It travels as this instead. */
+ *  (the overview's filters, 2026-11-01). It travels as this instead. */
 const EMPTY = "__ms_empty__";
 const toHa = (v: string) => (v === "" ? EMPTY : v);
 

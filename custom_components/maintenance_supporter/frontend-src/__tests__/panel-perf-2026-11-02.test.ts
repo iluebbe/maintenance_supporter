@@ -28,9 +28,8 @@ type Panel = HTMLElement & {
   requestUpdate: () => void;
   updated: (changed: Map<string, unknown>) => void;
   _filterStatus: string;
-  _virtStart: number;
+  _virt: { start: number; raf: number; schedule: () => void; updateWindow: () => void };
   _rowsFiltered: (filterStatus: boolean, search?: boolean) => unknown[];
-  _updateVirtualWindow: () => void;
 };
 
 const tick = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -125,7 +124,7 @@ describe("perf 2026-11-02: the panel and Home Assistant's state changes", () => 
     const first = p._rowsFiltered(true);
     expect(p._rowsFiltered(true)).to.equal(first);
     // A scroll step reads the same rows.
-    p._virtStart = 1;
+    p._virt.start = 1;
     await p.updateComplete;
     expect(p._rowsFiltered(true)).to.equal(first);
     p._filterStatus = "overdue";
@@ -139,8 +138,8 @@ describe("perf 2026-11-02: the panel and Home Assistant's state changes", () => 
     const p = await mounted();
     await tick(HASS_STATES_REDRAW_MS + 50);
     let measured = 0;
-    const orig = p._updateVirtualWindow.bind(p);
-    p._updateVirtualWindow = () => { measured++; orig(); };
+    const orig = p._virt.updateWindow.bind(p._virt);
+    p._virt.updateWindow = () => { measured++; orig(); };
     p.hass = { ...p.hass, states: { y: 1 } };
     await p.updateComplete;
     expect(measured).to.equal(0);
@@ -179,17 +178,15 @@ describe("perf 2026-11-02: formatters built once, same words as before", () => {
  * frame laid it out twice.
  */
 describe("perf 2026-11-02: light list rows", () => {
-  it("a row's actions are plain buttons with a glyph, named for screen readers", async () => {
+  it("a row's actions are two buttons with their word and no heavier element", async () => {
     const p = await mounted();
-    (p as unknown as { _rowActionStyle: string })._rowActionStyle = "icons";
-    p.requestUpdate();
+    Object.assign(p, { _rowActionStyle: "buttons" });
     await p.updateComplete;
     const row = sr(p).querySelector(".task-row:not(.virt-sizer)")!;
-    const done = row.querySelector<HTMLButtonElement>("button.row-icon-btn.btn-complete")!;
-    expect(done.getAttribute("aria-label")).to.equal("Complete");
-    expect((done.querySelector("ha-svg-icon") as HTMLElement & { path?: string }).path).to.equal(mdiCheck);
-    expect(row.querySelector("button.row-icon-btn.btn-skip")).to.not.equal(null);
-    expect(row.querySelectorAll("ha-icon-button, ha-icon").length, "no heavy element per row").to.equal(0);
+    const buttons = [...row.querySelectorAll(".row-actions ha-button")];
+    expect(buttons.map((b) => b.textContent!.trim())).to.deep.equal(["Complete", "Skip"]);
+    expect((buttons[0].querySelector("ha-svg-icon") as HTMLElement & { path?: string }).path).to.equal(mdiCheck);
+    expect(row.querySelectorAll("ha-icon-button, ha-icon").length, "no icon looked up by name per row").to.equal(0);
   });
 
   it("the status glyph is the path of the icon the pill names, for every status", () => {
@@ -203,12 +200,12 @@ describe("perf 2026-11-02: light list rows", () => {
 
   it("a frame still pending when the panel leaves the page does not block the list later", async () => {
     const p = await mounted();
-    const priv = p as unknown as { _virtRaf: number; _scheduleVirtualWindow: () => void };
-    priv._scheduleVirtualWindow();
-    expect(priv._virtRaf).to.not.equal(0);
+    const priv = p._virt;
+    priv.schedule();
+    expect(priv.raf).to.not.equal(0);
     const parent = p.parentNode!;
     p.remove();
-    expect(priv._virtRaf).to.equal(0);
+    expect(priv.raf).to.equal(0);
     parent.appendChild(p);
   });
 });

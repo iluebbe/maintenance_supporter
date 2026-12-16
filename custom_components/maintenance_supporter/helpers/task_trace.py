@@ -1,4 +1,4 @@
-"""Task traces (the new look): what happened to a task, cycle by cycle.
+"""Task traces: what happened to a task, cycle by cycle.
 
 Home Assistant keeps a trace of every automation run; a task's run is a due
 cycle, from one completion to the next. The task's history already holds the
@@ -7,9 +7,9 @@ history never stored: the status changes, the reminders sent and taken off
 the phones, the snoozes, and the "Done when" changes that did not count, with
 the reason why. The panel's trace view merges both.
 
-Recorded while the new look is on (``advanced_beta_editor_visible``, the
-default since 2026-11-01; off is the classic panel),
-in one Store, at most :data:`MAX_EVENTS` per task (the oldest go first). A
+Recorded always (until 2.127.0 only while the new look was on, which the
+classic look's removal made the only one), in one Store, at most
+:data:`MAX_EVENTS` per task (the oldest go first). A
 deleted task or object takes its journal with it. Recording is best effort:
 it never raises into the code it watches.
 """
@@ -25,8 +25,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from ..const import CONF_ADVANCED_BETA_EDITOR, DOMAIN
-from .global_options import global_option
+from ..const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -77,11 +76,6 @@ def changed_values(before: Mapping[str, Any], after: Mapping[str, Any], fields: 
             changes[field] = pair
             budget -= size
     return changes
-
-
-def tracing_enabled(hass: HomeAssistant) -> bool:
-    """Whether the beta editor, and with it the trace, is on."""
-    return bool(global_option(hass, CONF_ADVANCED_BETA_EDITOR))
 
 
 def _key(entry_id: str, task_id: str) -> str:
@@ -172,10 +166,10 @@ def get_trace(hass: HomeAssistant) -> TaskTrace | None:
 
 @callback
 def record(hass: HomeAssistant, entry_id: str, task_id: str, kind: str, **data: Any) -> None:
-    """Note one event about a task while the beta editor is on."""
+    """Note one event about a task."""
     try:
         trace = get_trace(hass)
-        if trace is None or not tracing_enabled(hass):
+        if trace is None:
             return
         trace.add(entry_id, task_id, kind, data)
     except Exception:  # a trace must never break what it watches
@@ -187,7 +181,7 @@ def observe_statuses(hass: HomeAssistant, entry_id: str, statuses: Mapping[str, 
     """The coordinator's statuses after a refresh: a changed one is an event."""
     try:
         trace = get_trace(hass)
-        if trace is None or not tracing_enabled(hass):
+        if trace is None:
             return
         for task_id, status in statuses.items():
             trace.observe_status(entry_id, task_id, str(status))
@@ -197,7 +191,7 @@ def observe_statuses(hass: HomeAssistant, entry_id: str, statuses: Mapping[str, 
 
 @callback
 def forget_task(hass: HomeAssistant, entry_id: str, task_id: str) -> None:
-    """A deleted task takes its journal with it (whether tracing is on or not)."""
+    """A deleted task takes its journal with it."""
     if (trace := get_trace(hass)) is not None:
         trace.forget_task(entry_id, task_id)
 

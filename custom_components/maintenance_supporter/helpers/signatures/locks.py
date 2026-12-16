@@ -285,11 +285,11 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "hubitat": IntegrationSignature(
         name="Hubitat",
-        verified="2026-10-25 @ jason0x43/hacs-hubitat master (b17cc73, v0.11.1)",
+        verified="2026-12-16 @ jason0x43/hacs-hubitat master (62165c3, v0.13.0)",
         source=(
             "HACS hubitat lock.py: HubitatLock for every hub device with the Lock capability "
-            "(is_locked = attribute lock == 'locked'). A hub of many device types, like zwave_js "
-            "— entity_domain-gated to locks, engine-counted locking cycles."
+            "(is_locked = attribute lock == 'locked', unknown when the lock cannot tell). A hub of many "
+            "device types, like zwave_js — entity_domain-gated to locks, engine-counted locking cycles."
         ),
         tasks=(
             LOCK_CYLINDER_CYCLES,

@@ -95,7 +95,7 @@ if (want("undo-toast.png")) {
       }
       const buttons = [...dlg.shadowRoot.querySelectorAll(".dialog-actions ha-button")];
       buttons[buttons.length - 1].click();
-      // Ours (classic) or Home Assistant's toast (the new look, 2.116).
+      // Home Assistant's toast (the panel has none of its own).
       const haToast = () => {
         const walk = (root) => {
           for (const el of root.querySelectorAll("*")) {
@@ -107,15 +107,13 @@ if (want("undo-toast.png")) {
         };
         return walk(document);
       };
-      for (let i = 0; i < 24 && !panel.shadowRoot.querySelector(".toast-undo") && !haToast(); i++) await sleep(250);
+      for (let i = 0; i < 24 && !haToast(); i++) await sleep(250);
       return pick;
     }, { d: DEEP });
     if (!target) throw new Error("no task to complete");
     await p.waitForTimeout(700);
     const toast = await p.evaluate(({ d }) => {
       eval(d);
-      const ours = window.__panel.shadowRoot.querySelector(".toast");
-      if (ours) return ours.textContent.replace(/\s+/g, " ").trim();
       const walk = (root) => {
         for (const el of root.querySelectorAll("*")) {
           if (el.localName === "ha-toast" && el.labelText && el.shadowRoot?.querySelector(".toast.visible")) return el;

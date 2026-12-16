@@ -2,32 +2,25 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
 from typing import Any
 
 import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant
-from homeassistant.util import dt as dt_util
 
 from ..const import (
     CONF_OBJECT,
-    CONF_VACATION_BUFFER_DAYS,
-    CONF_VACATION_ENABLED,
-    CONF_VACATION_END,
-    CONF_VACATION_EXEMPT_TASK_IDS,
-    CONF_VACATION_START,
     DOMAIN,
-    MAX_INTERVAL_DAYS,
     MAX_VACATION_EXEMPT_TASKS,
     VACATION_BUFFER_DAYS_RANGE,
 )
+from ..domain import vacation as domain_vacation
+from ..domain.errors import DomainError
 from ..helpers.aggregate import object_name
-from ..helpers.dates import parse_iso_date
 from ..helpers.pause import is_task_inert
-from ..helpers.vacation import clean_exempt_task_ids, compute_preview, get_vacation_state
-from ..helpers.ws_errors import send_translated_error
-from . import ID_FIELD, _get_merged_tasks, _get_object_entries, _load_global_options, _parse_iso_date, _save_global_options
+from ..helpers.vacation import compute_preview, get_vacation_state
+from ..helpers.ws_errors import send_domain_error
+from . import ID_FIELD, _get_merged_tasks, _get_object_entries
 
 
 def _state_payload(hass: HomeAssistant) -> dict[str, Any]:
@@ -67,52 +60,12 @@ async def ws_vacation_update(
     msg: dict[str, Any],
 ) -> None:
     """Patch vacation config on the global entry. Partial updates allowed."""
-    ctx = _load_global_options(hass, connection, msg)
-    if ctx is None:
+    changes = {key: value for key, value in msg.items() if key not in ("id", "type")}
+    try:
+        domain_vacation.update_vacation(hass, changes)
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
         return
-    global_entry, options = ctx
-
-    if "enabled" in msg:
-        options[CONF_VACATION_ENABLED] = bool(msg["enabled"])
-
-    # A vacation is a stretch of days, not a lifetime: a date more than
-    # MAX_INTERVAL_DAYS (10 years) out is refused. 9999-12-31 plus the
-    # return buffer overflowed the calendar inside every object's refresh
-    # and took the objects down for the whole "vacation" (bug audit
-    # 2026-09-27; helpers.vacation now also clamps what is already stored).
-    latest = dt_util.now().date() + timedelta(days=MAX_INTERVAL_DAYS)
-    for field, key in (("start", CONF_VACATION_START), ("end", CONF_VACATION_END)):
-        if field not in msg:
-            continue
-        value = msg[field]
-        if value is not None:
-            parsed = _parse_iso_date(connection, msg["id"], value, field=field)
-            if parsed is None:
-                return
-            if parsed > latest:
-                connection.send_error(
-                    msg["id"], "invalid_range", f"{field} must be within {MAX_INTERVAL_DAYS} days from today"
-                )
-                return
-            value = parsed.isoformat()  # stored YYYY-MM-DD, not as typed
-        options[key] = value
-
-    # End-vs-start sanity (only when both are present after the patch; a
-    # stored value that does not parse is skipped — the patch above already
-    # refused a malformed incoming one).
-    sd = parse_iso_date(options.get(CONF_VACATION_START))
-    ed = parse_iso_date(options.get(CONF_VACATION_END))
-    if sd is not None and ed is not None and ed < sd:
-        send_translated_error(connection, msg["id"], "invalid_range", "end must be on or after start", translation_key="range_end_before_start")
-        return
-
-    if "buffer_days" in msg:
-        options[CONF_VACATION_BUFFER_DAYS] = int(msg["buffer_days"])
-
-    if "exempt_task_ids" in msg:
-        options[CONF_VACATION_EXEMPT_TASK_IDS] = clean_exempt_task_ids(msg["exempt_task_ids"])
-
-    _save_global_options(hass, global_entry, options)
     connection.send_result(msg["id"], _state_payload(hass))
 
 
@@ -180,21 +133,11 @@ async def ws_vacation_end_now(
     msg: dict[str, Any],
 ) -> None:
     """Disable vacation mode immediately, preserve the date config for reuse."""
-    ctx = _load_global_options(hass, connection, msg)
-    if ctx is None:
+    try:
+        domain_vacation.end_vacation_now(hass)
+    except DomainError as err:
+        send_domain_error(connection, msg["id"], err)
         return
-    global_entry, options = ctx
-
-    options[CONF_VACATION_ENABLED] = False
-    # Optionally clamp end-date to today so the historical record reflects when
-    # the user actually returned. Use HA's configured timezone — the user's
-    # "today" should match what their dashboard shows, not the server's UTC.
-    today = dt_util.now().date()
-    sd = parse_iso_date(options.get(CONF_VACATION_START))
-    if sd is not None and sd <= today:
-        options[CONF_VACATION_END] = today.isoformat()
-
-    _save_global_options(hass, global_entry, options)
     connection.send_result(msg["id"], _state_payload(hass))
 
 

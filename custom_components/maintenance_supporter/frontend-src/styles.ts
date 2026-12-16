@@ -220,6 +220,26 @@ export function formatUnit(n: number, unit: "day" | "week" | "month" | "year" | 
   }
 }
 
+const LIST_FORMATS = new Map<string, Intl.ListFormat>();
+
+/** A choice of several in the language's own words: "off or standby",
+ *  "aus oder Standby", "off ou standby". A state rule's From and To
+ *  states (#167 follow-up); one item is itself. */
+export function formatOrList(items: readonly string[], lang?: string): string {
+  if (items.length < 2) return items[0] ?? "";
+  const locale = langToLocale(lang);
+  try {
+    let f = LIST_FORMATS.get(locale);
+    if (!f) {
+      f = new Intl.ListFormat(locale, { style: "long", type: "disjunction" });
+      LIST_FORMATS.set(locale, f);
+    }
+    return f.format(items);
+  } catch {
+    return items.join(", ");
+  }
+}
+
 /** #255: a hold counted in minutes, said in the units it reads best in
  *  and to the minute: minutes below two hours, hours and minutes below
  *  two days, days, hours and minutes from there (21600 is "15 days",
@@ -309,6 +329,13 @@ export function formatQty(n: number, unit?: string | null, lang?: string): strin
  *  ("0 Stk."). Any other unit is the household's own word. */
 export function unitLabel(unit: string | null | undefined, lang?: string): string | null | undefined {
   return unit === "pcs" ? t("unit_pieces", lang) : unit;
+}
+
+/** The unit to store for what the part form's field says: the field shows
+ *  "pcs" in the profile's language, and that word is stored as "pcs". */
+export function storedUnit(text: string, lang?: string): string | null {
+  const unit = text.trim();
+  return unit === t("unit_pieces", lang) ? "pcs" : unit || null;
 }
 
 /** A task's type for display. The built-in types are translated; any other
@@ -658,7 +685,7 @@ export const nativeFieldStyles = css`
     padding: 8px 10px; font-size: 14px;
     background: var(--secondary-background-color, rgba(0,0,0,0.06));
     color: var(--primary-text-color);
-    border: 1px solid var(--divider-color); border-radius: var(--ms-radius-6, 6px);
+    border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-md, 8px);
     font-family: inherit; width: 100%; box-sizing: border-box;
   }
   .field-input:focus { outline: none; border-color: var(--primary-color); }
@@ -691,7 +718,7 @@ export const formStyles = css`
     background: var(--secondary-background-color, rgba(0,0,0,0.06));
     color: var(--primary-text-color);
     border: 1px solid var(--divider-color);
-    border-radius: var(--ms-radius-6, 6px);
+    border-radius: var(--ha-border-radius-md, 8px);
   }
   .select-row select:focus { outline: none; border-color: var(--primary-color); }
   /* #216 follow-up: the open list took the select's grey fill and the chosen
@@ -711,7 +738,7 @@ export const formStyles = css`
       background: var(--card-background-color, #fff);
       color: var(--primary-text-color);
       border: 1px solid var(--divider-color);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       padding: 4px 0;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
@@ -771,7 +798,7 @@ export const personStyles = css`
 export const refStyles = css`
   .ref-chip {
     display: inline-block; font-size: 11.5px; font-weight: 500; line-height: 1; padding: 3px 6px;
-    border-radius: var(--ms-radius-6, 6px); border: 1px solid var(--divider-color); color: var(--secondary-text-color);
+    border-radius: var(--ha-border-radius-md, 8px); border: 1px solid var(--divider-color); color: var(--secondary-text-color);
     font-variant-numeric: tabular-nums; letter-spacing: .02em; vertical-align: middle; white-space: nowrap;
     user-select: all;
   }
@@ -779,9 +806,28 @@ export const refStyles = css`
   .event-titles { color: var(--secondary-text-color); font-weight: 400; }
 `;
 
+/** Home Assistant's dropdown sizes its menu to the longest item, and a long
+ *  one ("Add sub-object: Move an existing object here" in German, 473 px)
+ *  ran past a 390 px phone's edge and scrolled the page sideways (browser
+ *  walkthrough 2026-12-13). Capped at the window, the label wraps. For every
+ *  root that draws helpers/menu's renderHaMenu.
+ *
+ *  The menu caps itself with `max-width: var(--auto-size-available-width)
+ *  !important`, and its popup fills that variable only when it sizes
+ *  sideways, which ha-dropdown does not ask for (auto-size="vertical"): the
+ *  cap is empty. A rule on the part cannot win against the menu's own
+ *  !important (seen live on core 2026.10.4), the variable set on the host
+ *  can. The part rule stays for a core whose menu has no such rule. The
+ *  20 px are the popup's own distance to the window's edge, 10 px a side. */
+export const haMenuStyles = css`
+  ha-dropdown { --auto-size-available-width: calc(100vw - 20px); }
+  ha-dropdown::part(menu) { max-width: calc(100vw - 20px); }
+`;
+
 export const sharedStyles = css`
   ${personStyles}
   ${refStyles}
+  ${haMenuStyles}
   :host {
     --maint-ok-color: var(--success-color, #4caf50);
     --maint-due-soon-color: var(--warning-color, #ff9800);
@@ -954,7 +1000,7 @@ export const sharedStyles = css`
   .object-tree-toggle ha-icon { --mdc-icon-size: 18px; }
   .object-tree-spacer { display: inline-block; width: 26px; }
   .object-tree-count {
-    margin-left: 6px; padding: 0 7px; border-radius: var(--ms-radius-10, 10px);
+    margin-left: 6px; padding: 0 7px; border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 12px; vertical-align: middle;
     background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
     color: var(--secondary-text-color);
@@ -1097,7 +1143,7 @@ export const sharedStyles = css`
     margin-right: auto;
     font-size: 11px;
     padding: 1px 8px;
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     background: var(--secondary-background-color);
     color: var(--secondary-text-color);
     white-space: nowrap;
@@ -1109,7 +1155,7 @@ export const sharedStyles = css`
     margin-right: auto;
     font-size: 11px;
     padding: 1px 8px;
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     background: var(--secondary-background-color);
     color: var(--secondary-text-color);
     white-space: nowrap;
@@ -1305,7 +1351,7 @@ export const sharedStyles = css`
     gap: 16px;
     min-height: 48px;
     padding: 4px 8px;
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     cursor: pointer;
   }
   .sensor-row:hover { background: var(--secondary-background-color); }
@@ -1327,16 +1373,23 @@ export const sharedStyles = css`
   .sensor-rule-foot { display: flex; justify-content: flex-end; margin-top: 4px; }
   .sensor-rule-more { color: var(--primary-color); font-size: 14px; font-weight: 500; text-decoration: none; }
   .sensor-rule-more:hover { text-decoration: underline; }
-
-  .trigger-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 4px;
+  /* A template rule on the task page: its text as written (fixed-width,
+     wrapping, a capped height that scrolls), then what it says now. */
+  .template-rule-text {
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    max-height: 160px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--code-font-family, monospace);
+    font-size: 13px;
+    line-height: 1.4;
+    background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
+    border-radius: var(--ha-border-radius-md, 8px);
   }
-
-  .trigger-entity-name { font-weight: 500; font-size: 14px; }
-  .trigger-entity-id { font-size: 11px; color: var(--secondary-text-color); font-family: monospace; }
+  .template-rule-verdict { font-size: 14px; }
+  .template-rule-problem { font-size: 14px; color: var(--warning-color, #ff9800); overflow-wrap: anywhere; }
 
   .entity-link {
     cursor: pointer;
@@ -1347,17 +1400,6 @@ export const sharedStyles = css`
     color: var(--primary-color);
     text-decoration: underline solid;
   }
-
-  .trigger-value-row {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    margin: 4px 0;
-  }
-
-  .trigger-current { font-size: 28px; font-weight: 700; color: var(--primary-text-color); }
-  .trigger-current.active { color: var(--maint-triggered-color); }
-  .trigger-unit { font-size: 14px; color: var(--secondary-text-color); }
 
   /* Counter progress ("8,507 / 15,000 km · 57 %" + bar) */
   .counter-progress { margin: 6px 0 4px; }
@@ -1387,31 +1429,6 @@ export const sharedStyles = css`
   }
   .chart-note ha-icon { --mdc-icon-size: 15px; flex: none; }
 
-  .trigger-limits {
-    display: flex;
-    gap: 16px;
-    font-size: 13px;
-    color: var(--secondary-text-color);
-    margin: 6px 0;
-    flex-wrap: wrap;
-  }
-
-  .trigger-limit-item {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .trigger-limit-item .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .trigger-limit-item .dot.warn { background: var(--error-color, #f44336); }
-  .trigger-limit-item .dot.range { background: var(--secondary-text-color); }
-  .trigger-limit-item .dot.ok { background: var(--maint-ok-color); }
-
   /* Row action buttons */
   .row-actions {
     display: flex;
@@ -1420,18 +1437,9 @@ export const sharedStyles = css`
     margin-left: auto;
   }
 
-  /* ha-icon-button: the mwc-icon-button these rules styled is not defined on
-     HA 2026.x — it rendered as a bare 18 px icon, no button, no focus (audit
-     2026-09-29). --ha-icon-button-size is the variable 2026.x reads. */
-  .row-actions ha-icon-button,
-  .row-actions .row-icon-btn {
-    display: inline-flex;
-    --ha-icon-button-size: 32px;
-    --mdc-icon-button-size: 32px;
-    --mdc-icon-size: 18px;
-  }
-  /* A row's Complete / Skip: a plain button drawn like an ha-icon-button,
-     which is far too heavy to create per row (_renderRowActions). */
+  /* A glyph button in a row (the card's check, the table's QR code): a
+     plain button drawn like an ha-icon-button, which is far too heavy to
+     create per row (perf 2026-11-05). */
   .row-icon-btn {
     align-items: center;
     justify-content: center;
@@ -1453,8 +1461,6 @@ export const sharedStyles = css`
   .row-icon-btn:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
   .row-icon-btn:disabled { opacity: 0.38; cursor: default; background: none; }
 
-  .row-actions .btn-complete { color: var(--maint-ok-color); }
-  .row-actions .btn-skip { color: var(--secondary-text-color); }
   /* D#250: only its sensor completes the task — a word instead of buttons. */
   .row-actions .self-completing {
     align-self: center;
@@ -1760,7 +1766,7 @@ export const sharedStyles = css`
     gap: 4px;
     font-size: 11px;
     padding: 2px 8px;
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     background: var(--secondary-background-color, #f5f5f5);
     color: var(--primary-text-color);
     max-width: 100%;
@@ -1865,7 +1871,7 @@ export const sharedStyles = css`
     align-items: center;
     gap: 4px;
     padding: 2px 8px;
-    border-radius: var(--ms-radius-10, 10px);
+    border-radius: var(--ha-border-radius-lg, 12px);
     font-size: 11px;
     font-weight: 500;
     background: var(--secondary-background-color, #f5f5f5);
@@ -2138,17 +2144,9 @@ export const sharedStyles = css`
 
   /* ── Shared responsive styles (panel + card) ── */
   @media (max-width: 600px) {
-    .row-actions ha-icon-button,
-    .row-actions .row-icon-btn {
-      --ha-icon-button-size: 44px;
-      --mdc-icon-button-size: 44px;
-      --mdc-icon-size: 22px;
-    }
-
     .due-cell { min-width: 70px; }
 
     .trigger-card { padding: 10px 12px; }
-    .trigger-current { font-size: 22px; }
 
     .prediction-grid { flex-direction: column; gap: 8px; }
 

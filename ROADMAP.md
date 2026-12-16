@@ -697,6 +697,70 @@ left on purpose:
   release day, west of UTC, the mirror case). A clean fix records at creation
   which template tasks existed. Rare, and the task is one manual add away.
 
+### 🟡 Left over from the classic look's removal (2.127.0)
+The classic look and its switch are gone. What the removal left for later:
+
+- **An idle rule's days so far on the task page**: the classic trigger card
+  showed how long the sensor had been quiet ("2.3 days"). The sensor rule
+  card shows the rule ("no change for 7 days") and the sensor's state, not
+  the time so far (`renderers/sparkline.progressSpec` has no `idle` case; the
+  list rows do show it).
+- **Names that still say "beta"**: `_betaStep`, `.beta-dialog`,
+  `.beta-content`, the `beta_*` text keys, `task-dialog-beta*.test.ts`,
+  `e2e/live-beta-editor-*.mjs`. Renaming is churn without a change in
+  behaviour.
+- **The stored key `advanced_beta_editor_visible`** stays in the options of
+  an install that had it (a downgrade finds the choice), and the server
+  still answers `features.beta_editor` and the trace's `enabled` for browser
+  tabs on an older bundle. Both can go a few releases on.
+- **The docked task at the page's end**: a docked task pane nearly as tall
+  as the window slides up to 120 px out of view when the overview is
+  scrolled to its very end, past the list (the room for the create button
+  lies below the list). Scrolling back shows it.
+
+### 🟡 Left over from 2.127.0 (architecture work, template rule, the round of 2026-12-09)
+Built on purpose without these; each is a decision to revisit, not a bug:
+
+- **Template rule, not a compound condition**: a template cannot be one of
+  the conditions of an AND/OR rule (refused at save). Two readings in one
+  template cover most of it.
+- **Template rule, no hold time**: `trigger_for_minutes` is refused for a
+  template; a template binary sensor helper with `delay_on` does it today.
+- **Template rule, renamed entities**: an entity id inside the text is not
+  rewritten when the entity is renamed; the task page then says what the
+  template waits for.
+- **Template rule, what "has a state" covers**: a false is held back while
+  an entity the template names has no state. A template that walks a whole
+  domain (`states.sensor | …`) names none, so it is taken as it renders.
+  And a "below" comparison with a default (`| float(0) < 20`) is true when
+  its sensor drops out; the docs say to leave the default away there.
+- **Template rule, the problem text is English** (it quotes Home
+  Assistant's own render error); the refusal at save is translated.
+- **Since when a sensor task is due, in the panel**: the day a sensor rule
+  fired dates the task's row on to-do lists (#296). The panel and the cards
+  still show such a task without a date; the day is not in the WebSocket
+  payload.
+- **The mutation job does not block**: it reports on a pull request's
+  modules, and once a week on all nine. Blocking would hold up contributions
+  that touch one of them without saying much about the rest.
+- **No mutation check for the TypeScript helpers**: the runner covers the
+  pure Python modules only.
+- **Random walks are seeded, not generated**: `tests/test_random_walks.py`
+  runs fixed seeds; a property-based run with shrinking would need a new
+  test dependency.
+- **A counter's progress and a value chart are not live** (browser
+  walkthrough 2026-12-13): below its target a counter's bar, and the chart
+  of a sensor's values, move with the five-minute refresh, not with each
+  reading. Writing the task's state on every reading would put each one
+  into the recorder, which the sensor leaves out on purpose
+  (`async_update_trigger_state`); the chart also reads statistics cached
+  for five minutes. What changes a task's status (a rule firing or ending)
+  is live, and so is the open Trace tab.
+- **A state rule made by hand on a state that already matches** counts no
+  change until the next one. Only an adopted problem sensor starts from
+  "off" on record, because its dialog promises a task that triggers while
+  the problem is on.
+
 ### 🟡 Deferred from the code review 2026-12-06 (confirmed, not fixed)
 A second review of the same tree. 2.126.1 fixes what it confirmed except for
 the points below.
@@ -710,10 +774,11 @@ Left as it is, on purpose:
 
 Left over from what 2.126.1 fixed:
 
-- **Printables in the iOS and macOS apps**: the print buttons now say that a
-  new tab is needed, but there is still no way to print there. The pages are
-  blob addresses, which mean nothing outside the page that made them; printing
-  from the apps needs a server route for the generated pages.
+- **Printables in the iOS and macOS apps**: the generated pages go through a
+  short-lived route of the integration and open from a link (2.127.0). That
+  the link opens in the system browser of a real iPhone, iPad and Mac app is
+  not tested by us: the route and the link are, in Chromium, with the window
+  refused.
 - **Search**: a query without vowel points does not find a pointed Arabic or
   Hebrew word; Thai, Lao and Khmer text without spaces is one word, in which
   a query of one or two characters is not found; a zero-width joiner splits a
@@ -723,59 +788,106 @@ Left over from what 2.126.1 fixed:
   reloads neither object after an unexpected error.
 - **To-do mirror**: a tick on a row whose task was completed elsewhere at the
   same moment still completes the task.
-- **Document caps**: only the JSON import caps the documents per object; the
-  ZIP restore and *Replace object* do not (Replace has no task map, so
-  completion photos would count against the cap).
+- **Document caps**: the JSON import and the ZIP restore cap the documents
+  per object (2.127.0). *Replace object* does not, on purpose: it has no task
+  map, so completion photos would count against the cap, and it replaces an
+  object with what that object held.
 - **Import, used parts**: two objects that name each other's shared part only
-  in their history resolve one direction; `parts_cost` of an entry is not
-  recomputed when two links to the same part collapse into one.
+  in their history resolve one direction (the object created first cannot
+  know the id the second one's part will get; a second pass over stored
+  history would be needed).
+- **Import check**: a dry run counts documents against the cap but does not
+  judge each record; it does not know a to-do list of an object planned
+  earlier in the same file as one of ours, and does not apply the file's own
+  new default warning days to the tasks it plans. A JSON schema for backups
+  was considered and left out: the importer takes a file with wrong fields
+  and drops them with a warning, so a schema would either refuse what the
+  import accepts or say nothing, and it would be a second description to
+  keep in step. The dry run is the importer itself.
+- **QR codes are heavy**: a code is 29 kB of SVG, one square of path per
+  module, so a sheet of two hundred is six megabytes (packed for the print
+  route, a tenth). Drawing a run of modules as one rectangle would halve it.
+- **Upload content check**: only pictures and PDFs are told by their first
+  bytes. A file that names another type (text, an office document) is stored
+  under that name as before.
 - **Idle rule inside a compound trigger**: the last value on record is
   persisted there too, but no test covers it.
-- **A one-time task with a sensor rule**: a task stored with both keeps
-  both, but the task dialog cannot make one: adding a sensor rule to a
-  one-time task there still replaces its date (the `add_task` and
-  `update_task` actions and an import can).
+- **A one-time task with a sensor rule, the other way round**: the task
+  dialog keeps the date when a sensor rule is added to a one-time task
+  (2.127.0), but adding a one-time date to a sensor task still replaces the
+  rule.
 
-Larger rework the review suggested (no bug behind it today):
+Larger rework the review suggested: done with 2.127.0. The number validators
+are shared (`helpers/numbers.py`), the counter and runtime triggers save
+through the delayed-save helper, the largest modules are split (panel, task
+dialog, settings, coordinator, JSON import), and the string tables of
+notifications and calendar are data files. The fifth, one lock around a
+task's mutations, was decided against: a lifecycle method does not `await`
+between reading a task's state and writing it, which a test checks
+(`tests/test_task_mutations_atomic.py`), and a lock over a completion's tail
+would deadlock two objects that share a part pool.
 
-- One lock around a task's mutations in the coordinator and the notification
-  manager (mind re-entrance on the completion → refresh → auto-complete path).
-- Shared number validators (finite, range) instead of per-site checks.
-- Counter and runtime triggers on the delayed-save helper the other triggers
-  use.
-- The text index's word matching off the event loop (measure first).
-- Splitting the largest modules (`maintenance-panel.ts`, `task-dialog.ts`,
-  `settings-view.ts`, `coordinator.py`, the JSON import), and the string
-  tables of notifications and calendar into data files.
+### 🟡 Small points from the browser walkthroughs of 2026-12-12/13 (chosen for after 2.127.0)
+Seen while every user story was played through by hand. None loses data:
+
+Behaviour:
+- A click into the middle of a dashboard row opens nothing; the whole row
+  should open the task, as on the Today tab.
+- After a task or an object is created nothing leads to it: a message with
+  *Open*.
+- Deleting a task from the docked pane ends on the object's page: stay on
+  the dashboard.
+- Escape does not close the docked task.
+- Recording more used parts than the stock holds gives no hint: a line under
+  the field, still allowed.
+- *Install Assist sentences*, switched on, showed no confirmation: reproduce
+  first.
+- The "Buy …" task shows a date under *Interval*: a label that fits.
+
+Wording:
+- *More details* stands three times below each other in the task editor.
+- The rule's row and the history show raw states ("off → on", "due_soon"):
+  Home Assistant's translated states.
+
+Looks:
+- At 320 px the chips of a row's second line are cut off hard.
+- The quick-action sheets of a task and an object cut a long name without an
+  ellipsis (the dialogs have one, `helpers/dialog-title.ts`).
+- A long type name ("Benutzerdefiniert") is 7 px wider than its column.
+- On a phone a lone separator dot can end a line in the task's head.
+- Checkboxes and Cancel buttons come in two designs: Home Assistant's
+  everywhere.
 
 ### 🟡 Deferred from the bug audit 2026-09-12
 
-- **PDF text extraction has no byte budget before the character cap**: `page.extract_text()` decompresses a page's
-  content stream in full before the result is truncated, so a crafted FlateDecode-heavy PDF (≤ 100 MB) from a
-  write-permitted user can exhaust the executor's memory (serialised by the work lock, so it also stalls the backfill).
-  A per-page raw-size cutoff or a page-level timeout in `helpers/document_text.py`.
-- **Learned battery lifetimes die with the fleet task**: the replacement log lives in the fleet task's Store state; when
-  the task is deleted and `_reconcile_fleet_task` mints a new one, the learning is orphaned. Key the log by fleet entry
-  (or migrate it on re-creation) and prune entries whose entity ids vanished.
-- **Typed date that fails to parse is silently dropped on Save**: `ms-date-field` keeps an invalid entry in typing mode
-  without emitting a value; the Save click blurs the field and the dialog saves the previous date. The field should
-  expose an invalid state the dialogs block on (or keep the red helper visible after re-open).
+- **The battery fleet's log keeps batteries that are gone**: the log of past swaps is carried over when the fleet task
+  is deleted and made again (2.127), but an entry whose sensor no longer exists stays. It still teaches the lifetime of
+  its model, so it is not pruned; a fleet that replaces many devices over years would want a limit.
 - **Event-only mode fires one notification event per resolved device** of the responsible person (`target` differs);
   arguably by design — an automation routes on `target` — but worth a switch or a note if someone trips over it.
 
-### 💡 State-change trigger: several From/To states per side (#167 follow-up)
+### ✅ State-change trigger: several From/To states per side (#167 follow-up) — shipped 2.127.0
 
-The from-only recovery gap is fixed (2.75): a single-transition latch with
+The from-only recovery gap was fixed in 2.75: a single-transition latch with
 only a From-state clears when the entity returns to it. The reporter's
-wider proposal — a *list* of states on either side ("fires from a
+wider proposal, a *list* of states on either side ("fires from a
 non-selected state into any selected To-state, never between two selected
-ones, recovers on the way out") — would take `trigger_from_state` /
-`trigger_to_state` from `str` to `str | list[str]` across the WS schema,
-the validation normaliser, set-based matching in the trigger, a chip /
-multi-select state field in the task dialog (ideally offering the entity's
-`options` or observed states), the options-flow text form and the docs.
-About a session; do it when a second request for multi-state patterns
-shows up.
+ones, recovers on the way out"), is built: `trigger_from_state` /
+`trigger_to_state` are `str | list[str]` (up to 8 states per side) in the
+WS validation, the options flow (multi-select state pickers), an import and
+a compound's state condition; the trigger matches against sets; the task
+dialog's From and To fields take several states (Home Assistant's state
+picker in its multiple mode, a typed chip list where no entity is bound).
+One state is stored as the plain string it was, so stored rules and old
+backups are unchanged. With both sides filled in every named pair counts;
+the "never between two selected ones" rule applies when one side is left
+open.
+
+Left out on purpose:
+- The options flow's field descriptions still read "this state" in every
+  language; the multi-select itself shows that several can be ticked.
+- A state name is not checked against the entity's own states (a typed
+  state that the entity never reports simply never matches, as before).
 
 ### ✅ Calendar entity as schedule — once per event (discussion #157, issue #187) — shipped 2.89
 Waste-collection-style sensors keep a task's trigger condition true for the

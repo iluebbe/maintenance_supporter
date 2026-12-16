@@ -1,0 +1,37 @@
+name: Mutation testing
+
+# Would a test notice if a line were wrong (docs/design/mutation-testing.md)?
+# tests.yaml asks that of the modules a pull request changes; this run asks it
+# of all of them, once a week, so that a change pushed to master directly is
+# looked at too. It blocks nothing: a module below the score turns this run
+# red, and the report names the mutants no test saw.
+on:
+  schedule:
+    - cron: "43 4 * * 1" # Mondays 04:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    name: Mutation score of the pure-logic modules
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: bash .github/scripts/install-ha-test-deps.sh stable
+      # Some 850 mutants, four side by side (the runner's four cores).
+      - name: Mutate every target module
+        run: python scripts/mutation_check.py --targets scripts/mutation_targets.json --min-score 80 --jobs 4 --report mutation-report.json
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-report
+          path: mutation-report.json
+          retention-days: 30

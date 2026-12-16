@@ -23,6 +23,7 @@ from ..helpers.aggregate import is_object_entry
 from ..helpers.parts import sanitize_consumes_parts
 from ..helpers.permissions import require_write
 from ..helpers.problem_sensors import (
+    adoption_runtime,
     build_problem_task,
     discover_problem_sensors,
     pop_stashed_config,
@@ -231,7 +232,7 @@ async def ws_adopt_problem_sensors(
                         task_data["consumes_parts"] = links
                 # 2.95: the fingerprint — the sensor this task was adopted from.
                 task_data[ORIGIN_KEY] = problem_sensor_origin(entity_id)
-                await batch.persist_task(entry, task_data)
+                await batch.persist_task(entry, task_data, trigger_runtime=adoption_runtime(hass, entity_id))
                 pop_stashed_config(hass, entity_id)
                 created.append({"entry_id": entry_id, "task_id": task_data["id"], "name": task_data["name"]})
             except (ValueError, KeyError) as err:

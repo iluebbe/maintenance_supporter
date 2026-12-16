@@ -11,7 +11,7 @@ import "../components/settings-view.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { MaintenanceObjectDialog } from "../components/object-dialog";
 import type { MaintenanceSettingsView } from "../components/settings-view";
-import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass, type WsHandler } from "./_test-utils.js";
+import { DEFAULT_FEATURES, DEFAULT_SETTINGS_RESPONSE, createMockHass, openTaskSection, type WsHandler } from "./_test-utils.js";
 import { NOTIFICATION_TEXT_KINDS, NOTIFICATION_TEXT_PLACEHOLDERS } from "../helpers/notification-texts.js";
 import { toggleWeekday } from "../helpers/weekday-chips.js";
 
@@ -49,7 +49,7 @@ describe("#280 / D#283 / D#282: the due date's own text", () => {
     const { el } = await mountTaskDialog();
     await el.openEdit("e", baseTask as never);
     (el as unknown as { _notifyTextsOpen: boolean })._notifyTextsOpen = true;
-    await el.updateComplete;
+    await openTaskSection(el, "notifications");
     const block = el.shadowRoot!.querySelector('.notify-text[data-kind="due_today"]');
     expect(block !== null, "a due-today block").to.equal(true);
     const help = block!.querySelector(".field-help")!.textContent || "";
@@ -89,7 +89,6 @@ describe("#273: to-do lists of an object and of a person", () => {
     const { el, sent } = await mountTaskDialog({
       "maintenance_supporter/object": () => ({ entry_id: "e", object: { name: "Garden", mirror_todo_entities: ["todo.garden"] }, tasks: [] }),
     });
-    el.betaEditor = true;
     el.mirrorTodoDefault = ["todo.family"];
     el.todoPersonLists = { u1: "todo.jane" };
     await el.openEdit("e", { ...baseTask, responsible_user_id: "u1" } as never);
@@ -160,7 +159,7 @@ describe("D#284: a rotation by weekday", () => {
     const { el, sent } = await mountTaskDialog();
     await el.openEdit("e", { ...baseTask, assignee_pool: ["u1", "u2"], rotation_strategy: "by_weekday", weekday_assignees: ["u1", null, null, null, null, null, null] } as never);
     (el as unknown as { _availableUsers: Array<{ id: string; name: string }> })._availableUsers = [{ id: "u1", name: "Jane" }, { id: "u2", name: "John" }];
-    await el.updateComplete;
+    await openTaskSection(el, "people");
     const root = el.shadowRoot!;
     expect(root.querySelector(".weekday-responsible") !== null, "no responsible picker: the weekday decides").to.equal(true);
     const rows = [...root.querySelectorAll(".weekday-rotation-row")] as HTMLElement[];

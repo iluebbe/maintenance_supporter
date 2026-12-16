@@ -115,7 +115,7 @@
           "schedule_type": "Schematyp",
           "custom_icon": "Uppgiftsikon",
           "go_back": "Tillbaka",
-          "reading_unit": "Avläsningsenhet (för avläsningsuppgifter, t.ex. kWh)"
+          "reading_unit": "Avläsningsenhet (t.ex. kWh, km)"
         },
         "data_description": {
           "name": "Ett beskrivande namn för denna uppgift (t.ex. ”Filterbyte”, ”Oljebyte”).",
@@ -371,6 +371,27 @@
           "go_back": "Återgå till val av utlösartyp utan att spara."
         }
       },
+      "trigger_template": {
+        "title": "Mallregel",
+        "description": "Uppgiften är förfallen så länge den här mallen är sann. Mallen måste ge sant eller falskt, till exempel:\n\n`{example}`\n\nEn mallregel bevakar ingen egen entitet.",
+        "data": {
+          "value_template": "Mall",
+          "interval_days": "Säkerhetsintervall",
+          "interval_unit": "Intervallenhet",
+          "trigger_combinator": "Kombinera utlösare och intervall",
+          "warning_days": "Dagar för varning före förfall",
+          "go_back": "Tillbaka",
+          "auto_complete_on_recovery": "Slutför automatiskt när sensorn återhämtar sig"
+        },
+        "data_description": {
+          "value_template": "En text som on, ett tal eller ett fel är inget svar: uppgiften förblir då som den är. Ett falskt räknas inte så länge en entitet som mallen läser är otillgänglig.",
+          "interval_days": "Valfritt tidsbaserat säkerhetsintervall utöver sensorutlösaren.",
+          "interval_unit": "Enhet för intervallet: dagar, veckor, månader eller år. Månader och år följer kalendern.",
+          "trigger_combinator": "Först uppfylld (standard): utlösaren eller förflutet intervall gör uppgiften förfallen. Båda krävs: uppgiften förfaller först när utlösaren har utlösts och intervallet har förflutit.",
+          "warning_days": "Antal dagar före förfallodagen då en varning visas.",
+          "go_back": "Återgå till val av utlösartyp utan att spara."
+        }
+      },
       "compound_logic": {
         "title": "Sammansatt utlösare",
         "description": "Välj hur flera villkor ska kombineras.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Denna NFC-tagg är redan kopplad till en annan uppgift.",
       "invalid_shopping_list_entity": "Inköpslistan måste vara en att-göra-entitet (todo.…).",
       "invalid_schedule": "Schemat är ofullständigt — välj minst en veckodag (eller en kalender för en kalenderstyrd uppgift).",
-      "invalid_delta_target": "Vid räkning av ackumulerad användning (deltaläge) måste målvärdet vara större än 0."
+      "invalid_delta_target": "Vid räkning av ackumulerad användning (deltaläge) måste målvärdet vara större än 0.",
+      "template_missing": "Ange en mall. En fast text ändras aldrig och kan därför inte vara en regel.",
+      "template_too_long": "Mallen är för lång (högst {max} tecken).",
+      "template_invalid": "Mallen fungerar inte: {reason}",
+      "template_not_boolean": "Mallen ger {result}, inte sant eller falskt."
     },
     "abort": {
       "already_configured": "Detta underhållsobjekt är redan konfigurerat.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Checklistor",
           "advanced_schedule_time_visible": "Schema med tid på dagen",
           "advanced_completion_actions_visible": "Slutförande-åtgärder",
-          "advanced_places_visible": "Platser",
-          "advanced_beta_editor_visible": "Nytt utseende och uppgiftsredigerare"
+          "advanced_places_visible": "Platser"
         },
         "data_description": {
           "advanced_adaptive_visible": "Visa EWA, Weibull-analys och intervallförslag för uppgifter.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Visa uppgiftschecklistor för stegvis slutförande.",
           "advanced_schedule_time_visible": "Tillåt uppgifter att bli försenade vid en specifik tid på dagen istället för vid midnatt.",
           "advanced_completion_actions_visible": "HA-åtgärd per uppgift vid slutförande + snabb-slutför-QR med förinställda värden.",
-          "advanced_places_visible": "Objekt som sköts på en annan plats (en Home Assistant-zon): påminnelser bara när någon är där, och ett meddelande vid ankomst.",
-          "advanced_beta_editor_visible": "Home Assistants egna kontroller i hela panelen, uppgifter som regler som i automationsredigeraren och en spårning av varje uppgift. På som standard; stäng av för det klassiska utseendet."
+          "advanced_places_visible": "Objekt som sköts på en annan plats (en Home Assistant-zon): påminnelser bara när någon är där, och ett meddelande vid ankomst."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Max aviseringar per dag",
           "notification_bundling_enabled": "Buntla aviseringar",
           "notification_bundle_threshold": "Buntningströskel",
+          "notification_walk_enabled": "Skicka nästa uppgift efter en knapp",
           "notification_title_style": "Stil för aviseringstitel",
           "notification_title_prefix": "Prefix för aviseringstitel",
           "notification_language": "Språk för aviseringar",
           "notify_completed": "Aviseringar om slutförande",
+          "notify_completed_people": "Besked om slutförande till uppgiftens personer",
           "notify_event_only": "Utlös bara händelsen, skicka inget själv",
           "notify_extra_data": "Extra aviseringsdata (mall)",
           "reminder_lead_days": "Extra påminnelser (dagar före förfallodag)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Maximalt antal aviseringar per dag. Ange 0 för obegränsat.",
           "notification_bundling_enabled": "Skicka en enda sammanfattande avisering när flera uppgifter behöver uppmärksamhet.",
           "notification_bundle_threshold": "Minsta antal uppgifter för att utlösa en buntad avisering.",
+          "notification_walk_enabled": "Efter Slutför, Hoppa över eller Snooza på en påminnelse skickas påminnelsen för nästa mest brådskande uppgift direkt i stället för efter sitt eget intervall. Så kan listan gås igenom från telefonen. Tysta timmar, semesterläget och dagsgränsen gäller fortfarande.",
           "notification_title_style": "Vad som visas som aviseringens TITEL. Standard behåller texten per status (t.ex. ”Underhåll försenat!”). Objektnamn / uppgiftsnamn hjälper när telefonen staplar aviseringar.",
           "notification_title_prefix": "Sätts framför titeln på varje avisering, oavsett stil, t.ex. hemmets namn när telefonen får påminnelser från mer än en Home Assistant. Tomt = inget prefix.",
           "notification_language": "Språket i aviseringarnas rubriker, texter och knappar. Home Assistants språk = som hittills. Panelen behåller varje persons eget språk.",
           "notify_completed": "Ett meddelande till hushållet när en uppgift slutförts, med orsaken (panel, QR-/NFC-skanning, att-göra-lista, röst, sensoråterhämtning …). \"Endast automatiska\" meddelar bara slutföranden som ingen gjorde på plats: sensoråterhämtning, avbockning i inköpslistan, ett tjänsteanrop från en automation.",
+          "notify_completed_people": "För en uppgift med personer (en rotation, \"Delas med\" eller en ansvarig person): de får beskedet om slutförande även på sina egna telefoner. Med \"övriga personer\" hoppas den över som slutförde uppgiften. Med \"alla\" får den som slutförde uppgiften alltid besked, även när det inte är den personens egen uppgift. Tysta timmar, uppgiftens tystning och dagsgränsen gäller som för hushållets meddelande, och ett slutförande räknas en gång. Ingen effekt så länge aviseringar om slutförande är av.",
           "notify_event_only": "Varje avisering utlöser händelsen maintenance_supporter_notification. Med detta på sköter din automation hela leveransen — upprepningsintervall, tysta timmar och dagsgränsen avgör fortfarande när händelsen kommer.",
           "notify_extra_data": "JSON eller YAML med Jinja, slås ihop med data i varje notify-anrop (dina nycklar vinner). Variabler: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Kommaseparerade ledtider, t.ex. 14, 3, 0 — en extra påminnelse skickas på varje matchande dag. Tomt = av.",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC-tagg-ID",
           "go_back": "Tillbaka",
           "interval_anchor": "Intervallankare",
-          "reading_unit": "Avläsningsenhet (för avläsningsuppgifter, t.ex. kWh)",
+          "reading_unit": "Avläsningsenhet (t.ex. kWh, km)",
           "readings_text": "Avläsningar (en per rad: Namn | Enhet)",
           "season_months": "Sasongsfonster (manader)",
           "ends_count": "Slutar efter (antal ganger)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Schematyp",
           "custom_icon": "Uppgiftsikon",
           "go_back": "Tillbaka",
-          "reading_unit": "Avläsningsenhet (för avläsningsuppgifter, t.ex. kWh)"
+          "reading_unit": "Avläsningsenhet (t.ex. kWh, km)"
         },
         "data_description": {
           "name": "Ett beskrivande namn för denna uppgift (t.ex. ”Filterbyte”, ”Oljebyte”).",
@@ -1317,6 +1344,26 @@
           "warning_days": "Antal dagar före förfallodagen då en varning visas."
         }
       },
+      "opt_trigger_template": {
+        "title": "Mallregel",
+        "description": "Uppgiften är förfallen så länge den här mallen är sann. Mallen måste ge sant eller falskt, till exempel:\n\n`{example}`\n\nEn mallregel bevakar ingen egen entitet.",
+        "data": {
+          "value_template": "Mall",
+          "interval_days": "Säkerhetsintervall",
+          "interval_unit": "Intervallenhet",
+          "trigger_combinator": "Kombinera utlösare och intervall",
+          "warning_days": "Dagar för varning före förfall",
+          "go_back": "Tillbaka",
+          "auto_complete_on_recovery": "Slutför automatiskt när sensorn återhämtar sig"
+        },
+        "data_description": {
+          "value_template": "En text som on, ett tal eller ett fel är inget svar: uppgiften förblir då som den är. Ett falskt räknas inte så länge en entitet som mallen läser är otillgänglig.",
+          "interval_days": "Valfritt tidsbaserat säkerhetsintervall utöver sensorutlösaren.",
+          "interval_unit": "Enhet för intervallet: dagar, veckor, månader eller år. Månader och år följer kalendern.",
+          "trigger_combinator": "Först uppfylld (standard): utlösaren eller förflutet intervall gör uppgiften förfallen. Båda krävs: uppgiften förfaller först när utlösaren har utlösts och intervallet har förflutit.",
+          "warning_days": "Antal dagar före förfallodagen då en varning visas."
+        }
+      },
       "object_settings": {
         "title": "Objektinställningar",
         "description": "Redigera objektdetaljer.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "Söklänken måste vara en http(s)-URL som innehåller {q}.",
       "invalid_schedule": "Schemat är ofullständigt — välj minst en veckodag (eller en kalender för en kalenderstyrd uppgift).",
       "invalid_delta_target": "Vid räkning av ackumulerad användning (deltaläge) måste målvärdet vara större än 0.",
-      "invalid_reminder_lead_days": "Ange hela dagar mellan 0 och 365, åtskilda med kommatecken (t.ex. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Ange hela dagar mellan 0 och 365, åtskilda med kommatecken (t.ex. 14, 3, 0).",
+      "template_missing": "Ange en mall. En fast text ändras aldrig och kan därför inte vara en regel.",
+      "template_too_long": "Mallen är för lång (högst {max} tecken).",
+      "template_invalid": "Mallen fungerar inte: {reason}",
+      "template_not_boolean": "Mallen ger {result}, inte sant eller falskt."
     },
     "abort": {
       "entity_unavailable": "Den valda entiteten är inte tillgänglig just nu. Försök igen när den rapporterar ett tillstånd.",
@@ -1795,6 +1846,7 @@
         "runtime": "Körtid",
         "due_date": "Förfallodatum (rapporteras av en sensor)",
         "idle": "Inaktivitet (inget hänt på dagar)",
+        "template": "Mall (sant eller falskt)",
         "compound": "Sammansatt (flera villkor)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Alla slutföranden"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Bara hushållstjänsten",
+        "others": "Även uppgiftens övriga personer",
+        "everyone": "Även alla uppgiftens personer, och alltid den som slutförde den"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Standard (titel per status)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Knappar (endast ikoner på mobilen)",
-        "buttons": "Knappar med text",
-        "icons": "Ikoner (klassiskt)"
+        "buttons": "Knappar med text"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Hur många som är borta för gott. En om det utelämnas."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Snooza påminnelser",
+      "description": "Tysta påminnelserna för en uppgift under snooza-tiden från inställningarna. Förfallodatumet och statusen förblir som de är.",
+      "fields": {
+        "entity_id": {
+          "name": "Uppgift",
+          "description": "Sensorn för en eller flera underhållsuppgifter."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Skjut upp uppgift",
+      "description": "Flytta en uppgifts aktuella förfallodatum till en senare dag. Uppgiftens rytm förblir som den är, och nästa slutförande avslutar uppskjutningen.",
+      "fields": {
+        "entity_id": {
+          "name": "Uppgift",
+          "description": "Sensorn för en eller flera underhållsuppgifter."
+        },
+        "until": {
+          "name": "Nytt förfallodatum",
+          "description": "Dagen då uppgiften förfaller i stället. Inte i det förflutna och högst tio år framåt."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Pausa uppgift",
+      "description": "Frys schemat för en uppgift, för något som inte används under en tid: den förfaller inte, dess sensorer bevakas inte och inga notifikationer skickas förrän den återupptas.",
+      "fields": {
+        "entity_id": {
+          "name": "Uppgift",
+          "description": "Sensorn för en eller flera underhållsuppgifter."
+        },
+        "until": {
+          "name": "Återuppta den",
+          "description": "Dagen då pausen slutar av sig själv. Utan den förblir uppgiften pausad tills den återupptas."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Återuppta uppgift",
+      "description": "Avsluta pausen för en uppgift. En återkommande uppgift börjar en ny cykel från i dag.",
+      "fields": {
+        "entity_id": {
+          "name": "Uppgift",
+          "description": "Sensorn för en eller flera underhållsuppgifter."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Pausa objekt",
+      "description": "Frys scheman för ett objekt och alla dess uppgifter, till exempel över vintern: inget förfaller och inga notifikationer skickas förrän det återupptas.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Underhållsobjektet."
+        },
+        "until": {
+          "name": "Återuppta den",
+          "description": "Dagen då pausen slutar av sig själv. Utan den förblir objektet pausat tills det återupptas."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Återuppta objekt",
+      "description": "Avsluta pausen för ett objekt. Dess återkommande uppgifter börjar en ny cykel från i dag.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Underhållsobjektet."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Ställ in semesterläge",
+      "description": "Slå på eller av semesterläget och ange dess datum. Notifikationer är pausade under perioden plus bufferten. Endast de angivna fälten ändras.",
+      "fields": {
+        "enabled": {
+          "name": "Semesterläge",
+          "description": "Om semesterläget är påslaget."
+        },
+        "start": {
+          "name": "Start",
+          "description": "Semesterns första dag."
+        },
+        "end": {
+          "name": "Slut",
+          "description": "Semesterns sista dag. Inte före starten."
+        },
+        "buffer_days": {
+          "name": "Buffert (dagar)",
+          "description": "Hur många dagar efter hemkomsten notifikationerna förblir pausade."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Uppdatera objekt",
+      "description": "Ändra uppgifterna för ett underhållsobjekt. Endast de angivna fälten ändras.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Underhållsobjektet."
+        },
+        "name": {
+          "name": "Namn",
+          "description": "Namn på objektet/enheten."
+        },
+        "area_id": {
+          "name": "Område",
+          "description": "Område som enheten ska tilldelas."
+        },
+        "manufacturer": {
+          "name": "Tillverkare",
+          "description": "Tillverkaren av objektet."
+        },
+        "model": {
+          "name": "Modell",
+          "description": "Modellnamn eller -nummer."
+        },
+        "serial_number": {
+          "name": "Serienummer",
+          "description": "Objektets serienummer."
+        },
+        "installation_date": {
+          "name": "Installationsdatum",
+          "description": "När objektet installerades eller köptes."
+        },
+        "warranty_expiry": {
+          "name": "Garantins utgång",
+          "description": "Garantins utgångsdatum (används för tillgångsspårning och påminnelser)."
+        },
+        "documentation_url": {
+          "name": "Dokumentations-URL",
+          "description": "Länk till en manual eller leverantörssida; en applänk som obsidian:// fungerar också."
+        },
+        "notes": {
+          "name": "Anteckningar",
+          "description": "Fria anteckningar om objektet — artikelnummer, procedurer, inställningspåminnelser, m.m."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Ta bort objekt",
+      "description": "Ta bort ett underhållsobjekt med alla dess uppgifter, reservdelar, dokument och historik. Detta kan inte ångras. Överväg att arkivera det i panelen i stället.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Underhållsobjektet."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Reservdel beställd",
+      "description": "En reservdel beställdes och kommer senare: beställningen noteras på delen och dess köppåminnelse väntar på leveransen. När köpet bokförs, eller påminnelsen slutförs, stängs beställningen.",
+      "fields": {
+        "entity_id": {
+          "name": "Reservdel",
+          "description": "Lagersensorn för en eller flera reservdelar."
+        },
+        "quantity": {
+          "name": "Antal",
+          "description": "Hur många som beställdes: förpackningar om delen har en förpackningsstorlek, annars enheter. Delens påfyllnadsmängd om det utelämnas."
+        },
+        "expected_date": {
+          "name": "Väntas den",
+          "description": "Dagen då leveransen väntas. Köppåminnelsen väntar till dess."
+        },
+        "note": {
+          "name": "Anteckning",
+          "description": "En anteckning om beställningen, till exempel butiken eller ordernumret."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Avbryt beställning av reservdel",
+      "description": "Beställningen blev inte av: delen är inte längre beställd, och dess köppåminnelse förfaller igen om lagret är lågt.",
+      "fields": {
+        "entity_id": {
+          "name": "Reservdel",
+          "description": "Lagersensorn för en eller flera reservdelar."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Lista objekt",
+      "description": "Returnerar underhållsobjekten (id, namn, område, om de är pausade eller arkiverade, och hur många av deras uppgifter som snart förfaller, är försenade eller utlösta) för automationer och skript."
+    },
+    "list_parts": {
+      "name": "Lista reservdelar",
+      "description": "Returnerar reservdelarna (lagersensor, namn, lager, om det är lågt, en öppen beställning) för automationer och skript.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Returnera endast reservdelarna för detta underhållsobjekt."
+        },
+        "low_only": {
+          "name": "Endast låga",
+          "description": "Returnera endast delar vars lager är på eller under beställningsgränsen."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} är en reservdel utan räknat lager."
+    },
+    "already_paused": {
+      "message": "Redan pausad."
+    },
+    "not_paused": {
+      "message": "Inte pausad."
+    },
+    "template_missing": {
+      "message": "Ange en mall. En fast text ändras aldrig och kan därför inte vara en regel."
+    },
+    "template_too_long": {
+      "message": "Mallen är för lång (högst {max} tecken)."
+    },
+    "template_invalid": {
+      "message": "Mallen fungerar inte: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Mallen ger {result}, inte sant eller falskt."
+    },
+    "template_admin_only": {
+      "message": "Endast en administratör kan lägga till eller ändra en mallregel."
     }
   },
   "triggers": {

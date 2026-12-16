@@ -33,6 +33,7 @@ from uuid import uuid4
 
 from ..const import DEFAULT_CURRENCY_DECIMALS, MAX_TEXT_LENGTH, PARTS_COST_MODES
 from .i18n import normalize_language_code
+from .numbers import is_number, is_whole
 from .pause import is_task_inert
 from .rounding import round2
 
@@ -320,7 +321,7 @@ def _is_count(value: Any) -> TypeGuard[float]:
     file can say ``NaN`` or ``Infinity``, and ``nan < 0`` is false, so a range
     test alone lets it pass (review 2026-12-06, H3). An integer too large for
     a float is none either."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if not is_number(value):
         return False
     try:
         return math.isfinite(value)
@@ -362,7 +363,7 @@ def portable_order(raw: Any) -> dict[str, Any]:
     if not isinstance(order, Mapping):
         return {}
     quantity = order.get("quantity")
-    if isinstance(quantity, bool) or not isinstance(quantity, (int, float)) or not 0 < quantity <= MAX_PART_STOCK:
+    if not is_number(quantity) or not 0 < quantity <= MAX_PART_STOCK:
         return {}
     expected = order.get("expected")
     try:
@@ -423,7 +424,7 @@ def packages_bought(part: Mapping[str, Any], packages: float | None = None) -> f
     negative count (DRY audit 2026-10-30, BR6-B2). Panel twin:
     parts-cost.ts packagesBought."""
     for value in (packages, part.get("restock_quantity")):
-        if isinstance(value, (int, float)) and not isinstance(value, bool) and 0 < value < float("inf"):
+        if is_number(value) and 0 < value < float("inf"):
             return float(value)
     return 1.0
 
@@ -562,7 +563,7 @@ def batch_expiry(part: Mapping[str, Any], bought_on: date, on_package: date | No
     if on_package is not None:
         return on_package
     days = part.get("shelf_life_days")
-    return bought_on + timedelta(days=int(days)) if isinstance(days, int) and not isinstance(days, bool) and days > 0 else None
+    return bought_on + timedelta(days=int(days)) if is_whole(days) and days > 0 else None
 
 
 def part_quantity_text(quantity: Any, unit: Any) -> str:

@@ -44,8 +44,19 @@ INTERNAL_CODES: dict[str, set[str]] = {
     "helpers/reference_numbers.py": {"Reference numbers are not loaded"},
 }
 
-# Keys chosen at runtime (coordinator._raise_if_inactive picks the wording).
-RUNTIME_KEYS = {"task_inactive", "task_inactive_skip", "task_inactive_reset", "task_inactive_postpone"}
+# Keys chosen at runtime: coordinator._raise_if_inactive picks the wording,
+# and a template rule's refusal carries the key of what its check found
+# (helpers/template_rule.check_value_template, sent by tasks_crud).
+RUNTIME_KEYS = {
+    "task_inactive",
+    "task_inactive_skip",
+    "task_inactive_reset",
+    "task_inactive_postpone",
+    "template_missing",
+    "template_too_long",
+    "template_invalid",
+    "template_not_boolean",
+}
 
 
 def _exceptions() -> dict[str, str]:
@@ -72,7 +83,9 @@ def _raises() -> list[tuple[str, int, str, dict[str, ast.expr], ast.Call]]:
 
 
 def _ws_refusals() -> list[tuple[str, int, dict[str, ast.expr]]]:
-    """``send_translated_error(...)`` calls and ``TaskMoveRefused(code, msg, key)``."""
+    """``send_translated_error(...)`` calls, ``TaskMoveRefused(code, msg, key)``
+    and the refusals of the domain layer (``DomainError(code, msg,
+    translation_key=…)``: an action raises it, a command sends it)."""
     out = []
     for path in sorted(COMPONENT.rglob("*.py")):
         rel = path.relative_to(COMPONENT).as_posix()
@@ -82,7 +95,7 @@ def _ws_refusals() -> list[tuple[str, int, dict[str, ast.expr]]]:
             fn = node.func
             name = fn.id if isinstance(fn, ast.Name) else fn.attr if isinstance(fn, ast.Attribute) else ""
             kws = {k.arg: k.value for k in node.keywords if k.arg}
-            if name == "send_translated_error":
+            if name == "send_translated_error" or (name == "DomainError" and "translation_key" in kws):
                 out.append((rel, node.lineno, kws))
             elif name == "TaskMoveRefused" and len(node.args) == 3:
                 out.append((rel, node.lineno, {"translation_key": node.args[2]}))

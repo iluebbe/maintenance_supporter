@@ -803,22 +803,31 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     "daikin_onecta": IntegrationSignature(
         name="Daikin Onecta (air conditioners)",
         verified=(
-            "2026-10-03 @ jwillemsen/daikin_onecta master (e45cc60) + jwillemsen/daikin-onecta main "
-            "(models.py model_info = 'modelInfo')"
+            "2026-12-09 @ jwillemsen/daikin_onecta master (ba60d25, 6.2.3) + 5.0.4 (the last "
+            "release with the old key) + jwillemsen/daikin-onecta main (d6c982f, models.py "
+            "model_info = 'modelInfo')"
         ),
         source=(
             "HACS daikin_onecta climate.py: one DaikinClimate per setpoint of "
-            "the climateControl management point, translation_key from "
-            "entity_descriptions.py ENTITY_METADATA ('roomtemperature', "
+            "the climateControl management point. Up to 5.0.4 its translation_key "
+            "came from entity_descriptions.py ENTITY_METADATA ('roomtemperature', "
             "'leavingwateroffset', 'leavingwatertemperature', "
-            "'calculatedleavingwatertemperature'); DAIKIN_HVAC_TO_HA maps "
-            "fanOnly/dry/cooling/heating/auto/humidification to "
-            "fan_only/dry/cool/heat/heat_cool/dry. The 'roomtemperature' "
+            "'calculatedleavingwatertemperature'); 6.0.0 (03f14cb, 2026-12-01) "
+            "gave the climates descriptions of their own, const.py "
+            "CLIMATE_ENTITY_DESCRIPTIONS: 'room_temperature', "
+            "'leaving_water_temperature', 'leaving_water_offset'. Both spellings "
+            "of the room climate are signed. DAIKIN_HVAC_TO_HA maps "
+            "fanOnly/dry/cooling/heating/auto to "
+            "fan_only/dry/cool/heat/heat_cool. The room "
             "climate also exists on Altherma heat pumps and Daikin gas boilers, "
             "and the type-identifying entities (streamer, econo mode, caution "
             "state) sit on per-management-point sub-devices out of a sibling "
             "gate's reach. Gate: the climate's device model is the gateway "
-            "adapter (device.py fill_device_info: gateway modelInfo) — the AC "
+            "adapter (6.x: coordinator.py registers the gateway device with "
+            "model = device.py gateway_metadata, the gateway point's modelInfo; "
+            "a gateway with one climateControl point carries its climate, one "
+            "with several puts each on a child device without a model, which "
+            "the gate leaves out) — the AC "
             "WLAN adapter families BRP069A4x / BRP069B4x / BRP069C4x-C8x, "
             "while the heat-pump and boiler fixtures report the Altherma "
             "LAN/WLAN adapters BRP069A61/A62/A71/A78 or DRGATEWAYAA (NDJ gas "
@@ -828,7 +837,7 @@ SIGNATURES: dict[str, IntegrationSignature] = {
         ),
         tasks=(
             ConsumableSignature(
-                ("roomtemperature",),
+                ("roomtemperature", "room_temperature"),
                 "Filter Cleaning",
                 "runtime_hours",
                 delta_units=100,

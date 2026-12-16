@@ -187,8 +187,9 @@ class TriggerConfig(TypedDict, total=False):
     trigger_target_value: float
     trigger_delta_mode: bool
     trigger_baseline_value: float | None
-    trigger_from_state: str | None
-    trigger_to_state: str | None
+    # One state, or several (#167 follow-up; helpers/state_match.py).
+    trigger_from_state: str | list[str] | None
+    trigger_to_state: str | list[str] | None
     trigger_target_changes: int
     trigger_hold_until_done: bool
     trigger_runtime_hours: float
@@ -196,6 +197,8 @@ class TriggerConfig(TypedDict, total=False):
     # D#275: the idle rule — quiet for N days; no_change (absent) or unavailable.
     trigger_idle_days: int
     trigger_idle_mode: str
+    # The template rule: a template that gives true or false (no entity).
+    value_template: str
     trigger_runtime_max_session_seconds: int
     trigger_on_states: list[str]
     compound_logic: str

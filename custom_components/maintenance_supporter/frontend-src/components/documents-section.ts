@@ -642,7 +642,7 @@ export class MaintenanceDocumentsSection extends LitElement {
     /* The camera picker (ms-photo-picker, light DOM) wears the toolbar's
        .btn look instead of the dialogs' dashed tile. */
     .doc-actions .photo-pick {
-      padding: 6px 10px; gap: 6px; border-style: solid; border-radius: var(--ms-radius-6, 6px);
+      padding: 6px 10px; gap: 6px; border-style: solid; border-radius: var(--ha-border-radius-md, 8px);
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border-color: var(--divider-color);
     }
@@ -655,13 +655,13 @@ export class MaintenanceDocumentsSection extends LitElement {
     h3 { margin: 8px 0; font-size: 16px; }
     .doc-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .cat-select {
-      padding: 6px 8px; border-radius: var(--ms-radius-6, 6px); font: inherit;
+      padding: 6px 8px; border-radius: var(--ha-border-radius-md, 8px); font: inherit;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
     .btn {
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      padding: 6px 12px; border-radius: var(--ms-radius-6, 6px); font: inherit; font-size: 13px;
+      padding: 6px 12px; border-radius: var(--ha-border-radius-md, 8px); font: inherit; font-size: 13px;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
@@ -673,7 +673,7 @@ export class MaintenanceDocumentsSection extends LitElement {
     .btn ha-icon { --mdc-icon-size: 18px; }
     .link-form { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
     .link-form input {
-      flex: 1 1 180px; padding: 6px 10px; border-radius: var(--ms-radius-6, 6px); font: inherit;
+      flex: 1 1 180px; padding: 6px 10px; border-radius: var(--ha-border-radius-md, 8px); font: inherit;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
@@ -684,7 +684,7 @@ export class MaintenanceDocumentsSection extends LitElement {
     .doc-filter { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px; }
     .doc-filter ha-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color, #888); }
     .doc-filter input {
-      flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: var(--ms-radius-6, 6px);
+      flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: var(--ha-border-radius-md, 8px);
       border: 1px solid var(--divider-color); background: var(--card-background-color, #fff);
       color: var(--primary-text-color);
     }
@@ -697,14 +697,14 @@ export class MaintenanceDocumentsSection extends LitElement {
     }
     .doc-row.editing { gap: 8px; }
     .edit-title {
-      flex: 1; min-width: 0; padding: 6px 10px; border-radius: var(--ms-radius-6, 6px); font: inherit;
+      flex: 1; min-width: 0; padding: 6px 10px; border-radius: var(--ha-border-radius-md, 8px); font: inherit;
       background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }
     .doc-icon { color: var(--primary-color); --mdc-icon-size: 24px; flex: none; }
     .doc-icon.clickable { cursor: pointer; }
     .doc-thumb {
-      width: 40px; height: 40px; object-fit: cover; border-radius: var(--ms-radius-6, 6px); flex: none;
+      width: 40px; height: 40px; object-fit: cover; border-radius: var(--ha-border-radius-md, 8px); flex: none;
       cursor: pointer; border: 1px solid var(--divider-color);
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
     }
@@ -724,7 +724,7 @@ export class MaintenanceDocumentsSection extends LitElement {
       background: rgba(0, 0, 0, 0.5); color: #fff;
     }
     .lightbox-close ha-icon { --mdc-icon-size: 26px; }
-    .doc-info { flex: 1; min-width: 0; cursor: pointer; border-radius: var(--ms-radius-6, 6px); }
+    .doc-info { flex: 1; min-width: 0; cursor: pointer; border-radius: var(--ha-border-radius-md, 8px); }
     .doc-info:hover .doc-title { text-decoration: underline; }
     .doc-info:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
     .doc-title { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -733,7 +733,7 @@ export class MaintenanceDocumentsSection extends LitElement {
     .doc-tools { display: flex; align-items: center; gap: 6px; margin: 6px 0 2px; color: var(--secondary-text-color, #888); }
     .doc-tools ha-icon { --mdc-icon-size: 18px; }
     .sort-select {
-      padding: 4px 6px; border-radius: var(--ms-radius-6, 6px); font: inherit; font-size: 13px;
+      padding: 4px 6px; border-radius: var(--ha-border-radius-md, 8px); font: inherit; font-size: 13px;
       background: var(--secondary-background-color, rgba(0,0,0,0.06));
       color: var(--primary-text-color); border: 1px solid var(--divider-color);
     }

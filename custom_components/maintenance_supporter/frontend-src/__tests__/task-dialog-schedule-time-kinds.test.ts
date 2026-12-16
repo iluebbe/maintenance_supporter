@@ -10,12 +10,15 @@
  * the field — a present-as-null there would be the #106 wipe pattern.
  *
  * Backend twin: tests/test_schedule_time_calendar_kinds.py (SCHEDULE_TIME_KINDS).
+ *
+ * The checkbox and the picker are in the dialog's Schedule section, which the
+ * tests open; the two date-less kinds are looked through section by section.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, type TaskSection, createMockHass, openTaskSection } from "./_test-utils.js";
 
 const TIMED_KINDS: Array<[string, Record<string, unknown>]> = [
   ["time_based", { interval_days: 7 }],
@@ -62,7 +65,7 @@ describe("task-dialog schedule time on every dated kind (#168)", () => {
         id: "t1", name: "Sunday round", type: "cleaning", warning_days: 1, enabled: true,
         schedule_type: kind, schedule_time: "21:00", ...extra,
       } as never);
-      await el.updateComplete;
+      await openTaskSection(el, "schedule");
       expect(toggle(el), `checkbox rendered for ${kind}`).to.exist;
       expect(toggle(el)!.checked, `checkbox pre-ticked for ${kind}`).to.be.true;
       expect(timeField(el), `time picker rendered for ${kind}`).to.exist;
@@ -77,9 +80,9 @@ describe("task-dialog schedule time on every dated kind (#168)", () => {
       id: "t1", name: "Floors", type: "cleaning", warning_days: 1, enabled: true,
       schedule_type: "weekdays", schedule: { kind: "weekdays", weekdays: [0, 3] },
     } as never);
-    await el.updateComplete;
+    await openTaskSection(el, "schedule");
     expect(toggle(el)!.checked).to.be.false;
-    expect(timeField(el), "picker hidden until ticked").to.equal(null);
+    expect(!!timeField(el), "picker hidden until ticked").to.equal(false);
     await setToggle(el, true);
     expect(timeField(el), "picker revealed").to.exist;
     timeField(el)!.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "19:00" } }));
@@ -94,9 +97,9 @@ describe("task-dialog schedule time on every dated kind (#168)", () => {
       id: "t1", name: "Floors", type: "cleaning", warning_days: 1, enabled: true,
       schedule_type: "weekdays", schedule: { kind: "weekdays", weekdays: [0, 3] }, schedule_time: "08:30",
     } as never);
-    await el.updateComplete;
+    await openTaskSection(el, "schedule");
     await setToggle(el, false);
-    expect(timeField(el), "picker hidden again").to.equal(null);
+    expect(!!timeField(el), "picker hidden again").to.equal(false);
     const update = await saveAndRead(el, sent);
     expect("schedule_time" in update).to.be.true;
     expect(update.schedule_time).to.equal(null);
@@ -108,7 +111,7 @@ describe("task-dialog schedule time on every dated kind (#168)", () => {
       id: "t1", name: "Floors", type: "cleaning", warning_days: 1, enabled: true,
       schedule_type: "time_based", interval_days: 7, schedule_time: "08:30",
     } as never);
-    await el.updateComplete;
+    await openTaskSection(el, "schedule");
     timeField(el)!.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "" } }));
     await el.updateComplete;
     const update = await saveAndRead(el, sent);
@@ -126,8 +129,14 @@ describe("task-dialog schedule time on every dated kind (#168)", () => {
         schedule_type: kind, ...extra,
       } as never);
       await el.updateComplete;
-      expect(toggle(el), `no checkbox for ${kind}`).to.equal(null);
-      expect(timeField(el), `no time picker for ${kind}`).to.equal(null);
+      const rows = [...el.shadowRoot!.querySelectorAll(".rule-row")].map((r) => r.getAttribute("data-row") as TaskSection);
+      expect(rows, "the schedule's row is among them").to.include("schedule");
+      for (const row of rows) {
+        await openTaskSection(el, row);
+        expect(!!el.shadowRoot!.querySelector(".rules-sidebar.open .sidebar-body"), `${row} is open`).to.equal(true);
+        expect(!!toggle(el), `no checkbox for ${kind} (${row})`).to.equal(false);
+        expect(!!timeField(el), `no time picker for ${kind} (${row})`).to.equal(false);
+      }
       const update = await saveAndRead(el, sent);
       expect("schedule_time" in update, `schedule_time omitted for ${kind}`).to.be.false;
     });

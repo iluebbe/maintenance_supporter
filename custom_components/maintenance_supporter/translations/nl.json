@@ -115,7 +115,7 @@
           "schedule_type": "Planningstype",
           "custom_icon": "Taakicoon",
           "go_back": "Terug",
-          "reading_unit": "Meeteenheid (voor aflees-taken, bijv. kWh)"
+          "reading_unit": "Meeteenheid (bijv. kWh, km)"
         },
         "data_description": {
           "name": "Een beschrijvende naam voor deze taak (bijv. 'Filter reinigen', 'Olie verversen').",
@@ -371,6 +371,27 @@
           "go_back": "Terug naar triggertypeselectie zonder op te slaan."
         }
       },
+      "trigger_template": {
+        "title": "Sjabloonregel",
+        "description": "De taak moet gebeuren zolang dit sjabloon waar is. Het sjabloon moet waar of onwaar opleveren, bijvoorbeeld:\n\n`{example}`\n\nEen sjabloonregel volgt geen eigen entiteit.",
+        "data": {
+          "value_template": "Sjabloon",
+          "interval_days": "Veiligheidsinterval",
+          "interval_unit": "Intervaleenheid",
+          "trigger_combinator": "Trigger en interval combineren",
+          "warning_days": "Waarschuwingsdagen voor deadline",
+          "go_back": "Terug",
+          "auto_complete_on_recovery": "Automatisch voltooien wanneer de sensor herstelt"
+        },
+        "data_description": {
+          "value_template": "Een tekst zoals on, een getal of een fout is geen antwoord: de taak blijft dan zoals hij is. Onwaar telt niet zolang een entiteit die het sjabloon leest niet beschikbaar is.",
+          "interval_days": "Optioneel tijdgebaseerd veiligheidsinterval naast de sensortrigger.",
+          "interval_unit": "Eenheid voor het interval: dagen, weken, maanden of jaren. Maanden en jaren volgen de kalender.",
+          "trigger_combinator": "Eerst vervuld (standaard): trigger of verstreken interval maakt de taak verschuldigd. Beide vereist: de taak wordt pas verschuldigd als de trigger is afgegaan en het interval is verstreken.",
+          "warning_days": "Aantal dagen voor de deadline waarop een waarschuwing wordt getoond.",
+          "go_back": "Terug naar triggertypeselectie zonder op te slaan."
+        }
+      },
       "compound_logic": {
         "title": "Samengestelde trigger",
         "description": "Kies hoe meerdere voorwaarden gecombineerd moeten worden.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "Deze NFC-tag is al gekoppeld aan een andere taak.",
       "invalid_shopping_list_entity": "De boodschappenlijst moet een to-do-entiteit zijn (todo.…).",
       "invalid_schedule": "De planning is onvolledig — kies minstens één weekdag (of een agenda voor een agendagestuurde taak).",
-      "invalid_delta_target": "Bij het tellen van opgebouwd gebruik (deltamodus) moet de doelwaarde groter zijn dan 0."
+      "invalid_delta_target": "Bij het tellen van opgebouwd gebruik (deltamodus) moet de doelwaarde groter zijn dan 0.",
+      "template_missing": "Vul een sjabloon in. Een vaste tekst verandert nooit en kan dus geen regel zijn.",
+      "template_too_long": "Het sjabloon is te lang (hoogstens {max} tekens).",
+      "template_invalid": "Het sjabloon werkt niet: {reason}",
+      "template_not_boolean": "Het sjabloon levert {result} op, niet waar of onwaar."
     },
     "abort": {
       "already_configured": "Dit onderhoudsobject is al geconfigureerd.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "Checklists",
           "advanced_schedule_time_visible": "Tijd-van-dag-planning",
           "advanced_completion_actions_visible": "Voltooiings-acties",
-          "advanced_places_visible": "Locaties",
-          "advanced_beta_editor_visible": "Nieuwe weergave en taakeditor"
+          "advanced_places_visible": "Locaties"
         },
         "data_description": {
           "advanced_adaptive_visible": "Toon EWA-, Weibull-analyse en intervalsuggesties voor taken.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "Toon taakchecklists voor stapsgewijze voltooiing.",
           "advanced_schedule_time_visible": "Laat taken op een specifieke tijd vervallen in plaats van om middernacht.",
           "advanced_completion_actions_visible": "Per taak HA-actie bij voltooien + snel-voltooien-QR met vooraf ingestelde waarden.",
-          "advanced_places_visible": "Objecten op een andere locatie (een Home Assistant-zone): herinneringen alleen als er iemand is, en een bericht bij aankomst.",
-          "advanced_beta_editor_visible": "De eigen bedieningselementen van Home Assistant in het hele paneel, taken als regels zoals in de automatiseringseditor en een trace per taak. Standaard aan; uitgeschakeld krijg je de klassieke weergave."
+          "advanced_places_visible": "Objecten op een andere locatie (een Home Assistant-zone): herinneringen alleen als er iemand is, en een bericht bij aankomst."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "Max. meldingen per dag",
           "notification_bundling_enabled": "Meldingen bundelen",
           "notification_bundle_threshold": "Bundeldrempel",
+          "notification_walk_enabled": "Na een knop de volgende taak sturen",
           "notification_title_style": "Stijl van meldingstitel",
           "notification_title_prefix": "Voorvoegsel voor de meldingstitel",
           "notification_language": "Taal van meldingen",
           "notify_completed": "Voltooiingsmeldingen",
+          "notify_completed_people": "Voltooiingsnieuws voor de personen van de taak",
           "notify_event_only": "Alleen het event afvuren, zelf niets versturen",
           "notify_extra_data": "Extra notificatiegegevens (sjabloon)",
           "reminder_lead_days": "Extra herinneringen (dagen vóór vervaldatum)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "Maximaal aantal meldingen per dag. Stel in op 0 voor onbeperkt.",
           "notification_bundling_enabled": "Een enkele samenvattingsmelding verzenden wanneer meerdere taken aandacht vereisen.",
           "notification_bundle_threshold": "Minimaal aantal taken om een gebundelde melding te activeren.",
+          "notification_walk_enabled": "Na Voltooid, Overslaan of Sluimeren op een herinnering komt de herinnering van de volgende meest dringende taak meteen, in plaats van pas na haar eigen interval. Zo werk je de lijst af vanaf de telefoon. Stille uren, de vakantiemodus en de daglimiet blijven gelden.",
           "notification_title_style": "Wat verschijnt als TITEL van de melding. Standaard behoudt de status-tekst (bijv. 'Onderhoud achterstallig!'). Objectnaam / taaknaam helpen wanneer de telefoon meldingen stapelt.",
           "notification_title_prefix": "Komt vóór de titel van elke melding, bij elke stijl, bijv. de naam van de woning wanneer de telefoon herinneringen van meer dan één Home Assistant krijgt. Leeg = geen voorvoegsel.",
           "notification_language": "De taal van titels, teksten en knoppen van de meldingen. Taal van Home Assistant = zoals tot nu toe. Het paneel blijft in de taal van ieder persoon.",
           "notify_completed": "Huishoudnieuws wanneer een taak is voltooid, met de reden (paneel, QR-/NFC-scan, takenlijst, spraak, sensorherstel …). \"Alleen automatisch\" meldt alleen voltooiingen die niemand ter plekke deed — sensorherstel, afvinken op de boodschappenlijst, een service-aanroep van een automatisering.",
+          "notify_completed_people": "Voor een taak met personen (een rotatie, \"Gedeeld met\" of een verantwoordelijke persoon): zij krijgen het voltooiingsnieuws ook op hun eigen telefoons. Bij \"de andere personen\" wordt overgeslagen wie de taak voltooide. Bij \"iedereen\" krijgt wie de taak voltooide altijd bericht, ook als het niet diens eigen taak is. Stille uren, het dempen van de taak en het daglimiet gelden zoals voor het huishoudbericht, en een voltooiing telt één keer. Geen effect zolang voltooiingsmeldingen uit staan.",
           "notify_event_only": "Elke notificatie vuurt het event maintenance_supporter_notification af. Met deze optie verzorgt jouw automatisering de volledige bezorging — herhaalintervallen, stille uren en de daglimiet bepalen nog steeds wanneer het event komt.",
           "notify_extra_data": "JSON of YAML met Jinja, samengevoegd in de data van elke notify-aanroep (jouw sleutels winnen). Variabelen: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "Kommagescheiden aanlooptijden, bijv. 14, 3, 0 — op elke overeenkomende dag wordt een extra herinnering verzonden. Leeg = uit.",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC-tag-ID",
           "go_back": "Terug",
           "interval_anchor": "Interval-anker",
-          "reading_unit": "Meeteenheid (voor aflees-taken, bijv. kWh)",
+          "reading_unit": "Meeteenheid (bijv. kWh, km)",
           "readings_text": "Meterstanden (één per regel: Naam | Eenheid)",
           "season_months": "Seizoensvenster (maanden)",
           "ends_count": "Eindigt na (aantal keer)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "Planningstype",
           "custom_icon": "Taakicoon",
           "go_back": "Terug",
-          "reading_unit": "Meeteenheid (voor aflees-taken, bijv. kWh)"
+          "reading_unit": "Meeteenheid (bijv. kWh, km)"
         },
         "data_description": {
           "name": "Een beschrijvende naam voor deze taak (bijv. 'Filterreiniging', 'Olieverversing').",
@@ -1317,6 +1344,26 @@
           "warning_days": "Aantal dagen voor de vervaldatum om een waarschuwing te tonen."
         }
       },
+      "opt_trigger_template": {
+        "title": "Sjabloonregel",
+        "description": "De taak moet gebeuren zolang dit sjabloon waar is. Het sjabloon moet waar of onwaar opleveren, bijvoorbeeld:\n\n`{example}`\n\nEen sjabloonregel volgt geen eigen entiteit.",
+        "data": {
+          "value_template": "Sjabloon",
+          "interval_days": "Veiligheidsinterval",
+          "interval_unit": "Intervaleenheid",
+          "trigger_combinator": "Trigger en interval combineren",
+          "warning_days": "Waarschuwingsdagen voor deadline",
+          "go_back": "Terug",
+          "auto_complete_on_recovery": "Automatisch voltooien wanneer de sensor herstelt"
+        },
+        "data_description": {
+          "value_template": "Een tekst zoals on, een getal of een fout is geen antwoord: de taak blijft dan zoals hij is. Onwaar telt niet zolang een entiteit die het sjabloon leest niet beschikbaar is.",
+          "interval_days": "Optioneel tijdgebaseerd veiligheidsinterval naast de sensortrigger.",
+          "interval_unit": "Eenheid voor het interval: dagen, weken, maanden of jaren. Maanden en jaren volgen de kalender.",
+          "trigger_combinator": "Eerst vervuld (standaard): trigger of verstreken interval maakt de taak verschuldigd. Beide vereist: de taak wordt pas verschuldigd als de trigger is afgegaan en het interval is verstreken.",
+          "warning_days": "Aantal dagen voor de vervaldatum om een waarschuwing te tonen."
+        }
+      },
       "object_settings": {
         "title": "Objectinstellingen",
         "description": "Objectdetails bewerken.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "De zoeklink moet een http(s)-URL met {q} zijn.",
       "invalid_schedule": "De planning is onvolledig — kies minstens één weekdag (of een agenda voor een agendagestuurde taak).",
       "invalid_delta_target": "Bij het tellen van opgebouwd gebruik (deltamodus) moet de doelwaarde groter zijn dan 0.",
-      "invalid_reminder_lead_days": "Voer hele dagen tussen 0 en 365 in, gescheiden door komma's (bijv. 14, 3, 0)."
+      "invalid_reminder_lead_days": "Voer hele dagen tussen 0 en 365 in, gescheiden door komma's (bijv. 14, 3, 0).",
+      "template_missing": "Vul een sjabloon in. Een vaste tekst verandert nooit en kan dus geen regel zijn.",
+      "template_too_long": "Het sjabloon is te lang (hoogstens {max} tekens).",
+      "template_invalid": "Het sjabloon werkt niet: {reason}",
+      "template_not_boolean": "Het sjabloon levert {result} op, niet waar of onwaar."
     },
     "abort": {
       "entity_unavailable": "De gekozen entiteit is nu niet beschikbaar. Probeer het opnieuw zodra ze een status meldt.",
@@ -1795,6 +1846,7 @@
         "runtime": "Looptijd",
         "due_date": "Vervaldatum (gemeld door een sensor)",
         "idle": "Rust (dagenlang niets gebeurd)",
+        "template": "Sjabloon (waar of onwaar)",
         "compound": "Samengesteld (Meerdere Voorwaarden)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "Alle voltooiingen"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "Alleen de huishouddienst",
+        "others": "Ook de andere personen van de taak",
+        "everyone": "Ook iedereen van de taak, en altijd wie hem voltooide"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "Standaard (titel per status)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "Knoppen (op telefoons alleen pictogrammen)",
-        "buttons": "Knoppen met tekst",
-        "icons": "Pictogrammen (klassiek)"
+        "buttons": "Knoppen met tekst"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "Hoeveel er definitief weg zijn. Zonder waarde één."
         }
       }
+    },
+    "snooze_task": {
+      "name": "Herinneringen sluimeren",
+      "description": "Demp de herinneringen van een taak voor de snoozeduur uit de instellingen. De vervaldatum en de status blijven zoals ze zijn.",
+      "fields": {
+        "entity_id": {
+          "name": "Taak",
+          "description": "De sensor van een of meer onderhoudstaken."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Taak uitstellen",
+      "description": "Verplaats de huidige vervaldatum van een taak naar een latere dag. Het ritme van de taak blijft zoals het is, en de volgende voltooiing beëindigt het uitstel.",
+      "fields": {
+        "entity_id": {
+          "name": "Taak",
+          "description": "De sensor van een of meer onderhoudstaken."
+        },
+        "until": {
+          "name": "Nieuwe vervaldatum",
+          "description": "De dag waarop de taak in plaats daarvan vervalt. Niet in het verleden en hoogstens tien jaar vooruit."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Taak pauzeren",
+      "description": "Bevries het schema van een taak, voor iets dat een tijdje niet in gebruik is: de taak vervalt niet, de sensoren worden niet gevolgd en er komen geen meldingen totdat de taak wordt hervat.",
+      "fields": {
+        "entity_id": {
+          "name": "Taak",
+          "description": "De sensor van een of meer onderhoudstaken."
+        },
+        "until": {
+          "name": "Hervatten op",
+          "description": "De dag waarop de pauze vanzelf eindigt. Zonder deze datum blijft de taak gepauzeerd totdat die wordt hervat."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Taak hervatten",
+      "description": "Beëindig de pauze van een taak. Een terugkerende taak begint vanaf vandaag een nieuwe cyclus.",
+      "fields": {
+        "entity_id": {
+          "name": "Taak",
+          "description": "De sensor van een of meer onderhoudstaken."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Object pauzeren",
+      "description": "Bevries de schema's van een object en al zijn taken, bijvoorbeeld tijdens de winter: niets vervalt en er komen geen meldingen totdat het wordt hervat.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "Het onderhoudsobject."
+        },
+        "until": {
+          "name": "Hervatten op",
+          "description": "De dag waarop de pauze vanzelf eindigt. Zonder deze datum blijft het object gepauzeerd totdat het wordt hervat."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Object hervatten",
+      "description": "Beëindig de pauze van een object. De terugkerende taken beginnen vanaf vandaag een nieuwe cyclus.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "Het onderhoudsobject."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Vakantiemodus instellen",
+      "description": "Schakel de vakantiemodus in of uit en stel de datums in. Meldingen zijn gepauzeerd tijdens de periode plus de buffer. Alleen de opgegeven velden veranderen.",
+      "fields": {
+        "enabled": {
+          "name": "Vakantiemodus",
+          "description": "Of de vakantiemodus is ingeschakeld."
+        },
+        "start": {
+          "name": "Begin",
+          "description": "De eerste dag van de vakantie."
+        },
+        "end": {
+          "name": "Einde",
+          "description": "De laatste dag van de vakantie. Niet vóór het begin."
+        },
+        "buffer_days": {
+          "name": "Buffer (dagen)",
+          "description": "Hoeveel dagen na terugkeer de meldingen gepauzeerd blijven."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Object bijwerken",
+      "description": "Wijzig de gegevens van een onderhoudsobject. Alleen de opgegeven velden veranderen.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "Het onderhoudsobject."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Naam van het object/apparaat."
+        },
+        "area_id": {
+          "name": "Ruimte",
+          "description": "Ruimte waaraan het apparaat wordt toegewezen."
+        },
+        "manufacturer": {
+          "name": "Fabrikant",
+          "description": "De fabrikant van het object."
+        },
+        "model": {
+          "name": "Model",
+          "description": "De modelnaam of het nummer."
+        },
+        "serial_number": {
+          "name": "Serienummer",
+          "description": "Het serienummer van het object."
+        },
+        "installation_date": {
+          "name": "Installatiedatum",
+          "description": "Wanneer dit object is geïnstalleerd of gekocht."
+        },
+        "warranty_expiry": {
+          "name": "Garantie verloopt",
+          "description": "Einddatum van de garantie (voor assetbeheer en herinneringen)."
+        },
+        "documentation_url": {
+          "name": "Documentatie-URL",
+          "description": "Link naar een handleiding of leverancierspagina; een app-link zoals obsidian:// werkt ook."
+        },
+        "notes": {
+          "name": "Notities",
+          "description": "Vrije notities over het object — onderdeelnummers, procedures, instellingsherinneringen, etc."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Object verwijderen",
+      "description": "Verwijder een onderhoudsobject met al zijn taken, reserveonderdelen, documenten en geschiedenis. Dit kan niet ongedaan worden gemaakt. Overweeg het in plaats daarvan te archiveren in het paneel.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "Het onderhoudsobject."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Reserveonderdeel besteld",
+      "description": "Er is een reserveonderdeel besteld dat later aankomt: de bestelling wordt bij het onderdeel genoteerd en de koopherinnering wacht op de levering. De aankoop boeken, of de herinnering voltooien, sluit de bestelling af.",
+      "fields": {
+        "entity_id": {
+          "name": "Reserveonderdeel",
+          "description": "De voorraadsensor van een of meer reserveonderdelen."
+        },
+        "quantity": {
+          "name": "Aantal",
+          "description": "Hoeveel er besteld zijn: verpakkingen als het onderdeel een verpakkingsgrootte heeft, anders eenheden. Weggelaten: de aanvulhoeveelheid van het onderdeel."
+        },
+        "expected_date": {
+          "name": "Verwacht op",
+          "description": "De dag waarop de levering wordt verwacht. De koopherinnering wacht tot dan."
+        },
+        "note": {
+          "name": "Notitie",
+          "description": "Een notitie bij de bestelling, zoals de winkel of het bestelnummer."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Bestelling van reserveonderdeel annuleren",
+      "description": "De bestelling ging niet door: het onderdeel is niet meer in bestelling, en de koopherinnering vervalt opnieuw als de voorraad laag is.",
+      "fields": {
+        "entity_id": {
+          "name": "Reserveonderdeel",
+          "description": "De voorraadsensor van een of meer reserveonderdelen."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Objecten weergeven",
+      "description": "Geeft de onderhoudsobjecten terug (id, naam, ruimte, of ze gepauzeerd of gearchiveerd zijn, en hoeveel van hun taken binnenkort vervallen, achterstallig of geactiveerd zijn) voor automatiseringen en scripts."
+    },
+    "list_parts": {
+      "name": "Reserveonderdelen weergeven",
+      "description": "Geeft de reserveonderdelen terug (voorraadsensor, naam, voorraad, of die laag is, een openstaande bestelling) voor automatiseringen en scripts.",
+      "fields": {
+        "entry_id": {
+          "name": "Object",
+          "description": "Geef alleen de reserveonderdelen van dit onderhoudsobject terug."
+        },
+        "low_only": {
+          "name": "Alleen lage voorraad",
+          "description": "Geef alleen onderdelen terug waarvan de voorraad op of onder de bestelgrens ligt."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id} is een reserveonderdeel zonder getelde voorraad."
+    },
+    "already_paused": {
+      "message": "Al gepauzeerd."
+    },
+    "not_paused": {
+      "message": "Niet gepauzeerd."
+    },
+    "template_missing": {
+      "message": "Vul een sjabloon in. Een vaste tekst verandert nooit en kan dus geen regel zijn."
+    },
+    "template_too_long": {
+      "message": "Het sjabloon is te lang (hoogstens {max} tekens)."
+    },
+    "template_invalid": {
+      "message": "Het sjabloon werkt niet: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Het sjabloon levert {result} op, niet waar of onwaar."
+    },
+    "template_admin_only": {
+      "message": "Alleen een beheerder kan een sjabloonregel toevoegen of wijzigen."
     }
   },
   "triggers": {

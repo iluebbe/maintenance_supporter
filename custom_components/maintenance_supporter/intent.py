@@ -68,6 +68,7 @@ from .helpers.coordinator_data import task_results
 from .helpers.global_options import global_option
 from .helpers.intent_match import fold, match_rows
 from .helpers.intent_speech import async_load, async_refusal, speak, speak_count, spoken_iso_date
+from .helpers.numbers import not_bool_int
 from .helpers.parts import is_part_low
 from .helpers.phases import current_phase, effective_field
 from .helpers.shared_parts import live_parts
@@ -354,7 +355,7 @@ class ListTasksIntent(intent.IntentHandler):
         vol.Optional("status"): vol.In(["ok", "due_soon", "overdue", "triggered"]),
         vol.Optional("scope"): vol.In(["all", "mine", "here"]),
         vol.Optional("area"): cv.string,
-        vol.Optional("within_days"): vol.All(vol.Coerce(int), vol.Range(min=0, max=366)),
+        vol.Optional("within_days"): vol.All(not_bool_int, vol.Range(min=0, max=366)),
     }
 
     async def async_handle(self, intent_obj: intent.Intent) -> intent.IntentResponse:
@@ -874,7 +875,7 @@ class PostponeTaskIntent(intent.IntentHandler):
     )
     slot_schema = {
         vol.Required("name"): cv.string,
-        vol.Optional("days"): vol.Coerce(int),
+        vol.Optional("days"): not_bool_int,
         vol.Optional("date"): cv.string,
     }
 

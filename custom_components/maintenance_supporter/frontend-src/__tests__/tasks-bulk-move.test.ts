@@ -6,7 +6,7 @@
 import { expect } from "@open-wc/testing";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
-type Panel = HTMLElement & { updateComplete: Promise<unknown>; _bulkMode: boolean; _bulkSelected: Set<string> };
+type Panel = HTMLElement & { updateComplete: Promise<unknown>; _bulk: { mode: boolean; selected: Set<string> } };
 
 async function openSelecting() {
   const { el, sent } = await mountPanel(
@@ -14,7 +14,8 @@ async function openSelecting() {
     { "maintenance_supporter/task/move": (m: Record<string, unknown>) => ({ task_id: m.task_id, entry_id: m.target_entry_id }) },
   );
   const panel = el as unknown as Panel;
-  sr(panel).querySelector<HTMLElement>(".bulk-toggle")!.click();
+  // Selection mode: the toolbar's chip beside Filters.
+  sr(panel).querySelector<HTMLElement>(".ms-toolbar .ms-chip.icon-only")!.click();
   await panel.updateComplete;
   sr(panel).querySelector<HTMLInputElement>(".bulk-bar .bulk-selectall input")!.click();
   await panel.updateComplete;
@@ -26,7 +27,7 @@ describe("tasks: bulk move via the selection bar's menu (#188)", () => {
 
   it("moves every selected task to the chosen object and skips the ones already there", async () => {
     const { el, sent } = await openSelecting();
-    expect(el._bulkSelected.size).to.equal(3);
+    expect(el._bulk.selected.size).to.equal(3);
     sr(el).querySelector<HTMLElement>(".bulk-more")!.click();
     await el.updateComplete;
     const item = sr(el).querySelector<HTMLElement>(".popup-menu-item.bulk-move");
@@ -39,7 +40,7 @@ describe("tasks: bulk move via the selection bar's menu (#188)", () => {
     const moves = sent.filter((m) => m.type === "maintenance_supporter/task/move");
     expect(moves.length, "only the two Boiler tasks move").to.equal(2);
     expect(moves.every((m) => m.entry_id === "e1" && m.target_entry_id === "e2")).to.equal(true);
-    expect(el._bulkMode, "selection ends after the action").to.equal(false);
+    expect(el._bulk.mode, "selection ends after the action").to.equal(false);
   });
 
   it("a cancelled prompt moves nothing and keeps the selection", async () => {
@@ -51,6 +52,6 @@ describe("tasks: bulk move via the selection bar's menu (#188)", () => {
     sr(el).querySelector<HTMLElement>(".popup-menu-item.bulk-move")!.click();
     await new Promise((r) => setTimeout(r, 40));
     expect(sent.some((m) => m.type === "maintenance_supporter/task/move")).to.equal(false);
-    expect(el._bulkMode).to.equal(true);
+    expect(el._bulk.mode).to.equal(true);
   });
 });

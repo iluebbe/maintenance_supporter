@@ -100,7 +100,7 @@ async def test_ws_complete_records_reading_values(hass: HomeAssistant, global_en
     for i, value in enumerate((1000.0, 1123.5, 1250.0)):
         # Step past the manual-completion dedup window between readings.
         with patch(
-            "custom_components.maintenance_supporter.coordinator.time.monotonic",
+            "custom_components.maintenance_supporter.coordinator_lifecycle.time.monotonic",
             side_effect=(lambda off: lambda: real_monotonic() + off)(next(offsets)),
         ):
             await call_ws_handler(

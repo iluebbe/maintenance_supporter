@@ -29,6 +29,7 @@ from ..models.task_result import TaskResult
 from .aggregate import merged_tasks, task_results_of
 from .dates import INTERVAL_UNITS, import_day, local_date_from_iso, normalize_hhmm, parse_iso_date, stamp_instant
 from .global_options import get_default_warning_days
+from .numbers import is_number
 from .pause import pause_end_day, write_anchor
 from .reading_slots import parse_reading_slots_text, reading_slots_text
 from .sanitize import normalize_people
@@ -314,7 +315,7 @@ _HISTORY_COLUMNS = [
 
 def _csv_number(value: Any) -> str:
     """A number as a spreadsheet reads it: no trailing ``.0``, empty for none."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if not is_number(value):
         return ""
     return str(int(value)) if float(value).is_integer() else str(value)
 

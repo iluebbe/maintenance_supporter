@@ -851,8 +851,9 @@ def test_c11_a_series_count_stays_within_what_the_history_holds() -> None:
 def test_c11_the_dialog_caps_the_count_like_the_backend() -> None:
     from pathlib import Path
 
-    dialog = Path(__file__).parents[1] / "custom_components" / "maintenance_supporter" / "frontend-src" / "components" / "task-dialog.ts"
-    assert f'type="number" min="1" max="{MAX_SERIES_COUNT}"' in dialog.read_text(encoding="utf-8")
+    # The dialog's schedule section (the element is split into task-dialog/*.ts).
+    section = Path(__file__).parents[1] / "custom_components" / "maintenance_supporter" / "frontend-src" / "task-dialog" / "schedule-section.ts"
+    assert f'type="number" min="1" max="{MAX_SERIES_COUNT}"' in section.read_text(encoding="utf-8")
 
 
 def test_c11_the_history_trim_gives_up_completions_last() -> None:

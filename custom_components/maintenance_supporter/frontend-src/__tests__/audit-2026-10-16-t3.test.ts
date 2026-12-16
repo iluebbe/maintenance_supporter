@@ -33,7 +33,7 @@ import { miniSeriesKey } from "../helpers/trigger-entities";
 import { computeTrend } from "../renderers/progress";
 import { StatisticsService } from "../statistics-service";
 import type { TaskRow } from "../types";
-import { createMockHass } from "./_test-utils.js";
+import { captureToasts, createMockHass } from "./_test-utils.js";
 
 describe("P7: vacation changes made during a save are sent after it", () => {
   it("two quick exempt ticks both arrive", async () => {
@@ -106,8 +106,10 @@ describe("F10: the archive restore names an object that matched nothing", () => 
     const input = document.createElement("input");
     input.type = "file";
     Object.defineProperty(input, "files", { value: [new File(["x"], "docs.zip")] });
+    const toasts = captureToasts(el);
     await (el as unknown as { _importDocsArchive: (e: Event) => Promise<void> })._importDocsArchive({ target: input } as never);
-    const toast = (el as unknown as { _toast: string })._toast;
+    expect(toasts.length, "one toast").to.equal(1);
+    const toast = toasts[0].message;
     expect(toast.endsWith(t("settings_docs_import_unmatched", "en").replace("{names}", "Ghost, Shed"))).to.equal(true);
   });
 });

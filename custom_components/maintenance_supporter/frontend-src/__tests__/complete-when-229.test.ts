@@ -7,6 +7,10 @@
  * hold / auto-complete; Done when hydrates, saves, clears with null and
  * forgets the state when the entity changes; the task page shows the rule;
  * the completion's history note reads in the user's language.
+ *
+ * The dialog shows one section at a time: the choice sits in the sensor
+ * rule's section, Done when in "Completing it", so each test opens the one
+ * it reads.
  */
 
 import { expect, fixture, html } from "@open-wc/testing";
@@ -14,7 +18,7 @@ import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import { historyNoteText } from "../helpers/history-note.js";
 import { setLocale } from "../styles.js";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 // The dialog's private fields are driven directly, as the other dialog tests do.
@@ -64,6 +68,7 @@ describe("When the state ends (D#229): the dialog", () => {
     const { el } = await mountDialog();
     await el.openEdit("e", washerTask({ trigger_hold_until_done: true }) as never);
     await settle(el);
+    await openTaskSection(el, "trigger");
     const radios = endChoice(el);
     expect(radios.map((r) => r.value)).to.deep.equal(["ok", "done", "hold"]);
     expect(radios.find((r) => r.checked)!.value).to.equal("hold");
@@ -74,6 +79,8 @@ describe("When the state ends (D#229): the dialog", () => {
     const { el } = await mountDialog();
     await el.openEdit("e", washerTask({ trigger_target_changes: 30, auto_complete_on_recovery: true }) as never);
     await settle(el);
+    await openTaskSection(el, "trigger");
+    expect(!!el.shadowRoot!.querySelector(".trigger-section"), "the sensor rule's section is open").to.equal(true);
     expect(endChoice(el).length).to.equal(0);
     expect(el.shadowRoot!.textContent).to.contain("Auto-complete when the sensor recovers");
   });
@@ -82,6 +89,7 @@ describe("When the state ends (D#229): the dialog", () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e", washerTask({ auto_complete_on_recovery: true }) as never);
     await settle(el);
+    await openTaskSection(el, "trigger");
     expect(endChoice(el).find((r) => r.checked)!.value).to.equal("done");
 
     const hold = endChoice(el).find((r) => r.value === "hold")!;
@@ -95,6 +103,7 @@ describe("When the state ends (D#229): the dialog", () => {
 
     await el.openEdit("e", washerTask({ trigger_hold_until_done: true }) as never);
     await settle(el);
+    await openTaskSection(el, "trigger");
     const ok = endChoice(el).find((r) => r.value === "ok")!;
     ok.checked = true;
     ok.dispatchEvent(new Event("change"));
@@ -123,8 +132,9 @@ describe("Done when (D#229): the dialog", () => {
     await settle(el);
     expect(el._completeWhenEntity).to.equal("binary_sensor.washer_door");
     expect(el._completeWhenState).to.equal("on");
+    await openTaskSection(el, "completion");
     const field = el.shadowRoot!.querySelector(".completion-section .complete-when-field");
-    expect(field, "in the Completing it section").to.not.equal(null);
+    expect(!!field, "in the Completing it section").to.equal(true);
     expect(field!.textContent).to.contain("washer's door opens");
     await el._save();
     expect(lastUpdate(sent).complete_when).to.deep.equal({ entity_id: "binary_sensor.washer_door", to_state: "on" });

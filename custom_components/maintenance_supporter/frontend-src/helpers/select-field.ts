@@ -1,16 +1,16 @@
-/** A dropdown whose `<option>` template is written once: a native
- *  `<select>` (classic — the same element each place had), or with the beta
- *  UI Home Assistant's ha-select through ms-ha-select, which reads the
- *  options from that template. `onChange` sees `e.target.value` in both. */
+/** A dropdown whose `<option>` template is written once: Home Assistant's
+ *  ha-select through ms-ha-select, which reads the options from that
+ *  template, or, where HA has not registered it (helpers/ha-has), a native
+ *  `<select>`. `onChange` sees `e.target.value` in both. */
 
 import { html, nothing, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
 import { ref } from "lit/directives/ref.js";
-import { betaWith } from "./beta-ui";
+import { haHas } from "./ha-has";
 import "../components/ms-ha-select";
 
 export interface SelectFieldOptions {
-  /** HA's label (beta); the native select's aria-label. */
+  /** HA's label; the native select's aria-label. */
   label?: string;
   cls?: string;
   id?: string;
@@ -22,9 +22,9 @@ export interface SelectFieldOptions {
   onChange: (e: Event) => void;
 }
 
-/** Beta UI with HA's ha-select: the place leaves out its own label. */
+/** The dropdown is HA's ha-select: the place leaves out its own label. */
 export function selectIsHa(): boolean {
-  return betaWith("ha-select");
+  return haHas("ha-select");
 }
 
 export function selectField(o: SelectFieldOptions, options: unknown): TemplateResult {

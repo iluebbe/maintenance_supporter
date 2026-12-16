@@ -173,11 +173,13 @@ async def test_the_upload_view_marks_only_completion_photos(
         assert resp.status == 200, await resp.text()
         return docs.get((await resp.json())["id"])
 
+    # The first bytes of a JPEG: a photo has to be a picture (2.127.0).
+    jpeg = b"\xff\xd8\xff"
     admin = await hass_client()
-    assert (await _upload(admin, b"a", "completion")).get("completion_photo") is True
-    assert "completion_photo" not in await _upload(admin, b"b", None)
+    assert (await _upload(admin, jpeg + b"a", "completion")).get("completion_photo") is True
+    assert "completion_photo" not in await _upload(admin, jpeg + b"b", None)
     member = await hass_client(hass_read_only_access_token)
-    assert (await _upload(member, b"c", None)).get("completion_photo") is True
+    assert (await _upload(member, jpeg + b"c", None)).get("completion_photo") is True
 
 
 # ─── G1: a yearly task stays yearly ──────────────────────────────────────

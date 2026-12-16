@@ -539,6 +539,7 @@ async def test_export_covers_every_model_task_field(
         "history",  # dynamic Store; carried via include_history + asserted in the round-trip test
         "_trigger_active",  # runtime trigger state (never persisted)
         "_trigger_current_value",  # runtime trigger state (never persisted)
+        "_trigger_problem",  # why a template rule gives no answer right now (never persisted)
     }
     must_export = {f.name for f in dataclasses.fields(MaintenanceTask)} - NOT_EXPORTED
 

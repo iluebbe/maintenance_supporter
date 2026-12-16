@@ -149,7 +149,7 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
     if (!this._entryId || !this._data) return;
     const ok = await confirmAction(this.hass, {
       title: t("delete", this._lang),
-      message: await deleteObjectMessage(this.hass, this._entryId, this._lang),
+      message: await deleteObjectMessage(this.hass, this._entryId, this._data.object.name, this._lang),
       confirmText: t("delete", this._lang),
       danger: true,
     });
@@ -338,7 +338,7 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
     .task-list { display: flex; flex-direction: column; gap: 4px; max-height: 200px; overflow: auto; }
     .task-row {
       display: flex; align-items: center; gap: 10px;
-      padding: 8px; border-radius: var(--ms-radius-6, 6px); cursor: pointer;
+      padding: 8px; border-radius: var(--ha-border-radius-md, 8px); cursor: pointer;
       background: var(--secondary-background-color, rgba(255,255,255,0.03));
       transition: background 0.12s;
     }
@@ -348,12 +348,12 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
     .task-name { flex: 1; font-size: 14px; }
     .event-titles { color: var(--secondary-text-color); font-weight: 400; }
     .task-status { font-size: 11px; color: var(--secondary-text-color); text-transform: uppercase; }
-    .notes-body { white-space: pre-wrap; font-size: 13px; padding: 8px; background: var(--secondary-background-color); border-radius: var(--ms-radius-6, 6px); }
+    .notes-body { white-space: pre-wrap; font-size: 13px; padding: 8px; background: var(--secondary-background-color); border-radius: var(--ha-border-radius-md, 8px); }
     .notes-body ha-markdown { white-space: normal; }
     .actions { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--divider-color); }
     .actions .btn { flex: 1; }
     .btn {
-      padding: 8px; font-size: 13px; border-radius: var(--ms-radius-6, 6px); cursor: pointer;
+      padding: 8px; font-size: 13px; border-radius: var(--ha-border-radius-md, 8px); cursor: pointer;
       border: 1px solid var(--divider-color);
       background: var(--secondary-background-color, transparent);
       color: var(--primary-text-color); font-weight: 500;
@@ -365,7 +365,7 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
     .btn.danger { color: var(--error-color); }
     .btn ha-icon { --mdc-icon-size: 16px; }
     .loading { padding: 24px; text-align: center; color: var(--secondary-text-color); }
-    .error { padding: 8px; border-radius: var(--ms-radius-6, 6px); background: rgba(211,47,47,0.1); color: var(--error-color); font-size: 13px; }
+    .error { padding: 8px; border-radius: var(--ha-border-radius-md, 8px); background: rgba(211,47,47,0.1); color: var(--error-color); font-size: 13px; }
   `];
 }
 

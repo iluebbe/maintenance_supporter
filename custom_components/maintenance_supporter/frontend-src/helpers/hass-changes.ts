@@ -27,29 +27,68 @@ interface GateHost extends ReactiveControllerHost {
   hass?: object;
 }
 
+/** What a surface draws that is neither one of its own properties nor a
+ *  field of `hass` other than `states`: the entities it lists and what it
+ *  shows of them, and whatever else its draw reads (the day, a registry). A
+ *  flat list; two of them are the same when every entry is (`===`). */
+export type DrawnReads = readonly unknown[];
+
+export function sameReads(a: DrawnReads | undefined, b: DrawnReads): boolean {
+  if (!a || a.length !== b.length) return false;
+  for (let i = 0; i < b.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
 /** That rule for one element (the panel and every card): from
  *  `shouldUpdate`, `hold()` keeps back an update whose only change is a
  *  `hass` with new `states`, until HASS_STATES_REDRAW_MS after the last
  *  draw; then it draws once with the newest `hass`. Any other change draws
  *  at once and, through `release()` in `willUpdate`, takes the held change
- *  along as the changed `hass`. */
+ *  along as the changed `hass`.
+ *
+ *  With `reads` (the settings page): a surface that can say what it draws
+ *  from the states. Such a change is then held for as long as `reads` gives
+ *  what it gave at the last draw, with no timer: nothing the surface shows
+ *  has changed. When it gives something else the change draws at once. The
+ *  host hands on a name-less `requestUpdate()` through `drawNext()`: such a
+ *  request carries no changed property, so one that falls into the same
+ *  update as a new `hass` would be held with it. */
 export class StatesRedrawGate implements ReactiveController {
   /** The predecessor of the held change, handed on as the changed value. */
   private _held: object | undefined;
   private _timer = 0;
   private _lastDraw = 0;
+  /** With `reads`: what it gave at the last draw. */
+  private _drawn: DrawnReads | undefined;
+  /** A draw was asked for outright (`drawNext`): the next update draws. */
+  private _asked = false;
 
-  constructor(private readonly host: GateHost) {
+  constructor(
+    private readonly host: GateHost,
+    private readonly reads?: (hass: object) => DrawnReads,
+  ) {
     host.addController(this);
+  }
+
+  /** The next update draws whatever it carries (call from the host's
+   *  `requestUpdate` when it was given no property name). */
+  drawNext(): void {
+    this._asked = true;
   }
 
   /** Whether to hold this update back (call from `shouldUpdate`). */
   hold(changed: Map<PropertyKey, unknown>): boolean {
-    if (!this.host.hasUpdated || changed.size !== 1 || !changed.has("hass")) return false;
+    if (this._asked || !this.host.hasUpdated || changed.size !== 1 || !changed.has("hass")) return false;
     const old = changed.get("hass") as object | undefined;
     const cur = this.host.hass;
+    if (!old || !cur || !onlyStatesChanged(old, cur)) return false;
+    if (this.reads) {
+      if (!sameReads(this._drawn, this.reads(cur))) return false;
+      this._held ??= old;
+      return true;
+    }
     const wait = HASS_STATES_REDRAW_MS - (performance.now() - this._lastDraw);
-    if (!old || !cur || wait <= 0 || !onlyStatesChanged(old, cur)) return false;
+    if (wait <= 0) return false;
     this._held ??= old;
     if (!this._timer) {
       this._timer = window.setTimeout(() => {
@@ -73,7 +112,13 @@ export class StatesRedrawGate implements ReactiveController {
     }
   }
 
+  /** An update that draws has begun: it is the one that was asked for. */
+  hostUpdate(): void {
+    this._asked = false;
+  }
+
   hostUpdated(): void {
     this._lastDraw = performance.now();
+    if (this.reads && this.host.hass) this._drawn = this.reads(this.host.hass);
   }
 }

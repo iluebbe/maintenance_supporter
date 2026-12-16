@@ -12,7 +12,7 @@
 import { expect, fixture, html } from "@open-wc/testing";
 import "../components/task-dialog.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { createMockHass } from "./_test-utils.js";
+import { createMockHass, openTaskSection } from "./_test-utils.js";
 
 const PHASES = {
   swap: { name: "Swap disks" },
@@ -155,7 +155,8 @@ describe("task-dialog phases editor (#139)", () => {
       phases: PHASES,
       phase_sequence: SEQUENCE,
     } as any);
-    await el.updateComplete;
+    // The phases are edited in the completion's section.
+    await openTaskSection(el, "completion");
     const defs = el.shadowRoot!.querySelectorAll(".phase-def");
     expect(defs.length).to.equal(2);
     const chips = el.shadowRoot!.querySelectorAll(".phase-chip");

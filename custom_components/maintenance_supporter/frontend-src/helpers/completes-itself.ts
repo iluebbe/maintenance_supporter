@@ -23,17 +23,27 @@ interface TaskLike {
   trigger_config?: TriggerConfig | null;
 }
 
-/** A state rule that waits for one transition (a from- or a to-state): it
- *  ends when the entity leaves its alert state; a counter of changes does not. */
+/** Whether a side of a state rule names a state: a string, or a list that
+ *  is not empty (an empty list is any state, and true in JavaScript). */
+function namesStates(side: TriggerConfig["trigger_from_state"]): boolean {
+  return Array.isArray(side) ? side.length > 0 : !!side;
+}
+
+/** A state rule that waits for one transition (a from- or a to-state, one
+ *  or several): it ends when the entity leaves its alert state; a counter of
+ *  changes does not. */
 export function isStateLatch(tc: Pick<TriggerConfig, "type" | "trigger_target_changes" | "trigger_from_state" | "trigger_to_state"> | null | undefined): boolean {
-  return !!tc && tc.type === "state_change" && (tc.trigger_target_changes ?? 1) === 1 && !!(tc.trigger_from_state || tc.trigger_to_state);
+  return (
+    !!tc && tc.type === "state_change" && (tc.trigger_target_changes ?? 1) === 1 &&
+    (namesStates(tc.trigger_from_state) || namesStates(tc.trigger_to_state))
+  );
 }
 
 /** D#229: a rule whose verdict ends by itself can instead hold the task
  *  until it is done: a level or a state latch (helpers/completes_itself.py
  *  can_hold_until_done; the dialog kept its own list). */
 export function canHoldUntilDone(tc: Pick<TriggerConfig, "type" | "trigger_target_changes" | "trigger_from_state" | "trigger_to_state"> | null | undefined): boolean {
-  return !!tc && (tc.type === "threshold" || tc.type === "due_date" || isStateLatch(tc));
+  return !!tc && (tc.type === "threshold" || tc.type === "due_date" || tc.type === "template" || isStateLatch(tc));
 }
 
 /** Whether a trigger's verdict ends without a completion: a level (a

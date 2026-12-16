@@ -74,8 +74,7 @@ await p.waitForTimeout(2500);
 
 // 4. First completion with reading 1000 via the complete dialog.
 async function completeWithReading(value) {
-  // task row complete button (mwc-icon-button.btn-complete)
-  await p.locator("maintenance-supporter-panel .btn-complete").first().click();
+  await p.locator('maintenance-supporter-panel .task-row:not(.virt-sizer) .row-actions ha-button[variant="success"]').first().click();
   await p.waitForTimeout(1000);
   const cdlg = p.locator("maintenance-complete-dialog");
   const reading = cdlg.locator("label.field").filter({ hasText: /reading|ablese/i }).locator("input");

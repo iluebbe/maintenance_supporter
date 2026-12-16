@@ -3004,8 +3004,8 @@ async def test_options_add_task_sensor_state_change_flow(
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
         user_input={
-            CONF_TRIGGER_FROM_STATE: "off",
-            CONF_TRIGGER_TO_STATE: "on",
+            CONF_TRIGGER_FROM_STATE: ["off"],
+            CONF_TRIGGER_TO_STATE: ["on"],
             CONF_TRIGGER_TARGET_CHANGES: 5,
             CONF_TASK_WARNING_DAYS: 7,
             "go_back": False,

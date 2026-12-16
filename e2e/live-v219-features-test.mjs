@@ -55,7 +55,7 @@ await p.waitForTimeout(8000);
 const panel = p.locator("maintenance-supporter-panel");
 
 async function completeOnce() {
-  await panel.locator(".btn-complete").first().click();
+  await panel.locator('.task-row:not(.virt-sizer) .row-actions ha-button[variant="success"]').first().click();
   await p.waitForTimeout(900);
   const cdlg = p.locator("maintenance-complete-dialog");
   await cdlg.getByRole("button", { name: /^(complete|erledig)/i }).last().click();

@@ -464,7 +464,7 @@ export class MaintenanceSuggestedSetupsDialog extends LitElement {
     .list { display: flex; flex-direction: column; gap: 6px; }
     .row {
       display: flex; align-items: flex-start; gap: 10px; padding: 8px;
-      border: 1px solid var(--divider-color); border-radius: var(--ms-radius-6, 6px);
+      border: 1px solid var(--divider-color); border-radius: var(--ha-border-radius-md, 8px);
     }
     .row.off .row-main { opacity: 0.6; }
     .row input { margin-top: 2px; cursor: pointer; }
@@ -486,7 +486,7 @@ export class MaintenanceSuggestedSetupsDialog extends LitElement {
     .reset { font-size: 11px; color: var(--secondary-text-color); }
     .offers {
       display: flex; flex-direction: column; gap: 6px; padding: 8px;
-      border: 1px solid var(--primary-color); border-radius: var(--ms-radius-6, 6px);
+      border: 1px solid var(--primary-color); border-radius: var(--ha-border-radius-md, 8px);
     }
     .offers-title { font-weight: 500; font-size: 14px; }
     .offer { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; cursor: pointer; }

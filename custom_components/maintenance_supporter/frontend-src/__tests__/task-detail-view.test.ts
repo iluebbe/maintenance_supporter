@@ -66,7 +66,7 @@ function ctx(overrides: Partial<TaskDetailContext> = {}): TaskDetailContext {
     features: {
       adaptive: false, seasonal: false,
       environmental: false, budget: false, groups: false,
-      checklists: false, schedule_time: false, completion_actions: false, places: false, beta_editor: false,
+      checklists: false, schedule_time: false, completion_actions: false, places: false,
     },
     currencySymbol: "€",
     collapsedSections: new Set(),
@@ -163,9 +163,12 @@ describe("maintenance-task-detail-view", () => {
     let tab = "";
     const el = await mount(task(), ctx({ setActiveTab: (v) => { tab = v; } }));
     const tabs = [...el.querySelectorAll(".tab-bar .tab")] as HTMLElement[];
-    expect(tabs.length).to.equal(2);
+    // Overview, History and the Trace, which every task has.
+    expect(tabs.map((b) => b.textContent!.trim())).to.deep.equal(["Overview", "History", "Trace"]);
     tabs[1].click();
     expect(tab).to.equal("history");
+    tabs[2].click();
+    expect(tab).to.equal("trace");
   });
 
   it("re-renders when the task property changes", async () => {

@@ -1,0 +1,19 @@
+{
+  "type": "Type",
+  "interval": "Interval",
+  "interval_days": "{days} days",
+  "cal_last": "Last",
+  "cal_day": "Day",
+  "last_performed": "Last performed",
+  "due": "Due",
+  "never": "Never",
+  "manually_triggered": "Manually triggered maintenance task",
+  "sensor_triggered": "Sensor trigger activated for {name}",
+  "cleaning": "Cleaning",
+  "inspection": "Inspection",
+  "replacement": "Replacement",
+  "calibration": "Calibration",
+  "service": "Service",
+  "reading": "Reading",
+  "custom": "Custom"
+}

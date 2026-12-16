@@ -8,6 +8,9 @@
  *     active and records the task as done when it ends) shows "Completes
  *     itself" in the rows of the card and the panel instead of Complete and
  *     Skip; due by its safety interval, or with nothing to end, it keeps them.
+ *
+ * The choice sits in the dialog's sensor rule section, which the dialog
+ * tests open first.
  */
 
 import { expect, fixture, html, waitUntil } from "@open-wc/testing";
@@ -15,7 +18,7 @@ import "../components/task-dialog.js";
 import "../maintenance-card.js";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import { completesItself } from "../helpers/completes-itself";
-import { type SentMessage, createMockHass } from "./_test-utils.js";
+import { type SentMessage, createMockHass, openTaskSection } from "./_test-utils.js";
 import { mountPanel, obj, resetTaskSeq, sr, task } from "./_panel-utils.js";
 
 type Dialog = HTMLElement & {
@@ -57,6 +60,7 @@ describe("D#229 follow-up: a threshold and a date can hold until done", () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e", sensorTask({ type: "threshold", entity_id: "sensor.drawer", trigger_above: 80, auto_complete_on_recovery: true }) as never);
     await settle(el);
+    await openTaskSection(el, "trigger");
     expect(endChoice(el).map((r) => r.value)).to.deep.equal(["ok", "done", "hold"]);
     expect(endChoice(el).find((r) => r.checked)!.value).to.equal("done");
     expect(el.shadowRoot!.querySelector(".trigger-end .field-label")!.textContent).to.equal("When the value is back in range");
@@ -77,6 +81,7 @@ describe("D#229 follow-up: a threshold and a date can hold until done", () => {
     const { el } = await mountDialog();
     await el.openEdit("e", sensorTask({ type: "due_date", entity_id: "sensor.filter_due", trigger_days_before: 7, trigger_hold_until_done: true }) as never);
     await settle(el);
+    await openTaskSection(el, "trigger");
     expect(el.shadowRoot!.querySelector(".trigger-end .field-label")!.textContent).to.equal("When the device reports a later date");
     expect(endChoice(el).find((r) => r.checked)!.value).to.equal("hold");
   });
@@ -85,6 +90,8 @@ describe("D#229 follow-up: a threshold and a date can hold until done", () => {
     const { el, sent } = await mountDialog();
     await el.openEdit("e", sensorTask({ type: "counter", entity_id: "sensor.cycles", trigger_target_value: 30, trigger_hold_until_done: true }) as never);
     await settle(el);
+    await openTaskSection(el, "trigger");
+    expect(!!el.shadowRoot!.querySelector(".trigger-section"), "the sensor rule's section is open").to.equal(true);
     expect(endChoice(el).length).to.equal(0);
     expect(el.shadowRoot!.textContent).to.contain("Auto-complete when the sensor recovers");
     await el._save();

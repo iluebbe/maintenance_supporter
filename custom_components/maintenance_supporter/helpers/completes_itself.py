@@ -22,7 +22,7 @@ from ..const import CONF_TRIGGER_HOLD_UNTIL_DONE
 #: Trigger types whose verdict is a level of the reading: it ends when the
 #: reading does (BaseTrigger.holds_level; tests/test_completes_itself_250 pins
 #: the two together).
-LEVEL_TRIGGER_TYPES = frozenset({"threshold", "due_date"})
+LEVEL_TRIGGER_TYPES = frozenset({"threshold", "due_date", "template"})
 
 
 def is_state_latch(trigger_config: Mapping[str, Any] | None) -> bool:

@@ -484,8 +484,8 @@ async def test_add_sensor_state_change_task_via_options(
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
         user_input={
-            CONF_TRIGGER_FROM_STATE: "off",
-            CONF_TRIGGER_TO_STATE: "on",
+            CONF_TRIGGER_FROM_STATE: ["off"],
+            CONF_TRIGGER_TO_STATE: ["on"],
             CONF_TRIGGER_TARGET_CHANGES: 10,
             CONF_TASK_WARNING_DAYS: 7,
         },
@@ -1641,7 +1641,7 @@ async def test_edit_trigger_keeps_hold_until_done(
         CONF_TRIGGER_TARGET_CHANGES: 1,
         "trigger_hold_until_done": True,
     }
-    resave = {CONF_TRIGGER_TO_STATE: "finished", CONF_TRIGGER_TARGET_CHANGES: 1}
+    resave = {CONF_TRIGGER_TO_STATE: ["finished"], CONF_TRIGGER_TARGET_CHANGES: 1}
     tc = await _edit_state_change_trigger(hass, global_config_entry, object_config_entry, stored, resave)
     assert tc["trigger_hold_until_done"] is True
     assert "auto_complete_on_recovery" not in tc
@@ -1660,7 +1660,7 @@ async def test_edit_trigger_auto_complete_replaces_hold(
         CONF_TRIGGER_TO_STATE: "finished",
         "trigger_hold_until_done": True,
     }
-    submit = {CONF_TRIGGER_TO_STATE: "finished", CONF_TRIGGER_TARGET_CHANGES: 1, "auto_complete_on_recovery": True}
+    submit = {CONF_TRIGGER_TO_STATE: ["finished"], CONF_TRIGGER_TARGET_CHANGES: 1, "auto_complete_on_recovery": True}
     tc = await _edit_state_change_trigger(hass, global_config_entry, object_config_entry, stored, submit)
     assert tc["auto_complete_on_recovery"] is True
     assert "trigger_hold_until_done" not in tc
@@ -1679,10 +1679,99 @@ async def test_edit_trigger_counting_drops_hold(
         CONF_TRIGGER_TO_STATE: "finished",
         "trigger_hold_until_done": True,
     }
-    submit = {CONF_TRIGGER_TO_STATE: "finished", CONF_TRIGGER_TARGET_CHANGES: 30}
+    submit = {CONF_TRIGGER_TO_STATE: ["finished"], CONF_TRIGGER_TARGET_CHANGES: 30}
     tc = await _edit_state_change_trigger(hass, global_config_entry, object_config_entry, stored, submit)
     assert tc[CONF_TRIGGER_TARGET_CHANGES] == 30
     assert "trigger_hold_until_done" not in tc
+
+
+@pytest.mark.parametrize(
+    ("submit", "from_state", "to_state"),
+    [
+        # Several states on a side are stored as a list, in the order ticked.
+        ({CONF_TRIGGER_FROM_STATE: ["off", "standby"], CONF_TRIGGER_TO_STATE: ["running"]}, ["off", "standby"], "running"),
+        # One state is the plain string it always was.
+        ({CONF_TRIGGER_TO_STATE: ["Finished "]}, None, "finished"),
+        # Typed twice, in another case: one state.
+        ({CONF_TRIGGER_TO_STATE: ["error", "ERROR", " stuck"]}, None, ["error", "stuck"]),
+        # Nothing ticked: any state.
+        ({CONF_TRIGGER_FROM_STATE: [], CONF_TRIGGER_TO_STATE: []}, None, None),
+        # No more than the WebSocket validation takes, none longer than a state is.
+        ({CONF_TRIGGER_TO_STATE: [f"s{i}" for i in range(12)]}, None, [f"s{i}" for i in range(8)]),
+        ({CONF_TRIGGER_TO_STATE: ["x" * 256, "on"]}, None, "on"),
+    ],
+)
+async def test_edit_trigger_takes_several_states(
+    hass: HomeAssistant,
+    global_config_entry: ConfigEntry,
+    object_config_entry: ConfigEntry,
+    submit: dict,
+    from_state: str | list[str] | None,
+    to_state: str | list[str] | None,
+) -> None:
+    """#167 follow-up: each side of a state-change rule takes one state or
+    several. The form's pickers hand over a list; it is stored the way the
+    panel stores it (one state a string, several a list, none no key)."""
+    hass.states.async_set("sensor.washer", "off")
+    stored = {"type": TriggerType.STATE_CHANGE, "entity_id": "sensor.washer", "entity_ids": ["sensor.washer"], CONF_TRIGGER_TO_STATE: "done"}
+    tc = await _edit_state_change_trigger(
+        hass, global_config_entry, object_config_entry, stored, {CONF_TRIGGER_TARGET_CHANGES: 1, **submit}
+    )
+    assert tc.get(CONF_TRIGGER_FROM_STATE) == from_state
+    assert tc.get(CONF_TRIGGER_TO_STATE) == to_state
+    assert (CONF_TRIGGER_FROM_STATE in tc) == (from_state is not None)
+    assert (CONF_TRIGGER_TO_STATE in tc) == (to_state is not None)
+
+
+async def test_edit_trigger_shows_the_stored_states(
+    hass: HomeAssistant,
+    global_config_entry: ConfigEntry,
+    object_config_entry: ConfigEntry,
+) -> None:
+    """The form opens with the stored states ticked: a stored list as it is,
+    a stored single state as a list of one (the picker takes several), and a
+    side that names none is left empty."""
+    hass.states.async_set("sensor.washer", "off")
+    result, task_id = await _navigate_to_task_action(hass, global_config_entry, object_config_entry)
+    new_data = dict(object_config_entry.data)
+    new_tasks = dict(new_data[CONF_TASKS])
+    stored = {
+        "type": TriggerType.STATE_CHANGE,
+        "entity_id": "sensor.washer",
+        "entity_ids": ["sensor.washer"],
+        CONF_TRIGGER_FROM_STATE: "off",
+        CONF_TRIGGER_TO_STATE: ["wash", "rinse"],
+    }
+    new_tasks[task_id] = {**new_tasks[task_id], "trigger_config": stored}
+    hass.config_entries.async_update_entry(object_config_entry, data={**new_data, CONF_TASKS: new_tasks})
+    await hass.async_block_till_done()
+
+    result, _ = await _navigate_to_task_action(hass, global_config_entry, object_config_entry, skip_setup=True)
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {"next_step_id": "edit_trigger"})
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {"next_step_id": "edit_trigger_proceed"})
+    result = await hass.config_entries.options.async_configure(result["flow_id"], user_input={CONF_TRIGGER_ENTITY: ["sensor.washer"]})
+    result = await hass.config_entries.options.async_configure(result["flow_id"], user_input={CONF_TRIGGER_ATTRIBUTE: "_state"})
+    result = await hass.config_entries.options.async_configure(result["flow_id"], user_input={CONF_TRIGGER_TYPE: TriggerType.STATE_CHANGE})
+    assert result["step_id"] == "opt_trigger_state_change"
+
+    fields = {str(key): key for key in result["data_schema"].schema}
+    shown = {name: (key.description or {}).get("suggested_value") for name, key in fields.items()}
+    assert shown[CONF_TRIGGER_FROM_STATE] == ["off"]
+    assert shown[CONF_TRIGGER_TO_STATE] == ["wash", "rinse"]
+    for name in (CONF_TRIGGER_FROM_STATE, CONF_TRIGGER_TO_STATE):
+        picker = result["data_schema"].schema[fields[name]]
+        assert picker.config["multiple"] is True, name
+        assert picker.config["entity_id"] == "sensor.washer", name
+
+    # Submitted as shown, the rule is stored as it was.
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        user_input={CONF_TASK_WARNING_DAYS: 7, CONF_TRIGGER_TARGET_CHANGES: 1, **{k: shown[k] for k in (CONF_TRIGGER_FROM_STATE, CONF_TRIGGER_TO_STATE)}},
+    )
+    assert result["step_id"] == "task_action"
+    tc = object_config_entry.data[CONF_TASKS][task_id]["trigger_config"]
+    assert tc[CONF_TRIGGER_FROM_STATE] == "off"
+    assert tc[CONF_TRIGGER_TO_STATE] == ["wash", "rinse"]
 
 
 @pytest.mark.parametrize(("auto_complete", "held"), [(False, True), (True, False)])

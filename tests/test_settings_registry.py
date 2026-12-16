@@ -53,6 +53,7 @@ _EXPECTED_STR_MAX_LENGTHS = {
     "notify_scope_view_id": 64,
     "notify_extra_data": 2000,  # #165 extra-data template
     "notify_completed": 16,  # #173 follow-up: off | automatic | all
+    "notify_completed_people": 16,  # D#298: household | others | everyone
     "parts_cost_mode": 16,  # #104: purchase | use
     "row_action_style": 32,
     "part_search_url_template": 500,  # D#182 user-settable shopping search
@@ -75,7 +76,7 @@ def test_str_max_lengths_frozen() -> None:
 
 
 def test_allowed_keys_count_and_types() -> None:
-    # 68 writable settings, each mapped to a concrete Python type
+    # The writable settings, each mapped to a concrete Python type
     # (#169 follow-up added the dict-typed member_display; #165 the two
     # notification-hook settings; #180 battery_recovered_percent; D#182
     # part_search_url_template; #181 follow-up battery_auto_record_recovery;
@@ -84,7 +85,10 @@ def test_allowed_keys_count_and_types() -> None:
     # battery_low_delay_minutes; #231 mirror_todo_default_entities; #233
     # follow-up shared_device_user_ids; 2026-10 advanced_beta_editor_visible;
     # D#248 notification_title_prefix; #251 notification_language; D#277 the
-    # weekend's four quiet-hours settings; #273 todo_person_lists).
+    # weekend's four quiet-hours settings; #273 todo_person_lists; 2.127.0
+    # dropped advanced_beta_editor_visible with the classic look and
+    # row_action_notice_pending with the icon rows; D#298
+    # notify_completed_people).
     assert len(ALLOWED_SETTING_KEYS) == 77
     assert all(isinstance(t, type) for t in ALLOWED_SETTING_KEYS.values())
     # No duplicate keys crept into the spec tuple.

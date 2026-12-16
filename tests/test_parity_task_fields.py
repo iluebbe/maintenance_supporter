@@ -22,6 +22,9 @@ from custom_components.maintenance_supporter import const
 
 ROOT = Path(__file__).resolve().parent.parent / "custom_components" / "maintenance_supporter"
 DIALOG_TS = ROOT / "frontend-src" / "components" / "task-dialog.ts"
+# The dialog's save payload and its sibling WS messages (the element is split
+# into frontend-src/task-dialog/*.ts; _savePayload returns buildSavePayload).
+DIALOG_SAVE_TS = ROOT / "frontend-src" / "task-dialog" / "save-payload.ts"
 CONFIG_FLOW_SOURCES = [
     # config_flow_options_task.py was split into sibling mixin modules; scan them
     # all (the glob keeps this correct if the split grows further).
@@ -131,11 +134,16 @@ def _resolve_conf(name: str) -> str | None:
 
 
 def _panel_fields() -> set[str]:
-    src = DIALOG_TS.read_text(encoding="utf-8")
-    # Isolate the save payload builder (_save sends what _savePayload
-    # returns — DRY round 4 split it out) so unrelated `data.` uses
-    # elsewhere don't leak in.
-    start = src.index("private _savePayload(")
+    # _save sends what _savePayload returns (DRY round 4 split it out), and
+    # that is buildSavePayload of task-dialog/save-payload.ts.
+    dialog = DIALOG_TS.read_text(encoding="utf-8")
+    delegate = dialog[dialog.index("private _savePayload(") :]
+    assert "return buildSavePayload(this);" in delegate[: delegate.index("}")], "the dialog's _savePayload is buildSavePayload"
+    assert "(this._savePayload())" in dialog, "the dialog's _save sends _savePayload()"
+    src = DIALOG_SAVE_TS.read_text(encoding="utf-8")
+    # Isolate the save payload builder so unrelated `data.` uses elsewhere
+    # don't leak in.
+    start = src.index("export function buildSavePayload(")
     end = src.index("return data;", start)
     body = src[start:end]
 
@@ -150,9 +158,10 @@ def _panel_fields() -> set[str]:
     result = {_PANEL_KEY_ALIASES.get(f, f) for f in fields}
 
     # Fields the dialog maintains via a sibling WS endpoint (whole-file scan,
-    # since these calls live outside _save).
+    # since these messages are built outside the payload builder; the dialog's
+    # _save sends them).
     for endpoint, storage_key in _PANEL_SIBLING_WS.items():
-        if f'"maintenance_supporter/{endpoint}"' in src:
+        if f'"maintenance_supporter/{endpoint}"' in src + dialog:
             result.add(storage_key)
     return result
 

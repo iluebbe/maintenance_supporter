@@ -115,7 +115,7 @@
           "schedule_type": "일정 유형",
           "custom_icon": "작업 아이콘",
           "go_back": "뒤로 가기",
-          "reading_unit": "측정 단위(측정형 작업용, 예: kWh)"
+          "reading_unit": "측정 단위(예: kWh, km)"
         },
         "data_description": {
           "name": "이 작업을 설명하는 이름입니다(예: '필터 청소', '엔진 오일 교환').",
@@ -371,6 +371,27 @@
           "go_back": "저장하지 않고 트리거 유형 선택으로 돌아갑니다."
         }
       },
+      "trigger_template": {
+        "title": "템플릿 규칙",
+        "description": "이 템플릿이 참인 동안 작업 기한이 됩니다. 템플릿은 참 또는 거짓을 내야 합니다. 예:\n\n`{example}`\n\n템플릿 규칙은 자체 엔티티를 지켜보지 않습니다.",
+        "data": {
+          "value_template": "템플릿",
+          "interval_days": "안전 주기",
+          "interval_unit": "주기 단위",
+          "trigger_combinator": "트리거와 간격 결합",
+          "warning_days": "기한 전 경고 일수",
+          "go_back": "뒤로 가기",
+          "auto_complete_on_recovery": "센서가 정상으로 돌아오면 자동 완료"
+        },
+        "data_description": {
+          "value_template": "on 같은 글자, 숫자, 오류는 답이 아닙니다. 그때는 작업이 그대로 유지됩니다. 템플릿이 읽는 엔티티를 사용할 수 없는 동안에는 거짓을 세지 않습니다.",
+          "interval_days": "센서 트리거에 더해 사용하는 시간 기반 안전 주기입니다(선택 사항).",
+          "interval_unit": "주기의 단위: 일, 주, 개월 또는 년. 개월과 년은 달력을 따릅니다.",
+          "trigger_combinator": "먼저 충족(기본값): 트리거 또는 경과한 간격이 작업을 기한 도래로 만듭니다. 둘 다 필요: 트리거가 발동하고 간격이 경과해야 기한이 됩니다.",
+          "warning_days": "기한 전에 경고를 표시할 일수입니다.",
+          "go_back": "저장하지 않고 트리거 유형 선택으로 돌아갑니다."
+        }
+      },
       "compound_logic": {
         "title": "복합 트리거",
         "description": "여러 조건을 결합하는 방식을 선택하세요.",
@@ -548,7 +569,11 @@
       "nfc_tag_duplicate": "이 NFC 태그는 이미 다른 작업에 연결되어 있습니다.",
       "invalid_shopping_list_entity": "쇼핑 목록은 할 일 엔티티(todo.…)여야 합니다.",
       "invalid_schedule": "일정이 완성되지 않았습니다 — 요일을 하나 이상 선택하세요(캘린더 기반 작업은 캘린더를 선택).",
-      "invalid_delta_target": "누적 사용량을 셀 때(델타 모드) 목표값은 0보다 커야 합니다."
+      "invalid_delta_target": "누적 사용량을 셀 때(델타 모드) 목표값은 0보다 커야 합니다.",
+      "template_missing": "템플릿을 입력하세요. 고정된 글자는 바뀌지 않으므로 규칙이 될 수 없습니다.",
+      "template_too_long": "템플릿이 너무 깁니다(최대 {max}자).",
+      "template_invalid": "템플릿이 동작하지 않습니다: {reason}",
+      "template_not_boolean": "템플릿 결과가 {result}입니다. 참이나 거짓이 아닙니다."
     },
     "abort": {
       "already_configured": "이 유지보수 대상은 이미 구성되어 있습니다.",
@@ -605,8 +630,7 @@
           "advanced_checklists_visible": "체크리스트",
           "advanced_schedule_time_visible": "시간대 지정 일정",
           "advanced_completion_actions_visible": "완료 동작",
-          "advanced_places_visible": "장소",
-          "advanced_beta_editor_visible": "새 디자인 및 작업 편집기"
+          "advanced_places_visible": "장소"
         },
         "data_description": {
           "advanced_adaptive_visible": "작업에 대한 EWA, Weibull 분석 및 주기 제안을 표시합니다.",
@@ -617,8 +641,7 @@
           "advanced_checklists_visible": "단계별 완료를 위한 작업 체크리스트를 표시합니다.",
           "advanced_schedule_time_visible": "작업이 자정이 아닌 특정 시각에 기한 초과가 되도록 허용합니다.",
           "advanced_completion_actions_visible": "완료 시 작업별 HA 동작 실행 + 사전 설정값이 있는 빠른 완료 QR.",
-          "advanced_places_visible": "다른 장소(Home Assistant 구역)에서 관리하는 개체: 누군가 그곳에 있을 때만 알림을 보내고, 도착하면 메시지를 보냅니다.",
-          "advanced_beta_editor_visible": "패널 전체에 Home Assistant 기본 컨트롤을 사용하고, 자동화 편집기처럼 작업을 규칙으로 표시하며, 각 작업의 추적을 기록합니다. 기본적으로 켜짐; 끄면 클래식 디자인으로 돌아갑니다."
+          "advanced_places_visible": "다른 장소(Home Assistant 구역)에서 관리하는 개체: 누군가 그곳에 있을 때만 알림을 보내고, 도착하면 메시지를 보냅니다."
         }
       },
       "panel_access": {
@@ -700,10 +723,12 @@
           "max_notifications_per_day": "하루 최대 알림 수",
           "notification_bundling_enabled": "알림 묶어 보내기",
           "notification_bundle_threshold": "묶음 기준 수",
+          "notification_walk_enabled": "버튼을 누르면 다음 작업 보내기",
           "notification_title_style": "알림 제목 스타일",
           "notification_title_prefix": "알림 제목 접두사",
           "notification_language": "알림 언어",
           "notify_completed": "완료 알림",
+          "notify_completed_people": "작업 구성원에게 완료 알림",
           "notify_event_only": "이벤트만 발생시키고 직접 보내지 않음",
           "notify_extra_data": "추가 알림 데이터(템플릿)",
           "reminder_lead_days": "추가 알림 (기한 전 일수)",
@@ -722,10 +747,12 @@
           "max_notifications_per_day": "하루에 보낼 최대 알림 수입니다. 0으로 설정하면 무제한입니다.",
           "notification_bundling_enabled": "여러 작업이 주의가 필요할 때 하나의 요약 알림으로 보냅니다.",
           "notification_bundle_threshold": "묶음 알림을 보내기 위한 최소 작업 수입니다.",
+          "notification_walk_enabled": "알림에서 완료, 건너뛰기 또는 다시 알림을 누르면 다음으로 가장 급한 작업의 알림이 자체 간격을 기다리지 않고 바로 전송됩니다. 휴대폰에서 목록을 차례로 처리할 수 있습니다. 방해 금지 시간, 휴가 모드, 일일 한도는 그대로 적용됩니다.",
           "notification_title_style": "알림의 제목으로 표시할 내용입니다. 기본값은 상태별 문구(예: '유지보수 기한 초과!')를 유지합니다. 휴대폰에 알림이 쌓일 때는 대상 이름/작업 이름이 도움이 됩니다.",
           "notification_title_prefix": "모든 제목 스타일에서 각 알림 제목 앞에 붙습니다. 예를 들어 휴대폰이 여러 Home Assistant에서 알림을 받을 때 집 이름을 넣으세요. 비우면 접두사 없음.",
           "notification_language": "알림 제목, 내용, 버튼의 언어입니다. Home Assistant 언어 = 기존과 동일. 패널은 각 사용자의 언어를 유지합니다.",
           "notify_completed": "작업이 완료되면 사유와 함께 가족에게 알립니다(패널, QR/NFC 스캔, 할 일 목록, 음성, 센서 복구 등). \"자동만\"은 현장에서 아무도 하지 않은 완료만 알립니다: 센서 복구, 쇼핑 목록 체크, 자동화의 서비스 호출.",
+          "notify_completed_people": "구성원이 있는 작업(교대 방식, \"공유 대상\" 또는 담당자)에서는 구성원 자신의 휴대폰으로도 완료 알림이 전송됩니다. \"다른 구성원\"을 선택하면 작업을 완료한 사람은 제외됩니다. \"모든 구성원\"을 선택하면 자신의 작업이 아니어도 완료한 사람에게 항상 전송됩니다. 방해 금지 시간, 작업 음소거, 일일 한도는 가정용 메시지와 똑같이 적용되며, 한 번의 완료는 한 번으로 계산됩니다. 완료 알림이 꺼져 있는 동안에는 효과가 없습니다.",
           "notify_event_only": "모든 알림은 maintenance_supporter_notification 이벤트를 발생시킵니다. 켜면 전달 전체를 자동화가 담당합니다. 반복 간격, 무음 시간, 일일 한도는 여전히 이벤트 발생 시점을 결정합니다.",
           "notify_extra_data": "Jinja가 포함된 JSON 또는 YAML로, 모든 notify 호출의 data에 병합됩니다(사용자 키가 우선). 변수: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
           "reminder_lead_days": "쉼표로 구분한 사전 알림 시점입니다. 예: 14, 3, 0 — 해당하는 날마다 추가 알림이 한 번 발송됩니다. 비워두면 꺼짐.",
@@ -845,7 +872,7 @@
           "nfc_tag_id": "NFC 태그 ID",
           "go_back": "뒤로 가기",
           "interval_anchor": "주기 기준점",
-          "reading_unit": "측정 단위(측정형 작업용, 예: kWh)",
+          "reading_unit": "측정 단위(예: kWh, km)",
           "readings_text": "검침 항목 (한 줄에 하나: 이름 | 단위)",
           "season_months": "계절 기간(월)",
           "ends_count": "종료 횟수(반복 횟수)",
@@ -1055,7 +1082,7 @@
           "schedule_type": "일정 유형",
           "custom_icon": "작업 아이콘",
           "go_back": "뒤로 가기",
-          "reading_unit": "측정 단위(측정형 작업용, 예: kWh)"
+          "reading_unit": "측정 단위(예: kWh, km)"
         },
         "data_description": {
           "name": "이 작업을 설명하는 이름입니다(예: '필터 청소', '엔진 오일 교환').",
@@ -1317,6 +1344,26 @@
           "warning_days": "기한 전에 경고를 표시할 일수입니다."
         }
       },
+      "opt_trigger_template": {
+        "title": "템플릿 규칙",
+        "description": "이 템플릿이 참인 동안 작업 기한이 됩니다. 템플릿은 참 또는 거짓을 내야 합니다. 예:\n\n`{example}`\n\n템플릿 규칙은 자체 엔티티를 지켜보지 않습니다.",
+        "data": {
+          "value_template": "템플릿",
+          "interval_days": "안전 주기",
+          "interval_unit": "주기 단위",
+          "trigger_combinator": "트리거와 간격 결합",
+          "warning_days": "기한 전 경고 일수",
+          "go_back": "뒤로 가기",
+          "auto_complete_on_recovery": "센서가 정상으로 돌아오면 자동 완료"
+        },
+        "data_description": {
+          "value_template": "on 같은 글자, 숫자, 오류는 답이 아닙니다. 그때는 작업이 그대로 유지됩니다. 템플릿이 읽는 엔티티를 사용할 수 없는 동안에는 거짓을 세지 않습니다.",
+          "interval_days": "센서 트리거에 더해 사용하는 시간 기반 안전 주기입니다(선택 사항).",
+          "interval_unit": "주기의 단위: 일, 주, 개월 또는 년. 개월과 년은 달력을 따릅니다.",
+          "trigger_combinator": "먼저 충족(기본값): 트리거 또는 경과한 간격이 작업을 기한 도래로 만듭니다. 둘 다 필요: 트리거가 발동하고 간격이 경과해야 기한이 됩니다.",
+          "warning_days": "기한 전에 경고를 표시할 일수입니다."
+        }
+      },
       "object_settings": {
         "title": "대상 설정",
         "description": "대상 정보를 편집합니다.",
@@ -1423,7 +1470,11 @@
       "invalid_search_template": "검색 링크는 {q}를 포함한 http(s) URL이어야 합니다.",
       "invalid_schedule": "일정이 완성되지 않았습니다 — 요일을 하나 이상 선택하세요(캘린더 기반 작업은 캘린더를 선택).",
       "invalid_delta_target": "누적 사용량을 셀 때(델타 모드) 목표값은 0보다 커야 합니다.",
-      "invalid_reminder_lead_days": "0~365 사이의 정수 일수를 쉼표로 구분해 입력하세요(예: 14, 3, 0)."
+      "invalid_reminder_lead_days": "0~365 사이의 정수 일수를 쉼표로 구분해 입력하세요(예: 14, 3, 0).",
+      "template_missing": "템플릿을 입력하세요. 고정된 글자는 바뀌지 않으므로 규칙이 될 수 없습니다.",
+      "template_too_long": "템플릿이 너무 깁니다(최대 {max}자).",
+      "template_invalid": "템플릿이 동작하지 않습니다: {reason}",
+      "template_not_boolean": "템플릿 결과가 {result}입니다. 참이나 거짓이 아닙니다."
     },
     "abort": {
       "entity_unavailable": "선택한 엔티티를 지금 사용할 수 없습니다. 상태를 보고하면 다시 시도하세요.",
@@ -1795,6 +1846,7 @@
         "runtime": "가동 시간",
         "due_date": "만기일(센서가 보고)",
         "idle": "무변화 (며칠째 아무 일 없음)",
+        "template": "템플릿 (참 또는 거짓)",
         "compound": "복합(여러 조건)"
       }
     },
@@ -1823,6 +1875,13 @@
         "all": "모든 완료"
       }
     },
+    "notify_completed_people": {
+      "options": {
+        "household": "가정용 서비스만",
+        "others": "작업의 다른 구성원에게도",
+        "everyone": "작업의 모든 구성원에게도, 완료한 사람에게는 항상"
+      }
+    },
     "notification_title_style": {
       "options": {
         "default": "기본(상태별 제목)",
@@ -1833,8 +1892,7 @@
     "row_action_style": {
       "options": {
         "buttons_compact": "버튼 (휴대폰에서는 아이콘만)",
-        "buttons": "텍스트가 있는 버튼",
-        "icons": "아이콘 (기본)"
+        "buttons": "텍스트가 있는 버튼"
       }
     },
     "objects_table_columns": {
@@ -2310,6 +2368,206 @@
           "description": "완전히 없어진 수량. 비워 두면 하나."
         }
       }
+    },
+    "snooze_task": {
+      "name": "다시 알림 설정",
+      "description": "설정의 다시 알림 대기 시간 동안 작업의 알림을 음소거합니다. 기한과 상태는 그대로 유지됩니다.",
+      "fields": {
+        "entity_id": {
+          "name": "작업",
+          "description": "하나 이상의 유지보수 작업 센서입니다."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "작업 연기",
+      "description": "작업의 현재 기한을 이후 날짜로 옮깁니다. 작업의 주기는 그대로이며, 다음에 완료하면 연기가 끝납니다.",
+      "fields": {
+        "entity_id": {
+          "name": "작업",
+          "description": "하나 이상의 유지보수 작업 센서입니다."
+        },
+        "until": {
+          "name": "새 예정일",
+          "description": "작업의 기한이 대신 도래하는 날짜입니다. 과거 날짜는 안 되며 최대 10년 뒤까지 가능합니다."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "작업 일시 중지",
+      "description": "한동안 사용하지 않는 것을 위해 작업의 일정을 멈춥니다. 재개할 때까지 기한이 도래하지 않고, 센서를 감시하지 않으며, 알림도 보내지 않습니다.",
+      "fields": {
+        "entity_id": {
+          "name": "작업",
+          "description": "하나 이상의 유지보수 작업 센서입니다."
+        },
+        "until": {
+          "name": "재개일",
+          "description": "일시 중지가 자동으로 끝나는 날짜입니다. 지정하지 않으면 재개할 때까지 작업이 일시 중지된 상태로 유지됩니다."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "작업 재개",
+      "description": "작업의 일시 중지를 끝냅니다. 반복 작업은 오늘부터 새 주기를 시작합니다.",
+      "fields": {
+        "entity_id": {
+          "name": "작업",
+          "description": "하나 이상의 유지보수 작업 센서입니다."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "대상 일시 중지",
+      "description": "예를 들어 겨울 동안 대상과 그 모든 작업의 일정을 멈춥니다. 재개할 때까지 기한이 도래하는 작업이 없고 알림도 보내지 않습니다.",
+      "fields": {
+        "entry_id": {
+          "name": "대상",
+          "description": "유지보수 대상입니다."
+        },
+        "until": {
+          "name": "재개일",
+          "description": "일시 중지가 자동으로 끝나는 날짜입니다. 지정하지 않으면 재개할 때까지 대상이 일시 중지된 상태로 유지됩니다."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "대상 재개",
+      "description": "대상의 일시 중지를 끝냅니다. 해당 대상의 반복 작업은 오늘부터 새 주기를 시작합니다.",
+      "fields": {
+        "entry_id": {
+          "name": "대상",
+          "description": "유지보수 대상입니다."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "휴가 모드 설정",
+      "description": "휴가 모드를 켜거나 끄고 날짜를 설정합니다. 휴가 기간과 버퍼 동안 알림이 일시 중지됩니다. 제공한 필드만 변경됩니다.",
+      "fields": {
+        "enabled": {
+          "name": "휴가 모드",
+          "description": "휴가 모드가 켜져 있는지 여부입니다."
+        },
+        "start": {
+          "name": "시작",
+          "description": "휴가의 첫날입니다."
+        },
+        "end": {
+          "name": "종료",
+          "description": "휴가의 마지막 날입니다. 시작일보다 앞설 수 없습니다."
+        },
+        "buffer_days": {
+          "name": "버퍼 (일)",
+          "description": "돌아온 뒤 알림을 며칠 더 일시 중지할지입니다."
+        }
+      }
+    },
+    "update_object": {
+      "name": "대상 업데이트",
+      "description": "유지보수 대상의 세부 정보를 변경합니다. 제공한 필드만 변경됩니다.",
+      "fields": {
+        "entry_id": {
+          "name": "대상",
+          "description": "유지보수 대상입니다."
+        },
+        "name": {
+          "name": "이름",
+          "description": "대상/기기의 이름입니다."
+        },
+        "area_id": {
+          "name": "구역",
+          "description": "기기를 할당할 구역입니다."
+        },
+        "manufacturer": {
+          "name": "제조사",
+          "description": "대상의 제조사입니다."
+        },
+        "model": {
+          "name": "모델",
+          "description": "모델명 또는 모델 번호입니다."
+        },
+        "serial_number": {
+          "name": "일련번호",
+          "description": "대상의 일련번호입니다."
+        },
+        "installation_date": {
+          "name": "설치일",
+          "description": "이 대상을 설치했거나 구입한 날짜입니다."
+        },
+        "warranty_expiry": {
+          "name": "보증 만료일",
+          "description": "보증 만료일입니다(자산 추적과 알림에 사용)."
+        },
+        "documentation_url": {
+          "name": "문서 URL",
+          "description": "설명서나 제조사 페이지 링크입니다. obsidian:// 같은 앱 링크도 사용할 수 있습니다."
+        },
+        "notes": {
+          "name": "메모",
+          "description": "대상에 대한 자유 형식 메모입니다 — 부품 번호, 절차, 설정 참고 사항 등."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "대상 삭제",
+      "description": "유지보수 대상을 모든 작업, 예비 부품, 문서, 이력과 함께 삭제합니다. 되돌릴 수 없습니다. 대신 패널에서 보관 처리하는 것을 고려하세요.",
+      "fields": {
+        "entry_id": {
+          "name": "대상",
+          "description": "유지보수 대상입니다."
+        }
+      }
+    },
+    "part_order": {
+      "name": "예비 부품 주문",
+      "description": "예비 부품을 주문했고 나중에 도착합니다. 주문은 부품에 기록되고 해당 구매 알림은 배송을 기다립니다. 구매를 기록하거나 알림을 완료하면 주문이 종료됩니다.",
+      "fields": {
+        "entity_id": {
+          "name": "예비 부품",
+          "description": "하나 이상의 예비 부품 재고 센서."
+        },
+        "quantity": {
+          "name": "수량",
+          "description": "주문한 수량: 부품에 포장 단위가 있으면 포장 수, 없으면 단위 수. 생략하면 부품의 보충 수량입니다."
+        },
+        "expected_date": {
+          "name": "도착 예정일",
+          "description": "배송이 예상되는 날짜입니다. 구매 알림은 그때까지 기다립니다."
+        },
+        "note": {
+          "name": "메모",
+          "description": "주문에 대한 메모(예: 상점 또는 주문 번호)."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "예비 부품 주문 취소",
+      "description": "주문이 무산되었습니다. 부품은 더 이상 주문 중이 아니며, 재고가 부족하면 구매 알림의 기한이 다시 도래합니다.",
+      "fields": {
+        "entity_id": {
+          "name": "예비 부품",
+          "description": "하나 이상의 예비 부품 재고 센서."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "대상 목록",
+      "description": "자동화와 스크립트에서 사용할 수 있도록 유지보수 대상(ID, 이름, 구역, 일시 중지 또는 보관 여부, 기한 임박·기한 초과·트리거된 작업 수)을 반환합니다."
+    },
+    "list_parts": {
+      "name": "예비 부품 목록",
+      "description": "자동화와 스크립트에서 사용할 수 있도록 예비 부품(재고 센서, 이름, 재고, 재고 부족 여부, 진행 중인 주문)을 반환합니다.",
+      "fields": {
+        "entry_id": {
+          "name": "대상",
+          "description": "이 유지보수 대상의 예비 부품만 반환합니다."
+        },
+        "low_only": {
+          "name": "재고 부족만",
+          "description": "재고가 재주문 기준 이하인 부품만 반환합니다."
+        }
+      }
     }
   },
   "issues": {
@@ -2697,6 +2955,27 @@
     },
     "part_not_counted": {
       "message": "{entity_id}은(는) 재고를 세지 않는 예비 부품입니다."
+    },
+    "already_paused": {
+      "message": "이미 일시 중지됨."
+    },
+    "not_paused": {
+      "message": "일시 중지되지 않음."
+    },
+    "template_missing": {
+      "message": "템플릿을 입력하세요. 고정된 글자는 바뀌지 않으므로 규칙이 될 수 없습니다."
+    },
+    "template_too_long": {
+      "message": "템플릿이 너무 깁니다(최대 {max}자)."
+    },
+    "template_invalid": {
+      "message": "템플릿이 동작하지 않습니다: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "템플릿 결과가 {result}입니다. 참이나 거짓이 아닙니다."
+    },
+    "template_admin_only": {
+      "message": "템플릿 규칙은 관리자만 추가하거나 바꿀 수 있습니다."
     }
   },
   "triggers": {

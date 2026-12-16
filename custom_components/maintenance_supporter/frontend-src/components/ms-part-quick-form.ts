@@ -17,11 +17,11 @@
 
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import { t } from "../styles";
+import { t, unitLabel } from "../styles";
 import type { HomeAssistant } from "../types";
 import { notice } from "../helpers/notice";
 import "./ms-date-field";
-import type { MsDateField } from "./ms-date-field";
+import { focusInvalidDate } from "../helpers/date-fields";
 import { partFormStyles, partPillStyles } from "./part-pill-styles";
 
 export interface QuickCommitDetail {
@@ -93,11 +93,7 @@ export class MsPartQuickForm extends LitElement {
     this._invalid = amount === null;
     if (amount === null) return;
     // A date typed wrong says so under its field: not booked without it.
-    const wrongDate = this.shadowRoot?.querySelector<MsDateField>("ms-date-field");
-    if (wrongDate?.invalid) {
-      wrongDate.focus();
-      return;
-    }
+    if (focusInvalidDate(this.shadowRoot)) return;
     this.dispatchEvent(new CustomEvent<QuickCommitDetail>("quick-commit", {
       detail: { amount, date: this._date },
       bubbles: true,
@@ -131,7 +127,7 @@ export class MsPartQuickForm extends LitElement {
             max=${this.max ?? nothing}
             @input=${(e: Event) => { this._qty = (e.target as HTMLInputElement).value; this._invalid = false; }}
           />
-          ${this.unit ? html`<span class="unit">${this.unit}</span>` : nothing}
+          ${this.unit ? html`<span class="unit">${unitLabel(this.unit, L)}</span>` : nothing}
         </span>
       </label>`;
     const buttons = html`

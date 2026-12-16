@@ -320,20 +320,17 @@ const flowUndoComplete = async (p, mark) => {
   await flowComplete(p, mark);
   const undone = await p.evaluate((fnStr) => {
     const panel = eval(`(${fnStr})`)();
-    // Ours (classic) or Undo in Home Assistant's toast (the new look, 2.116).
-    let btn = panel.shadowRoot.querySelector(".toast-undo");
-    if (!btn) {
-      const walk = (root) => {
-        for (const el of root.querySelectorAll("*")) {
-          if (el.localName === "ha-toast" && el.shadowRoot?.querySelector(".toast.visible")) return el;
-          const inner = el.shadowRoot && walk(el.shadowRoot);
-          if (inner) return inner;
-        }
-        return null;
-      };
-      const toast = walk(document);
-      btn = toast && [...toast.querySelectorAll("ha-button, mwc-button, button")].find((b) => /undo/i.test(b.textContent || ""));
-    }
+    // Undo in Home Assistant's toast (the panel has none of its own).
+    const walk = (root) => {
+      for (const el of root.querySelectorAll("*")) {
+        if (el.localName === "ha-toast" && el.shadowRoot?.querySelector(".toast.visible")) return el;
+        const inner = el.shadowRoot && walk(el.shadowRoot);
+        if (inner) return inner;
+      }
+      return null;
+    };
+    const toast = walk(document);
+    const btn = toast && [...toast.querySelectorAll("ha-button, mwc-button, button")].find((b) => /undo/i.test(b.textContent || ""));
     if (!btn) return "no undo";
     btn.click();
     return "undo";
@@ -376,8 +373,8 @@ const flowCalendarFilter = async (p, mark) => {
   }
   log("  " + found);
   await p.waitForTimeout(1800);
-  // The new look (2.125.1) shows each filter as a chip with a menu: open the
-  // objects' one and pick the car, the way a person does.
+  // Each filter is a chip with a menu (2.125.1): open the objects' one and
+  // pick the car, the way a person does.
   const chip = p.locator("maintenance-supporter-calendar-card .cal-filter-chip").filter({ hasText: /all objects/i }).first();
   let sel;
   if (await chip.count()) {
@@ -395,16 +392,7 @@ const flowCalendarFilter = async (p, mark) => {
       sel = "no Family Car in the objects menu";
     }
   } else {
-    sel = await p.evaluate((fnStr) => {
-      const card = eval(`(${fnStr})`)();
-      const selects = [...(card?.shadowRoot?.querySelectorAll("select.cal-user-filter") || [])];
-      const objSel = selects.find((s) => [...s.options].some((o) => /family car/i.test(o.textContent || "")));
-      if (!objSel) return "no object dropdown (" + selects.length + " selects)";
-      const opt = [...objSel.options].find((o) => /family car/i.test(o.textContent || ""));
-      objSel.value = opt.value;
-      objSel.dispatchEvent(new Event("change", { bubbles: true }));
-      return "filtered to " + opt.textContent;
-    }, deepFindCard.toString());
+    sel = "no objects chip on the calendar card";
   }
   log("  " + sel);
   await p.waitForTimeout(3000);
@@ -462,8 +450,9 @@ async function revealInTaskDialog(p, selector) {
     const panel = eval(`(${fnStr})`)();
     const dlg = panel.shadowRoot.querySelector("maintenance-task-dialog");
     let el = dlg?.shadowRoot?.querySelector(selector);
-    // The new look (2.116) edits a task as rule rows: the fields are in the
-    // sidebar of the rule they belong to — open the one that holds them.
+    // A task is edited as rule rows: the fields are in the sidebar of the
+    // rule they belong to. Open the one that holds them (the dialog is open
+    // when its .beta-content is there).
     if (!el && dlg?.shadowRoot?.querySelector(".beta-content")) {
       for (const rule of ["trigger", "schedule", "completion", "notifications", "people", "task"]) {
         dlg._ruleSel = rule;
@@ -490,13 +479,11 @@ async function revealTriggerConfig(p) {
     const dlg = panel.shadowRoot.querySelector("maintenance-task-dialog");
     const root = dlg?.shadowRoot;
     if (!root) return "no dialog";
-    // The new look (2.116): the sensor rule's fields open in its sidebar.
-    if (root.querySelector(".beta-content")) {
-      dlg._ruleSel = "trigger";
-      dlg.requestUpdate();
-      await dlg.updateComplete;
-      await new Promise((res) => setTimeout(res, 400));
-    }
+    // The sensor rule's fields open in its sidebar.
+    dlg._ruleSel = "trigger";
+    dlg.requestUpdate();
+    await dlg.updateComplete;
+    await new Promise((res) => setTimeout(res, 400));
     const head = [...root.querySelectorAll("h3, .sidebar-title, .beta-sidebar-title")]
       .find((h) => /trigger/i.test(h.textContent || ""));
     const target = head || root.querySelector(".trigger-live-hint");
@@ -631,8 +618,8 @@ const flowSchedulePreview = async (p, mark) => {
     const host = [...(root?.querySelectorAll("ms-textfield") || [])]
       .find((el) => /interval/i.test(el.getAttribute("label") || ""));
     if (!host) return "no interval field";
-    // The new look (2.116) wraps Home Assistant's ha-input, one shadow root
-    // deeper: find the native input through every shadow root below the host.
+    // ms-textfield wraps Home Assistant's ha-input, one shadow root deeper:
+    // find the native input through every shadow root below the host.
     const deepInput = (node) => {
       const stack = [node];
       while (stack.length) {
@@ -726,17 +713,12 @@ const flowBatteryFleet = async (p, mark) => {
   const expanded = await p.evaluate((fnStr) => {
     const panel = eval(`(${fnStr})`)();
     const section = panel.shadowRoot.querySelector("maintenance-battery-fleet-section");
-    // A <details> (classic) or Home Assistant's ha-expansion-panel (the new look).
+    // The roster folds in Home Assistant's ha-expansion-panel.
     const details = section?.shadowRoot?.querySelector(".bf-roster");
     if (!details) return "no roster";
     details.scrollIntoView({ block: "center" });
-    if (details.localName === "ha-expansion-panel") {
-      details.expanded = true;
-      details.dispatchEvent(new CustomEvent("expanded-changed", { detail: { expanded: true } }));
-    } else {
-      details.open = true;
-      details.dispatchEvent(new Event("toggle"));
-    }
+    details.expanded = true;
+    details.dispatchEvent(new CustomEvent("expanded-changed", { detail: { expanded: true } }));
     return "roster expanded";
   }, panelOf.toString());
   log("  " + expanded);
@@ -884,8 +866,8 @@ const flowNotificationEvent = (token) => async (p, mark) => {
     await p.evaluate((fnStr) => {
       const panel = eval(`(${fnStr})`)();
       const view = panel.shadowRoot.querySelector("maintenance-settings-view");
-      // The real checkbox: a native input (classic) or HA's ha-checkbox (the new look).
-      (view.shadowRoot.querySelector(".notify-rule ha-checkbox") || view.shadowRoot.querySelector(".notify-rule input[type=checkbox]")).click();
+      // The real checkbox: Home Assistant's ha-checkbox.
+      view.shadowRoot.querySelector(".notify-rule ha-checkbox").click();
     }, panelOf.toString());
     await p.waitForTimeout(1400);
     await p.evaluate(({ fnStr, tpl }) => {
@@ -997,7 +979,7 @@ const flowCalendarSchedule = async (p, mark) => {
     const root = dlg?.shadowRoot;
     const host = [...(root?.querySelectorAll("ms-textfield") || [])]
       .find((el) => /offset/i.test(el.getAttribute("label") || ""));
-    // The new look wraps HA's ha-input, one shadow root deeper.
+    // ms-textfield wraps HA's ha-input, one shadow root deeper.
     const deepInput = (node) => {
       const stack = [node];
       while (stack.length) {
@@ -1205,8 +1187,8 @@ const flowBulkEdit = async (p, mark) => {
   mark();
   const toggled = await p.evaluate((fnStr) => {
     const panel = eval(`(${fnStr})`)();
-    // Classic button, or the selection chip of the new look's toolbar.
-    const btn = panel.shadowRoot.querySelector(".bulk-toggle") || panel.shadowRoot.querySelector(".ms-toolbar .ms-chip.icon-only");
+    // The selection chip of the list's toolbar.
+    const btn = panel.shadowRoot.querySelector(".ms-toolbar .ms-chip.icon-only");
     if (!btn) return "no bulk toggle";
     btn.click();
     return "select mode";
@@ -1253,20 +1235,17 @@ const flowBulkEdit = async (p, mark) => {
   await p.waitForTimeout(4500);           // one write + reload per object, the list refreshes
   const undone = await p.evaluate((fnStr) => {
     const panel = eval(`(${fnStr})`)();
-    // Ours (classic) or Undo in Home Assistant's toast (the new look, 2.116).
-    let btn = panel.shadowRoot.querySelector(".toast-undo");
-    if (!btn) {
-      const walk = (root) => {
-        for (const el of root.querySelectorAll("*")) {
-          if (el.localName === "ha-toast" && el.shadowRoot?.querySelector(".toast.visible")) return el;
-          const inner = el.shadowRoot && walk(el.shadowRoot);
-          if (inner) return inner;
-        }
-        return null;
-      };
-      const toast = walk(document);
-      btn = toast && [...toast.querySelectorAll("ha-button, mwc-button, button")].find((b) => /undo/i.test(b.textContent || ""));
-    }
+    // Undo in Home Assistant's toast (the panel has none of its own).
+    const walk = (root) => {
+      for (const el of root.querySelectorAll("*")) {
+        if (el.localName === "ha-toast" && el.shadowRoot?.querySelector(".toast.visible")) return el;
+        const inner = el.shadowRoot && walk(el.shadowRoot);
+        if (inner) return inner;
+      }
+      return null;
+    };
+    const toast = walk(document);
+    const btn = toast && [...toast.querySelectorAll("ha-button, mwc-button, button")].find((b) => /undo/i.test(b.textContent || ""));
     if (!btn) return "no undo";
     btn.click();
     return "undo";

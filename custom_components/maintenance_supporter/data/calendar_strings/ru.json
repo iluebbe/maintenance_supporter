@@ -1,0 +1,19 @@
+{
+  "type": "Тип",
+  "interval": "Интервал",
+  "interval_days": "{days} дней",
+  "cal_last": "Последний",
+  "cal_day": "День",
+  "last_performed": "Последнее выполнение",
+  "due": "Срок",
+  "never": "Никогда",
+  "manually_triggered": "Задача обслуживания запущена вручную",
+  "sensor_triggered": "Триггер датчика активирован для {name}",
+  "cleaning": "Очистка",
+  "inspection": "Осмотр",
+  "replacement": "Замена",
+  "calibration": "Калибровка",
+  "service": "Обслуживание",
+  "reading": "Показания",
+  "custom": "Пользовательский"
+}

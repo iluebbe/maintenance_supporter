@@ -1,5 +1,5 @@
 /**
- * The task trace (2026-10 beta): the journal and the history merged into due
+ * The task trace (2026-10): the journal and the history merged into due
  * cycles. A completion, skip or reset ends a cycle, and what it set off right
  * away (the status back to OK, the reminder off the phones) stays with it.
  * The Trace tab shows one cycle at a time, newest first.
@@ -89,7 +89,7 @@ describe("task trace: the Trace tab", () => {
     expect(root.querySelector(".trace-cycle-label")?.textContent).to.contain("Current cycle");
     expect([...root.querySelectorAll(".trace-step .trace-text")].map((n) => n.textContent)).to.deep.equal(["Task changed: Interval"]);
     expect(root.querySelectorAll(".trace-node").length).to.equal(1);
-    expect(root.querySelector(".trace-off")).to.equal(null);
+    expect(root.querySelectorAll(".trace-note").length, "no note above the cycle").to.equal(0);
   });
 
   it("steps back to older cycles and not past the oldest", async () => {
@@ -108,10 +108,13 @@ describe("task trace: the Trace tab", () => {
     expect(root.querySelectorAll(".trace-step").length).to.be.greaterThan(5);
   });
 
-  it("says when traces are not recorded, and when there is nothing yet", async () => {
+  it("says when there is nothing yet, and nothing about traces being off", async () => {
+    // Traces are always recorded. An answer that still says `enabled: false`
+    // (the flag of the time they came with the new look) draws no note.
     const { root } = await mount({ enabled: false, events: [], history: [] });
-    expect(root.querySelector(".trace-off")?.textContent).to.contain("while the new look is on");
-    expect(root.textContent).to.contain("Nothing happened in this cycle yet.");
+    const notes = [...root.querySelectorAll(".trace-note")].map((n) => n.textContent!.trim());
+    expect(notes).to.deep.equal(["Nothing happened in this cycle yet."]);
+    expect(root.textContent).to.not.contain("new look");
   });
 
   it("a refused request says so instead of spinning", async () => {

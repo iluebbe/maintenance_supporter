@@ -25,6 +25,7 @@ from ..const import (
     CONF_NOTIFICATION_TITLE_PREFIX,
     CONF_NOTIFICATION_TITLE_STYLE,
     CONF_NOTIFY_COMPLETED,
+    CONF_NOTIFY_COMPLETED_PEOPLE,
     CONF_NOTIFY_SERVICE,
     CONF_OBJECTS_TABLE_COLUMNS,
     CONF_PANEL_TITLE,
@@ -50,6 +51,8 @@ from ..const import (
     NOTIFICATION_LANGUAGE_NAMES,
     NOTIFICATION_TITLE_STYLES,
     NOTIFY_COMPLETED_MODES,
+    NOTIFY_COMPLETED_PEOPLE_HOUSEHOLD,
+    NOTIFY_COMPLETED_PEOPLE_MODES,
     PARTS_COST_MODES,
     ROW_ACTION_STYLES,
     TIME_HHMMSS_PATTERN,
@@ -58,6 +61,7 @@ from .battery_lifetime import sanitize_lifetime_overrides
 from .i18n import normalize_language_code
 from .member_display import sanitize_member_display
 from .notify_targets import validate_notify_service
+from .numbers import is_whole
 from .parts import valid_search_template
 from .region import is_region_setting
 from .sanitize import is_todo_entity_id, sanitize_mirror_todo_entities, sanitize_todo_person_lists
@@ -190,6 +194,9 @@ def sanitize_settings_input(settings_input: dict[str, Any]) -> tuple[dict[str, A
         del filtered[CONF_HOME_REGION]
     if CONF_NOTIFY_COMPLETED in filtered and filtered[CONF_NOTIFY_COMPLETED] not in NOTIFY_COMPLETED_MODES:
         filtered[CONF_NOTIFY_COMPLETED] = "off"
+    # D#298: a value nobody knows is the quiet one, the household service only.
+    if CONF_NOTIFY_COMPLETED_PEOPLE in filtered and filtered[CONF_NOTIFY_COMPLETED_PEOPLE] not in NOTIFY_COMPLETED_PEOPLE_MODES:
+        filtered[CONF_NOTIFY_COMPLETED_PEOPLE] = NOTIFY_COMPLETED_PEOPLE_HOUSEHOLD
     if CONF_NOTIFICATION_TITLE_STYLE in filtered and filtered[CONF_NOTIFICATION_TITLE_STYLE] not in NOTIFICATION_TITLE_STYLES:
         del filtered[CONF_NOTIFICATION_TITLE_STYLE]
     # #251: "auto" (a blank one too) or a language the notification tables
@@ -254,7 +261,7 @@ def sanitize_settings_input(settings_input: dict[str, Any]) -> tuple[dict[str, A
         raw_leads = filtered[CONF_REMINDER_LEAD_DAYS]
         leads: list[int] = []
         for v in raw_leads:
-            if isinstance(v, bool) or not isinstance(v, int):
+            if not is_whole(v):
                 continue
             if 0 <= v <= 365 and v not in leads:
                 leads.append(v)
@@ -264,7 +271,7 @@ def sanitize_settings_input(settings_input: dict[str, Any]) -> tuple[dict[str, A
     # order. None left is valid: the weekend's own hours then apply nowhere.
     if CONF_QUIET_HOURS_WEEKEND_DAYS in filtered:
         filtered[CONF_QUIET_HOURS_WEEKEND_DAYS] = sorted(
-            {v for v in filtered[CONF_QUIET_HOURS_WEEKEND_DAYS] if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 6}
+            {v for v in filtered[CONF_QUIET_HOURS_WEEKEND_DAYS] if is_whole(v) and 0 <= v <= 6}
         )
 
     # (#67): objects_table_columns — keep only known column keys, preserve the

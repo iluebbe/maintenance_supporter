@@ -217,6 +217,10 @@ def test_settings_view_ws_errors_go_through_run_ws() -> None:
     key again is the regression this pins."""
     src = (FRONTEND / "components" / "settings-view.ts").read_text(encoding="utf-8")
     assert 'from "../helpers/ws-run"' in src, "settings-view.ts no longer imports runWs"
+    # The page's sections are drawn by modules (frontend-src/settings/); they
+    # call the element's actions and send nothing themselves.
+    senders = sorted(p.name for p in (FRONTEND / "settings").glob("*.ts") if "sendMessagePromise" in p.read_text(encoding="utf-8"))
+    assert not senders, f"settings/ modules with a WS call of their own: {senders} — the call belongs to the element (this._ws())"
     # Per method: a raw sendMessagePromise next to the generic toast is the
     # old pattern. (The REST/fetch document-archive methods legitimately keep
     # action_error — they are not WS calls.)

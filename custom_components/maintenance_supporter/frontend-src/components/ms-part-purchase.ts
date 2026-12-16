@@ -35,7 +35,7 @@ import { haToday } from "../helpers/ha-time";
 import { packagesBought, restockUnits, round2 } from "../helpers/parts-cost";
 import type { HomeAssistant, MaintenancePart } from "../types";
 import "./ms-date-field";
-import type { MsDateField } from "./ms-date-field";
+import { focusInvalidDate } from "../helpers/date-fields";
 import { notice } from "../helpers/notice";
 import { commitOnEnter } from "../helpers/keyboard";
 import { partFormStyles, partPillStyles } from "./part-pill-styles";
@@ -178,11 +178,7 @@ export class MsPartPurchase extends LitElement {
     }
     // A date typed wrong says so under its field: not booked with the day
     // that stood there before.
-    const wrongDate = [...(this.shadowRoot?.querySelectorAll<MsDateField>("ms-date-field") ?? [])].find((f) => f.invalid);
-    if (wrongDate) {
-      wrongDate.focus();
-      return;
-    }
+    if (focusInvalidDate(this.shadowRoot)) return;
     // D#292: what was bought cannot have expired before.
     if (this._expires && this._expires < (this._date || haToday())) {
       this._invalid = "expires";

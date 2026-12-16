@@ -137,7 +137,7 @@ async def test_completion_after_the_window_is_a_real_completion(hass: HomeAssist
     # 31 seconds later (monotonic) a second completion is genuine.
     real_monotonic = __import__("time").monotonic
     with patch(
-        "custom_components.maintenance_supporter.coordinator.time.monotonic",
+        "custom_components.maintenance_supporter.coordinator_lifecycle.time.monotonic",
         side_effect=lambda: real_monotonic() + 31,
     ):
         await coordinator.complete_maintenance(task_id=TASK_ID_1)

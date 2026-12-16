@@ -5,16 +5,16 @@
  *   - the headers did not sort; each one does now (a second tap turns the
  *     order round, empty cells last, the Sort dropdown takes over again)
  *   - with a dozen columns the name scrolled out of view; it stays put
- *   - with the beta UI the filter bars were the one place still on the
- *     browser's select
+ *   - the filter bars were the one place still on the browser's select
+ *     where Home Assistant has its own
  */
 
 import { expect } from "@open-wc/testing";
 import { mountPanel, obj, resetTaskSeq, sr } from "./_panel-utils.js";
 import { notesPlainText } from "../helpers/notes-markdown";
-import { setBetaUi } from "../helpers/beta-ui";
 
-// Home Assistant's elements the beta UI builds on, stubbed as beta-ui.test does.
+// Home Assistant's elements the panel builds on, stubbed (ha-select among
+// them: the last test is about it).
 for (const tag of ["ha-dropdown", "ha-dropdown-item", "wa-divider", "ha-adaptive-dialog", "ha-select", "ha-input", "ha-switch",
   "ha-checkbox", "ha-settings-row", "ha-expansion-panel", "ha-alert", "ha-tab-group", "ha-tab-group-tab"]) {
   if (!customElements.get(tag)) customElements.define(tag, class extends HTMLElement {});
@@ -22,7 +22,6 @@ for (const tag of ["ha-dropdown", "ha-dropdown-item", "wa-divider", "ha-adaptive
 
 type PanelEl = HTMLElement & {
   updateComplete: Promise<unknown>;
-  requestUpdate: () => void;
   _view: string;
   _objectViewMode: string;
   _objectsTableColumns: string[];
@@ -66,7 +65,6 @@ describe("objects table (2026-11)", () => {
   });
   afterEach(() => {
     localStorage.clear();
-    setBetaUi(false);
   });
 
   it("notesPlainText drops the marks and keeps the text", () => {
@@ -113,12 +111,8 @@ describe("objects table (2026-11)", () => {
     }
   });
 
-  it("with the beta UI the sort dropdown is Home Assistant's select", async () => {
+  it("the sort dropdown is Home Assistant's select where it is registered", async () => {
     const panel = await mountTable(["name"]);
-    // The household's switch, as the panel's settings would bring it.
-    setBetaUi(true);
-    panel.requestUpdate();
-    await panel.updateComplete;
     const bar = sr(panel).querySelector(".filter-bar")!;
     expect(bar.querySelectorAll("select").length, "no browser select left").to.equal(0);
     const sel = bar.querySelector("ms-ha-select") as (HTMLElement & { label: string }) | null;

@@ -65,6 +65,45 @@
     },
     "part_dispose": {
       "service": "mdi:package-variant-remove"
+    },
+    "snooze_task": {
+      "service": "mdi:bell-sleep-outline"
+    },
+    "postpone_task": {
+      "service": "mdi:calendar-arrow-right"
+    },
+    "pause_task": {
+      "service": "mdi:pause-circle-outline"
+    },
+    "resume_task": {
+      "service": "mdi:play-circle-outline"
+    },
+    "pause_object": {
+      "service": "mdi:pause-box-outline"
+    },
+    "resume_object": {
+      "service": "mdi:play-box-outline"
+    },
+    "set_vacation": {
+      "service": "mdi:beach"
+    },
+    "update_object": {
+      "service": "mdi:package-variant-closed"
+    },
+    "delete_object": {
+      "service": "mdi:package-variant-closed-remove"
+    },
+    "part_order": {
+      "service": "mdi:truck-delivery-outline"
+    },
+    "part_order_cancel": {
+      "service": "mdi:truck-remove-outline"
+    },
+    "list_objects": {
+      "service": "mdi:format-list-bulleted-square"
+    },
+    "list_parts": {
+      "service": "mdi:format-list-checks"
     }
   },
   "triggers": {

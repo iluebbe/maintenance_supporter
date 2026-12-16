@@ -120,7 +120,7 @@ const SETTINGS = {
   features: {
     adaptive: true, seasonal: true, environmental: false,
     budget: true, groups: true, checklists: true, schedule_time: true,
-    completion_actions: true, places: true, beta_editor: false,
+    completion_actions: true, places: true,
   },
   admin_panel_user_ids: [] as string[],
   shared_device_user_ids: [] as string[],
@@ -131,7 +131,8 @@ const SETTINGS = {
     overdue_enabled: true, overdue_interval_hours: 12,
     triggered_enabled: true, triggered_interval_hours: 0,
     quiet_hours_enabled: true, quiet_hours_start: "22:00", quiet_hours_end: "08:00",
-    max_per_day: 0, bundling_enabled: false, bundle_threshold: 2,
+    max_per_day: 0, bundling_enabled: false, bundle_threshold: 2, walk_enabled: false,
+    completed_people: "household",
     title_style: "default",
   },
   actions: { complete_enabled: true, skip_enabled: true, snooze_enabled: false, snooze_duration_hours: 4 },

@@ -25,8 +25,7 @@
 // (8163), WEEKS (52), SEED (1, the PRNG seed), TIMELAPSE_NAME (ms-timelapse)
 // and TIMELAPSE_RUN_DIR (.run) for a second instance next to the first,
 // HOUSEHOLD=large (large.mjs: thirty template objects and sensor rules of
-// every kind on sensors that move day by day), BETA=1 (the beta switch on
-// from the start, so the task trace records the whole year).
+// every kind on sensors that move day by day).
 //
 // Faketime limits: interval timers run on the real monotonic clock
 // (DONT_FAKE_MONOTONIC=1), so the weekly steps refresh the coordinators
@@ -45,7 +44,6 @@ const RUN = process.env.TIMELAPSE_RUN_DIR || join(HERE, ".run");
 const CONFIG = join(RUN, "config");
 const NAME = process.env.TIMELAPSE_NAME || "ms-timelapse";
 const LARGE = process.env.HOUSEHOLD === "large";
-const BETA = process.env.BETA === "1";
 const IMAGE = process.env.TIMELAPSE_IMAGE || "docker-homeassistant-dev:latest";
 const PORT = Number(process.env.TIMELAPSE_PORT || 8163);
 const WEEKS = Number(process.env.WEEKS || 52);
@@ -295,7 +293,6 @@ async function main() {
   // The battery fleet over the Battery-Notes-shaped sensors.
   await ws.call({ type: "maintenance_supporter/battery_fleet/setup" }).catch((e) => log("fleet setup:", e.message));
   await sleep(6000);
-  if (BETA) await ws.call({ type: "maintenance_supporter/global/update", settings: { advanced_beta_editor_visible: true } });
   if (LARGE) {
     LARGE_STATE = large.sensors(rand);
     await large.push(BASE, lived, LARGE_STATE);

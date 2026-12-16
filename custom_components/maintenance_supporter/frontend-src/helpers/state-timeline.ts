@@ -11,6 +11,7 @@
 
 import type { HistoryEntry, TriggerConfig } from "../types";
 import { stampMs } from "./ha-time";
+import { stateList, type StatesValue } from "./state-list";
 
 /** A recorded state as `history/history_during_period` sends it (the
  *  compressed form: `s`, `lu`/`lc` in seconds; the long one as fallback). */
@@ -129,12 +130,14 @@ export function ownEpisodes(
 /** The rule's alert state, as the backend's latch reads it. */
 /** When a sensor's state is the rule's alert, as the backend decides it:
  *  - "state": a single-shot state rule (entity/triggers/state_change.py,
- *    `_in_alert_state`): the to-state, else anything but the from-state;
+ *    `_in_alert_state`): the to-state, else anything but the from-state.
+ *    A side that names several states is a list (any of the to-states, else
+ *    anything but the from-states);
  *  - "number": a threshold (helpers/trigger_fallback.py, `threshold_exceeds`):
  *    above, below, equal to or not equal to its limits, a reading that is no
  *    number not counted. */
 export type AlertRule =
-  | { kind: "state"; to: string | null; from: string | null; holdMs: number }
+  | { kind: "state"; to: string | string[] | null; from: string | string[] | null; holdMs: number }
   | { kind: "number"; above: number | null; below: number | null; equals: number | null; notEquals: number | null; holdMs: number };
 
 const NOT_KNOWN = new Set(["unavailable", "unknown"]);
@@ -152,11 +155,23 @@ function num(v: unknown): number | null {
   return typeof v === "number" && Number.isFinite(v) ? v : null;
 }
 
+/** One side of a state rule as it is compared: its state, the list of
+ *  them when it names several, null for any state. */
+function ruleSide(value: StatesValue): string | string[] | null {
+  const states = stateList(value).map(norm);
+  return states.length > 1 ? states : states[0] ?? null;
+}
+
+/** Whether a state is the one a side names, or one of them. */
+function among(side: string | string[], state: string): boolean {
+  return typeof side === "string" ? state === side : side.includes(state);
+}
+
 /** A single-shot state rule's alert state; null for a change counter. */
 function stateRule(tc: TriggerConfig): AlertRule | null {
   if ((tc.trigger_target_changes ?? 1) !== 1) return null;
-  const to = typeof tc.trigger_to_state === "string" && tc.trigger_to_state.trim() ? norm(tc.trigger_to_state) : null;
-  const from = typeof tc.trigger_from_state === "string" && tc.trigger_from_state.trim() ? norm(tc.trigger_from_state) : null;
+  const to = ruleSide(tc.trigger_to_state);
+  const from = ruleSide(tc.trigger_from_state);
   if (!to && !from) return null;
   return { kind: "state", to, from, holdMs: holdOf(tc) };
 }
@@ -224,8 +239,8 @@ export function isAlert(state: string, rule: AlertRule): boolean | null {
   const s = norm(state);
   if (NOT_KNOWN.has(s)) return null;
   if (rule.kind === "state") {
-    if (rule.to) return s === rule.to;
-    return s !== rule.from;
+    if (rule.to) return among(rule.to, s);
+    return rule.from === null || !among(rule.from, s);
   }
   const v = Number(s);
   if (s === "" || !Number.isFinite(v)) return null;

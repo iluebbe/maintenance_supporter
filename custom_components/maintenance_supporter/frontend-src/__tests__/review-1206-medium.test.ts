@@ -37,7 +37,6 @@ import type { MsDateField } from "../components/ms-date-field";
 import type { MaintenanceSettingsView } from "../components/settings-view";
 import type { MaintenanceStateTimeline } from "../components/state-timeline";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
-import { setBetaUi } from "../helpers/beta-ui.js";
 import { parseTypedDate, tidyTypedDate } from "../helpers/date-parse.js";
 import { addDaysIso, browserTimeZone, haToday, stampMs, ymdIn } from "../helpers/ha-time.js";
 import { askSettingsLite, invalidateSettingsCache } from "../helpers/settings-cache.js";
@@ -83,7 +82,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  setBetaUi(false);
   setProfilePrefs({ date_format: undefined, time_format: undefined, number_format: undefined, time_zone: undefined }, null, null);
 });
 
@@ -512,6 +510,8 @@ describe("M25: the task dialog's combinator dropdown and its people follow the d
     return el;
   }
   const combinator = (el: MaintenanceTaskDialog): HTMLSelectElement | null => el.shadowRoot!.querySelector<HTMLSelectElement>(COMBINATOR);
+  /** The dropdown is in the trigger's section, which a click on its row opens. */
+  const triggerRow = (el: MaintenanceTaskDialog): HTMLElement => el.shadowRoot!.querySelector<HTMLElement>('.rule-row[data-row="trigger"] .rule-main')!;
 
   it("a series: the pick made for one task does not stay on the next task's dropdown", async () => {
     const { hass } = createMockHass();
@@ -521,6 +521,8 @@ describe("M25: the task dialog's combinator dropdown and its people follow the d
       { entryId: "e1", task: sensorTask("b", "any") },
       { entryId: "e1", task: sensorTask("c", "all") },
     ]);
+    expect(combinator(el) === null, "a task opens on its rows, no section open").to.equal(true);
+    triggerRow(el).click();
     await waitUntil(() => combinator(el), "the first task's trigger is drawn");
     await tick();
     const select = combinator(el)!;
@@ -532,20 +534,29 @@ describe("M25: the task dialog's combinator dropdown and its people follow the d
     await el.updateComplete;
     expect((el as unknown as DialogState)._triggerCombinator).to.equal("all");
 
-    // Skipped: the dialog stays open and moves on to the second task.
+    // Skipped: the dialog stays open and moves on to the second task. A
+    // task closes the open section, so the dropdown is normally drawn anew;
+    // with the row opened again before the dialog has drawn, it stays
+    // mounted, which is where the pick stayed.
     el.shadowRoot!.querySelector<HTMLElement>(".series-skip")!.click();
+    triggerRow(el).click();
     await waitUntil(() => (el as unknown as DialogState)._triggerCombinator === "any", "the second task is loaded");
     await tick();
     await el.updateComplete;
     expect(combinator(el) === select, "the same dropdown, still mounted").to.equal(true);
     expect(select.value, "the second task's own rule, not the pick before").to.equal("any");
 
-    // And on to a task stored with the other rule.
+    // And on to a task stored with the other rule, the way a hand gets
+    // there: the task opens on its rows, and its section is opened then.
     el.shadowRoot!.querySelector<HTMLElement>(".series-skip")!.click();
     await waitUntil(() => (el as unknown as DialogState)._triggerCombinator === "all", "the third task is loaded");
     await tick();
     await el.updateComplete;
-    expect(select.value).to.equal("all");
+    expect(combinator(el) === null, "the third task opens on its rows").to.equal(true);
+    triggerRow(el).click();
+    await waitUntil(() => combinator(el), "the third task's trigger is drawn");
+    await tick();
+    expect(combinator(el)!.value).to.equal("all");
   });
 
   it("the people are asked on today's connection, not on the one the dialog first saw", async () => {

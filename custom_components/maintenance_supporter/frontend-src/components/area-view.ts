@@ -237,7 +237,7 @@ export class MaintenanceAreaView extends LitElement {
       },
       new Date().toISOString(),
     );
-    openHtmlInNewTab(doc, tab, L);
+    openHtmlInNewTab(doc, tab, L, this.hass);
   }
 
   private _renderRangeChips(entries: AreaHistoryEntry[]) {

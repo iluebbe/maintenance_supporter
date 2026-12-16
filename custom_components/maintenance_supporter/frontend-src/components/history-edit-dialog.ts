@@ -582,7 +582,7 @@ export class MaintenanceHistoryEditDialog extends LitElement {
           `)}
         </div>`;
     }
-    if (d.reading_value == null && d.task_type !== "reading") return nothing;
+    if (d.reading_value == null && d.task_type !== "reading" && !d.reading_unit) return nothing;
     return html`
       <label>
         <span>${t("reading_value_label", L)}${d.reading_unit ? ` (${d.reading_unit})` : ""}</span>
@@ -615,11 +615,11 @@ export class MaintenanceHistoryEditDialog extends LitElement {
       background: var(--secondary-background-color, #2c2c2c);
       color: var(--primary-text-color);
       border: 1px solid var(--divider-color, #444);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
       width: 100%; box-sizing: border-box;
       font-family: inherit;
     }
-    .delete-entry { margin-right: auto; color: var(--error-color, #d32f2f); background: transparent; border: 1px solid var(--error-color, #d32f2f); border-radius: var(--ms-radius-6, 6px); padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .delete-entry { margin-right: auto; color: var(--error-color, #d32f2f); background: transparent; border: 1px solid var(--error-color, #d32f2f); border-radius: var(--ha-border-radius-md, 8px); padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
     .delete-entry ha-icon { --mdc-icon-size: 18px; }
     .actions {
       display: flex; gap: 8px; justify-content: flex-end;
@@ -627,7 +627,7 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     }
     button {
       padding: 8px 16px; font-size: 14px;
-      border-radius: var(--ms-radius-6, 6px); cursor: pointer;
+      border-radius: var(--ha-border-radius-md, 8px); cursor: pointer;
       border: none; font-weight: 500;
     }
     button.cancel {
@@ -644,13 +644,13 @@ export class MaintenanceHistoryEditDialog extends LitElement {
       color: var(--error-color, #d32f2f);
       font-size: 13px; padding: 8px;
       background: rgba(211,47,47,0.1);
-      border-radius: var(--ms-radius-6, 6px);
+      border-radius: var(--ha-border-radius-md, 8px);
     }
     /* #130: parts on the entry */
     .parts-block {
       display: flex; flex-direction: column; gap: 6px;
       border: 1px solid var(--divider-color, #444);
-      border-radius: var(--ms-radius-6, 6px); padding: 8px;
+      border-radius: var(--ha-border-radius-md, 8px); padding: 8px;
     }
     .parts-title { color: var(--secondary-text-color); font-size: 12px; font-weight: 500; }
     .part-row-edit {
@@ -664,7 +664,7 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     .readings-block {
       display: flex; flex-direction: column; gap: 6px;
       border: 1px solid var(--divider-color, #444);
-      border-radius: var(--ms-radius-6, 6px); padding: 8px;
+      border-radius: var(--ha-border-radius-md, 8px); padding: 8px;
     }
     .reading-row-edit {
       display: flex; flex-direction: row; align-items: center; gap: 8px;
@@ -676,7 +676,7 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     .photos-block {
       display: flex; flex-direction: column; gap: 6px;
       border: 1px solid var(--divider-color, #444);
-      border-radius: var(--ms-radius-6, 6px); padding: 8px;
+      border-radius: var(--ha-border-radius-md, 8px); padding: 8px;
     }
     .photo-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
     .photo-tile { position: relative; width: fit-content; }

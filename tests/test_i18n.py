@@ -273,6 +273,8 @@ _NEUTRAL_VALUES = {"ok", "id", "url", "qr", "pdf", "csv", "svg", "json", "nfc", 
 # a new failure means translate the value or consciously allowlist it.
 _VALUE_OK: dict[str, frozenset[str] | str] = {
     "date": frozenset({"fr"}),  # "Date" is the French word too
+    # A Jinja template is a "Template" in German too (Home Assistant's own word).
+    "trigger_type_template": frozenset({"de"}),
     "actions": frozenset({"fr"}),
     "qr_print_actions": frozenset({"fr"}),
     "area": frozenset({"it"}),
@@ -299,7 +301,6 @@ _VALUE_OK: dict[str, frozenset[str] | str] = {
     "doc_page": frozenset({"fr"}),
     "documentation_label": frozenset({"fr"}),
     "documents": frozenset({"fr"}),
-    "filter_label": frozenset({"de", "nl", "sv", "da", "nb"}),
     "qr_print_filter": frozenset({"de", "nl", "sv", "da", "nb"}),
     "inspection": frozenset({"fr"}),
     "interval": frozenset({"nl", "da", "cs", "sk"}),
@@ -412,6 +413,8 @@ _BACKEND_VALUE_OK: dict[str, frozenset[str] | str] = {
     "Name": frozenset({"de"}),
     # The task priority selector (2026-10-16, G9) — the panel's priority_normal.
     "Normal": frozenset({"da", "de", "es", "nb", "pt", "pt-BR", "sv", "tr"}),
+    # The part_order action's note field (2.127).
+    "Note": frozenset({"fr"}),
     "Notes": frozenset({"fr"}),
     "Object": frozenset({"nl"}),
     "Orange": frozenset({"da", "de", "fr", "sv"}),
@@ -421,7 +424,11 @@ _BACKEND_VALUE_OK: dict[str, frozenset[str] | str] = {
     "Pink": frozenset({"da", "de"}),
     "Service": frozenset({"da", "de", "fr", "nb", "nl", "sv"}),
     "Stable": frozenset({"fr"}),
+    # The set_vacation action's start field (2.127).
+    "Start": frozenset({"da", "nb", "sv"}),
     "Status": frozenset({"da", "de", "nb", "nl", "pl", "pt-BR", "sv"}),
+    # The template rule's field: a Jinja template is a "Template" in German too.
+    "Template": frozenset({"de"}),
     "Weibull R²": "*",  # statistical term
 }
 
@@ -571,9 +578,11 @@ def test_normalize_language_code_regional_variants() -> None:
 
 # ─── In-python language tables (2026-08 parity audit) ────────────────────────
 #
-# Four modules carry their own language dicts in Python (the notification
-# manager, the logbook renderer, the calendar entity and the options-flow
-# test-notification result). Nothing coupled them to the 22 locale languages
+# Four modules carry their own language tables (the notification manager,
+# the logbook renderer, the calendar entity and the options-flow
+# test-notification result; the notification manager's and the calendar's
+# are JSON files in data/ since they moved out of the code, read through
+# helpers/string_tables.py). Nothing coupled them to the 22 locale languages
 # — two silently stalled at 14 (calendar + test-notification) while the file
 # locales grew. These pins derive from the SAME expectation as the locale
 # files, so a new UI language fails here until every in-python table learns
