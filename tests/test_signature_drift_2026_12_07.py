@@ -81,8 +81,10 @@ async def _seed(
         identifiers={(domain, uid)},
         name=device_name,
         model=model,
-        **({"via_device_id": via_device_id} if via_device_id else {}),
     )
+    if via_device_id:
+        # Creating a device takes the parent's id only on newer cores.
+        dr.async_get(hass).async_update_device(device.id, via_device_id=via_device_id)
     ent_reg = er.async_get(hass)
     for ent in entities:
         entry = ent_reg.async_get_or_create(
