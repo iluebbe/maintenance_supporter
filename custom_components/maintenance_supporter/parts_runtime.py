@@ -52,6 +52,7 @@ from .helpers.parts import (
     PART_EXPIRY_WARNING_DAYS,
     PART_REF_FIELD,
     POOL_IN_USE_FIELD,
+    RENAMED_FIELDS,
     batch_expiry,
     build_buy_task,
     buy_task_part_id,
@@ -1129,6 +1130,12 @@ async def _reconcile_buy_tasks_locked(hass: HomeAssistant, entry: ConfigEntry) -
         for tid in tasks
         if tid in new_tasks and tasks[tid].get(PART_REF_FIELD) != new_tasks[tid].get(PART_REF_FIELD)
     ]
+    # #323: reminders that say another step now (Buy ... / Receive ...).
+    renamed = [
+        tid
+        for tid in tasks
+        if tid in new_tasks and any(tasks[tid].get(field) != new_tasks[tid].get(field) for field in RENAMED_FIELDS)
+    ]
 
     # Removals first, via the shared full-cleanup primitive (entity registry,
     # store state, group refs, notification state) — without per-task reloads.
@@ -1159,6 +1166,13 @@ async def _reconcile_buy_tasks_locked(hass: HomeAssistant, entry: ConfigEntry) -
             td = dict(merged_tasks[tid])
             td.pop(PART_REF_FIELD, None)
             merged_tasks[tid] = td
+    # Only what was written counts as renamed below: a reminder that went
+    # meanwhile must not start a reload that finds the same to do again.
+    said_anew: list[str] = []
+    for tid in renamed:
+        if tid in merged_tasks and merged_tasks[tid].get(PART_REF_FIELD):
+            merged_tasks[tid] = {**merged_tasks[tid], **{field: new_tasks[tid].get(field) for field in RENAMED_FIELDS}}
+            said_anew.append(tid)
     for tid in flips:
         if tid in merged_tasks and merged_tasks[tid].get(PART_REF_FIELD):
             td = dict(merged_tasks[tid])
@@ -1188,9 +1202,10 @@ async def _reconcile_buy_tasks_locked(hass: HomeAssistant, entry: ConfigEntry) -
         len(created),
         len(removed),
     )
-    if created or removed or flips:
+    if created or removed or flips or said_anew:
         # Entities for created/removed tasks appear/vanish on reload; a
-        # flipped pool mark changes whether the task reads as paused.
+        # flipped pool mark changes whether the task reads as paused; a
+        # renamed reminder's entities carry its name.
         await hass.config_entries.async_reload(entry.entry_id)
 
     # v2.67: mirror the new buy-task set into the configured shopping list

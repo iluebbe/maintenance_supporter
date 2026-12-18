@@ -25,6 +25,7 @@ import { keyed } from "lit/directives/keyed.js";
 import { t, ensureLocale, langOf, formatCost, formatDate, formatNumber, formatQty, storedUnit, unitLabel } from "../styles";
 import { reuseWaitingText } from "../helpers/part-reuse";
 import { runWs } from "../helpers/ws-run";
+import { orderText } from "../helpers/part-order";
 import type { HomeAssistant, MaintenancePart } from "../types";
 import { packagesBought, partCostMode, restockUnits, unitPrice, type PartsCostMode } from "../helpers/parts-cost";
 // Per-part document links (v2.26) — the task-documents component in part mode.
@@ -665,10 +666,7 @@ export class MaintenancePartsSection extends LitElement {
   private _renderOrder(part: MaintenancePart, L: string) {
     const order = part.on_order;
     if (order) {
-      const qty = formatNumber(order.quantity, L);
-      const text = order.expected
-        ? t("part_ordered_arrives", L).replace("{qty}", qty).replace("{date}", formatDate(order.expected, L))
-        : t("part_ordered", L).replace("{qty}", qty);
+      const text = orderText(order, L);
       return html`<div class="part-waiting part-order">
         <span class="waiting-badge order-badge" title=${t("part_order_hint", L)}
           ><ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${text}</span

@@ -34,6 +34,7 @@ import type { PartsCostMode } from "../helpers/parts-cost";
 import { canWrite, NO_DELEGATION, type WriteAccess } from "../helpers/permissions";
 import { confirmDialog } from "../helpers/confirm";
 import { askDeleteTask } from "../helpers/delete-task";
+import { buyTaskPart, cancelPartOrder, orderText, recordPartOrder } from "../helpers/part-order";
 import { ToastTimer } from "../helpers/toast";
 import { quickComplete, quickCompleteOn } from "../helpers/quick-complete";
 import { confirmQuickComplete } from "../helpers/undo-completion";
@@ -52,6 +53,7 @@ import type {
   HomeAssistant,
   HistoryEntry,
   MaintenanceObjectResponse,
+  MaintenancePart,
   MaintenanceTask,
   AdvancedFeatures,
 } from "../types";
@@ -62,6 +64,7 @@ interface MaintenanceObjectFull {
   entry_id: string;
   object: { id: string; name: string; ref_no?: number | null };
   tasks: MaintenanceTask[];
+  parts?: MaintenancePart[];
 }
 
 export class MaintenanceTaskQuickActionsDialog extends LitElement {
@@ -72,6 +75,8 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
   @state() private _taskId: string | null = null;
   @state() private _task: MaintenanceTask | null = null;
   @state() private _objectName = "";
+  /** #323: the part a buy reminder is for; null for any other task. */
+  @state() private _buyPart: MaintenancePart | null = null;
   /** #170: "8.3" once the backend numbered the task — the history rows' "#8.3-n" chips. */
   @state() private _taskRef: string | null = null;
   @state() private _busy = false;
@@ -187,6 +192,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
     this._objectName = r?.object?.name || "";
     const found = (r?.tasks || []).find((t) => t.id === taskId);
     this._task = found ?? null;
+    this._buyPart = r ? buyTaskPart([r], entryId, found) : null;
     this._taskRef = taskRef(r?.object, found);
     // A task deleted meanwhile: say so instead of "Loading" forever.
     if (!found) this._error = t("ws_err_not_found", this._lang);
@@ -199,6 +205,24 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
       busy: (b) => { this._busy = b; },
       onError: (m) => { this._error = m; },
     });
+  }
+
+  /** #323: record the order of the reminder's part, or take it back. */
+  private async _onPartOrder(): Promise<void> {
+    const entryId = this._entryId;
+    const part = this._buyPart;
+    if (!entryId || !part || this._busy) return;
+    this._error = "";
+    const done = part.on_order
+      ? await cancelPartOrder(this.hass, entryId, part, {
+          lang: this._lang,
+          busy: (b) => { this._busy = b; },
+          onError: (m) => { this._error = m; },
+        })
+      : await recordPartOrder(this.hass, entryId, part, this._lang);
+    if (!done) return;
+    this._notifyChanged(part.on_order ? "order_cancel" : "order");
+    await this._loadTask();
   }
 
   private _notifyChanged(action: string): void {
@@ -791,6 +815,14 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
                             <ha-icon slot="start" icon="mdi:bell-sleep-outline"></ha-icon>
                             ${t("snooze", L)}
                           </ha-button>`}
+                      ${writer && !inert && this._buyPart
+                        ? html`<ha-button size="small" appearance="outlined" variant="neutral" class="qa-part-order"
+                            title=${this._buyPart.on_order ? orderText(this._buyPart.on_order, L) : t("part_order_hint", L)}
+                            @click=${this._onPartOrder} .disabled=${this._busy}>
+                            <ha-icon slot="start" icon="${this._buyPart.on_order ? 'mdi:close' : 'mdi:truck-delivery-outline'}"></ha-icon>
+                            ${this._buyPart.on_order ? t("part_order_cancel", L) : t("part_order_btn", L)}
+                          </ha-button>`
+                        : nothing}
                       ${writer
                         ? html`<ha-button size="small" appearance="outlined" variant="neutral" class="qa-archive"
                             @click=${task.archived ? this._onUnarchive : this._onArchive}
@@ -862,7 +894,10 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
     }
     .quick-info strong { color: var(--primary-text-color); font-weight: 500; }
     .actions { display: flex; gap: 8px; }
-    .actions.primary-row { gap: 6px; }
+    /* Wraps: Complete + Skip + Reset are wider than a phone's sheet in
+       German and in Safari, where the last button ran past the edge (live
+       look 2026-12-18). The one that wraps fills its line. */
+    .actions.primary-row { gap: 6px; flex-wrap: wrap; }
     .actions.primary-row .btn { flex: 1; }
     .actions.primary-row ha-button { flex: 1; }
     /* Edit + QR are admin-tools — left-align as a group; Delete is destructive

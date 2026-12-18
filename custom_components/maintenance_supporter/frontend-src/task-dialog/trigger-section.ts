@@ -9,6 +9,9 @@ import { selectField, selectIsHa } from "../helpers/select-field";
 import { TRIGGER_DAYS_BEFORE_RANGE, TRIGGER_FOR_MINUTES_RANGE, TRIGGER_TARGET_CHANGES_RANGE } from "../helpers/setting-ranges";
 import { ENVIRONMENTAL_PICKER_DOMAINS, TRIGGER_PICKER_DOMAINS } from "../helpers/trigger-domains";
 import { fieldStates } from "../helpers/state-list";
+import { sensorStartingDue } from "../helpers/state-rule-start";
+import { stateInWords } from "../helpers/state-text";
+import { entityName } from "../helpers/trigger-entities";
 import { countText, ellipsize, formatDate, formatHold, formatNumber, formatOrList, t, withUnit } from "../styles";
 import type { TriggerType } from "../types";
 import { renderCompoundEditor } from "./compound-conditions";
@@ -24,7 +27,7 @@ export type TriggerHost = HostOf<
   | "_autoCompleteOnRecovery" | "_availableAttributes" | "_betaStep" | "_compoundConditions"
   | "_conditionAttrOptions" | "_dropSeededInterval" | "_entityPickerFallback" | "_environmentalAttribute" | "_environmentalEntity"
   | "environmentalFeature" | "_environmentalInitial" | "_fetchEntityAttributes" | "hass" | "_holdUntilDone"
-  | "_intervalDays" | "_lang" | "_liveBaselineValue" | "_open" | "_ruleSel" | "_scheduleType"
+  | "_intervalDays" | "_lang" | "_liveBaselineValue" | "_open" | "_openedRule" | "_ruleSel" | "_scheduleType"
   | "_seedUpdateRule" | "_suggestedAttributes" | "_taskId" | "_templateError" | "_triggerAbove" | "_triggerAttribute"
   | "_triggerBaselineValue" | "_triggerBelow" | "_triggerCombinator" | "_triggerDaysBefore"
   | "_triggerDeltaMode" | "_triggerDetailAttribute" | "_triggerEntityId" | "_triggerEntityIds"
@@ -336,6 +339,7 @@ export function renderTriggerTypeFields(host: TriggerHost) {
         onInput: (v) => (host._triggerToState = v),
       })}
       <div class="field-help">${t("state_several_help", L)}</div>
+      ${startsDueHint(host, L)}
       <ms-textfield
         label="${t("target_changes", L)}"
         type="number"
@@ -505,6 +509,24 @@ export function renderTriggerLiveHint(host: TriggerHost) {
 
 /** #255: a long hold typed in minutes, said in hours or days ("21600" is
  *  15 days); nothing for a short one, which reads fine as minutes. */
+/** #325: a rule "changes to X" on a sensor that reads X already is
+ *  triggered when it is saved (after its hold time, when one is set). Said
+ *  before the save, in the words Home Assistant shows for the state. */
+function startsDueHint(host: TriggerHost, L: string) {
+  const entityIds = host._triggerEntityIds.length ? host._triggerEntityIds : host._triggerEntityId ? [host._triggerEntityId] : [];
+  const entityId = sensorStartingDue(
+    host.hass?.states,
+    { entityIds, from: host._triggerFromState, to: host._triggerToState, changes: host._triggerTargetChanges },
+    host._taskId ? host._openedRule : null,
+  );
+  if (!entityId) return nothing;
+  const held = parseInt(host._triggerForMinutes, 10) > 0;
+  const text = t(held ? "state_rule_starts_due_hold" : "state_rule_starts_due", L)
+    .replace("{name}", entityName(host.hass, entityId))
+    .replace("{state}", stateInWords(host.hass, entityId, host.hass?.states?.[entityId]?.state ?? ""));
+  return html`<div class="trigger-live-hint starts-due" role="status">${text}</div>`;
+}
+
 export function holdReadable(host: TriggerHost, L: string) {
   const minutes = parseInt(host._triggerForMinutes, 10);
   if (!Number.isFinite(minutes) || minutes < 120) return nothing;

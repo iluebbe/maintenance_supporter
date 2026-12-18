@@ -966,6 +966,21 @@ export const panelStyles = css`
   }
   .row-actions.as-buttons ha-icon,
   .row-actions.as-buttons ha-svg-icon { --mdc-icon-size: 18px; }
+  /* #323: a buy reminder's order button, a glyph before the two, so they
+     keep their place in every row. Its word shows where the buttons stack
+     (a phone, a tight panel), and there it goes below theirs. The face
+     starts with a zero-width character: the button leads its cell, and a
+     glyph alone gave the cell the glyph's bottom edge as its baseline (the
+     chips' rule above). */
+  .row-actions ha-button.row-order { --wa-form-control-padding-inline: 10px; min-width: 0; }
+  .row-order .order-face { display: inline-flex; align-items: center; }
+  .row-order .order-face::before { content: "\\200b"; }
+  .row-order .order-face ha-svg-icon { --mdc-icon-size: 20px; }
+  .row-order .order-word { display: none; }
+  :host([narrow]) .row-actions.as-buttons:not(.compact) .row-order,
+  :host([tight]) .row-actions.as-buttons:not(.compact) .row-order { order: 1; }
+  :host([narrow]) .row-actions.as-buttons:not(.compact) .row-order .order-word,
+  :host([tight]) .row-actions.as-buttons:not(.compact) .row-order .order-word { display: inline; margin-inline-start: 6px; }
 
   /* Custom elements default to display:inline; the task-detail component
      renders light-DOM and must behave like the block it wraps. */

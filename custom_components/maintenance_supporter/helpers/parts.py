@@ -74,6 +74,8 @@ REUSE_KINDS = ("charge", "sharpen", "clean", "dry", "refill", "restore")
 # one-off (its cost history stays in the statistics) while the next low
 # episode is free to create a fresh reminder.
 PART_REF_FIELD = "part_ref"
+# What the reconcile changes of a reminder that stays (#323).
+RENAMED_FIELDS = ("name", "custom_icon")
 def buy_task_part_id(task: Mapping[str, Any]) -> str | None:
     """The part a buy reminder restocks (its ``part_ref``), or None."""
     ref = task.get(PART_REF_FIELD)
@@ -99,6 +101,8 @@ POOL_IN_USE_FIELD = "pool_in_use"
 # ``custom`` task type + label instead of a new task-type enum).
 BUY_TASK_LABEL = "shopping"
 BUY_TASK_ICON = "mdi:cart"
+# #323: the same reminder while its part is on order.
+RECEIVE_TASK_ICON = "mdi:package-variant-closed"
 
 # Localized "Buy {name}" templates (HA config language; EN fallback). Kept as
 # a flat table like templates_i18n — the backend can't reach strings.json for
@@ -128,6 +132,36 @@ _BUY_NAME_TEMPLATES = {
     "hu": "{name} vásárlása",
     "ko": "{name} 구매",
     "tr": "{name} satın al",
+}
+
+# #323: while the part is on order its reminder says the next step. "Buy" is
+# placing the order; a list that still says so on the way through a shop gets
+# the part bought twice.
+_RECEIVE_NAME_TEMPLATES = {
+    "en": "Receive {name}",
+    "de": "{name} entgegennehmen",
+    "fr": "Réceptionner {name}",
+    "es": "Recibir {name}",
+    "it": "Ricevere {name}",
+    "nl": "{name} ontvangen",
+    "pl": "Odbierz {name}",
+    "pt": "Receber {name}",
+    "cs": "Převzít {name}",
+    "sk": "Prevziať {name}",
+    "da": "Modtag {name}",
+    "fi": "Vastaanota {name}",
+    "hi": "{name} प्राप्त करें",
+    "ja": "{name}を受け取る",
+    "nb": "Motta {name}",
+    "ru": "Получить {name}",
+    "sv": "Ta emot {name}",
+    "uk": "Отримати {name}",
+    "zh": "接收{name}",
+    "zh-hant": "接收{name}",
+    "pt-br": "Receber {name}",
+    "hu": "{name} átvétele",
+    "ko": "{name} 수령",
+    "tr": "{name} teslim al",
 }
 
 # Default shopping-search templates (the "Amazon as fallback" decision);
@@ -1011,6 +1045,37 @@ def buy_task_name(part_name: str, lang: str) -> str:
     return tpl.replace("{name}", part_name)
 
 
+def receive_task_name(part_name: str, lang: str) -> str:
+    """The reminder's name while its part is on order (#323)."""
+    tpl = _RECEIVE_NAME_TEMPLATES.get(normalize_language_code(lang), _RECEIVE_NAME_TEMPLATES["en"])
+    return tpl.replace("{name}", part_name)
+
+
+def reminder_step(task_name: str, part_name: str) -> str | None:
+    """Which step a reminder's name says: ``"buy"``, ``"receive"``, or None
+    for a name the user gave it. In any language: a household that changed
+    Home Assistant's language keeps reminders named in the old one."""
+    if task_name in {tpl.replace("{name}", part_name) for tpl in _BUY_NAME_TEMPLATES.values()}:
+        return "buy"
+    if task_name in {tpl.replace("{name}", part_name) for tpl in _RECEIVE_NAME_TEMPLATES.values()}:
+        return "receive"
+    return None
+
+
+def _say_next_step(task: dict[str, Any], part: Mapping[str, Any], on_order: bool, lang: str) -> None:
+    """Name an open reminder after its part's next step (#323): *Receive ...*
+    while the part is on order, *Buy ...* again when the order fell through.
+    A name of the user's own stays, and so does an icon of their own."""
+    part_name = str(part.get("name") or "")
+    wanted = "receive" if on_order else "buy"
+    said = reminder_step(str(task.get("name") or ""), part_name)
+    if said is not None and said != wanted:
+        task["name"] = receive_task_name(part_name, lang) if on_order else buy_task_name(part_name, lang)
+    icon, other = (RECEIVE_TASK_ICON, BUY_TASK_ICON) if on_order else (BUY_TASK_ICON, RECEIVE_TASK_ICON)
+    if task.get("custom_icon") == other:
+        task["custom_icon"] = icon
+
+
 def buy_task_notes(part: Mapping[str, Any], stock: float | None, decimals: int = DEFAULT_CURRENCY_DECIMALS) -> str:
     """Self-contained purchase notes: identifiers, qty, price, storage spot.
 
@@ -1157,8 +1222,16 @@ def reconcile_buy_tasks(
         )
         result[task["id"]] = task
         created.append(task["id"])
+        existing_by_part[part_id] = task["id"]
+
+    # #323: an open reminder says the next step, the one just made included.
+    for part_id, tid in existing_by_part.items():
+        if part_id in parts and not is_task_done(result[tid]):
+            _say_next_step(result[tid], parts[part_id], part_id in on_order, lang)
 
     changed = bool(created or removed) or any(
-        tasks[tid].get(PART_REF_FIELD) != result[tid].get(PART_REF_FIELD) for tid in tasks if tid in result
+        any(tasks[tid].get(field) != result[tid].get(field) for field in (PART_REF_FIELD, *RENAMED_FIELDS))
+        for tid in tasks
+        if tid in result
     )
     return result, created, removed, changed

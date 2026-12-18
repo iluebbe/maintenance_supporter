@@ -24,7 +24,7 @@ import { stateInWords } from "../helpers/state-text";
 import { t, formatDate, formatDayCount, formatNumber, formatCost, formatDuration, scheduleFact } from "../styles";
 import { renderRefChip } from "../helpers/reference";
 import { haTimeZone, ymdIn } from "../helpers/ha-time";
-import type { AdvancedFeatures, CompleteWhen, HomeAssistant, MaintenanceTask, ManualDocRef } from "../types";
+import type { AdvancedFeatures, CompleteWhen, HomeAssistant, MaintenancePart, MaintenanceTask, ManualDocRef } from "../types";
 import { renderTriggerSection, type SparklineContext } from "./sparkline";
 import { dueDaysOf } from "./progress";
 import { aboutDays, renderPredictionSection } from "./prediction";
@@ -37,6 +37,7 @@ import { newestFirst, renderHistoryEntry, renderHistoryFilters, renderHistoryLis
 import { renderStatusBadge } from "./status";
 import { clampPhaseCursor, effectivePhase, hasPhases } from "../helpers/phases";
 import { renderTaskTitle, triggerDetailText } from "../helpers/event-titles";
+import { orderText } from "../helpers/part-order";
 import "../components/task-documents";
 import "../components/task-trace-view";
 import { renderTabBar as tabBar } from "../helpers/tab-bar";
@@ -63,6 +64,10 @@ export interface TaskDetailContext {
   /** #139: re-point the phase cursor (operator repair / mid-cycle adoption). */
   setPhaseCursor: (cursor: number) => void;
   isOperator: boolean;
+  /** #323: the part a buy reminder is for (null for any other task), and
+   *  the action that records its order or takes it back. */
+  buyPart?: MaintenancePart | null;
+  partOrder?: () => void;
   actionLoading: boolean;
   moreMenuOpen: boolean;
   activeTab: "overview" | "history" | "trace";
@@ -183,6 +188,8 @@ function taskMenuEntries(task: MaintenanceTask, ctx: TaskDetailContext, L: strin
 function renderTaskHeader(task: MaintenanceTask, ctx: TaskDetailContext) {
   const L = ctx.lang;
   const isOperator = ctx.isOperator;
+  // #323: what is on order of the part this reminder is for.
+  const order = ctx.buyPart?.on_order ?? null;
 
   return html`
     <div class="task-header">
@@ -194,7 +201,10 @@ function renderTaskHeader(task: MaintenanceTask, ctx: TaskDetailContext) {
         ${task.paused && task.paused_until ? html`<span class="postponed-badge paused-until" title="${t("task_paused", L)}">
           <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${t("paused_until_label", L)} ${formatDate(task.paused_until, L)}
         </span>` : nothing}
-        ${task.due_override ? html`<span class="postponed-badge" title="${t("postponed_to", L)}">
+        ${order ? html`<span class="postponed-badge on-order" title="${t("part_order_hint", L)}">
+          <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${orderText(order, L)}
+        </span>` : nothing}
+        ${task.due_override && task.due_override !== order?.expected ? html`<span class="postponed-badge" title="${t("postponed_to", L)}">
           <ha-icon icon="mdi:calendar-arrow-right"></ha-icon>${formatDate(task.due_override, L)}
         </span>` : nothing}
         ${renderUserBadge(task, ctx.getUserName, ctx.getPerson)}
@@ -227,6 +237,10 @@ function renderTaskHeader(task: MaintenanceTask, ctx: TaskDetailContext) {
           : html`<ha-button appearance="accent" variant="success" @click=${() => ctx.openComplete(task)}>${t("complete", L)}</ha-button>
             ${task.allow_skip !== false
               ? html`<ha-button appearance="outlined" variant="warning" .disabled=${ctx.actionLoading} @click=${() => ctx.promptSkip()}>${t("skip", L)}</ha-button>`
+              : nothing}
+            ${ctx.buyPart && !isOperator
+              ? html`<ha-button appearance="outlined" variant="neutral" class="part-order ${order ? "cancel" : "record"}" .disabled=${ctx.actionLoading}
+                  title=${order ? orderText(order, L) : t("part_order_hint", L)} @click=${() => ctx.partOrder?.()}>${order ? t("part_order_cancel", L) : t("part_order_btn", L)}</ha-button>`
               : nothing}`}
         <div class="more-menu-wrapper">
           ${menuIsHa()

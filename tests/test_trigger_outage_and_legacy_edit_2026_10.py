@@ -362,7 +362,7 @@ def test_the_options_flow_keeps_the_runtime_of_a_legacy_trigger() -> None:
     store = MagicMock()
     entry = MagicMock()
     entry.runtime_data = SimpleNamespace(store=store)
-    fake = SimpleNamespace(config_entry=entry, _selected_task_id="task_x")
+    fake = SimpleNamespace(config_entry=entry, _selected_task_id="task_x", hass=MagicMock())
     TriggerStepsMixin._clear_stale_trigger_runtime(
         fake,
         {"type": "runtime", "entity_id": "input_boolean.washer", "trigger_runtime_hours": 30},

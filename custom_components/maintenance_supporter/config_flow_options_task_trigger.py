@@ -21,6 +21,7 @@ from .entity.triggers import trigger_runtime_stale
 from .helpers.aggregate import store_of
 from .helpers.schedule import read_legacy_fields
 from .helpers.state_match import state_list
+from .helpers.state_rule_start import reseed_edited_state_rule, seed_state_rule_start
 from .helpers.template_rule import template_text
 
 if TYPE_CHECKING:
@@ -239,11 +240,18 @@ class TriggerStepsMixin(TriggerConfigMixin):
         edit that changes type/entities/baseline must clear it or the old
         counters/anchors silently survive the edit (bug audit 2026-08-22).
         """
+        store = store_of(self.config_entry)
+        if store is None:
+            return
+        task_id = self._selected_task_id or ""
         if trigger_runtime_stale(old_tc, new_tc):
-            store = store_of(self.config_entry)
-            if store is not None:
-                store.clear_trigger_runtime(self._selected_task_id or "")
-                store.async_delay_save()
+            store.clear_trigger_runtime(task_id)
+            # #325: as in the panel, the new rule starts due on a sensor
+            # that reads its To-state already.
+            seed_state_rule_start(self.hass, store, task_id, new_tc)
+            store.async_delay_save()
+        elif reseed_edited_state_rule(self.hass, store, task_id, old_tc, new_tc):
+            store.async_delay_save()
 
     def _save_edited_trigger(self) -> ConfigFlowResult:
         """Save edited trigger configuration to an existing task."""

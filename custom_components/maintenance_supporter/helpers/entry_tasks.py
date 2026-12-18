@@ -116,5 +116,11 @@ def insert_new_task(
         store.init_task(task_id, last_performed=last_performed)
         if history:
             store.set_history(task_id, history)
+        # #325: a rule made on a sensor that reads its To-state starts due.
+        # Imported here: the helper reads the trigger package, which loads
+        # the entities and with them the coordinator that imports this module.
+        from .state_rule_start import seed_state_rule_start
+
+        seed_state_rule_start(hass, store, task_id, task_data.get("trigger_config"))
     return store
 

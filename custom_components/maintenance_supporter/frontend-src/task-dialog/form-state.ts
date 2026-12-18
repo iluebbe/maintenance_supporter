@@ -17,6 +17,7 @@ import { cleanWeekdays } from "../helpers/rotation-turns";
 import { COMPLETE_WHEN_FOR_MINUTES_RANGE } from "../helpers/setting-ranges";
 import { partLinkKey } from "../helpers/shared-parts";
 import { fieldStates } from "../helpers/state-list";
+import { openedRule } from "../helpers/state-rule-start";
 import type { RuleDraft } from "../helpers/task-rules";
 import { compoundLogic, entityName, primaryTriggerEntity, triggerEntityIds, triggerUnit } from "../helpers/trigger-entities";
 import { applyTypeFields, emptyTypeFields, typeFieldsFromConfig } from "../helpers/trigger-fields";
@@ -47,6 +48,7 @@ export type TaskForm = HostOf<
   | "_lang" | "_lastPerformed" | "_liveBaselineValue" | "_loadedLastPerformed" | "_loadedResponsibleUserId"
   | "mirrorTodoDefault" | "_mirrorTodoEntities" | "_mirrorTodoMode" | "_name" | "_nfcTagId" | "_notes"
   | "_notifyEnabled" | "_notifyIcon" | "_notifyTexts" | "_notifyTextsOpen" | "_nth" | "_nthWeekday"
+  | "_openedRule"
   | "_objectMirrorLists" | "parts" | "_phaseDefs" | "_phaseSeq" | "_phasesOpen" | "_priority" | "_qcCost"
   | "_qcDuration" | "_qcFeedback" | "_qcNotes" | "_qcValuesOpen" | "_quickOn" | "_readings" | "_readingsOpen" | "_readingUnit"
   | "_requiredCompletion" | "_requireTagScan" | "_responsibleUserId" | "_rotationStrategy" | "_scheduleTime"
@@ -144,6 +146,7 @@ export function draftToCondition(d: CompoundConditionDraft): TriggerConfig | nul
  *  field is set, in the order the dialog always set them; a task without
  *  a sensor rule gets the empty rule. */
 export function loadTask(form: TaskForm, task: MaintenanceTask): void {
+  form._openedRule = openedRule(task.trigger_config, task.trigger_active === true);
   form._isFleetTask = task.battery_fleet_task === true;
   form._name = task.name;
   form._type = task.type;
@@ -336,6 +339,7 @@ export function loadTask(form: TaskForm, task: MaintenanceTask): void {
 
 /** The fields of a new, empty task. */
 export function resetFormFields(form: TaskForm): void {
+  form._openedRule = null;
   form._detailsOpen = false;
   form._name = "";
   form._type = "custom";

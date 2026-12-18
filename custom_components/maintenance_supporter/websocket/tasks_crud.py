@@ -78,6 +78,7 @@ from ..helpers.schedule import (
     nested_schedule_refusal,
 )
 from ..helpers.shared_parts import foreign_part_resolver
+from ..helpers.state_rule_start import reseed_edited_state_rule, seed_state_rule_start
 from ..helpers.task_apply import async_apply_task_edits, note_task_edit
 from ..helpers.task_fields import (
     EARLIEST_COMPLETION_RANGE,
@@ -1024,11 +1025,17 @@ async def ws_update_task(
         # it a user-entered start value would silently never take effect.
         # Compared normalized (trigger_runtime_stale): a task stored in the
         # legacy form lost its runtime on a target-only edit.
-        if trigger_runtime_stale(stored_task.get("trigger_config"), msg["trigger_config"]):
-            store_tc = get_store(hass, entry.entry_id)
-            if store_tc is not None:
-                store_tc.clear_trigger_runtime(task_id)
-                store_tc.async_delay_save()
+        store_tc = get_store(hass, entry.entry_id)
+        if store_tc is not None and trigger_runtime_stale(stored_task.get("trigger_config"), msg["trigger_config"]):
+            store_tc.clear_trigger_runtime(task_id)
+            # #325: the new rule starts due on a sensor that reads its
+            # To-state already.
+            seed_state_rule_start(hass, store_tc, task_id, msg["trigger_config"])
+            store_tc.async_delay_save()
+        elif store_tc is not None and reseed_edited_state_rule(
+            hass, store_tc, task_id, stored_task.get("trigger_config"), msg["trigger_config"]
+        ):
+            store_tc.async_delay_save()
 
     # The task trace notes which settings changed, and from what to what
     # where the values are short (the new look only). Both sides as they are

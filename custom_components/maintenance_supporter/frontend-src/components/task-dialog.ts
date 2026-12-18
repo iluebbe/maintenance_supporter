@@ -8,6 +8,7 @@ import { UserService } from "../user-service";
 import { runWs } from "../helpers/ws-run";
 import "./ms-textfield";
 import type { WeekdayAssignees } from "../helpers/rotation-turns";
+import type { OpenedRule } from "../helpers/state-rule-start";
 import { applyTypeFields, isTemplateRefusal, typeFieldsFromConfig, type TriggerTypeFields } from "../helpers/trigger-fields";
 import type { MirrorMode } from "../helpers/mirror-lists";
 import type { RuleChoice, RuleDraft, RuleRowId, RuleSuggestion } from "../helpers/task-rules";
@@ -217,6 +218,9 @@ export class MaintenanceTaskDialog extends LitElement {
   // so without this the edit dialog would show an empty start-value field
   // even though counting is anchored at e.g. 27,000 km.
   @state() _liveBaselineValue: number | null = null;
+  // #325: the rule the task had when the editor opened it (null for a new
+  // task or a copy). Tells whether a state rule starts due on save.
+  _openedRule: OpenedRule | null = null;
   @state() _autoCompleteOnRecovery = false;
   // D#229: a single-shot state change stays triggered until the task is done.
   @state() _holdUntilDone = false;

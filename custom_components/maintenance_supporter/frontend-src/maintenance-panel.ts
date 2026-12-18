@@ -16,6 +16,7 @@ import { LS_KEYS, lsGet, lsSet } from "./helpers/storage-keys";
 import { openSignedDocument } from "./helpers/document-url";
 import { readObjectsCache, writeObjectsCache } from "./helpers/objects-cache";
 import { askDeleteTask } from "./helpers/delete-task";
+import { buyTaskPart, cancelPartOrder, recordPartOrder } from "./helpers/part-order";
 import { hydrateObjects } from "./helpers/hydrate-objects";
 import { subscribeAcrossReconnects } from "./helpers/live-subscription";
 import { taskIsFor, taskUserIds } from "./helpers/assignees";
@@ -2004,6 +2005,23 @@ export class MaintenanceSupporterPanel extends LitElement {
     });
     if (!result.confirmed) return;
     this._skipTask(entryId, taskId, result.value || undefined);
+  }
+
+  /** #323: *Ordered...* / *Cancel order* on a buy reminder: record the
+   *  order of its part in the shelf's small form, or take the order back
+   *  (`ask`: with a question first, where the button is only a glyph). */
+  async _partOrderAction(entryId: string, taskId: string, ask = false): Promise<void> {
+    const part = buyTaskPart(this._objects, entryId, this._getTask(entryId, taskId));
+    if (!part || !this.hass || this._isOperator) return;
+    const done = part.on_order
+      ? await cancelPartOrder(this.hass, entryId, part, {
+          lang: this._lang,
+          ask,
+          busy: (b) => { this._actionLoading = b; },
+          onError: (m) => this._showToast(m),
+        })
+      : await recordPartOrder(this.hass, entryId, part, this._lang);
+    if (done) await this._loadData();
   }
 
   async _promptResetTask(entryId: string, taskId: string): Promise<void> {

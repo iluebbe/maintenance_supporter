@@ -12,6 +12,10 @@ export interface ConfirmOptions {
   title: string;
   message: string;
   confirmText?: string;
+  /** The word of the button that does nothing (Cancel). Another one where
+   *  the question itself is about cancelling: "Cancel" beside "Cancel
+   *  order" reads as the same thing twice (#323). */
+  cancelText?: string;
   danger?: boolean;
 }
 
@@ -52,6 +56,7 @@ export class MaintenanceConfirmDialog extends LitElement {
   @state() private _title = "";
   @state() private _message = "";
   @state() private _confirmText = "";
+  @state() private _cancelText = "";
   @state() private _danger = false;
   @state() private _inputLabel = "";
   @state() private _inputType = "";
@@ -73,6 +78,7 @@ export class MaintenanceConfirmDialog extends LitElement {
     this._title = opts.title;
     this._message = opts.message;
     this._confirmText = opts.confirmText || "OK";
+    this._cancelText = opts.cancelText || "";
     this._danger = opts.danger || false;
     this._inputLabel = opts.inputLabel || "";
     this._inputType = opts.inputType || "";
@@ -185,7 +191,7 @@ export class MaintenanceConfirmDialog extends LitElement {
         </div>
         <div class="dialog-actions">
           <ha-button appearance="plain" @click=${this._cancel}>
-            ${t("cancel", lang)}
+            ${this._cancelText || t("cancel", lang)}
           </ha-button>
           <ha-button
             class="${this._danger ? "danger" : ""}"

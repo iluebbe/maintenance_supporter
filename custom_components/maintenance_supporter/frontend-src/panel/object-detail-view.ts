@@ -23,7 +23,7 @@ import { isInertTask, statusRank } from "../status-constants";
 import { arrangeObjects, type ObjectsViewHost, renderObjectCard, renderWarrantyMeta } from "./objects-view";
 import { type PrintHost, printObjectReport } from "./print";
 import { renderTaskDetail, type TaskDetailHost } from "./task-detail-context";
-import { renderRowActions, type TaskTableHost } from "./task-table";
+import { renderOrderButton, renderRowActions, type TaskTableHost } from "./task-table";
 import { docBadgeTitle, MORE_PATH, type ObjectSection } from "./types";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
 
@@ -34,7 +34,8 @@ export type ObjectDetailHost = Pick<
   | "_deleteObject" | "_duplicateObject" | "_features" | "_gallery" | "_getObject" | "_getTask" | "_isOperator"
   | "_lang" | "_listRef" | "_loadData" | "_miniStatsData" | "_moveHereChoices" | "_moveObjectHere" | "_objects"
   | "_objectSectionOverride" | "_objectSectionsCollapsed" | "_objectSplitActive" | "_objectWarmedUp" | "_objMenuOpen"
-  | "_openCompleteDialog" | "_openManualDoc" | "_openQrForObject" | "_partsCostMode" | "_promptSkipTask"
+  | "_openCompleteDialog" | "_openManualDoc" | "_openQrForObject" | "_partOrderAction" | "_partsCostMode"
+  | "_promptSkipTask"
   | "_replaceObject" | "_selectedEntryId" | "_selectedTaskId" | "_showArchived" | "_showArea" | "_showObject"
   | "_showTask" | "_statusBadge" | "_subObjMenu" | "_toggleArchiveObject" | "_toggleObjectSection" | "_toggleObjMenu"
   | "_togglePauseObject" | "_toggleSubObjMenu" | "_ui" | "_userService"
@@ -286,6 +287,7 @@ export function renderObjectPage(host: ObjectDetailHost, obj: MaintenanceObjectR
                 quickCompleteOn(task),
                 completesItself(task),
                 isInertTask(task),
+                renderOrderButton(host, L, obj.entry_id, task),
               )}
             </div>
           `)}</div>`}

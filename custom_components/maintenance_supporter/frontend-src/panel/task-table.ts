@@ -7,7 +7,7 @@ import { onActivationKey } from "../helpers/keyboard";
 import { checkField } from "../helpers/check-field";
 import { repeat } from "lit/directives/repeat.js";
 import { guard } from "lit/directives/guard.js";
-import { mdiAccountOutline, mdiCheck, mdiCheckboxBlankCircleOutline, mdiChevronDoubleDown, mdiChevronDoubleUp, mdiCircleMedium, mdiCubeOutline, mdiFolderOutline, mdiMapMarkerOutline, mdiNfcVariant, mdiSkipNext, mdiTagOutline } from "@mdi/js";
+import { mdiAccountOutline, mdiCheck, mdiCheckboxBlankCircleOutline, mdiChevronDoubleDown, mdiChevronDoubleUp, mdiCircleMedium, mdiCubeOutline, mdiFolderOutline, mdiMapMarkerOutline, mdiNfcVariant, mdiSkipNext, mdiTagOutline, mdiTruckDelivery, mdiTruckDeliveryOutline } from "@mdi/js";
 import { STATUS_COLORS, t, isLocaleLoaded, taskTypeLabel } from "../styles";
 import { taskUserIds } from "../helpers/assignees";
 import { quickCompleteOn } from "../helpers/quick-complete";
@@ -15,12 +15,13 @@ import { completesItself } from "../helpers/completes-itself";
 import { cycleSpanDays, daysProgress } from "../helpers/interval";
 import { renderTaskTitle, taskTitleText } from "../helpers/event-titles";
 import { areaLabel } from "../helpers/area-history";
-import type { TaskRow } from "../types";
+import type { MaintenanceTask, TaskRow } from "../types";
 import { renderTriggerProgress, renderMiniSparkline, computeTrend, renderDueText } from "../renderers/progress";
 import { renderPeopleChip } from "../helpers/person";
 import { VIRTUAL_MIN_ROWS } from "../helpers/virtual-window";
 import { statusKey, statusLabel } from "../renderers/status";
 import { isInertTask } from "../status-constants";
+import { buyTaskPart, orderText } from "../helpers/part-order";
 import { rowKey, type SortMode } from "./types";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
 
@@ -28,7 +29,8 @@ import type { MaintenanceSupporterPanel } from "../maintenance-panel";
 export type TaskTableHost = Pick<
   MaintenanceSupporterPanel,
   | "hass" | "narrow" | "tight" | "_actionLoading" | "_bulk" | "_collapsedGroups" | "_features" | "_getTask"
-  | "_groupByMode" | "_lang" | "_listRef" | "_miniStatsData" | "_objects" | "_openCompleteDialog" | "_peopleOf"
+  | "_groupByMode" | "_isOperator" | "_lang" | "_listRef" | "_miniStatsData" | "_objects" | "_openCompleteDialog"
+  | "_partOrderAction" | "_peopleOf"
   | "_promptSkipTask" | "_rowActionStyle" | "_rowsGeneration" | "_selectedEntryId" | "_selectedTaskId"
   | "_setSortMode" | "_showObject" | "_showTask" | "_sortMode" | "_splitActive" | "_statusBadge" | "_userService"
   | "_virt"
@@ -129,6 +131,8 @@ function renderVirtSizerRow(host: TaskTableHost, rows: TaskRow[]) {
   let anyPlain = false;
   let anySkip = false;
   let anySelf = false;
+  let anyOrder = false;
+  const buyRows = buyReminderKeys(host);
   for (const r of rows) {
     const label = statusLabel(statusKey(r), L);
     if (label.length > widest.length) widest = label;
@@ -151,6 +155,7 @@ function renderVirtSizerRow(host: TaskTableHost, rows: TaskRow[]) {
     else {
       anyPlain = true;
       if (r.allow_skip) anySkip = true;
+      if (buyRows.has(rowKey(r))) anyOrder = true;
     }
   }
   const noop = () => undefined;
@@ -169,7 +174,7 @@ function renderVirtSizerRow(host: TaskTableHost, rows: TaskRow[]) {
         : html`<span></span><span></span>`}
       <span></span><span class="cell type">${widestType}</span><span></span>
       <span class="row-actions virt-actions">
-        ${anyPlain ? renderRowActions(host, L, noop, noop, anySkip) : nothing}
+        ${anyPlain ? renderRowActions(host, L, noop, noop, anySkip, false, false, false, anyOrder ? orderButton(L, false, "", true, noop) : nothing) : nothing}
         ${anySelf ? renderRowActions(host, L, noop, noop, false, false, true) : nothing}
       </span>
     </div>
@@ -381,7 +386,8 @@ function renderOverviewRow(host: TaskTableHost, row: TaskRow) {
           : nothing}
         ${renderMiniSparkline(row, host._miniStatsData, host._lang)}
       </span>
-      ${renderRowActions(host, L, () => openCompleteDialogForRow(host, row), () => host._promptSkipTask(row.entry_id, row.task_id), row.allow_skip, isQuick(host, row), completesItself(row), isInertTask(row))}
+      ${renderRowActions(host, L, () => openCompleteDialogForRow(host, row), () => host._promptSkipTask(row.entry_id, row.task_id), row.allow_skip, isQuick(host, row), completesItself(row), isInertTask(row),
+        renderOrderButton(host, L, row.entry_id, host._getTask(row.entry_id, row.task_id)))}
     </div>
   `;
 }
@@ -395,8 +401,10 @@ function renderOverviewRow(host: TaskTableHost, row: TaskRow) {
  *  completes the task now, and the row says so instead
  *  (helpers/completes-itself); its page still has Complete. `inert`:
  *  archived, switched off or paused, the server refuses both, and the row's
- *  badges already say why (the card's isInertTask rule). */
-export function renderRowActions(host: TaskTableHost, L: string, onComplete: () => void, onSkip?: () => void, allowSkip = true, quick = false, selfCompleting = false, inert = false): TemplateResult {
+ *  badges already say why (the card's isInertTask rule). `order` (#323):
+ *  a buy reminder's order button (renderOrderButton). It leads, so
+ *  Complete and Skip stand where they stand in every other row. */
+export function renderRowActions(host: TaskTableHost, L: string, onComplete: () => void, onSkip?: () => void, allowSkip = true, quick = false, selfCompleting = false, inert = false, order: TemplateResult | typeof nothing = nothing): TemplateResult {
   if (inert) return html`<span class="row-actions"></span>`;
   // The row opens the task on a click: what lands between the buttons, or on
   // a disabled one, must not.
@@ -410,6 +418,7 @@ export function renderRowActions(host: TaskTableHost, L: string, onComplete: () 
     // the same whether or not the word is there (#150).
     return html`
       <span class="row-actions as-buttons compact" @click=${stop}>
+        ${order}
         <ha-button size="small" appearance="accent" variant="success" title="${completeTitle}" aria-label="${completeTitle}" @click=${() => onComplete()}>
           <ha-svg-icon .path=${quick ? mdiCheckboxBlankCircleOutline : mdiCheck}></ha-svg-icon>
         </ha-button>
@@ -421,6 +430,7 @@ export function renderRowActions(host: TaskTableHost, L: string, onComplete: () 
   }
   return html`
     <span class="row-actions as-buttons" @click=${stop}>
+      ${order}
       <ha-button size="small" appearance="accent" variant="success" title="${completeTitle}" @click=${() => onComplete()}>
         <ha-svg-icon slot="start" .path=${mdiCheck}></ha-svg-icon>${t("complete", L)}
       </ha-button>
@@ -429,6 +439,48 @@ export function renderRowActions(host: TaskTableHost, L: string, onComplete: () 
           <ha-svg-icon slot="start" .path=${mdiSkipNext}></ha-svg-icon>${t("skip", L)}
         </ha-button>` : nothing}
     </span>`;
+}
+
+/** The keys (rowKey) of the buy reminders a writer can record an order on. */
+function buyReminderKeys(host: Pick<TaskTableHost, "_isOperator" | "_objects">): Set<string> {
+  const keys = new Set<string>();
+  if (host._isOperator) return keys;
+  for (const obj of host._objects) {
+    if (!obj.parts?.length) continue;
+    for (const task of obj.tasks) {
+      if (buyTaskPart([obj], obj.entry_id, task)) keys.add(rowKey({ entry_id: obj.entry_id, task_id: task.id }));
+    }
+  }
+  return keys;
+}
+
+function orderButton(L: string, onOrder: boolean, said: string, disabled: boolean, onClick: () => void): TemplateResult {
+  const word = onOrder ? t("part_order_cancel", L) : t("part_order_btn", L);
+  const label = onOrder ? `${word} (${said})` : word;
+  return html`
+    <ha-button size="small" appearance=${onOrder ? "filled" : "outlined"} variant="neutral" class="row-order ${onOrder ? "on-order" : ""}"
+      title=${label} aria-label=${label} ?disabled=${disabled} @click=${() => onClick()}>
+      <span class="order-face"><ha-svg-icon .path=${onOrder ? mdiTruckDelivery : mdiTruckDeliveryOutline}></ha-svg-icon><span class="order-word">${word}</span></span>
+    </ha-button>`;
+}
+
+/** #323: the row of a buy reminder records the order of its part. A glyph
+ *  before Complete and Skip: a third word there would take the room of the
+ *  task's name in every row of the list (where the buttons stack, on a
+ *  phone, it has its word and goes below them). *Ordered...* opens the shelf's small form in a
+ *  dialog; while something is on order the glyph is filled and takes the
+ *  order back, after a question. For who may write only, as on the shelf. */
+export function renderOrderButton(
+  host: Pick<TaskTableHost, "_actionLoading" | "_isOperator" | "_objects" | "_partOrderAction">,
+  L: string,
+  entryId: string,
+  task: Pick<MaintenanceTask, "id" | "part_ref"> | null | undefined,
+): TemplateResult | typeof nothing {
+  if (host._isOperator || !task) return nothing;
+  const part = buyTaskPart(host._objects, entryId, task);
+  if (!part) return nothing;
+  const order = part.on_order ?? null;
+  return orderButton(L, !!order, order ? orderText(order, L) : "", host._actionLoading, () => { void host._partOrderAction(entryId, task.id, true); });
 }
 
 /** #233: does the row's task complete in one tap? */

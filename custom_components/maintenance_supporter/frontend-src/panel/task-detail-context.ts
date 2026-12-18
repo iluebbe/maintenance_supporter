@@ -11,6 +11,7 @@ import type { HistoryContext } from "../renderers/history";
 import type { TaskDetailContext } from "../renderers/task-detail";
 import { isCounterTrigger, isStateRule, triggerUnit } from "../helpers/trigger-entities";
 import { readingSlotDelta } from "../helpers/reading-slots";
+import { buyTaskPart } from "../helpers/part-order";
 import { type PrintHost, printTaskWorksheet } from "./print";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
 
@@ -22,7 +23,8 @@ export type TaskDetailHost = Pick<
   | "_dismissedSuggestions" | "_dismissSuggestion" | "_duplicateTask" | "_features" | "_fullHistory" | "_getObject"
   | "_getTask" | "_hideOutliers" | "_historyFilter" | "_historySearch" | "_isOperator" | "_lang"
   | "_mirrorTodoDefault" | "_moreMenuOpen" | "_moveTask" | "_openCompleteDialog" | "_openHistoryEdit"
-  | "_openManualDoc" | "_openQrForTask" | "_openSeasonalOverrides" | "_promptPostponeTask" | "_promptResetTask"
+  | "_openManualDoc" | "_openQrForTask" | "_openSeasonalOverrides" | "_partOrderAction" | "_promptPostponeTask"
+  | "_promptResetTask"
   | "_promptSkipTask" | "_reanalyzeInterval" | "_runAction" | "_selectedEntryId" | "_selectedTaskId"
   | "_setChartRange" | "_setChecklistItem" | "_setHideOutliers" | "_showFullTaskPage" | "_showObject" | "_snoozeTask"
   | "_statsService" | "_todoPersonLists" | "_toggleArchiveTask" | "_toggleMoreMenu" | "_togglePauseTask"
@@ -117,6 +119,8 @@ export function taskDetailCtx(host: TaskDetailHost, entryId = host._selectedEntr
       });
     },
     isOperator: host._isOperator,
+    buyPart: obj ? buyTaskPart([obj], entryId, obj.tasks.find((tk) => tk.id === taskId)) : null,
+    partOrder: () => { void host._partOrderAction(entryId, taskId); },
     actionLoading: host._actionLoading,
     moreMenuOpen: host._moreMenuOpen,
     activeTab: host._activeTab,

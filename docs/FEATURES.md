@@ -494,6 +494,17 @@ rest on order. *Cancel order* takes it back; the reminder is then due again
 if the part is low and goes if it is not (a day you postponed it to yourself
 stays).
 
+While a part is on order its reminder says the next step (2.128+, #323):
+*Receive cabin air filter* instead of *Buy cabin air filter*, in the task
+list, in the calendar, on its entities and on a to-do list it is mirrored
+to, so nobody buys it a second time on the way through a shop. Cancelling
+the order turns the name back; a name you gave the reminder yourself stays.
+The order can be recorded where the reminder is, without opening the parts
+shelf: its row in a task list has a truck button in front of *Complete* and
+*Skip*, the task's page and the quick actions of a card have *Ordered…*.
+All of them ask how many and when in the same small form. While something
+is on order the button takes the order back (the row's asks first).
+
 ![A cabin air filter on order, expected in four days; the wiper blades offer Ordered…](images/part-order.png)
 
 **Ordered by e-mail** (2.121+, #265): a supplier without a web shop is ordered
@@ -1326,7 +1337,7 @@ where doing it is all there is to record.
 ### Sensor-Based Triggers
 - **Threshold**: trigger when a sensor value exceeds or falls below a limit — or equals (`=`) / deviates from (`≠`) a discrete level such as a filter stage or error code (with optional duration)
 - **Counter**: trigger when accumulated value reaches a target (absolute or delta mode). In delta mode a reading below the starting value counts as the counter's own reset (a device-side reset, a meter rollover) once the next reading is below it too, or after two minutes without a higher one; a single odd reading such as a momentary 0 changes nothing (2.104+)
-- **State change**: trigger after a number of state transitions (e.g., on/off cycles); the entity can also be a plant (`plant.*`, ok/problem). The From and To side each take one state or several (2.127+, #167): *to error or stuck* fires on the first of them, not again when the device moves from one to the other, and recovers when it leaves both. An optional *for (minutes)* hold (#136) makes a transition count only once the new state has held that long — flappy problem sensors stop firing on second-long night-time flickers, and a flicker never counts as an appliance cycle. 0 (default) counts every change immediately, so sensors that pulse only briefly keep working. The hold window survives restarts and is also offered when adopting problem sensors.
+- **State change**: trigger after a number of state transitions (e.g., on/off cycles); the entity can also be a plant (`plant.*`, ok/problem). The From and To side each take one state or several (2.127+, #167): *to error or stuck* fires on the first of them, not again when the device moves from one to the other, and recovers when it leaves both. A rule that names only a To side and fires on one change counts the state it finds (2.128+, D#325): made on a sensor that already reads *present*, "changes to *present*" is due at once instead of waiting for the next change, and the editor says so before you save. That holds when the task is created, when the rule is added and when you change what it waits for; a rule with a From side or a count of several changes waits for a change. An optional *for (minutes)* hold (#136) makes a transition count only once the new state has held that long — flappy problem sensors stop firing on second-long night-time flickers, and a flicker never counts as an appliance cycle. 0 (default) counts every change immediately, so sensors that pulse only briefly keep working. The hold window survives restarts and is also offered when adopting problem sensors.
 - **Runtime**: trigger after accumulated operating hours (e.g., 500h of compressor runtime) — with an optional per-session cap so a sensor stuck ON (lost connection, restart) cannot book a whole night as runtime (2.71+)
 - **Due date** (2.96+): for a sensor that reports *when* the maintenance is due — a timestamp or date such as a purifier's *Filter change due*. The task becomes due N days before that date (0 = on the date itself) and fires on time even though the sensor keeps reporting the same date until then. When the device moves its date forward — usually its own *filter changed* button, which can be the task's completion action — the trigger clears and, with *auto-complete on recovery*, the task records the completion
 - **Nothing happens for days** (2.125+, D#275): the task becomes due once an entity has not changed for N days (a door latch that has not reported in a week, irrigation that has not run in 14 days, a rain sensor that stayed dry), or, as a kind of its own, once it has been unavailable that long (a sensor at the edge of its range may drop out for minutes; one gone for a week needs a visit). Unavailable in between is no change; the count starts again with the next change and with a completion, and survives a restart

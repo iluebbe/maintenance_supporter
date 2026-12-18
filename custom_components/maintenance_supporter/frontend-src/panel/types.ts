@@ -92,7 +92,7 @@ export const OBJECT_SECTIONS: readonly ObjectSection[] = ["children", "tasks", "
  *  row's element stays with its task when the list moves: the scroll window
  *  shifts, a completion re-sorts. Rendered by position, the element that
  *  held the keyboard focus showed the next task instead (2026-11-01). */
-export const rowKey = (r: TaskRow): string => `${r.entry_id}/${r.task_id}`;
+export const rowKey = (r: Pick<TaskRow, "entry_id" | "task_id">): string => `${r.entry_id}/${r.task_id}`;
 
 /** The paperclip badge's tooltip: "Documents: 3". It read "1 Documents"
  *  (DRY audit 2026-10-30: the count beside a plural label, three times). */

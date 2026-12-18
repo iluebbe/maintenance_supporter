@@ -3257,7 +3257,8 @@ def _trigger_mixin_self(store: Any, task_id: str = "task_x") -> Any:
 
     ce = MagicMock()
     ce.runtime_data = SimpleNamespace(store=store)
-    return SimpleNamespace(config_entry=ce, _selected_task_id=task_id)
+    # hass: a state rule looks at what its sensor reads now (D#325).
+    return SimpleNamespace(config_entry=ce, _selected_task_id=task_id, hass=MagicMock())
 
 
 def test_options_flow_trigger_edit_clears_stale_runtime() -> None:

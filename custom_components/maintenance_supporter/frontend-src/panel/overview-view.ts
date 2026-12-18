@@ -21,7 +21,7 @@ import { type GroupsSectionHost, renderGroupsSection } from "./groups-section";
 import { type HeaderHost, renderSearchButton } from "./header-view";
 import { type ListToolbarHost, renderFilterPane, renderListToolbar } from "./list-toolbar";
 import { renderTaskDetail, type TaskDetailHost } from "./task-detail-context";
-import { isQuick, openCompleteDialogForRow, renderGroupedTasks, renderRowActions, renderTaskTable, type TaskTableHost } from "./task-table";
+import { isQuick, openCompleteDialogForRow, renderGroupedTasks, renderOrderButton, renderRowActions, renderTaskTable, type TaskTableHost } from "./task-table";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
 
 /** What this module reads and calls on the panel. */
@@ -182,7 +182,8 @@ function renderTodaySection(host: OverviewHost, titleKey: string, rows: TaskRow[
               ${renderPeopleChip(peopleOf(row), "today-person")}
             </div>
           </div>
-          ${renderRowActions(host, L, () => openCompleteDialogForRow(host, row), undefined, false, isQuick(host, row), completesItself(row), isInertTask(row))}
+          ${renderRowActions(host, L, () => openCompleteDialogForRow(host, row), undefined, false, isQuick(host, row), completesItself(row), isInertTask(row),
+            renderOrderButton(host, L, row.entry_id, host._getTask(row.entry_id, row.task_id)))}
         </div>
       `)}
     </div>

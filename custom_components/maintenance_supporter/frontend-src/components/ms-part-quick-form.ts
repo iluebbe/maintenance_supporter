@@ -54,6 +54,8 @@ export class MsPartQuickForm extends LitElement {
   @property({ type: Boolean }) public busy = false;
   /** Why the booking was refused. */
   @property() public error = "";
+  /** In a dialog (#323): the dialog is the box, the form brings none. */
+  @property({ type: Boolean, reflect: true }) public bare = false;
 
   @state() private _qty = "";
   @state() private _date = "";
@@ -190,6 +192,13 @@ export class MsPartQuickForm extends LitElement {
     }
     .preview {
       font-variant-numeric: tabular-nums;
+    }
+    :host([bare]) .part-form.quick-form {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: none;
     }
   `];
 }

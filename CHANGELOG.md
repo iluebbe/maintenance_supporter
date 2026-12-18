@@ -23,6 +23,23 @@ All notable changes to Maintenance Supporter are documented in this file.
   of it, or you are typing). Deleting it keeps the list where it was instead of going to the object's page.
   At the end of the page the docked task stays in view beside the groups and the document storage, and the
   button for a new task lies over the list instead of over the docked task.
+- **A part on order: its reminder says *Receive …* and records the order itself** (#323, thanks pkolbus).
+  While a part is on order its buy reminder reads *Receive …* instead of *Buy …*: in the task list, in the
+  calendar, on its entities and on the to-do lists it is mirrored to. Cancelling the order turns it back.
+  A name you gave the reminder yourself stays. And the order no longer needs the parts shelf: the reminder's
+  row has a truck button in front of *Complete* and *Skip*, the task's page and the quick actions of a card
+  have *Ordered…* and *Cancel order*. *Ordered…* asks how many and when they arrive, in the form the shelf
+  uses. The row's button asks before it takes an order back.
+- **A state rule on a state that is already there is due at once** (discussion #325, thanks floli). A rule
+  "changes to *present*" on a sensor that already reads *present* waited for the next change, so the task
+  stayed OK while the timeline beside it showed the state. A rule that names only a To-state and fires on one
+  change now counts the state it finds: when the task is created, when the rule is added, and when you change
+  what it waits for. With a hold time the state has to last that long first. The task editor says so before
+  you save. A rule with a From-state, or one that counts several changes, waits for a change as before, and
+  so does a rule you only save again.
+- **Two more tasks for the bathroom template** (discussion #85, thanks jose1711): *Clean Under Freestanding
+  Bathtub* (yearly) and *Replace Shower Curtain* (every six months). A bathroom made from the template before
+  is offered both under *Template updates*.
 
 ### 🐛 Fixed
 
@@ -31,6 +48,8 @@ All notable changes to Maintenance Supporter are documented in this file.
 - The task editor said "By hand: Complete, a tag or voice" for a task its sensor rule completes. It now
   names the rule's choice. The first group of the editor is called *Task* instead of *More details*, which
   stood there three times.
+- The quick actions of a card on a phone: *Reset* ran past the edge of the sheet beside *Complete* and
+  *Skip* where the three words are long (German, Safari). The row wraps now.
 - A buy reminder's due date no longer stands under *Interval*. The task page, the quick actions and the
   worksheet say *Interval* only for a schedule that repeats after a span, and *Schedule* for the others.
 - An idle rule shows how far it is ("2.3 / 7 days"), on the task page and in the task list.

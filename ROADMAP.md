@@ -747,10 +747,11 @@ Built on purpose without these; each is a decision to revisit, not a bug:
   (`async_update_trigger_state`); the chart also reads statistics cached
   for five minutes. What changes a task's status (a rule firing or ending)
   is live, and so is the open Trace tab.
-- **A state rule made by hand on a state that already matches** counts no
-  change until the next one. Only an adopted problem sensor starts from
-  "off" on record, because its dialog promises a task that triggers while
-  the problem is on.
+- **A state rule on a state that already matches** is due at once when it
+  names only a To side and fires on one change (2.128, D#325). Two paths do
+  not do that yet and wait for the next change: the first task made in the
+  *Add object* flow of Home Assistant's own dialog, and a condition inside
+  an AND/OR rule whose states are edited later (a new AND/OR rule does).
 
 ### 🟡 Deferred from the code review 2026-12-06 (confirmed, not fixed)
 A second review of the same tree. 2.126.1 fixes what it confirmed except for
