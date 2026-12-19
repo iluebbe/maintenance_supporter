@@ -8,6 +8,14 @@ import { miniSeriesKey } from "./helpers/trigger-entities";
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 const DETAIL_DAYS = 30;
 const MINI_DAYS = 14;
+/** The longest range a chart offers (its "1 year" chip). */
+export const LONGEST_DAYS = 365;
+
+/** Hourly resolution for short ranges, daily beyond ~5 weeks (keeps a
+ *  1-year window at ~365 points). */
+function detailPeriod(days: number): "hour" | "day" {
+  return days <= 35 ? "hour" : "day";
+}
 
 /** The cache key of one series. The counter flag is part of it: one sensor
  *  behind a counter task (sum / change) and a threshold task (mean / min /
@@ -31,12 +39,8 @@ export class StatisticsService {
   private _hass: HomeAssistant;
   private _cache = new Map<string, EntityStatisticsCache>();
   private _pending = new Map<string, Promise<StatisticsPoint[]>>();
-
-  /** #141: entities whose DETAIL series came from recorder state history
-   *  instead of long-term statistics (binary sensors and other entities
-   *  without a state_class never have statistics) — the chart footnote
-   *  tells the two apart. */
-  public readonly historyFallbackIds = new Set<string>();
+  private _begin = new Map<string, { fetchedAt: number; begin: number | null }>();
+  private _pendingBegin = new Map<string, Promise<number | null>>();
 
   constructor(hass: HomeAssistant) {
     this._hass = hass;
@@ -55,7 +59,58 @@ export class StatisticsService {
     isCounter: boolean,
     days: number = DETAIL_DAYS,
   ): Promise<StatisticsPoint[]> {
-    return this._getStats(entityId, days <= 35 ? "hour" : "day", days, isCounter);
+    return this._getStats(entityId, detailPeriod(days), days, isCounter);
+  }
+
+  /** #141: whether the DETAIL series of this window is recorder state history
+   *  instead of long-term statistics (binary sensors and other entities
+   *  without a state_class never have statistics; a sensor whose statistics
+   *  ended has none in a short window) — the chart footnote tells the two
+   *  apart. Asked per window: one mark per sensor told of whichever window
+   *  was fetched last, and a year of statistics from the cache was drawn
+   *  under "no long-term statistics", cut off where the statistics end. */
+  detailFromHistory(entityId: string, isCounter: boolean, days: number = DETAIL_DAYS): boolean {
+    return this._cache.get(statsKey(entityId, detailPeriod(days), days, isCounter))?.fromHistory === true;
+  }
+
+  /**
+   * Where the sensor's long-term statistics begin, as far back as the longest
+   * range looks (null: it has none there). A chart whose series begins inside
+   * its window asks: the recorder's last days say nothing of statistics that
+   * ended months ago, and the longer ranges were switched off over them.
+   * Statistics only, so a sensor without any costs one empty answer.
+   */
+  async getStatisticsBegin(entityId: string, isCounter: boolean): Promise<number | null> {
+    const key = statsKey(entityId, "day", LONGEST_DAYS, isCounter);
+    const known = this._begin.get(key);
+    if (known && Date.now() - known.fetchedAt < CACHE_TTL_MS) return known.begin;
+    const cached = this._cache.get(key);
+    if (cached && !cached.fromHistory && cached.points.length >= 2 && Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
+      return cached.points[0].ts;
+    }
+    const running = this._pendingBegin.get(key);
+    if (running) return running;
+    const promise = (async () => {
+      try {
+        const points = await this._fetchStatistics(entityId, "day", LONGEST_DAYS, isCounter);
+        const begin = points.length ? points[0].ts : null;
+        this._begin.set(key, { fetchedAt: Date.now(), begin });
+        // The same rows the longest range draws: its chip finds them here.
+        if (points.length >= 2) {
+          this._cache.set(key, { entityId, fetchedAt: Date.now(), period: "day", points, fromHistory: false });
+        }
+        return begin;
+      } catch (err) {
+        console.warn(`[maintenance-supporter] Failed to fetch the start of the statistics for ${entityId}:`, err);
+        return null;
+      }
+    })();
+    this._pendingBegin.set(key, promise);
+    try {
+      return await promise;
+    } finally {
+      this._pendingBegin.delete(key);
+    }
   }
 
   /**
@@ -116,6 +171,8 @@ export class StatisticsService {
   clearCache(): void {
     this._cache.clear();
     this._pending.clear();
+    this._begin.clear();
+    this._pendingBegin.clear();
   }
 
   private async _getStats(
@@ -156,19 +213,10 @@ export class StatisticsService {
     cacheKey: string,
   ): Promise<StatisticsPoint[]> {
     const startTime = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
-    const types = isCounter ? ["state", "sum", "change"] : ["mean", "min", "max"];
 
     try {
-      const result = (await this._hass.connection.sendMessagePromise({
-        type: "recorder/statistics_during_period",
-        start_time: startTime,
-        statistic_ids: [entityId],
-        period,
-        types,
-      })) as Record<string, HAStatisticsRow[]>;
-
-      const rows = result[entityId] || [];
-      let points = this._normalizeRows(rows, isCounter);
+      let points = await this._fetchStatistics(entityId, period, days, isCounter);
+      let fromHistory = false;
 
       // #141: entities without long-term statistics (binary sensors, sensors
       // without a state_class) always come back empty here — fall back to
@@ -178,12 +226,8 @@ export class StatisticsService {
         const historyPoints = await this._fetchHistoryFallback(entityId, startTime);
         if (historyPoints.length >= 2) {
           points = historyPoints;
-          this.historyFallbackIds.add(entityId);
-        } else {
-          this.historyFallbackIds.delete(entityId);
+          fromHistory = true;
         }
-      } else {
-        this.historyFallbackIds.delete(entityId);
       }
 
       this._cache.set(cacheKey, {
@@ -191,6 +235,7 @@ export class StatisticsService {
         fetchedAt: Date.now(),
         period,
         points,
+        fromHistory,
       });
 
       return points;
@@ -198,6 +243,23 @@ export class StatisticsService {
       console.warn(`[maintenance-supporter] Failed to fetch statistics for ${entityId}:`, err);
       return [];
     }
+  }
+
+  /** The long-term statistics of one window as chart points (no fallback). */
+  private async _fetchStatistics(
+    entityId: string,
+    period: "hour" | "day",
+    days: number,
+    isCounter: boolean,
+  ): Promise<StatisticsPoint[]> {
+    const result = (await this._hass.connection.sendMessagePromise({
+      type: "recorder/statistics_during_period",
+      start_time: new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString(),
+      statistic_ids: [entityId],
+      period,
+      types: isCounter ? ["state", "sum", "change"] : ["mean", "min", "max"],
+    })) as Record<string, HAStatisticsRow[]>;
+    return this._normalizeRows(result[entityId] || [], isCounter);
   }
 
   /** Recorder state history as chart points. Binary states map to 0/1, and

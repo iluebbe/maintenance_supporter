@@ -5,7 +5,7 @@
  * Pins:
  *   - empty statistics → history_during_period is fetched, on/off maps to
  *     1/0, every change gets a doubled point (step line), the last state is
- *     extended to "now", and the entity lands in historyFallbackIds
+ *     extended to "now", and the window is marked as recorder history
  *   - non-empty statistics → NO history fetch, no fallback marker
  *   - unknown/unavailable rows are skipped; numeric states parse
  *   - a failed history call degrades to the old empty-series behaviour
@@ -36,7 +36,7 @@ describe("statistics-service history fallback (#141)", () => {
       }),
     });
     const points = await svc.getDetailStats("binary_sensor.tank", true, 30);
-    expect(svc.historyFallbackIds.has("binary_sensor.tank")).to.equal(true);
+    expect(svc.detailFromHistory("binary_sensor.tank", true, 30)).to.equal(true);
     // 3 states → first + 2 doubled changes + extension to now = 6 points
     expect(points.map((p) => p.val)).to.deep.equal([0, 0, 1, 1, 0, 0]);
     // the doubled point shares its timestamp with the new value's point
@@ -63,7 +63,7 @@ describe("statistics-service history fallback (#141)", () => {
     const points = await svc.getDetailStats("sensor.pressure", false, 30);
     expect(points.length).to.equal(2);
     expect(historyCalled).to.equal(false);
-    expect(svc.historyFallbackIds.has("sensor.pressure")).to.equal(false);
+    expect(svc.detailFromHistory("sensor.pressure", false, 30)).to.equal(false);
   });
 
   it("skips unknown/unavailable rows and parses numeric states", async () => {
@@ -93,7 +93,7 @@ describe("statistics-service history fallback (#141)", () => {
     });
     const points = await svc.getDetailStats("binary_sensor.x", true, 30);
     expect(points).to.deep.equal([]);
-    expect(svc.historyFallbackIds.has("binary_sensor.x")).to.equal(false);
+    expect(svc.detailFromHistory("binary_sensor.x", true, 30)).to.equal(false);
   });
 
   it("a single history row is not enough for a line — no fallback marker", async () => {
@@ -108,6 +108,6 @@ describe("statistics-service history fallback (#141)", () => {
     // the extension — assert the actual contract:
     const points = await svc.getDetailStats("binary_sensor.y", true, 30);
     expect(points.length).to.equal(2);
-    expect(svc.historyFallbackIds.has("binary_sensor.y")).to.equal(true);
+    expect(svc.detailFromHistory("binary_sensor.y", true, 30)).to.equal(true);
   });
 });

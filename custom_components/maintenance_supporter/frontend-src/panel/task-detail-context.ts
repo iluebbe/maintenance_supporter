@@ -20,6 +20,7 @@ export type TaskDetailHost = Pick<
   MaintenanceSupporterPanel,
   | "hass" | "_actionLoading" | "_activeTab" | "_applySuggestion" | "_chartRangeDays" | "_closeMoreMenu"
   | "_collapsedSections" | "_costDurationToggle" | "_currencySymbol" | "_deleteTask" | "_detailStatsData"
+  | "_statisticsBegin"
   | "_dismissedSuggestions" | "_dismissSuggestion" | "_duplicateTask" | "_features" | "_fullHistory" | "_getObject"
   | "_getTask" | "_hideOutliers" | "_historyFilter" | "_historySearch" | "_isOperator" | "_lang"
   | "_mirrorTodoDefault" | "_moreMenuOpen" | "_moveTask" | "_openCompleteDialog" | "_openHistoryEdit"
@@ -37,7 +38,9 @@ function sparklineCtx(host: TaskDetailHost): SparklineContext {
     hass: host.hass,
     detailStatsData: host._detailStatsData,
     hasStatsService: !!host._statsService,
-    historyFallbackIds: host._statsService?.historyFallbackIds,
+    fromHistory: (entityId, isCounter) =>
+      host._statsService?.detailFromHistory(entityId, isCounter, host._chartRangeDays) ?? false,
+    statisticsBegin: host._statisticsBegin,
     isCounterEntity: isCounterTrigger,
     rangeDays: host._chartRangeDays,
     setRangeDays: (days) => host._setChartRange(days),

@@ -320,8 +320,8 @@ custom_components/maintenance_supporter/
 │   ├── strategy/                              Code-split dashboard strategy + content-hashed chunks/
 │   ├── locales/{22 non-EN}.json               Runtime-fetched UI translations
 │   └── vendor/pdf.min.mjs, pdf.worker.min.mjs pdf.js for the work sheet's manual excerpt
-├── frontend-src/               (64,068 lines)  255 files — TypeScript sources, built into frontend/ by `node esbuild.mjs` (not automatic)
-│   ├── maintenance-panel.ts     (2,618 lines)  Panel shell: today / dashboard / calendar / settings tabs,
+├── frontend-src/               (64,182 lines)  255 files — TypeScript sources, built into frontend/ by `node esbuild.mjs` (not automatic)
+│   ├── maintenance-panel.ts     (2,638 lines)  Panel shell: today / dashboard / calendar / settings tabs,
 │   │                                           object detail, task detail, all-objects, deep-link router
 │   ├── maintenance-dashboard-strategy.ts (1,285 lines)  Auto-generated dashboard strategy + 4 section strategies
 │   ├── maintenance-card.ts        (961 lines)  Lovelace card
@@ -338,8 +338,8 @@ custom_components/maintenance_supporter/
 │   │                                           number_format via the __msDateTimePrefs singleton) — tripwired
 │   │                                           by __tests__/profile-format-single-source.test.ts (#163);
 │   │                                           chart-utils px() is the one sanctioned toFixed (SVG geometry)
-│   ├── types.ts                   (860 lines)  TypeScript interfaces
-│   ├── statistics-service.ts      (320 lines)  WS statistics cache
+│   ├── types.ts                   (863 lines)  TypeScript interfaces
+│   ├── statistics-service.ts      (382 lines)  WS statistics cache
 │   ├── user-service.ts            (131 lines)  HA user list cache
 │   ├── dialog-mount.ts            (379 lines)  Lazy dialog mounting (open*Dialog helpers)
 │   ├── ws-errors.ts               (286 lines)  WS error → localized message mapping
@@ -464,19 +464,19 @@ custom_components/maintenance_supporter/
 │   │   ├── state-text.ts           (43 lines)  A state in words, as Home Assistant shows it: "Off", "Update available", "Due soon"
 │   │   ├── part-order.ts           (95 lines)  #323: the order of a part, recorded where its reminder is
 │   │   └── state-rule-start.ts     (89 lines)  Whether a state rule in the task editor starts due when it is saved (discussion #325)
-│   ├── renderers/               (2,933 lines)  11 files — Pure lit-html render functions of the task views and the charts
+│   ├── renderers/               (2,957 lines)  11 files — Pure lit-html render functions of the task views and the charts
 │   │   ├── task-detail.ts         (663 lines)  The task detail view (header, ⋮ menu, sections) as a function of its context
-│   │   ├── chart-utils.ts         (124 lines)  Shared chart helpers: nice axis ticks and consistent number/date formats
+│   │   ├── chart-utils.ts         (133 lines)  Shared chart helpers: nice axis ticks and consistent number/date formats
 │   │   ├── charts.ts              (167 lines)  Cost/duration chart renderers (task detail)
 │   │   ├── history.ts             (275 lines)  Task history sub-view: filter chips + search + the timeline of entries
 │   │   ├── prediction.ts           (69 lines)  Sensor prediction section renderer
 │   │   ├── progress.ts            (404 lines)  Progress renderers shared by the dashboard rows, the object-detail view and the task-detail overview tab
 │   │   ├── recommendation.ts       (49 lines)  Shared recommendation-card visuals (bars + confidence badge)
 │   │   ├── seasonal.ts            (118 lines)  Seasonal factor chart renderers
-│   │   ├── sparkline.ts           (773 lines)  Trigger section renderer (task detail)
+│   │   ├── sparkline.ts           (788 lines)  Trigger section renderer (task detail)
 │   │   ├── status.ts              (103 lines)  A task's status as the user sees it — THE derivation for every surface
 │   │   └── weibull.ts             (188 lines)  Weibull reliability analysis renderers
-│   ├── components/             (22,201 lines)  51 files — Lit elements: dialogs, sections, views, cards
+│   ├── components/             (22,203 lines)  51 files — Lit elements: dialogs, sections, views, cards
 │   │   ├── task-dialog.ts       (1,351 lines)  Add/edit task (schedule kinds, triggers, checklist, assignees)
 │   │   ├── settings-view.ts     (1,098 lines)  In-panel global settings editor
 │   │   ├── task-quick-actions-dialog.ts (1,046 lines)  Task ⋮ menu
@@ -486,7 +486,7 @@ custom_components/maintenance_supporter/
 │   │   ├── qr-dialog.ts           (525 lines)  QR code generation
 │   │   ├── adopt-problem-sensors-dialog.ts (630 lines)  Adopt HA problem sensors
 │   │   ├── battery-fleet-section.ts (1,442 lines)  Task-detail battery-fleet section
-│   │   ├── trigger-chart.ts       (405 lines)  Responsive sensor-history chart of the task detail
+│   │   ├── trigger-chart.ts       (407 lines)  Responsive sensor-history chart of the task detail
 │   │   ├── storage-section-card.ts (397 lines)  Document-storage overview card (panel overview)
 │   │   ├── task-documents.ts      (402 lines)  Documents linked to a task — or (v2.26) to a spare part
 │   │   ├── suggested-setups-dialog.ts (507 lines)  Signature-catalog discovery UI
@@ -528,8 +528,8 @@ custom_components/maintenance_supporter/
 │   │   ├── ms-part-quick-form.ts  (208 lines)  The small form behind a part's other actions on the parts shelf: *Ordered…* (#261), *Dispose* (#218) and *Adjust stock*
 │   │   ├── ms-state-chips.ts      (193 lines)  ms-state-chips — one state or several, typed (#167 follow-up)
 │   │   └── part-order-dialog.ts   (121 lines)  #323: *Ordered...* on a buy reminder
-│   ├── __tests__/              (57,890 lines)  320 files — Web Test Runner specs in real Chromium (`npm test`); fixtures/ holds the task-summary contract
-│   ├── panel/                   (4,755 lines)  20 files — The panel's views and controllers, one module each: overview, object and task pages, list toolbar, deep links
+│   ├── __tests__/              (58,255 lines)  321 files — Web Test Runner specs in real Chromium (`npm test`); fixtures/ holds the task-summary contract
+│   ├── panel/                   (4,758 lines)  20 files — The panel's views and controllers, one module each: overview, object and task pages, list toolbar, deep links
 │   ├── settings/                (2,660 lines)  20 files — The settings view's sections, one module each
 │   └── task-dialog/             (4,330 lines)  19 files — The task dialog's sections, its form state and its save payload
 │

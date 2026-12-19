@@ -683,6 +683,9 @@ export interface EntityStatisticsCache {
   fetchedAt: number;
   period: "hour" | "day";
   points: StatisticsPoint[];
+  /** The points are recorder state history: the window held no long-term
+   *  statistics (#141). */
+  fromHistory?: boolean;
 }
 
 /** Shape of a single row from HA recorder/statistics_during_period response */

@@ -115,6 +115,15 @@ export function rangeAddsNothing(days: number, chips: readonly number[], dataSta
   return chips.some((d) => d < days && now - d * 86_400_000 <= dataStart);
 }
 
+/** Where a series begins, when that lies well inside its window (more than
+ *  a day after the window opens), else null: the series fills its window and
+ *  says nothing of what a longer one would add. */
+export function beginsInside(points: readonly { ts: number }[], days: number, now: number): number | null {
+  let first = Infinity;
+  for (const p of points) if (p.ts < first) first = p.ts;
+  return Number.isFinite(first) && first > now - days * 86_400_000 + 86_400_000 ? first : null;
+}
+
 /** Evenly-spaced x-axis tick timestamps (first/last inclusive). */
 export function timeTicks(tsMin: number, tsMax: number, count: number): number[] {
   if (count < 2 || tsMax <= tsMin) return [tsMin, tsMax];

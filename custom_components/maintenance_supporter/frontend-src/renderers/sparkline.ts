@@ -19,9 +19,9 @@ import "../components/state-timeline";
 import "../components/runtime-bars";
 import type { TimelineCondition } from "../components/state-timeline";
 import { t, fireMoreInfo, withUnit } from "../styles";
-import { fmtNum, fmtVal, px } from "./chart-utils";
+import { beginsInside, fmtNum, fmtVal, px } from "./chart-utils";
 import { stampMs } from "../helpers/ha-time";
-import { compoundLogic, entityName, isIdleRule, primaryTriggerEntity, ruleSensors, triggerEntityIds, triggerUnit, type RuleSensor } from "../helpers/trigger-entities";
+import { compoundLogic, entityName, isIdleRule, miniSeriesKey, primaryTriggerEntity, ruleSensors, triggerEntityIds, triggerUnit, type RuleSensor } from "../helpers/trigger-entities";
 import { conditionText } from "../helpers/task-rules";
 import { stateInWords } from "../helpers/state-text";
 import { idleDaysText } from "./progress";
@@ -39,11 +39,16 @@ export interface SparklineContext {
   hass?: HomeAssistant;
   detailStatsData: Map<string, StatisticsPoint[]>;
   hasStatsService: boolean;
-  /** #141: entities whose series is recorder STATE HISTORY (no long-term
-   *  statistics exist — binary sensors etc.). Changes the footnote and
-   *  suppresses the trigger_current_value tail point (for a state_change
-   *  trigger that is the change COUNTER, not the plotted state). */
-  historyFallbackIds?: Set<string>;
+  /** #141: whether the series drawn for this sensor is recorder STATE
+   *  HISTORY (its window holds no long-term statistics — binary sensors
+   *  etc.). Changes the footnote and suppresses the trigger_current_value
+   *  tail point (for a state_change trigger that is the change COUNTER, not
+   *  the plotted state). */
+  fromHistory?: (entityId: string, isCounter: boolean) => boolean;
+  /** Where a sensor's long-term statistics begin within the longest range
+   *  (null: it has none), by {@link miniSeriesKey}; no entry: not asked or
+   *  not answered yet. */
+  statisticsBegin?: Map<string, number | null>;
   isCounterEntity: (tc: TriggerConfig) => boolean;
   rangeDays: number;
   setRangeDays: (days: number) => void;
@@ -472,6 +477,12 @@ function renderProgress(spec: ProgressSpec, L: string) {
   `;
 }
 
+/** Whether the series the page holds for this rule's sensor is recorder
+ *  state history (see {@link SparklineContext.fromHistory}). */
+function seriesFromHistory(tc: TriggerConfig, entityId: string, ctx: SparklineContext): boolean {
+  return !!entityId && !!ctx.fromHistory?.(entityId, ctx.isCounterEntity(tc));
+}
+
 /** Raw stats/history series for the task's entity (no transforms). */
 function rawStatsPoints(task: MaintenanceTask, ctx: SparklineContext): ChartPoint[] {
   const tc = task.trigger_config;
@@ -506,7 +517,7 @@ function rawStatsPoints(task: MaintenanceTask, ctx: SparklineContext): ChartPoin
   // #141: a history-fallback series already runs to "now" and plots the
   // STATE — appending trigger_current_value (a change counter on
   // state_change triggers) would graft a wrong-dimension point onto it.
-  const fromHistory = !!entityId && !!ctx.historyFallbackIds?.has(entityId) && statsPoints.length >= 2;
+  const fromHistory = seriesFromHistory(tc, entityId, ctx) && statsPoints.length >= 2;
   // The reading of a rule on quiet days is those days: on the sensor's own
   // series the line dropped to about zero at its right edge (F10-1).
   if (task.trigger_current_value != null && !fromHistory && !(isIdleRule(tc) && statsPoints.length >= 2)) {
@@ -622,7 +633,7 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
   // #141 round 2: a state_change trigger on recorder history draws the
   // trigger's view (alert held / change count), not the raw entity state.
   let stateView: StateChangeView | null = null;
-  if (triggerType === "state_change" && entityId && ctx.historyFallbackIds?.has(entityId)) {
+  if (triggerType === "state_change" && seriesFromHistory(tc, entityId, ctx)) {
     stateView = stateChangeView(points, tc, { since: lastServiceTs(task), current: task.trigger_current_value ?? null });
     if (stateView) points = stateView.points;
   }
@@ -654,15 +665,19 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
   // No line for a state change that has neither statistics nor recorder
   // history: the values noted at completions are not the sensor (a straight
   // 1 → 0 across a year); "Show more" opens HA's own history of it instead.
-  if (triggerType === "state_change" && statsFetchedEmpty && !(entityId && ctx.historyFallbackIds?.has(entityId))) return nothing;
+  if (triggerType === "state_change" && statsFetchedEmpty && !seriesFromHistory(tc, entityId, ctx)) return nothing;
 
   // The history fallback can span years; honor the selected window when enough
   // points remain (never crop below a drawable series).
   const cutoff = Date.now() - ctx.rangeDays * 86400000;
   // Where the data begin, when that lies well inside the chosen range (the
-  // recorder keeps ~10 days): longer ranges would draw the same chart.
-  const firstTs = points.length ? Math.min(...points.map((p) => p.ts)) : NaN;
-  const dataStart = firstTs > cutoff + 86400000 ? firstTs : null;
+  // recorder keeps ~10 days): longer ranges would draw the same chart. Not
+  // when statistics lie further back, behind a gap: a sensor whose
+  // statistics ended in summer draws the recorder's last days at 30 days and
+  // half a year of statistics at one year.
+  const seriesStart = beginsInside(points, ctx.rangeDays, Date.now());
+  const olderStats = entityId ? ctx.statisticsBegin?.get(miniSeriesKey(entityId, ctx.isCounterEntity(tc))) : undefined;
+  const dataStart = seriesStart !== null && olderStats != null ? Math.min(seriesStart, olderStats) : seriesStart;
   const inRange = points.filter((p) => p.ts >= cutoff);
   if (inRange.length >= 2) points = inRange;
 
@@ -755,7 +770,7 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
       if (loading) return nothing;
       // #141: the series came from recorder state history (binary sensors
       // never have long-term statistics) — say so, incl. the shorter window.
-      if (entityId && ctx.historyFallbackIds?.has(entityId) && !statsFetchedEmpty) {
+      if (seriesFromHistory(tc, entityId, ctx) && !statsFetchedEmpty) {
         return html`<div class="chart-note">
           <ha-icon icon="mdi:information-outline"></ha-icon>
           ${t(stateView?.mode === "alarm" ? "chart_history_alarm" : stateView?.mode === "count" ? "chart_history_count" : "chart_history_fallback", ctx.lang)}

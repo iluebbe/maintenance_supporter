@@ -59,6 +59,12 @@ All notable changes to Maintenance Supporter are documented in this file.
   worksheet say *Interval* only for a schedule that repeats after a span, and *Schedule* for the others.
 - An idle rule shows how far it is ("2.3 / 7 days"), on the task page and in the task list.
 - The cost field in the history entry's dialog was squeezed to nothing on a phone.
+- **The sensor chart of a task whose statistics have a gap.** A sensor without statistics in the last weeks
+  (one that was away for a while, or whose statistics ended) draws the recorder's last days at 30 and 90
+  days. The chart then switched *1 year* off although the year held statistics. After a change of range and
+  back, a year of statistics stood under "No long-term statistics" and ended where the statistics end
+  instead of today. The longer ranges now stay open when older statistics exist, and the note and today's
+  point follow the range that is drawn.
 
 ### 💅 Looks
 

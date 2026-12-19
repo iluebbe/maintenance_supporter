@@ -47,7 +47,7 @@ import type {
   SavedViewFilters,
   ManualDocRef,
 } from "./types";
-import { StatisticsService } from "./statistics-service";
+import { LONGEST_DAYS, StatisticsService } from "./statistics-service";
 import { UserService } from "./user-service";
 // The heavy dialogs + the settings view are NOT imported here: they are
 // esbuild code-split chunks loaded by _ensureLazyUi() right after mount
@@ -84,6 +84,7 @@ import "./components/group-dialog";
 import "./components/saved-views-dialog";
 import type { MaintenanceSavedViewsDialog } from "./components/saved-views-dialog";
 import { drawsItself, hasTrend, ruleSensors } from "./renderers/sparkline";
+import { beginsInside } from "./renderers/chart-utils";
 import { deleteObjectMessage } from "./helpers/delete-object-message";
 import type { PersonDisplay } from "./helpers/person";
 // The task-detail sub-view as a web component (light-DOM, panel styles apply).
@@ -103,7 +104,7 @@ import { expiryChipStyles } from "./helpers/part-expiry";
 import { ancestorsOf, nests, objectPath } from "./helpers/object-tree";
 import { renderStatusBadge, type StatusLike } from "./renderers/status";
 import { haToast } from "./helpers/toast";
-import { isCounterTrigger, primaryTriggerEntity } from "./helpers/trigger-entities";
+import { isCounterTrigger, miniSeriesKey, primaryTriggerEntity } from "./helpers/trigger-entities";
 import { fetchTaskHistory } from "./helpers/task-history-fetch";
 import { buildHistoryEntryDraft } from "./helpers/history-draft";
 import { runWs } from "./helpers/ws-run";
@@ -207,6 +208,9 @@ export class MaintenanceSupporterPanel extends LitElement {
 
   @state() _groups: Record<string, MaintenanceGroup> = {};
   @state() _detailStatsData: Map<string, StatisticsPoint[]> = new Map();
+  /** Where a sensor's long-term statistics begin (null: it has none), for the
+   *  sensors whose chart series starts inside its range. */
+  @state() _statisticsBegin: Map<string, number | null> = new Map();
   @state() _miniStatsData: Map<string, StatisticsPoint[]> = new Map();
   @state() _features: AdvancedFeatures = { adaptive: false, seasonal: false, environmental: false, budget: false, groups: false, checklists: false, schedule_time: false, completion_actions: false, places: false };
   // HA user IDs (UUIDs) granted full panel access despite not being HA admins.
@@ -865,6 +869,22 @@ export class MaintenanceSupporterPanel extends LitElement {
     const updated = new Map(this._detailStatsData);
     updated.set(entityId, points);
     this._detailStatsData = updated;
+    void this._askStatisticsBegin(entityId, isCounter, points);
+  }
+
+  /** A series that starts inside its range switches the longer ranges off
+   *  (they would draw the same), unless older statistics lie behind a gap:
+   *  ask where the sensor's statistics begin (renderers/sparkline.ts). */
+  private async _askStatisticsBegin(entityId: string, isCounter: boolean, points: StatisticsPoint[]): Promise<void> {
+    const service = this._statsService;
+    if (!service || this._chartRangeDays >= LONGEST_DAYS) return;
+    if (beginsInside(points, this._chartRangeDays, Date.now()) === null) return;
+    const begin = await service.getStatisticsBegin(entityId, isCounter);
+    const key = miniSeriesKey(entityId, isCounter);
+    if (this._statisticsBegin.has(key) && this._statisticsBegin.get(key) === begin) return;
+    const known = new Map(this._statisticsBegin);
+    known.set(key, begin);
+    this._statisticsBegin = known;
   }
 
   /** The statistics a task page draws: its rule's first sensor for the

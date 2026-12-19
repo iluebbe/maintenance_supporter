@@ -58,8 +58,10 @@ export class MaintenanceTriggerChart extends LitElement {
   @property({ type: Boolean }) public forceZero = false;
   /** Whole numbers only on the axis: a change count has no 0.5. */
   @property({ type: Boolean }) public integerTicks = false;
-  /** Where the series begins when that lies inside the chosen range (null:
-   *  not known): a longer range would show the same, its chip is off. */
+  /** Where the sensor's data begin, when the series starts inside the chosen
+   *  range (null: not known, or the series fills its range): a longer range
+   *  that a shorter chip already reaches back to would show the same, its
+   *  chip is off. */
   @property({ attribute: false }) public dataStart: number | null = null;
   /** Optional dashed projection segment (e.g. degradation trend). */
   @property({ attribute: false }) public projection: ChartPoint[] | null = null;
