@@ -11,7 +11,7 @@ gains translations incrementally.
 
 from __future__ import annotations
 
-# lang keys: de es fr it nl pt ru uk pl cs sk sv da nb fi ja hi zh zh-hant pt-br hu ko tr (en = source)
+# lang keys: de es fr it nl pt ru uk pl cs sk sl sv da nb fi ja hi zh zh-hant pt-br hu ko tr (en = source)
 _T: dict[str, dict[str, str]] = {
     # ── Template names ──────────────────────────────────────────────────────
     "Car": {
