@@ -16,6 +16,8 @@ collection of language codes:
 - JSON: objects keyed by language under data/
 - folders whose files or subfolders are named after languages
 - the documents: a run of language codes in a sentence or a table
+- the sources once more, as text: a comment or a docstring that lists the
+  languages ("lang keys: de es fr …")
 
 Each one names every language, or it stands in ``DECIDED`` with the languages
 it leaves out and the reason. A ``DECIDED`` entry has to add up to the full
@@ -259,17 +261,30 @@ _RUN = re.compile(rf"(?<![\w-])(?:{_CODE})(?![\w-])(?:[\s,`/|]+(?<![\w-])(?:{_CO
 _DOCUMENTS = (*_LIVE_DOCS, ".github/ISSUE_TEMPLATE/translation.yml")
 
 
+def _prose_collections(rel: str, text: str) -> Iterator[Found]:
+    """Codes written one after the other, as a sentence, a table cell or a
+    comment lists them."""
+    for match in _RUN.finditer(text):
+        found = _languages(rel, text.count("\n", 0, match.start()) + 1, re.findall(rf"(?<![\w-])(?:{_CODE})(?![\w-])", match.group(0)))
+        # a sentence may name a few codes as examples ("de, en, fr, …")
+        if found and len(found.languages) * 2 > len(ALL):
+            yield found
+
+
 def _document_collections() -> Iterator[Found]:
     for rel in _DOCUMENTS:
         path = _ROOT / rel
-        if not path.exists():  # the dev container mounts no docs
-            continue
-        text = path.read_text(encoding="utf-8")
-        for match in _RUN.finditer(text):
-            found = _languages(rel, text.count("\n", 0, match.start()) + 1, re.findall(rf"(?<![\w-])(?:{_CODE})(?![\w-])", match.group(0)))
-            # a sentence may name a few codes as examples ("de, en, fr, …")
-            if found and len(found.languages) * 2 > len(ALL):
-                yield found
+        if path.exists():  # the dev container mounts no docs
+            yield from _prose_collections(rel, path.read_text(encoding="utf-8"))
+
+
+def _comment_collections() -> Iterator[Found]:
+    """What a source file says about the languages next to its tables: a
+    comment or a docstring that lists them goes stale like any other list,
+    and no table check reads it. The tests' own files are read too."""
+    tests = ((path, path.relative_to(_ROOT).as_posix()) for path in sorted((_ROOT / "tests").glob("*.py")))
+    for path, rel in (*_python_files(), *_ts_files(tests=False), *_ts_files(tests=True), *tests):
+        yield from _prose_collections(rel, path.read_text(encoding="utf-8"))
 
 
 def _everything() -> Iterator[Found]:
@@ -285,6 +300,7 @@ def _everything() -> Iterator[Found]:
         yield from _json_collections(json.loads(path.read_text(encoding="utf-8")), rel)
     yield from _folder_collections()
     yield from _document_collections()
+    yield from _comment_collections()
 
 
 # ── The gates ──────────────────────────────────────────────────────────────
@@ -329,6 +345,7 @@ def test_every_list_of_languages_names_them_all() -> None:
     for known in (
         "const.py:PANEL_TITLES",
         "templates_i18n.py:_T",
+        "templates_i18n.py",  # the comment above the table that lists its keys
         "templates.py:TEMPLATE_CATEGORIES[name_*]",
         "frontend-src/helpers/locale-core.ts:SUPPORTED_LANGS",
         "frontend-src/styles.ts:map",
@@ -457,6 +474,10 @@ def test_the_search_sees_every_kind_of_place(tmp_path: Path) -> None:
     found = {f.where: f for f in _ts_collections(script, "tables.ts")}
     assert set(found) == {"tables.ts:LIST", "tables.ts:map"}
     assert all(f.languages == ALL - {"en", gone} for f in found.values())
+
+    remark = f"# lang keys: {' '.join(most)} (en = source)\nTABLE = 1\n"
+    assert [(f.where, f.line, f.languages) for f in _prose_collections("remark.py", remark)] == [("remark.py", 1, ALL - {"en", gone})]
+    assert list(_prose_collections("remark.py", "# as in de, en, fr and it is so\n")) == []
 
     names = {"AT-1": {code: "x" for code in most}}
     assert [f.languages for f in _json_collections(names, "names.json")] == [ALL - {"en", gone}]
