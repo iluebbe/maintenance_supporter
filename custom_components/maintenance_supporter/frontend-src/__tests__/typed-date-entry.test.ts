@@ -8,6 +8,7 @@ import { expect, fixture, html } from "@open-wc/testing";
 import "../components/ms-date-field.js";
 import type { MsDateField } from "../components/ms-date-field";
 import { detectDateOrder, parseTypedDate } from "../helpers/date-parse.js";
+import { NOTIFICATION_LANGUAGES } from "../helpers/notification-languages.js";
 import { formatDate, setProfilePrefs } from "../styles.js";
 
 describe("parseTypedDate (#23)", () => {
@@ -16,7 +17,9 @@ describe("parseTypedDate (#23)", () => {
   it("reads back what the formatter writes, in every language and every order", () => {
     // Bug review 2026-12-05, U10-3: the compact field shows the profile's
     // format; changing one digit of it was refused in seven languages.
-    const langs = ["cs", "da", "de", "en", "es", "fi", "fr", "hi", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "pt-br", "ru", "sk", "sv", "tr", "uk", "zh", "zh-hant"];
+    // every language: the list the settings offer, which
+    // tests/test_frontend_const_parity.py holds to the languages
+    const langs = NOTIFICATION_LANGUAGES.map(([code]) => code);
     const refused: string[] = [];
     for (const format of ["language", "DMY", "MDY", "YMD"]) {
       setProfilePrefs({ date_format: format });

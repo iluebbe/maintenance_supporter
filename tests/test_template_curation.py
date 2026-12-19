@@ -25,6 +25,7 @@ from custom_components.maintenance_supporter.websocket.dashboard import (
 from custom_components.maintenance_supporter.websocket.io import ws_get_templates
 
 from .conftest import make_ws_connection as _conn, build_global_entry_data, call_ws_handler, setup_integration
+from .test_i18n import _FRONTEND_LANGUAGES
 
 
 @pytest.fixture
@@ -165,13 +166,13 @@ async def test_from_template_auto_numbers_duplicate_names(
 
 
 def test_every_category_name_fully_localized() -> None:
-    """Tripwire: every TEMPLATE_CATEGORIES entry carries name_xx for ALL 22
-    languages — a new category copying an old partial pattern fails here
+    """Tripwire: every TEMPLATE_CATEGORIES entry carries name_xx for every
+    language — a new category copying an old partial pattern fails here
     (found 2026-07-18: six categories silently fell back to English for 8+
     languages)."""
     from custom_components.maintenance_supporter.templates import TEMPLATE_CATEGORIES
 
-    langs = ("en", "de", "es", "fr", "it", "nl", "pt", "pt-br", "ru", "uk", "pl", "cs", "sk", "sv", "da", "nb", "fi", "ja", "hi", "zh", "zh-hant", "hu", "ko", "tr")
+    langs = sorted(_FRONTEND_LANGUAGES)
     for cat, spec in TEMPLATE_CATEGORIES.items():
         gaps = [lg for lg in langs if not spec.get(f"name_{lg}")]
         assert not gaps, f"category {cat} missing {gaps}"

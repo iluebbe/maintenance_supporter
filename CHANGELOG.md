@@ -64,6 +64,18 @@ All notable changes to Maintenance Supporter are documented in this file.
 - A long task type has room in its column, no separator dot stands alone in a task's head on a phone, and
   the rows under *Settings › Member avatars* line up.
 
+### 🔧 Developer notes
+
+- **Every list of languages follows one list.** `tests/test_language_coverage.py` searches the Python and
+  TypeScript sources, the data files, the folders and the documents for every table, list and folder that
+  names languages. Each one names all of them, or it is a recorded choice (`DECIDED`: who writes a decimal
+  comma, which languages have sentence patterns) that leaves no language undecided. Before, a table was
+  held to the languages by a test of its own: the region names hung on a second list written by hand,
+  and the date formats, the shop links, the filler words of the voice matching and
+  `scripts/add_locale_key.py` on none, so a new language could have gone green without them.
+  `CONTRIBUTING.md` has a section *Adding a language*, the pull request form no longer asks for
+  "All 18 languages", and CI also fails on a built file that was never committed.
+
 ## [2.127.0] - 2026-12-16
 
 ### ⚠️ The classic look is gone

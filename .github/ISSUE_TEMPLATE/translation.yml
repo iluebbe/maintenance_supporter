@@ -22,8 +22,11 @@ body:
           - the **suggested fix**
 
         Translation files live at:
-          - `custom_components/maintenance_supporter/frontend-src/styles.ts` (panel)
-          - `custom_components/maintenance_supporter/translations/<lang>.json` (config flow)
+          - `custom_components/maintenance_supporter/frontend-src/locales/<lang>.json` (panel and cards)
+          - `custom_components/maintenance_supporter/translations/<lang>.json` (config flow, settings, services)
+          - `custom_components/maintenance_supporter/data/notification_strings/<lang>.json` and `data/calendar_strings/<lang>.json` (notifications, calendar)
+
+        A whole new language? See *Adding a language* in CONTRIBUTING.md.
     validations:
       required: true
 

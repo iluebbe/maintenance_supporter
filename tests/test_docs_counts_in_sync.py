@@ -38,6 +38,9 @@ _LIVE_DOCS = (
     "docs/EXAMPLES.md",
     "docs/GETTING_STARTED.md",
     "CONTRIBUTING.md",
+    # The pull request form still said "All 18 languages" when there were
+    # 24 (2026-12-19): nothing read it.
+    ".github/pull_request_template.md",
     # The LLM setup skill quotes the same counts (templates, catalog,
     # commands, intents) to an agent that trusts them; it was the one
     # place nothing checked (skill audit 2026-09-30).

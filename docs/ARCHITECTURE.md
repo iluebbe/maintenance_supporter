@@ -528,7 +528,7 @@ custom_components/maintenance_supporter/
 │   │   ├── ms-part-quick-form.ts  (208 lines)  The small form behind a part's other actions on the parts shelf: *Ordered…* (#261), *Dispose* (#218) and *Adjust stock*
 │   │   ├── ms-state-chips.ts      (193 lines)  ms-state-chips — one state or several, typed (#167 follow-up)
 │   │   └── part-order-dialog.ts   (121 lines)  #323: *Ordered...* on a buy reminder
-│   ├── __tests__/              (57,887 lines)  320 files — Web Test Runner specs in real Chromium (`npm test`); fixtures/ holds the task-summary contract
+│   ├── __tests__/              (57,890 lines)  320 files — Web Test Runner specs in real Chromium (`npm test`); fixtures/ holds the task-summary contract
 │   ├── panel/                   (4,755 lines)  20 files — The panel's views and controllers, one module each: overview, object and task pages, list toolbar, deep links
 │   ├── settings/                (2,660 lines)  20 files — The settings view's sections, one module each
 │   └── task-dialog/             (4,330 lines)  19 files — The task dialog's sections, its form state and its save payload
@@ -1268,7 +1268,7 @@ docker exec ha-maint sh -c 'cd /config && python -m pytest tests/ \
 - **New WS command**: Add handler in the appropriate `websocket/*.py` module, import and register in `websocket/__init__.py`
 - **New template**: Add `ObjectTemplate` to `templates.py` and its display strings to `templates_i18n.py`
 - **New integration signature**: Add an `IntegrationSignature` to the matching `helpers/signatures/<category>.py`, verify it against the integration's source per `docs/design/signature-evaluation-scheme.md`, then regenerate `docs/INTEGRATIONS.md` (`scripts/generate_integrations_doc.py`)
-- **New language**: Add `translations/{lang}.json` for backend + `frontend-src/locales/{lang}.json` for the panel/card frontend (currently 24: cs, da, de, en, es, fi, fr, hi, hu, it, ja, ko, nb, nl, pl, pt, pt-BR, ru, sk, sv, tr, uk, zh-Hans, zh-Hant), add the code to `SUPPORTED_LANGS`/`langToLocale` in `styles.ts` and the guard sets in `tests/test_i18n.py`; backend uses `zh-Hans`, `zh-Hant` and `pt-BR`, the frontend tables are keyed `zh`, `zh-hant` and `pt-br` and `pt-br` (see `helpers/i18n.py::normalize_language_code`)
+- **New language**: add its code to `_EXPECTED_LANGUAGES` in `tests/test_i18n.py` and follow the failing tests: `tests/test_language_coverage.py` finds every table, list and folder that names languages and holds it to that list. `CONTRIBUTING.md` (*Adding a language*) says what they ask for. The backend uses `zh-Hans`, `zh-Hant` and `pt-BR`, the frontend tables are keyed `zh`, `zh-hant` and `pt-br` (see `helpers/i18n.py::normalize_language_code`)
 - **New frontend UI string**: use `py -X utf8 scripts/add_locale_key.py <key> <values.json>` — it inserts the key into **all 24** locale files at once and refuses partial or untranslated values, then rebuild (`node esbuild.mjs`). Never add a key to `en.json` by hand "to translate later": CI enforces key parity (`test_frontend_locale_key_parity`), that every statically-used `t("key")` exists (`test_frontend_t_usage_coverage`), **and** that values are actually translated — English-identical values in Latin-script languages and Latin-only values in ru/uk/zh/ja/hi fail `test_frontend_locale_value_completeness` unless the (key, language) pair is a reviewed cognate in its `_VALUE_OK` allowlist
 
 ---

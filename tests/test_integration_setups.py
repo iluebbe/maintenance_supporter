@@ -24,6 +24,7 @@ from custom_components.maintenance_supporter.helpers.integration_signatures impo
 )
 
 from .conftest import build_global_entry_data, call_ws_handler, get_device_by_identifier, make_ws_connection, setup_integration
+from .test_i18n import _FRONTEND_LANGUAGES
 
 
 @pytest.fixture
@@ -43,10 +44,10 @@ def global_entry(hass: HomeAssistant) -> MockConfigEntry:
 
 def test_every_signature_task_name_is_fully_translated() -> None:
     """Tripwire: signature task names localize like template strings — a new
-    catalog entry without its 21 non-English translations fails here."""
+    catalog entry without a translation in every language fails here."""
     from custom_components.maintenance_supporter.templates_i18n import _T
 
-    langs = ("de", "es", "fr", "it", "nl", "pt", "pt-br", "ru", "uk", "pl", "cs", "sk", "sv", "da", "nb", "fi", "ja", "hi", "zh", "zh-hant", "hu", "ko", "tr")
+    langs = sorted(_FRONTEND_LANGUAGES - {"en"})
     missing = []
     for domain, cat in SIGNATURES.items():
         for sig in cat.tasks:

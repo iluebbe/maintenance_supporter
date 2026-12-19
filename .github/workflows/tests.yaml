@@ -98,6 +98,14 @@ jobs:
             echo "Run 'node esbuild.mjs' in custom_components/maintenance_supporter/frontend-src/ and commit the result."
             exit 1
           fi
+          # git diff compares what is committed. A file the build made that was never
+          # committed (a new language's locale file, a new chunk) is invisible to it.
+          unbuilt="$(git ls-files --others --exclude-standard -- custom_components/maintenance_supporter/frontend/)"
+          if [ -n "$unbuilt" ]; then
+            echo "::error::The build made files that are not committed:"
+            echo "$unbuilt"
+            exit 1
+          fi
 
       # Run the frontend unit suite in real Chromium. This is the gate that
       # catches contract bugs like #69 — the ll-custom payload tripwire fires

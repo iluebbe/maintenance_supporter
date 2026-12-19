@@ -1,4 +1,4 @@
-"""Add a frontend locale key to ALL 23 languages in one atomic step.
+"""Add a frontend locale key to EVERY language in one atomic step.
 
 THE canonical way to add a panel/card UI string. Refuses to run unless a value
 is supplied for every language, so the "add to en.json now, translate later"
@@ -36,9 +36,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOCALES = os.path.join(HERE, "..", "custom_components", "maintenance_supporter", "frontend-src", "locales")
 
-LANGUAGES = ["en", "de", "nl", "fr", "it", "es", "pt", "pt-br", "ru", "uk", "pl", "cs", "sk", "sv", "zh", "zh-hant", "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr"]
+# Every language is a file in the folder. A list kept here was one more place
+# a new language had to be added to by hand, and no test held it.
+LANGUAGES = ["en", *sorted(name[:-5] for name in os.listdir(LOCALES) if name.endswith(".json") and name != "en.json")]
 
-# Mirrors tests/test_i18n.py — languages written in a non-Latin script.
+# Mirrors tests/test_i18n.py — languages written in a non-Latin script
+# (tests/test_language_coverage.py holds the two tables to each other).
 NATIVE_SCRIPTS = {
     "ru": r"[Ѐ-ӿ]",
     "uk": r"[Ѐ-ӿ]",
@@ -46,6 +49,7 @@ NATIVE_SCRIPTS = {
     "zh-hant": r"[一-鿿]",
     "ja": r"[぀-ヿ一-鿿]",
     "hi": r"[ऀ-ॿ]",
+    "ko": r"[가-힣ᄀ-ᇿ]",
 }
 
 TOKEN_RE = re.compile(r"\{(\w+)\}")
