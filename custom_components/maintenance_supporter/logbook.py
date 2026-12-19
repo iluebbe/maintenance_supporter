@@ -206,6 +206,13 @@ _STRINGS: dict[str, dict[str, str]] = {
         "trigger_on": "sensör tetikleyicisi etkinleşti",
         "trigger_off": "sensör tetikleyicisi temizlendi",
     },
+    "sl": {
+        "completed": "je bilo opravljeno",
+        "skipped": "je bilo preskočeno",
+        "reset": "je bilo ponastavljeno na {date}",
+        "trigger_on": "sprožilec senzorja aktiviran",
+        "trigger_off": "sprožilec senzorja ni več aktiven",
+    },
 }
 
 

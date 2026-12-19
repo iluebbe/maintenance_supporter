@@ -1,0 +1,19 @@
+{
+  "type": "Vrsta",
+  "interval": "Interval",
+  "interval_days": "{days} dni",
+  "cal_last": "Zadnji",
+  "cal_day": "Dan",
+  "last_performed": "Zadnjič opravljeno",
+  "due": "Rok",
+  "never": "Nikoli",
+  "manually_triggered": "Ročno sproženo vzdrževalno opravilo",
+  "sensor_triggered": "Sprožilec senzorja aktiviran za {name}",
+  "cleaning": "Čiščenje",
+  "inspection": "Pregled",
+  "replacement": "Zamenjava",
+  "calibration": "Umerjanje",
+  "service": "Servis",
+  "reading": "Odčitek",
+  "custom": "Po meri"
+}

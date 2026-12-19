@@ -1,0 +1,3082 @@
+
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Maintenance Supporter",
+        "description": "Nastavite svoj sistem za upravljanje vzdrževanja.",
+        "menu_options": {
+          "create_object": "Ustvari vzdrževalni objekt",
+          "create_from_template": "Ustvari iz predloge",
+          "global_setup": "Splošne nastavitve"
+        }
+      },
+      "create_from_template": {
+        "title": "Izberi kategorijo predloge",
+        "description": "Izberite kategorijo za brskanje po vnaprej pripravljenih vzdrževalnih predlogah. ★ n = predloge v tej kategoriji, ki ustrezajo vašemu domu (plošča: Nastavitve → Profil doma).",
+        "data": {
+          "template_category": "Kategorija",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "go_back": "Vrnitev v glavni meni brez shranjevanja."
+        }
+      },
+      "template_select": {
+        "title": "Izberi predlogo",
+        "description": "Izberite vzdrževalno predlogo kot izhodišče. ★ priporočeno za vaš dom · ✓ že nastavljeno.",
+        "data": {
+          "template_id": "Predloga",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "go_back": "Vrnitev na izbiro kategorije brez shranjevanja."
+        }
+      },
+      "template_customize": {
+        "title": "Prilagodi predlogo",
+        "description": "Prilagodite predlogo {template_name}. Vključuje {task_count} opravil: {task_list}.",
+        "data": {
+          "name": "Ime objekta",
+          "area_id": "Območje",
+          "manufacturer": "Proizvajalec",
+          "model": "Model",
+          "serial_number": "Serijska številka",
+          "documentation_url": "URL priročnika / dokumentacije",
+          "notes": "Opombe",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "name": "Ime za ta vzdrževalni objekt.",
+          "area_id": "Območje, kjer se ta objekt nahaja.",
+          "manufacturer": "Proizvajalec objekta.",
+          "model": "Ime ali številka modela.",
+          "serial_number": "Serijska številka objekta.",
+          "documentation_url": "Izbirna povezava do PDF priročnika, strani proizvajalca ali katerega koli URL-ja z referenčnimi informacijami za ta objekt.",
+          "notes": "Proste opombe o objektu – številke delov, postopki, opomniki za nastavitve itd.",
+          "go_back": "Vrnitev na izbiro predloge brez shranjevanja."
+        }
+      },
+      "global_setup": {
+        "title": "Splošne nastavitve",
+        "description": "Konfigurirajte splošne nastavitve vzdrževanja.",
+        "data": {
+          "default_warning_days": "Privzeto število dni opozorila pred rokom",
+          "notifications_enabled": "Omogoči obvestila",
+          "notify_service": "Storitev za obveščanje"
+        },
+        "data_description": {
+          "default_warning_days": "Število dni pred rokom vzdrževalnega opravila, ko se prikaže opozorilo.",
+          "notifications_enabled": "Pošlji obvestila, ko vzdrževalna opravila zapadejo.",
+          "notify_service": "Storitev za obveščanje, ki naj se uporabi (npr. notify.mobile_app_phone)."
+        }
+      },
+      "create_object": {
+        "title": "Ustvari vzdrževalni objekt",
+        "description": "Določite napravo ali sredstvo za upravljanje vzdrževanja.",
+        "data": {
+          "name": "Ime objekta",
+          "area_id": "Območje",
+          "manufacturer": "Proizvajalec",
+          "model": "Model",
+          "serial_number": "Serijska številka",
+          "documentation_url": "URL priročnika / dokumentacije",
+          "notes": "Opombe",
+          "installation_date": "Datum namestitve",
+          "warranty_expiry": "Potek garancije",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "name": "Enolično ime za ta vzdrževalni objekt (npr. »Bazenska črpalka«, »Avto«).",
+          "area_id": "Območje v vašem domu, kjer se ta objekt nahaja.",
+          "manufacturer": "Proizvajalec objekta.",
+          "model": "Ime ali številka modela.",
+          "serial_number": "Serijska številka objekta.",
+          "documentation_url": "Izbirna povezava do PDF priročnika, strani proizvajalca ali katerega koli URL-ja z referenčnimi informacijami za ta objekt.",
+          "notes": "Proste opombe o objektu – številke delov, postopki, opomniki za nastavitve itd.",
+          "installation_date": "Kdaj je bil ta objekt nameščen ali kupljen.",
+          "warranty_expiry": "Kdaj poteče garancija proizvajalca za ta objekt.",
+          "go_back": "Vrnitev v glavni meni brez shranjevanja."
+        }
+      },
+      "task_menu": {
+        "title": "Vzdrževalna opravila",
+        "description": "Dodajte vzdrževalna opravila za {object_name}. Trenutno določenih opravil: {task_count}.",
+        "menu_options": {
+          "add_task": "Dodaj vzdrževalno opravilo",
+          "finish": "Dokončaj nastavitev"
+        }
+      },
+      "add_task": {
+        "title": "Dodaj vzdrževalno opravilo",
+        "description": "Določite vzdrževalno opravilo za {object_name}.",
+        "data": {
+          "name": "Ime opravila",
+          "type": "Vrsta vzdrževanja",
+          "schedule_type": "Vrsta urnika",
+          "custom_icon": "Ikona opravila",
+          "go_back": "Nazaj",
+          "reading_unit": "Enota odčitka (npr. kWh, km)"
+        },
+        "data_description": {
+          "name": "Opisno ime za to opravilo (npr. »Čiščenje filtra«, »Menjava olja«).",
+          "type": "Kategorija vzdrževalnega dela.",
+          "schedule_type": "Kako naj bo to opravilo razporejeno.",
+          "custom_icon": "Izbirna ikona po meri za to opravilo (npr. mdi:oil, mdi:filter-variant).",
+          "go_back": "Vrnitev v meni opravil brez shranjevanja."
+        }
+      },
+      "time_based": {
+        "title": "Časovni urnik",
+        "description": "Konfigurirajte časovni interval za to vzdrževalno opravilo.",
+        "data": {
+          "interval_days": "Interval",
+          "interval_unit": "Enota intervala",
+          "last_performed": "Zadnjič opravljeno",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "interval_anchor": "Sidrišče intervala"
+        },
+        "data_description": {
+          "interval_days": "Kako pogosto se to vzdrževanje ponavlja, v kombinaciji z enoto intervala.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "last_performed": "Kdaj je bilo to vzdrževanje nazadnje opravljeno. Pustite prazno, če še nikoli.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na ustvarjanje opravila brez shranjevanja.",
+          "interval_anchor": "Kako se po zaključku izračuna naslednji rok. »Načrtovano« preprečuje zamikanje urnika s sidranjem na prvotni rok."
+        }
+      },
+      "one_time": {
+        "title": "Enkratno opravilo",
+        "description": "Konfigurirajte posamezno, neponavljajoče se vzdrževalno opravilo. Po opravljanju se arhivira.",
+        "data": {
+          "due_date": "Rok izvedbe",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "due_date": "Datum, do katerega mora biti to enkratno opravilo opravljeno.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na ustvarjanje opravila brez shranjevanja."
+        }
+      },
+      "calendar": {
+        "title": "Koledarski urnik",
+        "description": "Konfigurirajte koledarsko ponavljanje (dnevi v tednu, n-ti dan v tednu v mesecu ali dan v mesecu).",
+        "data": {
+          "weekdays": "Na te dni v tednu",
+          "nth": "Katera ponovitev",
+          "weekday": "Dan v tednu",
+          "day": "Dan v mesecu",
+          "entity_id": "Koledar",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "last_day": "Zadnji dan v mesecu",
+          "business": "Samo delovni dnevi",
+          "offset": "Zamik (dnevi)",
+          "last_performed": "Zadnjič opravljeno"
+        },
+        "data_description": {
+          "weekdays": "Opravilo se ponavlja na vsak izbrani dan v tednu.",
+          "nth": "Katera ponovitev v mesecu (npr. 1. ali Zadnja).",
+          "weekday": "Dan v tednu za pravilo n-tega dne v tednu (npr. sobota).",
+          "day": "Dan v mesecu (1–31; omejeno na dolžino meseca).",
+          "entity_id": "Zapade enkrat na dogodek tega koledarja, na začetni datum dogodka – naslednji dogodek po zadnjem opravljanju.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na ustvarjanje opravila brez shranjevanja.",
+          "last_day": "Preglasi številko dneva: opravilo zapade na zadnji dan meseca.",
+          "business": "Datum ob koncu tedna premakne nazaj na predhodni petek (npr. zadnji delovni dan).",
+          "offset": "Zamakne izračunani datum za ±N dni (npr. -2 = dva dni prej)."
+        }
+      },
+      "sensor_select": {
+        "title": "Izberi sprožilni senzor",
+        "description": "Izberite entiteto Home Assistant za spremljanje tega vzdrževalnega opravila.",
+        "data": {
+          "trigger_entity": "Entiteta za spremljanje",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_entity": "Izberite entiteto senzorja, ki naj sproži to vzdrževalno opravilo.",
+          "go_back": "Vrnitev na ustvarjanje opravila brez shranjevanja."
+        }
+      },
+      "sensor_attribute": {
+        "title": "Izberi atribut",
+        "description": "Izberite, katero vrednost iz {entity_id} želite spremljati. Trenutno stanje: {current_state} {unit}",
+        "data": {
+          "trigger_attribute": "Vrednost za spremljanje",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_attribute": "Izberite stanje entitete ali določen atribut za spremljanje.",
+          "go_back": "Vrnitev na izbiro entitete brez shranjevanja."
+        }
+      },
+      "trigger_type": {
+        "title": "Vrsta sprožilca",
+        "description": "Kako naj vrednost senzorja sproži vzdrževanje?",
+        "data": {
+          "trigger_type": "Vrsta sprožilca",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_type": "Prag: sproži se, ko vrednost preseže meje. Števec: sproži se po nabrani ciljni vrednosti. Sprememba stanja: sproži se po določenem številu prehodov stanja.",
+          "go_back": "Vrnitev na izbiro atributa brez shranjevanja."
+        }
+      },
+      "trigger_threshold": {
+        "title": "Konfiguracija praga",
+        "description": "Nastavite mejne vrednosti za **{entity_id}** ({attribute}).\nTrenutno: **{current_value} {unit}** | Povprečje: {average} | Razpon: {minimum}–{maximum} ({data_period}d)\nPredlagano nad: {suggested_above} | Predlagano pod: {suggested_below}",
+        "data": {
+          "trigger_above": "Sproži, ko je nad",
+          "trigger_below": "Sproži, ko je pod",
+          "trigger_equals": "Sproži, ko je enako",
+          "trigger_not_equals": "Sproži, ko se razlikuje od",
+          "trigger_for_minutes": "Vsaj toliko časa (minute)",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_above": "Sproži vzdrževanje, ko vrednost preseže ta prag.",
+          "trigger_below": "Sproži vzdrževanje, ko vrednost pade pod ta prag.",
+          "trigger_equals": "Sproži vzdrževanje, ko je vrednost enaka tej ravni.",
+          "trigger_not_equals": "Sproži vzdrževanje, ko se vrednost razlikuje od te ravni.",
+          "trigger_for_minutes": "Vrednost mora presegati prag toliko minut pred sprožitvijo.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca senzorja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na izbiro vrste sprožilca brez shranjevanja."
+        }
+      },
+      "trigger_counter": {
+        "title": "Konfiguracija števca",
+        "description": "Nastavite cilj števca za {entity_id} ({attribute}). Trenutno: {current_value} {unit}.",
+        "data": {
+          "trigger_target_value": "Ciljna vrednost",
+          "trigger_delta_mode": "Način delta (štej spremembe, ne absolutne vrednosti)",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira",
+          "trigger_baseline_value": "Začetni odčitek (izbirno)"
+        },
+        "data_description": {
+          "trigger_target_value": "Sproži vzdrževanje, ko je dosežena ta nabrana vrednost.",
+          "trigger_delta_mode": "Če je omogočeno, šteje razliko od izhodišča namesto absolutne vrednosti.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca števca.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na izbiro vrste sprožilca brez shranjevanja."
+        }
+      },
+      "trigger_state_change": {
+        "title": "Konfiguracija spremembe stanja",
+        "description": "Štej prehode stanj za {entity_id}.",
+        "data": {
+          "trigger_from_state": "Iz stanja (izbirno)",
+          "trigger_to_state": "V stanje (izbirno)",
+          "trigger_target_changes": "Število sprememb za sprožitev",
+          "trigger_for_minutes": "Vsaj toliko časa (minute)",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_from_state": "Štej samo prehode iz tega stanja. Pustite prazno za katero koli.",
+          "trigger_to_state": "Štej samo prehode v to stanje. Pustite prazno za katero koli.",
+          "trigger_target_changes": "Število ujemajočih se sprememb stanja pred sprožitvijo vzdrževanja.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca spremembe stanja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na izbiro vrste sprožilca brez shranjevanja.",
+          "trigger_for_minutes": "Novo stanje mora trajati toliko časa, preden se sprememba šteje. 0 = štej takoj."
+        }
+      },
+      "trigger_runtime": {
+        "title": "Konfiguracija časa delovanja",
+        "description": "Sledite skupnemu času delovanja entitete {entity_id}. Vzdrževanje se sproži, ko skupni čas vklopa doseže ciljne ure.",
+        "data": {
+          "trigger_runtime_hours": "Ciljni čas delovanja (ure)",
+          "trigger_on_states": "Aktivna stanja (ločena z vejico)",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_runtime_hours": "Sproži vzdrževanje po toliko urah nabranega časa delovanja.",
+          "trigger_on_states": "Katera stanja senzorja štejejo kot »aktivna«. Pustite prazno za privzeto: on, 1, true. Primer: in_use, running",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca časa delovanja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na izbiro vrste sprožilca brez shranjevanja."
+        }
+      },
+      "trigger_due_date": {
+        "title": "Konfiguracija datuma zapadlosti",
+        "description": "Spremljajte datum, ki ga sporoča {entity_id} (trenutno: {current_state}). Opravilo zapade izbrano število dni pred tem datumom.",
+        "data": {
+          "trigger_days_before": "Dni pred datumom",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_days_before": "0 = na sam datum. Ko naprava premakne svoj datum naprej (običajno prek lastnega gumba »opravljeno«), se sprožilec počisti.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca senzorja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na izbiro vrste sprožilca brez shranjevanja."
+        }
+      },
+      "trigger_idle": {
+        "title": "Konfiguracija nedejavnosti",
+        "description": "Spremljajte {entity_id} (trenutno: {current_state}). Opravilo zapade, ko se izbrano število dni ne zgodi nič.",
+        "data": {
+          "trigger_idle_days": "Dni mirovanja",
+          "trigger_idle_mode": "Kaj šteje kot mirovanje",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_idle_days": "Štetje se začne znova ob naslednji spremembi in ko je opravilo zaključeno.",
+          "trigger_idle_mode": "Brez spremembe: vrednost ostaja enaka (vmesno stanje »unavailable« ne šteje). Nedosegljivo: entiteta je »unavailable« ali »unknown«.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca senzorja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na izbiro vrste sprožilca brez shranjevanja."
+        }
+      },
+      "trigger_template": {
+        "title": "Pravilo predloge",
+        "description": "Opravilo zapade, dokler je ta predloga resnična. Predloga mora vrniti true ali false, na primer:\n\n`{example}`\n\nPravilo predloge samo po sebi ne spremlja nobene entitete.",
+        "data": {
+          "value_template": "Predloga",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "value_template": "Besedilo, kot je on, število ali napaka ni odgovor: opravilo takrat ostane takšno, kot je. Vrednost false ne šteje, dokler je entiteta, ki jo predloga bere, nedosegljiva.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca senzorja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev na izbiro vrste sprožilca brez shranjevanja."
+        }
+      },
+      "compound_logic": {
+        "title": "Sestavljeni sprožilec",
+        "description": "Izberite, kako naj bodo združeni večkratni pogoji.",
+        "data": {
+          "compound_logic": "Logika",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "compound_logic": "IN (AND) = sprožiti se morajo vsi pogoji. ALI (OR) = sproži kateri koli pogoj.",
+          "go_back": "Vrnitev na izbiro vrste sprožilca brez shranjevanja."
+        }
+      },
+      "compound_condition_entity": {
+        "title": "Pogoj #{condition_num} – Entiteta",
+        "description": "Izberite entiteto za ta pogoj.",
+        "data": {
+          "trigger_entity": "Entiteta",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_entity": "Entiteta senzorja za spremljanje tega pogoja.",
+          "go_back": "Vrnitev na prejšnji korak brez shranjevanja."
+        }
+      },
+      "compound_condition_type": {
+        "title": "Pogoj #{condition_num} – Vrsta",
+        "description": "Kako naj ta pogoj ovrednoti senzor?",
+        "data": {
+          "trigger_type": "Vrsta sprožilca",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_type": "Metoda za določanje, kdaj se ta pogoj sproži.",
+          "go_back": "Vrnitev na izbiro entitete brez shranjevanja."
+        }
+      },
+      "compound_condition_threshold": {
+        "title": "Pogoj – Prag",
+        "data": {
+          "trigger_above": "Sproži nad",
+          "trigger_below": "Sproži pod",
+          "trigger_equals": "Sproži, ko je enako",
+          "trigger_not_equals": "Sproži, ko se razlikuje od",
+          "trigger_for_minutes": "Trajanje (minute)",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_above": "Sproži, ko vrednost preseže ta prag.",
+          "trigger_below": "Sproži, ko vrednost pade pod ta prag.",
+          "trigger_equals": "Sproži vzdrževanje, ko je vrednost enaka tej ravni.",
+          "trigger_not_equals": "Sproži vzdrževanje, ko se vrednost razlikuje od te ravni.",
+          "trigger_for_minutes": "Vrednost mora ostati čez prag toliko časa.",
+          "go_back": "Vrnitev na izbiro vrste pogoja brez shranjevanja."
+        }
+      },
+      "compound_condition_counter": {
+        "title": "Pogoj – Števec",
+        "data": {
+          "trigger_target_value": "Ciljna vrednost",
+          "trigger_delta_mode": "Način delta",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_target_value": "Sproži, ko nabrana vrednost doseže ta cilj.",
+          "trigger_delta_mode": "Štej spremembe od izhodišča namesto absolutne vrednosti.",
+          "go_back": "Vrnitev na izbiro vrste pogoja brez shranjevanja."
+        }
+      },
+      "compound_condition_state_change": {
+        "title": "Pogoj – Sprememba stanja",
+        "data": {
+          "trigger_from_state": "Iz stanja",
+          "trigger_to_state": "V stanje",
+          "trigger_target_changes": "Število sprememb",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_from_state": "Štej samo prehode iz tega stanja. Pustite prazno za katero koli.",
+          "trigger_to_state": "Štej samo prehode v to stanje. Pustite prazno za katero koli.",
+          "trigger_target_changes": "Število ujemajočih se sprememb stanja pred sprožitvijo.",
+          "go_back": "Vrnitev na izbiro vrste pogoja brez shranjevanja."
+        }
+      },
+      "compound_condition_runtime": {
+        "title": "Pogoj – Čas delovanja",
+        "data": {
+          "trigger_runtime_hours": "Ciljni čas delovanja (ure)",
+          "trigger_on_states": "Aktivna stanja",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_runtime_hours": "Sproži po toliko urah nabranega časa delovanja.",
+          "trigger_on_states": "Stanja senzorja, ki štejejo kot »aktivna«. Pustite prazno za privzeto.",
+          "go_back": "Vrnitev na izbiro vrste pogoja brez shranjevanja."
+        }
+      },
+      "compound_condition_due_date": {
+        "title": "Pogoj – Datum zapadlosti",
+        "data": {
+          "trigger_days_before": "Dni pred datumom",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_days_before": "Pogoj je izpolnjen od toliko dni pred datumom, ki ga sporoča entiteta.",
+          "go_back": "Vrnitev na izbiro vrste pogoja brez shranjevanja."
+        }
+      },
+      "compound_review": {
+        "title": "Pregled sestavljenega sprožilca",
+        "description": "Konfiguriranih pogojev: {condition_count} z logiko {compound_logic}.",
+        "data": {
+          "compound_action": "Dejanje",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "go_back": "Vrnitev na izbiro logike brez shranjevanja."
+        }
+      },
+      "manual": {
+        "title": "Ročni urnik",
+        "description": "To opravilo nima samodejnega urnika. Kot zapadlo ga lahko označite ročno.",
+        "data": {
+          "warning_days": "Dni opozorila pred rokom",
+          "notes": "Opombe",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "notes": "Dodatne opombe ali navodila za to opravilo.",
+          "go_back": "Vrnitev na ustvarjanje opravila brez shranjevanja."
+        }
+      },
+      "reconfigure": {
+        "title": "Znova nastavi {name}",
+        "description": "Posodobite nastavitve za ta vzdrževalni objekt.",
+        "data": {
+          "name": "Ime objekta",
+          "area_id": "Območje",
+          "manufacturer": "Proizvajalec",
+          "model": "Model",
+          "serial_number": "Serijska številka",
+          "documentation_url": "URL priročnika / dokumentacije",
+          "notes": "Opombe",
+          "installation_date": "Datum namestitve",
+          "warranty_expiry": "Potek garancije"
+        },
+        "data_description": {
+          "name": "Ime tega vzdrževalnega objekta.",
+          "area_id": "Območje, kjer se ta objekt nahaja.",
+          "manufacturer": "Proizvajalec objekta.",
+          "model": "Model tega objekta.",
+          "serial_number": "Serijska številka tega objekta.",
+          "documentation_url": "Izbirna povezava do PDF priročnika, strani proizvajalca ali katerega koli URL-ja z referenčnimi informacijami za ta objekt.",
+          "notes": "Proste opombe o objektu – številke delov, postopki, opomniki za nastavitve itd.",
+          "installation_date": "Kdaj je bil ta objekt nameščen.",
+          "warranty_expiry": "Kdaj poteče garancija proizvajalca za ta objekt."
+        }
+      }
+    },
+    "error": {
+      "name_exists": "Vzdrževalni objekt s tem imenom že obstaja.",
+      "name_empty": "Vnesite ime.",
+      "no_tasks": "Zahtevano je vsaj eno vzdrževalno opravilo.",
+      "invalid_entity": "Izbrana entiteta ne obstaja ali nima številskih podatkov.",
+      "invalid_attribute": "Izbrani atribut ni na voljo na tej entiteti.",
+      "invalid_threshold": "Nastavljen mora biti vsaj en prag (nad ali pod).",
+      "overlapping_threshold": "Prag »pod« mora biti nižji od praga »nad« – sicer vsak odčitek sproži opravilo in si ta nikoli ne more opomoči. Enega od njiju pustite praznega.",
+      "invalid_due_date": "Za enkratna opravila je zahtevan rok izvedbe.",
+      "last_performed_future": "Datum zadnjega opravljanja ne more biti v prihodnosti.",
+      "invalid_interval": "Interval mora biti pozitivno število.",
+      "min_exceeds_max": "Najmanjši interval ne sme presegati največjega intervala.",
+      "invalid_notify_service": "Neveljavna oblika storitve za obveščanje. Uporabite »notify.ime_storitve« (npr. notify.mobile_app_phone).",
+      "notify_service_not_found": "Te storitve za obveščanje ni bilo mogoče najti v Home Assistantu. Preverite ime storitve.",
+      "nfc_tag_duplicate": "Ta oznaka NFC je že povezana z drugim opravilom.",
+      "invalid_shopping_list_entity": "Nakupovalni seznam mora biti entiteta opravil (todo.…).",
+      "invalid_schedule": "Urnik je nepopoln – izberite vsaj en dan v tednu (ali koledar za opravilo na podlagi koledarja).",
+      "invalid_delta_target": "Pri štetju nabrane uporabe (način delta) mora biti ciljna vrednost večja od 0.",
+      "template_missing": "Vnesite predlogo. Fiksno besedilo se nikoli ne spremeni, zato ne more biti pravilo.",
+      "template_too_long": "Predloga je predolga (največ {max} znakov).",
+      "template_invalid": "Predloga ne deluje: {reason}",
+      "template_not_boolean": "Predloga vrne {result}, ne true ali false."
+    },
+    "abort": {
+      "already_configured": "Ta vzdrževalni objekt je že nastavljen.",
+      "global_already_exists": "Splošne nastavitve so že nastavljene.",
+      "template_not_found": "Izbrane predloge ni bilo mogoče najti.",
+      "missing_data": "Zahtevani podatki niso bili posredovani.",
+      "reconfigure_successful": "Konfiguracija je bila uspešno posodobljena.",
+      "reconfigure_cancelled": "Ponovna nastavitev je bila preklicana.",
+      "reconfigure_global": "Splošne nastavitve niso objekt in jih ni mogoče znova nastaviti na ta način. Za spremembo uporabite »Konfiguriraj«.",
+      "entity_unavailable": "Izbrana entiteta trenutno ni na voljo. Poskusite znova, ko bo sporočila stanje.",
+      "unknown": "Prišlo je do nepričakovane napake. Začnite znova."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti vzdrževanja",
+        "description": "{object_info}",
+        "menu_options": {
+          "manage_tasks": "Upravljaj opravila",
+          "add_task": "Dodaj novo opravilo",
+          "object_settings": "Nastavitve objekta",
+          "done": "Končano"
+        }
+      },
+      "global_init": {
+        "title": "Splošne nastavitve",
+        "description": "Konfigurirajte splošne nastavitve vzdrževanja.",
+        "menu_options": {
+          "general_settings": "Splošne nastavitve",
+          "advanced_features": "Napredne funkcije",
+          "panel_access": "Dostop do plošče",
+          "budget_settings": "Nastavitve proračuna",
+          "manage_groups": "Upravljaj skupine",
+          "notification_settings": "Nastavitve obvestil",
+          "notification_actions": "Akcijski gumbi za mobilne naprave",
+          "test_notification": "Pošlji testno obvestilo",
+          "done": "Končano",
+          "home_profile": "Profil doma · Galerija predlog",
+          "archive_settings": "Arhiviranje in hramba",
+          "member_avatars": "Avatarji članov",
+          "battery_lifetimes": "Običajne življenjske dobe baterij"
+        }
+      },
+      "advanced_features": {
+        "title": "Napredne funkcije",
+        "description": "Izberite, katere napredne funkcije naj bodo prikazane v uporabniškem vmesniku. Onemogočanje funkcije jo skrije iz vmesnika, vendar ne izbriše nobenih podatkov.",
+        "data": {
+          "advanced_adaptive_visible": "Prilagodljivo načrtovanje",
+          "advanced_seasonal_visible": "Sezonske prilagoditve",
+          "advanced_environmental_visible": "Okoljska korelacija",
+          "advanced_budget_visible": "Sledenje proračunu",
+          "advanced_groups_visible": "Skupine",
+          "advanced_checklists_visible": "Kontrolni seznami",
+          "advanced_schedule_time_visible": "Načrtovanje po uri v dnevu",
+          "advanced_completion_actions_visible": "Dejanja ob opravljanju",
+          "advanced_places_visible": "Kraji"
+        },
+        "data_description": {
+          "advanced_adaptive_visible": "Prikaži EWA, Weibullovo analizo in predloge intervalov za opravila.",
+          "advanced_seasonal_visible": "Prikaži grafikone sezonskih dejavnikov in podatke o mesečnih prilagoditvah.",
+          "advanced_environmental_visible": "Prikaži prilagoditve glede na okoljsko korelacijo (temperatura, vlažnost).",
+          "advanced_budget_visible": "Prikaži sledenje mesečnemu/letnemu proračunu in opozorila.",
+          "advanced_groups_visible": "Prikaži upravljanje vzdrževalnih skupin.",
+          "advanced_checklists_visible": "Prikaži kontrolne sezname opravil za izvajanje po korakih.",
+          "advanced_schedule_time_visible": "Dovoli, da opravila postanejo zamujena ob določeni uri v dnevu namesto ob polnoči.",
+          "advanced_completion_actions_visible": "Dejanje HA za posamezno opravilo ob zaključku + QR-koda za hitro opravljanje s prednastavljenimi vrednostmi.",
+          "advanced_places_visible": "Objekti, vzdrževani na drugem kraju (območje Home Assistant): opomniki samo, ko je nekdo tam, in sporočilo ob prihodu."
+        }
+      },
+      "panel_access": {
+        "title": "Dostop do plošče",
+        "description": "Skrbniki imajo vedno poln dostop. Če želite ustvarjanje, urejanje in brisanje dodeliti izbranim uporabnikom, ki niso skrbniki, vklopite spodnjo možnost in jih izberite – vsi ostali vidijo samo Opravi in Preskoči. Najdenih {user_count} uporabnikov, ki niso skrbniki.",
+        "data": {
+          "operator_write_enabled": "Dovoli izbranim uporabnikom ustvarjanje, urejanje in brisanje",
+          "admin_panel_user_ids": "Uporabniki s polnim dostopom do plošče",
+          "shared_device_user_ids": "Skupne naprave"
+        },
+        "data_description": {
+          "operator_write_enabled": "Izklopljeno (privzeto): vsebino lahko spreminjajo samo skrbniki. Vklopljeno: spodaj izbrani uporabniki prav tako dobijo poln dostop za ustvarjanje/urejanje/brisanje.",
+          "admin_panel_user_ids": "Navedeni uporabniki vidijo celotno ploščo; vsi ostali vidijo samo gumba Opravi in Preskoči pri vsakem opravilu.",
+          "shared_device_user_ids": "Računi, ki jih uporablja več oseb, na primer kuhinjski tablični računalnik. Opravljanje, izvedeno tam, se pripiše tistemu, ki je na vrsti (odgovorna oseba oziroma oseba na potezi v rotaciji); zgodovina pa zabeleži napravo."
+        }
+      },
+      "general_settings": {
+        "title": "Splošne nastavitve",
+        "description": "Konfigurirajte osnovne nastavitve za Maintenance Supporter.",
+        "data": {
+          "default_warning_days": "Privzeto število dni opozorila pred rokom",
+          "notifications_enabled": "Omogoči obvestila",
+          "notify_service": "Storitev za obveščanje",
+          "panel_enabled": "Prikaži ploščo v stranski vrstici",
+          "currency_decimals": "Decimalna mesta za zneske",
+          "parts_cost_mode": "Nadomestni deli štejejo kot poraba",
+          "battery_low_percent": "Prag prazne baterije (%)",
+          "battery_recovered_percent": "Baterija šteje kot zamenjana nad (%)",
+          "battery_low_delay_minutes": "Baterija šteje kot prazna po (minute)",
+          "battery_auto_record_recovery": "Samodejno zabeleži zamenjavo, ko si prazna baterija opomore",
+          "panel_title": "Naslov plošče v stranski vrstici",
+          "shopping_list_entity": "Nakupovalni seznam za sinhronizacijo nakupnih opravil",
+          "mirror_todo_default_entities": "Privzeti seznami opravil za opravila",
+          "part_search_url_template": "Povezava za iskanje pri nakupu",
+          "default_consumable_threshold": "Prag nizke zaloge potrošnega materiala (%)",
+          "row_action_style": "Dejanja v vrstici opravila",
+          "ref_numbers_in_lists": "Referenčne številke na seznamih",
+          "objects_table_columns": "Stolpci tabele objektov",
+          "install_assist_sentences": "Namesti stavke za Assist"
+        },
+        "data_description": {
+          "default_warning_days": "Število dni pred rokom vzdrževalnega opravila, ko se prikaže opozorilo.",
+          "notifications_enabled": "Pošlji obvestila, ko vzdrževalna opravila kmalu zapadejo ali so zamujena.",
+          "notify_service": "Storitev za obveščanje, ki naj se uporabi (npr. notify.mobile_app_phone).",
+          "panel_enabled": "Prikaži ploščo Maintenance Supporter v stranski vrstici.",
+          "currency_decimals": "Koliko decimalk prikaže vsak znesek – KPI-ji, proračuni, stroški na seznamih in v poročilih, opozorila proračuna. 0 = cela števila.",
+          "parts_cost_mode": "Ob nakupu: šteje strošek opomnika za nakup, deli, porabljeni pri delu, so prikazani informativno. Ob uporabi: vsak zaključek knjiži porabljene dele, nakup pa namesto tega določi ceno dela. Velja za prihodnja opravljanja.",
+          "battery_low_percent": "Spodnja meja za celoten nabor: baterija na tej ravni ali pod njo šteje kot prazna, razen če je njen prag v Battery Notes višji.",
+          "battery_recovered_percent": "Prazna baterija ostane označena kot prazna, dokler njena raven ne naraste nad to vrednost ali ni zabeležena zamenjava – tako raven, ki niha okoli praga, ne more vedno znova zaključevati opravila nabora.",
+          "battery_low_delay_minutes": "Baterija mora kazati nizko raven toliko časa, preden šteje kot prazna, da je trenutni padec, ki se sam popravi, ne uvrsti na seznam. 0 = takoj.",
+          "battery_auto_record_recovery": "Ko baterija, ki je bila prazna, naraste nad prag okrevanja, se datum zamenjave zabeleži v Battery Notes in nadomestne celice se odštejejo iz zaloge – brez dotika.",
+          "panel_title": "Ime po meri za vnos v stranski vrstici. Pustite prazno za uporabo »Vzdrževanje«. Uporabno, da se izognete podvajanju z vgrajeno nadzorno ploščo za vzdrževanje v Home Assistantu.",
+          "shopping_list_entity": "Samodejni opomniki »kupi« za dele z nizko zalogo se pojavijo na tem seznamu opravil; če enega označite kot opravljenega, se opomnik zaključi in zaloga dela se dopolni. Pustite prazno za onemogočanje.",
+          "mirror_todo_default_entities": "Dokler je opravilo zapadlo, se pojavlja na teh seznamih, razen če opravilo izbere svoje sezname ali nobenega (pogovorno okno opravila na plošči). Označitev na seznamu opravi opravilo. Pustite prazno za onemogočanje.",
+          "part_search_url_template": "URL z {q} namesto iskalnih izrazov, uporabljen za dele brez povezave do izdelka. Pustite prazno za samodejno trgovino (glede na državo, nato jezik).",
+          "default_consumable_threshold": "Privzete vrednosti za nove predlagane nastavitve (potrošni material v odstotkih) in za baterije v naboru brez lastnega praga Battery Notes. Obstoječa opravila ohranijo svojo vrednost.",
+          "ref_numbers_in_lists": "Prikaži značke #8 / #8.3 pred imeni objektov in opravil na seznamu Danes, v tabeli opravil, na karticah objektov in v tabeli objektov.",
+          "objects_table_columns": "Izberite, kateri stolpci se prikažejo v pogledu tabele objektov.",
+          "install_assist_sentences": "Kopira glasovne stavke v vašo konfiguracijo, da jih klasični agent Assist prepozna. Datoteka, ki ste jo uredili sami, se nikoli ne prepiše."
+        }
+      },
+      "notification_settings": {
+        "title": "Nastavitve obvestil",
+        "description": "Konfigurirajte, kdaj in kako pogosto se pošiljajo obvestila za posamezno stanje.",
+        "data": {
+          "notify_due_soon_enabled": "Obvesti, ko kmalu zapade",
+          "notify_due_soon_interval_hours": "Interval opomnika za kmalu zapadla opravila (ure)",
+          "notify_overdue_enabled": "Obvesti ob zamudi",
+          "notify_overdue_interval_hours": "Interval opomnika za zamujena opravila (ure)",
+          "notify_triggered_enabled": "Obvesti ob sprožitvi",
+          "notify_triggered_interval_hours": "Interval opomnika za sprožena opravila (ure)",
+          "quiet_hours_enabled": "Omogoči tihe ure",
+          "quiet_hours_start": "Začetek tihih ur",
+          "quiet_hours_end": "Konec tihih ur",
+          "quiet_hours_weekend_enabled": "Druge tihe ure ob določenih dnevih",
+          "quiet_hours_weekend_days": "Dnevi z lastnimi tihimi urami",
+          "quiet_hours_weekend_start": "Začetek njihovih tihih ur",
+          "quiet_hours_weekend_end": "Konec njihovih tihih ur",
+          "max_notifications_per_day": "Največ obvestil na dan",
+          "notification_bundling_enabled": "Združuj obvestila",
+          "notification_bundle_threshold": "Prag združevanja",
+          "notification_walk_enabled": "Pošlji naslednje opravilo po pritisku gumba",
+          "notification_title_style": "Slog naslova obvestila",
+          "notification_title_prefix": "Predpona naslova obvestila",
+          "notification_language": "Jezik obvestil",
+          "notify_completed": "Obvestila o opravljanju",
+          "notify_completed_people": "Novica o opravljanju za osebe pri opravilu",
+          "notify_event_only": "Sproži samo dogodek, sam ne pošiljaj ničesar",
+          "notify_extra_data": "Dodatni podatki obvestila (predloga)",
+          "reminder_lead_days": "Dodatni opomniki (dni pred rokom)",
+          "notify_scope_view_id": "Obveščaj samo za pogled",
+          "weekly_digest_enabled": "Tedenski povzetek",
+          "warranty_reminder_enabled": "Opomnik pred potekom garancije",
+          "warranty_reminder_days": "Dni pred potekom"
+        },
+        "data_description": {
+          "notify_due_soon_interval_hours": "Kako pogosto ponavljati opomnik za kmalu zapadla opravila. Nastavite na 0 za enkratno obvestilo.",
+          "notify_overdue_interval_hours": "Kako pogosto ponavljati opomnik za zamujena opravila. Nastavite na 0 za enkratno obvestilo.",
+          "notify_triggered_interval_hours": "Kako pogosto ponavljati obvestilo o sprožitvi. Nastavite na 0 za enkratno obvestilo.",
+          "quiet_hours_enabled": "Utišaj obvestila med tihimi urami.",
+          "quiet_hours_weekend_enabled": "Na izbrane dni se jutro konča in večer začne ob njihovih lastnih urah.",
+          "quiet_hours_weekend_end": "Če je izbrana sobota, traja petkova noč do te ure v soboto.",
+          "max_notifications_per_day": "Največje število obvestil na dan. Nastavite na 0 za neomejeno.",
+          "notification_bundling_enabled": "Pošlji eno zbirno obvestilo, ko pozornost zahteva več opravil.",
+          "notification_bundle_threshold": "Najmanjše število opravil za sprožitev združenega obvestila.",
+          "notification_walk_enabled": "Po pritisku Opravi, Preskoči ali Odloži na opomniku se takoj pošlje opomnik za naslednje najnujnejše opravilo namesto ob njegovem običajnem intervalu, tako da lahko seznam obdelate kar s telefona. Tihe ure, počitniški način in dnevna omejitev še vedno veljajo.",
+          "notification_title_style": "Kaj se prikaže kot NASLOV obvestila. Privzeto ohrani besedilo glede na stanje (npr. »Vzdrževanje zamujeno!«). Ime objekta / Ime opravila pomagata, ko se obvestila na telefonu združujejo.",
+          "notification_title_prefix": "Postavljeno pred naslov vsakega obvestila pri vseh slogih naslovov, npr. ime doma, ko vaš telefon prejema opomnike iz več sistemov Home Assistant. Prazno = brez predpone.",
+          "notification_language": "Jezik naslovov, sporočil in gumbov obvestil. Jezik Home Assistanta = kot doslej. Plošča ohrani jezik vsake posamezne osebe.",
+          "notify_completed": "Novica za gospodinjstvo, ko je opravilo opravljeno, skupaj z razlogom (plošča, skeniranje QR/NFC, seznam opravil, glas, normalizacija senzorja …). »Samo samodejna« sporoči le opravljanja, ki jih nihče ni izvedel ročno na licu mesta – normalizacijo senzorja, odkljukanje na nakupovalnem seznamu ali klic storitve iz avtomatizacije.",
+          "notify_completed_people": "Za opravilo z osebami (rotacija, »Deljeno z« ali odgovorna oseba): tudi te osebe dobijo novico o opravljanju na svoje telefone. Pri možnosti »druge osebe« je izpuščen tisti, ki je opravilo opravil. Pri možnosti »vsi« o tem vedno izve tudi tisti, ki ga je opravil, tudi pri opravilu, ki ni njegovo. Tihe ure, utišanje opravila in dnevna omejitev veljajo enako kot za sporočilo gospodinjstvu, zaključek pa šteje enkrat. Brez učinka, ko so obvestila o opravljanju izklopljena.",
+          "notify_event_only": "Vsako obvestilo sproži dogodek maintenance_supporter_notification. Ko je to vklopljeno, za celotno dostavo skrbi vaša avtomatizacija – intervali ponavljanja, tihe ure in dnevna omejitev pa še vedno odločajo, kdaj se dogodek sproži.",
+          "notify_extra_data": "JSON ali YAML z Jinjo, združen v podatke vsakega klica notify (vaši ključi imajo prednost). Spremenljivke: kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message.",
+          "reminder_lead_days": "Časi vnaprejšnjih opomnikov, ločeni z vejico, npr. 14, 3, 0 – na vsak ujemajoči se dan se sproži en dodaten opomnik. Prazno = izklopljeno.",
+          "notify_scope_view_id": "Opomnike pošiljajo samo opravila, ki ustrezajo filtrom oznak/uporabnikov izbranega shranjenega pogleda. Stanje, razvrščanje in združevanje pogleda se tu ne upoštevajo.",
+          "weekly_digest_enabled": "Eno zbirno obvestilo v ponedeljek zjutraj, ko so opravila zapadla.",
+          "warranty_reminder_enabled": "Enkratno obvestilo, ko je garancija objekta toliko dni pred potekom."
+        }
+      },
+      "notification_actions": {
+        "title": "Akcijski gumbi za mobilne naprave",
+        "description": "Konfigurirajte akcijske gumbe na mobilnih obvestilih (zahteva aplikacijo Companion).",
+        "data": {
+          "action_complete_enabled": "Prikaži gumb »Opravi«",
+          "action_skip_enabled": "Prikaži gumb »Preskoči«",
+          "action_snooze_enabled": "Prikaži gumb »Odloži«",
+          "snooze_duration_hours": "Trajanje odloga (ure)"
+        },
+        "data_description": {
+          "action_complete_enabled": "Doda gumb za označitev opravila kot opravljenega neposredno iz obvestila.",
+          "action_skip_enabled": "Doda gumb za preskok trenutnega vzdrževalnega cikla iz obvestila.",
+          "action_snooze_enabled": "Doda gumb za odlog opomnika obvestila.",
+          "snooze_duration_hours": "Za koliko časa naj se obvestila odložijo ob pritisku gumba za odlog."
+        }
+      },
+      "budget_settings": {
+        "title": "Nastavitve proračuna",
+        "description": "Nastavite mesečni in letni proračun vzdrževanja za sledenje porabi.",
+        "data": {
+          "budget_currency": "Valuta",
+          "budget_monthly": "Mesečni proračun",
+          "budget_yearly": "Letni proračun",
+          "budget_alerts_enabled": "Omogoči opozorila proračuna",
+          "budget_alert_threshold": "Prag opozorila (%)"
+        },
+        "data_description": {
+          "budget_currency": "Valuta za prikaz proračuna in obvestila.",
+          "budget_monthly": "Največja mesečna poraba za vzdrževanje. Nastavite na 0 za onemogočanje.",
+          "budget_yearly": "Največja letna poraba za vzdrževanje. Nastavite na 0 za onemogočanje.",
+          "budget_alerts_enabled": "Pošlji obvestilo, ko poraba preseže prag opozorila.",
+          "budget_alert_threshold": "Odstotek proračuna, pri katerem se pošlje opozorilo."
+        }
+      },
+      "test_notification": {
+        "title": "Testno obvestilo",
+        "description": "{result}"
+      },
+      "manage_groups": {
+        "title": "Upravljaj skupine",
+        "description": "Izberite skupino za upravljanje ali ustvarite novo.",
+        "data": {
+          "selected_group": "Izberi skupino"
+        }
+      },
+      "add_group": {
+        "title": "Dodaj skupino",
+        "description": "Ustvarite novo vzdrževalno skupino za organizacijo povezanih opravil.",
+        "data": {
+          "group_name": "Ime skupine",
+          "group_description": "Opis"
+        },
+        "data_description": {
+          "group_name": "Ime za to skupino (npr. »Spomladansko vzdrževanje«).",
+          "group_description": "Izbirni opis te skupine."
+        }
+      },
+      "edit_group": {
+        "title": "Uredi skupino",
+        "description": "Preimenujte skupino ali označite polje za njen izbris.",
+        "data": {
+          "group_name": "Ime skupine",
+          "group_description": "Opis",
+          "delete_group": "Izbriši to skupino"
+        },
+        "data_description": {
+          "delete_group": "Njena opravila ostanejo; odstrani se samo skupina."
+        }
+      },
+      "manage_tasks": {
+        "title": "Upravljaj opravila",
+        "description": "Izberite opravilo za urejanje ali odstranitev.",
+        "data": {
+          "selected_task": "Izberi opravilo",
+          "go_back": "Nazaj"
+        }
+      },
+      "task_action": {
+        "title": "Dejanja opravila",
+        "description": "Opravilo: {task_name} – Izberite dejanje.\n\nNaslednji roki: {next_dates}",
+        "menu_options": {
+          "edit_task": "Uredi opravilo",
+          "edit_trigger": "Uredi sprožilec",
+          "remove_trigger": "Odstrani sprožilec",
+          "edit_checklist": "Uredi kontrolni seznam",
+          "adaptive_scheduling": "Prilagodljivo načrtovanje",
+          "delete_task": "Izbriši opravilo",
+          "manage_tasks": "Nazaj",
+          "edit_phases": "Uredi faze cikla"
+        }
+      },
+      "edit_task": {
+        "title": "Uredi opravilo",
+        "description": "Uredite nastavitve za **{task_name}**.",
+        "data": {
+          "name": "Ime opravila",
+          "type": "Vrsta vzdrževanja",
+          "interval_days": "Interval",
+          "interval_unit": "Enota intervala",
+          "warning_days": "Dni opozorila pred rokom",
+          "due_date": "Rok izvedbe",
+          "enabled": "Omogočeno",
+          "notes": "Opombe",
+          "documentation_url": "URL dokumentacije",
+          "last_performed": "Zadnjič opravljeno",
+          "responsible_user_id": "Odgovorni uporabnik",
+          "custom_icon": "Ikona opravila",
+          "notify_icon": "Ikona obvestila",
+          "nfc_tag_id": "ID oznake NFC",
+          "go_back": "Nazaj",
+          "interval_anchor": "Sidrišče intervala",
+          "reading_unit": "Enota odčitka (npr. kWh, km)",
+          "readings_text": "Odčitki (eden na vrstico: Ime | Enota)",
+          "season_months": "Sezonsko okno (meseci)",
+          "ends_count": "Konča po (število ponovitev)",
+          "ends_until": "Konča na datum"
+        },
+        "data_description": {
+          "name": "Opisno ime za to opravilo (npr. »Čiščenje filtra«, »Menjava olja«).",
+          "type": "Kategorija vzdrževalnega dela.",
+          "interval_days": "Kako pogosto se to vzdrževanje ponavlja, v kombinaciji z enoto intervala.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "due_date": "Datum, do katerega mora biti to enkratno opravilo opravljeno.",
+          "enabled": "Ko je onemogočeno, sta načrtovanje in sprožanje začasno ustavljena. Opravilo ni izbrisano.",
+          "notes": "Dodatne opombe ali navodila za to opravilo.",
+          "documentation_url": "Povezava do zunanje dokumentacije ali priročnika za to opravilo.",
+          "last_performed": "Kdaj je bilo to vzdrževanje nazadnje opravljeno. Pustite prazno, če še nikoli.",
+          "responsible_user_id": "Uporabnik Home Assistanta, odgovoren za to opravilo.",
+          "custom_icon": "Izbirna ikona po meri za to opravilo (npr. mdi:oil, mdi:filter-variant).",
+          "notify_icon": "Ikona, prikazana na potisnih obvestilih za to opravilo (npr. mdi:air-filter). Pustite prazno za privzeto ikono vrste vzdrževanja. Samo za Android.",
+          "nfc_tag_id": "Povežite oznako NFC s tem opravilom. Skeniranje oznake bo opravilo samodejno označilo kot opravljeno.",
+          "go_back": "Vrnitev na dejanja opravila brez shranjevanja.",
+          "interval_anchor": "Kako se po zaključku izračuna naslednji rok. »Načrtovano« preprečuje zamikanje urnika s sidranjem na prvotni rok.",
+          "season_months": "Zapade samo v izbranih mesecih; datumi izven sezone se premaknejo na naslednji aktivni mesec. Pustite prazno za vse leto.",
+          "ends_count": "Nehaj se ponavljati po tolikšnem številu opravljanj (končna serija). Pustite prazno za brez omejitve.",
+          "ends_until": "Nehaj se ponavljati, ko bi naslednja ponovitev padla po tem datumu. Prezre se, če je nastavljeno »Konča po«."
+        }
+      },
+      "edit_checklist": {
+        "title": "Uredi kontrolni seznam",
+        "description": "Določite korake kontrolnega seznama za {task_name}. Vnesite po en korak v vsako vrstico.",
+        "data": {
+          "checklist_text": "Koraki kontrolnega seznama",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "checklist_text": "Vsak korak kontrolnega seznama vnesite v svojo vrstico. Ti koraki bodo prikazani ob opravljanju opravila.",
+          "go_back": "Vrnitev na dejanja opravila brez shranjevanja."
+        }
+      },
+      "compound_logic": {
+        "title": "Sestavljeni sprožilec",
+        "description": "Izberite, kako naj bodo združeni večkratni pogoji.",
+        "data": {
+          "compound_logic": "Logika",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "compound_logic": "IN (AND) = sprožiti se morajo vsi pogoji. ALI (OR) = sproži kateri koli pogoj."
+        }
+      },
+      "compound_condition_entity": {
+        "title": "Pogoj #{condition_num} – Entiteta",
+        "description": "Izberite entiteto za ta pogoj.",
+        "data": {
+          "trigger_entity": "Entiteta",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_entity": "Entiteta senzorja za spremljanje tega pogoja."
+        }
+      },
+      "compound_condition_type": {
+        "title": "Pogoj #{condition_num} – Vrsta",
+        "description": "Kako naj ta pogoj ovrednoti senzor?",
+        "data": {
+          "trigger_type": "Vrsta sprožilca",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_type": "Metoda za določanje, kdaj se ta pogoj sproži."
+        }
+      },
+      "compound_condition_threshold": {
+        "title": "Pogoj – Prag",
+        "data": {
+          "trigger_above": "Sproži nad",
+          "trigger_below": "Sproži pod",
+          "trigger_equals": "Sproži, ko je enako",
+          "trigger_not_equals": "Sproži, ko se razlikuje od",
+          "trigger_for_minutes": "Trajanje (minute)",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_above": "Sproži, ko vrednost preseže ta prag.",
+          "trigger_below": "Sproži, ko vrednost pade pod ta prag.",
+          "trigger_equals": "Sproži vzdrževanje, ko je vrednost enaka tej ravni.",
+          "trigger_not_equals": "Sproži vzdrževanje, ko se vrednost razlikuje od te ravni.",
+          "trigger_for_minutes": "Vrednost mora ostati čez prag toliko časa."
+        }
+      },
+      "compound_condition_counter": {
+        "title": "Pogoj – Števec",
+        "data": {
+          "trigger_target_value": "Ciljna vrednost",
+          "trigger_delta_mode": "Način delta",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_target_value": "Sproži, ko nabrana vrednost doseže ta cilj.",
+          "trigger_delta_mode": "Štej spremembe od izhodišča namesto absolutne vrednosti."
+        }
+      },
+      "compound_condition_state_change": {
+        "title": "Pogoj – Sprememba stanja",
+        "data": {
+          "trigger_from_state": "Iz stanja",
+          "trigger_to_state": "V stanje",
+          "trigger_target_changes": "Število sprememb",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_from_state": "Štej samo prehode iz tega stanja. Pustite prazno za katero koli.",
+          "trigger_to_state": "Štej samo prehode v to stanje. Pustite prazno za katero koli.",
+          "trigger_target_changes": "Število ujemajočih se sprememb stanja pred sprožitvijo."
+        }
+      },
+      "compound_condition_runtime": {
+        "title": "Pogoj – Čas delovanja",
+        "data": {
+          "trigger_runtime_hours": "Ciljni čas delovanja (ure)",
+          "trigger_on_states": "Aktivna stanja",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_runtime_hours": "Sproži po toliko urah nabranega časa delovanja.",
+          "trigger_on_states": "Stanja senzorja, ki štejejo kot »aktivna«. Pustite prazno za privzeto."
+        }
+      },
+      "compound_condition_due_date": {
+        "title": "Pogoj – Datum zapadlosti",
+        "data": {
+          "trigger_days_before": "Dni pred datumom",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_days_before": "Pogoj je izpolnjen od toliko dni pred datumom, ki ga sporoča entiteta."
+        }
+      },
+      "compound_review": {
+        "title": "Pregled sestavljenega sprožilca",
+        "description": "Konfiguriranih pogojev: {condition_count} z logiko {compound_logic}.",
+        "data": {
+          "compound_action": "Dejanje",
+          "go_back": "Nazaj"
+        }
+      },
+      "adaptive_scheduling": {
+        "title": "Prilagodljivo načrtovanje",
+        "description": "Konfigurirajte pametno prilagajanje intervala za {task_name}. Sistem se uči iz vaših povratnih informacij ob opravljanju in predlaga boljše intervale.",
+        "data": {
+          "adaptive_enabled": "Omogoči prilagodljivo načrtovanje",
+          "ewa_alpha": "Stopnja učenja (alfa)",
+          "min_interval_days": "Najmanjši interval (dnevi)",
+          "max_interval_days": "Največji interval (dnevi)",
+          "seasonal_enabled": "Omogoči sezonsko prilagajanje",
+          "sensor_prediction_enabled": "Omogoči napovedi na podlagi senzorjev",
+          "environmental_entity": "Okoljski senzor (izbirno)",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "adaptive_enabled": "Ko je omogočeno, se bo sistem učil iz vaših povratnih informacij in predlagal optimalne intervale vzdrževanja.",
+          "ewa_alpha": "Kako hitro se algoritem prilagaja novim podatkom. Višja vrednost = bolj odziven, nižja = bolj stabilen.",
+          "min_interval_days": "Najkrajši interval, ki ga bo sistem kadar koli priporočil.",
+          "max_interval_days": "Najdaljši interval, ki ga bo sistem kadar koli priporočil.",
+          "seasonal_enabled": "Prilagodi priporočila glede na sezonske vzorce, naučene iz vaše zgodovine vzdrževanja.",
+          "sensor_prediction_enabled": "Analizira trende senzorjev za napoved, kdaj bodo doseženi pragovi, in po potrebi predlaga zgodnejše vzdrževanje.",
+          "environmental_entity": "Povežite senzor temperature, vlažnosti ali tlaka za povezovanje okoljskih pogojev z intervali vzdrževanja.",
+          "go_back": "Vrnitev na dejanja opravila brez shranjevanja."
+        }
+      },
+      "delete_task": {
+        "title": "Izbriši opravilo",
+        "description": "Ali ste prepričani, da želite izbrisati opravilo {task_name}? Tega dejanja ni mogoče razveljaviti.",
+        "data": {
+          "confirm": "Potrdi izbris",
+          "go_back": "Nazaj"
+        }
+      },
+      "remove_trigger": {
+        "title": "Odstrani sprožilec",
+        "description": "Odstranim sprožilec iz **{task_name}**?\n\n**Entiteta:** {entity_ids}\n**Vrsta:** {trigger_type}\n**Nastavitve:** {config_details}\n\nČe odstranite vse entitete, se bo urnik vrnil na časovno osnovo.",
+        "data": {
+          "entities_to_remove": "Entitete za odstranitev",
+          "confirm": "Potrdi odstranitev",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "entities_to_remove": "Izberite, katere entitete želite odstraniti iz tega sprožilca. Če odstranite vse, se izbriše celoten sprožilec.",
+          "go_back": "Vrnitev na dejanja opravila brez shranjevanja."
+        }
+      },
+      "trigger_summary": {
+        "title": "Trenutni sprožilec",
+        "description": "Sprožilec za **{task_name}**:\n\n**Entiteta:** {entity_ids}\n**Trenutno stanje:** {current_states}\n**Vrsta:** {trigger_type} (atribut: {attribute})\n**Nastavitve:** {config_details}",
+        "menu_options": {
+          "edit_trigger_proceed": "Uredi sprožilec",
+          "task_action": "Nazaj"
+        }
+      },
+      "add_task": {
+        "title": "Dodaj vzdrževalno opravilo",
+        "description": "Določite novo vzdrževalno opravilo za ta objekt.",
+        "data": {
+          "name": "Ime opravila",
+          "type": "Vrsta vzdrževanja",
+          "schedule_type": "Vrsta urnika",
+          "custom_icon": "Ikona opravila",
+          "go_back": "Nazaj",
+          "reading_unit": "Enota odčitka (npr. kWh, km)"
+        },
+        "data_description": {
+          "name": "Opisno ime za to opravilo (npr. »Čiščenje filtra«, »Menjava olja«).",
+          "type": "Kategorija vzdrževalnega dela.",
+          "schedule_type": "Kako naj bo to opravilo razporejeno.",
+          "custom_icon": "Izbirna ikona po meri za to opravilo (npr. mdi:oil, mdi:filter-variant).",
+          "go_back": "Vrnitev v glavni meni brez shranjevanja."
+        }
+      },
+      "opt_time_based": {
+        "title": "Časovni urnik",
+        "description": "Konfigurirajte časovni interval za to opravilo.",
+        "data": {
+          "interval_days": "Interval",
+          "interval_unit": "Enota intervala",
+          "last_performed": "Zadnjič opravljeno",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "interval_anchor": "Sidrišče intervala"
+        },
+        "data_description": {
+          "interval_days": "Kako pogosto se to vzdrževanje ponavlja, v kombinaciji z enoto intervala.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "last_performed": "Kdaj je bilo to vzdrževanje nazadnje opravljeno. Pustite prazno, če še nikoli.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev v glavni meni brez shranjevanja.",
+          "interval_anchor": "Kako se po zaključku izračuna naslednji rok. »Načrtovano« preprečuje zamikanje urnika s sidranjem na prvotni rok."
+        }
+      },
+      "opt_one_time": {
+        "title": "Enkratno opravilo",
+        "description": "Konfigurirajte posamezno, neponavljajoče se vzdrževalno opravilo. Po opravljanju se arhivira.",
+        "data": {
+          "due_date": "Rok izvedbe",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "due_date": "Datum, do katerega mora biti to enkratno opravilo opravljeno.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev v glavni meni brez shranjevanja."
+        }
+      },
+      "opt_calendar": {
+        "title": "Koledarski urnik",
+        "description": "Konfigurirajte koledarsko ponavljanje (dnevi v tednu, n-ti dan v tednu v mesecu ali dan v mesecu).",
+        "data": {
+          "weekdays": "Na te dni v tednu",
+          "nth": "Katera ponovitev",
+          "weekday": "Dan v tednu",
+          "day": "Dan v mesecu",
+          "entity_id": "Koledar",
+          "last_performed": "Zadnjič opravljeno",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "last_day": "Zadnji dan v mesecu",
+          "business": "Samo delovni dnevi",
+          "offset": "Zamik (dnevi)"
+        },
+        "data_description": {
+          "weekdays": "Opravilo se ponavlja na vsak izbrani dan v tednu.",
+          "nth": "Katera ponovitev v mesecu (npr. 1. ali Zadnja).",
+          "weekday": "Dan v tednu za pravilo n-tega dne v tednu (npr. sobota).",
+          "day": "Dan v mesecu (1–31; omejeno na dolžino meseca).",
+          "entity_id": "Zapade enkrat na dogodek tega koledarja, na začetni datum dogodka – naslednji dogodek po zadnjem opravljanju.",
+          "last_performed": "Kdaj je bilo to vzdrževanje nazadnje opravljeno. Pustite prazno, če še nikoli.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "go_back": "Vrnitev v glavni meni brez shranjevanja.",
+          "last_day": "Preglasi številko dneva: opravilo zapade na zadnji dan meseca.",
+          "business": "Datum ob koncu tedna premakne nazaj na predhodni petek (npr. zadnji delovni dan).",
+          "offset": "Zamakne izračunani datum za ±N dni (npr. -2 = dva dni prej)."
+        }
+      },
+      "opt_manual": {
+        "title": "Ročni urnik",
+        "description": "To opravilo nima samodejnega urnika. Kot zapadlo ga lahko označite ročno.",
+        "data": {
+          "warning_days": "Dni opozorila pred rokom",
+          "notes": "Opombe",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "notes": "Dodatne opombe ali navodila za to opravilo.",
+          "go_back": "Vrnitev v glavni meni brez shranjevanja."
+        }
+      },
+      "opt_sensor_select": {
+        "title": "Izberi sprožilni senzor",
+        "description": "Izberite entiteto Home Assistant za spremljanje.",
+        "data": {
+          "trigger_entity": "Entiteta za spremljanje",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_entity": "Izberite entiteto senzorja, ki naj sproži to vzdrževalno opravilo."
+        }
+      },
+      "opt_sensor_attribute": {
+        "title": "Izberi atribut",
+        "description": "Izberite, katero vrednost iz {entity_id} želite spremljati. Trenutno stanje: {current_state} {unit}",
+        "data": {
+          "trigger_attribute": "Vrednost za spremljanje",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_attribute": "Izberite stanje entitete ali določen atribut za spremljanje."
+        }
+      },
+      "opt_trigger_type": {
+        "title": "Vrsta sprožilca",
+        "description": "Kako naj vrednost senzorja sproži vzdrževanje?",
+        "data": {
+          "trigger_type": "Vrsta sprožilca",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "trigger_type": "Prag: sproži se, ko vrednost preseže meje. Števec: sproži se po nabrani ciljni vrednosti. Sprememba stanja: sproži se po določenem številu prehodov stanja."
+        }
+      },
+      "opt_trigger_threshold": {
+        "title": "Konfiguracija praga",
+        "description": "Nastavite mejne vrednosti za **{entity_id}** ({attribute}).\nTrenutno: **{current_value} {unit}** | Povprečje: {average} | Razpon: {minimum}–{maximum} ({data_period}d)\nPredlagano nad: {suggested_above} | Predlagano pod: {suggested_below}",
+        "data": {
+          "trigger_above": "Sproži, ko je nad",
+          "trigger_below": "Sproži, ko je pod",
+          "trigger_equals": "Sproži, ko je enako",
+          "trigger_not_equals": "Sproži, ko se razlikuje od",
+          "trigger_for_minutes": "Vsaj toliko časa (minute)",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_above": "Sproži vzdrževanje, ko vrednost preseže ta prag.",
+          "trigger_below": "Sproži vzdrževanje, ko vrednost pade pod ta prag.",
+          "trigger_equals": "Sproži vzdrževanje, ko je vrednost enaka tej ravni.",
+          "trigger_not_equals": "Sproži vzdrževanje, ko se vrednost razlikuje od te ravni.",
+          "trigger_for_minutes": "Vrednost mora presegati prag toliko minut pred sprožitvijo.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca senzorja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo."
+        }
+      },
+      "opt_trigger_counter": {
+        "title": "Konfiguracija števca",
+        "description": "Nastavite cilj števca za {entity_id} ({attribute}). Trenutno: {current_value} {unit}.",
+        "data": {
+          "trigger_target_value": "Ciljna vrednost",
+          "trigger_delta_mode": "Način delta (štej spremembe, ne absolutne vrednosti)",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira",
+          "trigger_baseline_value": "Začetni odčitek (izbirno)"
+        },
+        "data_description": {
+          "trigger_target_value": "Sproži vzdrževanje, ko je dosežena ta nabrana vrednost.",
+          "trigger_delta_mode": "Če je omogočeno, šteje razliko od izhodišča namesto absolutne vrednosti.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca števca.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo."
+        }
+      },
+      "opt_trigger_state_change": {
+        "title": "Konfiguracija spremembe stanja",
+        "description": "Štej prehode stanj za {entity_id}.",
+        "data": {
+          "trigger_from_state": "Iz stanja (izbirno)",
+          "trigger_to_state": "V stanje (izbirno)",
+          "trigger_target_changes": "Število sprememb za sprožitev",
+          "trigger_for_minutes": "Vsaj toliko časa (minute)",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_from_state": "Štej samo prehode iz tega stanja. Pustite prazno za katero koli.",
+          "trigger_to_state": "Štej samo prehode v to stanje. Pustite prazno za katero koli.",
+          "trigger_target_changes": "Število ujemajočih se sprememb stanja pred sprožitvijo vzdrževanja.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca spremembe stanja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo.",
+          "trigger_for_minutes": "Novo stanje mora trajati toliko časa, preden se sprememba šteje. 0 = štej takoj."
+        }
+      },
+      "opt_trigger_runtime": {
+        "title": "Konfiguracija časa delovanja",
+        "description": "Sledite skupnemu času delovanja entitete {entity_id}.",
+        "data": {
+          "trigger_runtime_hours": "Ciljni čas delovanja (ure)",
+          "trigger_on_states": "Aktivna stanja (ločena z vejico)",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_runtime_hours": "Sproži vzdrževanje po toliko urah nabranega časa delovanja.",
+          "trigger_on_states": "Katera stanja senzorja štejejo kot »aktivna«. Pustite prazno za privzeto: on, 1, true. Primer: in_use, running",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca časa delovanja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo."
+        }
+      },
+      "opt_trigger_due_date": {
+        "title": "Konfiguracija datuma zapadlosti",
+        "description": "Spremljajte datum, ki ga sporoča {entity_id} (trenutno: {current_state}). Opravilo zapade izbrano število dni pred tem datumom.",
+        "data": {
+          "trigger_days_before": "Dni pred datumom",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_days_before": "0 = na sam datum. Ko naprava premakne svoj datum naprej (običajno prek lastnega gumba »opravljeno«), se sprožilec počisti.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca senzorja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo."
+        }
+      },
+      "opt_trigger_idle": {
+        "title": "Konfiguracija nedejavnosti",
+        "description": "Spremljajte {entity_id} (trenutno: {current_state}). Opravilo zapade, ko se izbrano število dni ne zgodi nič.",
+        "data": {
+          "trigger_idle_days": "Dni mirovanja",
+          "trigger_idle_mode": "Kaj šteje kot mirovanje",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "trigger_idle_days": "Štetje se začne znova ob naslednji spremembi in ko je opravilo zaključeno.",
+          "trigger_idle_mode": "Brez spremembe: vrednost ostaja enaka (vmesno stanje »unavailable« ne šteje). Nedosegljivo: entiteta je »unavailable« ali »unknown«.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca senzorja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo."
+        }
+      },
+      "opt_trigger_template": {
+        "title": "Pravilo predloge",
+        "description": "Opravilo zapade, dokler je ta predloga resnična. Predloga mora vrniti true ali false, na primer:\n\n`{example}`\n\nPravilo predloge samo po sebi ne spremlja nobene entitete.",
+        "data": {
+          "value_template": "Predloga",
+          "interval_days": "Varnostni interval",
+          "interval_unit": "Enota intervala",
+          "trigger_combinator": "Združi sprožilec in interval",
+          "warning_days": "Dni opozorila pred rokom",
+          "go_back": "Nazaj",
+          "auto_complete_on_recovery": "Samodejno opravi, ko se senzor normalizira"
+        },
+        "data_description": {
+          "value_template": "Besedilo, kot je on, število ali napaka ni odgovor: opravilo takrat ostane takšno, kot je. Vrednost false ne šteje, dokler je entiteta, ki jo predloga bere, nedosegljiva.",
+          "interval_days": "Izbirni časovni varnostni interval poleg sprožilca senzorja.",
+          "interval_unit": "Enota za interval: dnevi, tedni, meseci ali leta. Meseci in leta sledijo koledarju.",
+          "trigger_combinator": "Kar je prej (privzeto): opravilo zapade ob sprožitvi ali poteku intervala. Oboje zahtevano: opravilo zapade šele, ko se sprožilec aktivira in interval poteče.",
+          "warning_days": "Število dni pred rokom, ko se prikaže opozorilo."
+        }
+      },
+      "object_settings": {
+        "title": "Nastavitve objekta",
+        "description": "Uredite podrobnosti objekta.",
+        "data": {
+          "name": "Ime objekta",
+          "manufacturer": "Proizvajalec",
+          "model": "Model",
+          "serial_number": "Serijska številka",
+          "documentation_url": "URL priročnika / dokumentacije",
+          "notes": "Opombe",
+          "area_id": "Območje",
+          "installation_date": "Datum namestitve",
+          "warranty_expiry": "Potek garancije",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "name": "Enolično ime za ta vzdrževalni objekt (npr. »Bazenska črpalka«, »Avto«).",
+          "manufacturer": "Proizvajalec objekta.",
+          "model": "Ime ali številka modela.",
+          "serial_number": "Serijska številka objekta.",
+          "documentation_url": "Izbirna povezava do PDF priročnika, strani proizvajalca ali katerega koli URL-ja z referenčnimi informacijami za ta objekt.",
+          "notes": "Proste opombe o objektu – številke delov, postopki, opomniki za nastavitve itd.",
+          "area_id": "Območje v vašem domu, kjer se ta objekt nahaja.",
+          "installation_date": "Kdaj je bil ta objekt nameščen ali kupljen.",
+          "warranty_expiry": "Kdaj poteče garancija proizvajalca za ta objekt.",
+          "go_back": "Vrnitev v glavni meni brez shranjevanja."
+        }
+      },
+      "edit_phases": {
+        "title": "Uredi faze cikla",
+        "description": "Faze cikla za {task_name}: različna dela na enem skupnem urniku. Ena vrstica na korak cikla – ponovite ime za ponavljajoči se korak. Fazi dodajte kontrolni seznam z »Ime: postavka; postavka«. Pustite prazno za odstranitev cikla.",
+        "data": {
+          "phases_text": "Koraki cikla",
+          "go_back": "Nazaj"
+        },
+        "data_description": {
+          "phases_text": "En korak na vrstico po vrstnem redu cikla (npr. Obrni rezila / Obrni rezila / Zamenjaj rezila). »Ime: postavka; postavka« nastavi kontrolni seznam te faze. Deli in obvezna polja posamezne faze se urejajo na plošči in se tukaj ohranijo.",
+          "go_back": "Vrnitev na dejanja opravila brez shranjevanja."
+        }
+      },
+      "home_profile": {
+        "title": "Profil doma",
+        "description": "Priporoča predloge in nastavi sezonska okna za vaše podnebje in poloblo. Vse se izračuna lokalno iz vaših nadstropij, območij in lokacije doma.\n\n**Zaznano:** {detected} · {country} · {climate}",
+        "data": {
+          "home_type": "Vrsta doma",
+          "home_region": "Zvezna država, provinca ali regija",
+          "disabled_template_ids": "Skrite predloge"
+        },
+        "data_description": {
+          "home_region": "Nekatera pravila se znotraj države razlikujejo – letni tehnični pregled vozila v eni regiji, v drugi ne. Najdeno iz lokacije vašega doma; izberite drugo, če je napačna.",
+          "disabled_template_ids": "Predloge, izbrane tukaj, se ne pojavijo več v izbirnikih »Iz predloge« (plošča in tok konfiguracije). Nič drugega se ne spremeni."
+        }
+      },
+      "archive_settings": {
+        "title": "Arhiviranje in hramba",
+        "description": "Upokojite opravljena enkratna opravila, ne da bi jih izbrisali. Arhivirani elementi so skriti in nedejavni, vendar ohranijo svojo zgodovino in stroške.",
+        "data": {
+          "archive_oneoff_days": "Samodejno arhiviraj opravljena enkratna opravila po (dnevi, 0 = izklopljeno)",
+          "delete_archived_oneoff_days": "Samodejno izbriši arhivirana enkratna opravila po (dnevi, 0 = nikoli)"
+        }
+      },
+      "member_avatars": {
+        "title": "Avatarji članov",
+        "description": "Prikazano ob dodeljenih opravilih – začetnice v barvi člana. Privzete vrednosti izhajajo iz imena; nastavite lastne začetnice ali izberite barvo za lažje ločevanje članov.",
+        "data": {
+          "member": "Član gospodinjstva"
+        }
+      },
+      "member_avatar": {
+        "title": "Avatarji članov",
+        "description": "{member}: pustite začetnice prazne in barvo na Samodejno za uporabo privzete vrednosti ({initials}).",
+        "data": {
+          "initials": "Začetnice",
+          "color": "Barva",
+          "todo_list": "Lastni seznam opravil"
+        },
+        "data_description": {
+          "todo_list": "Njegova opravila se pojavijo tudi na tem seznamu, kljukica tam pa opravi opravilo v njegovem imenu."
+        }
+      },
+      "battery_lifetimes": {
+        "title": "Običajne življenjske dobe baterij",
+        "description": "Uporablja se samo za baterije brez odstotkov: opomba Battery Notes, ki ima le vrsto in datum zadnje zamenjave, ali senzor, ki sporoča samo »low«. Njihov rok je datum zadnje zamenjave + ta življenjska doba. Baterije, ki sporočajo raven, dobijo napoved iz izmerjenega praznjenja. Ko je bilo v naboru opravljenih vsaj tri zamenjave določene vrste, srednji interval prevzame mesto vgrajene vrednosti – vaša lastna vrednost pa ima vedno prednost.\n\nVgrajene vrednosti (meseci): {defaults}"
+      }
+    },
+    "error": {
+      "name_exists": "Vzdrževalni objekt s tem imenom že obstaja.",
+      "name_empty": "Vnesite ime.",
+      "no_tasks": "Zahtevano je vsaj eno vzdrževalno opravilo.",
+      "invalid_entity": "Izbrana entiteta ne obstaja ali nima številskih podatkov.",
+      "invalid_attribute": "Izbrani atribut ni na voljo na tej entiteti.",
+      "invalid_threshold": "Nastavljen mora biti vsaj en prag (nad ali pod).",
+      "overlapping_threshold": "Prag »pod« mora biti nižji od praga »nad« – sicer vsak odčitek sproži opravilo in si ta nikoli ne more opomoči. Enega od njiju pustite praznega.",
+      "invalid_interval": "Interval mora biti pozitivno število.",
+      "invalid_due_date": "Za enkratna opravila je zahtevan rok izvedbe.",
+      "last_performed_future": "Datum zadnjega opravljanja ne more biti v prihodnosti.",
+      "min_exceeds_max": "Najmanjši interval ne sme presegati največjega intervala.",
+      "invalid_notify_service": "Neveljavna oblika storitve za obveščanje. Uporabite »notify.ime_storitve« (npr. notify.mobile_app_phone).",
+      "notify_service_not_found": "Te storitve za obveščanje ni bilo mogoče najti v Home Assistantu. Preverite ime storitve.",
+      "nfc_tag_duplicate": "Ta oznaka NFC je že povezana z drugim opravilom.",
+      "invalid_notify_icon": "Ikona obvestila mora biti ime ikone mdi: (npr. mdi:air-filter).",
+      "invalid_shopping_list_entity": "Nakupovalni seznam mora biti entiteta opravil (todo.…).",
+      "invalid_mirror_todo": "Lastni seznam opravil integracije Maintenance Supporter ne more biti cilj zrcaljenja.",
+      "invalid_search_template": "Povezava za iskanje mora biti URL http(s), ki vsebuje {q}.",
+      "invalid_schedule": "Urnik je nepopoln – izberite vsaj en dan v tednu (ali koledar za opravilo na podlagi koledarja).",
+      "invalid_delta_target": "Pri štetju nabrane uporabe (način delta) mora biti ciljna vrednost večja od 0.",
+      "invalid_reminder_lead_days": "Vnesite cela števila dni med 0 in 365, ločena z vejico (npr. 14, 3, 0).",
+      "template_missing": "Vnesite predlogo. Fiksno besedilo se nikoli ne spremeni, zato ne more biti pravilo.",
+      "template_too_long": "Predloga je predolga (največ {max} znakov).",
+      "template_invalid": "Predloga ne deluje: {reason}",
+      "template_not_boolean": "Predloga vrne {result}, ne true ali false."
+    },
+    "abort": {
+      "entity_unavailable": "Izbrana entiteta trenutno ni na voljo. Poskusite znova, ko bo sporočila stanje.",
+      "task_limit": "Objekt ima lahko največ {max} opravil.",
+      "archived_no_new_tasks": "Arhiviran objekt ne more dobiti novih opravil – najprej ga obnovite.",
+      "task_gone": "To opravilo je bilo medtem izbrisano. Nič ni bilo shranjeno."
+    }
+  },
+  "entity": {
+    "button": {
+      "button_complete": {
+        "name": "{task_name} Opravi"
+      },
+      "button_skip": {
+        "name": "{task_name} Preskoči"
+      },
+      "button_reset": {
+        "name": "{task_name} Ponastavi"
+      }
+    },
+    "sensor": {
+      "maintenance_task": {
+        "name": "{task_name}",
+        "state": {
+          "ok": "V redu",
+          "due_soon": "Kmalu zapade",
+          "overdue": "Zamujeno",
+          "triggered": "Sproženo",
+          "archived": "Arhivirano",
+          "paused": "Začasno ustavljeno"
+        },
+        "state_attributes": {
+          "maintenance_type": {
+            "name": "Vrsta vzdrževanja",
+            "state": {
+              "cleaning": "Čiščenje",
+              "inspection": "Pregled",
+              "replacement": "Zamenjava",
+              "calibration": "Umerjanje",
+              "service": "Servis",
+              "reading": "Odčitek",
+              "custom": "Po meri"
+            }
+          },
+          "schedule_type": {
+            "name": "Vrsta urnika",
+            "state": {
+              "time_based": "Časovni",
+              "sensor_based": "Na podlagi senzorja",
+              "one_time": "Enkratni",
+              "manual": "Ročni"
+            }
+          },
+          "interval_days": {
+            "name": "Interval"
+          },
+          "interval_unit": {
+            "name": "Enota intervala"
+          },
+          "warning_days": {
+            "name": "Dni opozorila"
+          },
+          "last_performed": {
+            "name": "Zadnjič opravljeno"
+          },
+          "next_due": {
+            "name": "Naslednji rok"
+          },
+          "days_until_due": {
+            "name": "Dni do roka"
+          },
+          "parent_object": {
+            "name": "Nadrejeni objekt"
+          },
+          "times_performed": {
+            "name": "Število opravljanj"
+          },
+          "total_cost": {
+            "name": "Skupni strošek"
+          },
+          "average_duration": {
+            "name": "Povprečno trajanje (min)"
+          },
+          "notes": {
+            "name": "Opombe"
+          },
+          "documentation_url": {
+            "name": "URL dokumentacije"
+          },
+          "trigger_entity": {
+            "name": "Sprožilna entiteta"
+          },
+          "trigger_attribute": {
+            "name": "Sprožilni atribut"
+          },
+          "trigger_type": {
+            "name": "Vrsta sprožilca",
+            "state": {
+              "threshold": "Prag",
+              "counter": "Števec",
+              "state_change": "Sprememba stanja",
+              "runtime": "Čas delovanja",
+              "compound": "Sestavljeni"
+            }
+          },
+          "trigger_active": {
+            "name": "Sprožilec aktiven"
+          },
+          "trigger_current_value": {
+            "name": "Trenutna vrednost sprožilca"
+          },
+          "trigger_entity_state": {
+            "name": "Stanje sprožilne entitete",
+            "state": {
+              "available": "Na voljo",
+              "unavailable": "Ni na voljo",
+              "missing": "Manjka",
+              "startup": "Zagon"
+            }
+          },
+          "trigger_above": {
+            "name": "Sproži nad"
+          },
+          "trigger_below": {
+            "name": "Sproži pod"
+          },
+          "trigger_for_minutes": {
+            "name": "Sproži po (minute)"
+          },
+          "trigger_target_value": {
+            "name": "Ciljna vrednost sprožilca"
+          },
+          "trigger_delta_mode": {
+            "name": "Način delta sprožilca"
+          },
+          "trigger_baseline_value": {
+            "name": "Izhodiščna vrednost sprožilca"
+          },
+          "trigger_current_delta": {
+            "name": "Trenutna delta sprožilca"
+          },
+          "trigger_from_state": {
+            "name": "Sproži iz stanja"
+          },
+          "trigger_to_state": {
+            "name": "Sproži v stanje"
+          },
+          "trigger_target_changes": {
+            "name": "Ciljno število sprememb sprožilca"
+          },
+          "trigger_change_count": {
+            "name": "Število sprememb sprožilca"
+          },
+          "trigger_runtime_hours": {
+            "name": "Ciljni čas delovanja (ure)"
+          },
+          "trigger_accumulated_hours": {
+            "name": "Nabrani čas delovanja (ure)"
+          },
+          "trigger_remaining_hours": {
+            "name": "Preostali čas delovanja (ure)"
+          },
+          "last_entry": {
+            "name": "Zadnji vnos"
+          },
+          "suggested_interval": {
+            "name": "Predlagani interval"
+          },
+          "interval_confidence": {
+            "name": "Zanesljivost intervala",
+            "state": {
+              "low": "Nizka",
+              "medium": "Srednja",
+              "high": "Visoka"
+            }
+          },
+          "adaptive_scheduling_enabled": {
+            "name": "Prilagodljivo načrtovanje omogočeno"
+          },
+          "seasonal_factor": {
+            "name": "Sezonski dejavnik"
+          },
+          "seasonal_reason": {
+            "name": "Sezonski razlog",
+            "state": {
+              "learned": "Naučeno",
+              "manual": "Ročno"
+            }
+          },
+          "degradation_rate": {
+            "name": "Stopnja poslabšanja"
+          },
+          "degradation_trend": {
+            "name": "Trend poslabšanja",
+            "state": {
+              "rising": "Naraščajoč",
+              "falling": "Padajoč",
+              "stable": "Stabilen",
+              "insufficient_data": "Premalo podatkov"
+            }
+          },
+          "days_until_threshold": {
+            "name": "Dni do praga"
+          },
+          "threshold_prediction_confidence": {
+            "name": "Zanesljivost napovedi",
+            "state": {
+              "low": "Nizka",
+              "medium": "Srednja",
+              "high": "Visoka"
+            }
+          },
+          "environmental_factor": {
+            "name": "Okoljski dejavnik"
+          },
+          "environmental_entity": {
+            "name": "Okoljska entiteta"
+          },
+          "weibull_beta": {
+            "name": "Weibullova oblika (β)"
+          },
+          "weibull_eta": {
+            "name": "Weibullovo merilo (η)"
+          },
+          "weibull_r_squared": {
+            "name": "Weibull R²"
+          },
+          "weibull_beta_interpretation": {
+            "name": "Vzorec odpovedi",
+            "state": {
+              "early_failures": "Zgodnje odpovedi",
+              "random_failures": "Naključne odpovedi",
+              "wear_out": "Obraba",
+              "highly_predictable": "Zelo predvidljivo"
+            }
+          },
+          "confidence_interval_low": {
+            "name": "Interval zaupanja (spodnji)"
+          },
+          "confidence_interval_high": {
+            "name": "Interval zaupanja (zgornji)"
+          },
+          "interval_anchor": {
+            "name": "Sidrišče intervala",
+            "state": {
+              "completion": "Od opravljanja",
+              "planned": "Od načrtovanega datuma"
+            }
+          },
+          "due_date": {
+            "name": "Rok izvedbe"
+          }
+        }
+      },
+      "summary_overdue": {
+        "name": "Zamujeno"
+      },
+      "summary_due_soon": {
+        "name": "Kmalu zapade"
+      },
+      "summary_triggered": {
+        "name": "Sproženo"
+      },
+      "summary_needs_attention": {
+        "name": "Zahteva pozornost"
+      },
+      "summary_ok": {
+        "name": "V redu"
+      },
+      "document_storage": {
+        "name": "Shramba dokumentov"
+      },
+      "summary_total_tasks": {
+        "name": "Skupno opravil"
+      },
+      "next_due": {
+        "name": "{task_name} Naslednji rok"
+      },
+      "days_until_due": {
+        "name": "{task_name} Dni do roka"
+      },
+      "parts_to_reorder": {
+        "name": "Deli za ponovno naročilo"
+      },
+      "batteries_to_replace": {
+        "name": "Baterije za zamenjavo"
+      },
+      "area_cost": {
+        "name": "{area} stroški vzdrževanja"
+      },
+      "area_cost_year": {
+        "name": "{area} stroški vzdrževanja letos"
+      }
+    },
+    "calendar": {
+      "maintenance_schedule": {
+        "name": "Urnik vzdrževanja"
+      }
+    },
+    "binary_sensor": {
+      "maintenance_task_due": {
+        "name": "{task_name} zamujeno",
+        "state_attributes": {
+          "maintenance_status": {
+            "name": "Stanje vzdrževanja",
+            "state": {
+              "ok": "V redu",
+              "due_soon": "Kmalu zapade",
+              "overdue": "Zamujeno",
+              "triggered": "Sproženo",
+              "archived": "Arhivirano"
+            }
+          },
+          "days_until_due": {
+            "name": "Dni do roka"
+          },
+          "next_due": {
+            "name": "Naslednji rok"
+          },
+          "parent_object": {
+            "name": "Nadrejeni objekt"
+          }
+        }
+      }
+    },
+    "todo": {
+      "maintenance_todo": {
+        "name": "Vzdrževanje"
+      }
+    }
+  },
+  "selector": {
+    "maintenance_type": {
+      "options": {
+        "cleaning": "Čiščenje",
+        "inspection": "Pregled",
+        "replacement": "Zamenjava",
+        "calibration": "Umerjanje",
+        "service": "Servis",
+        "reading": "Odčitek",
+        "custom": "Po meri"
+      }
+    },
+    "schedule_type": {
+      "options": {
+        "time_based": "Časovni",
+        "weekdays": "Dnevi v tednu",
+        "nth_weekday": "N-ti dan v tednu v mesecu",
+        "day_of_month": "Dan v mesecu",
+        "calendar": "Koledarska entiteta",
+        "sensor_based": "Na podlagi senzorja",
+        "one_time": "Enkratni",
+        "manual": "Ročni"
+      }
+    },
+    "interval_unit": {
+      "options": {
+        "days": "Dnevi",
+        "weeks": "Tedni",
+        "months": "Meseci",
+        "years": "Leta"
+      }
+    },
+    "trigger_type": {
+      "options": {
+        "threshold": "Prag",
+        "counter": "Števec",
+        "state_change": "Sprememba stanja",
+        "runtime": "Čas delovanja",
+        "due_date": "Datum zapadlosti (sporoča senzor)",
+        "idle": "Nedejavnost (nič se ne zgodi več dni)",
+        "template": "Predloga (true ali false)",
+        "compound": "Sestavljeni (več pogojev)"
+      }
+    },
+    "compound_logic": {
+      "options": {
+        "and": "IN (sprožiti se morajo vsi pogoji)",
+        "or": "ALI (sproži kateri koli pogoj)"
+      }
+    },
+    "entity_logic": {
+      "options": {
+        "any": "Sproži katera koli entiteta",
+        "all": "Sprožiti se morajo vse entitete"
+      }
+    },
+    "trigger_combinator": {
+      "options": {
+        "any": "Sprožilec ali interval (kar je prej)",
+        "all": "Sprožilec in interval (oboje zahtevano)"
+      }
+    },
+    "notify_completed": {
+      "options": {
+        "off": "Izklopljeno",
+        "automatic": "Samo samodejna opravljanja",
+        "all": "Vsa opravljanja"
+      }
+    },
+    "notify_completed_people": {
+      "options": {
+        "household": "Samo storitev za gospodinjstvo",
+        "others": "Tudi druge osebe pri opravilu",
+        "everyone": "Tudi vsi pri opravilu in vedno tisti, ki ga je opravil"
+      }
+    },
+    "notification_title_style": {
+      "options": {
+        "default": "Privzeto (naslov glede na stanje)",
+        "object_name": "Ime objekta kot naslov",
+        "task_name": "Ime opravila kot naslov"
+      }
+    },
+    "row_action_style": {
+      "options": {
+        "buttons_compact": "Gumbi (na telefonih samo ikone)",
+        "buttons": "Gumbi z besedilom"
+      }
+    },
+    "objects_table_columns": {
+      "options": {
+        "name": "Ime",
+        "ref_no": "Referenčna številka",
+        "manufacturer": "Proizvajalec",
+        "model": "Model",
+        "serial_number": "Serijska št.",
+        "installation_date": "Nameščeno",
+        "warranty_expiry": "Garancija",
+        "area_id": "Območje",
+        "documentation_url": "Priročnik",
+        "notes": "Opombe",
+        "task_count": "Opravila",
+        "actions": "Dejanja"
+      }
+    },
+    "home_type": {
+      "options": {
+        "auto": "Samodejno (zaznano)",
+        "house": "Hiša",
+        "apartment": "Stanovanje"
+      }
+    },
+    "avatar_color": {
+      "options": {
+        "auto": "Samodejno",
+        "red": "Rdeča",
+        "pink": "Rožnata",
+        "purple": "Vijolična",
+        "deep_purple": "Temno vijolična",
+        "indigo": "Indigo",
+        "blue": "Modra",
+        "cyan": "Cijan",
+        "green": "Zelena",
+        "light_green": "Svetlo zelena",
+        "orange": "Oranžna",
+        "brown": "Rjava",
+        "blue_grey": "Modro siva"
+      }
+    },
+    "interval_anchor": {
+      "options": {
+        "completion": "Od datuma opravljanja",
+        "planned": "Od načrtovanega datuma (brez zamika)"
+      }
+    },
+    "compound_action": {
+      "options": {
+        "finish": "Dokončaj",
+        "add": "Dodaj pogoj"
+      }
+    },
+    "parts_cost_mode": {
+      "options": {
+        "purchase": "Ob nakupu",
+        "use": "Ob uporabi"
+      }
+    },
+    "rotation_strategy": {
+      "options": {
+        "none": "Brez rotacije",
+        "round_robin": "Krožno",
+        "least_completed": "Najmanj opravljenih",
+        "random": "Naključno",
+        "by_weekday": "Po dnevu v tednu (dnevi se nastavijo na plošči)"
+      }
+    },
+    "task_priority": {
+      "options": {
+        "low": "Nizka",
+        "normal": "Običajna",
+        "high": "Visoka"
+      }
+    },
+    "trigger_idle_mode": {
+      "options": {
+        "no_change": "Brez spremembe",
+        "unavailable": "Ni na voljo"
+      }
+    }
+  },
+  "services": {
+    "complete": {
+      "name": "Opravi vzdrževanje",
+      "description": "Označi vzdrževalno opravilo kot opravljeno.",
+      "fields": {
+        "entity_id": {
+          "name": "Entiteta",
+          "description": "Entiteta vzdrževalnega senzorja za dokončanje."
+        },
+        "notes": {
+          "name": "Opombe",
+          "description": "Izbirne opombe o opravljenem vzdrževanju."
+        },
+        "cost": {
+          "name": "Strošek",
+          "description": "Strošek opravljenega vzdrževanja. Negativen znesek je dobropis – vrnjen denar, na primer od prodaje stare enote."
+        },
+        "duration": {
+          "name": "Trajanje",
+          "description": "Trajanje vzdrževanja v minutah."
+        },
+        "reading_value": {
+          "name": "Vrednost odčitka",
+          "description": "Zabeležena vrednost za opravila vrste odčitek (odčitek števca, preverjanje ravni)."
+        },
+        "reading_values": {
+          "name": "Odčitki",
+          "description": "Vrednosti za opravilo z več poimenovanimi odčitki, urejene po imenu odčitka (npr. Hladna voda: 123.4)."
+        },
+        "completed_by": {
+          "name": "Opravil",
+          "description": "Oseba, ki je opravila vzdrževanje (mora biti povezana z uporabnikom Home Assistanta). Če je izpuščeno, se zabeleži uporabnik, ki je sprožil klic."
+        },
+        "completed_at": {
+          "name": "Opravljeno ob",
+          "description": "Kdaj je bilo vzdrževanje dejansko opravljeno – uporabite za vnos za nazaj. Ne sme biti v prihodnosti; če je izpuščeno, se zabeleži trenutni čas."
+        },
+        "via_tag_scan": {
+          "name": "Prek skeniranja oznake",
+          "description": "Potrdi, da je to opravljanje prišlo iz fizičnega skeniranja oznake/QR-kode, ki ga je obdelala avtomatizacija sama – izpolni nastavitev opravila »Opravi samo s skeniranjem oznake«."
+        },
+        "consume_parts": {
+          "name": "Porabi dele",
+          "description": "Knjiži dele, povezane z opravilom, za to opravljanje, tudi kadar je »Opravljeno ob« pred zadnjim opravljanjem opravila. Trenutno opravljanje jih knjiži v vsakem primeru; vnos za nazaj pa le, če je to vklopljeno. Deli se odštejejo od današnje zaloge."
+        }
+      }
+    },
+    "reset": {
+      "name": "Ponastavi vzdrževanje",
+      "description": "Ponastavi datum zadnjega opravljanja vzdrževalnega opravila.",
+      "fields": {
+        "entity_id": {
+          "name": "Entiteta",
+          "description": "Entiteta vzdrževalnega senzorja za ponastavitev."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Datum, ki naj se nastavi kot zadnjič opravljeno. Privzeto je danes."
+        }
+      }
+    },
+    "skip": {
+      "name": "Preskoči vzdrževanje",
+      "description": "Preskoči trenutni vzdrževalni cikel.",
+      "fields": {
+        "entity_id": {
+          "name": "Entiteta",
+          "description": "Entiteta vzdrževalnega senzorja za preskok."
+        },
+        "reason": {
+          "name": "Razlog",
+          "description": "Izbirni razlog za preskok vzdrževanja."
+        }
+      }
+    },
+    "export_data": {
+      "name": "Izvozi podatke",
+      "description": "Izvozi vse podatke vzdrževanja kot JSON ali YAML v datoteko maintenance_export.json / maintenance_export.yaml v konfiguracijski mapi Home Assistanta, nato sproži dogodek maintenance_supporter_export_completed s potjo do datoteke. Samo za skrbnike.",
+      "fields": {
+        "format": {
+          "name": "Oblika",
+          "description": "Izhodna oblika: json ali yaml za celoten izvoz, history_csv za zgodovino kot tabelo z eno vrstico na vnos (zapisano v maintenance_history.csv)."
+        },
+        "include_history": {
+          "name": "Vključi zgodovino",
+          "description": "Ali naj se v izvoz vključijo vnosi zgodovine opravil."
+        }
+      }
+    },
+    "add_object": {
+      "name": "Dodaj objekt",
+      "description": "Ustvari nov vzdrževalni objekt (napravo). Vrne novi entry_id.",
+      "fields": {
+        "name": {
+          "name": "Ime",
+          "description": "Ime objekta/naprave."
+        },
+        "area_id": {
+          "name": "Območje",
+          "description": "Območje, kateremu naj se naprava dodeli."
+        },
+        "manufacturer": {
+          "name": "Proizvajalec",
+          "description": "Proizvajalec objekta."
+        },
+        "model": {
+          "name": "Model",
+          "description": "Ime ali številka modela."
+        },
+        "serial_number": {
+          "name": "Serijska številka",
+          "description": "Serijska številka objekta."
+        },
+        "installation_date": {
+          "name": "Datum namestitve",
+          "description": "Kdaj je bil ta objekt nameščen ali kupljen."
+        },
+        "warranty_expiry": {
+          "name": "Potek garancije",
+          "description": "Datum poteka garancije (uporablja se za sledenje sredstvu in opomnike)."
+        },
+        "documentation_url": {
+          "name": "URL dokumentacije",
+          "description": "Povezava do priročnika ali strani proizvajalca; deluje tudi povezava do aplikacije, npr. obsidian://."
+        },
+        "notes": {
+          "name": "Opombe",
+          "description": "Proste opombe o objektu – številke delov, postopki, opomniki za nastavitve itd."
+        }
+      }
+    },
+    "add_task": {
+      "name": "Dodaj opravilo",
+      "description": "Dodaj vzdrževalno opravilo obstoječemu objektu. Vrne novi task_id.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vzdrževalni objekt, kateremu se doda opravilo."
+        },
+        "name": {
+          "name": "Ime",
+          "description": "Ime opravila."
+        },
+        "task_type": {
+          "name": "Vrsta opravila",
+          "description": "Prosta kategorija (npr. inspection, service, custom)."
+        },
+        "schedule_type": {
+          "name": "Vrsta urnika",
+          "description": "time_based (zahteva interval_days), one_time (zahteva due_date) ali manual. Če je izpuščeno, odločajo druga polja: interval naredi time_based, rok izvedbe one_time, brez obeh pa manual. Opravila s senzorji zahtevajo sprožilec in se ustvarijo na plošči."
+        },
+        "interval_days": {
+          "name": "Interval",
+          "description": "Dolžina intervala med ponovitvami (za časovna opravila), v kombinaciji z interval_unit."
+        },
+        "interval_unit": {
+          "name": "Enota intervala",
+          "description": "Enota za interval: days, weeks, months ali years. Privzeto: days."
+        },
+        "due_date": {
+          "name": "Rok izvedbe",
+          "description": "Rok izvedbe (LLLL-MM-DD) za enkratno opravilo (schedule_type one_time)."
+        },
+        "schedule": {
+          "name": "Koledarski urnik",
+          "description": "Vgnezdeno ponavljanje za koledarske vrste, npr. kind=nth_weekday, nth=1, weekday=5 za 1. soboto (weekday 0=pon ... 6=ned), kind=weekdays, weekdays=[0, 3] za pon in čet, ali kind=day_of_month, day=15. Ima prednost pred interval_days. Vrsta urnika, ki ni time_based, je zavrnjena."
+        },
+        "warning_days": {
+          "name": "Opozorilo (dnevi)",
+          "description": "Dni pred rokom za vstop v okno kmalu zapadlih opravil. Privzeto: splošna nastavitev integracije."
+        },
+        "enabled": {
+          "name": "Omogočeno",
+          "description": "Ko je onemogočeno, sta načrtovanje in sprožanje začasno ustavljena. Opravilo ni izbrisano."
+        },
+        "notes": {
+          "name": "Opombe",
+          "description": "Dodatne opombe ali navodila za to opravilo."
+        },
+        "responsible_user": {
+          "name": "Odgovorni uporabnik",
+          "description": "Dodeli opravilo tej osebi (mora biti povezana z uporabnikom Home Assistanta)."
+        },
+        "shared_with": {
+          "name": "Deljeno z",
+          "description": "Osebe, s katerimi je to opravilo deljeno (vsaka mora biti povezana z uporabnikom Home Assistanta). Brez odgovornega uporabnika je namenjeno vsaki izmed njih; z rotacijo se izmenjujejo. Prazen seznam ga počisti."
+        },
+        "rotation": {
+          "name": "Rotacija",
+          "description": "Kako se odgovornost po vsakem opravljanju prenese med osebami, s katerimi je opravilo deljeno (vsaj dve); »Brez rotacije« jo izklopi."
+        }
+      }
+    },
+    "update_task": {
+      "name": "Posodobi opravilo",
+      "description": "Posodobi skupna polja obstoječega vzdrževalnega opravila. Spremenijo se samo podana polja.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vzdrževalni objekt, kateremu opravilo pripada."
+        },
+        "task_id": {
+          "name": "ID opravila",
+          "description": "ID opravila za posodobitev (glejte list_tasks)."
+        },
+        "name": {
+          "name": "Ime",
+          "description": "Novo ime opravila."
+        },
+        "task_type": {
+          "name": "Vrsta opravila",
+          "description": "Kategorija (cleaning, inspection, replacement, calibration, service, reading, custom)."
+        },
+        "schedule_type": {
+          "name": "Vrsta urnika",
+          "description": "time_based (zahteva interval_days, razen če opravilo že ima interval), one_time (zahteva due_date) ali manual. Preklop na manual ali one_time odstrani stari interval."
+        },
+        "interval_days": {
+          "name": "Interval",
+          "description": "Dolžina intervala med ponovitvami, v kombinaciji z interval_unit."
+        },
+        "interval_unit": {
+          "name": "Enota intervala",
+          "description": "days, weeks, months ali years."
+        },
+        "due_date": {
+          "name": "Rok izvedbe",
+          "description": "Rok izvedbe za enkratna opravila (LLLL-MM-DD)."
+        },
+        "schedule": {
+          "name": "Urnik (koledarsko ponavljanje)",
+          "description": "Vgnezden objekt ponavljanja za koledarske vrste, npr. kind=day_of_month, day=-1, business=true. Ima prednost pred enostavnimi polji. Vrsta urnika, ki ni time_based, je zavrnjena."
+        },
+        "warning_days": {
+          "name": "Dni opozorila",
+          "description": "Dni pred rokom, ko opravilo preide v stanje kmalu zapade."
+        },
+        "enabled": {
+          "name": "Omogočeno",
+          "description": "Ali je opravilo aktivno."
+        },
+        "notes": {
+          "name": "Opombe",
+          "description": "Proste opombe o opravilu."
+        },
+        "priority": {
+          "name": "Prioriteta",
+          "description": "low, normal ali high."
+        },
+        "labels": {
+          "name": "Oznake",
+          "description": "Seznam oznak za filtriranje in poročanje."
+        },
+        "responsible_user": {
+          "name": "Odgovorni uporabnik",
+          "description": "Dodeli opravilo tej osebi (mora biti povezana z uporabnikom Home Assistanta)."
+        },
+        "clear_responsible_user": {
+          "name": "Počisti odgovornega uporabnika",
+          "description": "Odstrani trenutno dodelitev. Ni mogoče združiti z »Odgovorni uporabnik«."
+        },
+        "shared_with": {
+          "name": "Deljeno z",
+          "description": "Osebe, s katerimi je to opravilo deljeno (vsaka mora biti povezana z uporabnikom Home Assistanta). Brez odgovornega uporabnika je namenjeno vsaki izmed njih; z rotacijo se izmenjujejo. Prazen seznam ga počisti."
+        },
+        "rotation": {
+          "name": "Rotacija",
+          "description": "Kako se odgovornost po vsakem opravljanju prenese med osebami, s katerimi je opravilo deljeno (vsaj dve); »Brez rotacije« jo izklopi."
+        }
+      }
+    },
+    "delete_task": {
+      "name": "Izbriši opravilo",
+      "description": "Izbriši vzdrževalno opravilo vključno z njegovo zgodovino. Tega ni mogoče razveljaviti – razmislite o arhiviranju prek plošče.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vzdrževalni objekt, kateremu opravilo pripada."
+        },
+        "task_id": {
+          "name": "ID opravila",
+          "description": "ID opravila za izbris (glejte list_tasks)."
+        }
+      }
+    },
+    "list_tasks": {
+      "name": "Seznam opravil",
+      "description": "Vrne posnetek aktivnih vzdrževalnih opravil (ID-ji, entity_id senzorja, ime, stanje, naslednji rok, zadnje opravljanje, trenutni odčitek sprožilca s ciljem in enoto, odgovorna oseba) za avtomatizacije, skripte in glasovne ukaze. Podpira filtriranje po objektu, stanju in osebi.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vrne samo opravila tega vzdrževalnega objekta."
+        },
+        "status": {
+          "name": "Stanje",
+          "description": "Vrne samo opravila s tem stanjem."
+        },
+        "person": {
+          "name": "Oseba",
+          "description": "Vrne samo opravila, namenjena tej osebi (tista, za katera je odgovorna, in tista, ki so deljena z njo, ko ni odgovoren nihče). Oseba mora biti povezana z uporabnikom Home Assistanta."
+        }
+      }
+    },
+    "part_restock": {
+      "name": "Dopolni zalogo nadomestnega dela",
+      "description": "Spremeni zalogo nadomestnega dela: na novo kupljeni ali popravek. Podajte natanko eno od vrednosti: spremembo ali novo število.",
+      "fields": {
+        "entity_id": {
+          "name": "Nadomestni del",
+          "description": "Senzor zaloge enega ali več nadomestnih delov."
+        },
+        "delta": {
+          "name": "Sprememba",
+          "description": "Koliko dodati; negativno za odvzem."
+        },
+        "absolute": {
+          "name": "Novo število",
+          "description": "Nova zaloga, ki nadomesti staro."
+        }
+      }
+    },
+    "part_use": {
+      "name": "Uporabi nadomestni del",
+      "description": "Nekaj nadomestnega dela je bilo porabljenega zunaj opravila, na primer dolita tekočina za pranje stekel. Odšteje se iz zaloge enako kot deli pri opravljanju; rabljeni kosi dela za večkratno uporabo čakajo, da bodo spet pripravljeni. Nič se ne knjiži kot poraba.",
+      "fields": {
+        "entity_id": {
+          "name": "Nadomestni del",
+          "description": "Senzor zaloge enega ali več nadomestnih delov."
+        },
+        "quantity": {
+          "name": "Količina",
+          "description": "Koliko je bilo porabljenega, v enoti dela. Ena, če je izpuščeno."
+        }
+      }
+    },
+    "part_purchase": {
+      "name": "Nakup nadomestnega dela",
+      "description": "Nadomestni deli so bili kupljeni: gredo v zalogo, plačani znesek pa se knjiži kot zaključek nakupnega opravila tega dela (odprtega ali novega). Del, ki šteje kot poraba ob uporabi, namesto tega prevzame ceno, povprečeno z že obstoječo zalogo.",
+      "fields": {
+        "entity_id": {
+          "name": "Nadomestni del",
+          "description": "Senzor zaloge enega ali več nadomestnih delov."
+        },
+        "quantity": {
+          "name": "Količina",
+          "description": "Koliko je bilo kupljenega: pakiranja, kadar ima del velikost pakiranja, sicer enote. Količina za dopolnitev zaloge dela, če je izpuščeno."
+        },
+        "unit_price": {
+          "name": "Cena za enoto",
+          "description": "Koliko je stal eden (eno pakiranje, kadar ima del velikost pakiranja). Podajte to ali skupni znesek."
+        },
+        "cost": {
+          "name": "Skupaj",
+          "description": "Koliko je nakup stal skupaj. Podajte to ali ceno za enoto; brez obeh se nič ne knjiži kot poraba."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dan nakupa, danes, če je izpuščeno. Ne sme biti v prihodnosti."
+        },
+        "notes": {
+          "name": "Opombe",
+          "description": "Opomba za zgodovino, na primer trgovina."
+        }
+      }
+    },
+    "part_ready_again": {
+      "name": "Nadomestni del je spet pripravljen",
+      "description": "Rabljeni kosi dela za večkratno uporabo so spet pripravljeni (napolnjeni, nabrušeni, ...): s čakalnega kupa nazaj v zalogo.",
+      "fields": {
+        "entity_id": {
+          "name": "Nadomestni del",
+          "description": "Senzor zaloge enega ali več nadomestnih delov."
+        },
+        "quantity": {
+          "name": "Količina",
+          "description": "Koliko jih je spet pripravljenih. Vsi čakajoči, če je izpuščeno."
+        }
+      }
+    },
+    "part_dispose": {
+      "name": "Zavrzi rabljene nadomestne dele",
+      "description": "Rabljeni kosi dela za večkratno uporabo, ki jih ni mogoče več pripraviti, na primer iztrošena baterija, zapustijo čakalni kup brez vrnitve v zalogo.",
+      "fields": {
+        "entity_id": {
+          "name": "Nadomestni del",
+          "description": "Senzor zaloge enega ali več nadomestnih delov."
+        },
+        "quantity": {
+          "name": "Količina",
+          "description": "Koliko jih je za vedno odšlo. Eden, če je izpuščeno."
+        }
+      }
+    },
+    "snooze_task": {
+      "name": "Odloži opomnike",
+      "description": "Utišaj opomnike opravila za trajanje odloga iz nastavitev. Rok in stanje ostaneta takšna, kot sta.",
+      "fields": {
+        "entity_id": {
+          "name": "Opravilo",
+          "description": "Senzor enega ali več vzdrževalnih opravil."
+        }
+      }
+    },
+    "postpone_task": {
+      "name": "Prestavi opravilo",
+      "description": "Premakni trenutni rok opravila na poznejši dan. Ritem opravila ostane enak, naslednje opravljanje pa konča prestavitev.",
+      "fields": {
+        "entity_id": {
+          "name": "Opravilo",
+          "description": "Senzor enega ali več vzdrževalnih opravil."
+        },
+        "until": {
+          "name": "Novi rok izvedbe",
+          "description": "Dan, ko namesto tega opravilo zapade. Ne sme biti v preteklosti in največ deset let naprej."
+        }
+      }
+    },
+    "pause_task": {
+      "name": "Začasno ustavi opravilo",
+      "description": "Zamrzni urnik opravila za nekaj, kar nekaj časa ni v uporabi: opravilo ne zapade, njegovi senzorji se ne spremljajo in nič ne obvešča, dokler se ne nadaljuje.",
+      "fields": {
+          "entity_id": {
+          "name": "Opravilo",
+          "description": "Senzor enega ali več vzdrževalnih opravil."
+        },
+        "until": {
+          "name": "Nadaljuj dne",
+          "description": "Dan, ko se premor samodejno konča. Brez tega ostane opravilo začasno ustavljeno, dokler ga ne nadaljujete."
+        }
+      }
+    },
+    "resume_task": {
+      "name": "Nadaljuj opravilo",
+      "description": "Končaj premor opravila. Ponavljajoče se opravilo začne nov cikel z današnjim dnem.",
+      "fields": {
+        "entity_id": {
+          "name": "Opravilo",
+          "description": "Senzor enega ali več vzdrževalnih opravil."
+        }
+      }
+    },
+    "pause_object": {
+      "name": "Začasno ustavi objekt",
+      "description": "Zamrzni urnike objekta in vseh njegovih opravil, na primer čez zimo: nič ne zapade in nič ne obvešča, dokler se ne nadaljuje.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vzdrževalni objekt."
+        },
+        "until": {
+          "name": "Nadaljuj dne",
+          "description": "Dan, ko se premor samodejno konča. Brez tega ostane objekt začasno ustavljen, dokler ga ne nadaljujete."
+        }
+      }
+    },
+    "resume_object": {
+      "name": "Nadaljuj objekt",
+      "description": "Končaj premor objekta. Njegova ponavljajoča se opravila začnejo nov cikel z današnjim dnem.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vzdrževalni objekt."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Nastavi počitniški način",
+      "description": "Vklopi ali izklopi počitniški način in nastavi njegove datume. Obvestila so začasno ustavljena med tem obdobjem in še v času rezerve. Spremenijo se samo podana polja.",
+      "fields": {
+        "enabled": {
+          "name": "Počitniški način",
+          "description": "Ali je počitniški način vklopljen."
+        },
+        "start": {
+          "name": "Začetek",
+          "description": "Prvi dan dopusta."
+        },
+        "end": {
+          "name": "Konec",
+          "description": "Zadnji dan dopusta. Ne sme biti pred začetkom."
+        },
+        "buffer_days": {
+          "name": "Rezerva (dnevi)",
+          "description": "Koliko dni po vrnitvi ostanejo obvestila začasno ustavljena."
+        }
+      }
+    },
+    "update_object": {
+      "name": "Posodobi objekt",
+      "description": "Spremeni podrobnosti vzdrževalnega objekta. Spremenijo se samo podana polja.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vzdrževalni objekt."
+        },
+        "name": {
+          "name": "Ime",
+          "description": "Ime objekta/naprave."
+        },
+        "area_id": {
+          "name": "Območje",
+          "description": "Območje, kateremu naj se naprava dodeli."
+        },
+        "manufacturer": {
+          "name": "Proizvajalec",
+          "description": "Proizvajalec objekta."
+        },
+        "model": {
+          "name": "Model",
+          "description": "Ime ali številka modela."
+        },
+        "serial_number": {
+          "name": "Serijska številka",
+          "description": "Serijska številka objekta."
+        },
+        "installation_date": {
+          "name": "Datum namestitve",
+          "description": "Kdaj je bil ta objekt nameščen ali kupljen."
+        },
+        "warranty_expiry": {
+          "name": "Potek garancije",
+          "description": "Datum poteka garancije (uporablja se za sledenje sredstvu in opomnike)."
+        },
+        "documentation_url": {
+          "name": "URL dokumentacije",
+          "description": "Povezava do priročnika ali strani proizvajalca; deluje tudi povezava do aplikacije, npr. obsidian://."
+        },
+        "notes": {
+          "name": "Opombe",
+          "description": "Proste opombe o objektu – številke delov, postopki, opomniki za nastavitve itd."
+        }
+      }
+    },
+    "delete_object": {
+      "name": "Izbriši objekt",
+      "description": "Izbriši vzdrževalni objekt z vsemi njegovimi opravili, nadomestnimi deli, dokumenti in zgodovino. Tega ni mogoče razveljaviti. Razmislite o arhiviranju na plošči.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vzdrževalni objekt."
+        }
+      }
+    },
+    "part_order": {
+      "name": "Nadomestni del naročen",
+      "description": "Nadomestni del je bil naročen in prispe pozneje: naročilo se zabeleži pri delu, njegov opomnik za nakup pa počaka na dostavo. Knjiženje nakupa ali dokončanje opomnika zapre naročilo.",
+      "fields": {
+        "entity_id": {
+          "name": "Nadomestni del",
+          "description": "Senzor zaloge enega ali več nadomestnih delov."
+        },
+        "quantity": {
+          "name": "Količina",
+          "description": "Koliko je bilo naročenega: pakiranja, kadar ima del velikost pakiranja, sicer enote. Količina za dopolnitev zaloge dela, če je izpuščeno."
+        },
+        "expected_date": {
+          "name": "Pričakovano dne",
+          "description": "Dan, ko je pričakovana dostava. Opomnik za nakup počaka do takrat."
+        },
+        "note": {
+          "name": "Opomba",
+          "description": "Opomba k naročilu, na primer trgovina ali številka naročila."
+        }
+      }
+    },
+    "part_order_cancel": {
+      "name": "Prekliči naročilo nadomestnega dela",
+      "description": "Naročilo je padlo v vodo: del ni več naročen in njegov opomnik za nakup je spet zapadel, če je zaloga dela nizka.",
+      "fields": {
+        "entity_id": {
+          "name": "Nadomestni del",
+          "description": "Senzor zaloge enega ali več nadomestnih delov."
+        }
+      }
+    },
+    "list_objects": {
+      "name": "Seznam objektov",
+      "description": "Vrne vzdrževalne objekte (ID, ime, območje, ali je začasno ustavljen ali arhiviran, in koliko njegovih opravil kmalu zapade, je zamujenih ali sproženih) za avtomatizacije in skripte."
+    },
+    "list_parts": {
+      "name": "Seznam nadomestnih delov",
+      "description": "Vrne nadomestne dele (senzor zaloge, ime, zaloga, ali je nizka, odprto naročilo) za avtomatizacije in skripte.",
+      "fields": {
+        "entry_id": {
+          "name": "Objekt",
+          "description": "Vrne samo nadomestne dele tega vzdrževalnega objekta."
+        },
+        "low_only": {
+          "name": "Samo tisti z nizko zalogo",
+          "description": "Vrne samo dele, katerih zaloga je na ravni za ponovno naročilo ali pod njo."
+        }
+      }
+    }
+  },
+  "issues": {
+    "document_storage_issues": {
+      "title": "Shramba dokumentov potrebuje čiščenje",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Sprosti shrambo dokumentov",
+            "description": "Maintenance Supporter je v shrambi dokumentov našel nepovezane datoteke in/ali mrtve zapise – običajno posledica sesutja, zunanjega brisanja datotek ali delne obnovitve.\n\nKliknite **Pošlji** za sprostitev prostora: nepovezane in zastarele datoteke bodo izbrisane, mrtvi zapisi dokumentov pa odstranjeni. Datotek, na katere se dokument še sklicuje, se nikoli ne dotakne.\n\n(Če želite opustiti brez čiščenja, na strani Popravila uporabite gumb **Prezri**.)"
+          }
+        }
+      }
+    },
+    "missing_trigger_entity": {
+      "title": "Sprožilni senzor ni najden: {task_name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Manjkajoča sprožilna entiteta",
+            "description": "Entiteta senzorja `{entity_id}`, nastavljena kot sprožilec za opravilo »{task_name}« na objektu »{object_name}«, ni več na voljo.\n\nIzberite, kako želite odpraviti to težavo:",
+            "menu_options": {
+              "replace_entity": "Zamenjaj z drugo entiteto",
+              "remove_trigger": "Odstrani sprožilec senzorja",
+              "dismiss": "Opusti (se bo ponovno pojavilo)"
+            }
+          },
+          "replace_entity": {
+            "title": "Zamenjaj sprožilno entiteto",
+            "description": "Izberite novo entiteto za zamenjavo `{entity_id}` kot sprožilca za opravilo »{task_name}« na »{object_name}«.",
+            "data": {
+              "new_entity_id": "Nova sprožilna entiteta"
+            },
+            "data_description": {
+              "new_entity_id": "Izberite novo entiteto senzorja, ki naj se uporabi kot sprožilec."
+            }
+          },
+          "remove_trigger": {
+            "title": "Odstrani sprožilec senzorja",
+            "description": "To bo odstranilo sprožilec senzorja iz opravila »{task_name}« na »{object_name}« in pretvorilo urnik v časovnega ali ročnega. Zgodovina vzdrževanja bo ohranjena.\n\nPrejšnja sprožilna entiteta: `{entity_id}`"
+          }
+        },
+        "abort": {
+          "task_deleted": "To opravilo ne obstaja več – ni kaj popraviti.",
+          "already_fixed": "Sprožilec ne uporablja več te entitete – ni kaj popraviti."
+        }
+      }
+    },
+    "orphan_admin_panel_user": {
+      "title": "Uporabnik z dostopom do plošče ne obstaja več",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Osiroteli uporabnik na seznamu za dostop do plošče",
+            "description": "Uporabnik `{user_id}…` je na seznamu za dostop do plošče Maintenance Supporter, vendar v Home Assistantu ne obstaja več. Verjetno je bil uporabnik izbrisan.\n\nKliknite **Pošlji**, da odstranite tega uporabnika s seznama. (Če želite težavo pustiti pri miru, na strani Popravila uporabite gumb **Prezri**.)"
+          }
+        },
+        "abort": {
+          "entry_gone": "Nastavitve integracije ne obstajajo več – ni kaj popraviti."
+        }
+      }
+    },
+    "stale_action_entity": {
+      "title": "Dejanje ob opravljanju se sklicuje na izbrisano entiteto",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Dejanje ob opravljanju: {stale_entity} ne obstaja več",
+            "description": "Opravilo **{task_name}** ima nastavljeno dejanje `on_complete_action` za klic storitve na `{stale_entity}`, vendar ta entiteta v Home Assistantu ni več registrirana.\n\nIzberite način popravila:",
+            "menu_options": {
+              "replace_entity": "Zamenjaj z drugo entiteto",
+              "remove_action": "Odstrani dejanje ob opravljanju"
+            }
+          },
+          "replace_entity": {
+            "title": "Zamenjaj ciljno entiteto",
+            "description": "Izberite entiteto, ki naj se uporabi namesto `{stale_entity}` za opravilo **{task_name}**.",
+            "data": {
+              "new_entity": "Nova ciljna entiteta"
+            }
+          },
+          "remove_action": {
+            "title": "Odstrani dejanje ob opravljanju",
+            "description": "Popolnoma počisti `on_complete_action` iz opravila **{task_name}**. Samo opravilo ostane nespremenjeno – odstrani se le klic storitve ob opravljanju."
+          }
+        },
+        "abort": {
+          "entry_gone": "Ta objekt ne obstaja več – ni kaj popraviti.",
+          "task_deleted": "To opravilo ne obstaja več – ni kaj popraviti.",
+          "already_fixed": "Dejanje ob opravljanju ne uporablja več te entitete – ni kaj popraviti.",
+          "no_entity": "Nobena entiteta ni bila izbrana – nič ni bilo spremenjeno."
+        }
+      }
+    },
+    "notify_service_missing": {
+      "title": "Storitev za obveščanje `{service}` ni bila najdena",
+      "description": "Maintenance Supporter je nastavljen za pošiljanje obvestil prek `{service}`, vendar ta storitev trenutno ne obstaja v Home Assistantu, zato opomniki tiho odpovedo.\n\nTo običajno pomeni, da je bila storitev preimenovana ali da je bila integracija za njo (mobilna aplikacija, skupina za obveščanje, …) odstranjena. Za popravilo: obnovite to storitev ali odprite **Nastavitve → Naprave in storitve → Maintenance Supporter → Konfiguriraj → Splošne nastavitve** in izberite veljavno storitev `notify.*`.\n\nOpomba: to preveri samo nastavljeno storitev samo po sebi. Če obvestila dosežejo nekatere naprave, drugih pa ne, je verjetno napačno nastavljen član *znotraj* vaše skupine za obveščanje – to tukaj ni vidno; preverite **sistemski dnevnik** Home Assistanta (Nastavitve → Sistem → Dnevniki)."
+    },
+    "missing_global_entry": {
+      "title": "Manjka splošna konfiguracija integracije Maintenance Supporter",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Obnovi splošno konfiguracijo",
+            "description": "Vaši vzdrževalni objekti še vedno obstajajo, vendar je bil splošni vnos »Maintenance Supporter« izbrisan – zato so izginili povzetkovni senzorji, stranska plošča in števci na nadzorni plošči, značke KPI pa kažejo »unknown«.\n\nKliknite **Pošlji** za ponovno ustvarjanje splošne konfiguracije s privzetimi nastavitvami. Vaši objekti in opravila ostanejo nedotaknjeni. Obvestila in privzete vrednosti lahko pozneje prilagodite pod Nastavitve → Naprave in storitve.\n\n(Če želite pustiti stanje takšno, kot je, uporabite gumb **Prezri** v Home Assistantu.)"
+          }
+        }
+      }
+    },
+    "shared_parts_moved": {
+      "title": "Skupni nadomestni deli premaknjeni na {new_owner}",
+      "description": "Več vzdrževalnih objektov si je delilo eno zalogo nadomestnih delov, ki je bila na objektu **{deleted_object}**, ta objekt pa je bil pravkar izbrisan. Namesto da bi drugi kazali na zalogo, ki ne obstaja več, je Maintenance Supporter premaknil skupne dele ({parts}) – skupaj z njihovo trenutno zalogo – na **{new_owner}** in preusmeril povezave opravil vseh drugih objektov nanje. Nič ni bilo izgubljeno.\n\nObjekt **{new_owner}** je bil izbran samodejno: to je najstarejši objekt, ki je uporabljal to zalogo.\n\nNičesar drugega ni treba storiti – opustite to obvestilo, ko ga preverite."
+    },
+    "broken_part_link": {
+      "title": "Prekinjene povezave nadomestnih delov na {object_name}",
+      "description": "Opravilo na **{object_name}** je bilo pravkar opravljeno, vendar {count} povezav do nadomestnih delov na njem ni bilo mogoče razrešiti – del ali objekt, ki mu pripada, ne obstaja več.\n\nSamo opravljanje je bilo zabeleženo, tako da delo ni izgubljeno. Ni pa prišlo do odštetja zaloge: pri tem opravljanju se od nobenega dela ni odštela zaloga.\n\nZa popravilo odprite opravilo na plošči Vzdrževanje in odstranite zastarele povezave delov ali jih usmerite na dele, ki jih uporabljate zdaj. Ko je to opravljeno, opustite to obvestilo."
+    },
+    "device_link_lost": {
+      "title": "{object} je izgubil povezavo z napravo",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Popravi povezavo z napravo za {object}",
+            "description": "Objekt **{object}** je bil pritrjen na napravo Home Assistant, tako da so se njegove vzdrževalne entitete prikazale na strani te naprave. Ta naprava ne obstaja več – bila je izbrisana ali pa je bila odstranjena njena integracija – in objekt zdaj prikazuje lastno napravo. Nič drugega se ni spremenilo: njegova opravila in njihova zgodovina so nedotaknjeni.\n\nIzberite, kako nadaljevati. Najboljši predlog za predvideno napravo: **{suggestion}**.",
+            "menu_options": {
+              "relink": "Poveži napravo aparata",
+              "unlink": "Odstrani povezavo"
+            }
+          },
+          "relink": {
+            "title": "Izberi napravo aparata",
+            "description": "Izberite napravo, kateri **{object}** pripada. Najboljše ujemanje – **{suggestion}** – je vnaprej izbrano; preverite ga pred shranjevanjem. Lastne naprave dvojniki integracije Maintenance Supporter so zavrnjene.",
+            "data": {
+              "device": "Naprava"
+            }
+          },
+          "unlink": {
+            "title": "Odstrani povezavo z napravo",
+            "description": "**{object}** ohrani lastno napravo. Opravila in zgodovina ostanejo nedotaknjeni; napravo lahko kadar koli znova povežete na plošči Vzdrževanje."
+          }
+        },
+        "error": {
+          "self_link": "To je naprava integracije Maintenance Supporter (dvojnik objekta, ne sam aparat) – izberite lastno napravo aparata.",
+          "device_gone": "Ta naprava ne obstaja (več)."
+        },
+        "abort": {
+          "entry_gone": "Ta objekt ne obstaja več – ni kaj popraviti."
+        }
+      }
+    },
+    "device_link_self": {
+      "title": "{object} je povezan z lastno vzdrževalno napravo",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Popravi povezavo z napravo za {object}",
+            "description": "Povezava z napravo objekta **{object}** kaže na napravo dvojnika, ki jo je Maintenance Supporter ustvaril za objekt – nosi ime aparata, izbirnik naprav pa jo je včasih ponujal. Prava stran naprave aparata ni nikoli prikazala vzdrževalnih entitet.\n\nIzberite, kako nadaljevati. Najboljši predlog za predvideno napravo: **{suggestion}**.",
+            "menu_options": {
+              "relink": "Poveži napravo aparata",
+              "unlink": "Odstrani povezavo"
+            }
+          },
+          "relink": {
+            "title": "Izberi napravo aparata",
+            "description": "Izberite napravo, kateri **{object}** pripada. Najboljše ujemanje – **{suggestion}** – je vnaprej izbrano; preverite ga pred shranjevanjem. Lastne naprave dvojniki integracije Maintenance Supporter so zavrnjene.",
+            "data": {
+              "device": "Naprava"
+            }
+          },
+          "unlink": {
+            "title": "Odstrani povezavo z napravo",
+            "description": "**{object}** ohrani lastno napravo. Opravila in zgodovina ostanejo nedotaknjeni; napravo lahko kadar koli znova povežete na plošči Vzdrževanje."
+          }
+        },
+        "error": {
+          "self_link": "To je naprava integracije Maintenance Supporter (dvojnik objekta, ne sam aparat) – izberite lastno napravo aparata.",
+          "device_gone": "Ta naprava ne obstaja (več)."
+        },
+        "abort": {
+          "entry_gone": "Ta objekt ne obstaja več – ni kaj popraviti."
+        }
+      }
+    },
+    "leftover_areas": {
+      "title": "Prazna območja, ustvarjena po pomoti: {areas}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Odstrani prazna območja",
+            "description": "Pred različico 2.96 je Maintenance Supporter ustvaril drugo območje, poimenovano kot ID območja (na primer »living_room« poleg »Dnevna soba«), in vanj postavil napravo objekta. Naprave so zdaj spet v svojih pravih območjih, ta območja pa so zdaj prazna:\n\n{areas}\n\nKliknite **Pošlji**, da jih odstranite. Območje, ki je medtem prejelo napravo ali entiteto, bo ostalo pri miru. Če jih želite obdržati, uporabite gumb **Prezri** v Home Assistantu."
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_coordinator_for_entity": {
+      "message": "Za entiteto {entity_id} ni bilo mogoče najti koordinatorja vzdrževanja."
+    },
+    "no_task_for_entity": {
+      "message": "Za entiteto {entity_id} ni bilo mogoče najti vzdrževalnega opravila."
+    },
+    "completion_details_required": {
+      "message": "»{task_name}« ob opravljanju zahteva te podatke: {fields}. Opravite ga s plošče Vzdrževanje ali kartice, da jih lahko izpolnite."
+    },
+    "completed_at_in_future": {
+      "message": "Datum opravljanja ne more biti v prihodnosti."
+    },
+    "reading_slots_required": {
+      "message": "To opravilo beleži poimenovane odčitke – uporabite reading_values namesto reading_value."
+    },
+    "tag_scan_required": {
+      "message": "»{task_name}« je mogoče opraviti samo s skeniranjem njegove oznake – stopite do predmeta in skenirajte oznako NFC ali kodo QR na njem."
+    },
+    "task_inactive": {
+      "message": "»{task_name}« je arhivirano, onemogočeno ali pa je njegov objekt začasno ustavljen – ni ga mogoče opraviti"
+    },
+    "task_inactive_postpone": {
+      "message": "»{task_name}« je arhivirano, onemogočeno ali pa je njegov objekt začasno ustavljen – ni ga mogoče prestaviti"
+    },
+    "task_inactive_reset": {
+      "message": "»{task_name}« je arhivirano, onemogočeno ali pa je njegov objekt začasno ustavljen – ni ga mogoče ponastaviti"
+    },
+    "task_inactive_skip": {
+      "message": "»{task_name}« je arhivirano, onemogočeno ali pa je njegov objekt začasno ustavljen – ni ga mogoče preskočiti"
+    },
+    "too_early": {
+      "message": "»{task_name}« je mogoče opraviti šele bližje njegovemu roku"
+    },
+    "person_not_found": {
+      "message": "{entity_id} ni znana entiteta osebe."
+    },
+    "person_without_user": {
+      "message": "Oseba {name} ni povezana z uporabniškim računom Home Assistanta."
+    },
+    "bulk_partial": {
+      "message": "{action}: uspešnih {done} od {total} opravil. Zavrnjeno: {errors}"
+    },
+    "single_entity_only": {
+      "message": "{field} je mogoče uporabiti samo z enim entity_id."
+    },
+    "unsafe_url": {
+      "message": "Ta povezava ni dovoljena: povezave, ki zaganjajo skripte ali odpirajo lokalne datoteke (javascript:, data:, file: in podobne), so zavrnjene."
+    },
+    "responsible_user_conflict": {
+      "message": "Podajte bodisi responsible_user bodisi clear_responsible_user, ne obeh."
+    },
+    "object_not_found": {
+      "message": "Za entry_id {entry_id} ni bilo mogoče najti vzdrževalnega objekta."
+    },
+    "task_not_found_in_object": {
+      "message": "Opravilo {task_id} ne obstaja v {object_name}."
+    },
+    "invalid_input": {
+      "message": "Dejanja ni bilo mogoče izvesti: {error}"
+    },
+    "task_no_longer_exists": {
+      "message": "To vzdrževalno opravilo ne obstaja več."
+    },
+    "skip_disabled": {
+      "message": "Preskakovanje je za »{task_name}« onemogočeno."
+    },
+    "object_name_taken": {
+      "message": "Drug objekt že ima to ime."
+    },
+    "name_empty": {
+      "message": "Ime ne sme biti prazno."
+    },
+    "task_not_duplicable": {
+      "message": "Opravila za nakup nadomestnega dela ali opravila nabora baterij ni mogoče podvojiti."
+    },
+    "fleet_not_duplicable": {
+      "message": "Objekta nabora baterij ni mogoče podvojiti."
+    },
+    "fleet_not_replaceable": {
+      "message": "Objekta nabora baterij ni mogoče zamenjati."
+    },
+    "parts_limit": {
+      "message": "Objekt ima lahko največ {max} nadomestnih delov."
+    },
+    "task_limit": {
+      "message": "Objekt ima lahko največ {max} opravil."
+    },
+    "archived_cannot_pause": {
+      "message": "Arhiviranega objekta ni mogoče začasno ustaviti – najprej ga obnovite."
+    },
+    "archived_task_cannot_pause": {
+      "message": "Arhiviranega opravila ni mogoče začasno ustaviti – najprej ga obnovite."
+    },
+    "archived_cannot_replace": {
+      "message": "Arhiviranega objekta ni mogoče zamenjati – najprej ga obnovite."
+    },
+    "archived_no_new_tasks": {
+      "message": "Arhiviran objekt ne more dobiti novih opravil – najprej ga obnovite."
+    },
+    "part_owner_archived": {
+      "message": "»{object_name}« je arhiviran. Obnovite ga za beleženje nakupa."
+    },
+    "part_owner_not_loaded": {
+      "message": "{object_name} trenutno ne deluje (je onemogočen ali se še zaganja), zato njegovih nadomestnih delov ni mogoče knjižiti. Poskusite znova, ko bo deloval."
+    },
+    "purchase_cost_too_high": {
+      "message": "Nakup lahko skupaj stane največ {max}."
+    },
+    "import_not_json_yaml": {
+      "message": "Datoteka ni veljaven JSON ali YAML."
+    },
+    "import_no_objects_list": {
+      "message": "Datoteka mora vsebovati seznam \"objects\"."
+    },
+    "import_no_objects": {
+      "message": "Datoteka ne vsebuje nobenih objektov."
+    },
+    "import_csv_no_objects": {
+      "message": "Datoteka CSV ne vsebuje nobenih veljavnih objektov."
+    },
+    "import_too_many": {
+      "message": "Datoteka vsebuje več kot {max} objektov."
+    },
+    "import_too_large": {
+      "message": "Datoteka je večja od {limit}."
+    },
+    "until_in_past": {
+      "message": "Končni datum mora biti v prihodnosti."
+    },
+    "postpone_too_far": {
+      "message": "Novi datum mora biti znotraj {days} dni."
+    },
+    "date_in_future": {
+      "message": "Datum ne sme biti v prihodnosti."
+    },
+    "time_based_needs_interval": {
+      "message": "Časovno opravilo potrebuje interval."
+    },
+    "weekdays_need_a_day": {
+      "message": "Opravilo ob dnevih v tednu potrebuje vsaj en dan v tednu."
+    },
+    "range_end_before_start": {
+      "message": "Konec mora biti na začetek ali po njem."
+    },
+    "notify_not_configured": {
+      "message": "Obvestila niso nastavljena – najprej v nastavitvah izberite storitev za obveščanje."
+    },
+    "battery_notes_unavailable": {
+      "message": "Integracija Battery Notes ni na voljo."
+    },
+    "no_battery_devices": {
+      "message": "Najdene niso bile nobene baterijske naprave."
+    },
+    "fleet_not_set_up": {
+      "message": "Nabor baterij še ni nastavljen."
+    },
+    "move_same_object": {
+      "message": "Opravilo že pripada temu objektu."
+    },
+    "move_target_archived": {
+      "message": "Ciljni objekt je arhiviran."
+    },
+    "move_part_task": {
+      "message": "Opravilo za nakup nadomestnega dela ostane pri svojem delu."
+    },
+    "move_fleet_task": {
+      "message": "Opravila nabora baterij ni mogoče premakniti."
+    },
+    "move_objects_not_loaded": {
+      "message": "Oba objekta morata biti naložena za premik opravila."
+    },
+    "view_name_empty": {
+      "message": "Shranjeni pogled potrebuje ime."
+    },
+    "qr_no_url": {
+      "message": "Noben URL Home Assistanta ni nastavljen – nastavite zunanji ali notranji URL v Nastavitve → Sistem → Omrežje."
+    },
+    "postpone_in_past": {
+      "message": "Novi datum ne sme biti v preteklosti."
+    },
+    "postpone_done": {
+      "message": "»{task_name}« je opravljeno – ni več česa prestaviti."
+    },
+    "no_part_for_entity": {
+      "message": "{entity_id} ni senzor zaloge nadomestnega dela."
+    },
+    "part_not_reusable": {
+      "message": "{entity_id} ni nadomestni del za večkratno uporabo s štetjem zaloge."
+    },
+    "part_not_counted": {
+      "message": "{entity_id} je nadomestni del brez štetja zaloge."
+    },
+    "already_paused": {
+      "message": "Že začasno ustavljeno."
+    },
+    "not_paused": {
+      "message": "Ni začasno ustavljeno."
+    },
+    "template_missing": {
+      "message": "Vnesite predlogo. Fiksno besedilo se nikoli ne spremeni, zato ne more biti pravilo."
+    },
+    "template_too_long": {
+      "message": "Predloga je predolga (največ {max} znakov)."
+    },
+    "template_invalid": {
+      "message": "Predloga ne deluje: {reason}"
+    },
+    "template_not_boolean": {
+      "message": "Predloga vrne {result}, ne true ali false."
+    },
+    "template_admin_only": {
+      "message": "Pravilo predloge lahko doda ali spremeni samo skrbnik."
+    }
+  },
+  "triggers": {
+    "task_became_overdue": {
+      "name": "Vzdrževalno opravilo je postalo zamujeno",
+      "description": "Sproži se, ko se stanje vzdrževalnega opravila spremeni v zamujeno.",
+      "fields": {
+        "behavior": {
+          "name": "Vedenje"
+        },
+        "for": {
+          "name": "Za čas"
+        }
+      }
+    },
+    "task_became_due_soon": {
+      "name": "Vzdrževalno opravilo bo kmalu zapadlo",
+      "description": "Sproži se, ko vzdrževalno opravilo vstopi v okno opozorila.",
+      "fields": {
+        "behavior": {
+          "name": "Vedenje"
+        },
+        "for": {
+          "name": "Za čas"
+        }
+      }
+    },
+    "sensor_trigger_activated": {
+      "name": "Sprožilec senzorja se je aktiviral",
+      "description": "Sproži se, ko se aktivira vzdrževalno opravilo na podlagi senzorja.",
+      "fields": {
+        "behavior": {
+          "name": "Vedenje"
+        },
+        "for": {
+          "name": "Za čas"
+        }
+      }
+    },
+    "task_became_ok": {
+      "name": "Vzdrževalno opravilo se je vrnilo v stanje V redu",
+      "description": "Sproži se, ko vzdrževalno opravilo ne zahteva več pozornosti.",
+      "fields": {
+        "behavior": {
+          "name": "Vedenje"
+        },
+        "for": {
+          "name": "Za čas"
+        }
+      }
+    }
+  },
+  "conditions": {
+    "task_is_overdue": {
+      "name": "Vzdrževalno opravilo je zamujeno",
+      "description": "Preveri, ali je vzdrževalno opravilo zamujeno.",
+      "fields": {
+        "behavior": {
+          "name": "Vedenje"
+        },
+        "for": {
+          "name": "Za čas"
+        }
+      }
+    },
+    "task_is_due_soon": {
+      "name": "Vzdrževalno opravilo bo kmalu zapadlo",
+      "description": "Preveri, ali je vzdrževalno opravilo v oknu opozorila.",
+      "fields": {
+        "behavior": {
+          "name": "Vedenje"
+        },
+        "for": {
+          "name": "Za čas"
+        }
+      }
+    },
+    "task_is_triggered": {
+      "name": "Sprožilec senzorja je aktiven",
+      "description": "Preveri, ali je vzdrževalno opravilo na podlagi senzorja sproženo.",
+      "fields": {
+        "behavior": {
+          "name": "Vedenje"
+        },
+        "for": {
+          "name": "Za čas"
+        }
+      }
+    },
+    "task_needs_attention": {
+      "name": "Vzdrževalno opravilo zahteva pozornost",
+      "description": "Preveri, ali je vzdrževalno opravilo zamujeno ali sproženo.",
+      "fields": {
+        "behavior": {
+          "name": "Vedenje"
+        },
+        "for": {
+          "name": "Za čas"
+        }
+      }
+    }
+  }
+}

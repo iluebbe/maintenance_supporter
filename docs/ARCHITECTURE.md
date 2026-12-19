@@ -208,7 +208,7 @@ custom_components/maintenance_supporter/
 ├── listeners.py                   (414 lines)  Integration-wide event listeners: notification buttons, NFC tags, registry changes,
 │                                               deleted users
 ├── daily_jobs.py                  (360 lines)  Timers: retention sweep, the 08:00 digest / warranty / lead-time reminders (made up after a later start), noon retry
-├── const.py                     (1,166 lines)  Constants, enums, defaults, PLATFORMS
+├── const.py                     (1,167 lines)  Constants, enums, defaults, PLATFORMS
 ├── coordinator.py                  (63 lines)  DataUpdateCoordinator per object: the class, put together from the four parts below
 ├── coordinator_base.py            (375 lines)  What every part of the object coordinator shares: its state and the task accessors
 ├── coordinator_lifecycle.py     (1,148 lines)  What a person or an automation does to a task: complete, skip, reset, postpone, undo
@@ -218,10 +218,10 @@ custom_components/maintenance_supporter/
 ├── parts_runtime.py             (1,243 lines)  Spare-parts driver: consume/restock, declarative buy-task reconcile
 ├── shopping_sync.py               (402 lines)  2.67: mirrors auto buy tasks into a user-picked todo.* list (own-rows uid map)
 │
-├── config_flow.py                 (921 lines)  Initial setup flow + templates
+├── config_flow.py                 (922 lines)  Initial setup flow + templates
 ├── config_flow_helpers.py         (372 lines)  Shared config flow utilities
 ├── config_flow_options.py          (13 lines)  Options dispatcher
-├── config_flow_options_global.py (1,919 lines)  Global settings (general incl. currency, notifications, budgets, panel access)
+├── config_flow_options_global.py (1,936 lines)  Global settings (general incl. currency, notifications, budgets, panel access)
 ├── config_flow_options_task.py     (30 lines)  Per-object task options flow — a dispatcher assembled from the mixins below
 │   ├── …_task_base.py             (243 lines)  Shared state + threshold-floor (B1) helpers
 │   ├── …_task_add.py               (96 lines)  Add-task steps of the options flow, on the shared config_flow_schedule.py
@@ -308,7 +308,7 @@ custom_components/maintenance_supporter/
 ├── intent.py                    (1,040 lines)  8 intents: ListTasks, CompleteTask, TaskInstructions, TaskDue, SnoozeTask, PartStock,
 │                                               PostponeTask, SkipTask
 ├── intent_household.py            (565 lines)  7 intents: RecordReading, AddNote, WhoseTurn, ShoppingList, BoughtPart, LowBatteries, Undo
-├── logbook.py                     (330 lines)  Localized activity-timeline descriptions for lifecycle events
+├── logbook.py                     (337 lines)  Localized activity-timeline descriptions for lifecycle events
 ├── panel.py                       (144 lines)  Sidebar panel registration
 ├── frontend/                                  Built esbuild output (committed)
 │   ├── __init__.py                (141 lines)  Registers card + strategy shim + code-split strategy dir +
@@ -320,7 +320,7 @@ custom_components/maintenance_supporter/
 │   ├── strategy/                              Code-split dashboard strategy + content-hashed chunks/
 │   ├── locales/{22 non-EN}.json               Runtime-fetched UI translations
 │   └── vendor/pdf.min.mjs, pdf.worker.min.mjs pdf.js for the work sheet's manual excerpt
-├── frontend-src/               (64,067 lines)  255 files — TypeScript sources, built into frontend/ by `node esbuild.mjs` (not automatic)
+├── frontend-src/               (64,068 lines)  255 files — TypeScript sources, built into frontend/ by `node esbuild.mjs` (not automatic)
 │   ├── maintenance-panel.ts     (2,618 lines)  Panel shell: today / dashboard / calendar / settings tabs,
 │   │                                           object detail, task detail, all-objects, deep-link router
 │   ├── maintenance-dashboard-strategy.ts (1,285 lines)  Auto-generated dashboard strategy + 4 section strategies
@@ -349,7 +349,7 @@ custom_components/maintenance_supporter/
 │   ├── ds-preview-kit.ts          (231 lines)  Design-sync preview kit: a demo household behind a mock `hass`
 │   ├── maintenance-panel-card.ts  (369 lines)  The whole panel as a Lovelace card (#174)
 │   ├── status-constants.ts        (110 lines)  Status colors + icons — THE single source for every renderer
-│   ├── helpers/                (12,005 lines)  114 files — Pure functions and small services shared by the panel, the cards and the dialogs
+│   ├── helpers/                (12,006 lines)  114 files — Pure functions and small services shared by the panel, the cards and the dialogs
 │   │   ├── calendar-bucket.ts     (510 lines)  Pure 7/14/30/365-day projection, 5 occurrences max per task, no projection for sensor-based
 │   │   ├── notes-markdown.ts      (185 lines)  Notes rendering (ha-markdown hand-off)
 │   │   ├── bundle-version.ts       (55 lines)  Stale-bundle guard; the versions of our bundles running in the window
@@ -440,7 +440,7 @@ custom_components/maintenance_supporter/
 │   │   ├── objects-fetch.ts        (72 lines)  The first `objects` and `statistics` requests of the surfaces on a dashboard, shared
 │   │   ├── objects-hub.ts         (169 lines)  One objects subscription per connection, shared by the cards on a page
 │   │   ├── completes-itself.ts     (70 lines)  Whether only its sensor completes a task right now (D#250): its rows say so, its reminders drop Complete and Skip
-│   │   ├── notification-languages.ts (42 lines)  The languages the notifications can speak, each by its own name (#251)
+│   │   ├── notification-languages.ts (43 lines)  The languages the notifications can speak, each by its own name (#251)
 │   │   ├── notification-texts.ts   (64 lines)  A task's own notification texts: kinds, placeholders, cleaning (#252)
 │   │   ├── trigger-fields.ts      (132 lines)  The per-type fields of one sensor rule as the task dialog edits them: string-typed like the form inputs, coerced on save
 │   │   ├── live-subscription.ts   (141 lines)  A subscription that outlasts Home Assistant restarts (#258)
@@ -533,7 +533,7 @@ custom_components/maintenance_supporter/
 │   ├── settings/                (2,660 lines)  20 files — The settings view's sections, one module each
 │   └── task-dialog/             (4,330 lines)  19 files — The task dialog's sections, its form state and its save payload
 │
-├── helpers/                    (42,718 lines)  128 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
+├── helpers/                    (42,720 lines)  128 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
 │   ├── notification_manager.py  (2,478 lines)  Multi-channel notification system
 │   ├── notify_hooks.py            (438 lines)  The one send hook (#165): event `maintenance_supporter_notification`, extra-data template, event-only delivery
 │   ├── notify_icons.py             (98 lines)  Notification icons (#185): defaults per maintenance type / kind / fleet, `notify_icon_for`, `is_valid_icon`
@@ -547,7 +547,7 @@ custom_components/maintenance_supporter/
 │   ├── search_match.py            (325 lines)  Tolerant matcher (fold, digraph variants, one-edit typos, AND rule) — TS twin in the panel
 │   ├── reference_numbers.py       (317 lines)  Object / task / completion reference numbers (#170): counters, creation-order assignment
 │   ├── battery_fleet.py         (1,995 lines)  Battery Notes aggregation, native-battery fallback, forecast
-│   ├── parts.py                 (1,237 lines)  Spare-parts rules: GTIN, stock transitions, buy-task reconciler
+│   ├── parts.py                 (1,239 lines)  Spare-parts rules: GTIN, stock transitions, buy-task reconciler
 │   ├── shared_parts.py            (471 lines)  Pools shared across objects (#111): borrower lookup, owner-deletion transfer
 │   ├── todo_mirror.py             (727 lines)  TodoMirror (2.87, D#183): per-task `mirror_todo_entities`, else the global
 │   │                                           `mirror_todo_default_entities` unless `mirror_todo_use_default` is false (#231), rows kept
@@ -679,9 +679,9 @@ custom_components/maintenance_supporter/
 │   └── runtime_data.py             (28 lines)  entry.runtime_data (MaintenanceSupporterData) and the typed ConfigEntry
 ├── domain/                        (640 lines)  5 files — The changes a user can make, each written once
 │
-├── templates.py                 (3,321 lines)  98 object templates in 10 categories (vehicle, home, building, household,
+├── templates.py                 (3,331 lines)  98 object templates in 10 categories (vehicle, home, building, household,
 │                                               appliance, garden, pool, tech, pets, health)
-├── templates_i18n.py           (24,528 lines)  Translations for the template catalog (largest module)
+├── templates_i18n.py           (25,507 lines)  Translations for the template catalog (largest module)
 ├── repairs.py                     (832 lines)  Repair flows: missing trigger entity, orphan admin-panel-user,
 │                                               stale on_complete_action entity
 ├── diagnostics.py                 (274 lines)  Integration diagnostics with PII redaction
@@ -693,7 +693,7 @@ custom_components/maintenance_supporter/
 ├── triggers.yaml / conditions.yaml          Purpose-specific automation building blocks
 ├── strings.json                             Localization keys
 ├── icons.json                               State-based icon mappings
-└── translations/{en,de,nl,fr,it,es,pt,pt-BR,ru,uk,pl,cs,sk,sv,da,fi,nb,ja,hi,hu,ko,tr,zh-Hans,zh-Hant}.json  24 languages (HA config flow + Repairs UI), all fully translated. Panel/card UI strings live in frontend-src/locales/<lang>.json (same 24 languages; keyed 2-letter, Chinese as `zh`, Brazilian Portuguese as `pt-br`) — only en.json is bundled into the JS, the others are served from frontend/locales/ and fetched at runtime in the user's language.
+└── translations/{en,de,nl,fr,it,es,pt,pt-BR,ru,uk,pl,cs,sk,sl,sv,da,fi,nb,ja,hi,hu,ko,tr,zh-Hans,zh-Hant}.json  25 languages (HA config flow + Repairs UI), all fully translated. Panel/card UI strings live in frontend-src/locales/<lang>.json (same 25 languages; keyed 2-letter, Chinese as `zh`, Brazilian Portuguese as `pt-br`) — only en.json is bundled into the JS, the others are served from frontend/locales/ and fetched at runtime in the user's language.
 ```
 
 ---
@@ -951,7 +951,7 @@ The coordinator's action methods are the single action layer; each of these is a
 
 **Build:** esbuild (TypeScript → ESM, minified)
 **Framework:** LitElement 3 with decorators
-**Three code-split entries and a shim.** `maintenance-panel.js` (~620 KB, plus ~950 KB of chunks in `panel-chunks/` that load when a view or dialog first needs them), `maintenance-card.js` (~38 KB) and `maintenance-calendar-card.js` (~33 KB), which share the chunks in `card-chunks/` (~820 KB; the card entry also carries the panel-card wrapper, #174), the `maintenance-dashboard-strategy.js` entry (~16 KB, in `strategy/` with content-hashed chunks) and `maintenance-strategy-shim.js` (~5 KB, the dashboard-strategy self-heal shim). A build clears the three chunk folders before it writes them, so a commit after a build adds the new chunk files and removes the old ones. UI translations are not bundled (only `en.json` is); the other 23 languages load at runtime from `frontend/locales/`.
+**Three code-split entries and a shim.** `maintenance-panel.js` (~620 KB, plus ~950 KB of chunks in `panel-chunks/` that load when a view or dialog first needs them), `maintenance-card.js` (~38 KB) and `maintenance-calendar-card.js` (~33 KB), which share the chunks in `card-chunks/` (~820 KB; the card entry also carries the panel-card wrapper, #174), the `maintenance-dashboard-strategy.js` entry (~16 KB, in `strategy/` with content-hashed chunks) and `maintenance-strategy-shim.js` (~5 KB, the dashboard-strategy self-heal shim). A build clears the three chunk folders before it writes them, so a commit after a build adds the new chunk files and removes the old ones. UI translations are not bundled (only `en.json` is); the other 24 languages load at runtime from `frontend/locales/`.
 
 **Stale-bundle handshake.** HA serves the panel JS with cache headers, so after an upgrade a browser can hold a bundle that is older than the backend it talks to — the failure mode is a silent one (a call whose new field the old bundle never sends). esbuild stamps the integration version it built from into `__MS_BUNDLE_VERSION__` (`helpers/bundle-version.ts`); on connect the panel asks the backend for its manifest version via the `maintenance_supporter/version` WS command and compares. A mismatch sets `_staleBundle`, which renders a reload banner. The comparison is deliberately conservative: dev builds (`"dev"`) and a missing server version never flag.
 
@@ -1269,7 +1269,7 @@ docker exec ha-maint sh -c 'cd /config && python -m pytest tests/ \
 - **New template**: Add `ObjectTemplate` to `templates.py` and its display strings to `templates_i18n.py`
 - **New integration signature**: Add an `IntegrationSignature` to the matching `helpers/signatures/<category>.py`, verify it against the integration's source per `docs/design/signature-evaluation-scheme.md`, then regenerate `docs/INTEGRATIONS.md` (`scripts/generate_integrations_doc.py`)
 - **New language**: add its code to `_EXPECTED_LANGUAGES` in `tests/test_i18n.py` and follow the failing tests: `tests/test_language_coverage.py` finds every table, list and folder that names languages and holds it to that list. `CONTRIBUTING.md` (*Adding a language*) says what they ask for. The backend uses `zh-Hans`, `zh-Hant` and `pt-BR`, the frontend tables are keyed `zh`, `zh-hant` and `pt-br` (see `helpers/i18n.py::normalize_language_code`)
-- **New frontend UI string**: use `py -X utf8 scripts/add_locale_key.py <key> <values.json>` — it inserts the key into **all 24** locale files at once and refuses partial or untranslated values, then rebuild (`node esbuild.mjs`). Never add a key to `en.json` by hand "to translate later": CI enforces key parity (`test_frontend_locale_key_parity`), that every statically-used `t("key")` exists (`test_frontend_t_usage_coverage`), **and** that values are actually translated — English-identical values in Latin-script languages and Latin-only values in ru/uk/zh/ja/hi fail `test_frontend_locale_value_completeness` unless the (key, language) pair is a reviewed cognate in its `_VALUE_OK` allowlist
+- **New frontend UI string**: use `py -X utf8 scripts/add_locale_key.py <key> <values.json>` — it inserts the key into **all 25** locale files at once and refuses partial or untranslated values, then rebuild (`node esbuild.mjs`). Never add a key to `en.json` by hand "to translate later": CI enforces key parity (`test_frontend_locale_key_parity`), that every statically-used `t("key")` exists (`test_frontend_t_usage_coverage`), **and** that values are actually translated — English-identical values in Latin-script languages and Latin-only values in ru/uk/zh/ja/hi fail `test_frontend_locale_value_completeness` unless the (key, language) pair is a reviewed cognate in its `_VALUE_OK` allowlist
 
 ---
 

@@ -130,6 +130,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Járművek",
         "name_ko": "차량",
         "name_tr": "Araç",
+        "name_sl": "Vozila",
     },
     "home": {
         "icon": "mdi:home",
@@ -157,6 +158,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Otthon és HVAC",
         "name_ko": "주택 및 HVAC",
         "name_tr": "Ev ve HVAC",
+        "name_sl": "Hišna tehnika",
     },
     "building": {
         "icon": "mdi:shield-home",
@@ -184,6 +186,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Épület és biztonság",
         "name_ko": "건물 및 안전",
         "name_tr": "Bina ve Güvenlik",
+        "name_sl": "Stavba in varnost",
     },
     # v2.27: two extra top-level groups keep the growing catalog scannable —
     # recurring HOUSEHOLD routines split from device-centric "home", and
@@ -215,6 +218,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Háztartás és rutinok",
         "name_ko": "가사 및 루틴",
         "name_tr": "Ev İşleri ve Rutinler",
+        "name_sl": "Gospodinjstvo in rutine",
     },
     "garden": {
         "icon": "mdi:tree",
@@ -242,6 +246,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Kert és szabadtér",
         "name_ko": "정원 및 야외",
         "name_tr": "Bahçe ve Dış Mekân",
+        "name_sl": "Vrt in okolica",
     },
     "pool": {
         "icon": "mdi:pool",
@@ -269,6 +274,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Medence",
         "name_ko": "수영장",
         "name_tr": "Havuz",
+        "name_sl": "Bazen",
     },
     "appliance": {
         "icon": "mdi:washing-machine",
@@ -296,6 +302,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Háztartási gépek",
         "name_ko": "가전제품",
         "name_tr": "Ev Aletleri",
+        "name_sl": "Gospodinjski aparati",
     },
     "pets": {
         "icon": "mdi:paw",
@@ -323,6 +330,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Háziállatok",
         "name_ko": "반려동물",
         "name_tr": "Evcil Hayvanlar",
+        "name_sl": "Hišni ljubljenčki",
     },
     "tech": {
         "icon": "mdi:server",
@@ -350,6 +358,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Technika és IT",
         "name_ko": "기술 및 IT",
         "name_tr": "Teknoloji ve BT",
+        "name_sl": "Tehnika in IT",
     },
     "health": {
         "icon": "mdi:heart-pulse",
@@ -377,6 +386,7 @@ TEMPLATE_CATEGORIES: dict[str, dict[str, str]] = {
         "name_hu": "Egészség",
         "name_ko": "건강",
         "name_tr": "Sağlık",
+        "name_sl": "Zdravje",
     },
 }
 

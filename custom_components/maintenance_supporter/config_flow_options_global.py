@@ -366,6 +366,14 @@ _TEST_NOTIFICATION_RESULTS: dict[str, dict[str, str]] = {
         "push_message": "🔧 Testnotis — din notiskonfiguration fungerar!",
         "user_no_device": "ℹ️ Den här användaren har ingen kopplad Companion-enhet — deras påminnelser går till hushållets tjänst.",
     },
+    "sl": {
+        "success": "✅ Testno obvestilo poslano – vaša storitev deluje. Če določena naprava ne prejme ničesar, preverite to napravo v svoji skupini notify (in dnevnik Home Assistanta).",
+        "no_service": "⚠️ Storitev za obveščanje ni nastavljena. Najprej jo nastavite v splošnih nastavitvah.",
+        "invalid_service": "❌ Oblika storitve za obveščanje ni veljavna. Uporabite 'notify.ime_storitve'.",
+        "failed": "❌ Pošiljanje testnega obvestila ni uspelo. Preverite nastavitve storitve.",
+        "push_message": "🔧 Testno obvestilo – vaša obvestila delujejo!",
+        "user_no_device": "ℹ️ S tem uporabnikom ni povezana nobena naprava Companion – njegovi opomniki gredo v storitev za gospodinjstvo.",
+    },
 }
 
 
@@ -408,6 +416,15 @@ _SETTINGS_STRINGS: dict[str, dict[str, str]] = {
         "region_auto": "Automaticky ({region})",
         "region_none": "nenájdené",
         "language_auto": "Jazyk Home Assistanta ({language})",
+    },
+    "sl": {
+        "dwelling_house": "hiša",
+        "dwelling_apartment": "stanovanje",
+        "dwelling_unknown": "še ni znano",
+        "scope_all": "Vsa opravila",
+        "region_auto": "Samodejno ({region})",
+        "region_none": "ni najdeno",
+        "language_auto": "Jezik Home Assistanta ({language})",
     },
     "da": {
         "dwelling_house": "hus",

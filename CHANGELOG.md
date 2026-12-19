@@ -6,6 +6,11 @@ All notable changes to Maintenance Supporter are documented in this file.
 
 ### ✨ New
 
+- **Slovenian** (#327, thanks borut-s) as the 25th language. The panel and the cards, the config flow, the
+  notifications and the calendar are translated by a native speaker. The logbook, the voice responses, the
+  region names and the template catalog were added on top and follow that wording; corrections are
+  welcome. Slovenian counts in four forms (*1 opravilo, 2 opravili, 3 opravila, 5 opravil*); the texts
+  have the first and the last of them so far.
 - **Markdown in every note** (discussion #320, thanks pkolbus). The notes of a task and an object have
   been Markdown since 2.67. Now the note of a completion in the task history and the notes of a spare
   part are too: bold, lists, links and links into apps. Where there is only one line (the object's and

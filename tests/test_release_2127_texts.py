@@ -1,4 +1,4 @@
-"""Wording rules decided before the 2.127.0 release, in all 24 languages.
+"""Wording rules decided before the 2.127.0 release, in every language.
 
 Each of them was one text that read wrong in one language and held for
 every language once looked at.
@@ -11,13 +11,15 @@ from pathlib import Path
 
 import pytest
 
+from .test_i18n import _FRONTEND_LANGUAGES
+
 _COMPONENT = Path(__file__).parent.parent / "custom_components" / "maintenance_supporter"
 LOCALES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((_COMPONENT / "frontend-src" / "locales").glob("*.json"))}
 STRINGS = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((_COMPONENT / "data" / "notification_strings").glob("*.json"))}
 
 
-def test_there_are_24_languages() -> None:
-    assert len(LOCALES) == 24
+def test_every_language_is_there() -> None:
+    assert set(LOCALES) == _FRONTEND_LANGUAGES
 
 
 @pytest.mark.parametrize("lang", sorted(LOCALES))

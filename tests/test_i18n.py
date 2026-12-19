@@ -43,7 +43,7 @@ _FRONTEND_LOCALES = _COMPONENT / "frontend-src" / "locales"
 _EXPECTED_LANGUAGES = frozenset(
     {
         "cs", "de", "en", "es", "fr", "it", "nl", "pl", "pt", "pt-BR", "ru", "sv", "uk",
-        "zh-Hans", "zh-Hant", "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr", "sk",
+        "zh-Hans", "zh-Hant", "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr", "sk", "sl",
     }
 )
 
@@ -284,7 +284,7 @@ _VALUE_OK: dict[str, frozenset[str] | str] = {
     "feat_checklists": frozenset({"fr", "nl", "pt-br"}),
     "compound_condition": frozenset({"fr"}),
     "dashboard": frozenset({"de", "it", "nl"}),
-    "degradation_trend": frozenset({"de", "nl", "pl", "sv", "nb", "cs", "hu", "sk"}),
+    "degradation_trend": frozenset({"de", "nl", "pl", "sv", "nb", "cs", "hu", "sk", "sl"}),
     # The beta overview's filter pane: "Status" and "Filters" are the words
     # these languages use (as Home Assistant's own filter pane does).
     "beta_filter_status": frozenset({"da", "de", "nb", "nl", "pl", "pt-br", "sv"}),
@@ -301,14 +301,14 @@ _VALUE_OK: dict[str, frozenset[str] | str] = {
     "doc_page": frozenset({"fr"}),
     "documentation_label": frozenset({"fr"}),
     "documents": frozenset({"fr"}),
-    "qr_print_filter": frozenset({"de", "nl", "sv", "da", "nb"}),
+    "qr_print_filter": frozenset({"de", "nl", "sv", "da", "nb", "sl"}),
     "inspection": frozenset({"fr"}),
-    "interval": frozenset({"nl", "da", "cs", "sk"}),
-    "interval_value": frozenset({"nl", "da", "cs", "sk"}),
+    "interval": frozenset({"nl", "da", "cs", "sk", "sl"}),
+    "interval_value": frozenset({"nl", "da", "cs", "sk", "sl"}),
     "label_filter": frozenset({"de", "nl"}),
     "labels": frozenset({"de", "nl"}),
     "maintenance": frozenset({"fr"}),
-    "model": frozenset({"nl", "pl", "da", "cs", "tr", "sk"}),
+    "model": frozenset({"nl", "pl", "da", "cs", "tr", "sk", "sl"}),
     "name": frozenset({"de"}),
     "part_name": frozenset({"de"}),
     # "Photo" is the French word too.
@@ -402,14 +402,14 @@ _BACKEND_VALUE_OK: dict[str, frozenset[str] | str] = {
     "Date": frozenset({"fr"}),
     "Description": frozenset({"fr"}),
     "Format": frozenset({"da", "de", "fr", "nb", "pl", "sv"}),
-    "Indigo": frozenset({"da", "de", "fi", "fr", "nb", "nl", "sv"}),
+    "Indigo": frozenset({"da", "de", "fi", "fr", "nb", "nl", "sl", "sv"}),
     "Inspection": frozenset({"fr"}),
-    "Interval": frozenset({"cs", "da", "nl", "sk"}),
+    "Interval": frozenset({"cs", "da", "nl", "sk", "sl"}),
     "Labels": frozenset({"de", "nl"}),
     "Maintenance": frozenset({"fr"}),
     "Maintenance Supporter": "*",  # brand
     "Manual": frozenset({"da", "es", "pt", "pt-BR", "sv"}),
-    "Model": frozenset({"cs", "da", "nl", "pl", "tr", "sk"}),
+    "Model": frozenset({"cs", "da", "nl", "pl", "tr", "sk", "sl"}),
     "Name": frozenset({"de"}),
     # The task priority selector (2026-10-16, G9) — the panel's priority_normal.
     "Normal": frozenset({"da", "de", "es", "nb", "pt", "pt-BR", "sv", "tr"}),
@@ -659,6 +659,7 @@ _PY_TABLE_VALUE_OK: dict[str, dict[str, set[str]]] = {
         "fr": {"type", "inspection", "service"},
         "cs": {"interval"},
         "sk": {"interval"},
+        "sl": {"interval"},
         "da": {"type", "interval", "service"},
         "nb": {"type", "service"},
         "sv": {"service"},
