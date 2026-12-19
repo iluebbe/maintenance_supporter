@@ -25,11 +25,11 @@ Delete sections that don't apply.
 
 ## Translations
 
-If you touched panel strings (`frontend-src/locales/*.json`) or config-flow strings (`translations/*.json`):
+If you touched panel strings (`frontend-src/locales/*.json`), config-flow strings (`translations/*.json`) or the texts of the notifications and the calendar (`data/*_strings/*.json`):
 
-- [ ] All 18 languages updated, or
-- [ ] At least the language(s) you can speak (other languages will fall back to English)
-- [ ] `pytest tests/test_i18n.py` confirms key parity across all languages (backend `translations/*.json` + panel `frontend-src/locales/*.json`)
+- [ ] Every language has the new text. CI refuses a key that one language lacks and a value that is still English; `scripts/add_locale_key.py` adds a panel text to all of them at once
+- [ ] `pytest tests/test_i18n.py` passes
+- [ ] A new language: see *Adding a language* in `CONTRIBUTING.md`. The translated JSON files alone are welcome, say so above
 
 ## Notes for reviewer
 

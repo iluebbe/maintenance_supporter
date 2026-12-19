@@ -24,13 +24,16 @@ from custom_components.maintenance_supporter.websocket.dashboard import ws_get_s
 from custom_components.maintenance_supporter.websocket.objects import ws_update_object
 
 from .conftest import call_ws_handler, make_global_entry, make_object_entry, make_ws_connection, setup_integration
+from .test_i18n import _FRONTEND_LANGUAGES, _NATIVE_SCRIPTS
 
 COMPONENT = Path(__file__).resolve().parents[1] / "custom_components" / "maintenance_supporter"
 FRONTEND = COMPONENT / "frontend-src"
-LANGUAGES = {
-    "en", "de", "nl", "fr", "it", "es", "pt", "pt-br", "ru", "uk", "pl", "cs", "sk", "sv", "zh", "zh-hant", "da", "fi", "nb", "ja", "hi", "hu", "ko", "tr",
-}  # fmt: skip
-NATIVE = {"ru": r"[Ѐ-ӿ]", "uk": r"[Ѐ-ӿ]", "zh": r"[一-鿿]", "zh-hant": r"[一-鿿]", "ja": r"[぀-ヿ一-鿿]", "hi": r"[ऀ-ॿ]", "ko": r"[가-힣]"}
+# Every language, and the script of those not written in Latin letters: the
+# lists of tests/test_i18n.py. Until 2026-12-19 both were copies kept here, so
+# the region names followed the copy and a new language went green without
+# them.
+LANGUAGES = set(_FRONTEND_LANGUAGES)
+NATIVE = {lang: script for lang, script in _NATIVE_SCRIPTS.items() if lang in LANGUAGES}
 
 
 async def test_a_taken_object_name_is_refused_with_a_translation_key(hass: HomeAssistant) -> None:

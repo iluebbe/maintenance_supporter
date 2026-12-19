@@ -9,7 +9,7 @@ NOTE: since 2026-07 the frontend surface is gated in CI by sharper tests —
 languages, missing native script in ru/uk/zh/ja/hi) and
 ``test_frontend_t_usage_coverage`` (every static ``t("key")`` exists) in
 ``tests/test_i18n.py``. New keys go in via ``scripts/add_locale_key.py``,
-which requires all 18 translations up front. This script remains useful as a
+which requires every translation up front. This script remains useful as a
 periodic deep audit (it also covers the backend + template surfaces).
 """
 import json
@@ -178,10 +178,11 @@ for node in ast.walk(tree):
                             for k2, v2 in zip(vn.keys, vn.values, strict=True)
                             if isinstance(k2, ast.Constant) and isinstance(v2, ast.Constant)
                         }
-EXPECTED_17 = {"de", "es", "fr", "it", "nl", "pt", "ru", "uk", "pl", "cs", "sv", "da", "nb", "fi", "ja", "hi", "zh"}
+# every language but English: the files of the frontend, never a list kept here
+EXPECTED = set(langs) - {"en"}
 print(f"[templates] _T entries: {len(T)}")
 for name, mapping in T.items():
-    missing = EXPECTED_17 - set(mapping)
+    missing = EXPECTED - set(mapping)
     if missing:
         problems.append(f"templates _T '{name}': missing langs {sorted(missing)}")
     for lg, v in mapping.items():
@@ -213,7 +214,7 @@ print(f"[templates] {len(tmpl_strings)} template name/task/checklist strings, al
 
 cat_issues = []
 for cat_id, cat in TEMPLATE_CATEGORIES.items():
-    for lg in EXPECTED_17 | {"en"}:
+    for lg in EXPECTED | {"en"}:
         if not (cat.get(f"name_{lg}") or "").strip():
             cat_issues.append(f"{cat_id}: name_{lg}")
 if cat_issues:

@@ -131,7 +131,7 @@ When adding a key:
 1. Add it to **all 24 languages** — this is enforced, not aspirational. CI
    checks both key parity *and* that the value was actually translated
    (an English string copied into every file fails the gate).
-2. Use the helper rather than editing 22 files by hand; it refuses to run
+2. Use the helper rather than editing every file by hand; it refuses to run
    unless every language has a value:
    ```bash
    py -X utf8 scripts/add_locale_key.py my_new_key values.json   # {"en": "…", "de": "…", …}
@@ -140,7 +140,27 @@ When adding a key:
    ```bash
    docker exec ha-maint sh -c 'cd /config && python -m pytest tests/test_i18n.py'
    ```
-3. If you submitted a translation-only PR, the [Translation correction issue template](.github/ISSUE_TEMPLATE/translation.yml) lists where files live.
+4. A correction to an existing translation needs no more than the file itself; the [Translation correction issue template](.github/ISSUE_TEMPLATE/translation.yml) lists where the files live.
+
+### Adding a language
+
+A language is more than its JSON files: tables in the code, the answers of the voice assistant, the template catalog, the region names and a few choices (does it write a decimal comma?) have an entry per language too. Nobody has to know that list. Start with one line and let the tests name the rest:
+
+1. Add the code to `_EXPECTED_LANGUAGES` in `tests/test_i18n.py`, in Home Assistant's spelling (`pt-BR`, `zh-Hans`). It is the one list of languages; every other place is held to it.
+2. Run the language tests. Every failure names a place that has no entry for the language yet:
+   ```bash
+   docker exec ha-maint sh -c 'cd /config && python -m pytest tests/test_i18n.py tests/test_language_coverage.py tests/test_template_i18n.py tests/test_release_zip.py tests/test_docs_counts_in_sync.py'
+   ```
+   - the files: the four folders above and `assist_sentences/responses/<lang>.json`
+   - the tables in the code: the logbook, the settings and test notification texts, the sidebar title, the names of the buy reminders, the template categories and the template catalog (`templates_i18n.py`), the region names (`data/regions/names_i18n.json`)
+   - the frontend: `SUPPORTED_LANGS` in `helpers/locale-core.ts`, the language's own name in `helpers/notification-languages.ts` and `const.py`, its date format in `langToLocale` (`styles.ts`)
+   - the choices, kept in `DECIDED` in `tests/test_language_coverage.py`: each list there (a decimal comma, a blank before `%`, filler words of its own for voice, …) needs the new language on one side
+   - the documents that count or list the languages
+3. Rebuild the frontend (`npm run build`): the panel reads `frontend/locales/<lang>.json`, which the build copies there.
+
+`tests/test_language_coverage.py` searches the sources for every list and table of languages by itself, so a table added later is covered without being registered anywhere.
+
+A pull request with only the translated JSON files is welcome too. Say so in its description; the rest can be added on top of it. CI does not run on a first pull request until a maintainer has approved it, so a missing check there is not a passed one.
 
 ## Commit messages
 
