@@ -76,6 +76,7 @@ _TEMPLATE_STRINGS: dict[str, dict[str, str]] = {
     "de": {"set_up": "bereits eingerichtet"},
     "cs": {"set_up": "již nastaveno"},
     "sk": {"set_up": "už nastavené"},
+    "sl": {"set_up": "že nastavljeno"},
     "da": {"set_up": "allerede oprettet"},
     "es": {"set_up": "ya configurado"},
     "fi": {"set_up": "jo käytössä"},

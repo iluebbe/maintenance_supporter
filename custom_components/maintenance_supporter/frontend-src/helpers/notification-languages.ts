@@ -27,6 +27,7 @@ export const NOTIFICATION_LANGUAGES: ReadonlyArray<readonly [string, string]> = 
   ["pt-br", "Português (Brasil)"],
   ["ru", "Русский"],
   ["sk", "Slovenčina"],
+  ["sl", "Slovenščina"],
   ["sv", "Svenska"],
   ["tr", "Türkçe"],
   ["uk", "Українська"],

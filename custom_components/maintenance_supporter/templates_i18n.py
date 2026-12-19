@@ -38,6 +38,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자동차",
         "tr": "Araba",
         "sk": "Auto",
+        "sl": "Avtomobil",
     },
     "Electric Car": {
         "de": "Elektroauto",
@@ -63,6 +64,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전기차",
         "tr": "Elektrikli Araba",
         "sk": "Elektromobil",
+        "sl": "Električni avtomobil",
     },
     "Bicycle": {
         "de": "Fahrrad",
@@ -88,6 +90,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자전거",
         "tr": "Bisiklet",
         "sk": "Bicykel",
+        "sl": "Kolo",
     },
     "Motorcycle": {
         "de": "Motorrad",
@@ -113,6 +116,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오토바이",
         "tr": "Motosiklet",
         "sk": "Motocykel",
+        "sl": "Motorno kolo",
     },
     "HVAC System": {
         "de": "Lüftungs-/Klimaanlage",
@@ -138,6 +142,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "HVAC 시스템",
         "tr": "HVAC Sistemi",
         "sk": "Klimatizácia a vzduchotechnika",
+        "sl": "Sistem HVAC",
     },
     "Water Heater": {
         "de": "Warmwasserbereiter",
@@ -163,6 +168,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "온수기",
         "tr": "Su Isıtıcısı",
         "sk": "Ohrievač vody",
+        "sl": "Grelnik vode",
     },
     "Water Softener": {
         "de": "Wasserenthärter",
@@ -188,6 +194,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연수기",
         "tr": "Su Yumuşatıcı",
         "sk": "Zmäkčovač vody",
+        "sl": "Mehčalec vode",
     },
     "Heating System": {
         "de": "Heizungsanlage",
@@ -213,6 +220,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난방 시스템",
         "tr": "Isıtma Sistemi",
         "sk": "Vykurovací systém",
+        "sl": "Ogrevalni sistem",
     },
     "Pool Pump": {
         "de": "Poolpumpe",
@@ -238,6 +246,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수영장 펌프",
         "tr": "Havuz Pompası",
         "sk": "Bazénové čerpadlo",
+        "sl": "Bazenska črpalka",
     },
     "Pool Water Treatment": {
         "de": "Poolwasserpflege",
@@ -263,6 +272,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수영장 수질 관리",
         "tr": "Havuz Suyu Arıtma",
         "sk": "Úprava bazénovej vody",
+        "sl": "Priprava bazenske vode",
     },
     "Lawn Mower": {
         "de": "Rasenmäher",
@@ -288,6 +298,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디깎이",
         "tr": "Çim Biçme Makinesi",
         "sk": "Kosačka",
+        "sl": "Kosilnica",
     },
     "Washing Machine": {
         "de": "Waschmaschine",
@@ -313,6 +324,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "세탁기",
         "tr": "Çamaşır Makinesi",
         "sk": "Práčka",
+        "sl": "Pralni stroj",
     },
     "Dishwasher": {
         "de": "Geschirrspüler",
@@ -338,6 +350,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "식기세척기",
         "tr": "Bulaşık Makinesi",
         "sk": "Umývačka riadu",
+        "sl": "Pomivalni stroj",
     },
     "Dryer": {
         "de": "Wäschetrockner",
@@ -363,6 +376,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "건조기",
         "tr": "Kurutma Makinesi",
         "sk": "Sušička",
+        "sl": "Sušilni stroj",
     },
     # ── Task names ──────────────────────────────────────────────────────────
     "Oil Change": {
@@ -389,6 +403,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "엔진 오일 교환",
         "tr": "Yağ Değişimi",
         "sk": "Výmena oleja",
+        "sl": "Menjava olja",
     },
     "Tire Rotation": {
         "de": "Reifen rotieren",
@@ -414,6 +429,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "타이어 위치 교환",
         "tr": "Lastik Rotasyonu",
         "sk": "Prehodenie pneumatík",
+        "sl": "Rotacija pnevmatik",
     },
     "Brake Inspection": {
         "de": "Bremsen prüfen",
@@ -439,6 +455,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브레이크 점검",
         "tr": "Fren Kontrolü",
         "sk": "Kontrola bŕzd",
+        "sl": "Pregled zavor",
     },
     "Air Filter": {
         "de": "Luftfilter",
@@ -464,6 +481,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "에어 필터",
         "tr": "Hava Filtresi",
         "sk": "Vzduchový filter",
+        "sl": "Zračni filter",
     },
     "Wiper Blades": {
         "de": "Scheibenwischer",
@@ -489,6 +507,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "와이퍼 블레이드",
         "tr": "Silecek Lastikleri",
         "sk": "Stierače",
+        "sl": "Metlice brisalcev",
     },
     "Chain Lubrication": {
         "de": "Kette schmieren",
@@ -514,6 +533,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체인 윤활",
         "tr": "Zincir Yağlama",
         "sk": "Mazanie reťaze",
+        "sl": "Mazanje verige",
     },
     "Tire Pressure Check": {
         "de": "Reifendruck prüfen",
@@ -539,6 +559,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "타이어 공기압 점검",
         "tr": "Lastik Basıncı Kontrolü",
         "sk": "Kontrola tlaku v pneumatikách",
+        "sl": "Preverjanje tlaka v pnevmatikah",
     },
     "Brake Adjustment": {
         "de": "Bremsen einstellen",
@@ -564,6 +585,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브레이크 조정",
         "tr": "Fren Ayarı",
         "sk": "Nastavenie bŕzd",
+        "sl": "Nastavitev zavor",
     },
     "Annual Service": {
         "de": "Jahresservice",
@@ -589,6 +611,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연간 정비",
         "tr": "Yıllık Servis",
         "sk": "Ročný servis",
+        "sl": "Letni servis",
     },
     "Chain Maintenance": {
         "de": "Kettenpflege",
@@ -614,6 +637,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체인 정비",
         "tr": "Zincir Bakımı",
         "sk": "Údržba reťaze",
+        "sl": "Vzdrževanje verige",
     },
     "Tire Inspection": {
         "de": "Reifen prüfen",
@@ -639,6 +663,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "타이어 점검",
         "tr": "Lastik Kontrolü",
         "sk": "Kontrola pneumatík",
+        "sl": "Pregled pnevmatik",
     },
     "Brake Fluid": {
         "de": "Bremsflüssigkeit",
@@ -664,6 +689,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브레이크액",
         "tr": "Fren Hidroliği",
         "sk": "Brzdová kvapalina",
+        "sl": "Zavorna tekočina",
     },
     "Filter Replacement": {
         "de": "Filterwechsel",
@@ -689,6 +715,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필터 교체",
         "tr": "Filtre Değişimi",
         "sk": "Výmena filtra",
+        "sl": "Zamenjava filtra",
     },
     "Duct Cleaning": {
         "de": "Luftkanäle reinigen",
@@ -714,6 +741,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덕트 청소",
         "tr": "Kanal Temizliği",
         "sk": "Čistenie potrubia",
+        "sl": "Čiščenje zračnih kanalov",
     },
     "Anode Rod Inspection": {
         "de": "Anodenstab prüfen",
@@ -739,6 +767,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "애노드봉 점검",
         "tr": "Anot Çubuğu Kontrolü",
         "sk": "Kontrola anódovej tyče",
+        "sl": "Pregled zaščitne anode",
     },
     "Flush Tank": {
         "de": "Tank spülen",
@@ -764,6 +793,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "탱크 배수 세척",
         "tr": "Depoyu Yıkama",
         "sk": "Prepláchnuť nádrž",
+        "sl": "Izperi rezervoar",
     },
     "Pressure Relief Valve Test": {
         "de": "Sicherheitsventil testen",
@@ -789,6 +819,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "압력 릴리프 밸브 테스트",
         "tr": "Basınç Tahliye Valfi Testi",
         "sk": "Test poistného ventilu",
+        "sl": "Preverjanje varnostnega ventila",
     },
     "Salt Refill": {
         "de": "Salz nachfüllen",
@@ -814,6 +845,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "소금 보충",
         "tr": "Tuz Dolumu",
         "sk": "Doplnenie soli",
+        "sl": "Dopolnitev soli",
     },
     "Resin Cleaning": {
         "de": "Harz reinigen",
@@ -839,6 +871,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "레진 세척",
         "tr": "Reçine Temizliği",
         "sk": "Čistenie živice",
+        "sl": "Čiščenje smole",
     },
     "Annual Inspection": {
         "de": "Jahresinspektion",
@@ -864,6 +897,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연간 점검",
         "tr": "Yıllık Kontrol",
         "sk": "Ročná kontrola",
+        "sl": "Letni pregled",
     },
     "Bleed Radiators": {
         "de": "Heizkörper entlüften",
@@ -889,6 +923,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라디에이터 공기 빼기",
         "tr": "Radyatörlerin Havasını Al",
         "sk": "Odvzdušniť radiátory",
+        "sl": "Odzrači radiatorje",
     },
     "Filter Cleaning": {
         "de": "Filter reinigen",
@@ -914,6 +949,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필터 청소",
         "tr": "Filtre Temizliği",
         "sk": "Čistenie filtra",
+        "sl": "Čiščenje filtra",
     },
     "Basket Cleaning": {
         "de": "Korb reinigen",
@@ -939,6 +975,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "바스켓 청소",
         "tr": "Sepet Temizliği",
         "sk": "Čistenie košíka",
+        "sl": "Čiščenje košarice",
     },
     "Seal Inspection": {
         "de": "Dichtung prüfen",
@@ -964,6 +1001,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "패킹 점검",
         "tr": "Conta Kontrolü",
         "sk": "Kontrola tesnení",
+        "sl": "Pregled tesnil",
     },
     "Water Test": {
         "de": "Wassertest",
@@ -989,6 +1027,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수질 검사",
         "tr": "Su Testi",
         "sk": "Test vody",
+        "sl": "Preverjanje vode",
     },
     "Shock Treatment": {
         "de": "Stoßchlorung",
@@ -1014,6 +1053,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "쇼크 처리",
         "tr": "Şok Klorlama",
         "sk": "Šoková úprava",
+        "sl": "Šok kloriranje",
     },
     "Filter Backwash": {
         "de": "Filter rückspülen",
@@ -1039,6 +1079,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필터 역세척",
         "tr": "Filtre Ters Yıkama",
         "sk": "Spätné preplachovanie filtra",
+        "sl": "Povratno pranje filtra",
     },
     "Blade Sharpening": {
         "de": "Messer schärfen",
@@ -1064,6 +1105,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "칼날 연마",
         "tr": "Bıçak Bileme",
         "sk": "Brúsenie nožov",
+        "sl": "Brušenje noža",
     },
     "Spark Plug": {
         "de": "Zündkerze",
@@ -1089,6 +1131,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "점화 플러그",
         "tr": "Buji",
         "sk": "Zapaľovacia sviečka",
+        "sl": "Vžigalna svečka",
     },
     "Drum Cleaning": {
         "de": "Trommel reinigen",
@@ -1114,6 +1157,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "드럼 세척",
         "tr": "Tambur Temizliği",
         "sk": "Čistenie bubna",
+        "sl": "Čiščenje bobna",
     },
     "Descaling": {
         "de": "Entkalken",
@@ -1139,6 +1183,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스케일 제거",
         "tr": "Kireç Çözme",
         "sk": "Odvápnenie",
+        "sl": "Odstranjevanje vodnega kamna",
     },
     "Door Seal Inspection": {
         "de": "Türdichtung prüfen",
@@ -1164,6 +1209,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "도어 패킹 점검",
         "tr": "Kapı Contası Kontrolü",
         "sk": "Kontrola tesnenia dvierok",
+        "sl": "Pregled tesnila vrat",
     },
     "Spray Arm Cleaning": {
         "de": "Sprüharme reinigen",
@@ -1189,6 +1235,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "분사 암 청소",
         "tr": "Püskürtme Kolu Temizliği",
         "sk": "Čistenie ostrekovacích ramien",
+        "sl": "Čiščenje pršilnih rok",
     },
     "Lint Filter Cleaning": {
         "de": "Flusensieb reinigen",
@@ -1214,6 +1261,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "보푸라기 필터 청소",
         "tr": "Hav Filtresi Temizliği",
         "sk": "Čistenie filtra na vlákna",
+        "sl": "Čiščenje filtra za vlakna",
     },
     "Condenser Cleaning": {
         "de": "Kondensator reinigen",
@@ -1239,6 +1287,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "응축기 청소",
         "tr": "Kondenser Temizliği",
         "sk": "Čistenie kondenzátora",
+        "sl": "Čiščenje kondenzatorja",
     },
     "Vent Inspection": {
         "de": "Abluft prüfen",
@@ -1264,6 +1313,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배기구 점검",
         "tr": "Havalandırma Kontrolü",
         "sk": "Kontrola odvetrania",
+        "sl": "Pregled odvoda zraka",
     },
     "Cabin Air Filter": {
         "de": "Innenraumfilter",
@@ -1289,6 +1339,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐빈 에어 필터",
         "tr": "Polen Filtresi",
         "sk": "Kabínový filter",
+        "sl": "Kabinski filter",
     },
     "Brake Service": {
         "de": "Bremsenservice",
@@ -1314,6 +1365,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브레이크 정비",
         "tr": "Fren Bakımı",
         "sk": "Servis bŕzd",
+        "sl": "Servis zavor",
     },
     "12V Battery Check": {
         "de": "12V-Batterie prüfen",
@@ -1339,6 +1391,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "12V 배터리 점검",
         "tr": "12V Akü Kontrolü",
         "sk": "Kontrola 12V batérie",
+        "sl": "Preverjanje baterije 12 V",
     },
     # ── Task notes ──────────────────────────────────────────────────────────
     "Change engine oil and filter.": {
@@ -1365,6 +1418,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "엔진 오일과 필터를 교환하세요.",
         "tr": "Motor yağını ve yağ filtresini değiştirin.",
         "sk": "Vymeňte motorový olej a filter.",
+        "sl": "Zamenjajte motorno olje in filter.",
     },
     "Regenerative braking leaves the discs underused — have them cleaned and exercised.": {
         "de": "Durch Rekuperation werden die Bremsscheiben kaum genutzt — reinigen und gangbar halten lassen.",
@@ -1390,6 +1444,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "회생 제동 때문에 브레이크 디스크가 잘 쓰이지 않습니다 — 디스크를 청소하고 작동시켜 관리해 주세요.",
         "tr": "Rejeneratif frenleme diskleri az kullanılmış bırakır — temizlenmelerini ve çalıştırılmalarını sağlayın.",
         "sk": "Pri rekuperačnom brzdení sa kotúče málo využívajú – nechajte ich vyčistiť a precvičiť.",
+        "sl": "Zaradi regenerativnega zaviranja se diski premalo uporabljajo – dajte jih očistiti in razgibati.",
     },
     "Drinking Water Filter": {
         "de": "Trinkwasserfilter",
@@ -1415,6 +1470,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "식수 필터",
         "tr": "İçme Suyu Filtresi",
         "sk": "Filter pitnej vody",
+        "sl": "Filter za pitno vodo",
     },
     "Houseplants": {
         "de": "Zimmerpflanzen",
@@ -1440,6 +1496,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실내 식물",
         "tr": "Ev Bitkileri",
         "sk": "Izbové rastliny",
+        "sl": "Sobne rastline",
     },
     "Bathroom Exhaust Fan": {
         "de": "Badezimmer-Abluftventilator",
@@ -1465,6 +1522,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "욕실 환풍기",
         "tr": "Banyo Aspiratörü",
         "sk": "Ventilátor v kúpeľni",
+        "sl": "Kopalniški odvodni ventilator",
     },
     "Kitchen Knives": {
         "de": "Küchenmesser",
@@ -1490,6 +1548,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "주방 칼",
         "tr": "Mutfak Bıçakları",
         "sk": "Kuchynské nože",
+        "sl": "Kuhinjski noži",
     },
     "Lawn Irrigation System": {
         "de": "Rasenbewässerung",
@@ -1515,6 +1574,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 관개 시스템",
         "tr": "Çim Sulama Sistemi",
         "sk": "Zavlažovací systém trávnika",
+        "sl": "Namakalni sistem za trato",
     },
     "Pressure Washer": {
         "de": "Hochdruckreiniger",
@@ -1540,6 +1600,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "고압 세척기",
         "tr": "Basınçlı Yıkama Makinesi",
         "sk": "Vysokotlakový čistič",
+        "sl": "Visokotlačni čistilnik",
     },
     "Espresso Machine": {
         "de": "Espressomaschine",
@@ -1565,6 +1626,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "에스프레소 머신",
         "tr": "Espresso Makinesi",
         "sk": "Espresso kávovar",
+        "sl": "Aparat za espresso",
     },
     "Robot Vacuum": {
         "de": "Saugroboter",
@@ -1590,6 +1652,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "로봇청소기",
         "tr": "Robot Süpürge",
         "sk": "Robotický vysávač",
+        "sl": "Robotski sesalnik",
     },
     "Mopping Robot Vacuum": {
         "de": "Wischsaugroboter",
@@ -1615,6 +1678,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "물걸레 로봇청소기",
         "tr": "Paspaslı Robot Süpürge",
         "sk": "Robotický vysávač s mopom",
+        "sl": "Robotski sesalnik z mopom",
     },
     "Cordless Vacuum": {
         "de": "Akku-Staubsauger",
@@ -1640,6 +1704,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "무선 청소기",
         "tr": "Kablosuz Süpürge",
         "sk": "Akumulátorový vysávač",
+        "sl": "Brezžični sesalnik",
     },
     "Sediment Pre-Filter": {
         "de": "Sediment-Vorfilter",
@@ -1665,6 +1730,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "침전물 전처리 필터",
         "tr": "Tortu Ön Filtresi",
         "sk": "Sedimentový predfilter",
+        "sl": "Sedimentni predfilter",
     },
     "Carbon Pre-Filter": {
         "de": "Aktivkohle-Vorfilter",
@@ -1690,6 +1756,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "카본 전처리 필터",
         "tr": "Karbon Ön Filtresi",
         "sk": "Uhlíkový predfilter",
+        "sl": "Ogleni predfilter",
     },
     "RO Membrane": {
         "de": "RO-Membran",
@@ -1715,6 +1782,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "RO 멤브레인",
         "tr": "RO Membranı",
         "sk": "RO membrána",
+        "sl": "Membrana RO",
     },
     "Post-Carbon Filter": {
         "de": "Nachkohle-Filter",
@@ -1740,6 +1808,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "포스트 카본 필터",
         "tr": "Son Karbon Filtresi",
         "sk": "Uhlíkový dofilter",
+        "sl": "Ogleni postfilter",
     },
     "Sanitize Filter Housings": {
         "de": "Filtergehäuse desinfizieren",
@@ -1765,6 +1834,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필터 하우징 소독",
         "tr": "Filtre Yuvalarını Dezenfekte Et",
         "sk": "Vydezinfikovať puzdrá filtrov",
+        "sl": "Razkuži ohišja filtrov",
     },
     "Watering": {
         "de": "Gießen",
@@ -1790,6 +1860,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "물 주기",
         "tr": "Sulama",
         "sk": "Polievanie",
+        "sl": "Zalivanje",
     },
     "Fertilizing": {
         "de": "Düngen",
@@ -1815,6 +1886,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "비료 주기",
         "tr": "Gübreleme",
         "sk": "Hnojenie",
+        "sl": "Gnojenje",
     },
     "Repotting Check": {
         "de": "Umtopf-Check",
@@ -1840,6 +1912,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "분갈이 점검",
         "tr": "Saksı Değişimi Kontrolü",
         "sk": "Kontrola presádzania",
+        "sl": "Preverjanje potrebe po presajanju",
     },
     "Clean Fan and Grille": {
         "de": "Ventilator und Gitter reinigen",
@@ -1865,6 +1938,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "팬과 그릴 청소",
         "tr": "Fanı ve Izgarayı Temizle",
         "sk": "Vyčistiť ventilátor a mriežku",
+        "sl": "Očisti ventilator in rešetko",
     },
     "Knife Sharpening": {
         "de": "Messer schärfen",
@@ -1890,6 +1964,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "칼 갈기",
         "tr": "Bıçakları Bileme",
         "sk": "Brúsenie nožov",
+        "sl": "Brušenje nožev",
     },
     "Honing": {
         "de": "Abziehen (Wetzstahl)",
@@ -1915,6 +1990,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "날 세우기(호닝)",
         "tr": "Masat Çekme",
         "sk": "Obťahovanie",
+        "sl": "Glajenje rezil",
     },
     "Winterize System": {
         "de": "System einwintern",
@@ -1940,6 +2016,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "월동 준비",
         "tr": "Sistemi Kışa Hazırla",
         "sk": "Zazimovať systém",
+        "sl": "Pripravi sistem na zimo",
     },
     "Spring Startup and Leak Check": {
         "de": "Frühjahrsstart und Dichtheitsprüfung",
@@ -1965,6 +2042,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "봄철 가동 및 누수 점검",
         "tr": "Bahar Açılışı ve Sızıntı Kontrolü",
         "sk": "Jarné spustenie a kontrola únikov",
+        "sl": "Spomladanski zagon in preverjanje tesnosti",
     },
     "Sprinkler Head Inspection": {
         "de": "Sprinklerköpfe prüfen",
@@ -1990,6 +2068,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스프링클러 헤드 점검",
         "tr": "Fıskiye Başlığı Kontrolü",
         "sk": "Kontrola postrekovačov",
+        "sl": "Pregled razpršilcev",
     },
     "Winter Storage": {
         "de": "Winterlagerung",
@@ -2015,6 +2094,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "겨울 보관",
         "tr": "Kışlık Depolama",
         "sk": "Zimné uskladnenie",
+        "sl": "Zimska hramba",
     },
     "Nozzle and Filter Cleaning": {
         "de": "Düse und Filter reinigen",
@@ -2040,6 +2120,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노즐 및 필터 청소",
         "tr": "Nozul ve Filtre Temizliği",
         "sk": "Čistenie trysky a filtra",
+        "sl": "Čiščenje šobe in filtra",
     },
     "Pump Oil Check": {
         "de": "Pumpenöl prüfen",
@@ -2065,6 +2146,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "펌프 오일 점검",
         "tr": "Pompa Yağı Kontrolü",
         "sk": "Kontrola oleja v čerpadle",
+        "sl": "Preverjanje olja v črpalki",
     },
     "Backflush Brew Group": {
         "de": "Brühgruppe rückspülen",
@@ -2090,6 +2172,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브루 그룹 백플러시",
         "tr": "Demleme Grubunu Ters Yıka",
         "sk": "Spätne prepláchnuť varnú jednotku",
+        "sl": "Povratno izperi kuhalno skupino",
     },
     "Water Filter": {
         "de": "Wasserfilter",
@@ -2115,6 +2198,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "정수 필터",
         "tr": "Su Filtresi",
         "sk": "Vodný filter",
+        "sl": "Vodni filter",
     },
     "Group Gasket": {
         "de": "Brühgruppendichtung",
@@ -2140,6 +2224,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "그룹 개스킷",
         "tr": "Grup Contası",
         "sk": "Tesnenie hlavy",
+        "sl": "Tesnilo kuhalne skupine",
     },
     "Clean Main Brush": {
         "de": "Hauptbürste reinigen",
@@ -2165,6 +2250,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "메인 브러시 청소",
         "tr": "Ana Fırçayı Temizle",
         "sk": "Vyčistiť hlavnú kefu",
+        "sl": "Očisti glavno krtačo",
     },
     "Replace Dust Bag": {
         "de": "Staubbeutel wechseln",
@@ -2190,6 +2276,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "먼지 봉투 교체",
         "tr": "Toz Torbasını Değiştir",
         "sk": "Vymeniť vrecko na prach",
+        "sl": "Zamenjaj vrečko za prah",
     },
     "Empty and Wash the Dust Bin": {
         "de": "Staubbehälter leeren und auswaschen",
@@ -2215,6 +2302,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "먼지통 비우고 세척하기",
         "tr": "Toz Haznesini Boşalt ve Yıka",
         "sk": "Vyprázdniť a umyť nádobu na prach",
+        "sl": "Izprazni in operi posodo za prah",
     },
     "Clean Pre-Filter, Cyclone and Mesh": {
         "de": "Vorfilter, Zyklon und Feinsieb reinigen",
@@ -2240,6 +2328,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프리필터·사이클론·메시 청소",
         "tr": "Ön Filtreyi, Siklonu ve Eleği Temizle",
         "sk": "Vyčistiť predfilter, cyklón a sieťku",
+        "sl": "Očisti predfilter, ciklon in mrežico",
     },
     "Check Nozzles and Tube for Blockages": {
         "de": "Düsen und Rohr auf Verstopfungen prüfen",
@@ -2265,6 +2354,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노즐과 흡입관 막힘 점검",
         "tr": "Başlıkları ve Boruyu Tıkanıklığa Karşı Kontrol Et",
         "sk": "Skontrolovať upchatie hubíc a trubice",
+        "sl": "Preveri, ali so nastavki in cev zamašeni",
     },
     "Cut hair and threads off the brush roll — scissors or a seam ripper help. Weekly with pets.": {
         "de": "Haare und Fäden von der Bürstenwalze schneiden — eine Schere oder ein Nahttrenner hilft. Mit Haustieren wöchentlich.",
@@ -2290,6 +2380,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브러시 롤에 감긴 머리카락과 실을 잘라 냅니다. 가위나 실뜯개가 편리합니다. 반려동물이 있으면 매주.",
         "tr": "Fırça rulosundaki saç ve iplikleri kesin — makas veya söküm bıçağı işe yarar. Evcil hayvan varsa haftada bir.",
         "sk": "Z valcovej kefy odstrihajte vlasy a nite – pomôžu nožnice alebo páračka. S domácimi zvieratami každý týždeň.",
+        "sl": "S krtačnega valja odrežite lase in niti – pomagajo škarje ali paralnik. Če imate hišne ljubljenčke, vsak teden.",
     },
     "Lukewarm water and a damp cloth; let it dry completely before it goes back in.": {
         "de": "Lauwarmes Wasser und ein feuchtes Tuch; vor dem Einsetzen vollständig trocknen lassen.",
@@ -2315,6 +2406,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미지근한 물과 젖은 천으로 닦고, 다시 끼우기 전에 완전히 말리세요.",
         "tr": "Ilık su ve nemli bir bez; yerine takmadan önce tamamen kurumasını bekleyin.",
         "sk": "Vlažná voda a vlhká handrička; pred vrátením nechajte úplne vyschnúť.",
+        "sl": "Mlačna voda in vlažna krpa; pred ponovno namestitvijo naj se popolnoma posuši.",
     },
     "Tap it out, rinse it if it is washable, and let it dry for at least 24 hours.": {
         "de": "Ausklopfen, waschbare Filter ausspülen und mindestens 24 Stunden trocknen lassen.",
@@ -2340,6 +2432,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "털어서 먼지를 빼고, 물세척이 가능하면 헹군 뒤 24시간 이상 말리세요.",
         "tr": "Silkeleyin, yıkanabiliyorsa durulayın ve en az 24 saat kurumaya bırakın.",
         "sk": "Vyklepte ho, ak je umývateľný, opláchnite ho a nechajte schnúť aspoň 24 hodín.",
+        "sl": "Iztrkajte ga, izperite, če je pralen, in pustite, da se suši vsaj 24 ur.",
     },
     "Clean Sensors": {
         "de": "Sensoren reinigen",
@@ -2365,6 +2458,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "센서 청소",
         "tr": "Sensörleri Temizle",
         "sk": "Vyčistiť senzory",
+        "sl": "Očisti senzorje",
     },
     "Empty Dirty Water Tank": {
         "de": "Schmutzwassertank leeren",
@@ -2390,6 +2484,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오수 탱크 비우기",
         "tr": "Kirli Su Tankını Boşalt",
         "sk": "Vyprázdniť nádrž na špinavú vodu",
+        "sl": "Izprazni posodo za umazano vodo",
     },
     "Clean Mop Tray": {
         "de": "Wischplatte reinigen",
@@ -2415,6 +2510,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "걸레 트레이 청소",
         "tr": "Paspas Tepsisini Temizle",
         "sk": "Vyčistiť podložku mopu",
+        "sl": "Očisti pladenj za mop",
     },
     "Wash Mop Pads": {
         "de": "Wischpads waschen",
@@ -2440,6 +2536,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "걸레 패드 세탁",
         "tr": "Paspas Pedlerini Yıka",
         "sk": "Vyprať mopovacie podložky",
+        "sl": "Operi krpe za pomivanje",
     },
     "Blow out and drain before the first frost. Tip: a sensor-based threshold trigger (below 3 °C on an outdoor temperature entity) makes this reminder frost-aware.": {
         "de": "Vor dem ersten Frost ausblasen und entleeren. Tipp: Ein sensorbasierter Schwellenwert-Trigger (unter 3 °C auf einer Außentemperatur-Entität) macht diese Erinnerung frostabhängig.",
@@ -2465,6 +2562,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "첫 서리가 내리기 전에 물을 불어내고 배수하세요. 팁: 실외 온도 엔티티에 센서 기반 임계값 트리거(3 °C 미만)를 설정하면 서리에 맞춰 알림을 받을 수 있습니다.",
         "tr": "İlk dondan önce hatları basınçlı havayla boşaltın ve suyunu alın. İpucu: sensöre dayalı bir eşik tetikleyicisi (dış sıcaklık varlığında 3 °C altı) bu hatırlatmayı don durumuna duyarlı hale getirir.",
         "sk": "Pred prvým mrazom vyfúkať a vypustiť. Tip: spúšťač s prahom zo senzora (pod 3 °C na entite vonkajšej teploty) urobí z tejto pripomienky upozornenie na mráz.",
+        "sl": "Pred prvo zmrzaljo izpihajte in izpraznite. Nasvet: sprožilec s pragom na podlagi senzorja (pod 3 °C pri entiteti zunanje temperature) poskrbi, da ta opomnik upošteva zmrzal.",
     },
     "Move to a frost-free spot before the first frost — trapped water cracks the pump. Tip: a sensor-based threshold trigger (below 3 °C) makes this reminder frost-aware.": {
         "de": "Vor dem ersten Frost frostfrei einlagern — Restwasser sprengt die Pumpe. Tipp: Ein sensorbasierter Schwellenwert-Trigger (unter 3 °C) macht diese Erinnerung frostabhängig.",
@@ -2490,6 +2588,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "첫 서리가 내리기 전에 서리가 없는 곳으로 옮기세요 — 남아 있는 물이 얼면 펌프가 파손됩니다. 팁: 센서 기반 임계값 트리거(3 °C 미만)를 설정하면 서리에 맞춰 알림을 받을 수 있습니다.",
         "tr": "İlk dondan önce dondan korunan bir yere taşıyın — içeride kalan su pompayı çatlatır. İpucu: sensöre dayalı bir eşik tetikleyicisi (3 °C altı) bu hatırlatmayı don durumuna duyarlı hale getirir.",
         "sk": "Pred prvým mrazom presuňte na miesto bez mrazu – zamrznutá voda roztrhne čerpadlo. Tip: spúšťač s prahom zo senzora (pod 3 °C) urobí z tejto pripomienky upozornenie na mráz.",
+        "sl": "Pred prvo zmrzaljo prestavite na mesto brez zmrzali – ujeta voda povzroči, da črpalka poči. Nasvet: sprožilec s pragom na podlagi senzorja (pod 3 °C) poskrbi, da ta opomnik upošteva zmrzal.",
     },
     "Interval depends on water hardness — descale more often with hard water.": {
         "de": "Intervall hängt von der Wasserhärte ab — bei hartem Wasser öfter entkalken.",
@@ -2515,6 +2614,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "주기는 물의 경도에 따라 다릅니다 — 경수라면 스케일 제거를 더 자주 하세요.",
         "tr": "Aralık su sertliğine bağlıdır — sert suda kireci daha sık çözün.",
         "sk": "Interval závisí od tvrdosti vody – pri tvrdej vode odvápňujte častejšie.",
+        "sl": "Interval je odvisen od trdote vode – pri trdi vodi vodni kamen odstranjujte pogosteje.",
     },
     "Many docks don't warn when the bag is full — a schedule beats a surprise.": {
         "de": "Viele Stationen warnen nicht, wenn der Beutel voll ist — ein fester Rhythmus schlägt die Überraschung.",
@@ -2540,6 +2640,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "많은 도크는 먼지 봉투가 가득 차도 경고하지 않습니다 — 일정으로 관리하면 갑작스러운 낭패를 피할 수 있습니다.",
         "tr": "Birçok istasyon torba dolduğunda uyarı vermez — bir plan, sürprizden iyidir.",
         "sk": "Mnohé stanice neupozornia, keď je vrecko plné – plán je lepší ako prekvapenie.",
+        "sl": "Številne postaje ne opozorijo, ko je vrečka polna – urnik je boljši od presenečenja.",
     },
     "E-Bike": {
         "de": "E-Bike",
@@ -2565,6 +2666,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전기 자전거",
         "tr": "E-Bisiklet",
         "sk": "Elektrobicykel",
+        "sl": "Električno kolo",
     },
     "Smoke & CO Detectors": {
         "de": "Rauch- & CO-Melder",
@@ -2590,6 +2692,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연기·CO 감지기",
         "tr": "Duman ve CO Dedektörleri",
         "sk": "Detektory dymu a CO",
+        "sl": "Javljalniki dima in CO",
     },
     "Bathroom": {
         "de": "Badezimmer",
@@ -2615,6 +2718,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "욕실",
         "tr": "Banyo",
         "sk": "Kúpeľňa",
+        "sl": "Kopalnica",
     },
     "Bedroom": {
         "de": "Schlafzimmer",
@@ -2640,6 +2744,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "침실",
         "tr": "Yatak Odası",
         "sk": "Spálňa",
+        "sl": "Spalnica",
     },
     "Kitchen": {
         "de": "Küche",
@@ -2665,6 +2770,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "주방",
         "tr": "Mutfak",
         "sk": "Kuchyňa",
+        "sl": "Kuhinja",
     },
     "House Exterior": {
         "de": "Haus außen",
@@ -2690,6 +2796,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "주택 외부",
         "tr": "Ev Dış Cephesi",
         "sk": "Exteriér domu",
+        "sl": "Zunanjost hiše",
     },
     "Battery Care Check": {
         "de": "Akku-Pflege-Check",
@@ -2715,6 +2822,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배터리 관리 점검",
         "tr": "Batarya Bakım Kontrolü",
         "sk": "Kontrola starostlivosti o batériu",
+        "sl": "Preverjanje nege baterije",
     },
     "Test Detectors": {
         "de": "Melder testen",
@@ -2740,6 +2848,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "감지기 테스트",
         "tr": "Dedektörleri Test Et",
         "sk": "Otestovať detektory",
+        "sl": "Preveri javljalnike",
     },
     "Replace Detector Batteries": {
         "de": "Melder-Batterien wechseln",
@@ -2765,6 +2874,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "감지기 배터리 교체",
         "tr": "Dedektör Pillerini Değiştir",
         "sk": "Vymeniť batérie v detektoroch",
+        "sl": "Zamenjaj baterije v javljalnikih",
     },
     "Replace Detectors": {
         "de": "Melder austauschen",
@@ -2790,6 +2900,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "감지기 교체",
         "tr": "Dedektörleri Değiştir",
         "sk": "Vymeniť detektory",
+        "sl": "Zamenjaj javljalnike",
     },
     "Clean Bathroom": {
         "de": "Bad putzen",
@@ -2815,6 +2926,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "욕실 청소",
         "tr": "Banyoyu Temizle",
         "sk": "Upratať kúpeľňu",
+        "sl": "Očisti kopalnico",
     },
     "Change Towels": {
         "de": "Handtücher wechseln",
@@ -2840,6 +2952,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수건 교체",
         "tr": "Havluları Değiştir",
         "sk": "Vymeniť uteráky",
+        "sl": "Zamenjaj brisače",
     },
     "Refill Soap Dispensers": {
         "de": "Seifenspender auffüllen",
@@ -2865,6 +2978,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "비누 디스펜서 보충",
         "tr": "Sabunlukları Doldur",
         "sk": "Doplniť dávkovače mydla",
+        "sl": "Napolni dozirnike za milo",
     },
     "Wash Bath Mats": {
         "de": "Badematten waschen",
@@ -2890,6 +3004,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "욕실 매트 세탁",
         "tr": "Banyo Paspaslarını Yıka",
         "sk": "Vyprať kúpeľňové predložky",
+        "sl": "Operi kopalniške preproge",
     },
     "Check Silicone Seals": {
         "de": "Silikonfugen prüfen",
@@ -2915,6 +3030,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실리콘 실링 점검",
         "tr": "Silikon Derzleri Kontrol Et",
         "sk": "Skontrolovať silikónové tesnenia",
+        "sl": "Preveri silikonske fuge",
     },
     "Change Bed Linen": {
         "de": "Bettwäsche wechseln",
@@ -2940,6 +3056,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "침구 교체",
         "tr": "Nevresimleri Değiştir",
         "sk": "Vymeniť posteľnú bielizeň",
+        "sl": "Zamenjaj posteljnino",
     },
     "Rotate Mattress": {
         "de": "Matratze wenden",
@@ -2965,6 +3082,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "매트리스 돌리기",
         "tr": "Yatağı Çevir",
         "sk": "Otočiť matrac",
+        "sl": "Obrni vzmetnico",
     },
     "Wash Pillows and Duvets": {
         "de": "Kissen und Decken waschen",
@@ -2990,6 +3108,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "베개와 이불 세탁",
         "tr": "Yastıkları ve Yorganları Yıka",
         "sk": "Vyprať vankúše a periny",
+        "sl": "Operi vzglavnike in odeje",
     },
     "Clean Refrigerator": {
         "de": "Kühlschrank reinigen",
@@ -3015,6 +3134,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "냉장고 청소",
         "tr": "Buzdolabını Temizle",
         "sk": "Vyčistiť chladničku",
+        "sl": "Očisti hladilnik",
     },
     "Defrost Freezer": {
         "de": "Gefrierschrank abtauen",
@@ -3040,6 +3160,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "냉동고 성에 제거",
         "tr": "Dondurucunun Buzunu Çöz",
         "sk": "Odmraziť mrazničku",
+        "sl": "Odtali zamrzovalnik",
     },
     "Range Hood Filter": {
         "de": "Dunstabzugshauben-Filter",
@@ -3065,6 +3186,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "레인지 후드 필터",
         "tr": "Davlumbaz Filtresi",
         "sk": "Filter digestora",
+        "sl": "Filter kuhinjske nape",
     },
     "Oven Cleaning": {
         "de": "Backofen reinigen",
@@ -3090,6 +3212,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오븐 청소",
         "tr": "Fırın Temizliği",
         "sk": "Čistenie rúry",
+        "sl": "Čiščenje pečice",
     },
     "Clean Gutters": {
         "de": "Dachrinnen reinigen",
@@ -3115,6 +3238,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "빗물받이 청소",
         "tr": "Yağmur Oluklarını Temizle",
         "sk": "Vyčistiť odkvapy",
+        "sl": "Očisti žlebove",
     },
     "Roof Inspection": {
         "de": "Dach prüfen",
@@ -3140,6 +3264,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 점검",
         "tr": "Çatı Kontrolü",
         "sk": "Kontrola strechy",
+        "sl": "Pregled strehe",
     },
     "Clean Windows": {
         "de": "Fenster putzen",
@@ -3165,6 +3290,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "창문 청소",
         "tr": "Camları Temizle",
         "sk": "Umyť okná",
+        "sl": "Očisti okna",
     },
     "Store the battery at 30–80% charge and away from frost — long-term storage full or empty ages the cells.": {
         "de": "Akku bei 30–80 % Ladung und frostfrei lagern — dauerhaft voll oder leer altern die Zellen.",
@@ -3190,6 +3316,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배터리는 30–80% 충전 상태로 서리를 피해 보관하세요 — 완전 충전이나 완전 방전 상태로 장기 보관하면 셀이 노화됩니다.",
         "tr": "Bataryayı %30–80 şarjla ve dondan uzakta saklayın — uzun süre tam dolu veya tamamen boş saklamak hücreleri yaşlandırır.",
         "sk": "Batériu skladujte nabitú na 30–80 % a mimo mrazu – dlhodobé skladovanie plnej alebo prázdnej batérie urýchľuje starnutie článkov.",
+        "sl": "Baterijo hranite pri 30–80 % napolnjenosti in zaščiteno pred zmrzaljo – dolgotrajno shranjevanje polne ali prazne baterije pospeši staranje celic.",
     },
     "Smoke detectors expire — most sensors are rated for 10 years from the date printed on the unit.": {
         "de": "Rauchmelder haben ein Ablaufdatum — die meisten Sensoren sind ab dem aufgedruckten Datum 10 Jahre zugelassen.",
@@ -3215,6 +3342,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연기 감지기에는 수명이 있습니다 — 대부분의 센서는 기기에 인쇄된 날짜로부터 10년까지 사용하도록 정해져 있습니다.",
         "tr": "Duman dedektörlerinin ömrü dolar — çoğu sensör, cihazın üzerinde yazan tarihten itibaren 10 yıl için derecelendirilmiştir.",
         "sk": "Detektory dymu majú obmedzenú životnosť – väčšina senzorov je dimenzovaná na 10 rokov od dátumu vytlačeného na zariadení.",
+        "sl": "Javljalnikom dima poteče rok uporabe – večina senzorjev je predvidena za 10 let od datuma, natisnjenega na napravi.",
     },
     "Replace Main Brush": {
         "de": "Hauptbürste ersetzen",
@@ -3240,6 +3368,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "메인 브러시 교체",
         "tr": "Ana Fırçayı Değiştir",
         "sk": "Vymeniť hlavnú kefu",
+        "sl": "Zamenjaj glavno krtačo",
     },
     "Replace Side Brush": {
         "de": "Seitenbürste ersetzen",
@@ -3265,6 +3394,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "사이드 브러시 교체",
         "tr": "Yan Fırçayı Değiştir",
         "sk": "Vymeniť bočnú kefu",
+        "sl": "Zamenjaj stransko krtačo",
     },
     "Replace Filter": {
         "de": "Filter ersetzen",
@@ -3290,6 +3420,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필터 교체",
         "tr": "Filtreyi Değiştir",
         "sk": "Vymeniť filter",
+        "sl": "Zamenjaj filter",
     },
     "Replace Secondary Filter": {
         "de": "Sekundärfilter ersetzen",
@@ -3315,6 +3446,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "보조 필터 교체",
         "tr": "İkincil Filtreyi Değiştir",
         "sk": "Vymeniť sekundárny filter",
+        "sl": "Zamenjaj sekundarni filter",
     },
     "Replace Silver-ion Module": {
         "de": "Silberionen-Modul ersetzen",
@@ -3340,6 +3472,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "은이온 모듈 교체",
         "tr": "Gümüş İyon Modülünü Değiştir",
         "sk": "Vymeniť modul so striebornými iónmi",
+        "sl": "Zamenjaj modul s srebrovimi ioni",
     },
     "Replace Ink or Toner": {
         "de": "Tinte oder Toner ersetzen",
@@ -3365,6 +3498,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잉크 또는 토너 교체",
         "tr": "Mürekkebi veya Toneri Değiştir",
         "sk": "Vymeniť atrament alebo toner",
+        "sl": "Zamenjaj črnilo ali toner",
     },
     "Replace Toner": {
         "de": "Toner ersetzen",
@@ -3390,6 +3524,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "토너 교체",
         "tr": "Toneri Değiştir",
         "sk": "Vymeniť toner",
+        "sl": "Zamenjaj toner",
     },
     "Replace Drum Unit": {
         "de": "Trommeleinheit ersetzen",
@@ -3415,6 +3550,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "드럼 유닛 교체",
         "tr": "Drum Ünitesini Değiştir",
         "sk": "Vymeniť valcovú jednotku",
+        "sl": "Zamenjaj enoto bobna",
     },
     "Replace Belt Unit": {
         "de": "Transfereinheit ersetzen",
@@ -3440,6 +3576,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨트 유닛 교체",
         "tr": "Kayış Ünitesini Değiştir",
         "sk": "Vymeniť pásovú jednotku",
+        "sl": "Zamenjaj enoto traku",
     },
     "Replace Fuser": {
         "de": "Fixiereinheit ersetzen",
@@ -3465,6 +3602,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "퓨저(정착기) 교체",
         "tr": "Fuser Ünitesini Değiştir",
         "sk": "Vymeniť fixačnú jednotku",
+        "sl": "Zamenjaj fiksirno enoto",
     },
     "Lawn Care": {
         "de": "Rasenpflege",
@@ -3490,6 +3628,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 관리",
         "tr": "Çim Bakımı",
         "sk": "Starostlivosť o trávnik",
+        "sl": "Nega trate",
     },
     "Hedge Care": {
         "de": "Heckenpflege",
@@ -3515,6 +3654,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "생울타리 관리",
         "tr": "Çit Bakımı",
         "sk": "Starostlivosť o živý plot",
+        "sl": "Nega žive meje",
     },
     "Mowing": {
         "de": "Mähen",
@@ -3540,6 +3680,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 깎기",
         "tr": "Çim Biçme",
         "sk": "Kosenie",
+        "sl": "Košnja",
     },
     "Fertilising": {
         "de": "Düngen",
@@ -3565,6 +3706,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "비료 주기",
         "tr": "Gübreleme",
         "sk": "Hnojenie",
+        "sl": "Gnojenje",
     },
     "Scarifying": {
         "de": "Vertikutieren",
@@ -3590,6 +3732,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "태치 제거(스카리파잉)",
         "tr": "Keçe Alma (Skarifikasyon)",
         "sk": "Vertikutácia",
+        "sl": "Vertikutiranje",
     },
     "Aerating": {
         "de": "Aerifizieren",
@@ -3615,6 +3758,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "통기 작업(에어레이션)",
         "tr": "Havalandırma",
         "sk": "Prevzdušňovanie",
+        "sl": "Prezračevanje",
     },
     "Overseeding": {
         "de": "Nachsäen",
@@ -3640,6 +3784,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덧파종",
         "tr": "Takviye Tohumlama",
         "sk": "Dosievanie",
+        "sl": "Dosetev",
     },
     "Weeding": {
         "de": "Unkraut jäten",
@@ -3665,6 +3810,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잡초 제거",
         "tr": "Yabani Ot Temizliği",
         "sk": "Plenie",
+        "sl": "Pletje",
     },
     "Trimming": {
         "de": "Schneiden",
@@ -3690,6 +3836,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "다듬기",
         "tr": "Kırpma",
         "sk": "Strihanie",
+        "sl": "Obrezovanje",
     },
     "Mulching": {
         "de": "Mulchen",
@@ -3715,6 +3862,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "멀칭",
         "tr": "Malçlama",
         "sk": "Mulčovanie",
+        "sl": "Mulčenje",
     },
     "During the growing season — preset to April–October (mirrored in the southern hemisphere, all year where there is no winter); adjust it in the task dialog.": {
         "de": "Während der Wachstumssaison — voreingestellt auf April–Oktober (auf der Südhalbkugel gespiegelt, ganzjährig, wo es keinen Winter gibt); im Aufgaben-Dialog anpassbar.",
@@ -3740,6 +3888,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "생육기 동안 — 4월~10월로 미리 설정됨(남반구에서는 반대로, 겨울이 없는 곳은 연중); 작업 대화 상자에서 조정하세요.",
         "tr": "Büyüme mevsimi boyunca — Nisan–Ekim olarak önceden ayarlı (güney yarımkürede tersine çevrilir, kışın olmadığı yerlerde tüm yıl); görev penceresinde değiştirebilirsiniz.",
         "sk": "Počas vegetačného obdobia – prednastavené na apríl – október (na južnej pologuli zrkadlovo, celoročne tam, kde nie je zima); upravte v dialógu úlohy.",
+        "sl": "V rastni sezoni – prednastavljeno na april–oktober (na južni polobli zrcalno, vse leto tam, kjer ni zime); prilagodite v pogovornem oknu opravila.",
     },
     "In dry periods — a soil-moisture or rain sensor makes a good sensor trigger instead of the fixed interval.": {
         "de": "In Trockenperioden — ein Bodenfeuchte- oder Regensensor eignet sich als Sensor-Trigger statt des festen Intervalls.",
@@ -3765,6 +3914,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "건조한 시기에 하세요 — 고정 주기 대신 토양 수분 센서나 강우 센서를 트리거로 사용하면 좋습니다.",
         "tr": "Kurak dönemlerde — toprak nemi veya yağmur sensörü, sabit aralık yerine iyi bir sensör tetikleyicisi olur.",
         "sk": "V suchých obdobiach – namiesto pevného intervalu je vhodným spúšťačom senzor vlhkosti pôdy alebo dažďa.",
+        "sl": "V sušnih obdobjih – senzor vlažnosti tal ali dežja je dober senzorski sprožilec namesto fiksnega intervala.",
     },
     "1–3 times per year depending on the species — mind local rules protecting nesting birds in spring.": {
         "de": "1–3× pro Jahr je nach Art — im Frühjahr die Schutzregeln für nistende Vögel beachten.",
@@ -3790,6 +3940,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수종에 따라 연 1–3회 — 봄철 둥지를 튼 새를 보호하는 지역 규정에 유의하세요.",
         "tr": "Türe bağlı olarak yılda 1–3 kez — ilkbaharda yuva yapan kuşları koruyan yerel kurallara dikkat edin.",
         "sk": "1 – 3-krát ročne podľa druhu – na jar dbajte na miestne predpisy na ochranu hniezdiacich vtákov.",
+        "sl": "1–3-krat na leto, odvisno od vrste – spomladi upoštevajte lokalna pravila za zaščito gnezdečih ptic.",
     },
     "Robot Lawn Mower": {
         "de": "Mähroboter",
@@ -3815,6 +3966,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "로봇 잔디깎이",
         "tr": "Robot Çim Biçme Makinesi",
         "sk": "Robotická kosačka",
+        "sl": "Robotska kosilnica",
     },
     "Replace Blades": {
         "de": "Messer ersetzen",
@@ -3840,6 +3992,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "칼날 교체",
         "tr": "Bıçakları Değiştir",
         "sk": "Vymeniť nože",
+        "sl": "Zamenjaj rezila",
     },
     "Clean Undercarriage": {
         "de": "Unterboden reinigen",
@@ -3865,6 +4018,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "하부 청소",
         "tr": "Alt Kısmı Temizle",
         "sk": "Vyčistiť spodok",
+        "sl": "Očisti podvozje",
     },
     "Clean Charging Contacts": {
         "de": "Ladekontakte reinigen",
@@ -3890,6 +4044,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "충전 단자 청소",
         "tr": "Şarj Kontaklarını Temizle",
         "sk": "Vyčistiť nabíjacie kontakty",
+        "sl": "Očisti polnilne kontakte",
     },
     "Replace Mop Pads": {
         "de": "Wischpads ersetzen",
@@ -3915,6 +4070,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "걸레 패드 교체",
         "tr": "Paspas Pedlerini Değiştir",
         "sk": "Vymeniť mopovacie podložky",
+        "sl": "Zamenjaj krpe za pomivanje",
     },
     "Dull pivoting blades tear the grass instead of cutting it — supported integrations expose blade-usage sensors that can trigger this instead of the calendar.": {
         "de": "Stumpfe Pendelmesser reißen das Gras statt zu schneiden — unterstützte Integrationen liefern Messer-Nutzungssensoren, die statt des Kalenders triggern können.",
@@ -3940,6 +4096,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "무뎌진 회전 칼날은 잔디를 자르는 대신 찢습니다 — 지원되는 통합구성요소는 칼날 사용량 센서를 제공하므로 달력 대신 이를 트리거로 사용할 수 있습니다.",
         "tr": "Körelmiş döner bıçaklar çimi kesmek yerine yırtar — desteklenen entegrasyonlar, takvim yerine bunu tetikleyebilecek bıçak kullanım sensörleri sunar.",
         "sk": "Tupé otočné nože trávu trhajú namiesto rezania – podporované integrácie poskytujú senzory opotrebenia nožov, ktoré to môžu spúšťať namiesto kalendára.",
+        "sl": "Topa vrtljiva rezila travo trgajo, namesto da bi jo rezala – podprte integracije ponujajo senzorje uporabe rezil, ki lahko to sprožijo namesto koledarja.",
     },
     "Store indoors over winter with the battery at partial charge — frost and a fully drained battery both age the cells.": {
         "de": "Über den Winter drinnen lagern, Akku teilgeladen — Frost und ein leerer Akku altern die Zellen.",
@@ -3965,6 +4122,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "겨울에는 배터리를 일부만 충전한 상태로 실내에 보관하세요 — 서리와 완전 방전 모두 셀을 노화시킵니다.",
         "tr": "Kışın, batarya kısmen şarjlıyken iç mekânda saklayın — don da tamamen boşalmış batarya da hücreleri yaşlandırır.",
         "sk": "Cez zimu skladujte vo vnútri s čiastočne nabitou batériou – mráz aj úplne vybitá batéria urýchľujú starnutie článkov.",
+        "sl": "Čez zimo hranite v zaprtem prostoru z delno napolnjeno baterijo – zmrzal in popolnoma izpraznjena baterija pospešita staranje celic.",
     },
     "Replace Water Filter": {
         "de": "Wasserfilter ersetzen",
@@ -3990,6 +4148,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "정수 필터 교체",
         "tr": "Su Filtresini Değiştir",
         "sk": "Vymeniť vodný filter",
+        "sl": "Zamenjaj vodni filter",
     },
     "Clean Tub": {
         "de": "Trommel reinigen",
@@ -4015,6 +4174,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "세탁조 청소",
         "tr": "Kazanı Temizle",
         "sk": "Vyčistiť bubon",
+        "sl": "Očisti boben",
     },
     "Refill Salt": {
         "de": "Salz nachfüllen",
@@ -4040,6 +4200,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "소금 보충",
         "tr": "Tuz Doldur",
         "sk": "Doplniť soľ",
+        "sl": "Dopolni sol",
     },
     "Refill Rinse Aid": {
         "de": "Klarspüler nachfüllen",
@@ -4065,6 +4226,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "린스 보충",
         "tr": "Parlatıcı Doldur",
         "sk": "Doplniť leštidlo",
+        "sl": "Dopolni sredstvo za izpiranje",
     },
     "Descale Appliance": {
         "de": "Gerät entkalken",
@@ -4090,6 +4252,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가전 스케일 제거",
         "tr": "Cihazın Kirecini Çöz",
         "sk": "Odvápniť spotrebič",
+        "sl": "Odstrani vodni kamen iz aparata",
     },
     "Clean Appliance": {
         "de": "Gerät reinigen",
@@ -4115,6 +4278,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가전 청소",
         "tr": "Cihazı Temizle",
         "sk": "Vyčistiť spotrebič",
+        "sl": "Očisti aparat",
     },
     "Clean Grease Filter": {
         "de": "Fettfilter reinigen",
@@ -4140,6 +4304,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "기름때 필터 청소",
         "tr": "Yağ Filtresini Temizle",
         "sk": "Vyčistiť tukový filter",
+        "sl": "Očisti maščobni filter",
     },
     "3D Printer": {
         "de": "3D-Drucker",
@@ -4165,6 +4330,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "3D 프린터",
         "tr": "3D Yazıcı",
         "sk": "3D tlačiareň",
+        "sl": "3D-tiskalnik",
     },
     "Clean Print Bed": {
         "de": "Druckbett reinigen",
@@ -4190,6 +4356,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프린트 베드 청소",
         "tr": "Baskı Tablasını Temizle",
         "sk": "Vyčistiť tlačovú podložku",
+        "sl": "Očisti tiskalno podlago",
     },
     "Clean or Replace Nozzle": {
         "de": "Düse reinigen oder ersetzen",
@@ -4215,6 +4382,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노즐 청소 또는 교체",
         "tr": "Nozulu Temizle veya Değiştir",
         "sk": "Vyčistiť alebo vymeniť trysku",
+        "sl": "Očisti ali zamenjaj šobo",
     },
     "Lubricate Rails and Rods": {
         "de": "Schienen und Wellen schmieren",
@@ -4240,6 +4408,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "레일 및 로드 윤활",
         "tr": "Rayları ve Milleri Yağla",
         "sk": "Namazať vedenia a tyče",
+        "sl": "Namaži vodila in palice",
     },
     "Check Belt Tension": {
         "de": "Riemenspannung prüfen",
@@ -4265,6 +4434,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨트 장력 점검",
         "tr": "Kayış Gerginliğini Kontrol Et",
         "sk": "Skontrolovať napnutie remeňov",
+        "sl": "Preveri napetost jermenov",
     },
     "Dry Filament Stock": {
         "de": "Filamentvorrat trocknen",
@@ -4290,6 +4460,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필라멘트 건조",
         "tr": "Filament Stoğunu Kurut",
         "sk": "Vysušiť zásobu filamentu",
+        "sl": "Posuši zalogo filamenta",
     },
     "Grease and dust ruin first-layer adhesion — clean with isopropyl alcohol, not household cleaners.": {
         "de": "Fett und Staub ruinieren die Haftung der ersten Schicht — mit Isopropanol reinigen, nicht mit Haushaltsreinigern.",
@@ -4315,6 +4486,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "유분과 먼지는 첫 레이어 접착을 망칩니다 — 가정용 세제가 아닌 이소프로필 알코올로 청소하세요.",
         "tr": "Yağ ve toz ilk katman yapışmasını bozar — ev temizleyicileriyle değil, izopropil alkolle temizleyin.",
         "sk": "Mastnota a prach ničia priľnavosť prvej vrstvy – čistite izopropylalkoholom, nie bežnými čistiacimi prostriedkami.",
+        "sl": "Maščoba in prah uničita oprijem prve plasti – čistite z izopropilnim alkoholom, ne z gospodinjskimi čistili.",
     },
     "Follow the manufacturer's lubricant spec — the wrong grease attracts dust and wears the bearings faster.": {
         "de": "Schmiermittel-Vorgabe des Herstellers beachten — falsches Fett zieht Staub an und verschleißt die Lager schneller.",
@@ -4340,6 +4512,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "제조사의 윤활유 사양을 따르세요 — 잘못된 그리스는 먼지를 끌어들여 베어링을 더 빨리 마모시킵니다.",
         "tr": "Üreticinin yağlayıcı önerisine uyun — yanlış gres toz çeker ve rulmanları daha hızlı aşındırır.",
         "sk": "Dodržiavajte mazivo predpísané výrobcom – nesprávne mazivo priťahuje prach a ložiská sa rýchlejšie opotrebujú.",
+        "sl": "Upoštevajte proizvajalčeve zahteve glede maziva – napačna mast privlači prah in hitreje obrablja ležaje.",
     },
     "Moist filament pops and strings — hygroscopic materials (PETG, PA, TPU) need drying well before PLA does.": {
         "de": "Feuchtes Filament knistert und zieht Fäden — hygroskopische Materialien (PETG, PA, TPU) brauchen Trocknung deutlich früher als PLA.",
@@ -4365,6 +4538,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "습기 찬 필라멘트는 기포와 스트링을 만듭니다 — 흡습성 소재(PETG, PA, TPU)는 PLA보다 훨씬 먼저 건조가 필요합니다.",
         "tr": "Nemli filament baskıda patlama ve iplik yapar — higroskopik malzemelerin (PETG, PA, TPU) kurutulması PLA'dan çok daha önce gerekir.",
         "sk": "Vlhký filament praská a ťahá vlákna – hygroskopické materiály (PETG, PA, TPU) treba sušiť oveľa skôr ako PLA.",
+        "sl": "Vlažen filament poka in vleče nitke – higroskopne materiale (PETG, PA, TPU) je treba sušiti precej prej kot PLA.",
     },
     "Refill Detergent": {
         "de": "Waschmittel nachfüllen",
@@ -4390,6 +4564,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "세제 보충",
         "tr": "Deterjan Doldur",
         "sk": "Doplniť čistiaci prostriedok",
+        "sl": "Dopolni detergent",
     },
     "Clean Carbon Rods": {
         "de": "Carbon-Stangen reinigen",
@@ -4415,6 +4590,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "카본 로드 청소",
         "tr": "Karbon Çubukları Temizle",
         "sk": "Vyčistiť uhlíkové tyčinky",
+        "sl": "Očisti karbonske palice",
     },
     "Replace Purge Wiper": {
         "de": "Purge-Wiper ersetzen",
@@ -4440,6 +4616,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "퍼지 와이퍼 교체",
         "tr": "Temizleme Sileceğini Değiştir",
         "sk": "Vymeniť čistiacu stierku",
+        "sl": "Zamenjaj brisalec šobe",
     },
     "Replace Desiccant": {
         "de": "Trockenmittel ersetzen",
@@ -4465,6 +4642,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "제습제 교체",
         "tr": "Nem Alıcıyı Değiştir",
         "sk": "Vymeniť vysúšadlo",
+        "sl": "Zamenjaj sušilno sredstvo",
     },
     "Storage Cleanup": {
         "de": "Speicher aufräumen",
@@ -4490,6 +4668,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "저장 공간 정리",
         "tr": "Depolama Temizliği",
         "sk": "Uvoľniť úložisko",
+        "sl": "Čiščenje shrambe podatkov",
     },
     "Inspect Cable and Plug": {
         "de": "Kabel und Stecker prüfen",
@@ -4515,6 +4694,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "케이블 및 플러그 점검",
         "tr": "Kabloyu ve Fişi Kontrol Et",
         "sk": "Skontrolovať kábel a zástrčku",
+        "sl": "Preglej kabel in vtič",
     },
     "Refill Heating Water": {
         "de": "Heizungswasser nachfüllen",
@@ -4540,6 +4720,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난방수 보충",
         "tr": "Isıtma Suyunu Doldur",
         "sk": "Doplniť vodu do vykurovania",
+        "sl": "Dopolni ogrevalno vodo",
     },
     "Check Plant": {
         "de": "Pflanze prüfen",
@@ -4565,6 +4746,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "식물 확인",
         "tr": "Bitkiyi Kontrol Et",
         "sk": "Skontrolovať rastlinu",
+        "sl": "Preveri rastlino",
     },
     "Cat Litter Box": {
         "de": "Katzenklo",
@@ -4590,6 +4772,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "고양이 화장실",
         "tr": "Kedi Kumu Kabı",
         "sk": "Mačací záchod",
+        "sl": "Mačje stranišče",
     },
     "Scoop Litter": {
         "de": "Klo säubern (Klumpen)",
@@ -4615,6 +4798,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배설물 치우기",
         "tr": "Kumu Küreyle Temizle",
         "sk": "Vybrať exkrementy",
+        "sl": "Počisti pesek",
     },
     "Change Litter": {
         "de": "Streu wechseln",
@@ -4640,6 +4824,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "모래 전체 교체",
         "tr": "Kumu Değiştir",
         "sk": "Vymeniť podstielku",
+        "sl": "Zamenjaj pesek",
     },
     "Wash Litter Box": {
         "de": "Katzenklo auswaschen",
@@ -4665,6 +4850,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "화장실 통 세척",
         "tr": "Kum Kabını Yıka",
         "sk": "Umyť mačací záchod",
+        "sl": "Operi mačje stranišče",
     },
     "Mild soap and hot water — strong chemicals can drive cats away from the box.": {
         "de": "Milde Seife und heißes Wasser — scharfe Chemie kann Katzen vom Klo fernhalten.",
@@ -4690,6 +4876,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "순한 비누와 뜨거운 물을 사용하세요 — 강한 화학 약품은 고양이가 화장실을 피하게 만들 수 있습니다.",
         "tr": "Yumuşak sabun ve sıcak su — güçlü kimyasallar kedileri kaptan uzaklaştırabilir.",
         "sk": "Jemné mydlo a horúca voda – silné chemikálie môžu mačky od záchoda odradiť.",
+        "sl": "Blago milo in vroča voda – močne kemikalije lahko mačke odvrnejo od stranišča.",
     },
     "Printer": {
         "de": "Drucker",
@@ -4715,6 +4902,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프린터",
         "tr": "Yazıcı",
         "sk": "Tlačiareň",
+        "sl": "Tiskalnik",
     },
     "Nozzle Check": {
         "de": "Düsentest",
@@ -4740,6 +4928,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노즐 점검",
         "tr": "Nozul Kontrolü",
         "sk": "Kontrola trysiek",
+        "sl": "Preverjanje šob",
     },
     "A monthly test print keeps inkjet nozzles from drying out — supported printers also report ink/toner levels for automatic triggers.": {
         "de": "Ein monatlicher Testdruck hält Tintendüsen frei — unterstützte Drucker melden zudem Tinten-/Tonerstände für automatische Trigger.",
@@ -4765,6 +4954,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "매달 테스트 인쇄를 하면 잉크젯 노즐이 마르는 것을 막을 수 있습니다 — 지원되는 프린터는 잉크/토너 잔량도 보고하므로 자동 트리거로 쓸 수 있습니다.",
         "tr": "Aylık bir test baskısı, mürekkep püskürtmeli nozulların kurumasını önler — desteklenen yazıcılar otomatik tetikleyiciler için mürekkep/toner seviyelerini de bildirir.",
         "sk": "Mesačná skúšobná tlač chráni trysky atramentovej tlačiarne pred zaschnutím – podporované tlačiarne hlásia aj stav atramentu/tonera pre automatické spúšťače.",
+        "sl": "Mesečni preizkusni izpis prepreči, da bi se šobe brizgalnega tiskalnika zasušile – podprti tiskalniki sporočajo tudi ravni črnila/tonerja za samodejne sprožilce.",
     },
     "Replace Maintenance Box": {
         "de": "Wartungsbox ersetzen",
@@ -4790,6 +4980,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "유지보수 박스 교체",
         "tr": "Bakım Kutusunu Değiştir",
         "sk": "Vymeniť nádobku na odpadový atrament",
+        "sl": "Zamenjaj vzdrževalni zaboj",
     },
     "Clean Printer": {
         "de": "Drucker reinigen",
@@ -4815,6 +5006,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프린터 청소",
         "tr": "Yazıcıyı Temizle",
         "sk": "Vyčistiť tlačiareň",
+        "sl": "Očisti tiskalnik",
     },
     "Smart Lock": {
         "de": "Smartes Türschloss",
@@ -4840,6 +5032,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스마트 도어록",
         "tr": "Akıllı Kilit",
         "sk": "Inteligentný zámok",
+        "sl": "Pametna ključavnica",
     },
     "Charge Battery": {
         "de": "Akku laden",
@@ -4865,6 +5058,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배터리 충전",
         "tr": "Bataryayı Şarj Et",
         "sk": "Nabiť batériu",
+        "sl": "Napolni baterijo",
     },
     "Lubricate Cylinder": {
         "de": "Zylinder schmieren",
@@ -4890,6 +5084,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실린더 윤활",
         "tr": "Kilit Göbeğini Yağla",
         "sk": "Namazať vložku",
+        "sl": "Namaži cilindrični vložek",
     },
     "Graphite or PTFE lock lubricant only — oil gums up the pins.": {
         "de": "Nur Graphit- oder PTFE-Schlossschmiermittel — Öl verklebt die Stifte.",
@@ -4915,6 +5110,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "흑연 또는 PTFE 전용 잠금장치 윤활제만 사용하세요 — 오일은 핀을 끈적하게 만듭니다.",
         "tr": "Yalnızca grafit veya PTFE kilit yağlayıcısı kullanın — yağ, pimleri yapışkanlaştırır.",
         "sk": "Iba grafitové alebo PTFE mazivo na zámky – olej zlepí kolíky.",
+        "sl": "Samo grafitno ali PTFE mazivo za ključavnice – olje zlepi zatiče.",
     },
     "Recalibrate Lock": {
         "de": "Schloss kalibrieren",
@@ -4940,6 +5136,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "도어록 재보정",
         "tr": "Kilidi Yeniden Kalibre Et",
         "sk": "Znova kalibrovať zámok",
+        "sl": "Ponovno umeri ključavnico",
     },
     "EV Wallbox": {
         "de": "Wallbox",
@@ -4965,6 +5162,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "EV 월박스",
         "tr": "EV Şarj İstasyonu",
         "sk": "Nabíjacia stanica pre elektromobil",
+        "sl": "Polnilna postaja za električna vozila",
     },
     "Test RCD": {
         "de": "FI-Schutzschalter testen",
@@ -4990,6 +5188,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "누전 차단기(RCD) 테스트",
         "tr": "Kaçak Akım Rölesini Test Et",
         "sk": "Otestovať prúdový chránič",
+        "sl": "Preveri zaščitno stikalo RCD",
     },
     "Press the test button twice a year — a residual-current device only protects if it still trips.": {
         "de": "Zweimal jährlich die Prüftaste drücken — ein FI schützt nur, wenn er noch auslöst.",
@@ -5015,6 +5214,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "1년에 두 번 테스트 버튼을 누르세요 — 누전 차단기는 정상적으로 차단될 때만 보호 기능을 합니다.",
         "tr": "Test düğmesine yılda iki kez basın — kaçak akım rölesi ancak hâlâ atıyorsa koruma sağlar.",
         "sk": "Dvakrát ročne stlačte testovacie tlačidlo – prúdový chránič chráni, len ak ešte vypína.",
+        "sl": "Dvakrat na leto pritisnite preizkusno tipko – zaščitno stikalo na diferenčni tok ščiti le, če se še sproži.",
     },
     "Clean Housing": {
         "de": "Gehäuse reinigen",
@@ -5040,6 +5240,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "하우징 청소",
         "tr": "Gövdeyi Temizle",
         "sk": "Vyčistiť kryt",
+        "sl": "Očisti ohišje",
     },
     "Home Server / NAS": {
         "de": "Homeserver / NAS",
@@ -5065,6 +5266,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "홈 서버 / NAS",
         "tr": "Ev Sunucusu / NAS",
         "sk": "Domáci server / NAS",
+        "sl": "Domači strežnik / NAS",
     },
     "Test Backup Restore": {
         "de": "Backup-Wiederherstellung testen",
@@ -5090,6 +5292,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "백업 복원 테스트",
         "tr": "Yedekten Geri Yüklemeyi Test Et",
         "sk": "Otestovať obnovenie zálohy",
+        "sl": "Preveri obnovitev iz varnostne kopije",
     },
     "A backup only exists once a restore has been proven to work.": {
         "de": "Ein Backup existiert erst, wenn eine Wiederherstellung nachweislich funktioniert hat.",
@@ -5115,6 +5318,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "복원이 실제로 되는지 확인된 후에야 백업이 있다고 말할 수 있습니다.",
         "tr": "Bir yedek, ancak geri yüklemenin çalıştığı kanıtlandığında gerçekten var sayılır.",
         "sk": "Záloha existuje až vtedy, keď sa overí, že obnovenie funguje.",
+        "sl": "Varnostna kopija obstaja šele, ko je dokazano, da obnovitev deluje.",
     },
     "Check Disk Health": {
         "de": "Festplatten-Zustand prüfen",
@@ -5140,6 +5344,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "디스크 상태 점검",
         "tr": "Disk Sağlığını Kontrol Et",
         "sk": "Skontrolovať stav diskov",
+        "sl": "Preveri stanje diskov",
     },
     "Update Firmware": {
         "de": "Firmware aktualisieren",
@@ -5165,6 +5370,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "펌웨어 업데이트",
         "tr": "Aygıt Yazılımını Güncelle",
         "sk": "Aktualizovať firmvér",
+        "sl": "Posodobi vdelano programsko opremo",
     },
     "Dust Out Device": {
         "de": "Gerät entstauben",
@@ -5190,6 +5396,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "기기 먼지 제거",
         "tr": "Cihazın Tozunu Al",
         "sk": "Vyčistiť zariadenie od prachu",
+        "sl": "Odstrani prah iz naprave",
     },
     "Security Camera": {
         "de": "Überwachungskamera",
@@ -5215,6 +5422,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "보안 카메라",
         "tr": "Güvenlik Kamerası",
         "sk": "Bezpečnostná kamera",
+        "sl": "Varnostna kamera",
     },
     "Clean Lens": {
         "de": "Linse reinigen",
@@ -5240,6 +5448,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "렌즈 청소",
         "tr": "Lensi Temizle",
         "sk": "Vyčistiť objektív",
+        "sl": "Očisti objektiv",
     },
     "Check Mounting": {
         "de": "Halterung prüfen",
@@ -5265,6 +5474,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "거치 상태 점검",
         "tr": "Montajı Kontrol Et",
         "sk": "Skontrolovať upevnenie",
+        "sl": "Preveri pritrditev",
     },
     "Fitness Equipment": {
         "de": "Fitnessgeräte",
@@ -5290,6 +5500,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "운동 기구",
         "tr": "Fitness Ekipmanı",
         "sk": "Fitness vybavenie",
+        "sl": "Oprema za fitnes",
     },
     "Wipe Down Equipment": {
         "de": "Geräte abwischen",
@@ -5315,6 +5526,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "기구 닦기",
         "tr": "Ekipmanı Silerek Temizle",
         "sk": "Utrieť vybavenie",
+        "sl": "Obriši opremo",
     },
     "Check Bolts and Fasteners": {
         "de": "Schrauben und Verbindungen prüfen",
@@ -5340,6 +5552,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "볼트 및 고정부 점검",
         "tr": "Cıvataları ve Bağlantı Elemanlarını Kontrol Et",
         "sk": "Skontrolovať skrutky a spoje",
+        "sl": "Preveri vijake in pritrdilne elemente",
     },
     "Lubricate Moving Parts": {
         "de": "Bewegliche Teile schmieren",
@@ -5365,6 +5578,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "구동부 윤활",
         "tr": "Hareketli Parçaları Yağla",
         "sk": "Namazať pohyblivé časti",
+        "sl": "Namaži gibljive dele",
     },
     "Treadmill belts, trainer chains and pivots — follow the manufacturer's lubricant spec.": {
         "de": "Laufband-Lauffläche, Trainer-Ketten und Gelenke — Schmiermittel-Vorgabe des Herstellers beachten.",
@@ -5390,6 +5604,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "러닝머신 벨트, 트레이너 체인과 회전부 — 제조사의 윤활유 사양을 따르세요.",
         "tr": "Koşu bandı kayışları, trainer zincirleri ve mafsallar — üreticinin yağlayıcı önerisine uyun.",
         "sk": "Pásy bežeckých pásov, reťaze trenažérov a kĺby – dodržiavajte mazivo predpísané výrobcom.",
+        "sl": "Trakovi tekalnih stez, verige trenažerjev in zgibi – upoštevajte proizvajalčeve zahteve glede maziva.",
     },
     "Garden Pond": {
         "de": "Gartenteich",
@@ -5415,6 +5630,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "정원 연못",
         "tr": "Bahçe Göleti",
         "sk": "Záhradné jazierko",
+        "sl": "Vrtni ribnik",
     },
     "Clean Pond Filter": {
         "de": "Teichfilter reinigen",
@@ -5440,6 +5656,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연못 필터 청소",
         "tr": "Gölet Filtresini Temizle",
         "sk": "Vyčistiť filter jazierka",
+        "sl": "Očisti filter ribnika",
     },
     "Install Leaf Net": {
         "de": "Laubnetz anbringen",
@@ -5465,6 +5682,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "낙엽 그물 설치",
         "tr": "Yaprak Ağını Kur",
         "sk": "Natiahnuť sieť proti lístiu",
+        "sl": "Namesti mrežo proti listju",
     },
     "Before autumn leaf fall — decomposing leaves feed algae and sludge.": {
         "de": "Vor dem herbstlichen Laubfall — zersetzendes Laub nährt Algen und Schlamm.",
@@ -5490,6 +5708,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가을 낙엽이 지기 전에 설치하세요 — 썩는 낙엽은 조류와 침전물의 원인이 됩니다.",
         "tr": "Sonbahar yaprak dökümünden önce — çürüyen yapraklar yosunu ve çamuru besler.",
         "sk": "Pred jesenným opadom lístia – rozkladajúce sa lístie živí riasy a kal.",
+        "sl": "Pred jesenskim odpadanjem listja – razpadajoče listje hrani alge in mulj.",
     },
     "Empty Waste Drawer": {
         "de": "Abfallschublade leeren",
@@ -5515,6 +5734,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배설물 서랍 비우기",
         "tr": "Atık Çekmecesini Boşalt",
         "sk": "Vyprázdniť zásuvku na odpad",
+        "sl": "Izprazni predal za odpadke",
     },
     "Refill Litter": {
         "de": "Streu nachfüllen",
@@ -5540,6 +5760,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "모래 보충",
         "tr": "Kum Doldur",
         "sk": "Doplniť podstielku",
+        "sl": "Dopolni pesek",
     },
     "Empty Dustbin": {
         "de": "Staubbehälter leeren",
@@ -5565,6 +5786,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "먼지통 비우기",
         "tr": "Toz Haznesini Boşalt",
         "sk": "Vyprázdniť nádobu na prach",
+        "sl": "Izprazni posodo za prah",
     },
     "Replace Ventilation Filter": {
         "de": "Lüftungsfilter wechseln",
@@ -5590,6 +5812,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "환기 필터 교체",
         "tr": "Havalandırma Filtresini Değiştir",
         "sk": "Vymeniť vetrací filter",
+        "sl": "Zamenjaj filter prezračevanja",
     },
     "Backflush Espresso Group": {
         "de": "Brühgruppe rückspülen",
@@ -5615,6 +5838,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "에스프레소 그룹 백플러시",
         "tr": "Espresso Grubunu Ters Yıka",
         "sk": "Spätne prepláchnuť hlavu espressa",
+        "sl": "Povratno izperi skupino za espresso",
     },
     "Replace Nozzle": {
         "de": "Düse wechseln",
@@ -5640,6 +5864,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노즐 교체",
         "tr": "Nozulu Değiştir",
         "sk": "Vymeniť trysku",
+        "sl": "Zamenjaj šobo",
     },
     "Replace Brush Head": {
         "de": "Bürstenkopf wechseln",
@@ -5665,6 +5890,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브러시 헤드 교체",
         "tr": "Fırça Başlığını Değiştir",
         "sk": "Vymeniť hlavicu kefky",
+        "sl": "Zamenjaj glavo ščetke",
     },
     "Replace Wick": {
         "de": "Docht wechseln",
@@ -5690,6 +5916,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "심지 교체",
         "tr": "Fitili Değiştir",
         "sk": "Vymeniť knôt",
+        "sl": "Zamenjaj stenj",
     },
     "Refill Softener Salt": {
         "de": "Enthärter-Salz nachfüllen",
@@ -5715,6 +5942,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연수기 소금 보충",
         "tr": "Yumuşatıcı Tuzunu Doldur",
         "sk": "Doplniť soľ do zmäkčovača",
+        "sl": "Dopolni sol v mehčalcu",
     },
     "Empty Ash Pan": {
         "de": "Aschekasten leeren",
@@ -5740,6 +5968,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "재받이 비우기",
         "tr": "Kül Çekmecesini Boşalt",
         "sk": "Vyprázdniť popolník",
+        "sl": "Izprazni predal za pepel",
     },
     "Oil Service": {
         "de": "Ölservice",
@@ -5765,6 +5994,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오일 정비",
         "tr": "Yağ Bakımı",
         "sk": "Servis s výmenou oleja",
+        "sl": "Servis olja",
     },
     "Replace Water Refresher": {
         "de": "Water Refresher ersetzen",
@@ -5790,6 +6020,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "워터 리프레셔 교체",
         "tr": "Su Tazeleyiciyi Değiştir",
         "sk": "Vymeniť osviežovač vody",
+        "sl": "Zamenjaj osvežilec vode",
     },
     "Lubricate Chain": {
         "de": "Kette schmieren",
@@ -5815,6 +6046,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체인 윤활",
         "tr": "Zinciri Yağla",
         "sk": "Namazať reťaz",
+        "sl": "Namaži verigo",
     },
     "Bike Service": {
         "de": "Fahrrad-Service",
@@ -5840,6 +6072,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자전거 정비",
         "tr": "Bisiklet Bakımı",
         "sk": "Servis bicykla",
+        "sl": "Servis kolesa",
     },
     "Refill Pool Salt": {
         "de": "Poolsalz nachfüllen",
@@ -5865,6 +6098,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수영장 소금 보충",
         "tr": "Havuz Tuzu Doldur",
         "sk": "Doplniť bazénovú soľ",
+        "sl": "Dopolni bazensko sol",
     },
     "Clean Sprinkler Heads": {
         "de": "Sprinklerdüsen reinigen",
@@ -5890,6 +6124,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스프링클러 헤드 청소",
         "tr": "Fıskiye Başlıklarını Temizle",
         "sk": "Vyčistiť hlavice postrekovačov",
+        "sl": "Očisti razpršilce",
     },
     "Clean Grease Trap": {
         "de": "Fettwanne reinigen",
@@ -5915,6 +6150,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "그리스 트랩 청소",
         "tr": "Yağ Tutucuyu Temizle",
         "sk": "Vyčistiť lapač tukov",
+        "sl": "Očisti lovilnik maščobe",
     },
     "Replace CO2 Bottle": {
         "de": "CO2-Flasche ersetzen",
@@ -5940,6 +6176,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "CO2 실린더 교체",
         "tr": "CO2 Tüpünü Değiştir",
         "sk": "Vymeniť fľašu CO2",
+        "sl": "Zamenjaj jeklenko CO2",
     },
     # ── Battery Fleet seeding (helpers/battery_fleet_setup.py) ──────────────
     # The object/task/part names + notes the one-click fleet setup creates.
@@ -5969,6 +6206,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배터리 플리트",
         "tr": "Pil Filosu",
         "sk": "Batérie",
+        "sl": "Nabor baterij",
     },
     "Replace low batteries": {
         "de": "Schwache Batterien ersetzen",
@@ -5994,6 +6232,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "부족한 배터리 교체",
         "tr": "Zayıf pilleri değiştir",
         "sk": "Vymeniť slabé batérie",
+        "sl": "Zamenjaj prazne baterije",
     },
     "Aggregate battery check. The detail view lists which devices are low and which battery types to buy.": {
         "de": "Gesammelte Batterie-Prüfung. Die Detailansicht zeigt, welche Geräte schwach sind und welche Batterietypen zu kaufen sind.",
@@ -6019,6 +6258,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배터리 일괄 점검입니다. 상세 보기에서 어떤 기기의 배터리가 부족한지, 어떤 종류의 배터리를 사야 하는지 확인할 수 있습니다.",
         "tr": "Toplu pil kontrolü. Ayrıntı görünümü, hangi cihazların pilinin zayıf olduğunu ve hangi pil türlerinin alınacağını listeler.",
         "sk": "Súhrnná kontrola batérií. Podrobné zobrazenie ukazuje, ktoré zariadenia majú slabú batériu a ktoré typy batérií treba kúpiť.",
+        "sl": "Skupno preverjanje baterij. V podrobnem pogledu je navedeno, katere naprave imajo šibko baterijo in katere vrste baterij je treba kupiti.",
     },
     "{type} battery": {
         "de": "{type}-Batterie",
@@ -6044,6 +6284,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "{type} 배터리",
         "tr": "{type} pil",
         "sk": "Batéria {type}",
+        "sl": "Baterija {type}",
     },
     "Typical service life ~{months} months.": {
         "de": "Typische Lebensdauer ~{months} Monate.",
@@ -6069,6 +6310,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "일반적인 수명은 약 {months}개월입니다.",
         "tr": "Tipik kullanım ömrü ~{months} ay.",
         "sk": "Typická životnosť ~{months} mesiacov.",
+        "sl": "Običajna življenjska doba ~{months} mesecev.",
     },
     # ── CPAP / sleep-therapy template (roadmap 3a) ──────────────────────────
     "CPAP Machine": {
@@ -6095,6 +6337,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "CPAP 기기",
         "tr": "CPAP Cihazı",
         "sk": "Prístroj CPAP",
+        "sl": "Aparat CPAP",
     },
     "Clean Mask & Humidifier Tub": {
         "de": "Maske & Befeuchterkammer reinigen",
@@ -6120,6 +6363,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "마스크·가습 챔버 세척",
         "tr": "Maskeyi ve Nemlendirici Haznesini Temizle",
         "sk": "Vyčistiť masku a nádobu zvlhčovača",
+        "sl": "Očisti masko in posodo vlažilnika",
     },
     "Replace Mask Cushion": {
         "de": "Maskenkissen ersetzen",
@@ -6145,6 +6389,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "마스크 쿠션 교체",
         "tr": "Maske Yastığını Değiştir",
         "sk": "Vymeniť vankúšik masky",
+        "sl": "Zamenjaj blazinico maske",
     },
     "Replace Tubing": {
         "de": "Schlauch ersetzen",
@@ -6170,6 +6415,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "튜브 교체",
         "tr": "Hortumu Değiştir",
         "sk": "Vymeniť hadicu",
+        "sl": "Zamenjaj cev",
     },
     "Replace Humidifier Tub": {
         "de": "Befeuchterkammer ersetzen",
@@ -6195,6 +6441,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가습 챔버 교체",
         "tr": "Nemlendirici Haznesini Değiştir",
         "sk": "Vymeniť nádobu zvlhčovača",
+        "sl": "Zamenjaj posodo vlažilnika",
     },
     "Replace Headgear & Frame": {
         "de": "Kopfband & Maskenrahmen ersetzen",
@@ -6220,6 +6467,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "헤드기어·프레임 교체",
         "tr": "Kafa Bandını ve Çerçeveyi Değiştir",
         "sk": "Vymeniť náhlavný popruh a rám",
+        "sl": "Zamenjaj naglavne trakove in okvir",
     },
     "Wash the mask cushion and humidifier tub in warm soapy water; air-dry away from direct sunlight.": {
         "de": "Maskenkissen und Befeuchterkammer mit warmem Seifenwasser reinigen; fern von direktem Sonnenlicht an der Luft trocknen.",
@@ -6245,6 +6493,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "마스크 쿠션과 가습 챔버를 따뜻한 비눗물로 세척하고, 직사광선을 피해 자연 건조하세요.",
         "tr": "Maske yastığını ve nemlendirici haznesini ılık sabunlu suda yıkayın; doğrudan güneş ışığından uzakta kurumaya bırakın.",
         "sk": "Vankúšik masky a nádobu zvlhčovača umyte v teplej mydlovej vode; nechajte uschnúť na vzduchu mimo priameho slnka.",
+        "sl": "Blazinico maske in posodo vlažilnika operite v topli milnici; posušite na zraku, stran od neposredne sončne svetlobe.",
     },
     "Replace sooner if it looks discolored or dusty.": {
         "de": "Früher ersetzen, wenn er verfärbt oder staubig aussieht.",
@@ -6270,6 +6519,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "변색되었거나 먼지가 보이면 더 일찍 교체하세요.",
         "tr": "Rengi solmuş veya tozlu görünüyorsa daha erken değiştirin.",
         "sk": "Ak vyzerá zafarbená alebo zaprášená, vymeňte skôr.",
+        "sl": "Zamenjajte prej, če je videti razbarvan ali prašen.",
     },
     # ── Template-worthiness lens templates (roadmap 3b) ────────────────────
     "Fire Safety Equipment": {
@@ -6296,6 +6546,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "소방 안전 장비",
         "tr": "Yangın Güvenliği Ekipmanı",
         "sk": "Protipožiarne vybavenie",
+        "sl": "Protipožarna oprema",
     },
     "Inspect Fire Extinguisher": {
         "de": "Feuerlöscher prüfen",
@@ -6321,6 +6572,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "소화기 점검",
         "tr": "Yangın Söndürücüyü Kontrol Et",
         "sk": "Skontrolovať hasiaci prístroj",
+        "sl": "Preglej gasilni aparat",
     },
     "Fire Extinguisher Service": {
         "de": "Feuerlöscher-Wartung",
@@ -6346,6 +6598,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "소화기 정비",
         "tr": "Yangın Söndürücü Bakımı",
         "sk": "Servis hasiaceho prístroja",
+        "sl": "Servis gasilnega aparata",
     },
     "Check First-Aid Kit": {
         "de": "Erste-Hilfe-Kasten prüfen",
@@ -6371,6 +6624,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "구급함 점검",
         "tr": "İlk Yardım Çantasını Kontrol Et",
         "sk": "Skontrolovať lekárničku",
+        "sl": "Preveri komplet prve pomoči",
     },
     "Aquarium": {
         "de": "Aquarium",
@@ -6396,6 +6650,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수족관",
         "tr": "Akvaryum",
         "sk": "Akvárium",
+        "sl": "Akvarij",
     },
     "Partial Water Change": {
         "de": "Teilwasserwechsel",
@@ -6421,6 +6676,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "부분 물갈이",
         "tr": "Kısmi Su Değişimi",
         "sk": "Čiastočná výmena vody",
+        "sl": "Delna menjava vode",
     },
     "Test Water Values": {
         "de": "Wasserwerte testen",
@@ -6446,6 +6702,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수질 수치 검사",
         "tr": "Su Değerlerini Test Et",
         "sk": "Otestovať hodnoty vody",
+        "sl": "Preveri vrednosti vode",
     },
     "Clean Filter Media": {
         "de": "Filtermedien reinigen",
@@ -6471,6 +6728,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "여과재 청소",
         "tr": "Filtre Malzemesini Temizle",
         "sk": "Vyčistiť filtračné médiá",
+        "sl": "Očisti filtrirne medije",
     },
     "Replace Activated Carbon": {
         "de": "Aktivkohle ersetzen",
@@ -6496,6 +6754,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "활성탄 교체",
         "tr": "Aktif Karbonu Değiştir",
         "sk": "Vymeniť aktívne uhlie",
+        "sl": "Zamenjaj aktivno oglje",
     },
     "Clean Glass & Decor": {
         "de": "Scheiben & Deko reinigen",
@@ -6521,6 +6780,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "유리·장식물 청소",
         "tr": "Camı ve Dekoru Temizle",
         "sk": "Vyčistiť sklo a dekorácie",
+        "sl": "Očisti steklo in dekoracijo",
     },
     "Hearing Aids": {
         "de": "Hörgeräte",
@@ -6546,6 +6806,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "보청기",
         "tr": "İşitme Cihazları",
         "sk": "Načúvacie prístroje",
+        "sl": "Slušni aparati",
     },
     "Replace Wax Guards": {
         "de": "Cerumenfilter ersetzen",
@@ -6571,6 +6832,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "왁스 가드 교체",
         "tr": "Kulak Kiri Filtrelerini Değiştir",
         "sk": "Vymeniť filtre proti ušnému mazu",
+        "sl": "Zamenjaj filtre za ušesno maslo",
     },
     "Replace Domes": {
         "de": "Schirmchen ersetzen",
@@ -6596,6 +6858,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "돔(이어팁) 교체",
         "tr": "Silikon Uçları Değiştir",
         "sk": "Vymeniť olivky",
+        "sl": "Zamenjaj ušesne nastavke",
     },
     "Deep Clean & Dry": {
         "de": "Gründlich reinigen & trocknen",
@@ -6621,6 +6884,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "정밀 세척 및 건조",
         "tr": "Derinlemesine Temizle ve Kurut",
         "sk": "Dôkladne vyčistiť a vysušiť",
+        "sl": "Temeljito očisti in posuši",
     },
     "Professional Check & Adjustment": {
         "de": "Fachliche Prüfung & Anpassung",
@@ -6646,6 +6910,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전문가 점검 및 조정",
         "tr": "Profesyonel Kontrol ve Ayar",
         "sk": "Odborná kontrola a nastavenie",
+        "sl": "Strokovni pregled in nastavitev",
     },
     "Check the pressure gauge, seal and pin; make sure it is accessible and undamaged.": {
         "de": "Manometer, Plombe und Sicherungsstift prüfen; auf Zugänglichkeit und Unversehrtheit achten.",
@@ -6671,6 +6936,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "압력 게이지, 봉인, 안전핀을 점검하고 손상 없이 접근하기 쉬운 곳에 있는지 확인하세요.",
         "tr": "Basınç göstergesini, mührü ve pimi kontrol edin; erişilebilir ve hasarsız olduğundan emin olun.",
         "sk": "Skontrolujte manometer, plombu a poistku; uistite sa, že je prístupný a nepoškodený.",
+        "sl": "Preverite manometer, plombo in varnostni zatič; prepričajte se, da je dostopen in nepoškodovan.",
     },
     "Professional inspection per the label — commonly every 2 years; replace the unit after 10-15 years.": {
         "de": "Sachkundige Prüfung laut Plakette — üblich alle 2 Jahre; Austausch des Geräts nach 10–15 Jahren.",
@@ -6696,6 +6962,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라벨에 따라 전문 점검을 받으세요 — 보통 2년마다이며, 10-15년 후에는 소화기를 교체하세요.",
         "tr": "Etikette belirtildiği şekilde profesyonel kontrol — genellikle 2 yılda bir; üniteyi 10-15 yıl sonra değiştirin.",
         "sk": "Odborná kontrola podľa štítku – zvyčajne každé 2 roky; prístroj vymeňte po 10 – 15 rokoch.",
+        "sl": "Strokovni pregled v skladu z nalepko – običajno vsaki 2 leti; aparat zamenjajte po 10–15 letih.",
     },
     "Replace expired sterile items and restock anything used.": {
         "de": "Abgelaufene Sterilartikel ersetzen und Verbrauchtes auffüllen.",
@@ -6721,6 +6988,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "유효기간이 지난 멸균 용품을 교체하고 사용한 물품을 다시 채워 넣으세요.",
         "tr": "Süresi geçmiş steril malzemeleri değiştirin ve kullanılan her şeyi yeniden stoklayın.",
         "sk": "Vymeňte sterilné položky po záruke a doplňte všetko použité.",
+        "sl": "Zamenjajte sterilne pripomočke s pretečenim rokom uporabe in dopolnite vse, kar ste porabili.",
     },
     "Change 20-30 % of the water; match temperature and treat tap water with conditioner.": {
         "de": "20–30 % des Wassers wechseln; Temperatur angleichen und Leitungswasser mit Wasseraufbereiter behandeln.",
@@ -6746,6 +7014,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "물의 20-30 %를 교체하세요. 수온을 맞추고 수돗물에는 물갈이제(컨디셔너)를 사용하세요.",
         "tr": "Suyun %20-30'unu değiştirin; sıcaklığı eşitleyin ve musluk suyunu su düzenleyiciyle arıtın.",
         "sk": "Vymeňte 20 – 30 % vody; zlaďte teplotu a vodu z vodovodu upravte kondicionérom.",
+        "sl": "Zamenjajte 20–30 % vode; izenačite temperaturo in vodo iz pipe obdelajte s kondicionerjem za vodo.",
     },
     "Rinse media in removed tank water - never under the tap, that kills the bacteria culture.": {
         "de": "Medien im abgelassenen Aquarienwasser ausspülen — nie unter dem Wasserhahn, das tötet die Bakterienkultur.",
@@ -6771,6 +7040,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "여과재는 빼낸 수조 물로 헹구세요 - 수돗물로 헹구면 박테리아 군집이 죽습니다.",
         "tr": "Filtre malzemesini akvaryumdan alınan suyla durulayın - asla musluk altında değil, bu bakteri kültürünü öldürür.",
         "sk": "Médiá oplachujte vo vode odobratej z akvária – nikdy nie pod tečúcou vodou, tá zničí kolónie baktérií.",
+        "sl": "Medije izperite v odvzeti akvarijski vodi – nikoli pod pipo, saj to uniči bakterijsko kulturo.",
     },
     "Brush off earwax and use a drying capsule or electronic dryer overnight.": {
         "de": "Cerumen abbürsten und über Nacht Trockenkapsel oder elektrischen Trockner verwenden.",
@@ -6796,6 +7066,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "귀지를 솔로 털어내고, 밤새 건조 캡슐이나 전자 건조기를 사용하세요.",
         "tr": "Kulak kirini fırçayla temizleyin ve gece boyunca kurutma kapsülü veya elektronik kurutucu kullanın.",
         "sk": "Ušný maz odstráňte kefkou a cez noc použite vysúšaciu kapsulu alebo elektronickú sušičku.",
+        "sl": "S ščetko odstranite ušesno maslo in čez noč uporabite sušilno kapsulo ali elektronski sušilnik.",
     },
     # --- v2.55: Ventilation System + Fireplace & Wood Stove ---
     "Ventilation System": {
@@ -6822,6 +7093,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "환기 시스템",
         "tr": "Havalandırma Sistemi",
         "sk": "Vetranie s rekuperáciou",
+        "sl": "Prezračevalni sistem",
     },
     "Replace Ventilation Filters": {
         "de": "Lüftungsfilter wechseln",
@@ -6847,6 +7119,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "환기 필터 교체",
         "tr": "Havalandırma Filtrelerini Değiştir",
         "sk": "Vymeniť filtre vetrania",
+        "sl": "Zamenjaj filtre prezračevanja",
     },
     "Check quarterly and replace at the latest every 6 months (manufacturer guidance) — sooner during pollen season or in dusty areas.": {
         "de": "Vierteljährlich prüfen und spätestens alle 6 Monate wechseln (Herstellerempfehlung) — in der Pollensaison oder staubiger Umgebung früher.",
@@ -6872,6 +7145,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "분기마다 점검하고 늦어도 6개월마다 교체하세요(제조사 권장). 꽃가루철이나 먼지가 많은 환경에서는 더 자주.",
         "tr": "Üç ayda bir kontrol edin ve en geç 6 ayda bir değiştirin (üretici önerisi) — polen mevsiminde veya tozlu ortamlarda daha erken.",
         "sk": "Kontrolujte raz za štvrťrok a vymieňajte najneskôr každých 6 mesiacov (podľa výrobcu) – skôr počas peľovej sezóny alebo v prašnom prostredí.",
+        "sl": "Preverite četrtletno in zamenjajte najpozneje vsakih 6 mesecev (priporočilo proizvajalca) – prej v sezoni cvetnega prahu ali v prašnem okolju.",
     },
     "Clean Air Valves": {
         "de": "Tellerventile reinigen",
@@ -6897,6 +7171,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "환기 밸브 청소",
         "tr": "Hava Valflerini Temizle",
         "sk": "Vyčistiť vzduchové ventily",
+        "sl": "Očisti zračne ventile",
     },
     "Check Condensate Drain": {
         "de": "Kondensatablauf prüfen",
@@ -6922,6 +7197,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "응축수 배수 점검",
         "tr": "Yoğuşma Tahliyesini Kontrol Et",
         "sk": "Skontrolovať odvod kondenzátu",
+        "sl": "Preveri odvod kondenzata",
     },
     "Clean Heat Exchanger": {
         "de": "Wärmetauscher reinigen",
@@ -6947,6 +7223,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "열교환기 청소",
         "tr": "Isı Eşanjörünü Temizle",
         "sk": "Vyčistiť výmenník tepla",
+        "sl": "Očisti izmenjevalnik toplote",
     },
     "Part of the full service every 2 years — many manufacturers recommend a professional for this.": {
         "de": "Teil des großen Service alle 2 Jahre — viele Hersteller empfehlen dafür den Fachbetrieb.",
@@ -6972,6 +7249,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "2년마다 하는 전체 정비의 일부입니다. 많은 제조사가 전문가 의뢰를 권장합니다.",
         "tr": "2 yılda bir yapılan tam bakımın parçası — birçok üretici bunun için profesyonel önerir.",
         "sk": "Súčasť kompletného servisu každé 2 roky – mnohí výrobcovia na to odporúčajú odborníka.",
+        "sl": "Del celotnega servisa vsaki 2 leti – številni proizvajalci za to priporočajo strokovnjaka.",
     },
     "Fireplace & Wood Stove": {
         "de": "Kamin & Holzofen",
@@ -6997,6 +7275,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벽난로 및 장작 난로",
         "tr": "Şömine ve Odun Sobası",
         "sk": "Krb a kachle",
+        "sl": "Kamin in peč na drva",
     },
     "Chimney Sweep Appointment": {
         "de": "Schornsteinfeger-Termin",
@@ -7022,6 +7301,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "굴뚝 청소 예약",
         "tr": "Baca Temizliği Randevusu",
         "sk": "Termín u kominára",
+        "sl": "Obisk dimnikarja",
     },
     "Legally regulated in many countries — follow your chimney sweep's schedule or the local rules.": {
         "de": "In vielen Ländern gesetzlich geregelt — nach den Terminen des Schornsteinfegers oder den örtlichen Vorschriften richten.",
@@ -7047,6 +7327,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "많은 나라에서 법으로 규제됩니다 — 굴뚝 청소업자의 일정이나 지역 규정을 따르세요.",
         "tr": "Birçok ülkede yasal olarak düzenlenmiştir — baca temizleyicinizin takvimine veya yerel kurallara uyun.",
         "sk": "V mnohých krajinách upravené zákonom – riaďte sa harmonogramom kominára alebo miestnymi predpismi.",
+        "sl": "V številnih državah zakonsko urejeno – upoštevajte urnik svojega dimnikarja ali lokalna pravila.",
     },
     "Inspect Door Gasket": {
         "de": "Türdichtung prüfen",
@@ -7072,6 +7353,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "도어 가스켓 점검",
         "tr": "Kapı Contasını Kontrol Et",
         "sk": "Skontrolovať tesnenie dvierok",
+        "sl": "Preglej tesnilo vrat",
     },
     "During the heating season — preset to October–April (mirrored in the southern hemisphere); adjust it in the task dialog.": {
         "de": "Während der Heizsaison — voreingestellt auf Oktober–April (auf der Südhalbkugel gespiegelt); im Aufgaben-Dialog anpassbar.",
@@ -7097,6 +7379,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난방철 동안 — 10월~4월로 미리 설정됨(남반구에서는 반대로); 작업 대화 상자에서 조정하세요.",
         "tr": "Isıtma sezonunda — Ekim–Nisan olarak önceden ayarlı (güney yarımkürede tersine çevrilir); görev penceresinde değiştirebilirsiniz.",
         "sk": "Počas vykurovacej sezóny – prednastavené na október – apríl (na južnej pologuli zrkadlovo); upravte v dialógu úlohy.",
+        "sl": "V kurilni sezoni – prednastavljeno na oktober–april (na južni polobli zrcalno); prilagodite v pogovornem oknu opravila.",
     },
     "Clean Stove Glass": {
         "de": "Ofenscheibe reinigen",
@@ -7122,6 +7405,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난로 유리 청소",
         "tr": "Soba Camını Temizle",
         "sk": "Vyčistiť sklo kachlí",
+        "sl": "Očisti steklo peči",
     },
     "During the heating season — soot builds up faster when burning at low temperatures or with damp wood.": {
         "de": "Während der Heizsaison — Ruß setzt sich schneller ab, wenn mit niedriger Temperatur oder feuchtem Holz geheizt wird.",
@@ -7147,6 +7431,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난방철 동안 — 낮은 온도로 태우거나 젖은 장작을 쓰면 그을음이 더 빨리 낍니다.",
         "tr": "Isıtma sezonunda — düşük sıcaklıkta veya nemli odunla yakıldığında is daha hızlı birikir.",
         "sk": "Počas vykurovacej sezóny – sadze pribúdajú rýchlejšie pri kúrení na nízku teplotu alebo vlhkým drevom.",
+        "sl": "V kurilni sezoni – saje se hitreje nabirajo pri kurjenju pri nizkih temperaturah ali z vlažnimi drvmi.",
     },
     "Replace Air Freshener": {
         "de": "Lufterfrischer ersetzen",
@@ -7172,6 +7457,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "방향제 교체",
         "tr": "Oda Kokusunu Değiştir",
         "sk": "Vymeniť osviežovač vzduchu",
+        "sl": "Zamenjaj osvežilec zraka",
     },
     "Replace UV Lamp": {
         "de": "UV-Lampe ersetzen",
@@ -7197,6 +7483,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "UV 램프 교체",
         "tr": "UV Lambasını Değiştir",
         "sk": "Vymeniť UV lampu",
+        "sl": "Zamenjaj UV-žarnico",
     },
     "Replace Lens Brush": {
         "de": "Linsenbürste ersetzen",
@@ -7222,6 +7509,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "렌즈 브러시 교체",
         "tr": "Lens Fırçasını Değiştir",
         "sk": "Vymeniť kefku šošovky",
+        "sl": "Zamenjaj krtačko za lečo",
     },
     "Replace Trimmer Brush": {
         "de": "Trimmerbürste ersetzen",
@@ -7247,6 +7535,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "트리머 브러시 교체",
         "tr": "Kenar Kesme Fırçasını Değiştir",
         "sk": "Vymeniť kefu vyžínača",
+        "sl": "Zamenjaj krtačo obrezovalnika",
     },
     "Replace Trimmer Line": {
         "de": "Trimmerfaden ersetzen",
@@ -7272,6 +7561,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "트리머 줄 교체",
         "tr": "Misinayı Değiştir",
         "sk": "Vymeniť strunu vyžínača",
+        "sl": "Zamenjaj nitko obrezovalnika",
     },
     "Replace Dock Strainer": {
         "de": "Stationssieb ersetzen",
@@ -7297,6 +7587,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "도크 스트레이너 교체",
         "tr": "İstasyon Süzgecini Değiştir",
         "sk": "Vymeniť sitko stanice",
+        "sl": "Zamenjaj sito postaje",
     },
     "Replace Maintenance Brush": {
         "de": "Wartungsbürste ersetzen",
@@ -7322,6 +7613,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "유지보수 브러시 교체",
         "tr": "Bakım Fırçasını Değiştir",
         "sk": "Vymeniť údržbovú kefu",
+        "sl": "Zamenjaj vzdrževalno krtačo",
     },
     "Replace Laser Unit": {
         "de": "Lasereinheit ersetzen",
@@ -7347,6 +7639,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "레이저 유닛 교체",
         "tr": "Lazer Ünitesini Değiştir",
         "sk": "Vymeniť laserovú jednotku",
+        "sl": "Zamenjaj lasersko enoto",
     },
     "Replace Paper Feed Kit": {
         "de": "Papiereinzugskit ersetzen",
@@ -7372,6 +7665,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "급지 키트 교체",
         "tr": "Kağıt Besleme Kitini Değiştir",
         "sk": "Vymeniť súpravu podávača papiera",
+        "sl": "Zamenjaj komplet za podajanje papirja",
     },
     "Replace Shaver Head": {
         "de": "Scherkopf ersetzen",
@@ -7397,6 +7691,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "면도기 헤드 교체",
         "tr": "Tıraş Başlığını Değiştir",
         "sk": "Vymeniť holiacu hlavu",
+        "sl": "Zamenjaj brivno glavo",
     },
     "Replace Salt Cartridge": {
         "de": "Salzkartusche ersetzen",
@@ -7422,6 +7717,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "소금 카트리지 교체",
         "tr": "Tuz Kartuşunu Değiştir",
         "sk": "Vymeniť soľnú kartušu",
+        "sl": "Zamenjaj solno kartušo",
     },
     "Heat Pump": {
         "de": "Wärmepumpe",
@@ -7447,6 +7743,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "히트펌프",
         "tr": "Isı Pompası",
         "sk": "Tepelné čerpadlo",
+        "sl": "Toplotna črpalka",
     },
     "Clear Outdoor Unit": {
         "de": "Außeneinheit freiräumen",
@@ -7472,6 +7769,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실외기 주변 정리",
         "tr": "Dış Ünitenin Çevresini Temizle",
         "sk": "Uvoľniť vonkajšiu jednotku",
+        "sl": "Odstrani ovire okoli zunanje enote",
     },
     "Refrigerant Leak Check": {
         "de": "Kältemittel-Dichtheitsprüfung",
@@ -7497,6 +7795,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "냉매 누설 점검",
         "tr": "Soğutucu Akışkan Kaçak Kontrolü",
         "sk": "Kontrola tesnosti chladiva",
+        "sl": "Preverjanje uhajanja hladiva",
     },
     "Check Heating Water Pressure": {
         "de": "Heizungsdruck prüfen",
@@ -7522,6 +7821,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난방수 압력 점검",
         "tr": "Isıtma Suyu Basıncını Kontrol Et",
         "sk": "Skontrolovať tlak vody vo vykurovaní",
+        "sl": "Preveri tlak ogrevalne vode",
     },
     "Leaves, snow and plants must not block the outdoor unit — the air has to flow freely.": {
         "de": "Laub, Schnee und Pflanzen dürfen die Außeneinheit nicht zustellen — die Luft muss frei strömen können.",
@@ -7547,6 +7847,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "낙엽, 눈, 식물이 실외기를 막지 않도록 하세요 — 공기가 자유롭게 흘러야 합니다.",
         "tr": "Yapraklar, kar ve bitkiler dış üniteyi engellememeli — havanın serbestçe akabilmesi gerekir.",
         "sk": "Lístie, sneh a rastliny nesmú blokovať vonkajšiu jednotku – vzduch musí voľne prúdiť.",
+        "sl": "Listje, sneg in rastline ne smejo ovirati zunanje enote – zrak mora prosto teči.",
     },
     "Solar PV System": {
         "de": "Photovoltaikanlage",
@@ -7572,6 +7873,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "태양광 발전 시스템",
         "tr": "Güneş Enerjisi Sistemi",
         "sk": "Fotovoltická elektráreň",
+        "sl": "Sončna elektrarna",
     },
     "Check Yield and Inverter Errors": {
         "de": "Ertrag und Wechselrichter-Fehler prüfen",
@@ -7597,6 +7899,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "발전량 및 인버터 오류 점검",
         "tr": "Üretimi ve İnvertör Hatalarını Kontrol Et",
         "sk": "Skontrolovať výnos a chyby meniča",
+        "sl": "Preveri proizvodnjo in napake razsmernika",
     },
     "Visual Inspection": {
         "de": "Sichtprüfung",
@@ -7622,6 +7925,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "육안 점검",
         "tr": "Görsel Kontrol",
         "sk": "Vizuálna kontrola",
+        "sl": "Vizualni pregled",
     },
     "Clean Panels": {
         "de": "Module reinigen",
@@ -7647,6 +7951,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "패널 청소",
         "tr": "Panelleri Temizle",
         "sk": "Vyčistiť panely",
+        "sl": "Očisti panele",
     },
     "Electrical Safety Inspection": {
         "de": "Elektrische Sicherheitsprüfung",
@@ -7672,6 +7977,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전기 안전 점검",
         "tr": "Elektrik Güvenliği Denetimi",
         "sk": "Revízia elektroinštalácie",
+        "sl": "Pregled električne varnosti",
     },
     "Only when the yield drops — rain usually does the job; dusty or desert sites need it 2–4 times a year.": {
         "de": "Nur wenn der Ertrag sinkt — meist erledigt das der Regen; an staubigen Standorten oder in Wüstengebieten 2–4-mal im Jahr.",
@@ -7697,6 +8003,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "발전량이 떨어질 때만 하세요 — 보통은 비가 씻어 줍니다. 먼지가 많거나 사막 지역은 연 2–4회 필요합니다.",
         "tr": "Yalnızca üretim düştüğünde — genellikle yağmur bu işi görür; tozlu veya çöl bölgelerinde yılda 2–4 kez gerekir.",
         "sk": "Len keď výnos klesne – zvyčajne to zvládne dážď; prašné alebo púštne lokality treba čistiť 2 – 4-krát ročne.",
+        "sl": "Samo kadar proizvodnja pade – običajno to opravi dež; na prašnih ali puščavskih lokacijah je potrebno 2–4-krat na leto.",
     },
     "An electrician's inspection every 4 years is common practice (DIN VDE 0105-100 in Germany) and often asked for by insurers.": {
         "de": "Eine Prüfung durch eine Elektrofachkraft alle 4 Jahre ist gängige Praxis (in Deutschland DIN VDE 0105-100) und wird oft von Versicherern verlangt.",
@@ -7722,6 +8029,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "4년마다 전기 기술자의 점검을 받는 것이 일반적이며(독일은 DIN VDE 0105-100), 보험사가 요구하는 경우도 많습니다.",
         "tr": "4 yılda bir elektrikçi denetimi yaygın bir uygulamadır (Almanya'da DIN VDE 0105-100) ve sigortacılar bunu sıklıkla ister.",
         "sk": "Revízia elektrikárom každé 4 roky je bežná prax (v Nemecku DIN VDE 0105-100) a často ju vyžadujú poisťovne.",
+        "sl": "Pregled, ki ga električar opravi vsaka 4 leta, je običajna praksa (v Nemčiji DIN VDE 0105-100) in ga pogosto zahtevajo zavarovalnice.",
     },
     "Garage Door": {
         "de": "Garagentor",
@@ -7747,6 +8055,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "차고 문",
         "tr": "Garaj Kapısı",
         "sk": "Garážová brána",
+        "sl": "Garažna vrata",
     },
     "Test Auto-Reverse and Photo Eye": {
         "de": "Reversierautomatik und Lichtschranke testen",
@@ -7772,6 +8081,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자동 반전 및 광센서 테스트",
         "tr": "Otomatik Geri Dönüşü ve Fotoseli Test Et",
         "sk": "Otestovať spätný chod a fotobunku",
+        "sl": "Preveri samodejno vračanje in fotocelico",
     },
     "Lubricate Hinges, Rollers and Springs": {
         "de": "Scharniere, Rollen und Federn schmieren",
@@ -7797,6 +8107,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "경첩·롤러·스프링 윤활",
         "tr": "Menteşeleri, Makaraları ve Yayları Yağla",
         "sk": "Namazať pánty, kladky a pružiny",
+        "sl": "Namaži tečaje, kolesca in vzmeti",
     },
     "Professional Service": {
         "de": "Professionelle Wartung",
@@ -7822,6 +8133,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전문가 정비",
         "tr": "Profesyonel Servis",
         "sk": "Odborný servis",
+        "sl": "Strokovni servis",
     },
     "Close the door on a piece of wood: it must reverse on contact. The door industry (DASMA) recommends testing monthly.": {
         "de": "Tor auf ein Holzstück herunterfahren: Bei Kontakt muss es reversieren. Die Torbranche (DASMA) empfiehlt einen monatlichen Test.",
@@ -7847,6 +8159,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "나무 조각 위로 문을 닫아 보세요: 닿는 즉시 반전되어야 합니다. 도어 업계(DASMA)는 매월 테스트를 권장합니다.",
         "tr": "Kapıyı bir tahta parçasının üzerine kapatın: temas ettiğinde geri dönmelidir. Kapı sektörü (DASMA) her ay test yapılmasını önerir.",
         "sk": "Zatvorte bránu na kus dreva: pri kontakte musí cúvnuť. Odvetvie garážových brán (DASMA) odporúča testovať každý mesiac.",
+        "sl": "Zaprite vrata na kos lesa: ob stiku morajo spremeniti smer. Panoga vrat (DASMA) priporoča preverjanje vsak mesec.",
     },
     "Silicone spray or white lithium grease; leave a belt drive dry.": {
         "de": "Silikonspray oder weißes Lithiumfett; einen Riemenantrieb trocken lassen.",
@@ -7872,6 +8185,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실리콘 스프레이나 흰색 리튬 그리스를 사용하세요. 벨트 구동부는 건조하게 두세요.",
         "tr": "Silikon sprey veya beyaz lityum gres; kayışlı tahriki kuru bırakın.",
         "sk": "Silikónový sprej alebo biele lítiové mazivo; remeňový pohon nechajte suchý.",
+        "sl": "Silikonsko pršilo ali bela litijeva mast; jermenski pogon pustite suh.",
     },
     "Standby Generator": {
         "de": "Notstromaggregat",
@@ -7897,6 +8211,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "비상 발전기",
         "tr": "Yedek Jeneratör",
         "sk": "Záložný generátor",
+        "sl": "Rezervni agregat",
     },
     "Check Weekly Exercise Run": {
         "de": "Wöchentlichen Probelauf prüfen",
@@ -7922,6 +8237,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "주간 시운전 확인",
         "tr": "Haftalık Test Çalışmasını Kontrol Et",
         "sk": "Skontrolovať týždenný skúšobný chod",
+        "sl": "Preveri tedenski preizkusni zagon",
     },
     "Check Starter Battery": {
         "de": "Starterbatterie prüfen",
@@ -7947,6 +8263,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시동 배터리 점검",
         "tr": "Marş Aküsünü Kontrol Et",
         "sk": "Skontrolovať štartovaciu batériu",
+        "sl": "Preveri zagonsko baterijo",
     },
     "Most standby units run a short self-test every week — check that it actually ran.": {
         "de": "Die meisten Notstromaggregate führen jede Woche einen kurzen Selbsttest durch — prüfen, ob er tatsächlich gelaufen ist.",
@@ -7972,6 +8289,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "대부분의 비상 발전기는 매주 짧은 자가 테스트를 실행합니다 — 실제로 실행되었는지 확인하세요.",
         "tr": "Çoğu yedek jeneratör her hafta kısa bir otomatik test yapar — gerçekten çalıştığını kontrol edin.",
         "sk": "Väčšina záložných generátorov každý týždeň spustí krátky autotest – skontrolujte, či naozaj prebehol.",
+        "sl": "Večina rezervnih agregatov vsak teden izvede kratek samopreizkus – preverite, ali je bil res izveden.",
     },
     "Hot Tub": {
         "de": "Whirlpool",
@@ -7997,6 +8315,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "월풀 스파",
         "tr": "Jakuzi",
         "sk": "Vírivka",
+        "sl": "Masažni bazen",
     },
     "Rinse Filter": {
         "de": "Filter ausspülen",
@@ -8022,6 +8341,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필터 헹굼",
         "tr": "Filtreyi Durula",
         "sk": "Opláchnuť filter",
+        "sl": "Izperi filter",
     },
     "Deep Clean Filter": {
         "de": "Filter gründlich reinigen",
@@ -8047,6 +8367,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필터 정밀 세척",
         "tr": "Filtreyi Derinlemesine Temizle",
         "sk": "Dôkladne vyčistiť filter",
+        "sl": "Temeljito očisti filter",
     },
     "Drain and Refill": {
         "de": "Ablassen und neu befüllen",
@@ -8072,6 +8393,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배수 및 물 교체",
         "tr": "Boşalt ve Yeniden Doldur",
         "sk": "Vypustiť a znova napustiť",
+        "sl": "Izprazni in ponovno napolni",
     },
     "Clean Cover": {
         "de": "Abdeckung reinigen",
@@ -8097,6 +8419,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "커버 청소",
         "tr": "Kapağı Temizle",
         "sk": "Vyčistiť kryt",
+        "sl": "Očisti pokrov",
     },
     "Every 3–4 months, sooner with heavy use.": {
         "de": "Alle 3–4 Monate, bei starker Nutzung früher.",
@@ -8122,6 +8445,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "3–4개월마다, 사용량이 많으면 더 자주.",
         "tr": "Her 3–4 ayda bir, yoğun kullanımda daha erken.",
         "sk": "Každé 3 – 4 mesiace, pri intenzívnom používaní skôr.",
+        "sl": "Vsake 3–4 mesece, pri intenzivni uporabi prej.",
     },
     "Backflow Valve & Lifting Station": {
         "de": "Rückstauverschluss & Hebeanlage",
@@ -8147,6 +8471,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "역류 방지 밸브 및 오수 펌프장",
         "tr": "Geri Akış Valfi ve Atık Su Terfi İstasyonu",
         "sk": "Spätná klapka a prečerpávacia stanica",
+        "sl": "Protipovratni ventil in prečrpalna postaja",
     },
     "Check Backflow Valve": {
         "de": "Rückstauverschluss prüfen",
@@ -8172,6 +8497,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "역류 방지 밸브 점검",
         "tr": "Geri Akış Valfini Kontrol Et",
         "sk": "Skontrolovať spätnú klapku",
+        "sl": "Preveri protipovratni ventil",
     },
     "Backflow Valve Service": {
         "de": "Wartung Rückstauverschluss",
@@ -8197,6 +8523,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "역류 방지 밸브 정비",
         "tr": "Geri Akış Valfi Bakımı",
         "sk": "Servis spätnej klapky",
+        "sl": "Servis protipovratnega ventila",
     },
     "Lifting Station Service": {
         "de": "Wartung Hebeanlage",
@@ -8222,6 +8549,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오수 펌프장 정비",
         "tr": "Terfi İstasyonu Bakımı",
         "sk": "Servis prečerpávacej stanice",
+        "sl": "Servis prečrpalne postaje",
     },
     "DIN 1986-3: look at the valve once a month and operate the emergency closure.": {
         "de": "DIN 1986-3: den Rückstauverschluss einmal im Monat in Augenschein nehmen und den Notverschluss betätigen.",
@@ -8247,6 +8575,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "DIN 1986-3: 한 달에 한 번 밸브를 육안으로 확인하고 비상 차단 장치를 작동해 보세요.",
         "tr": "DIN 1986-3: valfi ayda bir gözden geçirin ve acil kapatmayı çalıştırın.",
         "sk": "DIN 1986-3: raz za mesiac skontrolujte klapku a ovládnite núdzový uzáver.",
+        "sl": "DIN 1986-3: enkrat na mesec preglejte ventil in aktivirajte zasilno zaporo.",
     },
     "DIN 1986-3: service by a qualified person twice a year.": {
         "de": "DIN 1986-3: zweimal jährlich Wartung durch eine sachkundige Person.",
@@ -8272,6 +8601,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "DIN 1986-3: 연 2회 자격을 갖춘 전문가의 정비.",
         "tr": "DIN 1986-3: yılda iki kez yetkin bir kişi tarafından bakım.",
         "sk": "DIN 1986-3: servis odborne spôsobilou osobou dvakrát ročne.",
+        "sl": "DIN 1986-3: servis, ki ga dvakrat na leto opravi usposobljena oseba.",
     },
     "DIN EN 12056-4: by a qualified person every 12 months in a single-family home, every 6 months in a multi-family building.": {
         "de": "DIN EN 12056-4: durch eine sachkundige Person alle 12 Monate im Einfamilienhaus, alle 6 Monate im Mehrfamilienhaus.",
@@ -8297,6 +8627,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "DIN EN 12056-4: 자격을 갖춘 전문가가 단독 주택은 12개월마다, 다세대 건물은 6개월마다.",
         "tr": "DIN EN 12056-4: yetkin bir kişi tarafından müstakil evde 12 ayda bir, çok daireli binada 6 ayda bir.",
         "sk": "DIN EN 12056-4: odborne spôsobilou osobou každých 12 mesiacov v rodinnom dome, každých 6 mesiacov v bytovom dome.",
+        "sl": "DIN EN 12056-4: opravi usposobljena oseba vsakih 12 mesecev v enodružinski hiši, vsakih 6 mesecev v večstanovanjski stavbi.",
     },
     "Septic System": {
         "de": "Klärgrubenanlage",
@@ -8322,6 +8653,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "정화조 시스템",
         "tr": "Foseptik Sistemi",
         "sk": "Septik",
+        "sl": "Greznica",
     },
     "Septic Inspection": {
         "de": "Klärgrubeninspektion",
@@ -8347,6 +8679,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "정화조 점검",
         "tr": "Foseptik Denetimi",
         "sk": "Kontrola septiku",
+        "sl": "Pregled greznice",
     },
     "Pump Out Tank": {
         "de": "Grube abpumpen",
@@ -8372,6 +8705,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "탱크 분뇨 수거",
         "tr": "Tankı Vidanjörle Boşalt",
         "sk": "Vyviezť septik",
+        "sl": "Izčrpaj greznico",
     },
     "Check Drain Field": {
         "de": "Sickerfeld prüfen",
@@ -8397,6 +8731,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배수 침투지 점검",
         "tr": "Drenaj Alanını Kontrol Et",
         "sk": "Skontrolovať vsakovacie pole",
+        "sl": "Preveri ponikalno polje",
     },
     "Every 1–3 years; systems with pumps or float switches every year (US EPA).": {
         "de": "Alle 1–3 Jahre; Anlagen mit Pumpen oder Schwimmerschaltern jährlich (US EPA).",
@@ -8422,6 +8757,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "1–3년마다; 펌프나 플로트 스위치가 있는 시스템은 매년(US EPA).",
         "tr": "1–3 yılda bir; pompalı veya şamandıralı şalterli sistemlerde her yıl (US EPA).",
         "sk": "Každé 1 – 3 roky; systémy s čerpadlami alebo plavákovými spínačmi každý rok (US EPA).",
+        "sl": "Na 1–3 leta; sistemi s črpalkami ali plovnimi stikali vsako leto (US EPA).",
     },
     "Typically every 3–5 years, depending on tank size and household.": {
         "de": "Üblicherweise alle 3–5 Jahre, je nach Grubengröße und Haushalt.",
@@ -8447,6 +8783,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "보통 3–5년마다, 탱크 크기와 가구 구성에 따라 다릅니다.",
         "tr": "Genellikle tank boyutuna ve hane halkına bağlı olarak 3–5 yılda bir.",
         "sk": "Zvyčajne každé 3 – 5 rokov podľa veľkosti nádrže a domácnosti.",
+        "sl": "Običajno na 3–5 let, odvisno od velikosti greznice in gospodinjstva.",
     },
     "Small Sewage Treatment Plant": {
         "de": "Kleinkläranlage",
@@ -8472,6 +8809,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "소형 오수 처리 시설",
         "tr": "Ev Tipi Atık Su Arıtma Tesisi",
         "sk": "Domová čistiareň odpadových vôd",
+        "sl": "Mala komunalna čistilna naprava",
     },
     "Operator Check": {
         "de": "Eigenkontrolle",
@@ -8497,6 +8835,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "운영자 점검",
         "tr": "İşletmeci Kontrolü",
         "sk": "Kontrola prevádzkovateľom",
+        "sl": "Upravljavčev pregled",
     },
     "Maintenance by a Specialist Company": {
         "de": "Wartung durch Fachbetrieb",
@@ -8522,6 +8861,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전문 업체 정비",
         "tr": "Uzman Firma Tarafından Bakım",
         "sk": "Údržba odbornou firmou",
+        "sl": "Vzdrževanje, ki ga opravi strokovno podjetje",
     },
     "The visual checks the plant's approval asks of the owner — note them in the operator log.": {
         "de": "Die Sichtkontrollen, die die Zulassung der Anlage vom Betreiber verlangt — im Betriebsbuch festhalten.",
@@ -8547,6 +8887,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시설 승인 조건에 따라 소유자가 해야 하는 육안 점검입니다 — 운영 일지에 기록하세요.",
         "tr": "Tesisin onayının sahibinden istediği gözle kontroller — bunları işletme defterine kaydedin.",
         "sk": "Vizuálne kontroly, ktoré od vlastníka vyžaduje schválenie čistiarne – zapíšte ich do prevádzkového denníka.",
+        "sl": "Vizualni pregledi, ki jih odobritev naprave nalaga lastniku – zabeležite jih v obratovalni dnevnik.",
     },
     "Germany: technical plants twice a year (three times for classes +P/+H), nature-based plants once a year.": {
         "de": "Deutschland: technische Anlagen zweimal jährlich (dreimal bei den Klassen +P/+H), naturnahe Anlagen einmal jährlich.",
@@ -8572,6 +8913,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 기계식 시설은 연 2회(+P/+H 등급은 연 3회), 자연형 시설은 연 1회.",
         "tr": "Almanya: teknik tesisler yılda iki kez (+P/+H sınıfları için üç kez), doğal arıtma tesisleri yılda bir kez.",
         "sk": "Nemecko: technické čistiarne dvakrát ročne (triedy +P/+H trikrát), prírodné čistiarne raz ročne.",
+        "sl": "Nemčija: tehnične naprave dvakrat na leto (trikrat pri razredih +P/+H), sonaravne naprave enkrat na leto.",
     },
     "Radon Protection": {
         "de": "Radonschutz",
@@ -8597,6 +8939,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라돈 방지",
         "tr": "Radon Koruması",
         "sk": "Ochrana pred radónom",
+        "sl": "Zaščita pred radonom",
     },
     "Radon Test": {
         "de": "Radonmessung",
@@ -8622,6 +8965,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라돈 측정",
         "tr": "Radon Testi",
         "sk": "Meranie radónu",
+        "sl": "Meritev radona",
     },
     "Check Mitigation Fan and Manometer": {
         "de": "Radonlüfter und Manometer prüfen",
@@ -8647,6 +8991,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라돈 저감 팬 및 압력계 점검",
         "tr": "Radon Fanını ve Manometreyi Kontrol Et",
         "sk": "Skontrolovať ventilátor odsávania a manometer",
+        "sl": "Preveri ventilator za odvajanje radona in manometer",
     },
     "Sump Pump": {
         "de": "Sumpfpumpe",
@@ -8672,6 +9017,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "집수정 펌프",
         "tr": "Bodrum Drenaj Pompası",
         "sk": "Kalové čerpadlo",
+        "sl": "Drenažna črpalka",
     },
     "Test Sump Pump": {
         "de": "Sumpfpumpe testen",
@@ -8697,6 +9043,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "집수정 펌프 테스트",
         "tr": "Drenaj Pompasını Test Et",
         "sk": "Otestovať kalové čerpadlo",
+        "sl": "Preveri drenažno črpalko",
     },
     "Clean Pit and Inlet Screen": {
         "de": "Pumpensumpf und Zulaufsieb reinigen",
@@ -8722,6 +9069,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "집수정 및 유입구 스크린 청소",
         "tr": "Çukuru ve Giriş Süzgecini Temizle",
         "sk": "Vyčistiť šachtu a sitko prítoku",
+        "sl": "Očisti jašek in vstopno sito",
     },
     "Test Backup Battery": {
         "de": "Notstrombatterie testen",
@@ -8747,6 +9095,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "예비 배터리 테스트",
         "tr": "Yedek Aküyü Test Et",
         "sk": "Otestovať záložnú batériu",
+        "sl": "Preveri rezervno baterijo",
     },
     "Check Discharge Line Before Winter": {
         "de": "Druckleitung vor dem Winter prüfen",
@@ -8772,6 +9121,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "겨울 전 배출관 점검",
         "tr": "Kış Öncesi Tahliye Hattını Kontrol Et",
         "sk": "Pred zimou skontrolovať výtlačné potrubie",
+        "sl": "Pred zimo preveri odvodno cev",
     },
     "Pour water into the pit until the float lifts — the pump must start and drain it.": {
         "de": "Wasser in den Pumpensumpf gießen, bis der Schwimmer anhebt — die Pumpe muss anspringen und ihn leeren.",
@@ -8797,6 +9147,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "플로트가 떠오를 때까지 집수정에 물을 부으세요 — 펌프가 작동해 물을 배출해야 합니다.",
         "tr": "Şamandıra kalkana kadar çukura su dökün — pompa çalışmalı ve suyu boşaltmalıdır.",
         "sk": "Lejte do šachty vodu, kým sa plavák nezdvihne – čerpadlo sa musí spustiť a šachtu vyprázdniť.",
+        "sl": "V jašek nalivajte vodo, dokler se plovec ne dvigne – črpalka se mora vklopiti in ga izprazniti.",
     },
     "Frost Protection": {
         "de": "Frostschutz",
@@ -8822,6 +9173,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "동파 방지",
         "tr": "Don Koruması",
         "sk": "Ochrana pred mrazom",
+        "sl": "Zaščita pred zmrzaljo",
     },
     "Shut Off and Drain Outdoor Faucets": {
         "de": "Außenwasserhähne absperren und entleeren",
@@ -8847,6 +9199,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실외 수도꼭지 잠금 및 물 빼기",
         "tr": "Dış Muslukları Kapat ve Boşalt",
         "sk": "Uzavrieť a vypustiť vonkajšie kohútiky",
+        "sl": "Zapri in izprazni zunanje pipe",
     },
     "Reopen Outdoor Faucets": {
         "de": "Außenwasserhähne wieder öffnen",
@@ -8872,6 +9225,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실외 수도꼭지 다시 열기",
         "tr": "Dış Muslukları Yeniden Aç",
         "sk": "Znova otvoriť vonkajšie kohútiky",
+        "sl": "Znova odpri zunanje pipe",
     },
     "Check Pipe Insulation and Heat Tape": {
         "de": "Rohrdämmung und Rohrbegleitheizung prüfen",
@@ -8897,6 +9251,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배관 보온재 및 동파 방지 열선 점검",
         "tr": "Boru Yalıtımını ve Isıtma Kablosunu Kontrol Et",
         "sk": "Skontrolovať izoláciu potrubia a vyhrievacie káble",
+        "sl": "Preveri izolacijo cevi in grelni kabel",
     },
     "Empty Rain Barrels": {
         "de": "Regentonnen leeren",
@@ -8922,6 +9277,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "빗물 통 비우기",
         "tr": "Yağmur Suyu Varillerini Boşalt",
         "sk": "Vyprázdniť sudy na dažďovú vodu",
+        "sl": "Izprazni sode za deževnico",
     },
     "After the last frost — check for split pipes when the water is back on.": {
         "de": "Nach dem letzten Frost — sobald das Wasser wieder läuft, auf geplatzte Leitungen prüfen.",
@@ -8947,6 +9303,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "마지막 서리가 지난 후 — 물을 다시 틀면 배관이 터진 곳이 없는지 확인하세요.",
         "tr": "Son dondan sonra — su yeniden açıldığında çatlamış boru olup olmadığını kontrol edin.",
         "sk": "Po posledných mrazoch – po pustení vody skontrolujte, či nepopraskali rúry.",
+        "sl": "Po zadnji zmrzali – ko je voda spet odprta, preverite, ali je katera cev počila.",
     },
     "Snow Blower": {
         "de": "Schneefräse",
@@ -8972,6 +9329,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "제설기",
         "tr": "Kar Küreme Makinesi",
         "sk": "Snežná fréza",
+        "sl": "Snežna freza",
     },
     "Pre-Season Service": {
         "de": "Wartung vor der Saison",
@@ -8997,6 +9355,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시즌 전 정비",
         "tr": "Sezon Öncesi Bakım",
         "sk": "Servis pred sezónou",
+        "sl": "Servis pred sezono",
     },
     "Summer Storage": {
         "de": "Sommerlagerung",
@@ -9022,6 +9381,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "여름 보관",
         "tr": "Yazlık Depolama",
         "sk": "Letné uskladnenie",
+        "sl": "Poletno skladiščenje",
     },
     "Change the oil and check spark plug, shear pins and belts before the first snow.": {
         "de": "Vor dem ersten Schnee Öl wechseln und Zündkerze, Scherbolzen und Riemen prüfen.",
@@ -9047,6 +9407,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "첫눈이 오기 전에 오일을 교환하고 점화 플러그, 전단 핀, 벨트를 점검하세요.",
         "tr": "İlk kardan önce yağı değiştirin; bujiyi, emniyet pimlerini ve kayışları kontrol edin.",
         "sk": "Pred prvým snehom vymeňte olej a skontrolujte zapaľovaciu sviečku, strižné kolíky a remene.",
+        "sl": "Pred prvim snegom zamenjajte olje ter preverite vžigalno svečko, strižne zatiče in jermene.",
     },
     "Run the tank dry or add fuel stabilizer before storing.": {
         "de": "Vor dem Einlagern den Tank leer fahren oder Kraftstoffstabilisator zugeben.",
@@ -9072,6 +9433,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "보관 전에 연료를 모두 소진하거나 연료 안정제를 넣으세요.",
         "tr": "Depolamadan önce motoru yakıt bitene kadar çalıştırın veya yakıt stabilizatörü ekleyin.",
         "sk": "Pred uskladnením nechajte nádrž dobehnúť do prázdna alebo pridajte stabilizátor paliva.",
+        "sl": "Pred skladiščenjem pustite motor teči, dokler se rezervoar ne izprazni, ali dodajte stabilizator goriva.",
     },
     "Windows & Doors": {
         "de": "Fenster & Türen",
@@ -9097,6 +9459,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "창문 및 문",
         "tr": "Pencereler ve Kapılar",
         "sk": "Okná a dvere",
+        "sl": "Okna in vrata",
     },
     "Lubricate Hinges and Fittings": {
         "de": "Scharniere und Beschläge schmieren",
@@ -9122,6 +9485,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "경첩 및 철물 윤활",
         "tr": "Menteşeleri ve Mekanizmaları Yağla",
         "sk": "Namazať pánty a kovanie",
+        "sl": "Namaži tečaje in okovje",
     },
     "Check Seals and Weatherstripping": {
         "de": "Dichtungen und Dichtprofile prüfen",
@@ -9147,6 +9511,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실링 및 문풍지 점검",
         "tr": "Contaları ve Fitilleri Kontrol Et",
         "sk": "Skontrolovať tesnenia",
+        "sl": "Preveri tesnila in tesnilne trakove",
     },
     "Clean Window Tracks and Drain Holes": {
         "de": "Fensterfalze und Entwässerungsöffnungen reinigen",
@@ -9172,6 +9537,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "창틀 레일 및 배수 구멍 청소",
         "tr": "Pencere Raylarını ve Tahliye Deliklerini Temizle",
         "sk": "Vyčistiť koľajnice okien a odtokové otvory",
+        "sl": "Očisti okenska vodila in odtočne odprtine",
     },
     "Check Roller Shutters": {
         "de": "Rollläden prüfen",
@@ -9197,6 +9563,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "롤러 셔터 점검",
         "tr": "Panjurları Kontrol Et",
         "sk": "Skontrolovať rolety",
+        "sl": "Preveri rolete",
     },
     "Drains & Fixtures": {
         "de": "Abflüsse & Armaturen",
@@ -9222,6 +9589,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배수구 및 수전",
         "tr": "Giderler ve Armatürler",
         "sk": "Odtoky a armatúry",
+        "sl": "Odtoki in armature",
     },
     "Clean Sink and Shower Drains": {
         "de": "Waschbecken- und Duschabflüsse reinigen",
@@ -9247,6 +9615,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "세면대 및 샤워 배수구 청소",
         "tr": "Lavabo ve Duş Giderlerini Temizle",
         "sk": "Vyčistiť odtoky umývadiel a sprchy",
+        "sl": "Očisti odtoke umivalnikov in tuša",
     },
     "Descale Showerheads and Aerators": {
         "de": "Duschköpfe und Strahlregler entkalken",
@@ -9272,6 +9641,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "샤워헤드 및 에어레이터 스케일 제거",
         "tr": "Duş Başlıklarının ve Perlatörlerin Kirecini Çöz",
         "sk": "Odvápniť sprchové hlavice a perlátory",
+        "sl": "Odstrani vodni kamen s pršnih glav in perlatorjev",
     },
     "Check Under-Sink Pipes for Leaks": {
         "de": "Rohre unter der Spüle auf Lecks prüfen",
@@ -9297,6 +9667,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "싱크대 아래 배관 누수 점검",
         "tr": "Lavabo Altındaki Boruları Sızıntıya Karşı Kontrol Et",
         "sk": "Skontrolovať úniky potrubia pod umývadlom",
+        "sl": "Preveri, ali cevi pod koritom puščajo",
     },
     "Check Washing Machine Hoses": {
         "de": "Waschmaschinenschläuche prüfen",
@@ -9322,6 +9693,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "세탁기 호스 점검",
         "tr": "Çamaşır Makinesi Hortumlarını Kontrol Et",
         "sk": "Skontrolovať hadice práčky",
+        "sl": "Preveri cevi pralnega stroja",
     },
     "Replace them after about 5 years, or at the first bulge or crack.": {
         "de": "Nach etwa 5 Jahren ersetzen — oder schon bei der ersten Beule oder dem ersten Riss.",
@@ -9347,6 +9719,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "약 5년 후, 또는 부풀거나 갈라진 곳이 처음 보이면 교체하세요.",
         "tr": "Yaklaşık 5 yıl sonra ya da ilk şişkinlik veya çatlakta değiştirin.",
         "sk": "Vymeňte ich približne po 5 rokoch alebo pri prvom vydutí či prasknutí.",
+        "sl": "Zamenjajte jih po približno 5 letih ali ob prvi izboklini oziroma razpoki.",
     },
     "Wooden Deck & Facade": {
         "de": "Holzterrasse & Holzfassade",
@@ -9372,6 +9745,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "목재 데크 및 외벽",
         "tr": "Ahşap Teras ve Cephe",
         "sk": "Drevená terasa a fasáda",
+        "sl": "Lesena terasa in fasada",
     },
     "Clean Deck": {
         "de": "Terrasse reinigen",
@@ -9397,6 +9771,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "데크 청소",
         "tr": "Terası Temizle",
         "sk": "Vyčistiť terasu",
+        "sl": "Očisti teraso",
     },
     "Oil or Stain Deck": {
         "de": "Terrasse ölen oder lasieren",
@@ -9422,6 +9797,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "데크 오일 또는 스테인 도포",
         "tr": "Terasa Yağ veya Ahşap Koruyucu Sür",
         "sk": "Naolejovať alebo namoriť terasu",
+        "sl": "Premaži teraso z oljem ali lazuro",
     },
     "Check Siding and Sealant Joints": {
         "de": "Fassadenverkleidung und Dichtfugen prüfen",
@@ -9447,6 +9823,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "외장재 및 실링 조인트 점검",
         "tr": "Cephe Kaplamasını ve Derz Dolgularını Kontrol Et",
         "sk": "Skontrolovať obklad a tmelené špáry",
+        "sl": "Preveri fasadno oblogo in tesnilne fuge",
     },
     "Repaint Wooden Facade": {
         "de": "Holzfassade neu streichen",
@@ -9472,6 +9849,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "목재 외벽 재도장",
         "tr": "Ahşap Cepheyi Yeniden Boya",
         "sk": "Pretrieť drevenú fasádu",
+        "sl": "Znova prebarvaj leseno fasado",
     },
     "Opaque paint typically lasts 8–12 years (Nordic guidance); stains need it sooner.": {
         "de": "Deckende Farbe hält meist 8–12 Jahre (nordische Empfehlung); Lasuren müssen früher erneuert werden.",
@@ -9497,6 +9875,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "불투명 페인트는 보통 8–12년 유지됩니다(북유럽 지침). 스테인은 더 일찍 다시 칠해야 합니다.",
         "tr": "Örtücü boya genellikle 8–12 yıl dayanır (İskandinav önerileri); lazür türü koruyucuların daha erken yenilenmesi gerekir.",
         "sk": "Krycí náter zvyčajne vydrží 8 – 12 rokov (podľa severských odporúčaní); lazúry treba obnoviť skôr.",
+        "sl": "Pokrivna barva običajno zdrži 8–12 let (nordijska priporočila); lazure je treba obnoviti prej.",
     },
     "Emergency Supplies": {
         "de": "Notvorrat",
@@ -9522,6 +9901,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "비상 물품",
         "tr": "Acil Durum Malzemeleri",
         "sk": "Núdzové zásoby",
+        "sl": "Zaloge za nujne primere",
     },
     "Rotate Drinking Water": {
         "de": "Trinkwasservorrat erneuern",
@@ -9547,6 +9927,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "비상 식수 교체",
         "tr": "İçme Suyu Stokunu Yenile",
         "sk": "Obmeniť zásobu pitnej vody",
+        "sl": "Zamenjaj zalogo pitne vode",
     },
     "Check Food Supplies and Expiry Dates": {
         "de": "Lebensmittelvorrat und Haltbarkeitsdaten prüfen",
@@ -9572,6 +9953,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "비상식량 및 유통기한 점검",
         "tr": "Gıda Stoklarını ve Son Kullanma Tarihlerini Kontrol Et",
         "sk": "Skontrolovať zásoby jedla a dátumy spotreby",
+        "sl": "Preveri zaloge hrane in roke uporabnosti",
     },
     "Check Flashlights, Radio and Batteries": {
         "de": "Taschenlampen, Radio und Batterien prüfen",
@@ -9597,6 +9979,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "손전등·라디오·배터리 점검",
         "tr": "El Fenerlerini, Radyoyu ve Pilleri Kontrol Et",
         "sk": "Skontrolovať baterky, rádio a batérie",
+        "sl": "Preveri ročne svetilke, radio in baterije",
     },
     "Review Emergency Plan and Contacts": {
         "de": "Notfallplan und Kontakte überprüfen",
@@ -9622,6 +10005,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "비상 계획 및 연락처 검토",
         "tr": "Acil Durum Planını ve Kişileri Gözden Geçir",
         "sk": "Prejsť núdzový plán a kontakty",
+        "sl": "Preglej načrt za nujne primere in stike",
     },
     "Storm & Hurricane Preparation": {
         "de": "Sturm- & Hurrikanvorsorge",
@@ -9647,6 +10031,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폭풍 및 허리케인 대비",
         "tr": "Fırtına ve Kasırga Hazırlığı",
         "sk": "Príprava na búrky a hurikány",
+        "sl": "Priprava na neurja in orkane",
     },
     "Test Storm Shutters": {
         "de": "Sturmläden testen",
@@ -9672,6 +10057,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폭풍 셔터 테스트",
         "tr": "Fırtına Kepenklerini Test Et",
         "sk": "Otestovať protibúrkové okenice",
+        "sl": "Preveri polkna za zaščito pred neurjem",
     },
     "Trim Trees and Secure Outdoor Items": {
         "de": "Bäume zurückschneiden und Gegenstände im Freien sichern",
@@ -9697,6 +10083,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "나무 가지치기 및 실외 물품 고정",
         "tr": "Ağaçları Buda ve Dış Mekân Eşyalarını Sabitle",
         "sk": "Orezať stromy a zabezpečiť predmety vonku",
+        "sl": "Obreži drevesa in zavaruj predmete na prostem",
     },
     "Check Roof and Gutters for Storm Season": {
         "de": "Dach und Dachrinnen vor der Sturmsaison prüfen",
@@ -9722,6 +10109,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폭풍철 대비 지붕 및 빗물받이 점검",
         "tr": "Fırtına Sezonu İçin Çatıyı ve Olukları Kontrol Et",
         "sk": "Skontrolovať strechu a odkvapy pred sezónou búrok",
+        "sl": "Pred sezono neurij preveri streho in žlebove",
     },
     "Test Generator Under Load": {
         "de": "Generator unter Last testen",
@@ -9747,6 +10135,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "부하 상태에서 발전기 테스트",
         "tr": "Jeneratörü Yük Altında Test Et",
         "sk": "Otestovať generátor pod záťažou",
+        "sl": "Preveri agregat pod obremenitvijo",
     },
     "Before the storm season starts — 1 June for the Atlantic, November in the southern hemisphere.": {
         "de": "Vor Beginn der Sturmsaison — 1. Juni für den Atlantik, November auf der Südhalbkugel.",
@@ -9772,6 +10161,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폭풍철이 시작되기 전에 — 대서양은 6월 1일, 남반구는 11월.",
         "tr": "Fırtına sezonu başlamadan önce — Atlantik için 1 Haziran, güney yarımkürede Kasım.",
         "sk": "Pred začiatkom sezóny búrok – 1. júna pre Atlantik, v novembri na južnej pologuli.",
+        "sl": "Pred začetkom sezone neurij – 1. junija za Atlantik, novembra na južni polobli.",
     },
     "Termite & Pest Protection": {
         "de": "Termiten- & Schädlingsschutz",
@@ -9797,6 +10187,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "흰개미 및 해충 방제",
         "tr": "Termit ve Haşere Koruması",
         "sk": "Ochrana pred termitmi a škodcami",
+        "sl": "Zaščita pred termiti in škodljivci",
     },
     "Professional Termite Inspection": {
         "de": "Termiteninspektion durch Fachbetrieb",
@@ -9822,6 +10213,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전문 흰개미 점검",
         "tr": "Profesyonel Termit Denetimi",
         "sk": "Odborná kontrola termitov",
+        "sl": "Strokovni pregled za termite",
     },
     "Check Foundation for Mud Tubes": {
         "de": "Fundament auf Termiten-Lehmröhren prüfen",
@@ -9847,6 +10239,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "기초의 흰개미 흙 터널 점검",
         "tr": "Temelde Termit Tünellerini Kontrol Et",
         "sk": "Skontrolovať základy, či na nich nie sú blatové chodbičky",
+        "sl": "Preveri, ali so na temeljih blatni rovi",
     },
     "Pest Perimeter Treatment": {
         "de": "Schädlingsbehandlung rund ums Haus",
@@ -9872,6 +10265,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "건물 외곽 해충 방제",
         "tr": "Bina Çevresi Haşere İlaçlaması",
         "sk": "Ošetrenie obvodu proti škodcom",
+        "sl": "Obdelava oboda hiše proti škodljivcem",
     },
     "Once a year by a licensed pest professional — before the spring swarming season.": {
         "de": "Einmal im Jahr durch einen zugelassenen Schädlingsbekämpfer — vor der Schwärmzeit im Frühjahr.",
@@ -9897,6 +10291,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "1년에 한 번 면허가 있는 해충 방제 전문가에게 맡기세요 — 봄철 군비행 시기 전에.",
         "tr": "Yılda bir kez lisanslı bir haşere uzmanı tarafından — bahardaki uçuş döneminden önce.",
         "sk": "Raz ročne licencovaným odborníkom na škodcov – pred jarným rojením.",
+        "sl": "Enkrat na leto, opravi pooblaščen strokovnjak za zatiranje škodljivcev – pred spomladanskim rojenjem.",
     },
     "Split AC / Air-to-Air Heat Pump": {
         "de": "Split-Klimaanlage / Luft-Luft-Wärmepumpe",
@@ -9922,6 +10317,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "분리형 에어컨 / 공기-공기 히트펌프",
         "tr": "Split Klima / Havadan Havaya Isı Pompası",
         "sk": "Split klimatizácia / tepelné čerpadlo vzduch-vzduch",
+        "sl": "Split klimatska naprava / toplotna črpalka zrak-zrak",
     },
     "Clean Indoor Unit Filters": {
         "de": "Filter der Inneneinheit reinigen",
@@ -9947,6 +10343,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실내기 필터 청소",
         "tr": "İç Ünite Filtrelerini Temizle",
         "sk": "Vyčistiť filtre vnútornej jednotky",
+        "sl": "Očisti filtre notranje enote",
     },
     "Flush Condensate Drain": {
         "de": "Kondensatablauf spülen",
@@ -9972,6 +10369,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "응축수 배수관 세척",
         "tr": "Yoğuşma Tahliye Hattını Yıka",
         "sk": "Prepláchnuť odvod kondenzátu",
+        "sl": "Speri odvod kondenzata",
     },
     "Clean Outdoor Unit Coil": {
         "de": "Lamellen der Außeneinheit reinigen",
@@ -9997,6 +10395,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실외기 코일 청소",
         "tr": "Dış Ünite Serpantinini Temizle",
         "sk": "Vyčistiť výmenník vonkajšej jednotky",
+        "sl": "Očisti toplotni izmenjevalnik zunanje enote",
     },
     "Hot and humid climates: monthly, with a cup of white vinegar, so algae cannot clog the line.": {
         "de": "In heißem, feuchtem Klima: monatlich mit einer Tasse Haushaltsessig, damit Algen die Leitung nicht verstopfen.",
@@ -10022,6 +10421,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덥고 습한 기후: 매달 백식초 한 컵을 부어 조류가 배관을 막지 않도록 하세요.",
         "tr": "Sıcak ve nemli iklimlerde: her ay bir fincan beyaz sirkeyle, böylece yosunlar hattı tıkayamaz.",
         "sk": "V horúcom a vlhkom podnebí každý mesiac šálkou bieleho octu, aby riasy neupchali odvod.",
+        "sl": "Vroče in vlažno podnebje: vsak mesec, s skodelico belega kisa, da alge ne zamašijo cevi.",
     },
     "Evaporative Cooler": {
         "de": "Verdunstungskühler",
@@ -10047,6 +10447,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "증발식 냉풍기",
         "tr": "Evaporatif Hava Soğutucu",
         "sk": "Odparovací ochladzovač",
+        "sl": "Hlapilni hladilnik zraka",
     },
     "Spring Startup": {
         "de": "Frühjahrsstart",
@@ -10072,6 +10473,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "봄철 가동 시작",
         "tr": "Bahar Açılışı",
         "sk": "Jarné spustenie",
+        "sl": "Spomladanski zagon",
     },
     "Replace Cooler Pads": {
         "de": "Verdunstungsmatten ersetzen",
@@ -10097,6 +10499,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "냉각 패드 교체",
         "tr": "Soğutucu Pedlerini Değiştir",
         "sk": "Vymeniť chladiace podložky",
+        "sl": "Zamenjaj hlapilne vložke",
     },
     "Mid-Season Check": {
         "de": "Kontrolle zur Saisonmitte",
@@ -10122,6 +10525,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시즌 중간 점검",
         "tr": "Sezon Ortası Kontrolü",
         "sk": "Kontrola v polovici sezóny",
+        "sl": "Pregled sredi sezone",
     },
     "Fall Shutdown and Drain": {
         "de": "Herbst-Stilllegung und Entleerung",
@@ -10147,6 +10551,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가을철 가동 중지 및 배수",
         "tr": "Sonbahar Kapatma ve Boşaltma",
         "sk": "Jesenné odstavenie a vypustenie",
+        "sl": "Jesenska zaustavitev in izpraznitev",
     },
     "Clean the reservoir, test the pump and float valve, check the belt and open the winter damper.": {
         "de": "Wanne reinigen, Pumpe und Schwimmerventil testen, Riemen prüfen und die Winterklappe öffnen.",
@@ -10172,6 +10577,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "물통을 청소하고 펌프와 플로트 밸브를 테스트한 뒤 벨트를 점검하고 겨울용 댐퍼를 여세요.",
         "tr": "Hazneyi temizleyin, pompayı ve şamandıra valfini test edin, kayışı kontrol edin ve kış damperini açın.",
         "sk": "Vyčistite nádrž, otestujte čerpadlo a plavákový ventil, skontrolujte remeň a otvorte zimnú klapku.",
+        "sl": "Očistite zbiralnik, preizkusite črpalko in plovni ventil, preverite jermen in odprite zimsko loputo.",
     },
     "Aspen pads every season; rigid media pads last 3–5 years.": {
         "de": "Espenholzmatten jede Saison; starre Wabenmatten halten 3–5 Jahre.",
@@ -10197,6 +10603,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "아스펜 패드는 매 시즌 교체하고, 경질 미디어 패드는 3–5년 사용할 수 있습니다.",
         "tr": "Kavak lifi pedler her sezon; sert petek pedler 3–5 yıl dayanır.",
         "sk": "Podložky z osikovej vlny každú sezónu; pevné podložky vydržia 3 – 5 rokov.",
+        "sl": "Vložke iz trepetlikovih vlaken vsako sezono; togi vložki zdržijo 3–5 let.",
     },
     "Drain and dry the pan, disconnect the water line and close the damper — prevents scale and frost damage.": {
         "de": "Wanne entleeren und trocknen, Wasserleitung abklemmen und Klappe schließen — verhindert Kalk- und Frostschäden.",
@@ -10222,6 +10629,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "물받이를 비우고 말린 뒤 급수관을 분리하고 댐퍼를 닫으세요 — 스케일과 동파를 막아 줍니다.",
         "tr": "Hazneyi boşaltıp kurutun, su hattını ayırın ve damperi kapatın — kireçlenmeyi ve don hasarını önler.",
         "sk": "Vypustite a vysušte vaničku, odpojte prívod vody a zatvorte klapku – zabráni to vodnému kameňu a škodám mrazom.",
+        "sl": "Izpraznite in posušite korito, odklopite dovod vode in zaprite loputo – to prepreči vodni kamen in škodo zaradi zmrzali.",
     },
     "Dehumidifier": {
         "de": "Luftentfeuchter",
@@ -10247,6 +10655,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "제습기",
         "tr": "Nem Alma Cihazı",
         "sk": "Odvlhčovač",
+        "sl": "Razvlaževalnik",
     },
     "Empty and Clean Water Tank": {
         "de": "Wassertank leeren und reinigen",
@@ -10272,6 +10681,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "물통 비우기 및 청소",
         "tr": "Su Haznesini Boşalt ve Temizle",
         "sk": "Vyprázdniť a vyčistiť nádobu na vodu",
+        "sl": "Izprazni in očisti posodo za vodo",
     },
     "Clean Air Filter": {
         "de": "Luftfilter reinigen",
@@ -10297,6 +10707,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "에어 필터 청소",
         "tr": "Hava Filtresini Temizle",
         "sk": "Vyčistiť vzduchový filter",
+        "sl": "Očisti zračni filter",
     },
     "Check Drain Hose": {
         "de": "Ablaufschlauch prüfen",
@@ -10322,6 +10733,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배수 호스 점검",
         "tr": "Tahliye Hortumunu Kontrol Et",
         "sk": "Skontrolovať odtokovú hadicu",
+        "sl": "Preveri odtočno cev",
     },
     "Humidifier": {
         "de": "Luftbefeuchter",
@@ -10347,6 +10759,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가습기",
         "tr": "Nemlendirici",
         "sk": "Zvlhčovač",
+        "sl": "Vlažilnik zraka",
     },
     "Clean Tank": {
         "de": "Wassertank reinigen",
@@ -10372,6 +10785,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "물통 청소",
         "tr": "Tankı Temizle",
         "sk": "Vyčistiť nádobu",
+        "sl": "Očisti rezervoar",
     },
     "Replace Wick Filter": {
         "de": "Verdunstungsfilter ersetzen",
@@ -10397,6 +10811,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가습 필터(심지) 교체",
         "tr": "Fitil Filtresini Değiştir",
         "sk": "Vymeniť knotový filter",
+        "sl": "Zamenjaj hlapilni filter",
     },
     "Seasonal Tires": {
         "de": "Sommer- & Winterreifen",
@@ -10422,6 +10837,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "계절 타이어",
         "tr": "Mevsimlik Lastikler",
         "sk": "Sezónne pneumatiky",
+        "sl": "Sezonske pnevmatike",
     },
     "Fit Winter Tires": {
         "de": "Winterreifen montieren",
@@ -10447,6 +10863,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "겨울 타이어 장착",
         "tr": "Kış Lastiklerini Tak",
         "sk": "Prezuť na zimné pneumatiky",
+        "sl": "Namesti zimske pnevmatike",
     },
     "Fit Summer Tires": {
         "de": "Sommerreifen montieren",
@@ -10472,6 +10889,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "여름 타이어 장착",
         "tr": "Yaz Lastiklerini Tak",
         "sk": "Prezuť na letné pneumatiky",
+        "sl": "Namesti letne pnevmatike",
     },
     "Check Tread Depth and Tire Age": {
         "de": "Profiltiefe und Reifenalter prüfen",
@@ -10497,6 +10915,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "트레드 깊이 및 타이어 연식 점검",
         "tr": "Diş Derinliğini ve Lastik Yaşını Kontrol Et",
         "sk": "Skontrolovať hĺbku dezénu a vek pneumatík",
+        "sl": "Preveri globino profila in starost pnevmatik",
     },
     "German rule of thumb: from October to Easter — winter tires are required on wintry roads.": {
         "de": "Faustregel „von O bis O“: von Oktober bis Ostern — bei winterlichen Straßenverhältnissen sind Winterreifen Pflicht.",
@@ -10522,6 +10941,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일의 경험칙: 10월부터 부활절까지 — 겨울철 노면에서는 겨울 타이어가 의무입니다.",
         "tr": "Almanya'daki pratik kural: Ekim'den Paskalya'ya kadar — kış koşullarındaki yollarda kış lastiği zorunludur.",
         "sk": "Nemecké pravidlo: od októbra do Veľkej noci – na zimných cestách sú zimné pneumatiky povinné.",
+        "sl": "Nemško okvirno pravilo: od oktobra do velike noči – na zimskih cestah so zimske pnevmatike obvezne.",
     },
     "Heating Oil Tank": {
         "de": "Heizöltank",
@@ -10547,6 +10967,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난방유 탱크",
         "tr": "Kalorifer Yakıtı Tankı",
         "sk": "Nádrž na vykurovací olej",
+        "sl": "Cisterna za kurilno olje",
     },
     "Check Tank and Collecting Tray": {
         "de": "Tank und Auffangwanne prüfen",
@@ -10572,6 +10993,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "탱크 및 누유 받이 점검",
         "tr": "Tankı ve Taşma Tavasını Kontrol Et",
         "sk": "Skontrolovať nádrž a záchytnú vaňu",
+        "sl": "Preveri cisterno in lovilno posodo",
     },
     "Check Leak Detector and Level Gauge": {
         "de": "Leckanzeiger und Füllstandsanzeige prüfen",
@@ -10597,6 +11019,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "누유 감지기 및 레벨 게이지 점검",
         "tr": "Kaçak Dedektörünü ve Seviye Göstergesini Kontrol Et",
         "sk": "Skontrolovať detektor únikov a stavoznak",
+        "sl": "Preveri javljalnik puščanja in kazalnik nivoja",
     },
     "Expert Inspection": {
         "de": "Sachverständigenprüfung",
@@ -10622,6 +11045,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전문가 검사",
         "tr": "Uzman Denetimi",
         "sk": "Odborná kontrola",
+        "sl": "Izvedenski pregled",
     },
     "Germany (AwSV): every 5 years for underground tanks and above-ground tanks over 10,000 l — in water protection and flood areas from 1,000 l. A typical cellar tank below that is exempt.": {
         "de": "Deutschland (AwSV): alle 5 Jahre bei unterirdischen Tanks und oberirdischen Tanks über 10.000 l — in Wasserschutz- und Überschwemmungsgebieten ab 1.000 l. Ein typischer Kellertank darunter ist ausgenommen.",
@@ -10647,6 +11071,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일(AwSV): 지하 탱크와 10,000 l 초과 지상 탱크는 5년마다 — 수원 보호 구역 및 홍수 구역에서는 1,000 l부터. 그보다 작은 일반적인 지하실 탱크는 면제됩니다.",
         "tr": "Almanya (AwSV): yeraltı tankları ve 10.000 l üzerindeki yerüstü tankları için 5 yılda bir — su koruma ve taşkın bölgelerinde 1.000 l'den itibaren. Bunun altındaki tipik bodrum tankı muaftır.",
         "sk": "Nemecko (AwSV): každých 5 rokov pre podzemné nádrže a nadzemné nádrže nad 10 000 l – v ochranných pásmach vôd a záplavových oblastiach od 1 000 l. Bežná pivničná nádrž pod touto hranicou je oslobodená.",
+        "sl": "Nemčija (AwSV): vsakih 5 let za podzemne cisterne in nadzemne cisterne nad 10.000 l – na vodovarstvenih in poplavnih območjih od 1.000 l naprej. Običajna kletna cisterna pod to mejo je izvzeta.",
     },
     "Water & Heat Meters": {
         "de": "Wasser- & Wärmezähler",
@@ -10672,6 +11097,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수도 및 열량 계량기",
         "tr": "Su ve Isı Sayaçları",
         "sk": "Merače vody a tepla",
+        "sl": "Vodomeri in toplotni števci",
     },
     "Record Meter Readings": {
         "de": "Zählerstände erfassen",
@@ -10697,6 +11123,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "계량기 검침값 기록",
         "tr": "Sayaç Değerlerini Kaydet",
         "sk": "Zapísať stavy meračov",
+        "sl": "Zapiši odčitke števcev",
     },
     "Balcony & Terrace": {
         "de": "Balkon & Terrasse",
@@ -10722,6 +11149,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "발코니 및 테라스",
         "tr": "Balkon ve Teras",
         "sk": "Balkón a terasa",
+        "sl": "Balkon in terasa",
     },
     "Clear Balcony Drain": {
         "de": "Balkonablauf freimachen",
@@ -10747,6 +11175,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "발코니 배수구 청소",
         "tr": "Balkon Giderini Temizle",
         "sk": "Vyčistiť odtok balkóna",
+        "sl": "Očisti balkonski odtok",
     },
     "Check Railings and Sealing": {
         "de": "Geländer und Abdichtung prüfen",
@@ -10772,6 +11201,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난간 및 방수 실링 점검",
         "tr": "Korkulukları ve Yalıtımı Kontrol Et",
         "sk": "Skontrolovať zábradlie a tesnenie",
+        "sl": "Preveri ograjo in tesnjenje",
     },
     "Replace Meters When Calibration Expires": {
         "de": "Zählertausch nach Eichfrist",
@@ -10797,6 +11227,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "검정 유효기간 만료 계량기 교체",
         "tr": "Damga Süresi Dolan Sayaçları Değiştir",
         "sk": "Vymeniť merače po uplynutí platnosti overenia",
+        "sl": "Zamenjaj števce po izteku overitve",
     },
     "France: annual boiler maintenance is mandatory for 4–400 kW; keep the certificate for at least two years.": {
         "de": "Frankreich: Für Heizkessel von 4–400 kW ist die jährliche Wartung Pflicht; die Bescheinigung mindestens zwei Jahre aufbewahren.",
@@ -10822,6 +11253,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 4–400 kW 보일러는 매년 정비가 의무이며, 정비 확인서는 최소 2년간 보관해야 합니다.",
         "tr": "Fransa: 4–400 kW arası kazanların yıllık bakımı zorunludur; belgeyi en az iki yıl saklayın.",
         "sk": "Francúzsko: ročná údržba kotla je povinná pre 4 – 400 kW; potvrdenie uchovávajte aspoň dva roky.",
+        "sl": "Francija: letno vzdrževanje kotla je obvezno za moči 4–400 kW; potrdilo hranite vsaj dve leti.",
     },
     "Damp & Mould Prevention": {
         "de": "Feuchte- & Schimmelschutz",
@@ -10847,6 +11279,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "습기 및 곰팡이 예방",
         "tr": "Nem ve Küf Önleme",
         "sk": "Prevencia vlhkosti a plesní",
+        "sl": "Preprečevanje vlage in plesni",
     },
     "Check for Mould and Condensation": {
         "de": "Auf Schimmel und Kondenswasser prüfen",
@@ -10872,6 +11305,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "곰팡이 및 결로 점검",
         "tr": "Küf ve Yoğuşmayı Kontrol Et",
         "sk": "Skontrolovať pleseň a kondenzáciu",
+        "sl": "Preveri, ali se pojavljata plesen in kondenz",
     },
     "Clean Extractor Fans and Trickle Vents": {
         "de": "Abluftventilatoren und Fensterfalzlüfter reinigen",
@@ -10897,6 +11331,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "환풍기 및 창문 환기구 청소",
         "tr": "Aspiratörleri ve Pencere Havalandırma Menfezlerini Temizle",
         "sk": "Vyčistiť odsávacie ventilátory a vetracie štrbiny",
+        "sl": "Očisti odvodne ventilatorje in okenske prezračevalne reže",
     },
     "Check Indoor Humidity": {
         "de": "Raumluftfeuchte prüfen",
@@ -10922,6 +11357,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "실내 습도 점검",
         "tr": "İç Mekân Nemini Kontrol Et",
         "sk": "Skontrolovať vlhkosť v interiéri",
+        "sl": "Preveri vlažnost v prostorih",
     },
     "Look behind furniture, in window reveals and in the corners of outside walls.": {
         "de": "Hinter Möbeln, in Fensterlaibungen und in den Ecken der Außenwände nachsehen.",
@@ -10947,6 +11383,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가구 뒤, 창문 옆 벽면, 외벽 모서리를 살펴보세요.",
         "tr": "Mobilyaların arkasına, pencere sövelerine ve dış duvarların köşelerine bakın.",
         "sk": "Pozrite sa za nábytok, do okenných ostení a do rohov obvodových stien.",
+        "sl": "Poglejte za pohištvo, v okenske špalete in v vogale zunanjih sten.",
     },
     "Aim for 40–60 % relative humidity; air rooms briefly and fully rather than tilting windows all day.": {
         "de": "40–60 % relative Luftfeuchte anstreben; lieber kurz und kräftig stoßlüften, statt die Fenster den ganzen Tag zu kippen.",
@@ -10972,6 +11409,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "상대 습도 40–60%를 목표로 하세요. 창문을 하루 종일 살짝 열어 두기보다 짧게 활짝 열어 환기하세요.",
         "tr": "%40–60 bağıl nem hedefleyin; pencereleri bütün gün vasistasta bırakmak yerine odaları kısa süre ve tamamen açarak havalandırın.",
         "sk": "Cieľom je relatívna vlhkosť 40 – 60 %; miestnosti vetrajte krátko a naplno namiesto celodenne vyklopených okien.",
+        "sl": "Relativna vlažnost naj bo 40–60 %; prostore zračite kratko in na stežaj, namesto da imate okna ves dan nagibno odprta.",
     },
     "Roof Moss & Algae": {
         "de": "Moos & Algen auf dem Dach",
@@ -10997,6 +11435,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 이끼 및 녹조류",
         "tr": "Çatıda Yosun ve Alg",
         "sk": "Mach a riasy na streche",
+        "sl": "Mah in alge na strehi",
     },
     "Remove Roof Moss": {
         "de": "Moos vom Dach entfernen",
@@ -11022,6 +11461,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 이끼 제거",
         "tr": "Çatı Yosununu Temizle",
         "sk": "Odstrániť mach zo strechy",
+        "sl": "Odstrani mah s strehe",
     },
     "Clean Paths and Patio": {
         "de": "Wege und Terrasse reinigen",
@@ -11047,6 +11487,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "통로 및 테라스 청소",
         "tr": "Bahçe Yollarını ve Terası Temizle",
         "sk": "Vyčistiť chodníky a terasu",
+        "sl": "Očisti poti in teraso",
     },
     "Brush off or treat moss before it lifts the tiles — don't pressure-wash the roof.": {
         "de": "Moos abbürsten oder behandeln, bevor es die Ziegel anhebt — das Dach nicht mit dem Hochdruckreiniger bearbeiten.",
@@ -11072,6 +11513,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "기와가 들뜨기 전에 이끼를 솔로 털어내거나 약제로 처리하세요 — 지붕에 고압 세척은 하지 마세요.",
         "tr": "Yosun kiremitleri kaldırmadan önce fırçalayın veya ilaçlayın — çatıyı basınçlı suyla yıkamayın.",
         "sk": "Mach zmeťte alebo ošetrite skôr, ako nadvihne škridly – strechu nečistite vysokotlakovým čističom.",
+        "sl": "Mah odstranite s krtačo ali ga tretirajte, preden privzdigne strešnike – strehe ne perite z visokotlačnim čistilnikom.",
     },
     "Sauna": {
         "de": "Heimsauna",
@@ -11097,6 +11539,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "사우나",
         "tr": "Sauna Kabini",
         "sk": "Domáca sauna",
+        "sl": "Savna",
     },
     "Wash Benches and Floor": {
         "de": "Bänke und Boden abwaschen",
@@ -11122,6 +11565,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벤치 및 바닥 세척",
         "tr": "Bankları ve Zemini Yıka",
         "sk": "Umyť lavice a podlahu",
+        "sl": "Umij klopi in tla",
     },
     "Restack Sauna Stones": {
         "de": "Saunasteine neu schichten",
@@ -11147,6 +11591,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "사우나 스톤 다시 쌓기",
         "tr": "Sauna Taşlarını Yeniden Diz",
         "sk": "Preskladať saunové kamene",
+        "sl": "Preloži kamne za savno",
     },
     "Check Heater, Guard and Thermostat": {
         "de": "Saunaofen, Schutzgitter und Thermostat prüfen",
@@ -11172,6 +11617,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "사우나 히터, 안전 가드 및 온도 조절기 점검",
         "tr": "Sobayı, Koruma Kafesini ve Termostatı Kontrol Et",
         "sk": "Skontrolovať pec, ochranný kryt a termostat",
+        "sl": "Preveri peč, zaščitno ograjo in termostat",
     },
     "Once a year: restack the stones and replace any that crumble or discolour (heater manufacturers' advice).": {
         "de": "Einmal im Jahr: Steine neu schichten und bröckelnde oder verfärbte ersetzen (Empfehlung der Ofenhersteller).",
@@ -11197,6 +11643,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연 1회: 돌을 다시 쌓고 부서지거나 변색된 돌은 교체하세요(히터 제조사 권장).",
         "tr": "Yılda bir kez: taşları yeniden dizin, ufalanan veya rengi değişenleri değiştirin (soba üreticilerinin önerisi).",
         "sk": "Raz ročne: preskladajte kamene a vymeňte tie, ktoré sa drobia alebo menia farbu (odporúčanie výrobcov pecí).",
+        "sl": "Enkrat na leto: preložite kamne in zamenjajte tiste, ki se drobijo ali spreminjajo barvo (nasvet proizvajalcev peči).",
     },
     "Snow & Ice on the Roof": {
         "de": "Schnee & Eis auf dem Dach",
@@ -11222,6 +11669,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 위 눈과 얼음",
         "tr": "Çatıda Kar ve Buz",
         "sk": "Sneh a ľad na streche",
+        "sl": "Sneg in led na strehi",
     },
     "Check Roof Snow Load and Ice Dams": {
         "de": "Schneelast auf dem Dach und Eisbildung an der Traufe prüfen",
@@ -11247,6 +11695,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 적설 하중 및 아이스댐 점검",
         "tr": "Çatıdaki Kar Yükünü ve Buz Birikintilerini Kontrol Et",
         "sk": "Skontrolovať zaťaženie strechy snehom a ľadové bariéry",
+        "sl": "Preveri obtežbo snega na strehi in ledene jezove",
     },
     "Test Roof and Gutter Heating Cables": {
         "de": "Heizkabel für Dach und Dachrinnen testen",
@@ -11272,6 +11721,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 및 빗물받이 열선 테스트",
         "tr": "Çatı ve Oluk Isıtma Kablolarını Test Et",
         "sk": "Otestovať vyhrievacie káble strechy a odkvapov",
+        "sl": "Preveri grelne kable na strehi in v žlebovih",
     },
     "Flat Roof & Roof Terrace": {
         "de": "Flachdach & Dachterrasse",
@@ -11297,6 +11747,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "평지붕 및 옥상 테라스",
         "tr": "Düz Çatı ve Çatı Terası",
         "sk": "Plochá strecha a strešná terasa",
+        "sl": "Ravna streha in strešna terasa",
     },
     "Clear Roof Drains": {
         "de": "Dachabläufe freimachen",
@@ -11322,6 +11773,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 배수구 청소",
         "tr": "Çatı Giderlerini Temizle",
         "sk": "Vyčistiť strešné vpuste",
+        "sl": "Očisti strešne odtoke",
     },
     "Check Waterproofing Before the Rainy Season": {
         "de": "Abdichtung vor der Regenzeit prüfen",
@@ -11347,6 +11799,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "우기 전 방수층 점검",
         "tr": "Yağmur Sezonundan Önce Su Yalıtımını Kontrol Et",
         "sk": "Pred obdobím dažďov skontrolovať hydroizoláciu",
+        "sl": "Pred deževno dobo preveri hidroizolacijo",
     },
     "Recoat Waterproofing": {
         "de": "Abdichtung neu beschichten",
@@ -11372,6 +11825,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "방수층 재도장",
         "tr": "Su Yalıtım Kaplamasını Yenile",
         "sk": "Obnoviť hydroizolačný náter",
+        "sl": "Obnovi hidroizolacijski premaz",
     },
     "Elastic roof coatings usually need a fresh coat every 4–5 years.": {
         "de": "Elastische Dachbeschichtungen brauchen meist alle 4–5 Jahre eine neue Schicht.",
@@ -11397,6 +11851,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "탄성 지붕 도막은 보통 4–5년마다 새로 칠해야 합니다.",
         "tr": "Elastik çatı kaplamaları genellikle 4–5 yılda bir yeni kat ister.",
         "sk": "Elastické strešné nátery zvyčajne potrebujú novú vrstvu každé 4 – 5 rokov.",
+        "sl": "Elastični strešni premazi običajno potrebujejo nov sloj na 4–5 let.",
     },
     "Mosquito Prevention": {
         "de": "Mückenschutz",
@@ -11422,6 +11877,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "모기 예방",
         "tr": "Sivrisinek Önleme",
         "sk": "Prevencia proti komárom",
+        "sl": "Zaščita pred komarji",
     },
     "Empty Standing Water": {
         "de": "Stehendes Wasser beseitigen",
@@ -11447,6 +11903,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "고인 물 비우기",
         "tr": "Birikmiş Suyu Boşalt",
         "sk": "Vyliať stojatú vodu",
+        "sl": "Izlij stoječo vodo",
     },
     "Check Window and Door Screens": {
         "de": "Fliegengitter an Fenstern und Türen prüfen",
@@ -11472,6 +11929,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "창문 및 문 방충망 점검",
         "tr": "Pencere ve Kapı Sinekliklerini Kontrol Et",
         "sk": "Skontrolovať sieťky v oknách a dverách",
+        "sl": "Preveri komarnike na oknih in vratih",
     },
     "Plant saucers, buckets, gutters and rain barrels — a week is enough for larvae to hatch.": {
         "de": "Blumenuntersetzer, Eimer, Dachrinnen und Regentonnen — eine Woche reicht, damit Larven schlüpfen.",
@@ -11497,6 +11955,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "화분 받침, 양동이, 빗물받이, 빗물 통 등 — 일주일이면 유충이 부화합니다.",
         "tr": "Saksı altlıkları, kovalar, oluklar ve yağmur suyu varilleri — larvaların çıkması için bir hafta yeterlidir.",
         "sk": "Podmisky, vedrá, odkvapy a sudy na dažďovú vodu – na vyliahnutie lariev stačí týždeň.",
+        "sl": "Podstavki za lončnice, vedra, žlebovi in sodi za deževnico – teden dni je dovolj, da se izležejo ličinke.",
     },
     "Wildfire Preparation": {
         "de": "Waldbrandvorsorge",
@@ -11522,6 +11981,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "산불 대비",
         "tr": "Orman Yangını Hazırlığı",
         "sk": "Príprava na lesné požiare",
+        "sl": "Priprava na požare v naravi",
     },
     "Clear Defensible Space": {
         "de": "Schutzzone ums Haus freiräumen",
@@ -11547,6 +12007,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "주택 주변 방화 공간 정리",
         "tr": "Evin Çevresindeki Yangın Güvenlik Alanını Temizle",
         "sk": "Vyčistiť ochranný priestor okolo domu",
+        "sl": "Očisti varovalni pas okoli hiše",
     },
     "Clear Leaves from Roof and Gutters": {
         "de": "Laub von Dach und Dachrinnen entfernen",
@@ -11572,6 +12033,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 및 빗물받이 낙엽 제거",
         "tr": "Çatıdaki ve Oluklardaki Yaprakları Temizle",
         "sk": "Odstrániť lístie zo strechy a odkvapov",
+        "sl": "Odstrani listje s strehe in iz žlebov",
     },
     "Check Ember-Proof Vent Screens": {
         "de": "Funkenschutzgitter der Lüftungsöffnungen prüfen",
@@ -11597,6 +12059,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "통풍구 불티 차단망 점검",
         "tr": "Havalandırma Menfezlerindeki Kıvılcım Önleyici Telleri Kontrol Et",
         "sk": "Skontrolovať sieťky vetracích otvorov proti iskrám",
+        "sl": "Preveri zaščitne mreže proti iskram na prezračevalnih odprtinah",
     },
     "Cut back dry vegetation; keep the first 1.5 m (5 ft) around the house free of anything that burns (CAL FIRE Zone 0).": {
         "de": "Trockene Vegetation zurückschneiden; die ersten 1,5 m (5 ft) rund ums Haus frei von allem Brennbaren halten (CAL FIRE Zone 0).",
@@ -11622,6 +12085,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "마른 초목을 잘라 내고, 집 주변 1.5 m 이내에는 탈 수 있는 것을 일절 두지 마세요(CAL FIRE Zone 0).",
         "tr": "Kuru bitki örtüsünü budayın; evin çevresindeki ilk 1,5 m'yi (5 fit) yanabilecek her şeyden arındırın (CAL FIRE Zone 0).",
         "sk": "Odstráňte suchú vegetáciu; prvých 1,5 m okolo domu udržiavajte bez čohokoľvek horľavého (CAL FIRE Zone 0).",
+        "sl": "Porežite suho rastje; na prvih 1,5 m (5 ft) okoli hiše naj ne bo ničesar gorljivega (CAL FIRE Zone 0).",
     },
     "Vents covered with 3 mm (⅛ in) metal mesh keep embers out.": {
         "de": "Lüftungsöffnungen mit Metallgitter von 3 mm (⅛ in) Maschenweite halten Glutfunken draußen.",
@@ -11647,6 +12111,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "3 mm 금속망을 씌운 통풍구는 불티가 들어오는 것을 막아 줍니다.",
         "tr": "3 mm (⅛ inç) metal telle kaplı menfezler közlerin içeri girmesini engeller.",
         "sk": "Vetracie otvory zakryté kovovou sieťkou 3 mm zastavia iskry.",
+        "sl": "Prezračevalne odprtine, prekrite s kovinsko mrežo 3 mm (⅛ in), ne prepuščajo isker.",
     },
     "Rainwater Tank": {
         "de": "Regenwassertank",
@@ -11672,6 +12137,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "빗물 저장 탱크",
         "tr": "Yağmur Suyu Tankı",
         "sk": "Nádrž na dažďovú vodu",
+        "sl": "Rezervoar za deževnico",
     },
     "Clean Leaf Screens and First-Flush Diverter": {
         "de": "Laubsiebe und Erstregenabscheider reinigen",
@@ -11697,6 +12163,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "낙엽 거름망 및 초기 우수 배제 장치 청소",
         "tr": "Yaprak Süzgeçlerini ve İlk Yağmur Suyu Ayırıcısını Temizle",
         "sk": "Vyčistiť sitá na lístie a odlučovač prvého splachu",
+        "sl": "Očisti mrežice za listje in ločevalnik prvega vala",
     },
     "Check Tank for Sediment": {
         "de": "Tank auf Ablagerungen prüfen",
@@ -11722,6 +12189,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "탱크 침전물 점검",
         "tr": "Tanktaki Tortuyu Kontrol Et",
         "sk": "Skontrolovať usadeniny v nádrži",
+        "sl": "Preveri, ali so v rezervoarju usedline",
     },
     "Check Pump and Filter": {
         "de": "Pumpe und Filter prüfen",
@@ -11747,6 +12215,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "펌프 및 필터 점검",
         "tr": "Pompayı ve Filtreyi Kontrol Et",
         "sk": "Skontrolovať čerpadlo a filter",
+        "sl": "Preveri črpalko in filter",
     },
     "Australian health guidance: check for sediment every 2–3 years and clean the tank once the bottom is covered.": {
         "de": "Australische Gesundheitsempfehlung: alle 2–3 Jahre auf Ablagerungen prüfen und den Tank reinigen, sobald der Boden bedeckt ist.",
@@ -11772,6 +12241,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호주 보건 당국 지침: 2–3년마다 침전물을 확인하고, 바닥이 덮이면 탱크를 청소하세요.",
         "tr": "Avustralya sağlık önerileri: tortuyu 2–3 yılda bir kontrol edin ve taban kaplandığında tankı temizleyin.",
         "sk": "Austrálske zdravotné odporúčanie: usadeniny kontrolujte každé 2 – 3 roky a nádrž vyčistite, keď pokryjú dno.",
+        "sl": "Avstralska zdravstvena priporočila: usedline preverite na 2–3 leta in rezervoar očistite, ko prekrijejo dno.",
     },
     "Water Storage Tank": {
         "de": "Wasservorratstank",
@@ -11797,6 +12267,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "저수조",
         "tr": "İçme Suyu Deposu",
         "sk": "Zásobník vody",
+        "sl": "Rezervoar za vodo",
     },
     "Clean and Disinfect Tank": {
         "de": "Tank reinigen und desinfizieren",
@@ -11822,6 +12293,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "탱크 청소 및 소독",
         "tr": "Depoyu Temizle ve Dezenfekte Et",
         "sk": "Vyčistiť a vydezinfikovať nádrž",
+        "sl": "Očisti in razkuži rezervoar",
     },
     "Check Lid, Overflow and Float Valve": {
         "de": "Deckel, Überlauf und Schwimmerventil prüfen",
@@ -11847,6 +12319,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "뚜껑, 오버플로관 및 플로트 밸브 점검",
         "tr": "Kapağı, Taşma Borusunu ve Şamandıra Valfini Kontrol Et",
         "sk": "Skontrolovať veko, prepad a plavákový ventil",
+        "sl": "Preveri pokrov, preliv in plovni ventil",
     },
     "Brazil: at least every 6 months (Ministry of Health guidance).": {
         "de": "Brasilien: mindestens alle 6 Monate (Empfehlung des Gesundheitsministeriums).",
@@ -11872,6 +12345,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브라질: 최소 6개월마다(보건부 지침).",
         "tr": "Brezilya: en az 6 ayda bir (Sağlık Bakanlığı önerisi).",
         "sk": "Brazília: aspoň každých 6 mesiacov (odporúčanie ministerstva zdravotníctva).",
+        "sl": "Brazilija: najmanj vsakih 6 mesecev (priporočilo ministrstva za zdravje).",
     },
     "Inverter Battery Backup": {
         "de": "Notstrom-Wechselrichter mit Batterie",
@@ -11897,6 +12371,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "인버터 배터리 백업 전원",
         "tr": "Akülü İnvertör Yedek Güç Sistemi",
         "sk": "Záložné batérie meniča",
+        "sl": "Rezervno napajanje z razsmernikom in baterijo",
     },
     "Top Up Distilled Water": {
         "de": "Destilliertes Wasser nachfüllen",
@@ -11922,6 +12397,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "증류수 보충",
         "tr": "Distile Su Ekle",
         "sk": "Doliať destilovanú vodu",
+        "sl": "Dolij destilirano vodo",
     },
     "Clean Battery Terminals": {
         "de": "Batteriepole reinigen",
@@ -11947,6 +12423,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배터리 단자 청소",
         "tr": "Akü Kutup Başlarını Temizle",
         "sk": "Vyčistiť svorky batérie",
+        "sl": "Očisti priključke baterije",
     },
     "Test Backup Runtime": {
         "de": "Überbrückungszeit testen",
@@ -11972,6 +12449,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "백업 가동 시간 테스트",
         "tr": "Yedek Çalışma Süresini Test Et",
         "sk": "Otestovať dobu záložnej prevádzky",
+        "sl": "Preveri čas delovanja rezervnega napajanja",
     },
     "Every 2–4 months — distilled water only, never tap water.": {
         "de": "Alle 2–4 Monate — nur destilliertes Wasser, nie Leitungswasser.",
@@ -11997,6 +12475,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "2–4개월마다 — 증류수만 사용하고, 수돗물은 절대 사용하지 마세요.",
         "tr": "Her 2–4 ayda bir — yalnızca distile su kullanın, asla musluk suyu kullanmayın.",
         "sk": "Každé 2 – 4 mesiace – iba destilovanú vodu, nikdy nie z vodovodu.",
+        "sl": "Na 2–4 mesece – samo destilirana voda, nikoli voda iz pipe.",
     },
     "Holiday Home / Cabin": {
         "de": "Ferienhaus / Hütte",
@@ -12022,6 +12501,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "별장/산장",
         "tr": "Yazlık / Dağ Evi",
         "sk": "Rekreačný dom / chata",
+        "sl": "Počitniška hiša / koča",
     },
     "Close for Winter": {
         "de": "Winterfest machen",
@@ -12047,6 +12527,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "겨울 대비 폐쇄",
         "tr": "Kış İçin Kapat",
         "sk": "Zazimovať",
+        "sl": "Pripravi na zimo",
     },
     "Open for the Season": {
         "de": "Für die Saison öffnen",
@@ -12072,6 +12553,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시즌 맞이 개방",
         "tr": "Sezon İçin Aç",
         "sk": "Otvoriť na sezónu",
+        "sl": "Odpri za sezono",
     },
     "Check for Storm and Snow Damage": {
         "de": "Auf Sturm- und Schneeschäden prüfen",
@@ -12097,6 +12579,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폭풍 및 폭설 피해 점검",
         "tr": "Fırtına ve Kar Hasarını Kontrol Et",
         "sk": "Skontrolovať škody po búrke a snehu",
+        "sl": "Preveri škodo zaradi neurja in snega",
     },
     "Drain pipes, pump and water heater before the frosts — best while the daily mean is still +5 to +10 °C.": {
         "de": "Leitungen, Pumpe und Warmwasserbereiter vor den Frösten entleeren — am besten, solange das Tagesmittel noch bei +5 bis +10 °C liegt.",
@@ -12122,6 +12605,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "서리가 내리기 전에 배관, 펌프, 온수기의 물을 빼세요 — 일평균 기온이 아직 +5~+10 °C일 때가 가장 좋습니다.",
         "tr": "Donlardan önce boruları, pompayı ve su ısıtıcısını boşaltın — en iyisi günlük ortalama hâlâ +5 ile +10 °C arasındayken.",
         "sk": "Pred mrazmi vypustite potrubie, čerpadlo a ohrievač vody – najlepšie, kým je denný priemer ešte +5 až +10 °C.",
+        "sl": "Pred zmrzaljo izpraznite cevi, črpalko in grelnik vode – najbolje, dokler je povprečna dnevna temperatura še od +5 do +10 °C.",
     },
     "Flush the water system and check for frost and pest damage.": {
         "de": "Wasserleitungen durchspülen und auf Frost- und Schädlingsschäden prüfen.",
@@ -12147,6 +12631,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "급수 시스템을 세척하고 동파 및 해충 피해가 없는지 확인하세요.",
         "tr": "Su sistemini yıkayın ve don ile haşere hasarını kontrol edin.",
         "sk": "Prepláchnite vodovodný systém a skontrolujte škody mrazom a škodcami.",
+        "sl": "Sperite vodovodni sistem ter preverite škodo zaradi zmrzali in škodljivcev.",
     },
     "Tatami & Futon Care": {
         "de": "Tatami- & Futonpflege",
@@ -12172,6 +12657,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "다다미 및 이불 관리",
         "tr": "Tatami ve Futon Bakımı",
         "sk": "Starostlivosť o tatami a futon",
+        "sl": "Nega tatamijev in futonov",
     },
     "Air Tatami and Futons": {
         "de": "Tatami und Futons lüften",
@@ -12197,6 +12683,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "다다미 및 이불 말리기",
         "tr": "Tatami ve Futonları Havalandır",
         "sk": "Vyvetrať tatami a futony",
+        "sl": "Prezrači tatamije in futone",
     },
     "Vacuum Tatami Along the Grain": {
         "de": "Tatami in Faserrichtung saugen",
@@ -12222,6 +12709,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "다다미 결을 따라 진공청소",
         "tr": "Tatamiyi Lif Yönünde Süpürgeyle Temizle",
         "sk": "Vysávať tatami v smere vlákien",
+        "sl": "Posesaj tatamije v smeri vlaken",
     },
     "Mould Check in the Rainy Season": {
         "de": "Schimmelkontrolle in der Regenzeit",
@@ -12247,6 +12735,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "장마철 곰팡이 점검",
         "tr": "Yağmur Mevsiminde Küf Kontrolü",
         "sk": "Kontrola plesní v období dažďov",
+        "sl": "Preverjanje plesni v deževni dobi",
     },
     "Twice a year on a dry, sunny day.": {
         "de": "Zweimal im Jahr an einem trockenen, sonnigen Tag.",
@@ -12272,6 +12761,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연 2회, 맑고 건조한 날에 하세요.",
         "tr": "Yılda iki kez, kuru ve güneşli bir günde.",
         "sk": "Dvakrát ročne za suchého, slnečného dňa.",
+        "sl": "Dvakrat na leto na suh, sončen dan.",
     },
     "During tsuyu keep the humidity below 60 % — a dehumidifier helps in tatami rooms.": {
         "de": "Während der Tsuyu-Regenzeit die Luftfeuchte unter 60 % halten — in Tatami-Räumen hilft ein Luftentfeuchter.",
@@ -12297,6 +12787,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "장마철(쓰유)에는 습도를 60% 미만으로 유지하세요 — 다다미방에는 제습기가 도움이 됩니다.",
         "tr": "Tsuyu döneminde nemi %60'ın altında tutun — tatamili odalarda nem alma cihazı işe yarar.",
         "sk": "Počas cuju udržiavajte vlhkosť pod 60 % – v miestnostiach s tatami pomôže odvlhčovač.",
+        "sl": "V deževni dobi cuju naj bo vlažnost pod 60 % – v sobah s tatamiji pomaga razvlaževalnik.",
     },
     "Earthquake Preparedness": {
         "de": "Erdbebenvorsorge",
@@ -12322,6 +12813,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지진 대비",
         "tr": "Deprem Hazırlığı",
         "sk": "Príprava na zemetrasenie",
+        "sl": "Pripravljenost na potres",
     },
     "Check Water Heater Straps and Furniture Anchors": {
         "de": "Haltegurte am Warmwasserbereiter und Möbelsicherungen prüfen",
@@ -12347,6 +12839,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "온수기 고정 스트랩 및 가구 고정 장치 점검",
         "tr": "Su Isıtıcısı Kayışlarını ve Mobilya Sabitleyicilerini Kontrol Et",
         "sk": "Skontrolovať upevnenie ohrievača vody a kotvenie nábytku",
+        "sl": "Preveri pritrdilne trakove grelnika vode in sidranje pohištva",
     },
     "Check Gas Shut-Off Tool and Location": {
         "de": "Gasabsperrschlüssel und Lage des Haupthahns prüfen",
@@ -12372,6 +12865,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가스 차단 공구 및 밸브 위치 점검",
         "tr": "Gaz Vanasının Yerini ve Kapatma Anahtarını Kontrol Et",
         "sk": "Skontrolovať nástroj na uzavretie plynu a jeho umiestnenie",
+        "sl": "Preveri ključ za zaporo plina in mesto zapornega ventila",
     },
     "Know where the valve is and keep the wrench next to it; once shut off, let the gas utility turn it back on.": {
         "de": "Wissen, wo der Haupthahn sitzt, und den Schlüssel direkt daneben aufbewahren; nach dem Absperren das Gas nur vom Versorger wieder aufdrehen lassen.",
@@ -12397,6 +12891,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "밸브 위치를 알아 두고 렌치를 옆에 보관하세요. 한 번 잠갔다면 다시 여는 것은 가스 회사에 맡기세요.",
         "tr": "Vananın yerini öğrenin ve anahtarı yanında tutun; kapatıldıktan sonra gazı yeniden gaz dağıtım şirketine açtırın.",
         "sk": "Vedzte, kde je ventil, a kľúč majte hneď pri ňom; po uzavretí nechajte plyn znova pustiť plynárenskú spoločnosť.",
+        "sl": "Ugotovite, kje je ventil, in ključ hranite ob njem; ko plin zaprete, naj ga znova odpre distributer plina.",
     },
     "Private Well": {
         "de": "Hausbrunnen",
@@ -12422,6 +12917,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "개인 우물",
         "tr": "Özel Kuyu",
         "sk": "Vlastná studňa",
+        "sl": "Zasebni vodnjak",
     },
     "Test Well Water": {
         "de": "Brunnenwasser testen",
@@ -12447,6 +12943,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "우물물 수질 검사",
         "tr": "Kuyu Suyunu Test Et",
         "sk": "Otestovať vodu zo studne",
+        "sl": "Preveri vodo iz vodnjaka",
     },
     "Check Pump and Pressure Tank": {
         "de": "Pumpe und Druckkessel prüfen",
@@ -12472,6 +12969,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "펌프 및 압력 탱크 점검",
         "tr": "Pompayı ve Hidrofor Tankını Kontrol Et",
         "sk": "Skontrolovať čerpadlo a tlakovú nádobu",
+        "sl": "Preveri črpalko in tlačno posodo",
     },
     "Inspect Wellhead and Cap": {
         "de": "Brunnenkopf und Abdeckung prüfen",
@@ -12497,6 +12995,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "우물 상단부 및 덮개 점검",
         "tr": "Kuyu Başlığını ve Kapağını Kontrol Et",
         "sk": "Skontrolovať zhlavie a veko studne",
+        "sl": "Preglej glavo vodnjaka in pokrov",
     },
     "US EPA: test for bacteria and nitrates every year, a full chemical panel every 3–5 years.": {
         "de": "US EPA: jährlich auf Bakterien und Nitrat testen, alle 3–5 Jahre eine vollständige chemische Analyse.",
@@ -12522,6 +13021,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "US EPA: 세균과 질산염은 매년, 전체 화학 성분 검사는 3–5년마다 실시하세요.",
         "tr": "US EPA: her yıl bakteri ve nitrat testi, 3–5 yılda bir de tam kimyasal analiz yaptırın.",
         "sk": "US EPA: baktérie a dusičnany testujte každý rok, úplný chemický rozbor každé 3 – 5 rokov.",
+        "sl": "US EPA: vodo vsako leto preverite na bakterije in nitrate, celotno kemijsko analizo pa opravite na 3–5 let.",
     },
     "GHG Quota (THG-Quote)": {
         "de": "THG-Quote beantragen",
@@ -12547,6 +13047,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "온실가스 쿼터 (THG-Quote)",
         "tr": "Sera gazı kotası (THG-Quote)",
         "sk": "Kvóta skleníkových plynov (THG-Quote)",
+        "sl": "Kvota toplogrednih plinov (THG-Quote)",
     },
     "Germany: the greenhouse-gas savings of a fully electric car (THG-Quote) can be certified and sold once per calendar year — usually through a quota service, with a copy of the registration certificate (Part I). Quota services set their own deadlines — check yours.": {
         "de": "Deutschland: Die Treibhausgas-Einsparung eines reinen Elektroautos (THG-Quote) kann einmal pro Kalenderjahr bescheinigt und verkauft werden — meist über einen Quotenhändler, mit einer Kopie der Zulassungsbescheinigung Teil I. Die Händler setzen eigene Fristen — rechtzeitig prüfen.",
@@ -12572,6 +13073,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 순수 전기차의 온실가스 감축량(THG-Quote)은 매 역년마다 한 번 인증받아 판매할 수 있습니다 — 보통 쿼터 중개 서비스를 통해 차량 등록증(제I부) 사본을 제출합니다. 서비스마다 마감일이 다르니 확인하세요.",
         "tr": "Almanya: tamamen elektrikli bir otomobilin sera gazı tasarrufu (THG-Quote) her takvim yılında bir kez belgelendirilip satılabilir — genellikle bir kota hizmeti aracılığıyla, ruhsatın (Bölüm I) bir kopyasıyla. Her hizmetin kendi son tarihleri vardır — kontrol edin.",
         "sk": "Nemecko: úsporu skleníkových plynov plne elektrického auta (THG-Quote) možno raz za kalendárny rok certifikovať a predať – zvyčajne cez sprostredkovateľa kvót s kópiou osvedčenia o evidencii (časť I). Sprostredkovatelia si stanovujú vlastné lehoty – overte si tú svoju.",
+        "sl": "Nemčija: prihranek toplogrednih plinov povsem električnega avtomobila (THG-Quote) je mogoče enkrat na koledarsko leto potrditi in prodati – običajno prek posrednika kvot, s kopijo prometnega dovoljenja (del I). Posredniki kvot določajo svoje roke – preverite, kateri velja za vas.",
     },
     "Roadworthiness Test": {
         "de": "Hauptuntersuchung (HU)",
@@ -12597,6 +13099,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자동차 검사",
         "tr": "Araç Muayenesi",
         "sk": "Technická kontrola",
+        "sl": "Tehnični pregled",
     },
     "The first test and the cycle depend on the country and the vehicle's age — the due date is on the registration papers or the inspection sticker.": {
         "de": "Erste Prüfung und Rhythmus hängen vom Land und vom Fahrzeugalter ab — der Termin steht in den Fahrzeugpapieren oder auf der Prüfplakette.",
@@ -12622,6 +13125,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "첫 검사 시기와 주기는 국가와 차령에 따라 다릅니다 — 만료일은 자동차 등록증이나 검사 스티커에서 확인할 수 있습니다.",
         "tr": "İlk muayene ve muayene aralığı ülkeye ve aracın yaşına bağlıdır — son tarih ruhsatta veya muayene etiketinde yazar.",
         "sk": "Prvá kontrola a interval závisia od krajiny a veku vozidla – termín je v technickom preukaze alebo na kontrolnej nálepke.",
+        "sl": "Prvi pregled in pogostost sta odvisna od države in starosti vozila – rok je naveden v prometnem dovoljenju ali na nalepki tehničnega pregleda.",
     },
     "Switzerland: vehicle inspection (MFK) after 5 years, 3 years later, then every 2 years.": {
         "de": "Schweiz: Motorfahrzeugkontrolle (MFK) nach 5 Jahren, 3 Jahre später, danach alle 2 Jahre.",
@@ -12647,6 +13151,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스위스: 차량 검사(MFK)는 5년 후, 그 3년 후, 이후 2년마다.",
         "tr": "İsviçre: araç muayenesi (MFK) 5 yıl sonra, 3 yıl sonra tekrar, ardından 2 yılda bir.",
         "sk": "Švajčiarsko: kontrola vozidla (MFK) po 5 rokoch, o 3 roky neskôr, potom každé 2 roky.",
+        "sl": "Švica: tehnični pregled vozila (MFK) po 5 letih, 3 leta pozneje, nato vsaki 2 leti.",
     },
     "Germany: HU (TÜV, DEKRA …) 3 years after first registration, then every 2 years.": {
         "de": "Deutschland: HU (TÜV, DEKRA …) 3 Jahre nach der Erstzulassung, danach alle 2 Jahre.",
@@ -12672,6 +13177,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: HU(TÜV, DEKRA 등)는 최초 등록 후 3년, 이후 2년마다.",
         "tr": "Almanya: HU (TÜV, DEKRA …) ilk tescilden 3 yıl sonra, ardından 2 yılda bir.",
         "sk": "Nemecko: HU (TÜV, DEKRA …) 3 roky po prvej registrácii, potom každé 2 roky.",
+        "sl": "Nemčija: HU (TÜV, DEKRA …) 3 leta po prvi registraciji, nato vsaki 2 leti.",
     },
     "Spain: ITV from 4 years every 2 years, from 10 years every year.": {
         "de": "Spanien: ITV ab 4 Jahren alle 2 Jahre, ab 10 Jahren jährlich.",
@@ -12697,6 +13203,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스페인: ITV는 차령 4년부터 2년마다, 10년부터는 매년.",
         "tr": "İspanya: ITV 4 yaşından itibaren 2 yılda bir, 10 yaşından itibaren her yıl.",
         "sk": "Španielsko: ITV od 4 rokov každé 2 roky, od 10 rokov každý rok.",
+        "sl": "Španija: ITV od starosti 4 let vsaki 2 leti, od 10 let vsako leto.",
     },
     "France: contrôle technique 4 years after first registration, then every 2 years.": {
         "de": "Frankreich: contrôle technique 4 Jahre nach der Erstzulassung, danach alle 2 Jahre.",
@@ -12722,6 +13229,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: contrôle technique는 최초 등록 후 4년, 이후 2년마다.",
         "tr": "Fransa: contrôle technique ilk tescilden 4 yıl sonra, ardından 2 yılda bir.",
         "sk": "Francúzsko: contrôle technique 4 roky po prvej registrácii, potom každé 2 roky.",
+        "sl": "Francija: contrôle technique 4 leta po prvi registraciji, nato vsaki 2 leti.",
     },
     "UK: MOT 3 years after first registration (Northern Ireland: 4), then every year.": {
         "de": "Vereinigtes Königreich: MOT 3 Jahre nach der Erstzulassung (Nordirland: 4), danach jährlich.",
@@ -12747,6 +13255,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: MOT는 최초 등록 후 3년(북아일랜드: 4년), 이후 매년.",
         "tr": "Birleşik Krallık: MOT ilk tescilden 3 yıl sonra (Kuzey İrlanda: 4), ardından her yıl.",
         "sk": "Spojené kráľovstvo: MOT 3 roky po prvej registrácii (Severné Írsko: 4), potom každý rok.",
+        "sl": "Združeno kraljestvo: MOT 3 leta po prvi registraciji (Severna Irska: 4), nato vsako leto.",
     },
     "Italy: revisione 4 years after first registration, then every 2 years.": {
         "de": "Italien: revisione 4 Jahre nach der Erstzulassung, danach alle 2 Jahre.",
@@ -12772,6 +13281,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "이탈리아: revisione는 최초 등록 후 4년, 이후 2년마다.",
         "tr": "İtalya: revisione ilk tescilden 4 yıl sonra, ardından 2 yılda bir.",
         "sk": "Taliansko: revisione 4 roky po prvej registrácii, potom každé 2 roky.",
+        "sl": "Italija: revisione 4 leta po prvi registraciji, nato vsaki 2 leti.",
     },
     "Poland: przegląd techniczny after 3 years, after 5 years, then every year.": {
         "de": "Polen: przegląd techniczny nach 3 Jahren, nach 5 Jahren, danach jährlich.",
@@ -12797,6 +13307,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폴란드: przegląd techniczny는 3년 후, 5년 후, 이후 매년.",
         "tr": "Polonya: przegląd techniczny 3 yıl sonra, 5 yıl sonra, ardından her yıl.",
         "sk": "Poľsko: przegląd techniczny po 3 rokoch, po 5 rokoch, potom každý rok.",
+        "sl": "Poljska: przegląd techniczny po 3 letih, po 5 letih, nato vsako leto.",
     },
     "Sweden: besiktning after 3 years, after 5 years, then every 14 months.": {
         "de": "Schweden: besiktning nach 3 Jahren, nach 5 Jahren, danach alle 14 Monate.",
@@ -12822,6 +13333,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스웨덴: besiktning은 3년 후, 5년 후, 이후 14개월마다.",
         "tr": "İsveç: besiktning 3 yıl sonra, 5 yıl sonra, ardından 14 ayda bir.",
         "sk": "Švédsko: besiktning po 3 rokoch, po 5 rokoch, potom každých 14 mesiacov.",
+        "sl": "Švedska: besiktning po 3 letih, po 5 letih, nato vsakih 14 mesecev.",
     },
     "Germany: HU every 2 years, the first one 2 years after first registration.": {
         "de": "Deutschland: HU alle 2 Jahre, die erste 2 Jahre nach der Erstzulassung.",
@@ -12847,6 +13359,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: HU는 2년마다, 첫 검사는 최초 등록 후 2년.",
         "tr": "Almanya: HU 2 yılda bir, ilki ilk tescilden 2 yıl sonra.",
         "sk": "Nemecko: HU každé 2 roky, prvá 2 roky po prvej registrácii.",
+        "sl": "Nemčija: HU vsaki 2 leti, prvič 2 leti po prvi registraciji.",
     },
     "Spain: ITV from 4 years every 2 years (mopeds from 3 years).": {
         "de": "Spanien: ITV ab 4 Jahren alle 2 Jahre (Mopeds ab 3 Jahren).",
@@ -12872,6 +13385,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스페인: ITV는 차령 4년부터 2년마다(모페드는 3년부터).",
         "tr": "İspanya: ITV 4 yaşından itibaren 2 yılda bir (mopedler 3 yaşından itibaren).",
         "sk": "Španielsko: ITV od 4 rokov každé 2 roky (mopedy od 3 rokov).",
+        "sl": "Španija: ITV od starosti 4 let vsaki 2 leti (mopedi od 3 let).",
     },
     "France: contrôle technique for motorcycles and scooters since 15 April 2024 — in the 6 months before the 5th anniversary, then every 3 years; older bikes follow a transition calendar.": {
         "de": "Frankreich: contrôle technique für Motorräder und Roller seit 15. April 2024 — in den 6 Monaten vor dem 5. Jahrestag der Erstzulassung, danach alle 3 Jahre; ältere Maschinen folgen einem Übergangskalender.",
@@ -12897,6 +13411,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 오토바이와 스쿠터는 2024년 4월 15일부터 contrôle technique 대상 — 최초 등록 5주년 전 6개월 이내에 받고, 이후 3년마다; 오래된 차량은 경과 일정표를 따릅니다.",
         "tr": "Fransa: 15 Nisan 2024'ten bu yana motosikletler ve skuterler için contrôle technique — ilk tescilin 5. yıl dönümünden önceki 6 ay içinde, ardından 3 yılda bir; daha eski motosikletler için geçiş takvimi uygulanır.",
         "sk": "Francúzsko: contrôle technique pre motocykle a skútre od 15. apríla 2024 – v 6 mesiacoch pred 5. výročím, potom každé 3 roky; staršie stroje sa riadia prechodným kalendárom.",
+        "sl": "Francija: contrôle technique za motorna kolesa in skuterje od 15. aprila 2024 – v 6 mesecih pred 5. obletnico, nato vsaka 3 leta; za starejša motorna kolesa velja prehodni koledar.",
     },
     "Netherlands: motorcycles have no APK.": {
         "de": "Niederlande: Für Motorräder gibt es keine APK.",
@@ -12922,6 +13437,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "네덜란드: 오토바이는 APK 대상이 아닙니다.",
         "tr": "Hollanda: motosikletler için APK yoktur.",
         "sk": "Holandsko: motocykle nemajú APK.",
+        "sl": "Nizozemska: motorna kolesa nimajo pregleda APK.",
     },
     "Sweden: besiktning within 4 years, then every 2 years.": {
         "de": "Schweden: besiktning innerhalb von 4 Jahren, danach alle 2 Jahre.",
@@ -12947,6 +13463,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스웨덴: besiktning은 4년 이내, 이후 2년마다.",
         "tr": "İsveç: besiktning 4 yıl içinde, ardından 2 yılda bir.",
         "sk": "Švédsko: besiktning do 4 rokov, potom každé 2 roky.",
+        "sl": "Švedska: besiktning v roku 4 let, nato vsaki 2 leti.",
     },
     "France: installers recommend operating the safety group (groupe de sécurité) once a month so scale cannot block it.": {
         "de": "Frankreich: Installateure empfehlen, die Sicherheitsgruppe (groupe de sécurité) einmal im Monat zu betätigen, damit Kalk sie nicht blockieren kann.",
@@ -12972,6 +13489,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 설치업체는 스케일로 막히지 않도록 안전 밸브 그룹(groupe de sécurité)을 한 달에 한 번 작동해 볼 것을 권장합니다.",
         "tr": "Fransa: tesisatçılar, kireç tıkamasın diye emniyet grubunun (groupe de sécurité) ayda bir kez çalıştırılmasını önerir.",
         "sk": "Francúzsko: inštalatéri odporúčajú raz za mesiac uviesť do činnosti bezpečnostnú skupinu (groupe de sécurité), aby ju nezablokoval vodný kameň.",
+        "sl": "Francija: inštalaterji priporočajo, da varnostno skupino (groupe de sécurité) enkrat na mesec sprožite, da je vodni kamen ne more blokirati.",
     },
     "Poland: the gas installation and the chimneys must be checked every year, single-family homes included (Building Law, Art. 62).": {
         "de": "Polen: Gasinstallation und Schornsteine müssen jedes Jahr geprüft werden, auch in Einfamilienhäusern (Baugesetz, Art. 62).",
@@ -12997,6 +13515,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폴란드: 가스 설비와 굴뚝은 단독 주택을 포함해 매년 점검해야 합니다(건축법 Art. 62).",
         "tr": "Polonya: gaz tesisatı ve bacalar, müstakil evler dahil her yıl kontrol edilmelidir (Yapı Kanunu, Art. 62).",
         "sk": "Poľsko: plynovú inštaláciu a komíny treba kontrolovať každý rok, aj v rodinných domoch (stavebný zákon, čl. 62).",
+        "sl": "Poljska: plinsko napeljavo in dimnike je treba preveriti vsako leto, tudi v enodružinskih hišah (gradbeni zakon, 62. člen).",
     },
     "Russia: in-house gas equipment must be serviced under a maintenance contract at least once a year.": {
         "de": "Russland: Die hausinterne Gasausrüstung muss im Rahmen eines Wartungsvertrags mindestens einmal im Jahr gewartet werden.",
@@ -13022,6 +13541,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "러시아: 주택 내 가스 설비는 유지보수 계약에 따라 최소 연 1회 정비를 받아야 합니다.",
         "tr": "Rusya: bina içi gaz ekipmanlarının bir bakım sözleşmesi kapsamında en az yılda bir kez bakımı yapılmalıdır.",
         "sk": "Rusko: domové plynové zariadenia musia byť servisované na základe zmluvy o údržbe aspoň raz ročne.",
+        "sl": "Rusija: hišno plinsko opremo je treba na podlagi pogodbe o vzdrževanju servisirati vsaj enkrat na leto.",
     },
     "Austria: the sweeping intervals are set by state law.": {
         "de": "Österreich: Die Kehrintervalle sind im jeweiligen Landesgesetz festgelegt.",
@@ -13047,6 +13567,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오스트리아: 청소 주기는 주법으로 정해집니다.",
         "tr": "Avusturya: temizlik aralıkları eyalet yasalarıyla belirlenir.",
         "sk": "Rakúsko: intervaly čistenia komínov určujú zákony spolkových krajín.",
+        "sl": "Avstrija: intervale čiščenja dimnikov določa deželna zakonodaja.",
     },
     "Finland: sweeping every year, for holiday homes every 3 years (Rescue Act).": {
         "de": "Finnland: Kehrung jährlich, bei Ferienhäusern alle 3 Jahre (Rettungsgesetz).",
@@ -13072,6 +13593,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "핀란드: 굴뚝 청소는 매년, 별장은 3년마다(구조법).",
         "tr": "Finlandiya: baca temizliği her yıl, yazlık evlerde 3 yılda bir (Kurtarma Kanunu).",
         "sk": "Fínsko: čistenie komína každý rok, pri rekreačných domoch každé 3 roky (zákon o záchrannej službe).",
+        "sl": "Finska: čiščenje dimnika vsako leto, pri počitniških hišah vsaka 3 leta (zakon o reševanju).",
     },
     "Czechia: solid fuels up to 50 kW — clean the flue 3 times a year (twice with seasonal use) and have it inspected once a year.": {
         "de": "Tschechien: feste Brennstoffe bis 50 kW — Abgasweg 3-mal im Jahr reinigen (bei saisonaler Nutzung 2-mal) und einmal im Jahr prüfen lassen.",
@@ -13097,6 +13619,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체코: 50 kW 이하 고체 연료 — 연도를 연 3회(계절 사용 시 2회) 청소하고 연 1회 점검을 받으세요.",
         "tr": "Çekya: 50 kW'a kadar katı yakıt — baca kanalını yılda 3 kez temizleyin (mevsimlik kullanımda iki kez) ve yılda bir kez denetletin.",
         "sk": "Česko: tuhé palivá do 50 kW – spalinovú cestu čistiť 3-krát ročne (pri sezónnom používaní dvakrát) a raz ročne dať skontrolovať.",
+        "sl": "Češka: trdna goriva do 50 kW – dimovod očistite 3-krat na leto (pri sezonski uporabi dvakrat) in ga enkrat na leto dajte pregledati.",
     },
     "US: NFPA 211 calls for a chimney inspection at least once a year.": {
         "de": "USA: NFPA 211 verlangt mindestens einmal im Jahr eine Schornsteininspektion.",
@@ -13122,6 +13645,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미국: NFPA 211은 최소 연 1회 굴뚝 점검을 요구합니다.",
         "tr": "ABD: NFPA 211, bacanın en az yılda bir kez denetlenmesini öngörür.",
         "sk": "USA: NFPA 211 vyžaduje kontrolu komína aspoň raz ročne.",
+        "sl": "ZDA: NFPA 211 zahteva pregled dimnika vsaj enkrat na leto.",
     },
     "France: every home needs at least one smoke alarm (DAAF) since March 2015; the occupant keeps it working.": {
         "de": "Frankreich: Seit März 2015 braucht jede Wohnung mindestens einen Rauchmelder (DAAF); der Bewohner hält ihn funktionsfähig.",
@@ -13147,6 +13671,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 2015년 3월부터 모든 주택에 최소 1개의 연기 경보기(DAAF)가 필요하며, 작동 상태 유지는 거주자의 몫입니다.",
         "tr": "Fransa: Mart 2015'ten bu yana her konutta en az bir duman dedektörü (DAAF) bulunmalıdır; çalışır durumda tutulmasından konutta oturan kişi sorumludur.",
         "sk": "Francúzsko: od marca 2015 musí mať každá domácnosť aspoň jeden detektor dymu (DAAF); o jeho funkčnosť sa stará užívateľ bytu.",
+        "sl": "Francija: od marca 2015 mora imeti vsako stanovanje vsaj en javljalnik dima (DAAF); za njegovo delovanje skrbi stanovalec.",
     },
     "Netherlands: a smoke alarm on every floor with a living space or escape route is mandatory since 1 July 2022.": {
         "de": "Niederlande: Seit 1. Juli 2022 ist auf jeder Etage mit Wohnraum oder Fluchtweg ein Rauchmelder Pflicht.",
@@ -13172,6 +13697,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "네덜란드: 2022년 7월 1일부터 거실 공간이나 대피로가 있는 모든 층에 연기 경보기 설치가 의무입니다.",
         "tr": "Hollanda: 1 Temmuz 2022'den bu yana yaşam alanı veya kaçış yolu bulunan her katta duman dedektörü zorunludur.",
         "sk": "Holandsko: od 1. júla 2022 je povinný detektor dymu na každom podlaží s obytným priestorom alebo únikovou cestou.",
+        "sl": "Nizozemska: od 1. julija 2022 je javljalnik dima obvezen v vsakem nadstropju z bivalnim prostorom ali evakuacijsko potjo.",
     },
     "Japan: residential fire alarms are mandatory in all homes; the fire agency recommends replacing them after 10 years.": {
         "de": "Japan: Heimrauchmelder sind in allen Wohnungen Pflicht; die Feuerwehrbehörde empfiehlt den Austausch nach 10 Jahren.",
@@ -13197,6 +13723,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "일본: 모든 주택에 주택용 화재경보기 설치가 의무이며, 소방청은 10년이 지나면 교체할 것을 권장합니다.",
         "tr": "Japonya: konut tipi yangın alarmları tüm evlerde zorunludur; itfaiye idaresi bunların 10 yıl sonra değiştirilmesini önerir.",
         "sk": "Japonsko: požiarne hlásiče sú povinné vo všetkých domácnostiach; hasičský úrad odporúča vymeniť ich po 10 rokoch.",
+        "sl": "Japonska: stanovanjski javljalniki požara so obvezni v vseh domovih; gasilska agencija priporoča, da jih zamenjate po 10 letih.",
     },
     "Australia: the rules differ by state — e.g. in Queensland every home needs interconnected photoelectric alarms in each bedroom, hallway and storey from 1 January 2027.": {
         "de": "Australien: Die Regeln unterscheiden sich je nach Bundesstaat — z. B. braucht in Queensland ab 1. Januar 2027 jedes Haus vernetzte photoelektrische Rauchmelder in jedem Schlafzimmer, Flur und Stockwerk.",
@@ -13222,6 +13749,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호주: 규정은 주마다 다릅니다 — 예: 퀸즐랜드에서는 2027년 1월 1일부터 모든 주택의 각 침실, 복도, 층마다 연동형 광전식 경보기가 필요합니다.",
         "tr": "Avustralya: kurallar eyaletten eyalete değişir — ör. Queensland'de 1 Ocak 2027'den itibaren her evde her yatak odasında, koridorda ve katta birbirine bağlı fotoelektrik alarmlar gerekir.",
         "sk": "Austrália: pravidlá sa líšia podľa štátu – napr. v Queenslande musí mať od 1. januára 2027 každá domácnosť prepojené fotoelektrické hlásiče v každej spálni, chodbe a na každom podlaží.",
+        "sl": "Avstralija: pravila se razlikujejo po zveznih državah – npr. v Queenslandu mora imeti od 1. januarja 2027 vsak dom med seboj povezane fotoelektrične javljalnike v vsaki spalnici, na hodniku in v vsakem nadstropju.",
     },
     "Replace CO Alarms": {
         "de": "CO-Melder austauschen",
@@ -13247,6 +13775,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "CO 경보기 교체",
         "tr": "CO Dedektörlerini Değiştir",
         "sk": "Vymeniť detektory CO",
+        "sl": "Zamenjaj javljalnike ogljikovega monoksida",
     },
     "CO sensors age faster than smoke sensors — depending on the model after 5–10 years; the end-of-life date is printed on the unit.": {
         "de": "CO-Sensoren altern schneller als Rauchsensoren — je nach Modell nach 5–10 Jahren; das Ablaufdatum ist auf dem Gerät aufgedruckt.",
@@ -13272,6 +13801,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "CO 센서는 연기 센서보다 빨리 노화됩니다 — 모델에 따라 5–10년 후; 수명 만료일은 기기에 인쇄되어 있습니다.",
         "tr": "CO sensörleri duman sensörlerinden daha hızlı yaşlanır — modele göre 5–10 yıl sonra; kullanım ömrü sonu tarihi cihazın üzerinde yazılıdır.",
         "sk": "Senzory CO starnú rýchlejšie ako senzory dymu – podľa modelu po 5 – 10 rokoch; dátum konca životnosti je vytlačený na zariadení.",
+        "sl": "Senzorji CO se starajo hitreje kot senzorji dima – odvisno od modela po 5–10 letih; datum izteka življenjske dobe je natisnjen na napravi.",
     },
     "Check Pool Safety Barrier or Alarm": {
         "de": "Poolzaun oder Poolalarm prüfen",
@@ -13297,6 +13827,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수영장 안전 펜스 또는 경보기 점검",
         "tr": "Havuz Güvenlik Bariyerini veya Alarmını Kontrol Et",
         "sk": "Skontrolovať bezpečnostnú zábranu alebo alarm bazéna",
+        "sl": "Preveri varnostno ograjo ali alarm bazena",
     },
     "Gates must close and latch by themselves, nothing to climb on near the fence; test the alarm.": {
         "de": "Tore müssen selbsttätig schließen und einrasten, in Zaunnähe nichts zum Hinaufklettern; Alarm testen.",
@@ -13322,6 +13853,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "문은 저절로 닫히고 잠겨야 하며, 펜스 근처에 딛고 올라갈 만한 물건이 없어야 합니다. 경보기를 테스트하세요.",
         "tr": "Kapılar kendiliğinden kapanıp kilitlenmeli, çitin yakınında tırmanılabilecek hiçbir şey olmamalı; alarmı test edin.",
         "sk": "Bránky sa musia samy zatvárať a zapadnúť, pri plote nesmie byť nič, po čom sa dá vyliezť; otestujte alarm.",
+        "sl": "Vrata se morajo sama zapreti in zaskočiti, ob ograji ne sme biti ničesar, po čemer bi se dalo splezati; preverite alarm.",
     },
     "France: private in-ground pools must have one of four standardised safety devices — barrier, cover, shelter or alarm (Code de la construction, L134-10).": {
         "de": "Frankreich: Private eingelassene Pools müssen eine von vier genormten Sicherheitsvorrichtungen haben — Absperrung, Abdeckung, Überdachung oder Alarm (Code de la construction, L134-10).",
@@ -13347,6 +13879,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 개인 매립형 수영장에는 표준화된 4가지 안전장치 — 펜스, 덮개, 셸터, 경보기 — 중 하나가 있어야 합니다(Code de la construction, L134-10).",
         "tr": "Fransa: zemine gömülü özel havuzlarda dört standart güvenlik düzeneğinden biri bulunmalıdır — bariyer, örtü, kapalı muhafaza veya alarm (Code de la construction, L134-10).",
         "sk": "Francúzsko: súkromné zapustené bazény musia mať jedno zo štyroch normovaných bezpečnostných zariadení – zábranu, kryt, prístrešok alebo alarm (Code de la construction, L134-10).",
+        "sl": "Francija: zasebni vkopani bazeni morajo imeti eno od štirih standardiziranih varnostnih naprav – ograjo, pokrivalo, nadstrešek ali alarm (Code de la construction, L134-10).",
     },
     "Australia: barrier rules differ by state — e.g. Victoria requires a compliance certificate every 4 years and Western Australia inspects at least every 4 years; NSW and Queensland need a certificate on sale or lease.": {
         "de": "Australien: Die Vorschriften für Absperrungen unterscheiden sich je nach Bundesstaat — z. B. verlangt Victoria alle 4 Jahre eine Konformitätsbescheinigung und Western Australia prüft mindestens alle 4 Jahre; NSW und Queensland verlangen eine Bescheinigung bei Verkauf oder Vermietung.",
@@ -13372,6 +13905,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호주: 수영장 펜스 규정은 주마다 다릅니다 — 예: 빅토리아주는 4년마다 적합 증명서가 필요하고, 서호주는 최소 4년마다 점검합니다. NSW와 퀸즐랜드는 매매 또는 임대 시 증명서가 필요합니다.",
         "tr": "Avustralya: bariyer kuralları eyalete göre değişir — ör. Victoria 4 yılda bir uygunluk sertifikası ister, Batı Avustralya en az 4 yılda bir denetim yapar; Yeni Güney Galler ve Queensland'de satış veya kiralamada sertifika gerekir.",
         "sk": "Austrália: pravidlá pre zábrany sa líšia podľa štátu – napr. Victoria vyžaduje osvedčenie o zhode každé 4 roky a Západná Austrália kontroluje aspoň každé 4 roky; NSW a Queensland vyžadujú osvedčenie pri predaji alebo prenájme.",
+        "sl": "Avstralija: pravila za ograje se razlikujejo po zveznih državah – npr. Viktorija zahteva potrdilo o skladnosti vsaka 4 leta, Zahodna Avstralija pa opravlja preglede vsaj vsaka 4 leta; NSW in Queensland zahtevata potrdilo ob prodaji ali oddaji v najem.",
     },
     "New Zealand: residential pool barriers must be inspected at least every 3 years.": {
         "de": "Neuseeland: Absperrungen privater Pools müssen mindestens alle 3 Jahre geprüft werden.",
@@ -13397,6 +13931,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "뉴질랜드: 주거용 수영장 펜스는 최소 3년마다 점검을 받아야 합니다.",
         "tr": "Yeni Zelanda: konut havuzlarının bariyerleri en az 3 yılda bir denetlenmelidir.",
         "sk": "Nový Zéland: zábrany súkromných bazénov sa musia kontrolovať aspoň každé 3 roky.",
+        "sl": "Nova Zelandija: ograje zasebnih bazenov je treba pregledati najmanj vsaka 3 leta.",
     },
     "Close Pool for Winter": {
         "de": "Pool einwintern",
@@ -13422,6 +13957,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "겨울 대비 수영장 폐쇄",
         "tr": "Havuzu Kış İçin Kapat",
         "sk": "Zazimovať bazén",
+        "sl": "Pripravi bazen na zimo",
     },
     "Balance the water, lower it below the skimmer, drain the pump and filter, then cover the pool.": {
         "de": "Wasserwerte einstellen, Wasserstand unter den Skimmer absenken, Pumpe und Filter entleeren, dann den Pool abdecken.",
@@ -13447,6 +13983,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수질을 맞추고 수위를 스키머 아래로 낮춘 뒤 펌프와 필터의 물을 빼고 수영장을 덮으세요.",
         "tr": "Suyun dengesini ayarlayın, seviyesini skimmer'ın altına indirin, pompayı ve filtreyi boşaltın, ardından havuzu örtün.",
         "sk": "Vyvážte vodu, znížte jej hladinu pod skimmer, vypustite čerpadlo a filter a potom bazén zakryte.",
+        "sl": "Uravnajte vrednosti vode, znižajte gladino pod skimer, izpraznite črpalko in filter, nato bazen pokrijte.",
     },
     "Open Pool for the Season": {
         "de": "Pool für die Saison öffnen",
@@ -13472,6 +14009,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시즌 맞이 수영장 개방",
         "tr": "Havuzu Sezon İçin Aç",
         "sk": "Otvoriť bazén na sezónu",
+        "sl": "Odpri bazen za sezono",
     },
     "Remove the cover, top up the water, restart the filter and shock-treat the water.": {
         "de": "Abdeckung entfernen, Wasser auffüllen, Filter wieder in Betrieb nehmen und eine Stoßchlorung durchführen.",
@@ -13497,6 +14035,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덮개를 걷고 물을 보충한 뒤 필터를 다시 가동하고 물을 쇼크 처리하세요.",
         "tr": "Örtüyü kaldırın, suyu tamamlayın, filtreyi yeniden çalıştırın ve suya şok dezenfeksiyon uygulayın.",
         "sk": "Odstráňte kryt, doplňte vodu, znova spustite filter a vodu šokovo ošetrite.",
+        "sl": "Odstranite pokrivalo, dolijte vodo, znova zaženite filter in opravite šok obdelavo vode.",
     },
     "All year when the unit also heats — and keep the outdoor unit free of snow and ice in winter.": {
         "de": "Ganzjährig, wenn das Gerät auch heizt — und im Winter die Außeneinheit frei von Schnee und Eis halten.",
@@ -13522,6 +14061,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난방에도 사용한다면 연중 내내 — 겨울에는 실외기에 눈과 얼음이 쌓이지 않게 하세요.",
         "tr": "Cihaz ısıtma da yapıyorsa tüm yıl boyunca — kışın da dış üniteyi kar ve buzdan arındırın.",
         "sk": "Celoročne, ak jednotka aj kúri – a v zime udržiavajte vonkajšiu jednotku bez snehu a ľadu.",
+        "sl": "Vse leto, če naprava tudi ogreva – pozimi pa skrbite, da na zunanji enoti ni snega in ledu.",
     },
     "Electrical Safety": {
         "de": "Elektrische Sicherheit",
@@ -13547,6 +14087,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전기 안전",
         "tr": "Elektrik Güvenliği",
         "sk": "Elektrická bezpečnosť",
+        "sl": "Električna varnost",
     },
     "Test RCD / GFCI": {
         "de": "FI-Schutzschalter testen",
@@ -13572,6 +14113,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "누전 차단기 테스트(RCD / GFCI)",
         "tr": "Kaçak Akım Rölesini (RCD / GFCI) Test Et",
         "sk": "Otestovať prúdový chránič",
+        "sl": "Preveri zaščitno stikalo RCD / GFCI",
     },
     "Press the test button — the device must trip at once. Manufacturers call for this every 6 months.": {
         "de": "Prüftaste drücken — der Schalter muss sofort auslösen. Die Hersteller schreiben das alle 6 Monate vor.",
@@ -13597,6 +14139,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "테스트 버튼을 누르면 즉시 차단되어야 합니다. 제조사는 6개월마다 이 테스트를 요구합니다.",
         "tr": "Test düğmesine basın — cihaz hemen atmalıdır. Üreticiler bunu 6 ayda bir öngörür.",
         "sk": "Stlačte testovacie tlačidlo – chránič musí okamžite vypnúť. Výrobcovia to predpisujú každých 6 mesiacov.",
+        "sl": "Pritisnite preizkusno tipko – naprava mora takoj izklopiti. Proizvajalci to predpisujejo vsakih 6 mesecev.",
     },
     "US and Canada: test GFCIs and AFCIs every month, as their labels say.": {
         "de": "USA und Kanada: GFCI und AFCI jeden Monat testen, wie es auf ihrem Etikett steht.",
@@ -13622,6 +14165,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미국 및 캐나다: 라벨에 적힌 대로 GFCI와 AFCI를 매달 테스트하세요.",
         "tr": "ABD ve Kanada: GFCI ve AFCI'ları etiketlerinde yazdığı gibi her ay test edin.",
         "sk": "USA a Kanada: GFCI a AFCI testujte každý mesiac, ako uvádzajú ich štítky.",
+        "sl": "ZDA in Kanada: stikala GFCI in AFCI preverite vsak mesec, kot piše na njihovih nalepkah.",
     },
     "Check Sockets, Plugs and Extension Leads": {
         "de": "Steckdosen, Stecker und Verlängerungskabel prüfen",
@@ -13647,6 +14191,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "콘센트, 플러그 및 연장선 점검",
         "tr": "Prizleri, Fişleri ve Uzatma Kablolarını Kontrol Et",
         "sk": "Skontrolovať zásuvky, zástrčky a predlžovačky",
+        "sl": "Preveri vtičnice, vtiče in podaljške",
     },
     "Look for scorch marks, loose or warm sockets, damaged cables and power strips plugged into each other.": {
         "de": "Auf Brandspuren, lockere oder warme Steckdosen, beschädigte Kabel und ineinandergesteckte Mehrfachsteckdosen achten.",
@@ -13672,6 +14217,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "그을린 자국, 헐겁거나 뜨거운 콘센트, 손상된 케이블, 서로 연결된 멀티탭이 없는지 살펴보세요.",
         "tr": "Yanık izlerine, gevşek veya ısınan prizlere, hasarlı kablolara ve birbirine takılmış çoklu prizlere bakın.",
         "sk": "Hľadajte stopy po pripálení, uvoľnené alebo teplé zásuvky, poškodené káble a do seba zapojené rozbočovače.",
+        "sl": "Bodite pozorni na ožganine, razrahljane ali tople vtičnice, poškodovane kable in razdelilnike, priključene drug v drugega.",
     },
     "Electrical Installation Inspection": {
         "de": "Prüfung der Elektroinstallation",
@@ -13697,6 +14243,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전기 설비 점검",
         "tr": "Elektrik Tesisatı Denetimi",
         "sk": "Revízia elektroinštalácie",
+        "sl": "Pregled električne inštalacije",
     },
     "Recommended about every 10 years for an owner-occupied home — sooner for an old installation or after water damage.": {
         "de": "Für selbst genutztes Wohneigentum etwa alle 10 Jahre empfohlen — bei alter Installation oder nach einem Wasserschaden früher.",
@@ -13722,6 +14269,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자가 주택은 약 10년마다 권장됩니다 — 설비가 오래되었거나 누수 피해를 입은 후에는 더 일찍.",
         "tr": "Sahibinin oturduğu bir konutta yaklaşık 10 yılda bir önerilir — eski bir tesisatta veya su hasarından sonra daha erken.",
         "sk": "V dome obývanom vlastníkom sa odporúča približne každých 10 rokov – pri starej inštalácii alebo po zatopení skôr.",
+        "sl": "Priporočeno približno vsakih 10 let za dom, v katerem prebiva lastnik – prej pri stari inštalaciji ali po škodi zaradi vode.",
     },
     "Germany: the electrical trade recommends an E-Check of the fixed installation every 4 years (voluntary for private homes).": {
         "de": "Deutschland: Das Elektrohandwerk empfiehlt alle 4 Jahre einen E-Check der festen Installation (für Privathaushalte freiwillig).",
@@ -13747,6 +14295,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 전기 업계는 4년마다 고정 설비의 E-Check를 권장합니다(개인 주택은 선택 사항).",
         "tr": "Almanya: elektrik sektörü sabit tesisatın 4 yılda bir E-Check ile kontrol edilmesini önerir (özel konutlar için isteğe bağlı).",
         "sk": "Nemecko: elektrikári odporúčajú E-Check pevnej inštalácie každé 4 roky (pre súkromné domácnosti dobrovoľný).",
+        "sl": "Nemčija: elektroinštalaterska stroka priporoča E-Check fiksne inštalacije vsaka 4 leta (za zasebne domove prostovoljno).",
     },
     "Domestic Water Installation": {
         "de": "Trinkwasserinstallation",
@@ -13772,6 +14321,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "주택 급수 설비",
         "tr": "Ev Su Tesisatı",
         "sk": "Domový vodovod",
+        "sl": "Hišna vodovodna napeljava",
     },
     "Backwash House Water Filter": {
         "de": "Hauswasserfilter rückspülen",
@@ -13797,6 +14347,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "주택 급수 필터 역세척",
         "tr": "Ev Su Filtresini Ters Yıka",
         "sk": "Spätne prepláchnuť domový vodný filter",
+        "sl": "Povratno izperi hišni vodni filter",
     },
     "DIN EN 806-5: at least every 6 months — manufacturers recommend about every 2 months. A filter without backwash: replace the cartridge every 6 months.": {
         "de": "DIN EN 806-5: mindestens alle 6 Monate — Hersteller empfehlen etwa alle 2 Monate. Filter ohne Rückspülung: Filtereinsatz alle 6 Monate wechseln.",
@@ -13822,6 +14373,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "DIN EN 806-5: 최소 6개월마다 — 제조사는 약 2개월마다를 권장합니다. 역세척 기능이 없는 필터는 6개월마다 카트리지를 교체하세요.",
         "tr": "DIN EN 806-5: en az 6 ayda bir — üreticiler yaklaşık 2 ayda bir önerir. Ters yıkamasız filtre: kartuşu 6 ayda bir değiştirin.",
         "sk": "DIN EN 806-5: aspoň každých 6 mesiacov – výrobcovia odporúčajú približne každé 2 mesiace. Filter bez spätného preplachu: vložku vymieňajte každých 6 mesiacov.",
+        "sl": "DIN EN 806-5: najmanj vsakih 6 mesecev – proizvajalci priporočajo približno vsaka 2 meseca. Filter brez povratnega izpiranja: vložek zamenjajte vsakih 6 mesecev.",
     },
     "Pressure Reducer Maintenance": {
         "de": "Druckminderer warten",
@@ -13847,6 +14399,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "감압 밸브 정비",
         "tr": "Basınç Düşürücü Bakımı",
         "sk": "Údržba redukčného ventilu",
+        "sl": "Vzdrževanje reducirnega ventila",
     },
     "DIN EN 806-5: inspect and service it once a year — check the outlet pressure on the gauge and clean the strainer.": {
         "de": "DIN EN 806-5: einmal im Jahr inspizieren und warten — Hinterdruck am Manometer prüfen und das Sieb reinigen.",
@@ -13872,6 +14425,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "DIN EN 806-5: 연 1회 점검 및 정비 — 게이지에서 출구 압력을 확인하고 스트레이너를 청소하세요.",
         "tr": "DIN EN 806-5: yılda bir kez kontrol edip bakımını yapın — manometreden çıkış basıncını kontrol edin ve süzgeci temizleyin.",
         "sk": "DIN EN 806-5: raz ročne skontrolovať a vykonať údržbu – na manometri skontrolujte výstupný tlak a vyčistite sitko.",
+        "sl": "DIN EN 806-5: enkrat na leto ga preglejte in servisirajte – na manometru preverite izhodni tlak in očistite sito.",
     },
     "Operate Shut-Off Valves": {
         "de": "Absperrventile betätigen",
@@ -13897,6 +14451,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "차단 밸브 작동",
         "tr": "Kesme Vanalarını Açıp Kapat",
         "sk": "Pretočiť uzatváracie ventily",
+        "sl": "Razgibaj zaporne ventile",
     },
     "Close and reopen the main valve and the floor valves once or twice a year so they cannot seize.": {
         "de": "Hauptabsperrventil und Etagenventile ein- bis zweimal im Jahr schließen und wieder öffnen, damit sie nicht festsitzen.",
@@ -13922,6 +14477,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "메인 밸브와 층별 밸브를 1년에 한두 번 잠갔다가 다시 열어 고착되지 않게 하세요.",
         "tr": "Sıkışmamaları için ana vanayı ve kat vanalarını yılda bir ya da iki kez kapatıp yeniden açın.",
         "sk": "Hlavný ventil a ventily na podlažiach raz či dvakrát ročne zatvorte a znova otvorte, aby sa nezasekli.",
+        "sl": "Glavni ventil in etažne ventile enkrat ali dvakrat na leto zaprite in znova odprite, da se ne zataknejo.",
     },
     "Test Leak Protection": {
         "de": "Leckageschutz testen",
@@ -13947,6 +14503,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "누수 방지 장치 테스트",
         "tr": "Su Kaçağı Korumasını Test Et",
         "sk": "Otestovať ochranu pred únikom vody",
+        "sl": "Preveri zaščito pred puščanjem",
     },
     "Wet each water sensor and check that the shut-off valve closes and the alert arrives.": {
         "de": "Jeden Wassersensor befeuchten und prüfen, ob das Absperrventil schließt und die Warnung ankommt.",
@@ -13972,6 +14529,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "각 누수 센서를 적셔 차단 밸브가 닫히고 알림이 오는지 확인하세요.",
         "tr": "Her su sensörünü ıslatın ve kesme vanasının kapandığını ve uyarının geldiğini kontrol edin.",
         "sk": "Navlhčite každý senzor vody a skontrolujte, či sa uzatvárací ventil zatvorí a príde upozornenie.",
+        "sl": "Zmočite vsak senzor vode in preverite, ali se zaporni ventil zapre in ali prispe opozorilo.",
     },
     "Air Purifier": {
         "de": "Luftreiniger",
@@ -13997,6 +14555,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "공기청정기",
         "tr": "Hava Temizleyici",
         "sk": "Čistička vzduchu",
+        "sl": "Čistilnik zraka",
     },
     "Clean Pre-Filter": {
         "de": "Vorfilter reinigen",
@@ -14022,6 +14581,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프리필터 청소",
         "tr": "Ön Filtreyi Temizle",
         "sk": "Vyčistiť predfilter",
+        "sl": "Očisti predfilter",
     },
     "Vacuum or rinse it every 2–4 weeks.": {
         "de": "Alle 2–4 Wochen absaugen oder ausspülen.",
@@ -14047,6 +14607,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "2–4주마다 청소기로 빨아들이거나 물로 헹구세요.",
         "tr": "2–4 haftada bir süpürün veya durulayın.",
         "sk": "Vysávajte alebo oplachujte ho každé 2 – 4 týždne.",
+        "sl": "Posesajte ali sperite ga vsake 2–4 tedne.",
     },
     "Replace Main Filter": {
         "de": "Hauptfilter ersetzen",
@@ -14072,6 +14633,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "메인 필터 교체",
         "tr": "Ana Filtreyi Değiştir",
         "sk": "Vymeniť hlavný filter",
+        "sl": "Zamenjaj glavni filter",
     },
     "HEPA and carbon filters last 6–12 months — less with smoke, heavy pollution or pets. Many purifiers report the filter life to Home Assistant.": {
         "de": "HEPA- und Aktivkohlefilter halten 6–12 Monate — bei Rauch, starker Luftverschmutzung oder Haustieren kürzer. Viele Luftreiniger melden die Filterlebensdauer an Home Assistant.",
@@ -14097,6 +14659,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "HEPA 및 활성탄 필터는 6–12개월 사용할 수 있으며, 연기, 심한 오염, 반려동물이 있으면 더 짧아집니다. 많은 공기청정기가 필터 수명을 Home Assistant에 보고합니다.",
         "tr": "HEPA ve karbon filtreler 6–12 ay dayanır — duman, yoğun kirlilik veya evcil hayvan varsa daha kısa. Birçok hava temizleyici filtre ömrünü Home Assistant'a bildirir.",
         "sk": "Filtre HEPA a uhlíkové filtre vydržia 6 – 12 mesiacov – pri dyme, silnom znečistení alebo domácich zvieratách menej. Mnohé čističky hlásia životnosť filtra do Home Assistanta.",
+        "sl": "Filtri HEPA in filtri z aktivnim ogljem zdržijo 6–12 mesecev – manj ob dimu, močni onesnaženosti ali hišnih ljubljenčkih. Številni čistilniki sporočajo življenjsko dobo filtra v Home Assistant.",
     },
     "Wipe Housing and Air-Quality Sensor": {
         "de": "Gehäuse und Luftqualitätssensor abwischen",
@@ -14122,6 +14685,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "본체 및 공기질 센서 닦기",
         "tr": "Gövdeyi ve Hava Kalitesi Sensörünü Sil",
         "sk": "Utrieť kryt a senzor kvality vzduchu",
+        "sl": "Obriši ohišje in senzor kakovosti zraka",
     },
     "Uninterruptible Power Supply (UPS)": {
         "de": "USV (unterbrechungsfreie Stromversorgung)",
@@ -14147,6 +14711,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "무정전 전원 장치(UPS)",
         "tr": "Kesintisiz Güç Kaynağı (UPS)",
         "sk": "Záložný zdroj (UPS)",
+        "sl": "Brezprekinitveno napajanje (UPS)",
     },
     "Run Self-Test and Check Runtime": {
         "de": "Selbsttest starten und Überbrückungszeit prüfen",
@@ -14172,6 +14737,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자가 테스트 실행 및 백업 시간 점검",
         "tr": "Kendi Kendine Testi Çalıştır ve Yedek Çalışma Süresini Kontrol Et",
         "sk": "Spustiť autotest a skontrolovať dobu prevádzky",
+        "sl": "Zaženi samopreizkus in preveri čas avtonomije",
     },
     "Compare the estimated runtime with the connected load — a shrinking runtime announces a tired battery.": {
         "de": "Die geschätzte Überbrückungszeit mit der angeschlossenen Last vergleichen — sinkt sie, kündigt sich eine schwächelnde Batterie an.",
@@ -14197,6 +14763,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "예상 백업 시간을 연결된 부하와 비교하세요 — 백업 시간이 줄어들면 배터리가 노화되고 있다는 신호입니다.",
         "tr": "Tahmini çalışma süresini bağlı yükle karşılaştırın — kısalan çalışma süresi yorulan bir aküye işaret eder.",
         "sk": "Porovnajte odhadovanú dobu prevádzky s pripojenou záťažou – skracujúca sa doba ohlasuje opotrebovanú batériu.",
+        "sl": "Primerjajte ocenjeni čas avtonomije s priključenim bremenom – krajšanje časa avtonomije napoveduje iztrošeno baterijo.",
     },
     "Replace UPS Battery": {
         "de": "USV-Batterie ersetzen",
@@ -14222,6 +14789,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "UPS 배터리 교체",
         "tr": "UPS Aküsünü Değiştir",
         "sk": "Vymeniť batériu UPS",
+        "sl": "Zamenjaj baterijo UPS",
     },
     "Lead-acid UPS batteries last 3–5 years — less in a warm room.": {
         "de": "Blei-Säure-Batterien in USVs halten 3–5 Jahre — in warmen Räumen kürzer.",
@@ -14247,6 +14815,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "UPS용 납축전지는 3–5년 사용할 수 있으며, 따뜻한 방에서는 더 짧아집니다.",
         "tr": "Kurşun asit UPS aküleri 3–5 yıl dayanır — sıcak bir odada daha kısa.",
         "sk": "Olovené batérie UPS vydržia 3 – 5 rokov – v teplej miestnosti menej.",
+        "sl": "Svinčeno-kislinske baterije UPS zdržijo 3–5 let – v toplem prostoru manj.",
     },
     "Clean Vents": {
         "de": "Lüftungsschlitze reinigen",
@@ -14272,6 +14841,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "통풍구 청소",
         "tr": "Havalandırma Deliklerini Temizle",
         "sk": "Vyčistiť vetracie otvory",
+        "sl": "Očisti prezračevalne odprtine",
     },
     "Caravan & Motorhome": {
         "de": "Wohnwagen & Wohnmobil",
@@ -14297,6 +14867,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐러밴 및 캠핑카",
         "tr": "Karavan ve Motokaravan",
         "sk": "Karavan a obytné auto",
+        "sl": "Počitniška prikolica in avtodom",
     },
     "LPG System Test": {
         "de": "Gasprüfung",
@@ -14322,6 +14893,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "LPG 설비 검사",
         "tr": "LPG Sistemi Testi",
         "sk": "Revízia plynového zariadenia",
+        "sl": "Preizkus plinskega sistema LPG",
     },
     "Have hoses, regulator and appliances checked by an expert; replace hoses and the regulator by the date printed on them.": {
         "de": "Schläuche, Druckregler und Geräte von einem Sachkundigen prüfen lassen; Schläuche und Regler bis zum aufgedruckten Datum ersetzen.",
@@ -14347,6 +14919,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호스, 조정기, 가스 기기를 전문가에게 점검받으세요. 호스와 조정기는 표시된 날짜까지 교체하세요.",
         "tr": "Hortumları, regülatörü ve cihazları bir uzmana kontrol ettirin; hortumları ve regülatörü üzerlerinde yazan tarihe kadar değiştirin.",
         "sk": "Hadice, regulátor a spotrebiče dajte skontrolovať odborníkovi; hadice a regulátor vymeňte podľa dátumu, ktorý je na nich vytlačený.",
+        "sl": "Cevi, regulator in naprave dajte pregledati strokovnjaku; cevi in regulator zamenjajte do datuma, natisnjenega na njih.",
     },
     "Germany: the gas test (DVGW G 607) is mandatory every 2 years since 19 June 2025 — separately from the HU.": {
         "de": "Deutschland: Die Gasprüfung (DVGW G 607) ist seit 19. Juni 2025 alle 2 Jahre Pflicht — getrennt von der HU.",
@@ -14372,6 +14945,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 2025년 6월 19일부터 가스 검사(DVGW G 607)가 2년마다 의무입니다 — HU와는 별도입니다.",
         "tr": "Almanya: 19 Haziran 2025'ten bu yana gaz testi (DVGW G 607) 2 yılda bir zorunludur — HU'dan ayrı olarak.",
         "sk": "Nemecko: plynová skúška (DVGW G 607) je od 19. júna 2025 povinná každé 2 roky – oddelene od HU.",
+        "sl": "Nemčija: preizkus plina (DVGW G 607) je od 19. junija 2025 obvezen vsaki 2 leti – ločeno od pregleda HU.",
     },
     "Damp and Habitation Check": {
         "de": "Feuchtigkeits- und Dichtigkeitsprüfung",
@@ -14397,6 +14971,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "습기 측정 및 거주 공간 점검",
         "tr": "Nem ve Yaşam Alanı Kontrolü",
         "sk": "Kontrola vlhkosti obytnej časti",
+        "sl": "Pregled vlage in bivalnega dela",
     },
     "Moisture readings along roof seams, windows and floor — most manufacturers require a yearly check to keep the water-ingress warranty.": {
         "de": "Feuchtigkeitsmessung an Dachnähten, Fenstern und Boden — die meisten Hersteller verlangen eine jährliche Prüfung, damit die Dichtigkeitsgarantie erhalten bleibt.",
@@ -14422,6 +14997,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 이음매, 창문, 바닥을 따라 습도를 측정하세요 — 대부분의 제조사는 누수 보증을 유지하려면 매년 점검을 받도록 요구합니다.",
         "tr": "Çatı ek yerleri, pencereler ve zemin boyunca nem ölçümü — çoğu üretici su sızdırmazlık garantisinin geçerli kalması için yıllık kontrol şart koşar.",
         "sk": "Merania vlhkosti pozdĺž strešných spojov, okien a podlahy – väčšina výrobcov vyžaduje ročnú kontrolu, inak zaniká záruka na zatekanie.",
+        "sl": "Odčitki vlage vzdolž strešnih spojev, oken in tal – večina proizvajalcev zahteva letni pregled, da ohranite garancijo proti vdoru vode.",
     },
     "Check Roof Seals and Windows": {
         "de": "Dachdichtungen und Fenster prüfen",
@@ -14447,6 +15023,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 실링 및 창문 점검",
         "tr": "Çatı Contalarını ve Pencereleri Kontrol Et",
         "sk": "Skontrolovať tesnenia strechy a okien",
+        "sl": "Preveri strešna tesnila in okna",
     },
     "Winterize Water System": {
         "de": "Wasseranlage winterfest machen",
@@ -14472,6 +15049,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "급수 시스템 월동 준비",
         "tr": "Su Sistemini Kışa Hazırla",
         "sk": "Zazimovať vodný systém",
+        "sl": "Pripravi vodni sistem na zimo",
     },
     "Drain the tanks, the boiler and all pipes and leave the taps open — frost cracks pumps and fittings.": {
         "de": "Tanks, Boiler und alle Leitungen entleeren und die Hähne offen lassen — Frost sprengt Pumpen und Armaturen.",
@@ -14497,6 +15075,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "탱크, 온수기, 모든 배관의 물을 빼고 수도꼭지를 열어 두세요 — 동결되면 펌프와 이음쇠가 터집니다.",
         "tr": "Tankları, boyleri ve tüm boruları boşaltın, muslukları açık bırakın — don, pompaları ve bağlantı parçalarını çatlatır.",
         "sk": "Vypustite nádrže, bojler a celé potrubie a nechajte kohútiky otvorené – mráz roztrhne čerpadlá a armatúry.",
+        "sl": "Izpraznite rezervoarje, bojler in vse cevi ter pustite pipe odprte – zaradi zmrzali počijo črpalke in armature.",
     },
     "Sanitize Fresh Water System": {
         "de": "Frischwassersystem desinfizieren",
@@ -14522,6 +15101,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "청수 시스템 소독",
         "tr": "Temiz Su Sistemini Dezenfekte Et",
         "sk": "Vydezinfikovať systém čistej vody",
+        "sl": "Razkuži sistem za svežo vodo",
     },
     "Before the season: disinfect the tank and pipes, then flush them with fresh water.": {
         "de": "Vor der Saison: Tank und Leitungen desinfizieren, dann mit Frischwasser spülen.",
@@ -14547,6 +15127,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시즌 전: 탱크와 배관을 소독한 뒤 깨끗한 물로 헹구세요.",
         "tr": "Sezon öncesinde: tankı ve boruları dezenfekte edin, ardından temiz suyla durulayın.",
         "sk": "Pred sezónou: vydezinfikujte nádrž a potrubie a potom ich prepláchnite čistou vodou.",
+        "sl": "Pred sezono: razkužite rezervoar in cevi, nato jih sperite s svežo vodo.",
     },
     "Check Tire Age": {
         "de": "Reifenalter prüfen",
@@ -14572,6 +15153,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "타이어 연식 점검",
         "tr": "Lastik Yaşını Kontrol Et",
         "sk": "Skontrolovať vek pneumatík",
+        "sl": "Preveri starost pnevmatik",
     },
     "Caravan tires age before they wear out — replace them after about 6 years whatever the tread.": {
         "de": "Wohnwagenreifen altern, bevor sie abgefahren sind — nach etwa 6 Jahren unabhängig vom Profil ersetzen.",
@@ -14597,6 +15179,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐러밴 타이어는 닳기 전에 노화됩니다 — 트레드 상태와 관계없이 약 6년 후 교체하세요.",
         "tr": "Karavan lastikleri aşınmadan önce yaşlanır — diş derinliği ne olursa olsun yaklaşık 6 yıl sonra değiştirin.",
         "sk": "Pneumatiky karavanu zostarnú skôr, ako sa zodrú – vymeňte ich približne po 6 rokoch bez ohľadu na dezén.",
+        "sl": "Pnevmatike počitniške prikolice se postarajo, preden se obrabijo – zamenjajte jih po približno 6 letih ne glede na profil.",
     },
     "Germany: the 100 km/h approval for trailers requires tires younger than 6 years.": {
         "de": "Deutschland: Die 100-km/h-Zulassung für Anhänger setzt Reifen voraus, die jünger als 6 Jahre sind.",
@@ -14622,6 +15205,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 트레일러의 100 km/h 주행 허가를 받으려면 타이어가 6년 미만이어야 합니다.",
         "tr": "Almanya: römorklar için 100 km/s onayı, 6 yaşından genç lastikler gerektirir.",
         "sk": "Nemecko: schválenie prívesov na 100 km/h vyžaduje pneumatiky mladšie ako 6 rokov.",
+        "sl": "Nemčija: odobritev za 100 km/h za priklopnike zahteva pnevmatike, mlajše od 6 let.",
     },
     "Balcony Solar": {
         "de": "Balkonkraftwerk",
@@ -14647,6 +15231,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "베란다형 태양광",
         "tr": "Balkon Güneş Enerjisi Sistemi",
         "sk": "Balkónová elektráreň",
+        "sl": "Balkonska sončna elektrarna",
     },
     "Check Mounting, Cable and Plug": {
         "de": "Halterung, Kabel und Stecker prüfen",
@@ -14672,6 +15257,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "거치대, 케이블 및 플러그 점검",
         "tr": "Montajı, Kabloyu ve Fişi Kontrol Et",
         "sk": "Skontrolovať upevnenie, kábel a zástrčku",
+        "sl": "Preveri pritrditev, kabel in vtič",
     },
     "And after every storm — a loose panel on a balcony railing endangers the people below.": {
         "de": "Und nach jedem Sturm — ein loses Modul am Balkongeländer gefährdet die Menschen darunter.",
@@ -14697,6 +15283,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폭풍이 지나간 후에도 매번 — 발코니 난간의 패널이 헐거우면 아래에 있는 사람이 위험합니다.",
         "tr": "Ve her fırtınadan sonra — balkon korkuluğundaki gevşek bir panel aşağıdaki insanları tehlikeye atar.",
         "sk": "A po každej búrke – uvoľnený panel na zábradlí balkóna ohrozuje ľudí pod ním.",
+        "sl": "In po vsakem neurju – razrahljan panel na balkonski ograji ogroža ljudi pod njim.",
     },
     "Gas Cooker & LPG Cylinder": {
         "de": "Gasherd & Gasflasche",
@@ -14722,6 +15309,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가스레인지 및 LPG 용기",
         "tr": "Gazlı Ocak ve LPG Tüpü",
         "sk": "Plynový sporák a fľaša na propán-bután",
+        "sl": "Plinski štedilnik in plinska jeklenka",
     },
     "Check Gas Hose for Leaks": {
         "de": "Gasschlauch auf Dichtheit prüfen",
@@ -14747,6 +15335,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가스 호스 누설 점검",
         "tr": "Gaz Hortumunu Kaçağa Karşı Kontrol Et",
         "sk": "Skontrolovať tesnosť plynovej hadice",
+        "sl": "Preveri tesnost plinske cevi",
     },
     "Brush soapy water over the hose and its connections with the valve open — bubbles mean a leak. Never test with a flame.": {
         "de": "Bei geöffnetem Ventil Seifenwasser auf Schlauch und Anschlüsse pinseln — Blasen bedeuten ein Leck. Nie mit einer Flamme prüfen.",
@@ -14772,6 +15361,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "밸브를 연 상태에서 호스와 연결부에 비눗물을 붓으로 바르세요 — 거품이 생기면 새는 것입니다. 절대 불꽃으로 확인하지 마세요.",
         "tr": "Vana açıkken hortuma ve bağlantılarına fırçayla sabunlu su sürün — kabarcıklar kaçak olduğunu gösterir. Asla alevle test etmeyin.",
         "sk": "Pri otvorenom ventile natrite hadicu a jej spoje mydlovou vodou – bubliny znamenajú únik. Nikdy neskúšajte plameňom.",
+        "sl": "Pri odprtem ventilu s čopičem nanesite milnico na cev in njene priključke – mehurčki pomenijo puščanje. Nikoli ne preverjajte s plamenom.",
     },
     "Replace Gas Hose": {
         "de": "Gasschlauch ersetzen",
@@ -14797,6 +15387,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가스 호스 교체",
         "tr": "Gaz Hortumunu Değiştir",
         "sk": "Vymeniť plynovú hadicu",
+        "sl": "Zamenjaj plinsko cev",
     },
     "By the date printed on the hose — at once if it is cracked or brittle.": {
         "de": "Bis zu dem auf dem Schlauch aufgedruckten Datum — sofort, wenn er rissig oder spröde ist.",
@@ -14822,6 +15413,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호스에 인쇄된 날짜까지 교체하세요 — 갈라지거나 딱딱해졌다면 즉시 교체하세요.",
         "tr": "Hortumun üzerinde yazan tarihe kadar — çatlamış veya sertleşmişse hemen.",
         "sk": "Podľa dátumu vytlačeného na hadici – ihneď, ak je popraskaná alebo krehká.",
+        "sl": "Do datuma, natisnjenega na cevi – takoj, če je razpokana ali krhka.",
     },
     "Brazil: hose and regulator are valid for 5 years (INMETRO) — the date follows \"VAL.\" on the part.": {
         "de": "Brasilien: Schlauch und Regler sind 5 Jahre gültig (INMETRO) — das Datum steht auf dem Teil hinter \"VAL.\".",
@@ -14847,6 +15439,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브라질: 호스와 조정기의 유효기간은 5년입니다(INMETRO) — 날짜는 부품의 \"VAL.\" 뒤에 표시되어 있습니다.",
         "tr": "Brezilya: hortum ve regülatör 5 yıl geçerlidir (INMETRO) — tarih, parçanın üzerinde \"VAL.\" ifadesinden sonra yer alır.",
         "sk": "Brazília: hadica a regulátor platia 5 rokov (INMETRO) – dátum nasleduje za „VAL.“ na diele.",
+        "sl": "Brazilija: cev in regulator veljata 5 let (INMETRO) – datum je na delu naveden za oznako »VAL.«.",
     },
     "China: plain rubber hoses last only about 18 months — metal hoses are recommended.": {
         "de": "China: Einfache Gummischläuche halten nur etwa 18 Monate — Metallschläuche werden empfohlen.",
@@ -14872,6 +15465,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "중국: 일반 고무 호스는 약 18개월밖에 가지 않으므로 금속 호스를 권장합니다.",
         "tr": "Çin: düz kauçuk hortumlar yalnızca yaklaşık 18 ay dayanır — metal hortumlar önerilir.",
         "sk": "Čína: obyčajné gumené hadice vydržia len asi 18 mesiacov – odporúčajú sa kovové hadice.",
+        "sl": "Kitajska: navadne gumijaste cevi zdržijo le približno 18 mesecev – priporočene so kovinske cevi.",
     },
     "France: plain rubber tubes last 5 years, reinforced hoses with screw ends 10 years; stainless-steel hoses have no expiry date.": {
         "de": "Frankreich: Einfache Gummischläuche halten 5 Jahre, verstärkte Schläuche mit Schraubanschlüssen 10 Jahre; Edelstahlschläuche haben kein Ablaufdatum.",
@@ -14897,6 +15491,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 일반 고무관은 5년, 나사식 연결부가 있는 보강 호스는 10년이며, 스테인리스강 호스는 유효기간이 없습니다.",
         "tr": "Fransa: düz kauçuk borular 5 yıl, vidalı uçlu takviyeli hortumlar 10 yıl dayanır; paslanmaz çelik hortumların son kullanma tarihi yoktur.",
         "sk": "Francúzsko: obyčajné gumené hadice vydržia 5 rokov, vystužené hadice so skrutkovými koncami 10 rokov; nerezové hadice nemajú dátum exspirácie.",
+        "sl": "Francija: navadne gumijaste cevi zdržijo 5 let, ojačane cevi z navojnimi priključki 10 let; cevi iz nerjavnega jekla nimajo roka uporabe.",
     },
     "India: the Suraksha hose lasts 5 years; replace a plain rubber tube with one.": {
         "de": "Indien: Der Suraksha-Schlauch hält 5 Jahre; einen einfachen Gummischlauch durch einen solchen ersetzen.",
@@ -14922,6 +15517,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "인도: Suraksha 호스는 5년 사용할 수 있습니다. 일반 고무관은 Suraksha 호스로 교체하세요.",
         "tr": "Hindistan: Suraksha hortumu 5 yıl dayanır; düz kauçuk boruyu bu hortumla değiştirin.",
         "sk": "India: hadica Suraksha vydrží 5 rokov; obyčajnú gumenú hadicu ňou nahraďte.",
+        "sl": "Indija: cev Suraksha zdrži 5 let; navadno gumijasto cev zamenjajte s takšno.",
     },
     "Replace Gas Regulator": {
         "de": "Gasdruckregler ersetzen",
@@ -14947,6 +15543,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가스 조정기 교체",
         "tr": "Gaz Regülatörünü Değiştir",
         "sk": "Vymeniť plynový regulátor",
+        "sl": "Zamenjaj plinski regulator",
     },
     "By the date printed on the regulator.": {
         "de": "Bis zu dem auf dem Regler aufgedruckten Datum.",
@@ -14972,6 +15569,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "조정기에 인쇄된 날짜까지 교체하세요.",
         "tr": "Regülatörün üzerinde yazan tarihe kadar.",
         "sk": "Podľa dátumu vytlačeného na regulátore.",
+        "sl": "Do datuma, natisnjenega na regulatorju.",
     },
     "Gas Installation Inspection": {
         "de": "Prüfung der Gasinstallation",
@@ -14997,6 +15595,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가스 설비 점검",
         "tr": "Gaz Tesisatı Denetimi",
         "sk": "Revízia plynovej inštalácie",
+        "sl": "Pregled plinske napeljave",
     },
     "Have a qualified fitter check the whole installation.": {
         "de": "Die gesamte Installation von einem Fachinstallateur prüfen lassen.",
@@ -15022,6 +15621,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자격을 갖춘 시공 기사에게 설비 전체를 점검받으세요.",
         "tr": "Tüm tesisatı yetkin bir tesisatçıya kontrol ettirin.",
         "sk": "Celú inštaláciu dajte skontrolovať kvalifikovanému technikovi.",
+        "sl": "Celotno napeljavo dajte pregledati usposobljenemu inštalaterju.",
     },
     "India: your LPG distributor's mandatory inspection is due every 5 years.": {
         "de": "Indien: Die Pflichtinspektion durch den LPG-Händler ist alle 5 Jahre fällig.",
@@ -15047,6 +15647,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "인도: LPG 판매점의 의무 점검은 5년마다 받아야 합니다.",
         "tr": "Hindistan: LPG bayinizin zorunlu denetimi 5 yılda bir yapılır.",
         "sk": "India: povinná kontrola vaším distribútorom LPG je každých 5 rokov.",
+        "sl": "Indija: obvezni pregled vašega distributerja LPG je na vrsti vsakih 5 let.",
     },
     "Australia: only NSW has a regular check — a yearly safety inspection (pink slip) for most light vehicles older than 5 years; the other states and territories inspect on sale, transfer or re-registration.": {
         "de": "Australien: Nur NSW hat eine regelmäßige Prüfung — eine jährliche Sicherheitsinspektion (pink slip) für die meisten leichten Fahrzeuge, die älter als 5 Jahre sind; die übrigen Bundesstaaten und Territorien prüfen bei Verkauf, Umschreibung oder erneuter Zulassung.",
@@ -15072,6 +15673,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호주: 정기 검사는 NSW에만 있습니다 — 5년이 넘은 대부분의 경량 차량은 매년 안전 검사(pink slip)를 받습니다. 다른 주와 준주는 매매, 명의 이전 또는 재등록 시 검사합니다.",
         "tr": "Avustralya: düzenli muayene yalnızca NSW'de vardır — 5 yaşından büyük hafif araçların çoğu için yıllık güvenlik muayenesi (pink slip); diğer eyaletler ve bölgeler satış, devir veya yeniden tescil sırasında muayene yapar.",
         "sk": "Austrália: pravidelnú kontrolu má len NSW – ročnú bezpečnostnú kontrolu (pink slip) pre väčšinu ľahkých vozidiel starších ako 5 rokov; ostatné štáty a teritóriá kontrolujú pri predaji, prevode alebo opätovnej registrácii.",
+        "sl": "Avstralija: reden pregled ima samo NSW – letni varnostni pregled (pink slip) za večino lahkih vozil, starejših od 5 let; druge zvezne države in ozemlja pregledujejo ob prodaji, prenosu ali ponovni registraciji.",
     },
     "New Zealand: Warrant of Fitness 3 years after first registration, then every year (cars from before 2000: every 6 months) — planned from 1 November 2026: after 4 years, then every 2 years until the car is 14, then every year.": {
         "de": "Neuseeland: Warrant of Fitness 3 Jahre nach der Erstzulassung, danach jährlich (Autos aus der Zeit vor 2000: alle 6 Monate) — geplant ab 1. November 2026: nach 4 Jahren, dann alle 2 Jahre, bis das Auto 14 Jahre alt ist, danach jährlich.",
@@ -15097,6 +15699,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "뉴질랜드: Warrant of Fitness는 최초 등록 후 3년, 이후 매년(2000년 이전 차량: 6개월마다) — 2026년 11월 1일부터는 4년 후, 이후 차량이 14년이 될 때까지 2년마다, 그 뒤 매년으로 바뀔 예정입니다.",
         "tr": "Yeni Zelanda: Warrant of Fitness ilk tescilden 3 yıl sonra, ardından her yıl (2000 öncesi otomobiller: 6 ayda bir) — 1 Kasım 2026'dan itibaren planlanan: 4 yıl sonra, ardından otomobil 14 yaşına gelene kadar 2 yılda bir, sonra her yıl.",
         "sk": "Nový Zéland: Warrant of Fitness 3 roky po prvej registrácii, potom každý rok (autá spred roku 2000: každých 6 mesiacov) – od 1. novembra 2026 sa plánuje: po 4 rokoch, potom každé 2 roky, kým má auto 14 rokov, potom každý rok.",
+        "sl": "Nova Zelandija: Warrant of Fitness 3 leta po prvi registraciji, nato vsako leto (avtomobili izpred leta 2000: vsakih 6 mesecev) – načrtovano od 1. novembra 2026: po 4 letih, nato vsaki 2 leti, dokler avtomobil ne dopolni 14 let, nato vsako leto.",
     },
     "New Zealand: Warrant of Fitness every year (motorcycles from before 2000: every 6 months until 31 October 2026).": {
         "de": "Neuseeland: Warrant of Fitness jährlich (Motorräder aus der Zeit vor 2000: alle 6 Monate bis zum 31. Oktober 2026).",
@@ -15122,6 +15725,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "뉴질랜드: Warrant of Fitness는 매년(2000년 이전 오토바이: 2026년 10월 31일까지 6개월마다).",
         "tr": "Yeni Zelanda: Warrant of Fitness her yıl (2000 öncesi motosikletler: 31 Ekim 2026'ya kadar 6 ayda bir).",
         "sk": "Nový Zéland: Warrant of Fitness každý rok (motocykle spred roku 2000: každých 6 mesiacov do 31. októbra 2026).",
+        "sl": "Nova Zelandija: Warrant of Fitness vsako leto (motorna kolesa izpred leta 2000: vsakih 6 mesecev do 31. oktobra 2026).",
     },
     "Australia and New Zealand: manufacturers call for easing the relief-valve lever every 6 months and replacing the valve at least every 5 years.": {
         "de": "Australien und Neuseeland: Die Hersteller schreiben vor, den Hebel des Sicherheitsventils alle 6 Monate vorsichtig anzuheben und das Ventil mindestens alle 5 Jahre zu ersetzen.",
@@ -15147,6 +15751,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호주 및 뉴질랜드: 제조사는 6개월마다 릴리프 밸브 레버를 살짝 들어 올려 작동시키고, 최소 5년마다 밸브를 교체하도록 요구합니다.",
         "tr": "Avustralya ve Yeni Zelanda: üreticiler, tahliye valfi kolunun 6 ayda bir yavaşça kaldırılmasını ve valfin en az 5 yılda bir değiştirilmesini öngörür.",
         "sk": "Austrália a Nový Zéland: výrobcovia predpisujú každých 6 mesiacov pohnúť pákou poistného ventilu a ventil vymeniť aspoň každých 5 rokov.",
+        "sl": "Avstralija in Nova Zelandija: proizvajalci predpisujejo, da vsakih 6 mesecev rahlo privzdignete ročico varnostnega ventila in ventil zamenjate najmanj vsakih 5 let.",
     },
     "Australia: Energy Safe Victoria recommends servicing gas heaters at least every 2 years, including a carbon-monoxide test.": {
         "de": "Australien: Energy Safe Victoria empfiehlt, Gasheizgeräte mindestens alle 2 Jahre warten zu lassen, einschließlich eines Kohlenmonoxid-Tests.",
@@ -15172,6 +15777,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호주: Energy Safe Victoria는 일산화탄소 검사를 포함해 가스 히터를 최소 2년마다 점검·정비할 것을 권장합니다.",
         "tr": "Avustralya: Energy Safe Victoria, gazlı ısıtıcıların karbon monoksit testi dahil en az 2 yılda bir bakımdan geçirilmesini önerir.",
         "sk": "Austrália: Energy Safe Victoria odporúča servis plynových ohrievačov aspoň každé 2 roky vrátane testu oxidu uhoľnatého.",
+        "sl": "Avstralija: Energy Safe Victoria priporoča servis plinskih grelnikov najmanj vsaki 2 leti, vključno s preizkusom ogljikovega monoksida.",
     },
     "Australia: fire services advise cleaning the flue once a year (e.g. ACT Fire & Rescue).": {
         "de": "Australien: Die Feuerwehren raten, den Rauchabzug einmal im Jahr zu reinigen (z. B. ACT Fire & Rescue).",
@@ -15197,6 +15803,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호주: 소방 당국은 연통을 연 1회 청소할 것을 권고합니다(예: ACT Fire & Rescue).",
         "tr": "Avustralya: itfaiye teşkilatları baca kanalının yılda bir kez temizlenmesini tavsiye eder (ör. ACT Fire & Rescue).",
         "sk": "Austrália: hasiči odporúčajú čistiť dymovod raz ročne (napr. ACT Fire & Rescue).",
+        "sl": "Avstralija: gasilske službe svetujejo čiščenje dimovoda enkrat na leto (npr. ACT Fire & Rescue).",
     },
     "Clean Salt Cell": {
         "de": "Elektrolysezelle reinigen",
@@ -15222,6 +15829,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "염소 발생기 셀 청소",
         "tr": "Tuz Hücresini Temizle",
         "sk": "Vyčistiť soľnú elektrolytickú celu",
+        "sl": "Očisti celico solne elektrolize",
     },
     "Salt chlorinators only: inspect the cell every 3 months and descale it when white deposits show — scale cuts the chlorine output.": {
         "de": "Nur bei Salzelektrolyse: die Zelle alle 3 Monate prüfen und entkalken, sobald sich weiße Ablagerungen zeigen — Kalk verringert die Chlorproduktion.",
@@ -15247,6 +15855,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "소금 방식 염소 발생기만 해당: 3개월마다 셀을 점검하고 흰색 침착물이 보이면 스케일을 제거하세요. 스케일은 염소 생성량을 떨어뜨립니다.",
         "tr": "Yalnızca tuz klorinatörlerinde: hücreyi 3 ayda bir kontrol edin ve beyaz birikintiler görününce kirecini çözün — kireç klor üretimini düşürür.",
         "sk": "Len pre soľné chlorátory: celu kontrolujte každé 3 mesiace a odvápnite ju, keď sa objavia biele usadeniny – vodný kameň znižuje výrobu chlóru.",
+        "sl": "Samo pri solni elektrolizi: celico preglejte vsake 3 mesece in z nje odstranite vodni kamen, ko se pojavijo bele obloge – vodni kamen zmanjša proizvodnjo klora.",
     },
     "Australia: aerated wastewater treatment systems are serviced as the council approval requires — every 3 months in NSW, usually every 3 months in Queensland too; the servicer reports to the owner and the council.": {
         "de": "Australien: Belüftete Abwasserbehandlungsanlagen werden so gewartet, wie es die Genehmigung der Gemeinde verlangt — in NSW alle 3 Monate, in Queensland meist ebenfalls alle 3 Monate; der Wartungsdienst berichtet an Eigentümer und Gemeinde.",
@@ -15272,6 +15881,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호주: 폭기식 오수 처리 시스템은 지방 의회 승인 조건에 따라 정비합니다 — NSW에서는 3개월마다, 퀸즐랜드에서도 보통 3개월마다이며, 정비 업체는 소유자와 지방 의회에 보고합니다.",
         "tr": "Avustralya: havalandırmalı atık su arıtma sistemlerinin bakımı, yerel yönetim onayının gerektirdiği şekilde yapılır — NSW'de 3 ayda bir, Queensland'de de genellikle 3 ayda bir; bakımı yapan kişi sahibine ve yerel yönetime rapor verir.",
         "sk": "Austrália: prevzdušňované systémy čistenia odpadových vôd sa servisujú podľa povolenia obce – v NSW každé 3 mesiace, v Queenslande zvyčajne tiež každé 3 mesiace; servisný technik podáva správu vlastníkovi aj obci.",
+        "sl": "Avstralija: prezračevane čistilne naprave za odpadno vodo se servisirajo, kot zahteva dovoljenje občine – v NSW vsake 3 mesece, v Queenslandu običajno prav tako vsake 3 mesece; serviser poroča lastniku in občini.",
     },
     "Australia: Queensland, Victoria and Western Australia recommend testing safety switches every 3 months, NSW at least every 6 months.": {
         "de": "Australien: Queensland, Victoria und Western Australia empfehlen, FI-Schutzschalter alle 3 Monate zu testen, NSW mindestens alle 6 Monate.",
@@ -15297,6 +15907,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "호주: 퀸즐랜드, 빅토리아주, 서호주는 누전 차단기를 3개월마다, NSW는 최소 6개월마다 테스트할 것을 권장합니다.",
         "tr": "Avustralya: Queensland, Victoria ve Batı Avustralya kaçak akım rölelerinin 3 ayda bir, NSW ise en az 6 ayda bir test edilmesini önerir.",
         "sk": "Austrália: Queensland, Victoria a Západná Austrália odporúčajú testovať prúdové chrániče každé 3 mesiace, NSW aspoň každých 6 mesiacov.",
+        "sl": "Avstralija: Queensland, Viktorija in Zahodna Avstralija priporočajo preverjanje zaščitnih stikal vsake 3 mesece, NSW najmanj vsakih 6 mesecev.",
     },
     "Austria: §57a inspection (Pickerl) 3 years after first registration, 2 years later, then every year — from 19 May 2027 (law passed in 2026): after 4, 2, 2 and 2 years, then every year; this also applies to motorcycles and to trailers up to 3.5 t.": {
         "de": "Österreich: §57a-Begutachtung (Pickerl) 3 Jahre nach der Erstzulassung, 2 Jahre später, danach jährlich — ab 19. Mai 2027 (2026 beschlossen): nach 4, 2, 2 und 2 Jahren, danach jährlich; das gilt auch für Motorräder und Anhänger bis 3,5 t.",
@@ -15322,6 +15933,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오스트리아: §57a 검사(Pickerl)는 최초 등록 후 3년, 그 2년 후, 이후 매년 — 2027년 5월 19일부터(2026년 법 통과)는 4년, 2년, 2년, 2년 후, 이후 매년이며, 오토바이와 3.5톤 이하 트레일러에도 적용됩니다.",
         "tr": "Avusturya: §57a muayenesi (Pickerl) ilk tescilden 3 yıl sonra, 2 yıl sonra tekrar, ardından her yıl — 19 Mayıs 2027'den itibaren (yasa 2026'da kabul edildi): 4, 2, 2 ve 2 yıl sonra, ardından her yıl; bu, motosikletler ve 3,5 t'ye kadar römorklar için de geçerlidir.",
         "sk": "Rakúsko: kontrola podľa §57a (Pickerl) 3 roky po prvej registrácii, o 2 roky neskôr, potom každý rok – od 19. mája 2027 (zákon prijatý v roku 2026): po 4, 2, 2 a 2 rokoch, potom každý rok; platí to aj pre motocykle a prívesy do 3,5 t.",
+        "sl": "Avstrija: pregled po §57a (Pickerl) 3 leta po prvi registraciji, 2 leti pozneje, nato vsako leto – od 19. maja 2027 (zakon sprejet leta 2026): po 4, 2, 2 in 2 letih, nato vsako leto; to velja tudi za motorna kolesa in priklopnike do 3,5 t.",
     },
     "Canada (Health Canada): test for bacteria at least twice a year — in spring and autumn — and after a flood.": {
         "de": "Kanada (Health Canada): mindestens zweimal im Jahr auf Bakterien testen — im Frühjahr und im Herbst — sowie nach einer Überschwemmung.",
@@ -15347,6 +15959,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다(Health Canada): 세균 검사는 최소 연 2회(봄과 가을), 그리고 홍수 후에 실시하세요.",
         "tr": "Kanada (Health Canada): yılda en az iki kez — ilkbaharda ve sonbaharda — ve bir selden sonra bakteri testi yaptırın.",
         "sk": "Kanada (Health Canada): baktérie testujte aspoň dvakrát ročne – na jar a na jeseň – a po povodni.",
+        "sl": "Kanada (Health Canada): prisotnost bakterij preverite najmanj dvakrat na leto – spomladi in jeseni – ter po poplavi.",
     },
     "EU F-gas rules (2024/573): units from 5 t CO₂-equivalent of refrigerant (about 2.4 kg of R410A; hermetically sealed units from 10 t) need a leak check by certified staff every 12 months, every 24 with leak detection — a typical R32 split unit stays below that.": {
         "de": "EU-F-Gase-Verordnung (2024/573): Anlagen ab 5 t CO₂-Äquivalent Kältemittel (etwa 2,4 kg R410A; hermetisch geschlossene Anlagen ab 10 t) brauchen alle 12 Monate eine Dichtheitsprüfung durch zertifiziertes Personal, mit Leckage-Erkennungssystem alle 24 — ein typisches R32-Split-Gerät bleibt darunter.",
@@ -15372,6 +15985,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "EU 불소계 온실가스(F-가스) 규정(2024/573): 냉매가 CO₂ 환산 5톤 이상인 기기(R410A 약 2.4 kg, 밀폐형 기기는 10톤 이상)는 12개월마다, 누설 감지 시스템이 있으면 24개월마다 인증 인력의 누설 점검이 필요합니다 — 일반적인 R32 분리형 에어컨은 이 기준에 미치지 않습니다.",
         "tr": "AB F-gaz kuralları (2024/573): 5 t CO₂ eşdeğeri ve üzeri soğutucu akışkan içeren cihazlar (yaklaşık 2,4 kg R410A; hermetik olarak kapalı cihazlarda 10 t'dan itibaren) her 12 ayda bir, kaçak tespit sistemi varsa her 24 ayda bir sertifikalı personel tarafından kaçak kontrolünden geçirilmelidir — tipik bir R32 split klima bunun altında kalır.",
         "sk": "Pravidlá EÚ pre F-plyny (2024/573): zariadenia od 5 t ekvivalentu CO₂ chladiva (asi 2,4 kg R410A; hermeticky uzavreté od 10 t) potrebujú kontrolu tesnosti certifikovaným personálom každých 12 mesiacov, s detekciou únikov každých 24 – bežná split jednotka s R32 zostáva pod touto hranicou.",
+        "sl": "Pravila EU o F-plinih (2024/573): naprave od 5 t ekvivalenta CO₂ hladiva (približno 2,4 kg R410A; hermetično zaprte naprave od 10 t) potrebujejo vsakih 12 mesecev preverjanje uhajanja, ki ga opravi certificirano osebje, s sistemom za zaznavanje uhajanja pa vsakih 24 – običajna split naprava z R32 ostane pod to mejo.",
     },
     "Fit them before the first snow or frost; several countries require winter tires by law — see the note for your country.": {
         "de": "Vor dem ersten Schnee oder Frost montieren; mehrere Länder schreiben Winterreifen gesetzlich vor — siehe Länderhinweis.",
@@ -15397,6 +16011,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "첫눈이나 서리 전에 장착하세요. 여러 나라에서 겨울 타이어를 법으로 의무화하고 있습니다 — 해당 국가의 안내를 확인하세요.",
         "tr": "İlk kar veya dondan önce takın; birçok ülkede kış lastiği yasal olarak zorunludur — ülkenize ait nota bakın.",
         "sk": "Prezujte pred prvým snehom alebo mrazom; viaceré krajiny vyžadujú zimné pneumatiky zákonom – pozrite poznámku pre vašu krajinu.",
+        "sl": "Namestite jih pred prvim snegom ali prvo zmrzaljo; več držav zimske pnevmatike zahteva z zakonom – glejte opombo za svojo državo.",
     },
     "France: heat pumps of 4–70 kW must be serviced every 2 years; the EU F-gas rules add a yearly leak check from 5 t CO₂-equivalent of refrigerant (every 2 years with leak detection).": {
         "de": "Frankreich: Wärmepumpen von 4–70 kW müssen alle 2 Jahre gewartet werden; die EU-F-Gase-Verordnung schreibt ab 5 t CO₂-Äquivalent Kältemittel zusätzlich eine jährliche Dichtheitsprüfung vor (mit Leckage-Erkennungssystem alle 2 Jahre).",
@@ -15422,6 +16037,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 4–70 kW 히트펌프는 2년마다 정비해야 하며, EU F-가스 규정에 따라 냉매가 CO₂ 환산 5톤 이상이면 매년 누설 점검이 추가됩니다(누설 감지 시스템이 있으면 2년마다).",
         "tr": "Fransa: 4–70 kW ısı pompalarının bakımı 2 yılda bir yapılmalıdır; AB F-gaz kuralları 5 t CO₂ eşdeğeri ve üzeri soğutucu akışkan için buna yıllık kaçak kontrolü ekler (kaçak tespit sistemi varsa 2 yılda bir).",
         "sk": "Francúzsko: tepelné čerpadlá 4 – 70 kW musia mať servis každé 2 roky; pravidlá EÚ pre F-plyny pridávajú ročnú kontrolu tesnosti od 5 t ekvivalentu CO₂ chladiva (s detekciou únikov každé 2 roky).",
+        "sl": "Francija: toplotne črpalke z močjo 4–70 kW je treba servisirati vsaki 2 leti; pravila EU o F-plinih dodajajo letno preverjanje uhajanja od 5 t ekvivalenta CO₂ hladiva (s sistemom za zaznavanje uhajanja vsaki 2 leti).",
     },
     "France: sweep the flue at least once a year (many départements still require twice, once in the heating season); since October 2023 stoves, inserts and closed fireplaces also need a yearly service; keep the certificates.": {
         "de": "Frankreich: Abgasweg mindestens einmal jährlich kehren lassen (viele Départements verlangen weiterhin zweimal, davon einmal in der Heizperiode); seit Oktober 2023 brauchen auch Öfen, Kamineinsätze und geschlossene Kamine eine jährliche Wartung; die Bescheinigungen aufbewahren.",
@@ -15447,6 +16063,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 연도는 최소 연 1회 청소해야 합니다(많은 데파르트망에서는 여전히 연 2회, 그중 1회는 난방철에 요구). 2023년 10월부터는 난로, 인서트형 벽난로, 밀폐형 벽난로도 매년 정비가 필요합니다. 확인서를 보관하세요.",
         "tr": "Fransa: baca kanalını yılda en az bir kez temizletin (birçok departman hâlâ biri ısıtma sezonunda olmak üzere iki kez şart koşuyor); Ekim 2023'ten bu yana sobalar, şömine içlikleri ve kapalı şömineler için de yıllık bakım gerekir; belgeleri saklayın.",
         "sk": "Francúzsko: dymovod čistite aspoň raz ročne (mnohé departementy stále vyžadujú dvakrát, raz počas vykurovacej sezóny); od októbra 2023 potrebujú ročný servis aj kachle, krbové vložky a uzavreté krby; potvrdenia si uschovajte.",
+        "sl": "Francija: dimovod ometite najmanj enkrat na leto (številni departmaji še vedno zahtevajo dvakrat, od tega enkrat v kurilni sezoni); od oktobra 2023 potrebujejo letni servis tudi peči, kaminski vložki in zaprti kamini; potrdila shranite.",
     },
     "France: the SPANC inspects non-collective sanitation at most every 10 years (often every 4–8).": {
         "de": "Frankreich: Der SPANC kontrolliert Kleinkläranlagen spätestens alle 10 Jahre (oft alle 4–8).",
@@ -15472,6 +16089,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: SPANC가 개별 오수 처리 시설을 최대 10년 간격으로(보통 4–8년마다) 점검합니다.",
         "tr": "Fransa: SPANC, kanalizasyona bağlı olmayan atık su sistemlerini en geç 10 yılda bir (çoğu zaman 4–8 yılda bir) denetler.",
         "sk": "Francúzsko: SPANC kontroluje nekanalizované čistenie odpadových vôd najviac každých 10 rokov (často každé 4 – 8).",
+        "sl": "Francija: SPANC pregleda individualne sisteme za čiščenje odpadne vode najpozneje vsakih 10 let (pogosto vsakih 4–8 let).",
     },
     "Germany: smoke alarms are required in homes in all 16 states; the yearly check follows DIN 14676.": {
         "de": "Deutschland: Rauchmelder sind in Wohnungen in allen 16 Bundesländern Pflicht; die jährliche Prüfung erfolgt nach DIN 14676.",
@@ -15497,6 +16115,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 16개 모든 주에서 주택에 연기 경보기 설치가 의무이며, 연 1회 점검은 DIN 14676에 따릅니다.",
         "tr": "Almanya: 16 eyaletin tamamında konutlarda duman dedektörü zorunludur; yıllık kontrol DIN 14676'ya göre yapılır.",
         "sk": "Nemecko: detektory dymu sú v domácnostiach povinné vo všetkých 16 spolkových krajinách; ročná kontrola sa riadi DIN 14676.",
+        "sl": "Nemčija: javljalniki dima so v stanovanjih obvezni v vseh 16 zveznih deželah; letni pregled poteka po DIN 14676.",
     },
     "Germany: the sweeping dates are set in your Feuerstättenbescheid (usually 1–4 times a year depending on fuel and use); the chimney sweep also inspects every fireplace twice in seven years (Feuerstättenschau).": {
         "de": "Deutschland: Die Kehrtermine stehen im Feuerstättenbescheid (je nach Brennstoff und Nutzung meist 1–4-mal im Jahr); außerdem begutachtet der Schornsteinfeger jede Feuerstätte zweimal in sieben Jahren (Feuerstättenschau).",
@@ -15522,6 +16141,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 청소 일정은 Feuerstättenbescheid에 정해져 있습니다(연료와 사용량에 따라 보통 연 1~4회). 또한 굴뚝 청소업자가 7년에 두 번 모든 화기 설비를 점검합니다(Feuerstättenschau).",
         "tr": "Almanya: temizlik tarihleri Feuerstättenbescheid belgenizde belirtilir (yakıta ve kullanıma göre genellikle yılda 1–4 kez); baca temizleyicisi ayrıca her ocağı yedi yılda iki kez denetler (Feuerstättenschau).",
         "sk": "Nemecko: termíny čistenia určuje váš Feuerstättenbescheid (zvyčajne 1 – 4-krát ročne podľa paliva a používania); kominár navyše dvakrát za sedem rokov skontroluje každé ohnisko (Feuerstättenschau).",
+        "sl": "Nemčija: termini ometanja so določeni v vašem dokumentu Feuerstättenbescheid (običajno 1–4-krat na leto, odvisno od goriva in uporabe); dimnikar poleg tega vsako kurišče dvakrat v sedmih letih tudi pregleda (Feuerstättenschau).",
     },
     "Inspection duties depend on the country, the tank size and the location (water protection or flood areas) — see the note for your country.": {
         "de": "Die Prüfpflichten hängen vom Land, von der Tankgröße und vom Standort ab (Wasserschutz- oder Überschwemmungsgebiet) — siehe Länderhinweis.",
@@ -15547,6 +16167,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "점검 의무는 국가, 탱크 크기, 설치 위치(수원 보호 구역 또는 홍수 구역)에 따라 다릅니다 — 해당 국가의 안내를 확인하세요.",
         "tr": "Denetim yükümlülükleri ülkeye, tank boyutuna ve konuma (su koruma veya taşkın bölgeleri) bağlıdır — ülkenize ait nota bakın.",
         "sk": "Povinnosť kontrol závisí od krajiny, veľkosti nádrže a umiestnenia (ochranné pásma vôd alebo záplavové oblasti) – pozrite poznámku pre vašu krajinu.",
+        "sl": "Obveznosti pregledov so odvisne od države, velikosti rezervoarja in lokacije (vodovarstvena ali poplavna območja) – glejte opombo za svojo državo.",
     },
     "Italy: flue-gas check every 4 years for gas boilers of 10–100 kW, every 2 years for oil, wood or pellet boilers; some regions are stricter (e.g. Lombardy and Emilia-Romagna: gas every 2 years).": {
         "de": "Italien: Abgasmessung alle 4 Jahre bei Gaskesseln von 10–100 kW, alle 2 Jahre bei Öl-, Holz- oder Pelletkesseln; manche Regionen sind strenger (z. B. Lombardei und Emilia-Romagna: Gas alle 2 Jahre).",
@@ -15572,6 +16193,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "이탈리아: 10–100 kW 가스 보일러는 4년마다, 기름·장작·펠릿 보일러는 2년마다 배기가스 검사를 받아야 하며, 일부 주는 더 엄격합니다(예: 롬바르디아와 에밀리아로마냐 — 가스 2년마다).",
         "tr": "İtalya: baca gazı ölçümü 10–100 kW gazlı kazanlarda 4 yılda bir, sıvı yakıtlı, odunlu veya peletli kazanlarda 2 yılda bir; bazı bölgeler daha katıdır (ör. Lombardiya ve Emilia-Romagna: gaz 2 yılda bir).",
         "sk": "Taliansko: kontrola spalín každé 4 roky pre plynové kotly 10 – 100 kW, každé 2 roky pre kotly na olej, drevo alebo pelety; niektoré regióny sú prísnejšie (napr. Lombardia a Emilia-Romagna: plyn každé 2 roky).",
+        "sl": "Italija: preverjanje dimnih plinov vsaka 4 leta pri plinskih kotlih z močjo 10–100 kW, vsaki 2 leti pri kotlih na kurilno olje, les ali pelete; nekatere dežele so strožje (npr. Lombardija in Emilija - Romanja: plin vsaki 2 leti).",
     },
     "Italy: have the flue and a pellet or wood stove cleaned by a qualified technician every year (UNI 10683 standard; required by law in Lombardy).": {
         "de": "Italien: Abgasweg und Pellet- oder Holzofen jedes Jahr von einem qualifizierten Techniker reinigen lassen (Norm UNI 10683; in der Lombardei gesetzlich vorgeschrieben).",
@@ -15597,6 +16219,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "이탈리아: 연도와 펠릿 또는 장작 난로는 매년 자격을 갖춘 기술자에게 청소를 맡기세요(UNI 10683 표준, 롬바르디아에서는 법적 의무).",
         "tr": "İtalya: baca kanalını ve pelet ya da odun sobasını her yıl yetkin bir teknisyene temizletin (UNI 10683 standardı; Lombardiya'da yasal zorunluluk).",
         "sk": "Taliansko: dymovod a kachle na pelety alebo drevo dajte každý rok vyčistiť kvalifikovanému technikovi (norma UNI 10683; v Lombardii povinné zo zákona).",
+        "sl": "Italija: dimovod in peč na pelete ali drva dajte vsako leto očistiti usposobljenemu tehniku (standard UNI 10683; v Lombardiji zakonsko obvezno).",
     },
     "Netherlands: APK for petrol and electric cars after 4 years, then every 2 years and from 8 years every year; diesel, LPG and CNG cars after 3 years, then every year; cars from 30 years every 2 years, from 50 years exempt.": {
         "de": "Niederlande: APK für Benzin- und Elektroautos nach 4 Jahren, danach alle 2 Jahre und ab 8 Jahren jährlich; Diesel-, LPG- und CNG-Autos nach 3 Jahren, danach jährlich; Autos ab 30 Jahren alle 2 Jahre, ab 50 Jahren befreit.",
@@ -15622,6 +16245,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "네덜란드: 휘발유차와 전기차의 APK는 4년 후, 이후 2년마다, 차령 8년부터는 매년; 디젤·LPG·CNG 차량은 3년 후, 이후 매년; 차령 30년부터는 2년마다, 50년부터는 면제.",
         "tr": "Hollanda: benzinli ve elektrikli otomobillerde APK 4 yıl sonra, ardından 2 yılda bir, 8 yaşından itibaren her yıl; dizel, LPG ve CNG'li otomobillerde 3 yıl sonra, ardından her yıl; 30 yaşından itibaren 2 yılda bir, 50 yaşından itibaren muaf.",
         "sk": "Holandsko: APK pre benzínové a elektrické autá po 4 rokoch, potom každé 2 roky a od 8 rokov každý rok; autá na naftu, LPG a CNG po 3 rokoch, potom každý rok; autá od 30 rokov každé 2 roky, od 50 rokov oslobodené.",
+        "sl": "Nizozemska: APK za bencinske in električne avtomobile po 4 letih, nato vsaki 2 leti in od 8 let starosti vsako leto; dizelski avtomobili ter avtomobili na LPG in CNG po 3 letih, nato vsako leto; avtomobili od 30 let starosti vsaki 2 leti, od 50 let oproščeni.",
     },
     "Poland: przegląd techniczny after 3 years, after 5 years, then every year; cars with LPG or CNG every year from the start.": {
         "de": "Polen: przegląd techniczny nach 3 Jahren, nach 5 Jahren, danach jährlich; Autos mit LPG oder CNG von Anfang an jährlich.",
@@ -15647,6 +16271,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폴란드: przegląd techniczny는 3년 후, 5년 후, 이후 매년; LPG 또는 CNG 차량은 처음부터 매년.",
         "tr": "Polonya: przegląd techniczny 3 yıl sonra, 5 yıl sonra, ardından her yıl; LPG veya CNG'li otomobillerde en baştan itibaren her yıl.",
         "sk": "Poľsko: przegląd techniczny po 3 rokoch, po 5 rokoch, potom každý rok; autá s LPG alebo CNG od začiatku každý rok.",
+        "sl": "Poljska: przegląd techniczny po 3 letih, po 5 letih, nato vsako leto; avtomobili z LPG ali CNG vsako leto od začetka.",
     },
     "Retest after renovations or when you start using a lower floor; with a mitigation system, every two years (US EPA).": {
         "de": "Nach Renovierungen oder wenn ein tiefer gelegenes Geschoss neu genutzt wird, erneut messen; mit einer Radon-Sanierungsanlage alle zwei Jahre (US EPA).",
@@ -15672,6 +16297,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "리모델링 후나 더 낮은 층을 사용하기 시작할 때 재측정하세요. 저감 시스템이 있으면 2년마다 측정합니다(US EPA).",
         "tr": "Tadilatlardan sonra veya daha alt bir katı kullanmaya başladığınızda yeniden test edin; radon azaltma sistemi varsa iki yılda bir (US EPA).",
         "sk": "Meranie zopakujte po rekonštrukcii alebo keď začnete využívať nižšie podlažie; so systémom odvetrania každé dva roky (US EPA).",
+        "sl": "Meritev ponovite po prenovi ali ko začnete uporabljati nižje nadstropje; s sanacijskim sistemom vsaki dve leti (US EPA).",
     },
     "Spain: gas boilers up to 70 kW must be serviced by an authorised company every 2 years (RITE); the gas installation is inspected every 5 years.": {
         "de": "Spanien: Gaskessel bis 70 kW müssen alle 2 Jahre von einem zugelassenen Betrieb gewartet werden (RITE); die Gasinstallation wird alle 5 Jahre geprüft.",
@@ -15697,6 +16323,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스페인: 70 kW 이하 가스 보일러는 2년마다 인가 업체의 정비를 받아야 합니다(RITE). 가스 설비는 5년마다 점검합니다.",
         "tr": "İspanya: 70 kW'a kadar gazlı kazanların bakımı 2 yılda bir yetkili bir firma tarafından yapılmalıdır (RITE); gaz tesisatı 5 yılda bir denetlenir.",
         "sk": "Španielsko: plynové kotly do 70 kW musí servisovať autorizovaná firma každé 2 roky (RITE); plynová inštalácia sa kontroluje každých 5 rokov.",
+        "sl": "Španija: plinske kotle do 70 kW mora vsaki 2 leti servisirati pooblaščeno podjetje (RITE); plinska napeljava se pregleda vsakih 5 let.",
     },
     "Spain: piped-gas installations are inspected by the distributor every 5 years; bottled-gas installations need a revisión by an authorised installer every 5 years.": {
         "de": "Spanien: Anlagen mit Leitungsgas werden alle 5 Jahre vom Netzbetreiber geprüft; Flaschengasanlagen brauchen alle 5 Jahre eine revisión durch einen zugelassenen Installateur.",
@@ -15722,6 +16349,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스페인: 배관 가스 설비는 5년마다 가스 공급사가 점검하며, 용기 가스 설비는 5년마다 인가된 설치업자의 revisión을 받아야 합니다.",
         "tr": "İspanya: şebeke gazı tesisatları 5 yılda bir dağıtım şirketi tarafından denetlenir; tüplü gaz tesisatları için 5 yılda bir yetkili bir tesisatçı tarafından revisión gerekir.",
         "sk": "Španielsko: inštalácie so zemným plynom kontroluje distribútor každých 5 rokov; inštalácie s fľašovým plynom potrebujú revisión autorizovaným inštalatérom každých 5 rokov.",
+        "sl": "Španija: napeljave za omrežni plin distributer pregleda vsakih 5 let; napeljave za plin iz jeklenk potrebujejo vsakih 5 let revisión, ki jo opravi pooblaščen inštalater.",
     },
     "Sweden: the municipality's sweep does fire-safety inspections every 3 years for solid fuel and every 6 years for other fireplaces.": {
         "de": "Schweden: Der kommunale Schornsteinfeger führt bei Feuerstätten für feste Brennstoffe alle 3 Jahre, bei anderen Feuerstätten alle 6 Jahre eine Brandschutzkontrolle durch.",
@@ -15747,6 +16375,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스웨덴: 지자체 굴뚝 청소업자가 고체 연료 화기 설비는 3년마다, 그 밖의 화기 설비는 6년마다 화재 안전 점검을 실시합니다.",
         "tr": "İsveç: belediyenin baca temizleyicisi katı yakıtlı ocaklarda 3 yılda bir, diğer ocaklarda 6 yılda bir yangın güvenliği denetimi yapar.",
         "sk": "Švédsko: obecný kominár vykonáva protipožiarne kontroly každé 3 roky pri tuhom palive a každých 6 rokov pri ostatných ohniskách.",
+        "sl": "Švedska: občinski dimnikar opravlja preglede požarne varnosti vsaka 3 leta pri trdnem gorivu in vsakih 6 let pri drugih kuriščih.",
     },
     "Switzerland: the Clean Air Ordinance (LRV) requires an emissions check every 2 years for oil and every 4 years for gas and for wood boilers up to 70 kW; the canton or municipality carries it out.": {
         "de": "Schweiz: Die Luftreinhalte-Verordnung (LRV) schreibt eine Feuerungskontrolle alle 2 Jahre bei Öl und alle 4 Jahre bei Gas sowie bei Holzkesseln bis 70 kW vor; durchgeführt wird sie von Kanton oder Gemeinde.",
@@ -15772,6 +16401,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스위스: 대기오염방지령(LRV)에 따라 기름은 2년마다, 가스와 70 kW 이하 장작 보일러는 4년마다 배출가스 검사를 받아야 하며, 검사는 칸톤이나 지자체가 실시합니다.",
         "tr": "İsviçre: Hava Kirliliği Yönetmeliği (LRV), sıvı yakıtta 2 yılda bir, gazda ve 70 kW'a kadar odun kazanlarında 4 yılda bir emisyon kontrolü öngörür; kontrolü kanton veya belediye yapar.",
         "sk": "Švajčiarsko: nariadenie o ochrane ovzdušia (LRV) vyžaduje kontrolu emisií každé 2 roky pri oleji a každé 4 roky pri plyne a kotloch na drevo do 70 kW; vykonáva ju kantón alebo obec.",
+        "sl": "Švica: uredba o ohranjanju čistosti zraka (LRV) zahteva preverjanje emisij vsaki 2 leti pri kurilnem olju ter vsaka 4 leta pri plinu in pri kotlih na les do 70 kW; izvaja ga kanton ali občina.",
     },
     "Switzerland: vehicle inspection (MFK) after 5 years (at the latest after 6), 3 years later, then every 2 years.": {
         "de": "Schweiz: Motorfahrzeugkontrolle (MFK) nach 5 Jahren (spätestens nach 6), 3 Jahre später, danach alle 2 Jahre.",
@@ -15797,6 +16427,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스위스: 차량 검사(MFK)는 5년 후(늦어도 6년 후), 그 3년 후, 이후 2년마다.",
         "tr": "İsviçre: araç muayenesi (MFK) 5 yıl sonra (en geç 6 yıl sonra), 3 yıl sonra tekrar, ardından 2 yılda bir.",
         "sk": "Švajčiarsko: kontrola vozidla (MFK) po 5 rokoch (najneskôr po 6), o 3 roky neskôr, potom každé 2 roky.",
+        "sl": "Švica: tehnični pregled (MFK) po 5 letih (najpozneje po 6), 3 leta pozneje, nato vsaki 2 leti.",
     },
     "UK: Electrical Safety First recommends an EICR at least every 10 years for an owner-occupied home; landlords in all four nations need one every 5 years.": {
         "de": "Vereinigtes Königreich: Electrical Safety First empfiehlt für selbst genutztes Wohneigentum mindestens alle 10 Jahre einen EICR; Vermieter brauchen in allen vier Landesteilen alle 5 Jahre einen.",
@@ -15822,6 +16453,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: Electrical Safety First는 자가 주택에 최소 10년마다 EICR을 권장하며, 4개 구성국 모두에서 임대인은 5년마다 받아야 합니다.",
         "tr": "Birleşik Krallık: Electrical Safety First, sahibinin oturduğu bir konut için en az 10 yılda bir EICR önerir; dört ülkenin tamamında kiraya verenler için 5 yılda bir gereklidir.",
         "sk": "Spojené kráľovstvo: Electrical Safety First odporúča EICR aspoň každých 10 rokov v dome obývanom vlastníkom; prenajímatelia vo všetkých štyroch krajinách ho potrebujú každých 5 rokov.",
+        "sl": "Združeno kraljestvo: Electrical Safety First priporoča EICR najmanj vsakih 10 let za dom, v katerem prebiva lastnik; najemodajalci v vseh štirih deželah ga potrebujejo vsakih 5 let.",
     },
     "UK: have it serviced by a Gas Safe registered engineer (oil boilers: an OFTEC technician); landlords need a gas safety check every year.": {
         "de": "Vereinigtes Königreich: Wartung durch einen bei Gas Safe registrierten Techniker durchführen lassen (Ölkessel: durch einen OFTEC-Techniker); Vermieter brauchen jedes Jahr eine Gassicherheitsprüfung.",
@@ -15847,6 +16479,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: Gas Safe 등록 엔지니어에게 정비를 받으세요(기름 보일러는 OFTEC 기술자). 임대인은 매년 가스 안전 점검을 받아야 합니다.",
         "tr": "Birleşik Krallık: bakımını Gas Safe kayıtlı bir teknisyene yaptırın (sıvı yakıtlı kazanlar: bir OFTEC teknisyenine); kiraya verenler her yıl gaz güvenliği kontrolü yaptırmalıdır.",
         "sk": "Spojené kráľovstvo: servis zverte technikovi registrovanému v Gas Safe (olejové kotly: technikovi OFTEC); prenajímatelia potrebujú každý rok kontrolu plynovej bezpečnosti.",
+        "sl": "Združeno kraljestvo: servis zaupajte serviserju, registriranemu pri Gas Safe (kotli na kurilno olje: tehniku OFTEC); najemodajalci vsako leto potrebujejo pregled plinske varnosti.",
     },
     "Austria: winter tires are required from 1 November to 15 April when the roads are wintry.": {
         "de": "Österreich: Winterreifen sind vom 1. November bis 15. April bei winterlichen Fahrbahnverhältnissen Pflicht.",
@@ -15872,6 +16505,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오스트리아: 11월 1일부터 4월 15일까지 도로가 겨울 상태일 때는 겨울 타이어가 의무입니다.",
         "tr": "Avusturya: 1 Kasım ile 15 Nisan arasında yollarda kış koşulları varsa kış lastiği zorunludur.",
         "sk": "Rakúsko: zimné pneumatiky sú povinné od 1. novembra do 15. apríla pri zimných podmienkach na cestách.",
+        "sl": "Avstrija: zimske pnevmatike so obvezne od 1. novembra do 15. aprila, kadar so na cestah zimske razmere.",
     },
     "Belgium: camping trailers every 2 years; other trailers over 750 kg and motorhomes every year.": {
         "de": "Belgien: Wohnwagen alle 2 Jahre; andere Anhänger über 750 kg und Wohnmobile jährlich.",
@@ -15897,6 +16531,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨기에: 캐러밴은 2년마다, 750 kg 초과 기타 트레일러와 캠핑카는 매년.",
         "tr": "Belçika: karavanlar 2 yılda bir; 750 kg üzerindeki diğer römorklar ve motokaravanlar her yıl.",
         "sk": "Belgicko: obytné prívesy každé 2 roky; ostatné prívesy nad 750 kg a obytné autá každý rok.",
+        "sl": "Belgija: počitniške prikolice vsaki 2 leti; drugi priklopniki nad 750 kg in avtodomi vsako leto.",
     },
     "Belgium: first test after 4 years, then every year in Wallonia and Brussels; Flanders tests every 2 years from 1 September 2026.": {
         "de": "Belgien: erste Prüfung nach 4 Jahren, danach in Wallonien und Brüssel jährlich; Flandern prüft ab 1. September 2026 alle 2 Jahre.",
@@ -15922,6 +16557,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨기에: 첫 검사는 4년 후, 이후 왈로니아와 브뤼셀에서는 매년; 플란데런은 2026년 9월 1일부터 2년마다 검사합니다.",
         "tr": "Belçika: ilk muayene 4 yıl sonra, ardından Valon Bölgesi ve Brüksel'de her yıl; Flaman Bölgesi'nde 1 Eylül 2026'dan itibaren 2 yılda bir.",
         "sk": "Belgicko: prvá kontrola po 4 rokoch, potom každý rok vo Valónsku a Bruseli; Flámsko od 1. septembra 2026 kontroluje každé 2 roky.",
+        "sl": "Belgija: prvi pregled po 4 letih, nato vsako leto v Valoniji in Bruslju; Flandrija od 1. septembra 2026 pregleduje vsaki 2 leti.",
     },
     "Belgium: motorcycles have no periodic test — only on resale (over 125 cc) or after an accident.": {
         "de": "Belgien: Motorräder haben keine regelmäßige Prüfung — nur beim Weiterverkauf (über 125 cm³) oder nach einem Unfall.",
@@ -15947,6 +16583,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨기에: 오토바이는 정기 검사가 없으며, 재판매 시(125 cc 초과) 또는 사고 후에만 검사합니다.",
         "tr": "Belçika: motosikletlerin periyodik muayenesi yoktur — yalnızca yeniden satışta (125 cc üzeri) veya kazadan sonra.",
         "sk": "Belgicko: motocykle nemajú pravidelnú kontrolu – len pri ďalšom predaji (nad 125 cm³) alebo po nehode.",
+        "sl": "Belgija: motorna kolesa nimajo rednega pregleda – samo ob nadaljnji prodaji (nad 125 cm³) ali po nesreči.",
     },
     "Bulgaria: caravans are tested every year.": {
         "de": "Bulgarien: Wohnwagen werden jährlich geprüft.",
@@ -15972,6 +16609,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "불가리아: 캐러밴은 매년 검사를 받습니다.",
         "tr": "Bulgaristan: karavanlar her yıl muayene edilir.",
         "sk": "Bulharsko: obytné prívesy sa kontrolujú každý rok.",
+        "sl": "Bolgarija: počitniške prikolice se pregledujejo vsako leto.",
     },
     "Bulgaria: motorcycles are tested every 2 years.": {
         "de": "Bulgarien: Motorräder werden alle 2 Jahre geprüft.",
@@ -15997,6 +16635,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "불가리아: 오토바이는 2년마다 검사를 받습니다.",
         "tr": "Bulgaristan: motosikletler 2 yılda bir muayene edilir.",
         "sk": "Bulharsko: motocykle sa kontrolujú každé 2 roky.",
+        "sl": "Bolgarija: motorna kolesa se pregledujejo vsaki 2 leti.",
     },
     "Bulgaria: winter tires are mandatory from 15 November to 1 March.": {
         "de": "Bulgarien: Winterreifen sind vom 15. November bis 1. März Pflicht.",
@@ -16022,6 +16661,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "불가리아: 11월 15일부터 3월 1일까지 겨울 타이어가 의무입니다.",
         "tr": "Bulgaristan: 15 Kasım ile 1 Mart arasında kış lastiği zorunludur.",
         "sk": "Bulharsko: zimné pneumatiky sú povinné od 15. novembra do 1. marca.",
+        "sl": "Bolgarija: zimske pnevmatike so obvezne od 15. novembra do 1. marca.",
     },
     "Croatia: new vehicles are first tested after 2 years, then every year.": {
         "de": "Kroatien: Neufahrzeuge werden erstmals nach 2 Jahren geprüft, danach jährlich.",
@@ -16047,6 +16687,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "크로아티아: 신차는 2년 후 첫 검사를 받고, 이후 매년 받습니다.",
         "tr": "Hırvatistan: yeni araçlar ilk kez 2 yıl sonra, ardından her yıl muayene edilir.",
         "sk": "Chorvátsko: nové vozidlá idú na prvú kontrolu po 2 rokoch, potom každý rok.",
+        "sl": "Hrvaška: nova vozila gredo prvič na tehnični pregled po 2 letih, nato vsako leto.",
     },
     "Czechia: STK after 4 years, then every 2 years.": {
         "de": "Tschechien: STK nach 4 Jahren, danach alle 2 Jahre.",
@@ -16072,6 +16713,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체코: STK는 4년 후, 이후 2년마다.",
         "tr": "Çekya: STK 4 yıl sonra, ardından 2 yılda bir.",
         "sk": "Česko: STK po 4 rokoch, potom každé 2 roky.",
+        "sl": "Češka: STK po 4 letih, nato vsaki 2 leti.",
     },
     "Czechia: STK for motorcycles after 6 years, then every 4 years.": {
         "de": "Tschechien: STK für Motorräder nach 6 Jahren, danach alle 4 Jahre.",
@@ -16097,6 +16739,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체코: 오토바이 STK는 6년 후, 이후 4년마다.",
         "tr": "Çekya: motosikletler için STK 6 yıl sonra, ardından 4 yılda bir.",
         "sk": "Česko: STK pre motocykle po 6 rokoch, potom každé 4 roky.",
+        "sl": "Češka: STK za motorna kolesa po 6 letih, nato vsaka 4 leta.",
     },
     "Czechia: winter tires are required from 1 November to 31 March when the roads are wintry.": {
         "de": "Tschechien: Winterreifen sind vom 1. November bis 31. März bei winterlichen Fahrbahnverhältnissen Pflicht.",
@@ -16122,6 +16765,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체코: 11월 1일부터 3월 31일까지 도로가 겨울 상태일 때는 겨울 타이어가 의무입니다.",
         "tr": "Çekya: 1 Kasım ile 31 Mart arasında yollarda kış koşulları varsa kış lastiği zorunludur.",
         "sk": "Česko: zimné pneumatiky sú povinné od 1. novembra do 31. marca pri zimných podmienkach na cestách.",
+        "sl": "Češka: zimske pnevmatike so obvezne od 1. novembra do 31. marca, kadar so na cestah zimske razmere.",
     },
     "Denmark: caravans are only tested when approved for 100 km/h (Tempo 100).": {
         "de": "Dänemark: Wohnwagen werden nur geprüft, wenn sie für 100 km/h zugelassen sind (Tempo 100).",
@@ -16147,6 +16791,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덴마크: 캐러밴은 시속 100 km 주행 승인을 받은 경우(Tempo 100)에만 검사를 받습니다.",
         "tr": "Danimarka: karavanlar yalnızca 100 km/sa için onaylıysa (Tempo 100) muayene edilir.",
         "sk": "Dánsko: obytné prívesy sa kontrolujú len pri schválení na 100 km/h (Tempo 100).",
+        "sl": "Danska: počitniške prikolice se pregledujejo le, če so odobrene za 100 km/h (Tempo 100).",
     },
     "Denmark: private motorcycles have no periodic test.": {
         "de": "Dänemark: Privat genutzte Motorräder haben keine regelmäßige Prüfung.",
@@ -16172,6 +16817,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덴마크: 개인 오토바이는 정기 검사가 없습니다.",
         "tr": "Danimarka: özel motosikletlerin periyodik muayenesi yoktur.",
         "sk": "Dánsko: súkromné motocykle nemajú pravidelnú kontrolu.",
+        "sl": "Danska: zasebna motorna kolesa nimajo rednega tehničnega pregleda.",
     },
     "Denmark: syn after 4 years, then every 2 years.": {
         "de": "Dänemark: syn nach 4 Jahren, danach alle 2 Jahre.",
@@ -16197,6 +16843,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덴마크: syn은 4년 후, 이후 2년마다.",
         "tr": "Danimarka: syn 4 yıl sonra, ardından 2 yılda bir.",
         "sk": "Dánsko: syn po 4 rokoch, potom každé 2 roky.",
+        "sl": "Danska: syn po 4 letih, nato vsaki 2 leti.",
     },
     "Estonia: caravans (class O2) are tested every year.": {
         "de": "Estland: Wohnwagen (Klasse O2) werden jährlich geprüft.",
@@ -16222,6 +16869,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "에스토니아: 캐러밴(O2 등급)은 매년 검사를 받습니다.",
         "tr": "Estonya: karavanlar (O2 sınıfı) her yıl muayene edilir.",
         "sk": "Estónsko: obytné prívesy (kategória O2) sa kontrolujú každý rok.",
+        "sl": "Estonija: počitniške prikolice (kategorija O2) se pregledujejo vsako leto.",
     },
     "Estonia: technical inspection after 4 years, every 2 years until the vehicle is 10, then every year.": {
         "de": "Estland: technische Prüfung nach 4 Jahren, alle 2 Jahre, bis das Fahrzeug 10 Jahre alt ist, danach jährlich.",
@@ -16247,6 +16895,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "에스토니아: 기술 검사는 4년 후, 차령 10년까지 2년마다, 이후 매년.",
         "tr": "Estonya: teknik muayene 4 yıl sonra, araç 10 yaşına gelene kadar 2 yılda bir, ardından her yıl.",
         "sk": "Estónsko: technická kontrola po 4 rokoch, každé 2 roky do veku 10 rokov, potom každý rok.",
+        "sl": "Estonija: tehnični pregled po 4 letih, vsaki 2 leti, dokler vozilo ne dopolni 10 let, nato vsako leto.",
     },
     "Finland: caravans are tested every 2 years.": {
         "de": "Finnland: Wohnwagen werden alle 2 Jahre geprüft.",
@@ -16272,6 +16921,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "핀란드: 캐러밴은 2년마다 검사를 받습니다.",
         "tr": "Finlandiya: karavanlar 2 yılda bir muayene edilir.",
         "sk": "Fínsko: obytné prívesy sa kontrolujú každé 2 roky.",
+        "sl": "Finska: počitniške prikolice se pregledujejo vsaki 2 leti.",
     },
     "Finland: katsastus after 4 years, then every 2 years, every year once the car is older than 10 years.": {
         "de": "Finnland: katsastus nach 4 Jahren, danach alle 2 Jahre, jährlich, sobald das Auto älter als 10 Jahre ist.",
@@ -16297,6 +16947,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "핀란드: katsastus는 4년 후, 이후 2년마다, 차령 10년 초과 시 매년.",
         "tr": "Finlandiya: katsastus 4 yıl sonra, ardından 2 yılda bir, otomobil 10 yaşını geçince her yıl.",
         "sk": "Fínsko: katsastus po 4 rokoch, potom každé 2 roky, každý rok, keď je auto staršie ako 10 rokov.",
+        "sl": "Finska: katsastus po 4 letih, nato vsaki 2 leti, vsako leto, ko je avtomobil starejši od 10 let.",
     },
     "Finland: motorcycles have no periodic test.": {
         "de": "Finnland: Motorräder haben keine regelmäßige Prüfung.",
@@ -16322,6 +16973,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "핀란드: 오토바이는 정기 검사가 없습니다.",
         "tr": "Finlandiya: motosikletlerin periyodik muayenesi yoktur.",
         "sk": "Fínsko: motocykle nemajú pravidelnú kontrolu.",
+        "sl": "Finska: motorna kolesa nimajo rednega tehničnega pregleda.",
     },
     "Finland: winter tires are mandatory from December to February; studded tires may be used from November to March.": {
         "de": "Finnland: Winterreifen sind von Dezember bis Februar Pflicht; Spikereifen dürfen von November bis März gefahren werden.",
@@ -16347,6 +16999,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "핀란드: 12월부터 2월까지 겨울 타이어가 의무이며, 스파이크 타이어는 11월부터 3월까지 사용할 수 있습니다.",
         "tr": "Finlandiya: Aralık–Şubat arasında kış lastiği zorunludur; çivili lastikler Kasım–Mart arasında kullanılabilir.",
         "sk": "Fínsko: zimné pneumatiky sú povinné od decembra do februára; pneumatiky s hrotmi sa smú používať od novembra do marca.",
+        "sl": "Finska: zimske pnevmatike so obvezne od decembra do februarja; pnevmatike z žebljički se smejo uporabljati od novembra do marca.",
     },
     "France: motorhomes up to 3.5 t follow the car rules (after 4 years, then every 2 years); caravans up to 3.5 t have no test.": {
         "de": "Frankreich: Wohnmobile bis 3,5 t folgen den Regeln für Pkw (nach 4 Jahren, danach alle 2 Jahre); Wohnwagen bis 3,5 t haben keine Prüfung.",
@@ -16372,6 +17025,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 3.5톤 이하 캠핑카는 승용차 규정을 따르며(4년 후, 이후 2년마다), 3.5톤 이하 캐러밴은 검사가 없습니다.",
         "tr": "Fransa: 3,5 t'ye kadar motokaravanlar otomobil kurallarına tabidir (4 yıl sonra, ardından 2 yılda bir); 3,5 t'ye kadar karavanların muayenesi yoktur.",
         "sk": "Francúzsko: obytné autá do 3,5 t sa riadia pravidlami pre autá (po 4 rokoch, potom každé 2 roky); obytné prívesy do 3,5 t kontrolu nemajú.",
+        "sl": "Francija: za avtodome do 3,5 t veljajo pravila za avtomobile (po 4 letih, nato vsaki 2 leti); počitniške prikolice do 3,5 t nimajo pregleda.",
     },
     "Germany: HU for caravans and trailers up to 3.5 t every 2 years (up to 750 kg: first after 3 years); motorhomes up to 3.5 t after 3 years, then every 2 years.": {
         "de": "Deutschland: HU für Wohnwagen und Anhänger bis 3,5 t alle 2 Jahre (bis 750 kg: erstmals nach 3 Jahren); Wohnmobile bis 3,5 t nach 3 Jahren, danach alle 2 Jahre.",
@@ -16397,6 +17051,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 3.5톤 이하 캐러밴과 트레일러의 HU는 2년마다(750 kg 이하: 첫 검사는 3년 후); 3.5톤 이하 캠핑카는 3년 후, 이후 2년마다.",
         "tr": "Almanya: 3,5 t'ye kadar karavan ve römorklar için HU 2 yılda bir (750 kg'a kadar: ilki 3 yıl sonra); 3,5 t'ye kadar motokaravanlar 3 yıl sonra, ardından 2 yılda bir.",
         "sk": "Nemecko: HU pre obytné prívesy a prívesy do 3,5 t každé 2 roky (do 750 kg: prvá po 3 rokoch); obytné autá do 3,5 t po 3 rokoch, potom každé 2 roky.",
+        "sl": "Nemčija: HU za počitniške prikolice in priklopnike do 3,5 t vsaki 2 leti (do 750 kg: prvič po 3 letih); avtodomi do 3,5 t po 3 letih, nato vsaki 2 leti.",
     },
     "Germany: tell the health office when you build, use, change or shut down a well; there is no routine test duty, a yearly test is advised.": {
         "de": "Deutschland: Bau, Inbetriebnahme, Änderung oder Stilllegung eines Brunnens dem Gesundheitsamt melden; eine routinemäßige Untersuchungspflicht gibt es nicht, eine jährliche Untersuchung wird empfohlen.",
@@ -16422,6 +17077,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 우물을 설치·사용·변경·폐쇄할 때는 보건소(Gesundheitsamt)에 신고해야 합니다. 정기 검사 의무는 없지만 매년 검사를 권장합니다.",
         "tr": "Almanya: kuyu açarken, kullanmaya başlarken, değiştirirken veya kapatırken sağlık dairesine (Gesundheitsamt) bildirin; rutin test zorunluluğu yoktur, yılda bir test önerilir.",
         "sk": "Nemecko: zriadenie, používanie, zmenu alebo zrušenie studne oznámte úradu verejného zdravotníctva; pravidelná povinnosť testovať neexistuje, odporúča sa ročný test.",
+        "sl": "Nemčija: zdravstvenemu uradu sporočite gradnjo, uporabo, spremembo ali opustitev vodnjaka; obveznosti rednega preverjanja ni, priporočeno je letno preverjanje.",
     },
     "Greece: KTEO test after 4 years, then every 2 years.": {
         "de": "Griechenland: KTEO-Prüfung nach 4 Jahren, danach alle 2 Jahre.",
@@ -16447,6 +17103,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "그리스: KTEO 검사는 4년 후, 이후 2년마다.",
         "tr": "Yunanistan: KTEO muayenesi 4 yıl sonra, ardından 2 yılda bir.",
         "sk": "Grécko: kontrola KTEO po 4 rokoch, potom každé 2 roky.",
+        "sl": "Grčija: pregled KTEO po 4 letih, nato vsaki 2 leti.",
     },
     "Greece: light trailers have no periodic test.": {
         "de": "Griechenland: Leichte Anhänger haben keine regelmäßige Prüfung.",
@@ -16472,6 +17129,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "그리스: 경량 트레일러는 정기 검사가 없습니다.",
         "tr": "Yunanistan: hafif römorkların periyodik muayenesi yoktur.",
         "sk": "Grécko: ľahké prívesy nemajú pravidelnú kontrolu.",
+        "sl": "Grčija: lahki priklopniki nimajo rednega tehničnega pregleda.",
     },
     "Hungary: roadworthiness test after 4 years, then every 2 years.": {
         "de": "Ungarn: technische Prüfung nach 4 Jahren, danach alle 2 Jahre.",
@@ -16497,6 +17155,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "헝가리: 자동차 검사는 4년 후, 이후 2년마다.",
         "tr": "Macaristan: araç muayenesi 4 yıl sonra, ardından 2 yılda bir.",
         "sk": "Maďarsko: technická kontrola po 4 rokoch, potom každé 2 roky.",
+        "sl": "Madžarska: tehnični pregled po 4 letih, nato vsaki 2 leti.",
     },
     "Iceland: travel trailers are tested every 2 years.": {
         "de": "Island: Wohnwagen werden alle 2 Jahre geprüft.",
@@ -16522,6 +17181,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "아이슬란드: 캐러밴은 2년마다 검사를 받습니다.",
         "tr": "İzlanda: karavanlar 2 yılda bir muayene edilir.",
         "sk": "Island: obytné prívesy sa kontrolujú každé 2 roky.",
+        "sl": "Islandija: počitniške prikolice se pregledujejo vsaki 2 leti.",
     },
     "Iceland: vehicle test after 4 years, after 2 and 2 more years, then every year.": {
         "de": "Island: Fahrzeugprüfung nach 4 Jahren, nach weiteren 2 und nochmals 2 Jahren, danach jährlich.",
@@ -16547,6 +17207,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "아이슬란드: 차량 검사는 4년 후, 이어서 2년 후와 다시 2년 후, 이후 매년.",
         "tr": "İzlanda: araç muayenesi 4 yıl sonra, ardından 2 ve 2 yıl daha sonra, sonra her yıl.",
         "sk": "Island: kontrola vozidla po 4 rokoch, po ďalších 2 a 2 rokoch, potom každý rok.",
+        "sl": "Islandija: pregled vozila po 4 letih, nato po 2 in še po 2 letih, potem vsako leto.",
     },
     "Ireland (EPA): test for bacteria every year and a chemical panel every 3 years.": {
         "de": "Irland (EPA): jährlich auf Bakterien testen und alle 3 Jahre eine chemische Analyse.",
@@ -16572,6 +17233,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "아일랜드(EPA): 세균 검사는 매년, 화학 검사는 3년마다.",
         "tr": "İrlanda (EPA): her yıl bakteri testi, 3 yılda bir kimyasal analiz.",
         "sk": "Írsko (EPA): baktérie testujte každý rok a chemický rozbor každé 3 roky.",
+        "sl": "Irska (EPA): preverjanje na bakterije vsako leto in kemijska analiza vsaka 3 leta.",
     },
     "Ireland: NCT after 4 years, then every 2 years, every year from 10 years; cars aged 30–39 years every 2 years, from 40 exempt.": {
         "de": "Irland: NCT nach 4 Jahren, danach alle 2 Jahre, ab 10 Jahren jährlich; Autos im Alter von 30–39 Jahren alle 2 Jahre, ab 40 befreit.",
@@ -16597,6 +17259,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "아일랜드: NCT는 4년 후, 이후 2년마다, 차령 10년부터 매년; 차령 30–39년 차량은 2년마다, 40년부터는 면제.",
         "tr": "İrlanda: NCT 4 yıl sonra, ardından 2 yılda bir, 10 yaşından itibaren her yıl; 30–39 yaşındaki otomobiller 2 yılda bir, 40 yaşından itibaren muaf.",
         "sk": "Írsko: NCT po 4 rokoch, potom každé 2 roky, od 10 rokov každý rok; autá vo veku 30 – 39 rokov každé 2 roky, od 40 oslobodené.",
+        "sl": "Irska: NCT po 4 letih, nato vsaki 2 leti, od starosti 10 let vsako leto; avtomobili, stari 30–39 let, vsaki 2 leti, od 40 let oproščeni.",
     },
     "Latvia: motorcycles, trailers and caravans after 2 years, then every 2 years.": {
         "de": "Lettland: Motorräder, Anhänger und Wohnwagen nach 2 Jahren, danach alle 2 Jahre.",
@@ -16622,6 +17285,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라트비아: 오토바이, 트레일러, 캐러밴은 2년 후, 이후 2년마다.",
         "tr": "Letonya: motosikletler, römorklar ve karavanlar 2 yıl sonra, ardından 2 yılda bir.",
         "sk": "Lotyšsko: motocykle, prívesy a obytné prívesy po 2 rokoch, potom každé 2 roky.",
+        "sl": "Latvija: motorna kolesa, priklopniki in počitniške prikolice po 2 letih, nato vsaki 2 leti.",
     },
     "Latvia: new cars within 3 years, then three times every 2 years, then every year.": {
         "de": "Lettland: Neuwagen innerhalb von 3 Jahren, danach dreimal alle 2 Jahre, dann jährlich.",
@@ -16647,6 +17311,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라트비아: 신차는 3년 이내, 이후 2년마다 세 번, 그다음 매년.",
         "tr": "Letonya: yeni otomobiller 3 yıl içinde, ardından üç kez 2 yılda bir, sonra her yıl.",
         "sk": "Lotyšsko: nové autá do 3 rokov, potom trikrát každé 2 roky, potom každý rok.",
+        "sl": "Latvija: novi avtomobili v 3 letih, nato trikrat vsaki 2 leti, potem vsako leto.",
     },
     "Liechtenstein: motorhomes after 4 years, then every 2 years; trailers over 750 kg after 5 years, then every 3 years.": {
         "de": "Liechtenstein: Wohnmobile nach 4 Jahren, danach alle 2 Jahre; Anhänger über 750 kg nach 5 Jahren, danach alle 3 Jahre.",
@@ -16672,6 +17337,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "리히텐슈타인: 캠핑카는 4년 후, 이후 2년마다; 750 kg 초과 트레일러는 5년 후, 이후 3년마다.",
         "tr": "Lihtenştayn: motokaravanlar 4 yıl sonra, ardından 2 yılda bir; 750 kg üzerindeki römorklar 5 yıl sonra, ardından 3 yılda bir.",
         "sk": "Lichtenštajnsko: obytné autá po 4 rokoch, potom každé 2 roky; prívesy nad 750 kg po 5 rokoch, potom každé 3 roky.",
+        "sl": "Lihtenštajn: avtodomi po 4 letih, nato vsaki 2 leti; priklopniki nad 750 kg po 5 letih, nato vsaka 3 leta.",
     },
     "Liechtenstein: vehicle inspection after 4 years, then every 2 years.": {
         "de": "Liechtenstein: Motorfahrzeugkontrolle nach 4 Jahren, danach alle 2 Jahre.",
@@ -16697,6 +17363,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "리히텐슈타인: 차량 검사는 4년 후, 이후 2년마다.",
         "tr": "Lihtenştayn: araç muayenesi 4 yıl sonra, ardından 2 yılda bir.",
         "sk": "Lichtenštajnsko: kontrola vozidla po 4 rokoch, potom každé 2 roky.",
+        "sl": "Lihtenštajn: tehnični pregled vozila po 4 letih, nato vsaki 2 leti.",
     },
     "Luxembourg: contrôle technique (SNCT) after 4 years, after 6 years, then every year — also for motorcycles and trailers of 0.75–3.5 t.": {
         "de": "Luxemburg: contrôle technique (SNCT) nach 4 Jahren, nach 6 Jahren, danach jährlich — auch für Motorräder und Anhänger von 0,75–3,5 t.",
@@ -16722,6 +17389,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "룩셈부르크: contrôle technique(SNCT)는 4년 후, 6년 후, 이후 매년 — 오토바이와 0.75–3.5톤 트레일러도 해당됩니다.",
         "tr": "Lüksemburg: contrôle technique (SNCT) 4 yıl sonra, 6 yıl sonra, ardından her yıl — motosikletler ve 0,75–3,5 t römorklar için de.",
         "sk": "Luxembursko: contrôle technique (SNCT) po 4 rokoch, po 6 rokoch, potom každý rok – aj pre motocykle a prívesy 0,75 – 3,5 t.",
+        "sl": "Luksemburg: contrôle technique (SNCT) po 4 letih, po 6 letih, nato vsako leto – tudi za motorna kolesa in priklopnike z maso 0,75–3,5 t.",
     },
     "Malta: VRT after 4 years, then every 2 years — every year once the car has done over 160,000 km.": {
         "de": "Malta: VRT nach 4 Jahren, danach alle 2 Jahre — jährlich, sobald das Auto mehr als 160.000 km gefahren ist.",
@@ -16747,6 +17415,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "몰타: VRT는 4년 후, 이후 2년마다 — 주행거리가 160,000 km를 넘으면 매년.",
         "tr": "Malta: VRT 4 yıl sonra, ardından 2 yılda bir — otomobil 160.000 km'yi aştığında her yıl.",
         "sk": "Malta: VRT po 4 rokoch, potom každé 2 roky – každý rok, keď má auto najazdených viac ako 160 000 km.",
+        "sl": "Malta: VRT po 4 letih, nato vsaki 2 leti – vsako leto, ko ima avtomobil prevoženih več kot 160.000 km.",
     },
     "Malta: the periodic test for motorcycles over 125 cc is not in force yet.": {
         "de": "Malta: Die regelmäßige Prüfung für Motorräder über 125 cm³ ist noch nicht in Kraft.",
@@ -16772,6 +17441,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "몰타: 125 cc 초과 오토바이의 정기 검사는 아직 시행되지 않고 있습니다.",
         "tr": "Malta: 125 cc üzeri motosikletler için periyodik muayene henüz yürürlükte değil.",
         "sk": "Malta: pravidelná kontrola motocyklov nad 125 cm³ ešte neplatí.",
+        "sl": "Malta: redni tehnični pregled za motorna kolesa nad 125 cm³ še ne velja.",
     },
     "Malta: trailers after 2 years, then every 2 years.": {
         "de": "Malta: Anhänger nach 2 Jahren, danach alle 2 Jahre.",
@@ -16797,6 +17467,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "몰타: 트레일러는 2년 후, 이후 2년마다.",
         "tr": "Malta: römorklar 2 yıl sonra, ardından 2 yılda bir.",
         "sk": "Malta: prívesy po 2 rokoch, potom každé 2 roky.",
+        "sl": "Malta: priklopniki po 2 letih, nato vsaki 2 leti.",
     },
     "Netherlands: caravans have no periodic test.": {
         "de": "Niederlande: Wohnwagen haben keine regelmäßige Prüfung.",
@@ -16822,6 +17493,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "네덜란드: 캐러밴은 정기 검사가 없습니다.",
         "tr": "Hollanda: karavanların periyodik muayenesi yoktur.",
         "sk": "Holandsko: obytné prívesy nemajú pravidelnú kontrolu.",
+        "sl": "Nizozemska: počitniške prikolice nimajo rednega tehničnega pregleda.",
     },
     "Norway: EU-kontroll after 4 years, then every 2 years; cars aged 30–50 years every 5 years.": {
         "de": "Norwegen: EU-kontroll nach 4 Jahren, danach alle 2 Jahre; Autos im Alter von 30–50 Jahren alle 5 Jahre.",
@@ -16847,6 +17519,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: EU-kontroll은 4년 후, 이후 2년마다; 차령 30–50년 차량은 5년마다.",
         "tr": "Norveç: EU-kontroll 4 yıl sonra, ardından 2 yılda bir; 30–50 yaşındaki otomobiller 5 yılda bir.",
         "sk": "Nórsko: EU-kontroll po 4 rokoch, potom každé 2 roky; autá vo veku 30 – 50 rokov každých 5 rokov.",
+        "sl": "Norveška: EU-kontroll po 4 letih, nato vsaki 2 leti; avtomobili, stari 30–50 let, vsakih 5 let.",
     },
     "Norway: caravans are exempt unless approved for 100 km/h (Tempo 100); motorhomes follow the car rules.": {
         "de": "Norwegen: Wohnwagen sind befreit, sofern sie nicht für 100 km/h zugelassen sind (Tempo 100); Wohnmobile folgen den Regeln für Pkw.",
@@ -16872,6 +17545,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: 캐러밴은 시속 100 km 주행 승인(Tempo 100)을 받지 않는 한 면제되며, 캠핑카는 승용차 규정을 따릅니다.",
         "tr": "Norveç: karavanlar 100 km/sa için onaylı (Tempo 100) değilse muaftır; motokaravanlar otomobil kurallarına tabidir.",
         "sk": "Nórsko: obytné prívesy sú oslobodené, ak nie sú schválené na 100 km/h (Tempo 100); obytné autá sa riadia pravidlami pre autá.",
+        "sl": "Norveška: počitniške prikolice so oproščene, razen če so odobrene za 100 km/h (Tempo 100); za avtodome veljajo pravila za avtomobile.",
     },
     "Norway: every home and holiday home needs a smoke alarm on each floor plus a fire hose or an extinguisher (6 kg powder or 9 l foam); the owner tests them.": {
         "de": "Norwegen: Jede Wohnung und jedes Ferienhaus braucht auf jeder Etage einen Rauchmelder sowie einen Feuerlöschschlauch oder einen Feuerlöscher (6 kg Pulver oder 9 l Schaum); der Eigentümer prüft sie.",
@@ -16897,6 +17571,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: 모든 주택과 별장에는 층마다 연기 경보기와 함께 소방 호스나 소화기(분말 6 kg 또는 포말 9 l)가 있어야 하며, 소유자가 이를 점검합니다.",
         "tr": "Norveç: her konut ve yazlıkta her katta bir duman dedektörü ile bir yangın hortumu veya yangın söndürücü (6 kg kuru toz ya da 9 l köpük) bulunmalıdır; bunları mal sahibi test eder.",
         "sk": "Nórsko: každý dom aj rekreačný dom potrebuje detektor dymu na každom podlaží a požiarnu hadicu alebo hasiaci prístroj (6 kg prášok alebo 9 l pena); testuje ich vlastník.",
+        "sl": "Norveška: vsak dom in vsaka počitniška hiša potrebuje javljalnik dima v vsakem nadstropju ter gasilno cev ali gasilni aparat (6 kg prahu ali 9 l pene); preverja jih lastnik.",
     },
     "Norway: motorcycles have no periodic test.": {
         "de": "Norwegen: Motorräder haben keine regelmäßige Prüfung.",
@@ -16922,6 +17597,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: 오토바이는 정기 검사가 없습니다.",
         "tr": "Norveç: motosikletlerin periyodik muayenesi yoktur.",
         "sk": "Nórsko: motocykle nemajú pravidelnú kontrolu.",
+        "sl": "Norveška: motorna kolesa nimajo rednega tehničnega pregleda.",
     },
     "Norway: there is no fixed winter-tire date — the tires must suit the road conditions.": {
         "de": "Norwegen: Es gibt keinen festen Stichtag für Winterreifen — die Reifen müssen zu den Straßenverhältnissen passen.",
@@ -16947,6 +17623,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: 겨울 타이어의 고정된 교체 날짜는 없으며, 타이어가 도로 상황에 맞아야 합니다.",
         "tr": "Norveç: kış lastiği için sabit bir tarih yoktur — lastikler yol koşullarına uygun olmalıdır.",
         "sk": "Nórsko: pevný dátum pre zimné pneumatiky neexistuje – pneumatiky musia zodpovedať podmienkam na ceste.",
+        "sl": "Norveška: določenega datuma za zimske pnevmatike ni – pnevmatike morajo ustrezati razmeram na cesti.",
     },
     "Portugal: inspeção (IPO) after 4 years, every 2 years until the car is 8, then every year.": {
         "de": "Portugal: inspeção (IPO) nach 4 Jahren, alle 2 Jahre, bis das Auto 8 Jahre alt ist, danach jährlich.",
@@ -16972,6 +17649,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "포르투갈: inspeção(IPO)는 4년 후, 차령 8년까지 2년마다, 이후 매년.",
         "tr": "Portekiz: inspeção (IPO) 4 yıl sonra, otomobil 8 yaşına gelene kadar 2 yılda bir, ardından her yıl.",
         "sk": "Portugalsko: inspeção (IPO) po 4 rokoch, každé 2 roky do veku 8 rokov, potom každý rok.",
+        "sl": "Portugalska: inspeção (IPO) po 4 letih, vsaki 2 leti, dokler avtomobil ne dopolni 8 let, nato vsako leto.",
     },
     "Portugal: the periodic test for motorcycles over 250 cc is not in force yet.": {
         "de": "Portugal: Die regelmäßige Prüfung für Motorräder über 250 cm³ ist noch nicht in Kraft.",
@@ -16997,6 +17675,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "포르투갈: 250 cc 초과 오토바이의 정기 검사는 아직 시행되지 않고 있습니다.",
         "tr": "Portekiz: 250 cc üzeri motosikletler için periyodik muayene henüz yürürlükte değil.",
         "sk": "Portugalsko: pravidelná kontrola motocyklov nad 250 cm³ ešte neplatí.",
+        "sl": "Portugalska: redni tehnični pregled za motorna kolesa nad 250 cm³ še ne velja.",
     },
     "Romania: ITP after 3 years, then every 2 years, every year from 12 years.": {
         "de": "Rumänien: ITP nach 3 Jahren, danach alle 2 Jahre, ab 12 Jahren jährlich.",
@@ -17022,6 +17701,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "루마니아: ITP는 3년 후, 이후 2년마다, 차령 12년부터 매년.",
         "tr": "Romanya: ITP 3 yıl sonra, ardından 2 yılda bir, 12 yaşından itibaren her yıl.",
         "sk": "Rumunsko: ITP po 3 rokoch, potom každé 2 roky, od 12 rokov každý rok.",
+        "sl": "Romunija: ITP po 3 letih, nato vsaki 2 leti, od starosti 12 let vsako leto.",
     },
     "Romania: caravans are tested every 3 years.": {
         "de": "Rumänien: Wohnwagen werden alle 3 Jahre geprüft.",
@@ -17047,6 +17727,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "루마니아: 캐러밴은 3년마다 검사를 받습니다.",
         "tr": "Romanya: karavanlar 3 yılda bir muayene edilir.",
         "sk": "Rumunsko: obytné prívesy sa kontrolujú každé 3 roky.",
+        "sl": "Romunija: počitniške prikolice se pregledujejo vsaka 3 leta.",
     },
     "Slovakia: technical inspection for motorcycles after 4 years, then every 4 years.": {
         "de": "Slowakei: technische Prüfung für Motorräder nach 4 Jahren, danach alle 4 Jahre.",
@@ -17072,6 +17753,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "슬로바키아: 오토바이 기술 검사는 4년 후, 이후 4년마다.",
         "tr": "Slovakya: motosikletler için teknik muayene 4 yıl sonra, ardından 4 yılda bir.",
         "sk": "Slovensko: technická kontrola motocyklov po 4 rokoch, potom každé 4 roky.",
+        "sl": "Slovaška: tehnični pregled za motorna kolesa po 4 letih, nato vsaka 4 leta.",
     },
     "Slovakia: trailers over 750 kg after 4 years, then every 4 years.": {
         "de": "Slowakei: Anhänger über 750 kg nach 4 Jahren, danach alle 4 Jahre.",
@@ -17097,6 +17779,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "슬로바키아: 750 kg 초과 트레일러는 4년 후, 이후 4년마다.",
         "tr": "Slovakya: 750 kg üzerindeki römorklar 4 yıl sonra, ardından 4 yılda bir.",
         "sk": "Slovensko: prívesy nad 750 kg po 4 rokoch, potom každé 4 roky.",
+        "sl": "Slovaška: priklopniki nad 750 kg po 4 letih, nato vsaka 4 leta.",
     },
     "Slovenia: technical inspection after 4 years, every 2 years until the vehicle is 8, then every year.": {
         "de": "Slowenien: technische Prüfung nach 4 Jahren, alle 2 Jahre, bis das Fahrzeug 8 Jahre alt ist, danach jährlich.",
@@ -17122,6 +17805,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "슬로베니아: 기술 검사는 4년 후, 차령 8년까지 2년마다, 이후 매년.",
         "tr": "Slovenya: teknik muayene 4 yıl sonra, araç 8 yaşına gelene kadar 2 yılda bir, ardından her yıl.",
         "sk": "Slovinsko: technická kontrola po 4 rokoch, každé 2 roky do veku 8 rokov, potom každý rok.",
+        "sl": "Slovenija: tehnični pregled po 4 letih, vsaki 2 leti, dokler vozilo ne dopolni 8 let, nato vsako leto.",
     },
     "Spain: caravans over 750 kg have their first ITV after 6 years, then every 2 years; lighter trailers have none.": {
         "de": "Spanien: Wohnwagen über 750 kg haben ihre erste ITV nach 6 Jahren, danach alle 2 Jahre; leichtere Anhänger haben keine.",
@@ -17147,6 +17831,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스페인: 750 kg 초과 캐러밴은 6년 후 첫 ITV를 받고, 이후 2년마다 받습니다. 그보다 가벼운 트레일러는 검사가 없습니다.",
         "tr": "İspanya: 750 kg üzerindeki karavanlar ilk ITV'ye 6 yıl sonra, ardından 2 yılda bir girer; daha hafif römorkların muayenesi yoktur.",
         "sk": "Španielsko: obytné prívesy nad 750 kg majú prvú ITV po 6 rokoch, potom každé 2 roky; ľahšie prívesy žiadnu.",
+        "sl": "Španija: počitniške prikolice nad 750 kg imajo prvi pregled ITV po 6 letih, nato vsaki 2 leti; lažji priklopniki ga nimajo.",
     },
     "Sweden (Livsmedelsverket): test every 3 years — every year if children under 5 drink the water.": {
         "de": "Schweden (Livsmedelsverket): alle 3 Jahre testen — jährlich, wenn Kinder unter 5 Jahren das Wasser trinken.",
@@ -17172,6 +17857,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스웨덴(Livsmedelsverket): 3년마다 검사 — 5세 미만 어린이가 그 물을 마신다면 매년.",
         "tr": "İsveç (Livsmedelsverket): 3 yılda bir test — suyu 5 yaşından küçük çocuklar içiyorsa her yıl.",
         "sk": "Švédsko (Livsmedelsverket): test každé 3 roky – každý rok, ak vodu pijú deti mladšie ako 5 rokov.",
+        "sl": "Švedska (Livsmedelsverket): preverjanje vsaka 3 leta – vsako leto, če vodo pijejo otroci, mlajši od 5 let.",
     },
     "Sweden: caravans and light trailers within 4 years, then every 2 years.": {
         "de": "Schweden: Wohnwagen und leichte Anhänger innerhalb von 4 Jahren, danach alle 2 Jahre.",
@@ -17197,6 +17883,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스웨덴: 캐러밴과 경량 트레일러는 4년 이내, 이후 2년마다.",
         "tr": "İsveç: karavanlar ve hafif römorklar 4 yıl içinde, ardından 2 yılda bir.",
         "sk": "Švédsko: obytné prívesy a ľahké prívesy do 4 rokov, potom každé 2 roky.",
+        "sl": "Švedska: počitniške prikolice in lahki priklopniki v 4 letih, nato vsaki 2 leti.",
     },
     "Sweden: smoke alarms are only required in new homes; test them every month.": {
         "de": "Schweden: Rauchmelder sind nur in Neubauwohnungen vorgeschrieben; monatlich testen.",
@@ -17222,6 +17909,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스웨덴: 연기 경보기는 신축 주택에만 의무입니다. 매달 테스트하세요.",
         "tr": "İsveç: duman dedektörleri yalnızca yeni konutlarda zorunludur; her ay test edin.",
         "sk": "Švédsko: detektory dymu sú povinné len v nových domácnostiach; testujte ich každý mesiac.",
+        "sl": "Švedska: javljalniki dima so obvezni le v novih stanovanjih; preverite jih vsak mesec.",
     },
     "Sweden: winter tires are required from 1 December to 31 March when there are winter road conditions.": {
         "de": "Schweden: Winterreifen sind vom 1. Dezember bis 31. März bei winterlichen Straßenverhältnissen Pflicht.",
@@ -17247,6 +17935,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스웨덴: 12월 1일부터 3월 31일까지 겨울철 도로 상황일 때는 겨울 타이어가 의무입니다.",
         "tr": "İsveç: 1 Aralık ile 31 Mart arasında yollarda kış koşulları varsa kış lastiği zorunludur.",
         "sk": "Švédsko: zimné pneumatiky sú povinné od 1. decembra do 31. marca pri zimných podmienkach na cestách.",
+        "sl": "Švedska: zimske pnevmatike so obvezne od 1. decembra do 31. marca, kadar so na cestah zimske razmere.",
     },
     "Switzerland: motorhomes after 4 years, 3 years later, then every 2 years; trailers over 750 kg after 5, then 3, then every 2 years; lighter trailers have no test.": {
         "de": "Schweiz: Wohnmobile nach 4 Jahren, 3 Jahre später, danach alle 2 Jahre; Anhänger über 750 kg nach 5, dann nach 3, danach alle 2 Jahre; leichtere Anhänger haben keine Prüfung.",
@@ -17272,6 +17961,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스위스: 캠핑카는 4년 후, 그 3년 후, 이후 2년마다; 750 kg 초과 트레일러는 5년 후, 그 3년 후, 이후 2년마다; 그보다 가벼운 트레일러는 검사가 없습니다.",
         "tr": "İsviçre: motokaravanlar 4 yıl sonra, 3 yıl sonra tekrar, ardından 2 yılda bir; 750 kg üzerindeki römorklar 5, sonra 3 yıl sonra, ardından 2 yılda bir; daha hafif römorkların muayenesi yoktur.",
         "sk": "Švajčiarsko: obytné autá po 4 rokoch, o 3 roky neskôr, potom každé 2 roky; prívesy nad 750 kg po 5, potom po 3, potom každé 2 roky; ľahšie prívesy kontrolu nemajú.",
+        "sl": "Švica: avtodomi po 4 letih, 3 leta pozneje, nato vsaki 2 leti; priklopniki nad 750 kg po 5, nato po 3 letih, potem vsaki 2 leti; lažji priklopniki nimajo pregleda.",
     },
     "UK: towed caravans have no MOT; motorhomes follow the car rules.": {
         "de": "Vereinigtes Königreich: Gezogene Wohnwagen haben keinen MOT; Wohnmobile folgen den Regeln für Pkw.",
@@ -17297,6 +17987,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: 견인식 캐러밴은 MOT가 없으며, 캠핑카는 승용차 규정을 따릅니다.",
         "tr": "Birleşik Krallık: çekilen karavanlar için MOT yoktur; motokaravanlar otomobil kurallarına tabidir.",
         "sk": "Spojené kráľovstvo: ťahané obytné prívesy nemajú MOT; obytné autá sa riadia pravidlami pre autá.",
+        "sl": "Združeno kraljestvo: vlečene počitniške prikolice nimajo pregleda MOT; za avtodome veljajo pravila za avtomobile.",
     },
     "Austria: Vienna and Burgenland require a check of heat pumps and air conditioners from 12 kW every 3 years.": {
         "de": "Österreich: Wien und das Burgenland schreiben für Wärmepumpen und Klimaanlagen ab 12 kW alle 3 Jahre eine Überprüfung vor.",
@@ -17322,6 +18013,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오스트리아: 빈과 부르겐란트주는 12 kW 이상 히트펌프와 에어컨을 3년마다 점검하도록 규정합니다.",
         "tr": "Avusturya: Viyana ve Burgenland, 12 kW ve üzeri ısı pompaları ile klimaların 3 yılda bir denetlenmesini zorunlu kılar.",
         "sk": "Rakúsko: Viedeň a Burgenland vyžadujú kontrolu tepelných čerpadiel a klimatizácií od 12 kW každé 3 roky.",
+        "sl": "Avstrija: Dunaj in Gradiščanska zahtevata preverjanje toplotnih črpalk in klimatskih naprav od 12 kW vsaka 3 leta.",
     },
     "Austria: each state sets the inspection intervals — oil and solid-fuel heating every 2 years almost everywhere, small gas units under 26 kW every 3–4 years (Lower Austria: 6–50 kW every 3 years for all fuels; Vorarlberg: every 2 years).": {
         "de": "Österreich: Jedes Bundesland legt die Überprüfungsintervalle selbst fest — Öl- und Festbrennstoffheizungen fast überall alle 2 Jahre, kleine Gasgeräte unter 26 kW alle 3–4 Jahre (Niederösterreich: 6–50 kW alle 3 Jahre für alle Brennstoffe; Vorarlberg: alle 2 Jahre).",
@@ -17347,6 +18039,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오스트리아: 점검 주기는 주마다 정합니다 — 기름·고체 연료 난방은 거의 모든 곳에서 2년마다, 26 kW 미만 소형 가스 기기는 3~4년마다(니더외스터라이히: 모든 연료 6~50 kW 3년마다, 포어아를베르크: 2년마다).",
         "tr": "Avusturya: denetim aralıklarını her eyalet belirler — sıvı ve katı yakıtlı ısıtma neredeyse her yerde 2 yılda bir, 26 kW altındaki küçük gazlı cihazlar 3–4 yılda bir (Aşağı Avusturya: tüm yakıtlarda 6–50 kW için 3 yılda bir; Vorarlberg: 2 yılda bir).",
         "sk": "Rakúsko: intervaly kontrol určuje každá spolková krajina – olejové a tuhopalivové vykurovanie takmer všade každé 2 roky, malé plynové zariadenia pod 26 kW každé 3 – 4 roky (Dolné Rakúsko: 6 – 50 kW každé 3 roky pre všetky palivá; Vorarlbersko: každé 2 roky).",
+        "sl": "Avstrija: intervale pregledov določa vsaka zvezna dežela – ogrevanje na kurilno olje in trdna goriva skoraj povsod vsaki 2 leti, majhne plinske naprave pod 26 kW vsaka 3–4 leta (Spodnja Avstrija: 6–50 kW vsaka 3 leta za vsa goriva; Predarlska: vsaki 2 leti).",
     },
     "Austria: gas installation checks are set by state law — e.g. Tyrol every 2 years, Vorarlberg every 6; Upper Austria every 15 years for natural gas and every 6 for LPG.": {
         "de": "Österreich: Die Überprüfung der Gasanlage regelt das Landesrecht — z. B. Tirol alle 2 Jahre, Vorarlberg alle 6; Oberösterreich alle 15 Jahre bei Erdgas und alle 6 bei Flüssiggas.",
@@ -17372,6 +18065,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오스트리아: 가스 설비 점검은 주법으로 정합니다 — 예: 티롤 2년마다, 포어아를베르크 6년마다; 오버외스터라이히는 천연가스 15년마다, LPG 6년마다.",
         "tr": "Avusturya: gaz tesisatı denetimleri eyalet yasalarıyla belirlenir — ör. Tirol'de 2 yılda bir, Vorarlberg'de 6 yılda bir; Yukarı Avusturya'da doğal gazda 15 yılda bir, LPG'de 6 yılda bir.",
         "sk": "Rakúsko: kontroly plynových inštalácií určujú zákony spolkových krajín – napr. Tirolsko každé 2 roky, Vorarlbersko každých 6; Horné Rakúsko každých 15 rokov pre zemný plyn a každých 6 pre LPG.",
+        "sl": "Avstrija: preverjanje plinskih napeljav ureja deželna zakonodaja – npr. Tirolska vsaki 2 leti, Predarlska vsakih 6; Zgornja Avstrija vsakih 15 let za zemeljski plin in vsakih 6 za UNP.",
     },
     "Austria: only Carinthia requires smoke alarms in existing homes (since 2013); the other states require them in new buildings.": {
         "de": "Österreich: Nur Kärnten schreibt Rauchmelder auch in bestehenden Wohnungen vor (seit 2013); die übrigen Bundesländer verlangen sie in Neubauten.",
@@ -17397,6 +18091,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오스트리아: 기존 주택에도 연기 경보기를 의무화한 곳은 케른텐주뿐입니다(2013년부터). 다른 주는 신축 건물에 의무화합니다.",
         "tr": "Avusturya: mevcut konutlarda duman dedektörünü yalnızca Karintiya zorunlu tutar (2013'ten beri); diğer eyaletler bunu yeni binalarda ister.",
         "sk": "Rakúsko: detektory dymu v existujúcich domácnostiach vyžaduje len Korutánsko (od roku 2013); ostatné spolkové krajiny ich vyžadujú v novostavbách.",
+        "sl": "Avstrija: javljalnike dima v obstoječih stanovanjih zahteva le Koroška (od leta 2013); druge zvezne dežele jih zahtevajo v novogradnjah.",
     },
     "Belgium: a smoke alarm on every floor is mandatory in Flanders and Wallonia; Brussels requires sealed 10-year or mains-powered alarms since 2025, interconnected by 2028 where four or more are needed.": {
         "de": "Belgien: In Flandern und Wallonien ist auf jeder Etage ein Rauchmelder Pflicht; Brüssel verlangt seit 2025 Melder mit fest eingebauter 10-Jahres-Batterie oder Netzanschluss — wo vier oder mehr nötig sind, müssen sie bis 2028 vernetzt sein.",
@@ -17422,6 +18117,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨기에: 플란데런과 왈로니아에서는 모든 층에 연기 경보기가 의무입니다. 브뤼셀은 2025년부터 10년 밀봉 배터리형 또는 상시 전원형 경보기를 요구하며, 4개 이상 필요한 곳은 2028년까지 연동해야 합니다.",
         "tr": "Belçika: Flaman ve Valon bölgelerinde her katta duman dedektörü zorunludur; Brüksel 2025'ten beri 10 yıllık sabit pilli veya şebekeye bağlı dedektörler ister; dört ya da daha fazlası gereken yerlerde bunlar 2028'e kadar birbirine bağlanmalıdır.",
         "sk": "Belgicko: detektor dymu na každom podlaží je povinný vo Flámsku a vo Valónsku; Brusel od roku 2025 vyžaduje zapečatené 10-ročné alebo sieťové detektory a do roku 2028 ich prepojenie tam, kde sú potrebné štyri alebo viac.",
+        "sl": "Belgija: javljalnik dima v vsakem nadstropju je obvezen v Flandriji in Valoniji; Bruselj od leta 2025 zahteva javljalnike z vgrajeno 10-letno baterijo ali z omrežnim napajanjem, ki morajo biti do leta 2028 medsebojno povezani, kjer so potrebni štirje ali več.",
     },
     "Belgium: oil and solid-fuel boilers every year; gas boilers every 2 years in Flanders and Brussels (there gas water heaters too), every 3 years in Wallonia (up to 100 kW).": {
         "de": "Belgien: Öl- und Festbrennstoffkessel jährlich; Gaskessel in Flandern und Brüssel alle 2 Jahre (dort auch Gas-Warmwasserbereiter), in Wallonien alle 3 Jahre (bis 100 kW).",
@@ -17447,6 +18143,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨기에: 기름·고체 연료 보일러는 매년; 가스 보일러는 플란데런과 브뤼셀에서 2년마다(브뤼셀은 가스 온수기도 포함), 왈로니아에서 3년마다(100 kW 이하).",
         "tr": "Belçika: sıvı ve katı yakıtlı kazanlar her yıl; gazlı kazanlar Flaman Bölgesi ve Brüksel'de 2 yılda bir (orada gazlı su ısıtıcıları da), Valon Bölgesi'nde 3 yılda bir (100 kW'a kadar).",
         "sk": "Belgicko: olejové a tuhopalivové kotly každý rok; plynové kotly každé 2 roky vo Flámsku a v Bruseli (tam aj plynové ohrievače vody), každé 3 roky vo Valónsku (do 100 kW).",
+        "sl": "Belgija: kotli na kurilno olje in trdna goriva vsako leto; plinski kotli vsaki 2 leti v Flandriji in Bruslju (tam tudi plinski grelniki vode), vsaka 3 leta v Valoniji (do 100 kW).",
     },
     "Check Collectors, Pipes and Insulation": {
         "de": "Kollektoren, Leitungen und Dämmung prüfen",
@@ -17472,6 +18169,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "집열기·배관·보온재 점검",
         "tr": "Kolektörleri, Boruları ve Yalıtımı Kontrol Et",
         "sk": "Skontrolovať kolektory, potrubie a izoláciu",
+        "sl": "Preveri kolektorje, cevi in izolacijo",
     },
     "Clean Collector Glass": {
         "de": "Kollektorglas reinigen",
@@ -17497,6 +18195,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "집열기 유리 청소",
         "tr": "Kolektör Camını Temizle",
         "sk": "Vyčistiť sklo kolektorov",
+        "sl": "Očisti steklo kolektorjev",
     },
     "Czechia: solid-fuel central-heating boilers of 10–300 kW need an inspection by a certified technician every 3 years.": {
         "de": "Tschechien: Festbrennstoffkessel für die Zentralheizung mit 10–300 kW müssen alle 3 Jahre von einem zertifizierten Techniker geprüft werden.",
@@ -17522,6 +18221,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체코: 10–300 kW 고체 연료 중앙난방 보일러는 3년마다 인증 기술자의 점검이 필요합니다.",
         "tr": "Çekya: 10–300 kW katı yakıtlı merkezi ısıtma kazanları 3 yılda bir sertifikalı bir teknisyen tarafından denetlenmelidir.",
         "sk": "Česko: kotly ústredného vykurovania na tuhé palivo 10 – 300 kW potrebujú kontrolu certifikovaným technikom každé 3 roky.",
+        "sl": "Češka: kotli za centralno ogrevanje na trdna goriva z močjo 10–300 kW potrebujejo pregled certificiranega tehnika vsaka 3 leta.",
     },
     "Denmark: the chimney sweep comes at least once a year; wood stoves made before 2003 must be removed when the house is sold.": {
         "de": "Dänemark: Der Schornsteinfeger kommt mindestens einmal im Jahr; Holzöfen, die vor 2003 hergestellt wurden, müssen beim Verkauf des Hauses entfernt werden.",
@@ -17547,6 +18247,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덴마크: 굴뚝 청소업자가 최소 연 1회 방문합니다. 2003년 이전에 제조된 장작 난로는 주택을 매도할 때 철거해야 합니다.",
         "tr": "Danimarka: baca temizleyicisi en az yılda bir kez gelir; 2003'ten önce üretilmiş odun sobaları ev satılırken sökülmelidir.",
         "sk": "Dánsko: kominár príde aspoň raz ročne; kachle na drevo vyrobené pred rokom 2003 treba pri predaji domu odstrániť.",
+        "sl": "Danska: dimnikar pride vsaj enkrat na leto; peči na drva, izdelane pred letom 2003, je treba ob prodaji hiše odstraniti.",
     },
     "Dust and limescale cut the yield — rinse the glass in the early morning or evening, never when it is hot.": {
         "de": "Staub und Kalk mindern den Ertrag — das Glas früh morgens oder abends abspülen, nie wenn es heiß ist.",
@@ -17572,6 +18273,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "먼지와 물때는 효율을 떨어뜨립니다 — 유리는 이른 아침이나 저녁에 헹구고, 뜨거울 때는 절대 하지 마세요.",
         "tr": "Toz ve kireç verimi düşürür — camı sabah erken veya akşam durulayın, asla sıcakken değil.",
         "sk": "Prach a vodný kameň znižujú výnos – sklo oplachujte skoro ráno alebo večer, nikdy nie keď je horúce.",
+        "sl": "Prah in vodni kamen zmanjšujeta donos – steklo sperite zgodaj zjutraj ali zvečer, nikoli, ko je vroče.",
     },
     "Estonia: clean the stove and flue every year (you may do it yourself) and have a certified chimney sweep check them every 5 years.": {
         "de": "Estland: Ofen und Abgasweg jährlich reinigen (auch in Eigenregie möglich) und alle 5 Jahre von einem zertifizierten Schornsteinfeger prüfen lassen.",
@@ -17597,6 +18299,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "에스토니아: 난로와 연도는 매년 청소하고(직접 해도 됨), 5년마다 인증 굴뚝 청소업자의 점검을 받으세요.",
         "tr": "Estonya: sobayı ve bacayı her yıl temizleyin (bunu kendiniz yapabilirsiniz) ve 5 yılda bir sertifikalı bir baca temizleyicisine kontrol ettirin.",
         "sk": "Estónsko: kachle a dymovod čistite každý rok (môžete aj sami) a každých 5 rokov ich dajte skontrolovať certifikovanému kominárovi.",
+        "sl": "Estonija: peč in dimovod očistite vsako leto (to lahko storite sami), vsakih 5 let pa naj ju preveri certificiran dimnikar.",
     },
     "Finland: since 1 January 2026 the building owner (the housing company for flats) must fit smoke alarms — at least one per started 60 m² on every floor.": {
         "de": "Finnland: Seit 1. Januar 2026 muss der Gebäudeeigentümer (bei Wohnungen die Wohnungsgesellschaft) Rauchmelder anbringen — mindestens einen je angefangene 60 m² auf jeder Etage.",
@@ -17622,6 +18325,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "핀란드: 2026년 1월 1일부터 건물 소유자(공동주택은 주택회사)가 연기 경보기를 설치해야 합니다 — 각 층마다 면적 60 m²당 최소 1개(나머지 면적도 1개로 계산).",
         "tr": "Finlandiya: 1 Ocak 2026'dan bu yana bina sahibi (dairelerde konut şirketi) duman dedektörü takmak zorundadır — her katta başlanan her 60 m² için en az bir tane.",
         "sk": "Fínsko: od 1. januára 2026 musí detektory dymu namontovať vlastník budovy (pri bytoch bytové družstvo) – aspoň jeden na každých začatých 60 m² na každom podlaží.",
+        "sl": "Finska: od 1. januarja 2026 mora javljalnike dima namestiti lastnik stavbe (pri stanovanjih stanovanjska družba) – vsaj enega na vsakih začetih 60 m² v vsakem nadstropju.",
     },
     "France: since October 2023 stoves, inserts and closed fireplaces must be serviced by a professional every year (décret 2023-641); keep the certificate.": {
         "de": "Frankreich: Seit Oktober 2023 müssen Öfen, Kamineinsätze und geschlossene Kamine jährlich von einem Fachbetrieb gewartet werden (décret 2023-641); die Bescheinigung aufbewahren.",
@@ -17647,6 +18351,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 2023년 10월부터 난로, 벽난로 인서트, 밀폐형 벽난로는 매년 전문가의 정비를 받아야 합니다(décret 2023-641). 확인서를 보관하세요.",
         "tr": "Fransa: Ekim 2023'ten bu yana sobalar, şömine kasetleri ve kapalı şömineler her yıl bir uzman tarafından bakımdan geçirilmelidir (décret 2023-641); belgeyi saklayın.",
         "sk": "Francúzsko: od októbra 2023 musia mať kachle, krbové vložky a uzavreté krby každý rok servis od odborníka (décret 2023-641); potvrdenie si uschovajte.",
+        "sl": "Francija: od oktobra 2023 mora peči, kaminske vložke in zaprte kamine vsako leto servisirati strokovnjak (décret 2023-641); potrdilo shranite.",
     },
     "Germany: the chimney sweep's measuring and inspection dates are set in your Feuerstättenbescheid — oil and gas boilers are measured every 3rd year, every 2nd once they are older than 12 years; every heating appliance is also inspected twice in seven years (Feuerstättenschau).": {
         "de": "Deutschland: Die Mess- und Überprüfungstermine des Schornsteinfegers stehen im Feuerstättenbescheid — Öl- und Gaskessel werden jedes 3. Jahr gemessen, jedes 2., sobald sie älter als 12 Jahre sind; außerdem wird jede Feuerstätte zweimal in sieben Jahren begutachtet (Feuerstättenschau).",
@@ -17672,6 +18377,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 굴뚝 청소업자의 측정 및 점검 일정은 Feuerstättenbescheid에 정해져 있습니다 — 기름·가스 보일러는 3년마다 측정하며, 12년이 넘으면 2년마다 측정합니다. 또한 모든 난방 기기는 7년에 두 번 점검을 받습니다(Feuerstättenschau).",
         "tr": "Almanya: baca temizleyicisinin ölçüm ve denetim tarihleri Feuerstättenbescheid belgenizde belirtilir — sıvı yakıtlı ve gazlı kazanlar 3 yılda bir, 12 yaşından büyük olanlar 2 yılda bir ölçülür; ayrıca her ısıtma cihazı yedi yılda iki kez denetlenir (Feuerstättenschau).",
         "sk": "Nemecko: termíny merania a kontroly kominárom určuje váš Feuerstättenbescheid – olejové a plynové kotly sa merajú každý 3. rok, po 12 rokoch veku každý 2.; každý vykurovací spotrebič sa navyše dvakrát za sedem rokov skontroluje (Feuerstättenschau).",
+        "sl": "Nemčija: termine dimnikarjevih meritev in pregledov določa vaš Feuerstättenbescheid – kotli na kurilno olje in plin se merijo vsako 3. leto, vsako 2., ko so starejši od 12 let; poleg tega se vsaka kurilna naprava pregleda dvakrat v sedmih letih (Feuerstättenschau).",
     },
     "Have a qualified technician service the stove or insert — seals, baffle plates, flue connection and combustion air.": {
         "de": "Ofen oder Kamineinsatz von einem Fachbetrieb warten lassen — Dichtungen, Umlenkplatten, Rauchrohranschluss und Verbrennungsluft.",
@@ -17697,6 +18403,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자격을 갖춘 기술자에게 난로나 벽난로 인서트 정비를 맡기세요 — 가스켓, 배플 판, 연도 연결부, 연소 공기.",
         "tr": "Sobanın veya şömine kasetinin bakımını yetkin bir teknisyene yaptırın — contalar, deflektör plakaları, baca bağlantısı ve yanma havası.",
         "sk": "Servis kachlí alebo krbovej vložky zverte kvalifikovanému technikovi – tesnenia, deflektory, napojenie na dymovod a prívod spaľovacieho vzduchu.",
+        "sl": "Servis peči ali kaminskega vložka prepustite usposobljenemu tehniku – tesnila, odbojne plošče, priključek dimovoda in zgorevalni zrak.",
     },
     "Heat-transfer fluid, pressure, valves and the backup heater — before winter where it freezes.": {
         "de": "Solarflüssigkeit, Druck, Ventile und die Nachheizung — in Frostgebieten vor dem Winter.",
@@ -17722,6 +18429,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "열매체, 압력, 밸브, 보조 히터 — 겨울에 어는 지역에서는 겨울 전에.",
         "tr": "Isı transfer sıvısı, basınç, vanalar ve yedek ısıtıcı — don olan yerlerde kıştan önce.",
         "sk": "Teplonosná kvapalina, tlak, ventily a záložný ohrev – pred zimou tam, kde mrzne.",
+        "sl": "Tekočina za prenos toplote, tlak, ventili in pomožni grelnik – pred zimo tam, kjer zmrzuje.",
     },
     "Hungary: the free state chimney service checks solid- and liquid-fuel flues every year, gas and room-sealed ones every 2 years, holiday homes every 4 years.": {
         "de": "Ungarn: Der kostenlose staatliche Schornsteinfegerdienst prüft Abgaswege für feste und flüssige Brennstoffe jährlich, für Gas und raumluftunabhängige Geräte alle 2 Jahre, bei Ferienhäusern alle 4 Jahre.",
@@ -17747,6 +18455,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "헝가리: 무료 국영 굴뚝 서비스가 고체·액체 연료 연도는 매년, 가스 및 밀폐식 연도는 2년마다, 별장은 4년마다 점검합니다.",
         "tr": "Macaristan: ücretsiz devlet baca hizmeti katı ve sıvı yakıtlı bacaları her yıl, gazlı ve hermetik cihaz bacalarını 2 yılda bir, yazlık evlerde 4 yılda bir denetler.",
         "sk": "Maďarsko: bezplatná štátna kominárska služba kontroluje dymovody na tuhé a kvapalné palivá každý rok, plynové a uzavreté každé 2 roky, rekreačné domy každé 4 roky.",
+        "sl": "Madžarska: brezplačna državna dimnikarska služba preverja dimovode za trdna in tekoča goriva vsako leto, plinske in tiste za naprave z zaprto zgorevalno komoro vsaki 2 leti, počitniške hiše vsaka 4 leta.",
     },
     "Ireland: have gas boilers serviced every year by a Registered Gas Installer (RGI) and fit a CO alarm in every room with a fuel-burning appliance.": {
         "de": "Irland: Gaskessel jährlich von einem Registered Gas Installer (RGI) warten lassen und in jedem Raum mit einer Feuerstätte einen CO-Melder anbringen.",
@@ -17772,6 +18481,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "아일랜드: 가스 보일러는 매년 등록 가스 설치업자(Registered Gas Installer, RGI)에게 정비를 받고, 연료 연소 기기가 있는 모든 방에 일산화탄소 경보기를 설치하세요.",
         "tr": "İrlanda: gazlı kazanlara her yıl kayıtlı bir gaz tesisatçısına (Registered Gas Installer, RGI) bakım yaptırın ve yakıt yakan cihaz bulunan her odaya CO alarmı takın.",
         "sk": "Írsko: plynové kotly dajte každý rok servisovať registrovaným plynárom (RGI) a do každej miestnosti so spotrebičom na palivo namontujte detektor CO.",
+        "sl": "Irska: servis plinskih kotlov vsako leto prepustite registriranemu plinskemu inštalaterju (Registered Gas Installer, RGI), v vsak prostor s kurilno napravo pa namestite javljalnik ogljikovega monoksida.",
     },
     "Ireland: septic tanks must be registered and emptied by an authorised collector — keep the receipts for 5 years; how often depends on tank size and household (e.g. 3.5 m³ with 3 people: every 4 years).": {
         "de": "Irland: Klärgruben müssen registriert und von einem zugelassenen Entsorger geleert werden — Belege 5 Jahre aufbewahren; wie oft, hängt von Grubengröße und Haushalt ab (z. B. 3,5 m³ bei 3 Personen: alle 4 Jahre).",
@@ -17797,6 +18507,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "아일랜드: 정화조는 등록해야 하며 인가된 수거업체가 비워야 합니다 — 영수증은 5년간 보관하세요. 주기는 정화조 크기와 가구원 수에 따라 다릅니다(예: 3.5 m³, 3인: 4년마다).",
         "tr": "İrlanda: fosseptikler kayıt ettirilmeli ve yetkili bir toplayıcı tarafından boşaltılmalıdır — makbuzları 5 yıl saklayın; sıklık tank büyüklüğüne ve haneye bağlıdır (ör. 3,5 m³ ve 3 kişi: 4 yılda bir).",
         "sk": "Írsko: septiky musia byť zaregistrované a vyprázdňované autorizovaným zberateľom – potvrdenia si uschovajte 5 rokov; frekvencia závisí od veľkosti nádrže a domácnosti (napr. 3,5 m³ pri 3 osobách: každé 4 roky).",
+        "sl": "Irska: greznice morajo biti registrirane, prazniti pa jih mora pooblaščeni zbiralec – potrdila hranite 5 let; kako pogosto, je odvisno od velikosti greznice in gospodinjstva (npr. 3,5 m³ pri 3 osebah: vsaka 4 leta).",
     },
     "Italy: heat pumps and air conditioners over 12 kW need an efficiency check every 4 years and a system logbook (libretto di impianto).": {
         "de": "Italien: Wärmepumpen und Klimaanlagen über 12 kW brauchen alle 4 Jahre eine Effizienzprüfung und ein Anlagenbuch (libretto di impianto).",
@@ -17822,6 +18533,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "이탈리아: 12 kW 초과 히트펌프와 에어컨은 4년마다 효율 점검을 받아야 하며 설비 일지(libretto di impianto)가 필요합니다.",
         "tr": "İtalya: 12 kW üzerindeki ısı pompaları ve klimalar 4 yılda bir verimlilik kontrolü ve bir sistem kayıt defteri (libretto di impianto) gerektirir.",
         "sk": "Taliansko: tepelné čerpadlá a klimatizácie nad 12 kW potrebujú kontrolu účinnosti každé 4 roky a knihu zariadenia (libretto di impianto).",
+        "sl": "Italija: toplotne črpalke in klimatske naprave nad 12 kW potrebujejo preverjanje učinkovitosti vsaka 4 leta in knjižico sistema (libretto di impianto).",
     },
     "Latvia: every home needs a smoke alarm on each floor (since 2020), every house also a fire extinguisher.": {
         "de": "Lettland: Jede Wohnung braucht auf jeder Etage einen Rauchmelder (seit 2020), jedes Haus zusätzlich einen Feuerlöscher.",
@@ -17847,6 +18559,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라트비아: 모든 주거지는 층마다 연기 경보기가 필요하며(2020년부터), 단독주택은 소화기도 갖춰야 합니다.",
         "tr": "Letonya: her konutta her katta duman dedektörü (2020'den beri), her müstakil evde ayrıca yangın söndürücü bulunmalıdır.",
         "sk": "Lotyšsko: každá domácnosť potrebuje detektor dymu na každom podlaží (od roku 2020), každý dom aj hasiaci prístroj.",
+        "sl": "Latvija: vsak dom potrebuje javljalnik dima v vsakem nadstropju (od leta 2020), vsaka hiša pa tudi gasilni aparat.",
     },
     "Latvia: every house must have an extinguisher — check it yourself every year and have it serviced every 5 years.": {
         "de": "Lettland: Jedes Haus muss einen Feuerlöscher haben — jährlich selbst prüfen und alle 5 Jahre warten lassen.",
@@ -17872,6 +18585,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라트비아: 모든 단독주택에는 소화기가 있어야 합니다 — 매년 직접 점검하고 5년마다 정비를 받으세요.",
         "tr": "Letonya: her müstakil evde yangın söndürücü bulunmalıdır — her yıl kendiniz kontrol edin ve 5 yılda bir bakıma verin.",
         "sk": "Lotyšsko: každý dom musí mať hasiaci prístroj – každý rok ho sami skontrolujte a každých 5 rokov dajte servisovať.",
+        "sl": "Latvija: vsaka hiša mora imeti gasilni aparat – vsako leto ga preverite sami, vsakih 5 let pa ga dajte servisirati.",
     },
     "Latvia: gas appliances must be serviced every year.": {
         "de": "Lettland: Gasgeräte müssen jährlich gewartet werden.",
@@ -17897,6 +18611,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라트비아: 가스 기기는 매년 정비를 받아야 합니다.",
         "tr": "Letonya: gazlı cihazların her yıl bakımı yapılmalıdır.",
         "sk": "Lotyšsko: plynové spotrebiče musia mať servis každý rok.",
+        "sl": "Latvija: plinske naprave je treba servisirati vsako leto.",
     },
     "Latvia: solid-fuel flues must be cleaned before 1 November each year.": {
         "de": "Lettland: Abgaswege für feste Brennstoffe müssen jedes Jahr vor dem 1. November gereinigt werden.",
@@ -17922,6 +18637,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라트비아: 고체 연료 연도는 매년 11월 1일 전에 청소해야 합니다.",
         "tr": "Letonya: katı yakıtlı bacalar her yıl 1 Kasım'dan önce temizlenmelidir.",
         "sk": "Lotyšsko: dymovody na tuhé palivo treba každý rok vyčistiť pred 1. novembrom.",
+        "sl": "Latvija: dimovode za trdna goriva je treba vsako leto očistiti pred 1. novembrom.",
     },
     "Liechtenstein: oil and gas heating needs a yearly firing control; gas appliances also need a service contract.": {
         "de": "Liechtenstein: Öl- und Gasheizungen brauchen eine jährliche Feuerungskontrolle; für Gasgeräte ist zudem ein Wartungsvertrag nötig.",
@@ -17947,6 +18663,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "리히텐슈타인: 기름·가스 난방은 매년 연소 점검을 받아야 하며, 가스 기기는 정비 계약도 필요합니다.",
         "tr": "Lihtenştayn: sıvı yakıtlı ve gazlı ısıtmada her yıl yanma kontrolü gerekir; gazlı cihazlar için ayrıca bakım sözleşmesi şarttır.",
         "sk": "Lichtenštajnsko: olejové a plynové vykurovanie potrebuje ročnú kontrolu spaľovania; plynové spotrebiče aj servisnú zmluvu.",
+        "sl": "Lihtenštajn: ogrevanje na kurilno olje in plin potrebuje letno kontrolo zgorevanja; plinske naprave potrebujejo tudi servisno pogodbo.",
     },
     "Liechtenstein: sweeping twice a year for solid fuel, once for oil.": {
         "de": "Liechtenstein: Kaminfegen zweimal jährlich bei festen Brennstoffen, einmal bei Öl.",
@@ -17972,6 +18689,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "리히텐슈타인: 굴뚝 청소는 고체 연료는 연 2회, 기름은 연 1회.",
         "tr": "Lihtenştayn: baca temizliği katı yakıtta yılda iki kez, sıvı yakıtta bir kez.",
         "sk": "Lichtenštajnsko: čistenie dvakrát ročne pri tuhom palive, raz pri oleji.",
+        "sl": "Lihtenštajn: čiščenje dimnika dvakrat na leto pri trdnih gorivih, enkrat pri kurilnem olju.",
     },
     "Look for leaks, cracked glass and pipe insulation damaged by the sun.": {
         "de": "Auf Undichtigkeiten, gesprungenes Glas und von der Sonne beschädigte Rohrdämmung achten.",
@@ -17997,6 +18715,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "누수, 금 간 유리, 햇빛에 손상된 배관 보온재가 있는지 살펴보세요.",
         "tr": "Sızıntıları, çatlak camı ve güneşten zarar görmüş boru yalıtımını kontrol edin.",
         "sk": "Hľadajte úniky, prasknuté sklo a izoláciu potrubia poškodenú slnkom.",
+        "sl": "Bodite pozorni na puščanje, počeno steklo in izolacijo cevi, ki jo je poškodovalo sonce.",
     },
     "Luxembourg: every home needs smoke alarms in the bedrooms and along the escape route (since 2023); the owner fits them, the occupant maintains them.": {
         "de": "Luxemburg: Jede Wohnung braucht Rauchmelder in den Schlafräumen und entlang des Fluchtwegs (seit 2023); der Eigentümer installiert sie, der Bewohner wartet sie.",
@@ -18022,6 +18741,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "룩셈부르크: 모든 주거지는 침실과 대피 경로를 따라 연기 경보기가 필요합니다(2023년부터). 설치는 소유자가, 관리는 거주자가 합니다.",
         "tr": "Lüksemburg: her konutta yatak odalarında ve kaçış yolu boyunca duman dedektörü bulunmalıdır (2023'ten beri); dedektörleri mülk sahibi takar, oturan kişi bakımını yapar.",
         "sk": "Luxembursko: každá domácnosť potrebuje detektory dymu v spálňach a pozdĺž únikovej cesty (od roku 2023); montuje ich vlastník, udržiava užívateľ.",
+        "sl": "Luksemburg: vsak dom potrebuje javljalnike dima v spalnicah in vzdolž evakuacijske poti (od leta 2023); namesti jih lastnik, vzdržuje jih stanovalec.",
     },
     "Netherlands: servicing is not mandatory for owners, but since April 2023 only CO-certified companies may install or maintain gas appliances; the fire service advises a yearly check.": {
         "de": "Niederlande: Für Eigentümer ist die Wartung keine Pflicht, doch seit April 2023 dürfen nur CO-zertifizierte Betriebe Gasgeräte installieren oder warten; die Feuerwehr empfiehlt eine jährliche Kontrolle.",
@@ -18047,6 +18767,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "네덜란드: 소유자에게 정비 의무는 없지만, 2023년 4월부터 CO 인증 업체만 가스 기기를 설치하거나 정비할 수 있습니다. 소방당국은 매년 점검을 권장합니다.",
         "tr": "Hollanda: bakım mülk sahipleri için zorunlu değildir, ancak Nisan 2023'ten bu yana gazlı cihazları yalnızca CO sertifikalı firmalar kurabilir veya bakımını yapabilir; itfaiye yılda bir kontrol önerir.",
         "sk": "Holandsko: servis nie je pre vlastníkov povinný, ale od apríla 2023 smú plynové spotrebiče inštalovať alebo udržiavať len firmy s certifikáciou CO; hasiči odporúčajú ročnú kontrolu.",
+        "sl": "Nizozemska: servisiranje za lastnike ni obvezno, vendar smejo od aprila 2023 plinske naprave nameščati ali vzdrževati le podjetja s certifikatom CO; gasilci priporočajo letno preverjanje.",
     },
     "Netherlands: the fire service advises sweeping the chimney at least once a year.": {
         "de": "Niederlande: Die Feuerwehr empfiehlt, den Schornstein mindestens einmal im Jahr fegen zu lassen.",
@@ -18072,6 +18793,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "네덜란드: 소방당국은 최소 연 1회 굴뚝 청소를 권장합니다.",
         "tr": "Hollanda: itfaiye bacanın en az yılda bir kez temizlenmesini önerir.",
         "sk": "Holandsko: hasiči odporúčajú čistiť komín aspoň raz ročne.",
+        "sl": "Nizozemska: gasilci priporočajo čiščenje dimnika vsaj enkrat na leto.",
     },
     "Norway: every home must have a fire hose or an extinguisher; check it yourself every 6 months.": {
         "de": "Norwegen: Jede Wohnung muss einen Löschschlauch oder einen Feuerlöscher haben; alle 6 Monate selbst prüfen.",
@@ -18097,6 +18819,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: 모든 주거지에는 소방 호스나 소화기가 있어야 합니다. 6개월마다 직접 점검하세요.",
         "tr": "Norveç: her konutta yangın hortumu veya yangın söndürücü bulunmalıdır; 6 ayda bir kendiniz kontrol edin.",
         "sk": "Nórsko: každá domácnosť musí mať požiarnu hadicu alebo hasiaci prístroj; každých 6 mesiacov ich sami skontrolujte.",
+        "sl": "Norveška: vsak dom mora imeti gasilno cev ali gasilni aparat; opremo vsakih 6 mesecev preverite sami.",
     },
     "Norway: heating with fossil oil is banned since 2020; buried steel tanks over 3,200 l are checked from 15 years of age, then every 5 years.": {
         "de": "Norwegen: Heizen mit fossilem Öl ist seit 2020 verboten; erdverlegte Stahltanks über 3.200 l werden ab einem Alter von 15 Jahren geprüft, danach alle 5 Jahre.",
@@ -18122,6 +18845,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: 화석 연료유 난방은 2020년부터 금지되었습니다. 3,200 l를 초과하는 지하 매설 강철 탱크는 15년이 되면 점검하고 이후 5년마다 점검합니다.",
         "tr": "Norveç: fosil kalorifer yakıtıyla ısınma 2020'den beri yasaktır; 3.200 l üzerindeki gömülü çelik tanklar 15 yaşından itibaren, ardından 5 yılda bir denetlenir.",
         "sk": "Nórsko: vykurovanie fosílnym olejom je od roku 2020 zakázané; zakopané oceľové nádrže nad 3 200 l sa kontrolujú od veku 15 rokov, potom každých 5 rokov.",
+        "sl": "Norveška: ogrevanje s fosilnim kurilnim oljem je od leta 2020 prepovedano; vkopani jekleni rezervoarji nad 3.200 l se preverjajo od starosti 15 let, nato vsakih 5 let.",
     },
     "Norway: the municipality sweeps and inspects based on risk; the owner checks the fireplace and gives the sweep access.": {
         "de": "Norwegen: Die Gemeinde fegt und prüft nach Risikobewertung; der Eigentümer kontrolliert die Feuerstätte und gewährt dem Schornsteinfeger Zugang.",
@@ -18147,6 +18871,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: 지방자치단체가 위험도에 따라 굴뚝 청소와 점검을 하며, 소유자는 난로를 점검하고 굴뚝 청소업자의 출입을 보장합니다.",
         "tr": "Norveç: belediye risk değerlendirmesine göre baca temizliği ve denetim yapar; ev sahibi soba veya şömineyi kontrol eder ve baca temizleyicisine erişim sağlar.",
         "sk": "Nórsko: obec čistí a kontroluje podľa rizika; vlastník kontroluje ohnisko a umožní kominárovi prístup.",
+        "sl": "Norveška: občina čisti in pregleduje glede na tveganje; lastnik preverja kurišče in dimnikarju omogoči dostop.",
     },
     "Poland: solid-fuel flues must be cleaned every 3 months (gas and oil every 6, ventilation ducts every year) — you may do it yourself in your own house; plus a chimney sweep's inspection every year.": {
         "de": "Polen: Abgaswege für feste Brennstoffe müssen alle 3 Monate gereinigt werden (Gas und Öl alle 6, Lüftungskanäle jährlich) — im eigenen Haus auch in Eigenregie; dazu jährlich eine Überprüfung durch den Schornsteinfeger.",
@@ -18172,6 +18897,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폴란드: 고체 연료 연도는 3개월마다 청소해야 합니다(가스·기름은 6개월마다, 환기 덕트는 매년). 자기 집이라면 직접 해도 됩니다. 여기에 매년 굴뚝 청소업자의 점검도 받아야 합니다.",
         "tr": "Polonya: katı yakıtlı bacalar 3 ayda bir temizlenmelidir (gaz ve sıvı yakıtta 6 ayda bir, havalandırma kanalları her yıl) — kendi evinizde bunu kendiniz yapabilirsiniz; ayrıca her yıl baca temizleyicisi denetimi gerekir.",
         "sk": "Poľsko: dymovody na tuhé palivo treba čistiť každé 3 mesiace (plyn a olej každých 6, vetracie potrubie každý rok) – vo vlastnom dome to môžete urobiť sami; k tomu každý rok kontrola kominárom.",
+        "sl": "Poljska: dimovode za trdna goriva je treba čistiti vsake 3 mesece (plin in kurilno olje vsakih 6, prezračevalne kanale vsako leto) – v lastni hiši lahko to storite sami; poleg tega vsako leto dimnikarski pregled.",
     },
     "Poland: the gas installation must be checked every year, single-family homes included (Building Law, Art. 62).": {
         "de": "Polen: Die Gasinstallation muss jährlich geprüft werden, auch in Einfamilienhäusern (Baugesetz, Art. 62).",
@@ -18197,6 +18923,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폴란드: 가스 설비는 단독주택을 포함해 매년 점검해야 합니다(건축법 제62조).",
         "tr": "Polonya: gaz tesisatı müstakil evler dahil her yıl kontrol edilmelidir (İnşaat Kanunu, md. 62).",
         "sk": "Poľsko: plynovú inštaláciu treba kontrolovať každý rok, aj v rodinných domoch (stavebný zákon, čl. 62).",
+        "sl": "Poljska: plinsko napeljavo je treba preveriti vsako leto, tudi v enodružinskih hišah (gradbeni zakon, čl. 62).",
     },
     "Portugal: gas installations are inspected every 5 years (older installations for the first time by August 2028); if the inspection is missed, the supply is cut.": {
         "de": "Portugal: Gasinstallationen werden alle 5 Jahre geprüft (ältere Anlagen erstmals bis August 2028); wird die Prüfung versäumt, wird die Versorgung eingestellt.",
@@ -18222,6 +18949,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "포르투갈: 가스 설비는 5년마다 검사합니다(오래된 설비는 2028년 8월까지 첫 검사). 검사를 받지 않으면 공급이 중단됩니다.",
         "tr": "Portekiz: gaz tesisatları 5 yılda bir denetlenir (eski tesisatlar ilk kez Ağustos 2028'e kadar); denetim kaçırılırsa gaz kesilir.",
         "sk": "Portugalsko: plynové inštalácie sa kontrolujú každých 5 rokov (staršie inštalácie prvýkrát do augusta 2028); ak sa kontrola zmešká, dodávka sa preruší.",
+        "sl": "Portugalska: plinske napeljave se pregledujejo vsakih 5 let (starejše napeljave prvič do avgusta 2028); če pregled zamudite, se dobava prekine.",
     },
     "Romania: boilers up to 400 kW need an ISCIR technical check every 2 years; the gas installation is verified every 2 years and revised every 10 years.": {
         "de": "Rumänien: Heizkessel bis 400 kW brauchen alle 2 Jahre eine technische ISCIR-Prüfung; die Gasinstallation wird alle 2 Jahre überprüft und alle 10 Jahre einer Revision unterzogen.",
@@ -18247,6 +18975,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "루마니아: 400 kW 이하 보일러는 2년마다 ISCIR 기술 점검이 필요합니다. 가스 설비는 2년마다 점검하고 10년마다 정밀 점검을 받습니다.",
         "tr": "Romanya: 400 kW'a kadar kazanlar 2 yılda bir ISCIR teknik kontrolünden geçmelidir; gaz tesisatı 2 yılda bir kontrol edilir ve 10 yılda bir kapsamlı revizyondan geçer.",
         "sk": "Rumunsko: kotly do 400 kW potrebujú technickú kontrolu ISCIR každé 2 roky; plynová inštalácia sa overuje každé 2 roky a reviduje každých 10 rokov.",
+        "sl": "Romunija: kotli do 400 kW potrebujejo tehnično preverjanje ISCIR vsaki 2 leti; plinska napeljava se preverja vsaki 2 leti in revidira vsakih 10 let.",
     },
     "Romania: every household gas installation needs a verification every 2 years and a revision every 10 years.": {
         "de": "Rumänien: Jede Gasinstallation im Haushalt braucht alle 2 Jahre eine Überprüfung und alle 10 Jahre eine Revision.",
@@ -18272,6 +19001,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "루마니아: 모든 가정용 가스 설비는 2년마다 점검, 10년마다 정밀 점검을 받아야 합니다.",
         "tr": "Romanya: her konut gaz tesisatı 2 yılda bir kontrol ve 10 yılda bir kapsamlı revizyon gerektirir.",
         "sk": "Rumunsko: každá domová plynová inštalácia potrebuje overenie každé 2 roky a revíziu každých 10 rokov.",
+        "sl": "Romunija: vsaka plinska napeljava v gospodinjstvu potrebuje preverjanje vsaki 2 leti in revizijo vsakih 10 let.",
     },
     "Slovakia (up to 50 kW): solid and liquid fuels every 4 months, gas every 6 months (lined flues every 12); fireplaces used only occasionally every 2 years.": {
         "de": "Slowakei (bis 50 kW): feste und flüssige Brennstoffe alle 4 Monate, Gas alle 6 Monate (Schornsteine mit Innenrohr alle 12); nur gelegentlich genutzte Kamine alle 2 Jahre.",
@@ -18297,6 +19027,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "슬로바키아(50 kW 이하): 고체·액체 연료는 4개월마다, 가스는 6개월마다(라이너 시공 연도는 12개월마다), 가끔만 쓰는 벽난로는 2년마다.",
         "tr": "Slovakya (50 kW'a kadar): katı ve sıvı yakıtlar 4 ayda bir, gaz 6 ayda bir (astarlı bacalar 12 ayda bir); yalnızca ara sıra kullanılan şömineler 2 yılda bir.",
         "sk": "Slovensko (do 50 kW): tuhé a kvapalné palivá každé 4 mesiace, plyn každých 6 mesiacov (vložkované komíny každých 12); ohniská používané len občas každé 2 roky.",
+        "sl": "Slovaška (do 50 kW): trdna in tekoča goriva vsake 4 mesece, plin vsakih 6 mesecev (dimniki z vložkom vsakih 12); le občasno uporabljani kamini vsaki 2 leti.",
     },
     "Slovenia: a licensed chimney sweep of your choice inspects every year; solid-fuel flues are cleaned 4 times per heating season (3 on the coast).": {
         "de": "Slowenien: Ein frei wählbarer zugelassener Schornsteinfeger prüft jährlich; Abgaswege für feste Brennstoffe werden 4-mal pro Heizsaison gereinigt (an der Küste 3-mal).",
@@ -18322,6 +19053,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "슬로베니아: 직접 선택한 면허 굴뚝 청소업자가 매년 점검합니다. 고체 연료 연도는 난방철마다 4회(해안 지역은 3회) 청소합니다.",
         "tr": "Slovenya: seçtiğiniz lisanslı bir baca temizleyicisi her yıl denetim yapar; katı yakıtlı bacalar her ısıtma sezonunda 4 kez (kıyıda 3 kez) temizlenir.",
         "sk": "Slovinsko: licencovaný kominár podľa vášho výberu kontroluje každý rok; dymovody na tuhé palivo sa čistia 4-krát za vykurovaciu sezónu (na pobreží 3-krát).",
+        "sl": "Slovenija: dimnikar z licenco po vaši izbiri opravi pregled vsako leto; dimniki za trdno gorivo se čistijo 4-krat na kurilno sezono (na obali 3-krat).",
     },
     "Slovenia: a licensed chimney sweep of your choice measures the emissions of oil and open-flue gas heating every year.": {
         "de": "Slowenien: Ein frei wählbarer zugelassener Schornsteinfeger misst jährlich die Emissionen von Öl- und raumluftabhängigen Gasheizungen.",
@@ -18347,6 +19079,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "슬로베니아: 직접 선택한 면허 굴뚝 청소업자가 매년 기름 난방과 반밀폐식 가스 난방의 배출가스를 측정합니다.",
         "tr": "Slovenya: seçtiğiniz lisanslı bir baca temizleyicisi sıvı yakıtlı ve bacalı (açık yanma odalı) gazlı ısıtmanın emisyonlarını her yıl ölçer.",
         "sk": "Slovinsko: licencovaný kominár podľa vášho výberu každý rok meria emisie olejového a plynového vykurovania s otvorenou spaľovacou komorou.",
+        "sl": "Slovenija: dimnikar z licenco po vaši izbiri vsako leto izmeri emisije oljnega ogrevanja in plinskega ogrevanja, odvisnega od zraka v prostoru.",
     },
     "Solar Water Heater": {
         "de": "Solar-Warmwasserbereiter",
@@ -18372,6 +19105,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "태양열 온수기",
         "tr": "Güneş Enerjili Su Isıtıcısı",
         "sk": "Solárny ohrev vody",
+        "sl": "Solarni grelnik vode",
     },
     "Spain: heat pumps and air conditioners up to 12 kW must be serviced by an authorised company every 4 years (RITE).": {
         "de": "Spanien: Wärmepumpen und Klimaanlagen bis 12 kW müssen alle 4 Jahre von einem zugelassenen Fachbetrieb gewartet werden (RITE).",
@@ -18397,6 +19131,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스페인: 12 kW 이하 히트펌프와 에어컨은 4년마다 인가 업체의 정비를 받아야 합니다(RITE).",
         "tr": "İspanya: 12 kW'a kadar ısı pompaları ve klimaların 4 yılda bir yetkili bir firma tarafından bakımı yapılmalıdır (RITE).",
         "sk": "Španielsko: tepelné čerpadlá a klimatizácie do 12 kW musí servisovať autorizovaná firma každé 4 roky (RITE).",
+        "sl": "Španija: toplotne črpalke in klimatske naprave do 12 kW mora vsaka 4 leta servisirati pooblaščeno podjetje (RITE).",
     },
     "Spain: solar thermal systems up to 14 kW must be serviced by an authorised company every year (RITE).": {
         "de": "Spanien: Solarthermieanlagen bis 14 kW müssen jährlich von einem zugelassenen Fachbetrieb gewartet werden (RITE).",
@@ -18422,6 +19157,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스페인: 14 kW 이하 태양열 시스템은 매년 인가 업체의 정비를 받아야 합니다(RITE).",
         "tr": "İspanya: 14 kW'a kadar güneş enerjili ısıl sistemlerin her yıl yetkili bir firma tarafından bakımı yapılmalıdır (RITE).",
         "sk": "Španielsko: solárne termické systémy do 14 kW musí servisovať autorizovaná firma každý rok (RITE).",
+        "sl": "Španija: solarne toplotne sisteme do 14 kW mora vsako leto servisirati pooblaščeno podjetje (RITE).",
     },
     "Stove Service": {
         "de": "Ofenwartung",
@@ -18447,6 +19183,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난로 정비",
         "tr": "Soba Bakımı",
         "sk": "Servis kachlí",
+        "sl": "Servis peči",
     },
     "Switzerland: units with more than 3 kg of refrigerant need a leak check at every service and a logbook.": {
         "de": "Schweiz: Geräte mit mehr als 3 kg Kältemittel brauchen bei jeder Wartung eine Dichtheitskontrolle und ein Wartungsheft.",
@@ -18472,6 +19209,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스위스: 냉매가 3 kg을 초과하는 기기는 정비 때마다 누설 점검을 받아야 하며 일지를 갖춰야 합니다.",
         "tr": "İsviçre: 3 kg'dan fazla soğutucu akışkan içeren cihazlarda her bakımda sızdırmazlık kontrolü ve bir kayıt defteri gerekir.",
         "sk": "Švajčiarsko: zariadenia s viac ako 3 kg chladiva potrebujú pri každom servise kontrolu tesnosti a prevádzkový denník.",
+        "sl": "Švica: naprave z več kot 3 kg hladiva potrebujejo ob vsakem servisu preverjanje tesnosti in dnevnik vzdrževanja.",
     },
     "UK: HETAS advises sweeping at least twice a year for wood or house coal, once for smokeless fuel.": {
         "de": "Großbritannien: HETAS empfiehlt bei Holz oder Steinkohle mindestens zweimal jährlich zu fegen, bei rauchfreien Brennstoffen einmal.",
@@ -18497,6 +19235,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: HETAS는 장작이나 유연탄을 때면 최소 연 2회, 무연 연료는 연 1회 굴뚝 청소를 권장합니다.",
         "tr": "Birleşik Krallık: HETAS odun veya taş kömürü için en az yılda iki, dumansız yakıt için yılda bir kez baca temizliği önerir.",
         "sk": "Spojené kráľovstvo: HETAS odporúča čistiť komín aspoň dvakrát ročne pri dreve alebo uhlí, raz pri bezdymovom palive.",
+        "sl": "Združeno kraljestvo: HETAS priporoča čiščenje dimnika vsaj dvakrat letno pri drvih ali premogu, enkrat pri brezdimnem gorivu.",
     },
     "UK: in Scotland every home needs interlinked smoke alarms in the living room and every hall or landing, a heat alarm in the kitchen and a CO alarm by fuel-burning appliances; elsewhere in the UK the duty falls on landlords.": {
         "de": "Großbritannien: In Schottland braucht jede Wohnung vernetzte Rauchmelder im Wohnzimmer und in jedem Flur bzw. auf jedem Treppenabsatz, einen Hitzemelder in der Küche und einen CO-Melder bei Feuerstätten; im übrigen Vereinigten Königreich liegt die Pflicht bei den Vermietern.",
@@ -18522,6 +19261,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: 스코틀랜드에서는 모든 주거지에 거실과 모든 복도·계단참에 연동형 연기 경보기, 주방에 열 감지기, 연료 연소 기기 옆에 일산화탄소 경보기가 있어야 합니다. 영국의 다른 지역에서는 임대인에게 이 의무가 있습니다.",
         "tr": "Birleşik Krallık: İskoçya'da her konutta oturma odasında ve her koridor ya da merdiven sahanlığında birbirine bağlı duman dedektörleri, mutfakta ısı dedektörü ve yakıt yakan cihazların yanında CO alarmı bulunmalıdır; Birleşik Krallık'ın geri kalanında bu yükümlülük ev sahiplerine aittir.",
         "sk": "Spojené kráľovstvo: v Škótsku potrebuje každá domácnosť prepojené detektory dymu v obývačke a v každej chodbe či na podeste, tepelný hlásič v kuchyni a detektor CO pri spotrebičoch na palivo; inde v Spojenom kráľovstve je to povinnosť prenajímateľov.",
+        "sl": "Združeno kraljestvo: na Škotskem vsak dom potrebuje medsebojno povezane javljalnike dima v dnevni sobi ter na vsakem hodniku ali stopniščnem podestu, javljalnik toplote v kuhinji in javljalnik ogljikovega monoksida ob kurilnih napravah; drugod v Združenem kraljestvu je to dolžnost najemodajalcev.",
     },
     "UK: tanks over 3,500 l (Scotland: 2,500 l) need a bund; OFTEC advises a yearly service of the boiler and the tank.": {
         "de": "Großbritannien: Tanks über 3.500 l (Schottland: 2.500 l) brauchen eine Auffangwanne; OFTEC empfiehlt eine jährliche Wartung von Heizkessel und Tank.",
@@ -18547,6 +19287,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: 3,500 l를 초과하는 탱크(스코틀랜드: 2,500 l)에는 방유제가 필요합니다. OFTEC는 보일러와 탱크를 매년 정비할 것을 권장합니다.",
         "tr": "Birleşik Krallık: 3.500 l üzerindeki tanklar (İskoçya: 2.500 l) için sızıntı toplama havuzu gerekir; OFTEC kazan ve tankın yılda bir bakımını önerir.",
         "sk": "Spojené kráľovstvo: nádrže nad 3 500 l (Škótsko: 2 500 l) potrebujú záchytnú vaňu; OFTEC odporúča ročný servis kotla aj nádrže.",
+        "sl": "Združeno kraljestvo: rezervoarji nad 3.500 l (Škotska: 2.500 l) potrebujejo lovilno posodo; OFTEC priporoča letni servis kotla in rezervoarja.",
     },
     "As the plant's approval or your service contract requires — technical plants usually twice a year, nature-based plants once a year.": {
         "de": "Wie in der Zulassung der Anlage oder Ihrem Wartungsvertrag vorgeschrieben — technische Anlagen meist zweimal jährlich, naturnahe Anlagen einmal jährlich.",
@@ -18572,6 +19313,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시설 인가 조건이나 유지보수 계약에 따릅니다 — 기계식 시설은 보통 연 2회, 자연형 시설은 연 1회입니다.",
         "tr": "Tesisin onayında veya bakım sözleşmenizde belirtildiği şekilde — teknik tesisler genellikle yılda iki kez, doğal arıtma tesisleri yılda bir kez.",
         "sk": "Podľa schválenia čistiarne alebo vašej servisnej zmluvy – technické čistiarne zvyčajne dvakrát ročne, prírodné raz ročne.",
+        "sl": "Kot zahteva dovoljenje za čistilno napravo ali vaša servisna pogodba – tehnične čistilne naprave običajno dvakrat letno, sonaravne čistilne naprave enkrat letno.",
     },
     "Austria: the rules differ by state — e.g. Tyrol: tanks over 1,000 l need their overfill device and leak detector checked at least every 6 years (every 3 with a liquid leak detector).": {
         "de": "Österreich: Die Regeln unterscheiden sich je nach Bundesland — z. B. Tirol: Bei Tanks über 1.000 l müssen Überfüllsicherung und Leckanzeiger mindestens alle 6 Jahre geprüft werden (alle 3 Jahre bei einem Flüssigkeits-Leckanzeiger).",
@@ -18597,6 +19339,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오스트리아: 규정은 주마다 다릅니다 — 예: 티롤주에서는 1,000 l 초과 탱크의 과충전 방지 장치와 누유 감지기를 최소 6년마다 점검해야 합니다(액체식 누유 감지기는 3년마다).",
         "tr": "Avusturya: kurallar eyaletten eyalete değişir — ör. Tirol'de 1.000 l üzerindeki tankların taşma önleyicisi ve sızıntı dedektörü en az 6 yılda bir kontrol edilmelidir (sıvılı sızıntı dedektöründe 3 yılda bir).",
         "sk": "Rakúsko: pravidlá sa líšia podľa spolkovej krajiny – napr. Tirolsko: nádrže nad 1 000 l potrebujú kontrolu poistky proti preplneniu a detektora únikov aspoň každých 6 rokov (s kvapalinovým detektorom únikov každé 3).",
+        "sl": "Avstrija: pravila se razlikujejo po zveznih deželah – npr. Tirolska: pri rezervoarjih nad 1.000 l je treba varovalo pred prepolnitvijo in detektor puščanja preveriti najmanj vsakih 6 let (vsaka 3 leta pri tekočinskem detektorju puščanja).",
     },
     "Belgium: in Flanders buried tanks under 5,000 kg are checked every 5 years, above-ground ones not at all; in Wallonia buried single-wall tanks of 3,000–25,000 l are checked every 10, 5 or 3 years depending on their age.": {
         "de": "Belgien: In Flandern werden unterirdische Tanks unter 5.000 kg alle 5 Jahre geprüft, oberirdische gar nicht; in Wallonien werden unterirdische einwandige Tanks mit 3.000–25.000 l je nach Alter alle 10, 5 oder 3 Jahre geprüft.",
@@ -18622,6 +19365,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨기에: 플란데런에서는 5,000 kg 미만 지하 탱크를 5년마다 점검하고 지상 탱크는 점검하지 않습니다. 왈로니아에서는 3,000–25,000 l의 단일벽 지하 탱크를 사용 연수에 따라 10년, 5년 또는 3년마다 점검합니다.",
         "tr": "Belçika: Flaman Bölgesi'nde 5.000 kg'ın altındaki yeraltı tankları 5 yılda bir kontrol edilir, yerüstü tankları hiç edilmez; Valon Bölgesi'nde 3.000–25.000 l'lik tek cidarlı yeraltı tankları yaşlarına göre 10, 5 veya 3 yılda bir kontrol edilir.",
         "sk": "Belgicko: vo Flámsku sa zakopané nádrže pod 5 000 kg kontrolujú každých 5 rokov, nadzemné vôbec; vo Valónsku sa zakopané jednoplášťové nádrže 3 000 – 25 000 l kontrolujú každých 10, 5 alebo 3 roky podľa veku.",
+        "sl": "Belgija: v Flandriji se vkopani rezervoarji pod 5.000 kg preverjajo vsakih 5 let, nadzemni sploh ne; v Valoniji se vkopani enoplaščni rezervoarji s prostornino 3.000–25.000 l preverjajo na 10, 5 ali 3 leta, odvisno od njihove starosti.",
     },
     "Belgium: radon is mainly found in the province of Luxembourg; test for 3 months between October and April.": {
         "de": "Belgien: Radon kommt vor allem in der Provinz Luxemburg vor; 3 Monate lang zwischen Oktober und April messen.",
@@ -18647,6 +19391,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨기에: 라돈은 주로 룩셈부르크주에서 발견됩니다. 10월에서 4월 사이에 3개월간 측정하세요.",
         "tr": "Belçika: radon başlıca Lüksemburg ilinde görülür; ekim ile nisan arasında 3 ay boyunca ölçüm yapın.",
         "sk": "Belgicko: radón sa vyskytuje najmä v provincii Luxemburg; merajte 3 mesiace v období od októbra do apríla.",
+        "sl": "Belgija: radon se pojavlja predvsem v provinci Luksemburg; merite 3 mesece med oktobrom in aprilom.",
     },
     "Belgium: the electrical installation is inspected when the home is sold (the buyer then has 18 months to fix defects) and every 25 years.": {
         "de": "Belgien: Die Elektroinstallation wird beim Verkauf der Immobilie geprüft (der Käufer hat dann 18 Monate Zeit, Mängel zu beheben) und alle 25 Jahre.",
@@ -18672,6 +19417,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "벨기에: 전기 설비는 주택 매도 시(매수인은 이후 18개월 안에 결함을 보수해야 함)와 25년마다 점검합니다.",
         "tr": "Belçika: elektrik tesisatı konut satılırken (alıcının ardından kusurları gidermek için 18 ayı vardır) ve 25 yılda bir denetlenir.",
         "sk": "Belgicko: elektroinštalácia sa kontroluje pri predaji domu (kupujúci má potom 18 mesiacov na odstránenie nedostatkov) a každých 25 rokov.",
+        "sl": "Belgija: električna inštalacija se pregleda ob prodaji doma (kupec ima nato 18 mesecev časa za odpravo pomanjkljivosti) in vsakih 25 let.",
     },
     "Bulgaria: technical inspection at the end of the 3rd and the 5th year, then every year.": {
         "de": "Bulgarien: technische Prüfung am Ende des 3. und des 5. Jahres, danach jährlich.",
@@ -18697,6 +19443,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "불가리아: 자동차 검사는 3년 차와 5년 차 말, 이후 매년.",
         "tr": "Bulgaristan: 3. ve 5. yılın sonunda teknik muayene, ardından her yıl.",
         "sk": "Bulharsko: technická kontrola na konci 3. a 5. roka, potom každý rok.",
+        "sl": "Bolgarija: tehnični pregled ob koncu 3. in 5. leta, nato vsako leto.",
     },
     "Czechia: keep the receipts of the emptying for 2 years.": {
         "de": "Tschechien: Belege über die Entleerung 2 Jahre lang aufbewahren.",
@@ -18722,6 +19469,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체코: 정화조 수거 영수증을 2년간 보관하세요.",
         "tr": "Çekya: boşaltma makbuzlarını 2 yıl saklayın.",
         "sk": "Česko: doklady o vyvážaní uchovávajte 2 roky.",
+        "sl": "Češka: potrdila o praznjenju hranite 2 leti.",
     },
     "Czechia: mechanical water meters every 5 years, static ones every 8.": {
         "de": "Tschechien: mechanische Wasserzähler alle 5 Jahre, statische alle 8.",
@@ -18747,6 +19495,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체코: 기계식 수도 계량기는 5년마다, 정적(전자식) 계량기는 8년마다.",
         "tr": "Çekya: mekanik su sayaçları 5 yılda bir, statik (elektronik) olanlar 8 yılda bir.",
         "sk": "Česko: mechanické vodomery každých 5 rokov, statické každých 8.",
+        "sl": "Češka: mehanski vodomeri vsakih 5 let, statični vsakih 8.",
     },
     "Denmark: mini treatment plants need a service agreement.": {
         "de": "Dänemark: Kleinkläranlagen brauchen einen Wartungsvertrag.",
@@ -18772,6 +19521,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덴마크: 소형 오수 처리 시설은 유지보수 계약이 필요합니다.",
         "tr": "Danimarka: mini arıtma tesisleri için bakım sözleşmesi gerekir.",
         "sk": "Dánsko: domové mikročistiarne potrebujú servisnú zmluvu.",
+        "sl": "Danska: male čistilne naprave potrebujejo servisno pogodbo.",
     },
     "Denmark: tanks have a legal lifetime — above-ground steel tanks under 6,000 l 30 years (40 if type-approved), plastic ones 25 (40), buried tanks 40–50 years; a tank of unknown age must be taken out of use.": {
         "de": "Dänemark: Tanks haben eine gesetzliche Lebensdauer — oberirdische Stahltanks unter 6.000 l 30 Jahre (40 mit Typzulassung), Kunststofftanks 25 (40), unterirdische Tanks 40–50 Jahre; ein Tank unbekannten Alters muss stillgelegt werden.",
@@ -18797,6 +19547,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덴마크: 탱크에는 법정 사용 연한이 있습니다 — 6,000 l 미만 지상 강철 탱크 30년(형식 승인 시 40년), 플라스틱 탱크 25년(40년), 지하 탱크 40–50년. 사용 연수를 알 수 없는 탱크는 사용을 중지해야 합니다.",
         "tr": "Danimarka: tankların yasal bir kullanım ömrü vardır — 6.000 l'nin altındaki yerüstü çelik tanklar 30 yıl (tip onaylıysa 40), plastik olanlar 25 (40), yeraltı tankları 40–50 yıl; yaşı bilinmeyen bir tank kullanımdan kaldırılmalıdır.",
         "sk": "Dánsko: nádrže majú zákonom stanovenú životnosť – nadzemné oceľové nádrže pod 6 000 l 30 rokov (40 pri typovom schválení), plastové 25 (40), zakopané 40 – 50 rokov; nádrž neznámeho veku sa musí prestať používať.",
+        "sl": "Danska: rezervoarji imajo zakonsko določeno življenjsko dobo – nadzemni jekleni rezervoarji pod 6.000 l 30 let (40 s tipsko odobritvijo), plastični 25 (40), vkopani rezervoarji 40–50 let; rezervoar neznane starosti je treba vzeti iz uporabe.",
     },
     "Finland: measure for at least 2 months between September and May; the reference level is 300 Bq/m³.": {
         "de": "Finnland: mindestens 2 Monate lang zwischen September und Mai messen; der Referenzwert liegt bei 300 Bq/m³.",
@@ -18822,6 +19573,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "핀란드: 9월에서 5월 사이에 최소 2개월간 측정하세요. 참고 준위는 300 Bq/m³입니다.",
         "tr": "Finlandiya: eylül ile mayıs arasında en az 2 ay ölçüm yapın; referans düzeyi 300 Bq/m³'tür.",
         "sk": "Fínsko: merajte aspoň 2 mesiace v období od septembra do mája; referenčná úroveň je 300 Bq/m³.",
+        "sl": "Finska: merite vsaj 2 meseca med septembrom in majem; referenčna raven je 300 Bq/m³.",
     },
     "Finland: tanks in groundwater areas are first inspected at 10 years, then every 2–10 years depending on their condition.": {
         "de": "Finnland: Tanks in Grundwassergebieten werden erstmals nach 10 Jahren geprüft, danach je nach Zustand alle 2–10 Jahre.",
@@ -18847,6 +19599,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "핀란드: 지하수 구역의 탱크는 10년 차에 첫 검사를 받고, 이후 상태에 따라 2–10년마다 검사합니다.",
         "tr": "Finlandiya: yeraltı suyu bölgelerindeki tanklar ilk kez 10 yaşında, ardından durumlarına göre 2–10 yılda bir denetlenir.",
         "sk": "Fínsko: nádrže v oblastiach podzemných vôd sa prvýkrát kontrolujú po 10 rokoch, potom každé 2 – 10 rokov podľa stavu.",
+        "sl": "Finska: rezervoarji na območjih podzemne vode se prvič pregledajo po 10 letih, nato na 2–10 let, odvisno od njihovega stanja.",
     },
     "France: declare the well to the town hall and have the water analysed if you drink it.": {
         "de": "Frankreich: den Brunnen beim Rathaus anmelden und das Wasser analysieren lassen, wenn Sie es trinken.",
@@ -18872,6 +19625,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 우물을 시청(mairie)에 신고하고, 물을 마신다면 수질 검사를 받으세요.",
         "tr": "Fransa: kuyuyu belediyeye bildirin ve suyunu içiyorsanız analiz ettirin.",
         "sk": "Francúzsko: studňu nahláste na obecnom úrade a ak vodu pijete, dajte ju analyzovať.",
+        "sl": "Francija: vodnjak prijavite na županstvu in dajte vodo analizirati, če jo pijete.",
     },
     "France: empty the tank when the sludge reaches half of its useful volume.": {
         "de": "Frankreich: die Klärgrube entleeren, wenn der Schlamm die Hälfte ihres Nutzvolumens erreicht.",
@@ -18897,6 +19651,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 슬러지가 유효 용량의 절반에 이르면 정화조를 비우세요.",
         "tr": "Fransa: çamur, tankın faydalı hacminin yarısına ulaştığında tankı boşaltın.",
         "sk": "Francúzsko: nádrž vyprázdnite, keď kal dosiahne polovicu jej užitočného objemu.",
+        "sl": "Francija: greznico izpraznite, ko blato doseže polovico njene uporabne prostornine.",
     },
     "France: in radon zone 3 buyers and tenants must be informed; measure for at least 2 months between mid-September and April; the reference level is 300 Bq/m³.": {
         "de": "Frankreich: In Radonzone 3 müssen Käufer und Mieter informiert werden; mindestens 2 Monate lang zwischen Mitte September und April messen; der Referenzwert liegt bei 300 Bq/m³.",
@@ -18922,6 +19677,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 라돈 3구역에서는 매수인과 임차인에게 알려야 합니다. 9월 중순에서 4월 사이에 최소 2개월간 측정하세요. 참고 준위는 300 Bq/m³입니다.",
         "tr": "Fransa: radon bölgesi 3'te alıcılar ve kiracılar bilgilendirilmelidir; eylül ortası ile nisan arasında en az 2 ay ölçüm yapın; referans düzeyi 300 Bq/m³'tür.",
         "sk": "Francúzsko: v radónovej zóne 3 musia byť kupujúci a nájomníci informovaní; merajte aspoň 2 mesiace od polovice septembra do apríla; referenčná úroveň je 300 Bq/m³.",
+        "sl": "Francija: v radonski coni 3 je treba obvestiti kupce in najemnike; merite vsaj 2 meseca med sredino septembra in aprilom; referenčna raven je 300 Bq/m³.",
     },
     "France: there is no periodic re-test, but an overfill device is required and a disused tank must be decommissioned by a professional.": {
         "de": "Frankreich: Es gibt keine wiederkehrende Prüfung, aber eine Überfüllsicherung ist vorgeschrieben, und ein nicht mehr genutzter Tank muss von einem Fachbetrieb stillgelegt werden.",
@@ -18947,6 +19703,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "프랑스: 정기 재검사는 없지만 과충전 방지 장치가 의무이며, 사용하지 않는 탱크는 전문가가 폐쇄 처리해야 합니다.",
         "tr": "Fransa: periyodik yeniden test yoktur, ancak taşma önleyici zorunludur ve kullanılmayan bir tank bir uzman tarafından devre dışı bırakılmalıdır.",
         "sk": "Francúzsko: pravidelná opakovaná skúška neexistuje, ale je povinná poistka proti preplneniu a nepoužívanú nádrž musí vyradiť odborník.",
+        "sl": "Francija: rednega ponovnega preverjanja ni, vendar je obvezno varovalo pred prepolnitvijo, rezervoar, ki ni več v uporabi, pa mora strokovnjak izločiti iz uporabe.",
     },
     "Germany: calibration is valid for 6 years for cold-water meters and 5 years for hot-water and heat meters.": {
         "de": "Deutschland: Die Eichung gilt bei Kaltwasserzählern 6 Jahre, bei Warmwasser- und Wärmezählern 5 Jahre.",
@@ -18972,6 +19729,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 검정 유효기간은 냉수 계량기 6년, 온수 계량기와 열량계 5년입니다.",
         "tr": "Almanya: damga, soğuk su sayaçlarında 6 yıl, sıcak su ve ısı sayaçlarında 5 yıl geçerlidir.",
         "sk": "Nemecko: overenie platí 6 rokov pre vodomery na studenú vodu a 5 rokov pre vodomery na teplú vodu a merače tepla.",
+        "sl": "Nemčija: umerjanje velja 6 let za vodomere za hladno vodo ter 5 let za vodomere za toplo vodo in merilnike toplote.",
     },
     "Germany: the reference level is 300 Bq/m³; there is no duty to measure in existing homes.": {
         "de": "Deutschland: Der Referenzwert liegt bei 300 Bq/m³; in bestehenden Wohnungen gibt es keine Messpflicht.",
@@ -18997,6 +19755,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "독일: 참고 준위는 300 Bq/m³이며, 기존 주택에는 측정 의무가 없습니다.",
         "tr": "Almanya: referans düzeyi 300 Bq/m³'tür; mevcut konutlarda ölçüm zorunluluğu yoktur.",
         "sk": "Nemecko: referenčná úroveň je 300 Bq/m³; v existujúcich domácnostiach nie je povinnosť merať.",
+        "sl": "Nemčija: referenčna raven je 300 Bq/m³; v obstoječih domovih meritev ni obvezna.",
     },
     "Hungary: water meters every 8 years.": {
         "de": "Ungarn: Wasserzähler alle 8 Jahre.",
@@ -19022,6 +19781,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "헝가리: 수도 계량기는 8년마다.",
         "tr": "Macaristan: su sayaçları 8 yılda bir.",
         "sk": "Maďarsko: vodomery každých 8 rokov.",
+        "sl": "Madžarska: vodomeri vsakih 8 let.",
     },
     "Ireland: testing is recommended in High Radon Areas; retest after remediation.": {
         "de": "Irland: In Gebieten mit erhöhtem Radonvorkommen (High Radon Areas) wird eine Messung empfohlen; nach einer Sanierung erneut messen.",
@@ -19047,6 +19807,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "아일랜드: 라돈 고위험 지역(High Radon Areas)에서는 측정이 권장되며, 저감 조치 후에는 재측정하세요.",
         "tr": "İrlanda: yüksek radon bölgelerinde (High Radon Areas) test önerilir; iyileştirme çalışmasından sonra yeniden test edin.",
         "sk": "Írsko: v oblastiach s vysokým výskytom radónu sa odporúča meranie; po sanácii ho zopakujte.",
+        "sl": "Irska: na območjih z visoko ravnjo radona se priporoča merjenje; po sanaciji merite znova.",
     },
     "Latvia: the electrical installation must be checked every 10 years.": {
         "de": "Lettland: Die Elektroinstallation muss alle 10 Jahre geprüft werden.",
@@ -19072,6 +19833,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라트비아: 전기 설비는 10년마다 점검해야 합니다.",
         "tr": "Letonya: elektrik tesisatı 10 yılda bir kontrol edilmelidir.",
         "sk": "Lotyšsko: elektroinštaláciu treba kontrolovať každých 10 rokov.",
+        "sl": "Latvija: električno inštalacijo je treba preveriti vsakih 10 let.",
     },
     "Lithuania: technical inspection after 3 years, then every 2 years.": {
         "de": "Litauen: technische Prüfung nach 3 Jahren, danach alle 2 Jahre.",
@@ -19097,6 +19859,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "리투아니아: 자동차 검사는 3년 후, 이후 2년마다.",
         "tr": "Litvanya: teknik muayene 3 yıl sonra, ardından 2 yılda bir.",
         "sk": "Litva: technická kontrola po 3 rokoch, potom každé 2 roky.",
+        "sl": "Litva: tehnični pregled po 3 letih, nato vsaki 2 leti.",
     },
     "Norway: an expert check every 5 years is advised.": {
         "de": "Norwegen: Eine Prüfung durch einen Fachmann alle 5 Jahre wird empfohlen.",
@@ -19122,6 +19885,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: 5년마다 전문가 점검을 권장합니다.",
         "tr": "Norveç: 5 yılda bir uzman kontrolü önerilir.",
         "sk": "Nórsko: odporúča sa odborná kontrola každých 5 rokov.",
+        "sl": "Norveška: priporoča se strokovni pregled vsakih 5 let.",
     },
     "Norway: rented homes must stay below 200 Bq/m³.": {
         "de": "Norwegen: In Mietwohnungen muss die Radonkonzentration unter 200 Bq/m³ bleiben.",
@@ -19147,6 +19911,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노르웨이: 임대 주택은 200 Bq/m³ 미만을 유지해야 합니다.",
         "tr": "Norveç: kiralık konutlarda radon seviyesi 200 Bq/m³'ün altında kalmalıdır.",
         "sk": "Nórsko: prenajímané byty musia zostať pod 200 Bq/m³.",
+        "sl": "Norveška: najemna stanovanja morajo ostati pod 200 Bq/m³.",
     },
     "Poland: the electrical and lightning-protection installation must be checked every 5 years, single-family homes included (Building Law, Art. 62).": {
         "de": "Polen: Elektro- und Blitzschutzanlage müssen alle 5 Jahre geprüft werden, auch in Einfamilienhäusern (Baugesetz, Art. 62).",
@@ -19172,6 +19937,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폴란드: 전기 설비와 피뢰 설비는 단독 주택을 포함해 5년마다 점검해야 합니다(건축법 Art. 62).",
         "tr": "Polonya: elektrik ve yıldırımdan korunma tesisatı, müstakil evler dahil 5 yılda bir kontrol edilmelidir (Yapı Kanunu, Art. 62).",
         "sk": "Poľsko: elektroinštaláciu a bleskozvod treba kontrolovať každých 5 rokov, aj v rodinných domoch (stavebný zákon, čl. 62).",
+        "sl": "Poljska: električno in strelovodno inštalacijo je treba preveriti vsakih 5 let, tudi v enodružinskih hišah (gradbeni zakon, čl. 62).",
     },
     "Poland: water meters must be replaced or re-verified every 5 years.": {
         "de": "Polen: Wasserzähler müssen alle 5 Jahre ausgetauscht oder neu geeicht werden.",
@@ -19197,6 +19963,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폴란드: 수도 계량기는 5년마다 교체하거나 재검정해야 합니다.",
         "tr": "Polonya: su sayaçları 5 yılda bir değiştirilmeli veya yeniden damgalanmalıdır.",
         "sk": "Poľsko: vodomery treba vymeniť alebo znova overiť každých 5 rokov.",
+        "sl": "Poljska: vodomere je treba vsakih 5 let zamenjati ali ponovno overiti.",
     },
     "Poland: you need a contract with an emptying company and must keep the receipts; the municipality sets how often.": {
         "de": "Polen: Sie brauchen einen Vertrag mit einem Entsorgungsunternehmen und müssen die Belege aufbewahren; wie oft geleert wird, legt die Gemeinde fest.",
@@ -19222,6 +19989,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "폴란드: 분뇨 수거 업체와 계약해야 하며 영수증을 보관해야 합니다. 수거 주기는 지자체가 정합니다.",
         "tr": "Polonya: bir boşaltma şirketiyle sözleşme yapmanız ve makbuzları saklamanız gerekir; ne sıklıkla yapılacağını belediye belirler.",
         "sk": "Poľsko: potrebujete zmluvu s firmou na vyvážanie a musíte uchovávať doklady; frekvenciu určuje obec.",
+        "sl": "Poljska: potrebujete pogodbo s podjetjem za praznjenje in morate hraniti potrdila; pogostost določi občina.",
     },
     "Russia: the verification interval is usually 6 years for cold-water and 4 years for hot-water meters.": {
         "de": "Russland: Das Eichintervall beträgt meist 6 Jahre für Kaltwasser- und 4 Jahre für Warmwasserzähler.",
@@ -19247,6 +20015,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "러시아: 검정 주기는 보통 냉수 계량기 6년, 온수 계량기 4년입니다.",
         "tr": "Rusya: doğrulama aralığı genellikle soğuk su sayaçları için 6 yıl, sıcak su sayaçları için 4 yıldır.",
         "sk": "Rusko: interval overenia je zvyčajne 6 rokov pre vodomery na studenú vodu a 4 roky pre vodomery na teplú vodu.",
+        "sl": "Rusija: interval overitve je običajno 6 let za vodomere za hladno vodo in 4 leta za vodomere za toplo vodo.",
     },
     "Slovakia: technical inspection after 4 years, then every 2 years.": {
         "de": "Slowakei: technische Prüfung nach 4 Jahren, danach alle 2 Jahre.",
@@ -19272,6 +20041,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "슬로바키아: 자동차 검사는 4년 후, 이후 2년마다.",
         "tr": "Slovakya: teknik muayene 4 yıl sonra, ardından 2 yılda bir.",
         "sk": "Slovensko: technická kontrola po 4 rokoch, potom každé 2 roky.",
+        "sl": "Slovaška: tehnični pregled po 4 letih, nato vsaki 2 leti.",
     },
     "Sweden: tanks over 1 m³ — in water-protection areas from 150 l — fall under the Environmental Protection Agency's rules (NFS 2021:10).": {
         "de": "Schweden: Tanks über 1 m³ — in Wasserschutzgebieten ab 150 l — unterliegen den Vorschriften der Umweltschutzbehörde (Naturvårdsverket, NFS 2021:10).",
@@ -19297,6 +20067,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스웨덴: 1 m³ 초과 탱크(수원 보호 구역에서는 150 l부터)는 환경보호청(Naturvårdsverket)의 규정(NFS 2021:10)을 따릅니다.",
         "tr": "İsveç: 1 m³'ün üzerindeki tanklar — su koruma alanlarında 150 l'den itibaren — Çevre Koruma Ajansı'nın kurallarına (Naturvårdsverket, NFS 2021:10) tabidir.",
         "sk": "Švédsko: nádrže nad 1 m³ – v ochranných pásmach vôd od 150 l – podliehajú pravidlám Agentúry pre ochranu životného prostredia (NFS 2021:10).",
+        "sl": "Švedska: za rezervoarje nad 1 m³ – na vodovarstvenih območjih od 150 l – veljajo predpisi Agencije za varstvo okolja (NFS 2021:10).",
     },
     "Switzerland: above 300 Bq/m³ the owner must remediate at their own cost.": {
         "de": "Schweiz: Über 300 Bq/m³ muss der Eigentümer auf eigene Kosten sanieren.",
@@ -19322,6 +20093,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스위스: 300 Bq/m³을 넘으면 소유자가 자비로 저감 조치를 해야 합니다.",
         "tr": "İsviçre: 300 Bq/m³'ün üzerinde mal sahibi iyileştirmeyi kendi masrafıyla yaptırmalıdır.",
         "sk": "Švajčiarsko: nad 300 Bq/m³ musí vlastník vykonať sanáciu na vlastné náklady.",
+        "sl": "Švica: nad 300 Bq/m³ mora lastnik sanacijo izvesti na lastne stroške.",
     },
     "Switzerland: tanks that need a permit (over 2,000 l in endangered areas, over 450 l in groundwater zones) must be checked at least every 10 years.": {
         "de": "Schweiz: Bewilligungspflichtige Tanks (über 2.000 l in besonders gefährdeten Bereichen, über 450 l in Grundwasserschutzzonen) müssen mindestens alle 10 Jahre kontrolliert werden.",
@@ -19347,6 +20119,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스위스: 허가가 필요한 탱크(위험 구역에서 2,000 l 초과, 지하수 보호 구역에서 450 l 초과)는 최소 10년마다 점검해야 합니다.",
         "tr": "İsviçre: izne tabi tanklar (tehlike altındaki alanlarda 2.000 l'nin, yeraltı suyu bölgelerinde 450 l'nin üzerinde) en az 10 yılda bir kontrol edilmelidir.",
         "sk": "Švajčiarsko: nádrže vyžadujúce povolenie (nad 2 000 l v ohrozených oblastiach, nad 450 l v pásmach podzemných vôd) sa musia kontrolovať aspoň každých 10 rokov.",
+        "sl": "Švica: rezervoarje, za katere je potrebno dovoljenje (nad 2.000 l na ogroženih območjih, nad 450 l na območjih varstva podzemne vode), je treba preveriti najmanj vsakih 10 let.",
     },
     "The calibration validity depends on the country and the meter type — check the date on the meter.": {
         "de": "Die Eichgültigkeit hängt vom Land und vom Zählertyp ab — Datum auf dem Zähler prüfen.",
@@ -19372,6 +20145,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "검정 유효기간은 국가와 계량기 종류에 따라 다릅니다 — 계량기에 표시된 날짜를 확인하세요.",
         "tr": "Damga geçerliliği ülkeye ve sayaç tipine bağlıdır — sayacın üzerindeki tarihi kontrol edin.",
         "sk": "Platnosť overenia závisí od krajiny a typu merača – skontrolujte dátum na merači.",
+        "sl": "Veljavnost umerjanja je odvisna od države in vrste števca – preverite datum na števcu.",
     },
     "UK: have an unvented cylinder serviced every year by a G3-qualified installer, including its safety valves.": {
         "de": "Vereinigtes Königreich: Einen geschlossenen Warmwasserspeicher (unvented cylinder) samt Sicherheitsventilen jedes Jahr von einem Installateur mit G3-Qualifikation warten lassen.",
@@ -19397,6 +20171,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: 밀폐식 온수 실린더(unvented cylinder)는 안전밸브를 포함해 매년 G3 자격을 갖춘 설치 기사에게 점검받으세요.",
         "tr": "Birleşik Krallık: kapalı (basınçlı) sıcak su silindirinin (unvented cylinder) emniyet valfleri dahil bakımını her yıl G3 yetkili bir tesisatçıya yaptırın.",
         "sk": "Spojené kráľovstvo: uzavretý zásobník teplej vody dajte každý rok servisovať inštalatérovi s kvalifikáciou G3 vrátane poistných ventilov.",
+        "sl": "Združeno kraljestvo: zaprti tlačni hranilnik tople vode dajte vsako leto servisirati inštalaterju s kvalifikacijo G3, vključno z njegovimi varnostnimi ventili.",
     },
     "UK: in England the tank must be emptied at least once a year, or as the manufacturer says, by a registered waste carrier (General Binding Rules); in Scotland it must be registered with SEPA.": {
         "de": "Vereinigtes Königreich: In England muss die Klärgrube mindestens einmal im Jahr oder nach Herstellerangabe von einem registrierten Abfallbeförderer geleert werden (General Binding Rules); in Schottland muss sie bei der SEPA registriert sein.",
@@ -19422,6 +20197,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: 잉글랜드에서는 등록된 폐기물 운반업체가 최소 연 1회, 또는 제조사 지침에 따라 정화조를 비워야 합니다(General Binding Rules). 스코틀랜드에서는 SEPA에 등록해야 합니다.",
         "tr": "Birleşik Krallık: İngiltere'de tank en az yılda bir kez veya üreticinin belirttiği şekilde kayıtlı bir atık taşıyıcısı tarafından boşaltılmalıdır (General Binding Rules); İskoçya'da SEPA'ya kaydedilmelidir.",
         "sk": "Spojené kráľovstvo: v Anglicku sa nádrž musí vyprázdňovať aspoň raz ročne alebo podľa výrobcu registrovaným prepravcom odpadu (General Binding Rules); v Škótsku musí byť zaregistrovaná v SEPA.",
+        "sl": "Združeno kraljestvo: v Angliji mora greznico vsaj enkrat letno ali po navodilih proizvajalca izprazniti registrirani prevoznik odpadkov (General Binding Rules); na Škotskem mora biti registrirana pri SEPA.",
     },
     "UK: in radon-affected areas a 3-month test is advised; retest after remediation.": {
         "de": "Vereinigtes Königreich: In radonbelasteten Gebieten wird eine 3-monatige Messung empfohlen; nach einer Sanierung erneut messen.",
@@ -19447,6 +20223,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "영국: 라돈 영향 지역에서는 3개월간 측정이 권장되며, 저감 조치 후에는 재측정하세요.",
         "tr": "Birleşik Krallık: radondan etkilenen bölgelerde 3 aylık bir test önerilir; iyileştirme çalışmasından sonra yeniden test edin.",
         "sk": "Spojené kráľovstvo: v oblastiach zasiahnutých radónom sa odporúča 3-mesačné meranie; po sanácii ho zopakujte.",
+        "sl": "Združeno kraljestvo: na območjih, obremenjenih z radonom, se priporoča 3-mesečno merjenje; po sanaciji merite znova.",
     },
     "California (PRC 4291): keep 100 ft (30 m) of defensible space around the house all year in the state responsibility area; selling a home in a high or very high fire hazard zone needs proof of it.": {
         "de": "Kalifornien (PRC 4291): im staatlichen Zuständigkeitsgebiet ganzjährig eine Schutzzone von 100 ft (30 m) ums Haus freihalten; beim Verkauf eines Hauses in einer Zone mit hoher oder sehr hoher Brandgefahr ist sie nachzuweisen.",
@@ -19472,6 +20249,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캘리포니아(PRC 4291): 주 책임 구역에서는 집 주변 100 ft(30 m)의 방화 공간을 연중 유지해야 합니다. 화재 위험이 높거나 매우 높은 구역의 주택을 팔 때는 이를 증명해야 합니다.",
         "tr": "Kaliforniya (PRC 4291): eyaletin sorumluluk alanında evin çevresinde yıl boyunca 100 ft (30 m) yangın güvenlik alanı korunmalıdır; yüksek veya çok yüksek yangın tehlikesi bölgesinde ev satarken bunun kanıtlanması gerekir.",
         "sk": "Kalifornia (PRC 4291): v oblasti v zodpovednosti štátu udržiavajte celoročne ochranný priestor 30 m (100 ft) okolo domu; predaj domu vo vysoko alebo veľmi vysoko rizikovej požiarnej zóne si vyžaduje jeho preukázanie.",
+        "sl": "Kalifornija (PRC 4291): na območju v pristojnosti zvezne države vse leto vzdržujte 100 ft (30 m) varovalnega prostora okoli hiše; pri prodaji doma v območju visoke ali zelo visoke požarne ogroženosti je zanj potrebno dokazilo.",
     },
     "Canada (FireSmart): keep the first 1.5 m around the house free of anything that burns, plant fire-resistant within 10 m and thin the trees out to 30 m.": {
         "de": "Kanada (FireSmart): die ersten 1,5 m ums Haus frei von allem Brennbaren halten, innerhalb von 10 m feuerresistent bepflanzen und die Bäume bis 30 m auslichten.",
@@ -19497,6 +20275,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다(FireSmart): 집 주변 1.5 m 이내에는 탈 수 있는 것을 일절 두지 말고, 10 m 이내에는 불에 강한 식물을 심고, 30 m까지는 나무를 솎아 내세요.",
         "tr": "Kanada (FireSmart): evin çevresindeki ilk 1,5 m'yi yanabilecek her şeyden arındırın, 10 m içine yangına dayanıklı bitkiler dikin ve 30 m'ye kadar ağaçları seyreltin.",
         "sk": "Kanada (FireSmart): prvých 1,5 m okolo domu udržiavajte bez čohokoľvek horľavého, do 10 m vysádzajte ohňovzdorné rastliny a stromy do 30 m preriedte.",
+        "sl": "Kanada (FireSmart): prvih 1,5 m okoli hiše vzdržujte brez vsega, kar gori, v razdalji 10 m sadite proti ognju odporne rastline, drevesa pa razredčite do razdalje 30 m.",
     },
     "Canada (Health Canada): test for at least 3 months in the heating season on the lowest lived-in floor; reduce the level if it is above 200 Bq/m³; with a mitigation system retest every 5 years.": {
         "de": "Kanada (Health Canada): mindestens 3 Monate während der Heizperiode im untersten bewohnten Geschoss messen; liegt der Wert über 200 Bq/m³, die Belastung senken; mit Radon-Sanierungsanlage alle 5 Jahre erneut messen.",
@@ -19522,6 +20301,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다(Health Canada): 난방철에 사람이 생활하는 가장 낮은 층에서 최소 3개월간 측정하세요. 200 Bq/m³를 넘으면 농도를 낮추고, 저감 시스템이 있으면 5년마다 재측정합니다.",
         "tr": "Kanada (Health Canada): ısıtma sezonunda, içinde yaşanan en alt katta en az 3 ay ölçüm yapın; 200 Bq/m³'ün üzerindeyse seviyeyi düşürün; radon azaltma sistemi varsa 5 yılda bir yeniden ölçün.",
         "sk": "Kanada (Health Canada): merajte aspoň 3 mesiace počas vykurovacej sezóny na najnižšom obývanom podlaží; ak je úroveň nad 200 Bq/m³, znížte ju; so systémom odvetrania meranie opakujte každých 5 rokov.",
+        "sl": "Kanada (Health Canada): merite vsaj 3 mesece v kurilni sezoni v najnižji bivalni etaži; raven znižajte, če je nad 200 Bq/m³; s sistemom za zmanjševanje radona merite znova vsakih 5 let.",
     },
     "Canada (Ontario): the Fire Code requires chimneys, flues and flue pipes to be inspected at least every 12 months and after a chimney fire; insurers often ask for a WETT inspection of wood stoves.": {
         "de": "Kanada (Ontario): Die Brandschutzverordnung schreibt vor, Schornsteine, Rauchzüge und Rauchrohre mindestens alle 12 Monate und nach einem Schornsteinbrand zu prüfen; Versicherer verlangen für Holzöfen oft eine WETT-Inspektion.",
@@ -19547,6 +20327,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다(온타리오주): 소방법에 따라 굴뚝, 연도, 연통은 최소 12개월마다, 그리고 굴뚝 화재 후에 점검해야 합니다. 보험사는 장작 난로에 대해 WETT 점검을 요구하는 경우가 많습니다.",
         "tr": "Kanada (Ontario): yangın yönetmeliği bacaların, duman kanallarının ve duman borularının en az 12 ayda bir ve bir baca yangınından sonra denetlenmesini şart koşar; sigorta şirketleri odun sobaları için çoğu zaman WETT denetimi ister.",
         "sk": "Kanada (Ontário): požiarny poriadok vyžaduje kontrolu komínov, dymovodov a dymovodných rúr aspoň každých 12 mesiacov a po požiari komína; poisťovne pri kachliach na drevo často žiadajú kontrolu WETT.",
+        "sl": "Kanada (Ontario): požarni predpisi zahtevajo pregled dimnikov, dimovodov in dimnih cevi najmanj vsakih 12 mesecev in po dimniškem požaru; zavarovalnice pri pečeh na drva pogosto zahtevajo pregled WETT.",
     },
     "Canada (Ontario): with a fuel-burning appliance, a fireplace or an attached garage, CO alarms are required next to every sleeping area.": {
         "de": "Kanada (Ontario): Bei einem brennstoffbetriebenen Gerät, einem Kamin oder einer angebauten Garage sind CO-Melder neben jedem Schlafbereich Pflicht.",
@@ -19572,6 +20353,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다(온타리오주): 연료 연소 기기, 벽난로 또는 부속 차고가 있으면 모든 침실 구역 옆에 CO 경보기를 설치해야 합니다.",
         "tr": "Kanada (Ontario): yakıt yakan bir cihaz, şömine veya bitişik garaj varsa her yatak odası bölümünün yanında CO dedektörü zorunludur.",
         "sk": "Kanada (Ontário): pri spotrebiči na palivo, krbe alebo pripojenej garáži sú povinné detektory CO pri každej spálni.",
+        "sl": "Kanada (Ontario): kjer je kurilna naprava, kamin ali prizidana garaža, so javljalniki ogljikovega monoksida obvezni ob vsakem spalnem delu.",
     },
     "Canada (Quebec): pump out at least every 2 years for a home lived in all year, every 4 years for a seasonal one.": {
         "de": "Kanada (Québec): mindestens alle 2 Jahre abpumpen bei ganzjährig bewohnten Häusern, alle 4 Jahre bei saisonal genutzten.",
@@ -19597,6 +20379,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다(퀘벡주): 연중 거주하는 주택은 최소 2년마다, 계절용 주택은 4년마다 정화조를 비우세요.",
         "tr": "Kanada (Québec): yıl boyu oturulan evlerde en az 2 yılda bir, mevsimlik evlerde 4 yılda bir boşaltılmalıdır.",
         "sk": "Kanada (Québec): vyvážajte aspoň každé 2 roky pri celoročne obývanom dome, každé 4 roky pri sezónnom.",
+        "sl": "Kanada (Quebec): praznite najmanj vsaki 2 leti pri domu, naseljenem vse leto, vsaka 4 leta pri sezonskem.",
     },
     "Canada: Montréal requires backwater valves in new buildings and advises checking them twice a year; Winnipeg requires them in homes built after 1979, and Toronto subsidises them.": {
         "de": "Kanada: Montreal schreibt Rückstauklappen in Neubauten vor und rät, sie zweimal im Jahr zu prüfen; Winnipeg verlangt sie in Häusern, die nach 1979 gebaut wurden, und Toronto bezuschusst sie.",
@@ -19622,6 +20405,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다: 몬트리올은 신축 건물에 역류 방지 밸브를 의무화하고 연 2회 점검을 권장합니다. 위니펙은 1979년 이후 지어진 주택에 의무화했고, 토론토는 설치 보조금을 지원합니다.",
         "tr": "Kanada: Montréal yeni binalarda geri akış valfini zorunlu tutar ve yılda iki kez kontrol edilmesini önerir; Winnipeg 1979'dan sonra yapılan evlerde zorunlu tutar, Toronto ise sübvanse eder.",
         "sk": "Kanada: Montréal vyžaduje spätné klapky v nových budovách a odporúča kontrolovať ich dvakrát ročne; Winnipeg ich vyžaduje v domoch postavených po roku 1979 a Toronto na ne prispieva.",
+        "sl": "Kanada: Montreal zahteva protipovratne ventile v novogradnjah in priporoča, da jih preverite dvakrat letno; Winnipeg jih zahteva v domovih, zgrajenih po letu 1979, Toronto pa jih subvencionira.",
     },
     "Canada: Newfoundland and Labrador limit the life of single-wall steel tanks to 10–25 years, Prince Edward Island stops deliveries after the expiry year on the tank tag, and in Ontario the fuel distributor inspects the tank at least every 10 years.": {
         "de": "Kanada: Neufundland und Labrador begrenzt die Lebensdauer einwandiger Stahltanks auf 10–25 Jahre, auf der Prinz-Edward-Insel wird nach dem Ablaufjahr auf dem Tankschild nicht mehr beliefert, und in Ontario prüft der Brennstofflieferant den Tank mindestens alle 10 Jahre.",
@@ -19647,6 +20431,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다: 뉴펀들랜드 래브라도주는 단일벽 강철 탱크의 사용 연한을 10–25년으로 제한하고, 프린스에드워드아일랜드주는 탱크 명판에 적힌 만료 연도가 지나면 연료 공급을 중단하며, 온타리오주에서는 연료 공급업체가 최소 10년마다 탱크를 점검합니다.",
         "tr": "Kanada: Newfoundland ve Labrador tek cidarlı çelik tankların kullanım ömrünü 10–25 yılla sınırlar, Prens Edward Adası tank etiketindeki son kullanma yılından sonra teslimatı durdurur, Ontario'da ise yakıt dağıtıcısı tankı en az 10 yılda bir denetler.",
         "sk": "Kanada: Newfoundland a Labrador obmedzujú životnosť jednoplášťových oceľových nádrží na 10 – 25 rokov, Ostrov princa Eduarda zastaví dodávky po roku exspirácie na štítku nádrže a v Ontáriu kontroluje nádrž distribútor paliva aspoň každých 10 rokov.",
+        "sl": "Kanada: Nova Fundlandija in Labrador omejuje življenjsko dobo enoplaščnih jeklenih rezervoarjev na 10–25 let, Otok princa Edvarda ustavi dobave po letu izteka na ploščici rezervoarja, v Ontariu pa distributer goriva pregleda rezervoar najmanj vsakih 10 let.",
     },
     "Canada: Ontario's Fire Code requires a smoke alarm on every storey and outside sleeping areas, owner-occupied homes included; Saskatchewan and Yukon require smoke and CO alarms too, Quebec leaves it to the municipalities.": {
         "de": "Kanada: Die Brandschutzverordnung von Ontario verlangt einen Rauchmelder auf jeder Etage und vor den Schlafbereichen, auch in selbst genutztem Wohneigentum; Saskatchewan und Yukon schreiben ebenfalls Rauch- und CO-Melder vor, Québec überlässt es den Gemeinden.",
@@ -19672,6 +20457,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다: 온타리오주 소방법은 자가 거주 주택을 포함해 모든 층과 침실 구역 바깥에 연기 경보기를 의무화합니다. 서스캐처원주와 유콘 준주도 연기 경보기와 CO 경보기를 의무화하고, 퀘벡주는 지방 자치 단체에 맡깁니다.",
         "tr": "Kanada: Ontario yangın yönetmeliği, ev sahibinin oturduğu konutlar dahil, her katta ve yatak odası bölümlerinin dışında duman dedektörünü zorunlu tutar; Saskatchewan ve Yukon da duman ve CO dedektörlerini zorunlu tutar, Québec ise bunu belediyelere bırakır.",
         "sk": "Kanada: požiarny poriadok Ontária vyžaduje detektor dymu na každom podlaží a pred spálňami, aj v domoch obývaných vlastníkom; Saskatchewan a Yukon vyžadujú aj detektory dymu a CO, Québec to necháva na obce.",
+        "sl": "Kanada: požarni predpisi Ontaria zahtevajo javljalnik dima v vsakem nadstropju in pred spalnimi deli, tudi v domovih, v katerih bivajo lastniki; Saskatchewan in Yukon prav tako zahtevata javljalnike dima in ogljikovega monoksida, Quebec to prepušča občinam.",
     },
     "Canada: Prince Edward Island inspects every year, Nova Scotia and New Brunswick every 2 years (new vehicles first after 3 years); the other provinces inspect only on sale or import.": {
         "de": "Kanada: Die Prinz-Edward-Insel prüft jährlich, Nova Scotia und New Brunswick alle 2 Jahre (Neufahrzeuge erstmals nach 3 Jahren); die übrigen Provinzen prüfen nur bei Verkauf oder Import.",
@@ -19697,6 +20483,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다: 프린스에드워드아일랜드주는 매년, 노바스코샤주와 뉴브런즈윅주는 2년마다(신차는 3년 후 첫 검사) 검사합니다. 다른 주는 매매나 수입 시에만 검사합니다.",
         "tr": "Kanada: Prens Edward Adası her yıl, Yeni İskoçya ve New Brunswick 2 yılda bir (yeni araçlar ilk kez 3 yıl sonra) muayene yapar; diğer eyaletler yalnızca satış veya ithalat sırasında muayene eder.",
         "sk": "Kanada: Ostrov princa Eduarda kontroluje každý rok, Nové Škótsko a Nový Brunšvik každé 2 roky (nové vozidlá prvýkrát po 3 rokoch); ostatné provincie kontrolujú len pri predaji alebo dovoze.",
+        "sl": "Kanada: Otok princa Edvarda pregleduje vsako leto, Nova Škotska in Novi Brunswick vsaki 2 leti (nova vozila prvič po 3 letih); druge province pregledujejo le ob prodaji ali uvozu.",
     },
     "Canada: Quebec requires winter tires from 1 December to 15 March; British Columbia requires winter tires (M+S or mountain snowflake, at least 3.5 mm tread) on signed routes from 1 October to 30 April.": {
         "de": "Kanada: Québec schreibt Winterreifen vom 1. Dezember bis 15. März vor; British Columbia verlangt auf ausgeschilderten Strecken vom 1. Oktober bis 30. April Winterreifen (M+S oder Alpine-Symbol, mindestens 3,5 mm Profil).",
@@ -19722,6 +20509,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐나다: 퀘벡주는 12월 1일부터 3월 15일까지 겨울 타이어를 의무화하고, 브리티시컬럼비아주는 표지판이 있는 도로에서 10월 1일부터 4월 30일까지 겨울 타이어(M+S 또는 산 모양 눈꽃 표시, 트레드 깊이 최소 3.5 mm)를 의무화합니다.",
         "tr": "Kanada: Québec 1 Aralık–15 Mart arasında kış lastiğini zorunlu tutar; Britanya Kolumbiyası işaretli yollarda 1 Ekim–30 Nisan arasında kış lastiği (M+S veya dağ-kar tanesi sembolü, en az 3,5 mm diş derinliği) ister.",
         "sk": "Kanada: Québec vyžaduje zimné pneumatiky od 1. decembra do 15. marca; Britská Kolumbia vyžaduje zimné pneumatiky (M+S alebo symbol horskej vločky, dezén aspoň 3,5 mm) na označených trasách od 1. októbra do 30. apríla.",
+        "sl": "Kanada: Quebec zahteva zimske pnevmatike od 1. decembra do 15. marca; Britanska Kolumbija zahteva zimske pnevmatike (M+S ali simbol gore s snežinko, profil najmanj 3,5 mm) na označenih cestah od 1. oktobra do 30. aprila.",
     },
     "Check Backwater Valve": {
         "de": "Rückstauklappe prüfen",
@@ -19747,6 +20535,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "역류 방지 밸브 점검",
         "tr": "Geri Akış Valfini Kontrol Et",
         "sk": "Skontrolovať spätnú klapku",
+        "sl": "Preveri protipovratni ventil",
     },
     "Florida: a wind-mitigation inspection (valid for up to 5 years) can lower the home-insurance premium.": {
         "de": "Florida: Eine Sturmschutz-Begutachtung (wind mitigation, bis zu 5 Jahre gültig) kann die Prämie der Wohngebäudeversicherung senken.",
@@ -19772,6 +20561,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "플로리다주: 내풍 점검(wind mitigation, 최대 5년 유효)을 받으면 주택 보험료가 낮아질 수 있습니다.",
         "tr": "Florida: rüzgâr dayanımı denetimi (wind mitigation, 5 yıla kadar geçerli) konut sigortası primini düşürebilir.",
         "sk": "Florida: kontrola odolnosti proti vetru (platná až 5 rokov) môže znížiť poistné na dom.",
+        "sl": "Florida: pregled odpornosti proti vetru (velja do 5 let) lahko zniža premijo zavarovanja doma.",
     },
     "Open the clean-out cover, clear any debris and make sure the flap moves freely — a stuck valve lets sewage back into the basement.": {
         "de": "Revisionsdeckel öffnen, Ablagerungen entfernen und prüfen, ob sich die Klappe frei bewegt — eine festsitzende Klappe lässt Abwasser in den Keller zurückfließen.",
@@ -19797,6 +20587,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "청소구 덮개를 열고 이물질을 제거한 뒤 플랩이 자유롭게 움직이는지 확인하세요 — 밸브가 걸려 있으면 오수가 지하실로 역류합니다.",
         "tr": "Temizleme kapağını açın, birikintileri temizleyin ve klapenin serbestçe hareket ettiğinden emin olun — sıkışmış bir valf atık suyun bodruma geri dolmasına yol açar.",
         "sk": "Otvorte revízny kryt, odstráňte nečistoty a uistite sa, že sa klapka voľne pohybuje – zaseknutá klapka pustí splašky späť do pivnice.",
+        "sl": "Odprite revizijski pokrov, odstranite morebitno umazanijo in se prepričajte, da se loputa prosto premika – zataknjen ventil spusti odplake nazaj v klet.",
     },
     "US (NFPA): test smoke alarms every month and replace them after 10 years; California, New York, Maryland and Illinois require sealed 10-year batteries in battery-only alarms.": {
         "de": "USA (NFPA): Rauchmelder jeden Monat testen und nach 10 Jahren austauschen; Kalifornien, New York, Maryland und Illinois schreiben bei rein batteriebetriebenen Meldern fest verbaute 10-Jahres-Batterien vor.",
@@ -19822,6 +20613,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미국(NFPA): 연기 경보기는 매달 테스트하고 10년이 지나면 교체하세요. 캘리포니아, 뉴욕, 메릴랜드, 일리노이주는 배터리 전용 경보기에 밀봉형 10년 배터리를 의무화합니다.",
         "tr": "ABD (NFPA): duman dedektörlerini her ay test edin ve 10 yıl sonra değiştirin; Kaliforniya, New York, Maryland ve Illinois yalnızca pille çalışan dedektörlerde mühürlü 10 yıllık pil şartı koyar.",
         "sk": "USA (NFPA): detektory dymu testujte každý mesiac a po 10 rokoch ich vymeňte; Kalifornia, New York, Maryland a Illinois vyžadujú v detektoroch len na batérie zapečatené 10-ročné batérie.",
+        "sl": "ZDA (NFPA): javljalnike dima preverite vsak mesec in jih zamenjajte po 10 letih; Kalifornija, New York, Maryland in Illinois zahtevajo zapečatene 10-letne baterije v javljalnikih, ki delujejo samo na baterije.",
     },
     "US: California requires every water heater to be strapped (Health and Safety Code 19211) and the seller to certify it; Washington requires straps on new or replaced water heaters.": {
         "de": "USA: Kalifornien schreibt vor, dass jeder Warmwasserbereiter mit Haltegurten gesichert ist (Health and Safety Code 19211) und der Verkäufer dies bescheinigt; der Bundesstaat Washington verlangt Haltegurte bei neuen oder ausgetauschten Warmwasserbereitern.",
@@ -19847,6 +20639,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미국: 캘리포니아주는 모든 온수기를 스트랩으로 고정하고(Health and Safety Code 19211) 매도인이 이를 증명하도록 의무화합니다. 워싱턴주는 신규 설치하거나 교체한 온수기에 스트랩을 의무화합니다.",
         "tr": "ABD: Kaliforniya her su ısıtıcısının kayışla sabitlenmesini (Health and Safety Code 19211) ve satıcının bunu belgelemesini şart koşar; Washington eyaleti yeni veya değiştirilen su ısıtıcılarında kayış ister.",
         "sk": "USA: Kalifornia vyžaduje upevnenie každého ohrievača vody popruhmi (Health and Safety Code 19211) a potvrdenie od predávajúceho; Washington vyžaduje popruhy pri nových alebo vymenených ohrievačoch vody.",
+        "sl": "ZDA: Kalifornija zahteva, da je vsak grelnik vode pritrjen s trakovi (Health and Safety Code 19211) in da prodajalec to potrdi; Washington zahteva trakove pri novih ali zamenjanih grelnikih vode.",
     },
     "US: California, New York, Illinois, Minnesota, Wisconsin, Massachusetts, Alaska and DC require CO alarms in existing homes with a fuel-burning appliance or an attached garage.": {
         "de": "USA: Kalifornien, New York, Illinois, Minnesota, Wisconsin, Massachusetts, Alaska und DC schreiben CO-Melder auch in bestehenden Wohnhäusern mit einem brennstoffbetriebenen Gerät oder einer angebauten Garage vor.",
@@ -19872,6 +20665,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미국: 캘리포니아, 뉴욕, 일리노이, 미네소타, 위스콘신, 매사추세츠, 알래스카주와 DC는 연료 연소 기기나 부속 차고가 있는 기존 주택에 CO 경보기를 의무화합니다.",
         "tr": "ABD: Kaliforniya, New York, Illinois, Minnesota, Wisconsin, Massachusetts, Alaska ve DC, yakıt yakan bir cihazı veya bitişik garajı olan mevcut konutlarda CO dedektörünü zorunlu tutar.",
         "sk": "USA: Kalifornia, New York, Illinois, Minnesota, Wisconsin, Massachusetts, Aljaška a DC vyžadujú detektory CO v existujúcich domoch so spotrebičom na palivo alebo pripojenou garážou.",
+        "sl": "ZDA: Kalifornija, New York, Illinois, Minnesota, Wisconsin, Massachusetts, Aljaska in DC zahtevajo javljalnike ogljikovega monoksida v obstoječih domovih s kurilno napravo ali prizidano garažo.",
     },
     "US: Washington requires an inspection every 3 years for gravity systems and every year for all others, Wisconsin a visual inspection at least every 3 years; Massachusetts (Title 5) and Delaware inspect when the house is sold.": {
         "de": "USA: Der Bundesstaat Washington verlangt alle 3 Jahre eine Inspektion bei Schwerkraftanlagen und jährlich bei allen anderen, Wisconsin mindestens alle 3 Jahre eine Sichtprüfung; Massachusetts (Title 5) und Delaware prüfen beim Verkauf des Hauses.",
@@ -19897,6 +20691,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미국: 워싱턴주는 중력식 시스템은 3년마다, 그 밖의 모든 시스템은 매년 점검을 요구하고, 위스콘신주는 최소 3년마다 육안 점검을 요구합니다. 매사추세츠주(Title 5)와 델라웨어주는 주택 매매 시 점검합니다.",
         "tr": "ABD: Washington eyaleti yerçekimiyle çalışan sistemler için 3 yılda bir, diğer tüm sistemler için her yıl denetim ister, Wisconsin en az 3 yılda bir gözle kontrol ister; Massachusetts (Title 5) ve Delaware ev satılırken denetler.",
         "sk": "USA: Washington vyžaduje kontrolu každé 3 roky pri gravitačných systémoch a každý rok pri všetkých ostatných, Wisconsin vizuálnu kontrolu aspoň každé 3 roky; Massachusetts (Title 5) a Delaware kontrolujú pri predaji domu.",
+        "sl": "ZDA: Washington zahteva pregled vsaka 3 leta pri gravitacijskih sistemih in vsako leto pri vseh drugih, Wisconsin vizualni pregled najmanj vsaka 3 leta; Massachusetts (Title 5) in Delaware pregledujeta ob prodaji hiše.",
     },
     "US: aerobic treatment units need a maintenance contract — Texas: a service report every 4 months (6 with remote monitoring), Florida: an inspection twice a year; Maryland: nitrogen-removal units every year.": {
         "de": "USA: Belüftete Kleinkläranlagen brauchen einen Wartungsvertrag — Texas: alle 4 Monate ein Wartungsbericht (mit Fernüberwachung alle 6), Florida: zweimal jährlich eine Inspektion; Maryland: Anlagen mit Stickstoffentfernung jährlich.",
@@ -19922,6 +20717,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미국: 호기성 처리 장치는 유지보수 계약이 필요합니다 — 텍사스주: 4개월마다 정비 보고서(원격 모니터링 시 6개월마다), 플로리다주: 연 2회 점검, 메릴랜드주: 질소 제거 장치는 매년.",
         "tr": "ABD: aerobik arıtma üniteleri için bakım sözleşmesi gerekir — Teksas: 4 ayda bir servis raporu (uzaktan izlemeyle 6 ayda bir), Florida: yılda iki kez denetim; Maryland: azot giderme üniteleri her yıl.",
         "sk": "USA: aeróbne čistiarne potrebujú zmluvu o údržbe – Texas: servisná správa každé 4 mesiace (6 pri vzdialenom monitorovaní), Florida: kontrola dvakrát ročne; Maryland: jednotky na odstraňovanie dusíka každý rok.",
+        "sl": "ZDA: aerobne čistilne naprave potrebujejo pogodbo o vzdrževanju – Teksas: servisno poročilo vsake 4 mesece (vsakih 6 pri nadzoru na daljavo), Florida: pregled dvakrat letno; Maryland: naprave za odstranjevanje dušika vsako leto.",
     },
     "US: depends on the state — a yearly safety inspection in e.g. New York, Pennsylvania, Massachusetts, Virginia, North Carolina, Maine, Vermont, Hawaii and Delaware, every 2 years in West Virginia, Missouri and Rhode Island, only emissions tests in California, New Jersey, Connecticut, DC and some counties; about 20 states have no periodic test.": {
         "de": "USA: je nach Bundesstaat — eine jährliche Sicherheitsprüfung z. B. in New York, Pennsylvania, Massachusetts, Virginia, North Carolina, Maine, Vermont, Hawaii und Delaware, alle 2 Jahre in West Virginia, Missouri und Rhode Island, nur Abgastests in Kalifornien, New Jersey, Connecticut, DC und einigen Countys; rund 20 Bundesstaaten haben keine regelmäßige Prüfung.",
@@ -19947,6 +20743,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미국: 주마다 다릅니다 — 예를 들어 뉴욕, 펜실베이니아, 매사추세츠, 버지니아, 노스캐롤라이나, 메인, 버몬트, 하와이, 델라웨어주는 매년 안전 검사, 웨스트버지니아, 미주리, 로드아일랜드주는 2년마다, 캘리포니아, 뉴저지, 코네티컷주와 DC 및 일부 카운티는 배출가스 검사만 실시하며, 약 20개 주는 정기 검사가 없습니다.",
         "tr": "ABD: eyalete göre değişir — ör. New York, Pensilvanya, Massachusetts, Virginia, Kuzey Karolina, Maine, Vermont, Hawaii ve Delaware'de yıllık güvenlik muayenesi, Batı Virginia, Missouri ve Rhode Island'da 2 yılda bir, Kaliforniya, New Jersey, Connecticut, DC ve bazı ilçelerde yalnızca emisyon testi; yaklaşık 20 eyalette periyodik muayene yoktur.",
         "sk": "USA: závisí od štátu – ročná bezpečnostná kontrola napr. v New Yorku, Pensylvánii, Massachusetts, Virgínii, Severnej Karolíne, Maine, Vermonte, na Havaji a v Delaware, každé 2 roky v Západnej Virgínii, Missouri a na Rhode Islande, len emisné testy v Kalifornii, New Jersey, Connecticute, DC a niektorých okresoch; asi 20 štátov nemá pravidelnú kontrolu.",
+        "sl": "ZDA: odvisno od zvezne države – letni varnostni pregled imajo npr. New York, Pensilvanija, Massachusetts, Virginija, Severna Karolina, Maine, Vermont, Havaji in Delaware, vsaki 2 leti Zahodna Virginija, Misuri in Rhode Island, samo meritve emisij Kalifornija, New Jersey, Connecticut, DC in nekatera okrožja; približno 20 zveznih držav nima rednega pregleda.",
     },
     # ── Catalog round 15 task names (2.95) ─────────────────────────────────
     "Refill Fabric Softener": {
@@ -19973,6 +20770,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "섬유유연제 보충",
         "tr": "Yumuşatıcı Doldur",
         "sk": "Doplniť aviváž",
+        "sl": "Dopolni mehčalec za perilo",
     },
     "Replace Cleaning Cartridge": {
         "de": "Reinigungskartusche ersetzen",
@@ -19998,6 +20796,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "세척 카트리지 교체",
         "tr": "Temizleme Kartuşunu Değiştir",
         "sk": "Vymeniť čistiacu kartušu",
+        "sl": "Zamenjaj čistilno kartušo",
     },
     "Replace Odor Eliminator": {
         "de": "Geruchsentferner ersetzen",
@@ -20023,6 +20822,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "탈취제 교체",
         "tr": "Koku Gidericiyi Değiştir",
         "sk": "Vymeniť pohlcovač zápachu",
+        "sl": "Zamenjaj odstranjevalec vonjav",
     },
     "Replace Cutting Disc": {
         "de": "Messerscheibe ersetzen",
@@ -20048,6 +20848,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "커팅 디스크 교체",
         "tr": "Kesme Diskini Değiştir",
         "sk": "Vymeniť rezací kotúč",
+        "sl": "Zamenjaj rezalni disk",
     },
     "Replace Edge Trimmer Blade": {
         "de": "Kantenschneider-Messer ersetzen",
@@ -20073,6 +20874,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가장자리 트리머 칼날 교체",
         "tr": "Kenar Kesici Bıçağını Değiştir",
         "sk": "Vymeniť nôž zastrihávača okrajov",
+        "sl": "Zamenjaj rezilo obrezovalnika robov",
     },
     "Replace Edge Trimmer Disc": {
         "de": "Kantenschneider-Scheibe ersetzen",
@@ -20098,6 +20900,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가장자리 트리머 디스크 교체",
         "tr": "Kenar Kesici Diskini Değiştir",
         "sk": "Vymeniť kotúč zastrihávača okrajov",
+        "sl": "Zamenjaj disk obrezovalnika robov",
     },
     "Replace Cleaning Brush": {
         "de": "Reinigungsbürste ersetzen",
@@ -20123,6 +20926,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "청소 브러시 교체",
         "tr": "Temizleme Fırçasını Değiştir",
         "sk": "Vymeniť čistiacu kefu",
+        "sl": "Zamenjaj čistilno krtačo",
     },
     "Replace pH Canister": {
         "de": "pH-Kanister ersetzen",
@@ -20148,6 +20952,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "pH 약품통 교체",
         "tr": "pH Bidonunu Değiştir",
         "sk": "Vymeniť nádobku pH",
+        "sl": "Zamenjaj posodo za pH",
     },
     "Replace Chlorine Canister": {
         "de": "Chlorkanister ersetzen",
@@ -20173,6 +20978,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "염소 약품통 교체",
         "tr": "Klor Bidonunu Değiştir",
         "sk": "Vymeniť nádobku chlóru",
+        "sl": "Zamenjaj posodo za klor",
     },
     # ── Catalog round 16 task names ─────────────────────────────────
     "Replace Ozonator": {
@@ -20199,6 +21005,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오존 발생기 교체",
         "tr": "Ozon Jeneratörünü Değiştir",
         "sk": "Vymeniť ozonizátor",
+        "sl": "Zamenjaj ozonator",
     },
     "Replace Vision Cartridge": {
         "de": "Vision-Kartusche ersetzen",
@@ -20224,6 +21031,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "Vision 카트리지 교체",
         "tr": "Vision Kartuşunu Değiştir",
         "sk": "Vymeniť kartušu Vision",
+        "sl": "Zamenjaj kartušo Vision",
     },
     # ── Catalog round 17 task names ─────────────────────────────────
     "Replace Squeegee": {
@@ -20250,6 +21058,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스퀴지 교체",
         "tr": "Silecek Lastiğini Değiştir",
         "sk": "Vymeniť stierku",
+        "sl": "Zamenjaj strgalo",
     },
     "Clean Dirty Water Tank": {
         "de": "Schmutzwassertank reinigen",
@@ -20275,6 +21084,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오수 탱크 청소",
         "tr": "Kirli Su Tankını Temizle",
         "sk": "Vyčistiť nádrž na špinavú vodu",
+        "sl": "Očisti posodo za umazano vodo",
     },
     "Clean Dirty Water Channel": {
         "de": "Schmutzwasserkanal reinigen",
@@ -20300,6 +21110,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오수 통로 청소",
         "tr": "Kirli Su Kanalını Temizle",
         "sk": "Vyčistiť kanálik špinavej vody",
+        "sl": "Očisti kanal za umazano vodo",
     },
     "Clean Wheels": {
         "de": "Räder reinigen",
@@ -20325,6 +21136,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "바퀴 청소",
         "tr": "Tekerlekleri Temizle",
         "sk": "Vyčistiť kolieska",
+        "sl": "Očisti kolesa",
     },
     "Replace Scale Inhibitor": {
         "de": "Kalkschutzmodul ersetzen",
@@ -20350,6 +21162,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스케일 방지제 교체",
         "tr": "Kireç Önleyiciyi Değiştir",
         "sk": "Vymeniť inhibítor vodného kameňa",
+        "sl": "Zamenjaj zaviralec vodnega kamna",
     },
     "Clean Fluffing Roller": {
         "de": "Auflockerungswalze reinigen",
@@ -20375,6 +21188,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "플러핑 롤러 청소",
         "tr": "Kabartma Silindirini Temizle",
         "sk": "Vyčistiť načechrávací valček",
+        "sl": "Očisti rahljalni valj",
     },
     "Clean Roller Mop Filter": {
         "de": "Walzenmopp-Filter reinigen",
@@ -20400,6 +21214,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "롤러 걸레 필터 청소",
         "tr": "Rulo Paspas Filtresini Temizle",
         "sk": "Vyčistiť filter valcového mopu",
+        "sl": "Očisti filter valjastega mopa",
     },
     "Clean Water Outlet Filter": {
         "de": "Wasserauslassfilter reinigen",
@@ -20425,6 +21240,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "출수구 필터 청소",
         "tr": "Su Çıkış Filtresini Temizle",
         "sk": "Vyčistiť filter výstupu vody",
+        "sl": "Očisti filter iztoka vode",
     },
     # ── Bins & Recycling template (forum request) ─────────────────────
     "Bins & Recycling": {
@@ -20451,6 +21267,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "쓰레기통 및 재활용",
         "tr": "Çöp Kutuları ve Geri Dönüşüm",
         "sk": "Smetné nádoby a triedenie odpadu",
+        "sl": "Zabojniki za odpadke in recikliranje",
     },
     "Put the Bins Out": {
         "de": "Mülltonnen rausstellen",
@@ -20476,6 +21293,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "쓰레기통 내놓기",
         "tr": "Çöp Kutularını Dışarı Çıkar",
         "sk": "Vyložiť smetné nádoby",
+        "sl": "Postavi zabojnike ven",
     },
     "Clean the Bins": {
         "de": "Mülltonnen reinigen",
@@ -20501,6 +21319,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "쓰레기통 청소",
         "tr": "Çöp Kutularını Temizle",
         "sk": "Umyť smetné nádoby",
+        "sl": "Očisti zabojnike",
     },
     "Pickup day: set the schedule type to “Weekdays” and tick the day you put the bins out, or to “Calendar entity” to follow a waste collection calendar (offset -1 = the evening before).": {
         "de": "Abholtag: als Planungsart „Wochentage“ wählen und den Tag ankreuzen, an dem die Tonnen rausgestellt werden, oder „Kalender-Entität“, um einem Abfallkalender zu folgen (Versatz -1 = am Vorabend).",
@@ -20526,6 +21345,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수거일: 일정 유형에서 '요일'을 선택하고 쓰레기통을 내놓는 요일을 체크하거나, '캘린더 엔티티'를 선택해 쓰레기 수거 캘린더를 따르세요(오프셋 -1 = 전날 저녁).",
         "tr": "Toplama günü: zamanlama türü olarak “Haftanın günleri”ni seçip kutuları dışarı çıkardığınız günü işaretleyin ya da bir çöp toplama takvimini izlemek için “Takvim varlığı”nı seçin (kaydırma -1 = bir önceki akşam).",
         "sk": "Deň odvozu: nastavte typ plánu na „Dni v týždni“ a zaškrtnite deň, keď nádoby vykladáte, alebo na „Entita kalendára“, aby sa riadil kalendárom odvozu odpadu (posun -1 = večer predtým).",
+        "sl": "Dan odvoza: vrsto urnika nastavite na »Dnevi v tednu« in označite dan, ko zabojnike postavite ven, ali na »Koledarska entiteta«, da sledi koledarju odvoza odpadkov (zamik -1 = večer prej).",
     },
     "Run Cleaning Program": {
         "de": "Reinigungsprogramm ausführen",
@@ -20551,6 +21371,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "세척 프로그램 실행",
         "tr": "Temizlik Programını Çalıştır",
         "sk": "Spustiť čistiaci program",
+        "sl": "Zaženi čistilni program",
     },
     "Clean Milk System": {
         "de": "Milchsystem reinigen",
@@ -20576,6 +21397,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "우유 시스템 세척",
         "tr": "Süt Sistemini Temizle",
         "sk": "Vyčistiť mliečny systém",
+        "sl": "Očisti sistem za mleko",
     },
     "Replace Fragrance Cartridge": {
         "de": "Duftkartusche ersetzen",
@@ -20601,6 +21423,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "향 카트리지 교체",
         "tr": "Koku Kartuşunu Değiştir",
         "sk": "Vymeniť vonnú kartušu",
+        "sl": "Zamenjaj dišavno kartušo",
     },
     "Replace Softener Resin": {
         "de": "Enthärterharz ersetzen",
@@ -20626,6 +21449,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연수기 수지 교체",
         "tr": "Yumuşatıcı Reçinesini Değiştir",
         "sk": "Vymeniť živicu zmäkčovača",
+        "sl": "Zamenjaj smolo mehčalca",
     },
     # ── 2.118 (D#85): verb-first task names. The old names above stay: they are
     # the task keys (TaskTemplate.key) and what tasks made before still read. ──
@@ -20653,6 +21477,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브레이크 조정",
         "tr": "Frenleri Ayarla",
         "sk": "Nastaviť brzdy",
+        "sl": "Nastavi zavore",
     },
     "Aerate Lawn": {
         "de": "Rasen aerifizieren",
@@ -20678,6 +21503,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 통기 작업(에어레이션)",
         "tr": "Çimi Havalandır",
         "sk": "Prevzdušniť trávnik",
+        "sl": "Prezrači trato",
     },
     "Backwash Filter": {
         "de": "Filter rückspülen",
@@ -20703,6 +21529,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필터 역세척",
         "tr": "Filtreyi Ters Yıka",
         "sk": "Spätne prepláchnuť filter",
+        "sl": "Povratno izperi filter",
     },
     "Book Annual Inspection": {
         "de": "Jahresinspektion vereinbaren",
@@ -20728,6 +21555,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연간 점검 예약",
         "tr": "Yıllık Kontrol Randevusu Al",
         "sk": "Objednať ročnú kontrolu",
+        "sl": "Naroči letni pregled",
     },
     "Book Annual Service": {
         "de": "Jahresservice vereinbaren",
@@ -20753,6 +21581,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "연간 정비 예약",
         "tr": "Yıllık Servis Randevusu Al",
         "sk": "Objednať ročný servis",
+        "sl": "Naroči letni servis",
     },
     "Book Chimney Sweep": {
         "de": "Schornsteinfeger-Termin vereinbaren",
@@ -20778,6 +21607,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "굴뚝 청소 예약",
         "tr": "Baca Temizliği Randevusu Al",
         "sk": "Objednať kominára",
+        "sl": "Naroči dimnikarja",
     },
     "Book Damp and Habitation Check": {
         "de": "Feuchtigkeits- und Dichtigkeitsprüfung vereinbaren",
@@ -20803,6 +21633,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "습기 측정 및 거주 공간 점검 예약",
         "tr": "Nem ve Yaşam Alanı Kontrolü Randevusu Al",
         "sk": "Objednať kontrolu vlhkosti obytnej časti",
+        "sl": "Naroči pregled vlage in bivalnega dela",
     },
     "Book Electrical Installation Inspection": {
         "de": "Prüfung der Elektroinstallation beauftragen",
@@ -20828,6 +21659,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전기 설비 점검 예약",
         "tr": "Elektrik Tesisatı Denetimi Randevusu Al",
         "sk": "Objednať revíziu elektroinštalácie",
+        "sl": "Naroči pregled električne inštalacije",
     },
     "Book Electrical Safety Inspection": {
         "de": "Elektrische Sicherheitsprüfung beauftragen",
@@ -20853,6 +21685,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전기 안전 점검 예약",
         "tr": "Elektrik Güvenliği Denetimi Randevusu Al",
         "sk": "Objednať revíziu elektroinštalácie",
+        "sl": "Naroči pregled električne varnosti",
     },
     "Book Expert Inspection": {
         "de": "Sachverständigenprüfung beauftragen",
@@ -20878,6 +21711,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전문가 검사 예약",
         "tr": "Uzman Denetimi Randevusu Al",
         "sk": "Objednať odbornú kontrolu",
+        "sl": "Naroči izvedenski pregled",
     },
     "Book Gas Installation Inspection": {
         "de": "Prüfung der Gasinstallation beauftragen",
@@ -20903,6 +21737,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가스 설비 점검 예약",
         "tr": "Gaz Tesisatı Denetimi Randevusu Al",
         "sk": "Objednať revíziu plynovej inštalácie",
+        "sl": "Naroči pregled plinske inštalacije",
     },
     "Book Perimeter Pest Treatment": {
         "de": "Schädlingsbehandlung rund ums Haus beauftragen",
@@ -20928,6 +21763,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "건물 외곽 해충 방제 예약",
         "tr": "Bina Çevresi Haşere İlaçlaması Randevusu Al",
         "sk": "Objednať ošetrenie obvodu proti škodcom",
+        "sl": "Naroči zaščito pred škodljivci okoli hiše",
     },
     "Book Professional Check & Adjustment": {
         "de": "Fachliche Prüfung & Anpassung vereinbaren",
@@ -20953,6 +21789,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전문가 점검 및 조정 예약",
         "tr": "Profesyonel Kontrol ve Ayar Randevusu Al",
         "sk": "Objednať odbornú kontrolu a nastavenie",
+        "sl": "Naroči strokovni pregled in nastavitev",
     },
     "Book Professional Service": {
         "de": "Professionelle Wartung beauftragen",
@@ -20978,6 +21815,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전문가 정비 예약",
         "tr": "Profesyonel Servis Randevusu Al",
         "sk": "Objednať odborný servis",
+        "sl": "Naroči strokovni servis",
     },
     "Book Roadworthiness Test": {
         "de": "Hauptuntersuchung (HU) vereinbaren",
@@ -21003,6 +21841,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "자동차 검사 예약",
         "tr": "Araç Muayenesi Randevusu Al",
         "sk": "Objednať technickú kontrolu",
+        "sl": "Naroči tehnični pregled",
     },
     "Book Septic Inspection": {
         "de": "Klärgrubeninspektion beauftragen",
@@ -21028,6 +21867,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "정화조 점검 예약",
         "tr": "Foseptik Denetimi Randevusu Al",
         "sk": "Objednať kontrolu septiku",
+        "sl": "Naroči pregled greznice",
     },
     "Book Specialist Maintenance": {
         "de": "Fachbetrieb mit Wartung beauftragen",
@@ -21053,6 +21893,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "전문 업체 정비 예약",
         "tr": "Uzman Firmadan Bakım Randevusu Al",
         "sk": "Objednať údržbu odbornou firmou",
+        "sl": "Naroči vzdrževanje pri strokovnjaku",
     },
     "Book Termite Inspection": {
         "de": "Termiteninspektion beauftragen",
@@ -21078,6 +21919,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "흰개미 점검 예약",
         "tr": "Termit Denetimi Randevusu Al",
         "sk": "Objednať kontrolu termitov",
+        "sl": "Naroči pregled za termite",
     },
     "Change Brake Fluid": {
         "de": "Bremsflüssigkeit wechseln",
@@ -21103,6 +21945,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브레이크액 교환",
         "tr": "Fren Hidroliğini Değiştir",
         "sk": "Vymeniť brzdovú kvapalinu",
+        "sl": "Zamenjaj zavorno tekočino",
     },
     "Change Oil": {
         "de": "Öl wechseln",
@@ -21128,6 +21971,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "엔진 오일 교환",
         "tr": "Yağı Değiştir",
         "sk": "Vymeniť olej",
+        "sl": "Zamenjaj olje",
     },
     "Check 12V Battery": {
         "de": "12V-Batterie prüfen",
@@ -21153,6 +21997,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "12V 배터리 점검",
         "tr": "12V Aküyü Kontrol Et",
         "sk": "Skontrolovať 12V batériu",
+        "sl": "Preveri baterijo 12 V",
     },
     "Check Battery Charge for Storage": {
         "de": "Akku-Ladestand für die Lagerung prüfen",
@@ -21178,6 +22023,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "보관용 배터리 충전량 점검",
         "tr": "Depolama İçin Batarya Şarjını Kontrol Et",
         "sk": "Skontrolovať nabitie batérie pred uskladnením",
+        "sl": "Preveri napolnjenost baterije za shranjevanje",
     },
     "Check If Repotting Is Needed": {
         "de": "Umtopfbedarf prüfen",
@@ -21203,6 +22049,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "분갈이 필요 여부 점검",
         "tr": "Saksı Değişimi İhtiyacını Kontrol Et",
         "sk": "Skontrolovať, či treba presadiť",
+        "sl": "Preveri, ali je potrebno presajanje",
     },
     "Check Pump Oil": {
         "de": "Pumpenöl prüfen",
@@ -21228,6 +22075,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "펌프 오일 점검",
         "tr": "Pompa Yağını Kontrol Et",
         "sk": "Skontrolovať olej v čerpadle",
+        "sl": "Preveri olje v črpalki",
     },
     "Check Tire Pressure": {
         "de": "Reifendruck prüfen",
@@ -21253,6 +22101,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "타이어 공기압 점검",
         "tr": "Lastik Basıncını Kontrol Et",
         "sk": "Skontrolovať tlak v pneumatikách",
+        "sl": "Preveri tlak v pnevmatikah",
     },
     "Check for Mould in the Rainy Season": {
         "de": "In der Regenzeit auf Schimmel prüfen",
@@ -21278,6 +22127,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "장마철 곰팡이 점검",
         "tr": "Yağmur Mevsiminde Küf Kontrolü Yap",
         "sk": "Skontrolovať plesne v období dažďov",
+        "sl": "Preveri plesen v deževni dobi",
     },
     "Check for Refrigerant Leaks": {
         "de": "Kältemittelkreislauf auf Dichtheit prüfen",
@@ -21303,6 +22153,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "냉매 누설 점검",
         "tr": "Soğutucu Akışkan Kaçağını Kontrol Et",
         "sk": "Skontrolovať úniky chladiva",
+        "sl": "Preveri uhajanje hladilnega sredstva",
     },
     "Claim GHG Quota (THG-Quote)": {
         "de": "THG-Quote beantragen",
@@ -21328,6 +22179,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "온실가스 쿼터 신청 (THG-Quote)",
         "tr": "Sera Gazı Kotası Talep Et (THG-Quote)",
         "sk": "Uplatniť kvótu skleníkových plynov (THG-Quote)",
+        "sl": "Uveljavi kvoto toplogrednih plinov (THG-Quote)",
     },
     "Clean Condenser": {
         "de": "Kondensator reinigen",
@@ -21353,6 +22205,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "응축기 청소",
         "tr": "Kondenseri Temizle",
         "sk": "Vyčistiť kondenzátor",
+        "sl": "Očisti kondenzator",
     },
     "Clean Drum": {
         "de": "Trommel reinigen",
@@ -21378,6 +22231,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "드럼 세척",
         "tr": "Tamburu Temizle",
         "sk": "Vyčistiť bubon",
+        "sl": "Očisti boben",
     },
     "Clean Ducts": {
         "de": "Luftkanäle reinigen",
@@ -21403,6 +22257,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "덕트 청소",
         "tr": "Kanalları Temizle",
         "sk": "Vyčistiť potrubie",
+        "sl": "Očisti zračne kanale",
     },
     "Clean Filter": {
         "de": "Filter reinigen",
@@ -21428,6 +22283,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "필터 청소",
         "tr": "Filtreyi Temizle",
         "sk": "Vyčistiť filter",
+        "sl": "Očisti filter",
     },
     "Clean Lint Filter": {
         "de": "Flusensieb reinigen",
@@ -21453,6 +22309,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "보푸라기 필터 청소",
         "tr": "Hav Filtresini Temizle",
         "sk": "Vyčistiť filter na vlákna",
+        "sl": "Očisti filter za vlakna",
     },
     "Clean Nozzles and Filter": {
         "de": "Düsen und Filter reinigen",
@@ -21478,6 +22335,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노즐 및 필터 청소",
         "tr": "Nozulları ve Filtreyi Temizle",
         "sk": "Vyčistiť trysky a filter",
+        "sl": "Očisti šobe in filter",
     },
     "Clean Oven": {
         "de": "Backofen reinigen",
@@ -21503,6 +22361,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오븐 청소",
         "tr": "Fırını Temizle",
         "sk": "Vyčistiť rúru",
+        "sl": "Očisti pečico",
     },
     "Clean Pump Basket": {
         "de": "Pumpenkorb reinigen",
@@ -21528,6 +22387,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "펌프 바스켓 청소",
         "tr": "Pompa Sepetini Temizle",
         "sk": "Vyčistiť košík čerpadla",
+        "sl": "Očisti košarico črpalke",
     },
     "Clean Range Hood Filter": {
         "de": "Dunstabzugshauben-Filter reinigen",
@@ -21553,6 +22413,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "레인지 후드 필터 청소",
         "tr": "Davlumbaz Filtresini Temizle",
         "sk": "Vyčistiť filter digestora",
+        "sl": "Očisti filter kuhinjske nape",
     },
     "Clean Resin": {
         "de": "Harz reinigen",
@@ -21578,6 +22439,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "레진 세척",
         "tr": "Reçineyi Temizle",
         "sk": "Vyčistiť živicu",
+        "sl": "Očisti smolo",
     },
     "Clean Spray Arms": {
         "de": "Sprüharme reinigen",
@@ -21603,6 +22465,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "분사 암 청소",
         "tr": "Püskürtme Kollarını Temizle",
         "sk": "Vyčistiť ostrekovacie ramená",
+        "sl": "Očisti pršilne roke",
     },
     "Clean and Lubricate Chain": {
         "de": "Kette reinigen und schmieren",
@@ -21628,6 +22491,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "체인 청소 및 윤활",
         "tr": "Zinciri Temizle ve Yağla",
         "sk": "Vyčistiť a namazať reťaz",
+        "sl": "Očisti in namaži verigo",
     },
     "Descale": {
         "de": "Entkalken",
@@ -21653,6 +22517,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스케일 제거",
         "tr": "Kireci Çöz",
         "sk": "Odvápniť",
+        "sl": "Odstrani vodni kamen",
     },
     "Do a Partial Water Change": {
         "de": "Teilwasserwechsel durchführen",
@@ -21678,6 +22543,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "부분 물갈이",
         "tr": "Suyun Bir Kısmını Değiştir",
         "sk": "Čiastočne vymeniť vodu",
+        "sl": "Zamenjaj del vode",
     },
     "Fertilize Hedge": {
         "de": "Hecke düngen",
@@ -21703,6 +22569,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "산울타리 비료 주기",
         "tr": "Çiti Gübrele",
         "sk": "Pohnojiť živý plot",
+        "sl": "Pognoji živo mejo",
     },
     "Fertilize Lawn": {
         "de": "Rasen düngen",
@@ -21728,6 +22595,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 비료 주기",
         "tr": "Çimi Gübrele",
         "sk": "Pohnojiť trávnik",
+        "sl": "Pognoji trato",
     },
     "Fertilize Plants": {
         "de": "Pflanzen düngen",
@@ -21753,6 +22621,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "식물 비료 주기",
         "tr": "Bitkileri Gübrele",
         "sk": "Pohnojiť rastliny",
+        "sl": "Pognoji rastline",
     },
     "Free Up Disk Space": {
         "de": "Speicher aufräumen",
@@ -21778,6 +22647,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "저장 공간 정리",
         "tr": "Depolamayı Temizle",
         "sk": "Uvoľniť miesto na disku",
+        "sl": "Sprosti prostor na disku",
     },
     "Hone Knives": {
         "de": "Messer am Wetzstahl abziehen",
@@ -21803,6 +22673,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "칼날 세우기(호닝)",
         "tr": "Bıçaklara Masat Çek",
         "sk": "Obtiahnuť nože",
+        "sl": "Poravnaj rezila nožev",
     },
     "Inspect Anode Rod": {
         "de": "Anodenstab prüfen",
@@ -21828,6 +22699,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "애노드봉 점검",
         "tr": "Anot Çubuğunu Kontrol Et",
         "sk": "Skontrolovať anódovú tyč",
+        "sl": "Preglej zaščitno anodo",
     },
     "Inspect Brakes": {
         "de": "Bremsen prüfen",
@@ -21853,6 +22725,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브레이크 점검",
         "tr": "Frenleri Kontrol Et",
         "sk": "Skontrolovať brzdy",
+        "sl": "Preglej zavore",
     },
     "Inspect Door Seal": {
         "de": "Türdichtung prüfen",
@@ -21878,6 +22751,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "도어 패킹 점검",
         "tr": "Kapı Contasını Kontrol Et",
         "sk": "Skontrolovať tesnenie dvierok",
+        "sl": "Preglej tesnilo vrat",
     },
     "Inspect Roof": {
         "de": "Dach prüfen",
@@ -21903,6 +22777,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "지붕 점검",
         "tr": "Çatıyı Kontrol Et",
         "sk": "Skontrolovať strechu",
+        "sl": "Preglej streho",
     },
     "Inspect Seals": {
         "de": "Dichtungen prüfen",
@@ -21928,6 +22803,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "패킹 점검",
         "tr": "Contaları Kontrol Et",
         "sk": "Skontrolovať tesnenia",
+        "sl": "Preglej tesnila",
     },
     "Inspect Sprinkler Heads": {
         "de": "Sprinklerköpfe prüfen",
@@ -21953,6 +22829,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "스프링클러 헤드 점검",
         "tr": "Fıskiye Başlıklarını Kontrol Et",
         "sk": "Skontrolovať postrekovače",
+        "sl": "Preglej razpršilce",
     },
     "Inspect Tires": {
         "de": "Reifen prüfen",
@@ -21978,6 +22855,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "타이어 점검",
         "tr": "Lastikleri Kontrol Et",
         "sk": "Skontrolovať pneumatiky",
+        "sl": "Preglej pnevmatike",
     },
     "Inspect Vents": {
         "de": "Abluft prüfen",
@@ -22003,6 +22881,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "배기구 점검",
         "tr": "Havalandırmayı Kontrol Et",
         "sk": "Skontrolovať odvetranie",
+        "sl": "Preglej prezračevalne odprtine",
     },
     "Mow Lawn": {
         "de": "Rasen mähen",
@@ -22028,6 +22907,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 깎기",
         "tr": "Çimi Biç",
         "sk": "Pokosiť trávnik",
+        "sl": "Pokosi trato",
     },
     "Mulch Hedge": {
         "de": "Hecke mulchen",
@@ -22053,6 +22933,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "산울타리 멀칭",
         "tr": "Çiti Malçla",
         "sk": "Namulčovať živý plot",
+        "sl": "Zastri živo mejo z zastirko",
     },
     "Overseed Lawn": {
         "de": "Rasen nachsäen",
@@ -22078,6 +22959,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 덧파종",
         "tr": "Çime Takviye Tohum Ek",
         "sk": "Dosiať trávnik",
+        "sl": "Dosej trato",
     },
     "Replace Air Filter": {
         "de": "Luftfilter ersetzen",
@@ -22103,6 +22985,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "에어 필터 교체",
         "tr": "Hava Filtresini Değiştir",
         "sk": "Vymeniť vzduchový filter",
+        "sl": "Zamenjaj zračni filter",
     },
     "Replace Cabin Air Filter": {
         "de": "Innenraumfilter ersetzen",
@@ -22128,6 +23011,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "캐빈 에어 필터 교체",
         "tr": "Polen Filtresini Değiştir",
         "sk": "Vymeniť kabínový filter",
+        "sl": "Zamenjaj kabinski filter",
     },
     "Replace Carbon Pre-Filter": {
         "de": "Aktivkohle-Vorfilter ersetzen",
@@ -22153,6 +23037,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "카본 전처리 필터 교체",
         "tr": "Karbon Ön Filtresini Değiştir",
         "sk": "Vymeniť uhlíkový predfilter",
+        "sl": "Zamenjaj ogleni predfilter",
     },
     "Replace Group Gasket": {
         "de": "Brühgruppendichtung ersetzen",
@@ -22178,6 +23063,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "그룹 개스킷 교체",
         "tr": "Grup Contasını Değiştir",
         "sk": "Vymeniť tesnenie hlavy",
+        "sl": "Zamenjaj tesnilo kuhalne glave",
     },
     "Replace Post-Carbon Filter": {
         "de": "Nachkohle-Filter ersetzen",
@@ -22203,6 +23089,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "포스트 카본 필터 교체",
         "tr": "Son Karbon Filtresini Değiştir",
         "sk": "Vymeniť uhlíkový dofilter",
+        "sl": "Zamenjaj naknadni ogleni filter",
     },
     "Replace RO Membrane": {
         "de": "RO-Membran ersetzen",
@@ -22228,6 +23115,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "RO 멤브레인 교체",
         "tr": "RO Membranını Değiştir",
         "sk": "Vymeniť RO membránu",
+        "sl": "Zamenjaj membrano RO",
     },
     "Replace Sediment Pre-Filter": {
         "de": "Sediment-Vorfilter ersetzen",
@@ -22253,6 +23141,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "침전물 전처리 필터 교체",
         "tr": "Tortu Ön Filtresini Değiştir",
         "sk": "Vymeniť sedimentový predfilter",
+        "sl": "Zamenjaj sedimentni predfilter",
     },
     "Replace Spark Plug": {
         "de": "Zündkerze ersetzen",
@@ -22278,6 +23167,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "점화 플러그 교체",
         "tr": "Bujiyi Değiştir",
         "sk": "Vymeniť zapaľovaciu sviečku",
+        "sl": "Zamenjaj vžigalno svečko",
     },
     "Replace Wiper Blades": {
         "de": "Scheibenwischer ersetzen",
@@ -22303,6 +23193,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "와이퍼 블레이드 교체",
         "tr": "Silecek Lastiklerini Değiştir",
         "sk": "Vymeniť stierače",
+        "sl": "Zamenjaj metlice brisalcev",
     },
     "Rotate Tires": {
         "de": "Reifen rotieren",
@@ -22328,6 +23219,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "타이어 위치 교환",
         "tr": "Lastik Rotasyonu Yap",
         "sk": "Prehodiť pneumatiky",
+        "sl": "Opravi rotacijo pnevmatik",
     },
     "Run Mid-Season Check": {
         "de": "Kontrolle zur Saisonmitte durchführen",
@@ -22353,6 +23245,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시즌 중간 점검 실시",
         "tr": "Sezon Ortası Kontrolü Yap",
         "sk": "Skontrolovať v polovici sezóny",
+        "sl": "Opravi pregled sredi sezone",
     },
     "Run Nozzle Check": {
         "de": "Düsentest durchführen",
@@ -22378,6 +23271,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "노즐 점검 실행",
         "tr": "Nozul Kontrolünü Çalıştır",
         "sk": "Skontrolovať trysky",
+        "sl": "Zaženi preverjanje šob",
     },
     "Run Operator Check": {
         "de": "Eigenkontrolle durchführen",
@@ -22403,6 +23297,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "운영자 점검 실시",
         "tr": "İşletmeci Kontrolünü Yap",
         "sk": "Vykonať kontrolu prevádzkovateľom",
+        "sl": "Opravi upravljavčev pregled",
     },
     "Scarify Lawn": {
         "de": "Rasen vertikutieren",
@@ -22428,6 +23323,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 태치 제거(스카리파잉)",
         "tr": "Çimin Keçesini Al (Skarifikasyon)",
         "sk": "Vertikutovať trávnik",
+        "sl": "Vertikutiraj trato",
     },
     "Service Backflow Valve": {
         "de": "Rückstauverschluss warten",
@@ -22453,6 +23349,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "역류 방지 밸브 정비",
         "tr": "Geri Akış Valfinin Bakımını Yap",
         "sk": "Servisovať spätnú klapku",
+        "sl": "Servisiraj protipovratni ventil",
     },
     "Service Before the Season": {
         "de": "Wartung vor der Saison durchführen",
@@ -22478,6 +23375,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "시즌 전 정비",
         "tr": "Sezon Öncesi Bakım Yap",
         "sk": "Servisovať pred sezónou",
+        "sl": "Opravi servis pred sezono",
     },
     "Service Brakes": {
         "de": "Bremsen warten",
@@ -22503,6 +23401,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "브레이크 정비",
         "tr": "Frenlerin Bakımını Yap",
         "sk": "Servisovať brzdy",
+        "sl": "Servisiraj zavore",
     },
     "Service Fire Extinguisher": {
         "de": "Feuerlöscher warten",
@@ -22528,6 +23427,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "소화기 정비",
         "tr": "Yangın Söndürücünün Bakımını Yap",
         "sk": "Servisovať hasiaci prístroj",
+        "sl": "Servisiraj gasilni aparat",
     },
     "Service Lifting Station": {
         "de": "Hebeanlage warten",
@@ -22553,6 +23453,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "오수 펌프장 정비",
         "tr": "Terfi İstasyonunun Bakımını Yap",
         "sk": "Servisovať prečerpávaciu stanicu",
+        "sl": "Servisiraj prečrpalno postajo",
     },
     "Service Pressure Reducer": {
         "de": "Druckminderer warten",
@@ -22578,6 +23479,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "감압 밸브 정비",
         "tr": "Basınç Düşürücünün Bakımını Yap",
         "sk": "Servisovať redukčný ventil",
+        "sl": "Servisiraj reducirni ventil",
     },
     "Service Stove": {
         "de": "Ofen warten",
@@ -22603,6 +23505,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "난로 정비",
         "tr": "Sobanın Bakımını Yap",
         "sk": "Servisovať kachle",
+        "sl": "Servisiraj peč",
     },
     "Sharpen Blade": {
         "de": "Messer schärfen",
@@ -22628,6 +23531,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "칼날 연마",
         "tr": "Bıçağı Bile",
         "sk": "Nabrúsiť nôž",
+        "sl": "Nabrusi rezilo",
     },
     "Sharpen Knives": {
         "de": "Messer schärfen",
@@ -22653,6 +23557,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "칼 갈기",
         "tr": "Bıçakları Bile",
         "sk": "Nabrúsiť nože",
+        "sl": "Nabrusi nože",
     },
     "Shock Pool Water": {
         "de": "Poolwasser stoßchloren",
@@ -22678,6 +23583,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수영장 물 쇼크 처리",
         "tr": "Havuz Suyunu Şok Klorla",
         "sk": "Šokovo ošetriť vodu v bazéne",
+        "sl": "Šokiraj vodo v bazenu",
     },
     "Shut Down and Drain for Fall": {
         "de": "Im Herbst stilllegen und entleeren",
@@ -22703,6 +23609,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가을철 가동 중지 및 배수",
         "tr": "Sonbaharda Kapat ve Boşalt",
         "sk": "Na jeseň odstaviť a vypustiť",
+        "sl": "Jeseni zaustavi in izprazni",
     },
     "Start Up for Spring": {
         "de": "Im Frühjahr in Betrieb nehmen",
@@ -22728,6 +23635,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "봄철 가동 시작",
         "tr": "Baharda Devreye Al",
         "sk": "Na jar spustiť",
+        "sl": "Spomladi zaženi",
     },
     "Start Up for Spring and Check for Leaks": {
         "de": "Im Frühjahr in Betrieb nehmen und Dichtheit prüfen",
@@ -22753,6 +23661,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "봄철 가동 및 누수 점검",
         "tr": "Baharda Devreye Al ve Sızıntıları Kontrol Et",
         "sk": "Na jar spustiť a skontrolovať úniky",
+        "sl": "Spomladi zaženi in preveri puščanje",
     },
     "Store for Summer": {
         "de": "Für den Sommer einlagern",
@@ -22778,6 +23687,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "여름 보관",
         "tr": "Yazlık Depoya Kaldır",
         "sk": "Uskladniť na leto",
+        "sl": "Pospravi za poletje",
     },
     "Store for Winter": {
         "de": "Für den Winter einlagern",
@@ -22803,6 +23713,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "겨울 보관",
         "tr": "Kışlık Depoya Kaldır",
         "sk": "Uskladniť na zimu",
+        "sl": "Pospravi za zimo",
     },
     "Test LPG System": {
         "de": "Gasprüfung durchführen",
@@ -22828,6 +23739,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "LPG 설비 검사",
         "tr": "LPG Sistemini Test Et",
         "sk": "Otestovať plynové zariadenie",
+        "sl": "Preveri plinski sistem LPG",
     },
     "Test Pressure Relief Valve": {
         "de": "Sicherheitsventil testen",
@@ -22853,6 +23765,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "압력 릴리프 밸브 테스트",
         "tr": "Basınç Tahliye Valfini Test Et",
         "sk": "Otestovať poistný ventil",
+        "sl": "Preveri varnostni ventil",
     },
     "Test Water": {
         "de": "Wasser testen",
@@ -22878,6 +23791,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "수질 검사",
         "tr": "Suyu Test Et",
         "sk": "Otestovať vodu",
+        "sl": "Preveri vodo",
     },
     "Test for Radon": {
         "de": "Radon messen",
@@ -22903,6 +23817,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "라돈 측정",
         "tr": "Radon Testi Yap",
         "sk": "Zmerať radón",
+        "sl": "Izmeri radon",
     },
     "Trim Hedge": {
         "de": "Hecke schneiden",
@@ -22928,6 +23843,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "산울타리 다듬기",
         "tr": "Çiti Buda",
         "sk": "Zastrihnúť živý plot",
+        "sl": "Obreži živo mejo",
     },
     "Visually Inspect Panels": {
         "de": "Sichtprüfung der Module durchführen",
@@ -22953,6 +23869,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "패널 육안 점검",
         "tr": "Panelleri Gözle Kontrol Et",
         "sk": "Vizuálne skontrolovať panely",
+        "sl": "Vizualno preglej panele",
     },
     "Water Hedge": {
         "de": "Hecke gießen",
@@ -22978,6 +23895,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "산울타리 물 주기",
         "tr": "Çiti Sula",
         "sk": "Poliať živý plot",
+        "sl": "Zalij živo mejo",
     },
     "Water Lawn": {
         "de": "Rasen gießen",
@@ -23003,6 +23921,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 물 주기",
         "tr": "Çimi Sula",
         "sk": "Poliať trávnik",
+        "sl": "Zalij trato",
     },
     "Water Plants": {
         "de": "Pflanzen gießen",
@@ -23028,6 +23947,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "식물 물 주기",
         "tr": "Bitkileri Sula",
         "sk": "Poliať kvety",
+        "sl": "Zalij rastline",
     },
     "Weed Lawn": {
         "de": "Unkraut im Rasen jäten",
@@ -23053,6 +23973,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "잔디 잡초 제거",
         "tr": "Çimdeki Yabani Otları Temizle",
         "sk": "Vyplieť trávnik",
+        "sl": "Oplevi trato",
     },
     # ── Kitchen: wooden cutting board (2026-11-19) ─────────────────────────
     "Oil Wood Cutting Boards": {
@@ -23079,6 +24000,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "나무 도마 오일 바르기",
         "tr": "Ahşap Kesme Tahtalarını Yağla",
         "sk": "Naolejovať drevené dosky na krájanie",
+        "sl": "Naolji lesene deske za rezanje",
     },
     "Rub in food-safe mineral oil, leave it overnight and wipe off the excess. Oil sooner when the wood looks pale or dry.": {
         "de": "Lebensmittelechtes Mineralöl einreiben, über Nacht einziehen lassen und den Überschuss abwischen. Früher ölen, wenn das Holz blass oder trocken aussieht.",
@@ -23104,6 +24026,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "식품용 미네랄 오일을 문질러 바르고 하룻밤 두었다가 남은 오일을 닦아 냅니다. 나무가 하얗게 바래거나 건조해 보이면 더 일찍 바르세요.",
         "tr": "Gıdaya uygun mineral yağı sürün, bir gece bekletin ve fazlasını silin. Ahşap solgun veya kuru görünüyorsa daha erken yağlayın.",
         "sk": "Natrite dosky potravinárskym minerálnym olejom, nechajte ho cez noc vsiaknuť a prebytok utrite. Olejujte ich skôr, ako drevo zosvetlie alebo vyschne.",
+        "sl": "Vtrite mineralno olje, primerno za živila, pustite ga čez noč in obrišite odvečno olje. Naoljite prej, če je les videti bled ali suh.",
     },
     # ── Kitchen: kettle and coffee grinder (2026-11-19) ────────────────────
     "Descale Kettle": {
@@ -23130,6 +24053,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Vízforraló vízkőmentesítése",
         "ko": "전기 주전자 석회질 제거",
         "tr": "Su Isıtıcısının Kirecini Çöz",
+        "sl": "Odstrani vodni kamen iz kuhalnika vode",
     },
     "Fill with water and a spoon of citric acid (or half water, half white vinegar), boil, leave it for 20 minutes, then rinse and boil fresh water once. Every 3 months with soft water, monthly with hard water.": {
         "de": "Mit Wasser und einem Löffel Zitronensäure (oder halb Wasser, halb Essig) füllen, aufkochen, 20 Minuten einwirken lassen, dann ausspülen und einmal frisches Wasser aufkochen. Bei weichem Wasser alle 3 Monate, bei hartem monatlich entkalken.",
@@ -23155,6 +24079,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "물과 구연산 한 스푼(또는 물과 식초 반반)을 넣고 끓인 뒤 20분 두었다가 헹구고, 깨끗한 물을 한 번 끓여 버립니다. 연수라면 3개월마다, 경수라면 매달 하세요.",
         "tr": "Su ve bir kaşık limon tuzuyla (ya da yarı su, yarı sirkeyle) doldurun, kaynatın, 20 dakika bekletin, ardından durulayın ve bir kez temiz su kaynatın. Kireci yumuşak suda 3 ayda bir, sert suda her ay çözün.",
         "sk": "Naplňte vodou s lyžicou kyseliny citrónovej (alebo napoly vodou a octom), prevarte, nechajte 20 minút pôsobiť, potom vypláchnite a raz prevarte čistú vodu. Pri mäkkej vode odvápňujte každé 3 mesiace, pri tvrdej každý mesiac.",
+        "sl": "Napolnite z vodo in žlico citronske kisline (ali pol vode, pol alkoholnega kisa), zavrite, pustite stati 20 minut, nato izperite in enkrat zavrite svežo vodo. Pri mehki vodi vsake 3 mesece, pri trdi vodi vsak mesec.",
     },
     "Clean Coffee Grinder": {
         "de": "Kaffeemühle reinigen",
@@ -23180,6 +24105,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Kávédaráló tisztítása",
         "ko": "커피 그라인더 청소",
         "tr": "Kahve Değirmenini Temizle",
+        "sl": "Očisti mlinček za kavo",
     },
     "Burr grinders: take out the burrs and brush away old grounds and coffee oil; unplug an electric grinder first. Keep water off steel burrs, or dry them at once. Oily, dark roasts need it more often.": {
         "de": "Mühlen mit Kegel- oder Scheibenmahlwerk: Mahlwerk ausbauen und alte Mahlreste und Kaffeeöl abbürsten; eine elektrische Mühle vorher ausstecken. Stahlmahlwerke nicht nass machen oder sofort trocknen. Bei öligen, dunklen Röstungen öfter reinigen.",
@@ -23205,6 +24131,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "버 그라인더: 버를 분리해 남은 커피 가루와 커피 오일을 솔로 털어 냅니다. 전동 그라인더는 먼저 플러그를 뽑으세요. 강철 버는 물에 닿지 않게 하거나 바로 말리세요. 기름진 강배전 원두라면 더 자주 청소하세요.",
         "tr": "Burr öğütücülerde: öğütücü bıçakları çıkarın, öğütülmüş kahve kalıntılarını ve kahve yağını fırçayla temizleyin; elektrikli değirmenin fişini önce çekin. Çelik bıçakları ıslatmayın ya da hemen kurulayın. Koyu ve yağlı kavrumlarda daha sık temizleyin.",
         "sk": "Mlynčeky s mlecími kameňmi: vyberte kamene a vykefujte zvyšky mletej kávy a kávový olej; elektrický mlynček najprv odpojte zo zásuvky. Oceľové kamene nenamáčajte, alebo ich hneď vysušte. Tmavé, olejnaté praženie vyžaduje častejšie čistenie.",
+        "sl": "Mlinčki z mlevnimi kamni: odstranite mlevne kamne ter s ščetko očistite ostanke mlete kave in kavno olje; električni mlinček prej izključite iz vtičnice. Jeklenih mlevnih kamnov ne močite ali pa jih takoj osušite. Oljnate, temno pražene kave zahtevajo pogostejše čiščenje.",
     },
     "Empty Toaster Crumb Tray": {
         "de": "Krümelschublade des Toasters leeren",
@@ -23230,6 +24157,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "A kenyérpirító morzsatálcájának kiürítése",
         "ko": "토스터 빵가루 받침 비우기",
         "tr": "Ekmek Kızartma Makinesinin Kırıntı Tepsisini Boşalt",
+        "sl": "Izprazni pladenj za drobtine v opekaču kruha",
     },
     "Unplug it and let it cool, then pull out the crumb tray and empty it. No tray: turn it upside down over the sink and shake it out, never poke inside with a knife. Built-up crumbs can catch fire.": {
         "de": "Stecker ziehen und abkühlen lassen, dann die Krümelschublade herausziehen und leeren. Ohne Schublade: über der Spüle umdrehen und ausschütteln, nie mit einem Messer hineinstochern. Angesammelte Krümel können Feuer fangen.",
@@ -23255,6 +24183,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Húzd ki, és hagyd kihűlni, majd húzd ki a morzsatálcát, és ürítsd ki. Ha nincs tálca: fordítsd fejjel lefelé a mosogató fölött, és rázd ki, de soha ne nyúlj bele késsel. A felgyűlt morzsa meggyulladhat.",
         "ko": "플러그를 뽑고 식힌 뒤 빵가루 받침을 빼서 비우세요. 받침이 없으면 싱크대 위에서 뒤집어 털어 내고, 절대 칼로 안을 쑤시지 마세요. 쌓인 빵가루는 불이 붙을 수 있습니다.",
         "tr": "Fişini çekip soğumasını bekleyin, ardından kırıntı tepsisini çekip boşaltın. Tepsi yoksa: lavabonun üzerinde ters çevirip silkeleyin, içine asla bıçak sokmayın. Biriken kırıntılar alev alabilir.",
+        "sl": "Izključite ga iz vtičnice in pustite, da se ohladi, nato izvlecite pladenj za drobtine in ga izpraznite. Brez pladnja: obrnite ga na glavo nad pomivalnim koritom in iztresite, nikoli ne drezajte vanj z nožem. Nakopičene drobtine se lahko vnamejo.",
     },
     # ── Electrical Safety: surge protection device (2026-11-19) ──────────
     "Check Surge Protectors": {
@@ -23281,6 +24210,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "서지 보호기 확인",
         "tr": "Aşırı Gerilim Koruyucularını Kontrol Et",
         "sk": "Skontrolovať prepäťové ochrany",
+        "sl": "Preveri prenapetostne zaščite",
     },
     "Check the indicator on every surge protector: the surge protection modules (SPD) in the distribution board and power strips with surge protection. What the colours mean differs by product, so check the label or manual. On most modules green means OK and red means the module must be replaced; on power strips the protection light usually goes out once it no longer protects. Replace a power strip that no longer protects, smells burnt, is discoloured or damaged; have an electrician replace a module in the board. Check again after a thunderstorm.": {
         "de": "Die Anzeige an jedem Überspannungsschutz prüfen: an den Überspannungsschutz-Modulen (SPD) im Verteiler und an Steckdosenleisten mit Überspannungsschutz. Was die Farben bedeuten, hängt vom Produkt ab, daher auf dem Etikett oder in der Anleitung nachsehen. Bei den meisten Modulen heißt Grün in Ordnung und Rot, dass das Modul getauscht werden muss; bei Steckdosenleisten erlischt die Schutzanzeige meist, wenn sie nicht mehr schützt. Eine Steckdosenleiste ersetzen, die nicht mehr schützt, verbrannt riecht, verfärbt oder beschädigt ist; ein Modul im Verteiler von einer Elektrofachkraft tauschen lassen. Nach einem Gewitter erneut prüfen.",
@@ -23306,6 +24236,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "모든 서지 보호기의 표시등을 확인하세요. 분전반의 서지 보호 모듈(SPD)과 서지 보호 기능이 있는 멀티탭이 대상입니다. 색상의 의미는 제품마다 다르므로 라벨이나 설명서를 확인하세요. 대부분의 모듈은 초록색이 정상, 빨간색이 모듈 교체가 필요하다는 뜻이며, 멀티탭은 보호 기능이 사라지면 보호 표시등이 꺼지는 경우가 많습니다. 보호 기능이 사라졌거나 탄 냄새가 나거나 변색·손상된 멀티탭은 교체하고, 분전반 모듈 교체는 전기 기술자에게 맡기세요. 뇌우가 지나간 뒤에도 다시 확인하세요.",
         "tr": "Her aşırı gerilim koruyucunun göstergesini kontrol edin: dağıtım panosundaki koruma modülleri (SPD) ve aşırı gerilim korumalı uzatma kabloları. Renklerin anlamı ürüne göre değişir, bu yüzden etikete veya kılavuza bakın. Çoğu modülde yeşil sorun olmadığını, kırmızı modülün değiştirilmesi gerektiğini gösterir; uzatma kablolarında koruma ışığı genellikle artık koruma sağlamadığında söner. Artık koruma sağlamayan, yanık kokan, rengi değişmiş veya hasarlı uzatma kablosunu değiştirin; panodaki modülü bir elektrikçiye değiştirtin. Fırtınadan sonra yeniden kontrol edin.",
         "sk": "Skontrolujte kontrolku na každej prepäťovej ochrane: na moduloch prepäťovej ochrany (SPD) v rozvodnici aj na predlžovačkách s prepäťovou ochranou. Význam farieb sa líši podľa výrobku, preto si ho overte na štítku alebo v návode. Pri väčšine modulov zelená znamená v poriadku a červená, že modul treba vymeniť; na predlžovačkách kontrolka ochrany zvyčajne zhasne, keď už nechráni pred prepätím. Predlžovačku, ktorá už nechráni, je cítiť spáleninou, zmenila farbu alebo je poškodená, vymeňte; modul v rozvodnici nech vymení elektrikár. Skontrolujte ich znova po búrke.",
+        "sl": "Preverite indikator na vsaki prenapetostni zaščiti: na modulih prenapetostne zaščite (SPD) v razdelilni omarici in na podaljških s prenapetostno zaščito. Pomen barv se razlikuje glede na izdelek, zato preverite nalepko ali priročnik. Pri večini modulov zelena pomeni, da je vse v redu, rdeča pa, da je treba modul zamenjati; pri podaljških lučka zaščite običajno ugasne, ko podaljšek ne ščiti več. Zamenjajte podaljšek, ki ne ščiti več, smrdi po zažganem, je razbarvan ali poškodovan; modul v razdelilni omarici naj zamenja električar. Po nevihti preverite znova.",
     },
     # ── Bedroom: bed frame screws (2026-11-19) ──────────────────────────
     "Tighten Bed Frame Screws": {
@@ -23332,6 +24263,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Az ágykeret csavarjainak meghúzása",
         "ko": "침대 프레임 나사 조이기",
         "tr": "Karyola Vidalarını Sıkıştır",
+        "sl": "Privij vijake posteljnega okvirja",
     },
     "Wooden and flat-pack beds: wood shrinks in the dry heating season and the joints work loose. Tighten the bolts and screws with the supplied key — snug, not so hard the wood cracks. If it still squeaks, put a felt pad or a little wax where the parts rub.": {
         "de": "Holz- und Montagebetten: Holz schwindet in der trockenen Heizperiode, die Verbindungen lockern sich. Schrauben mit dem mitgelieferten Schlüssel nachziehen — fest, aber nicht so fest, dass das Holz reißt. Knarrt es weiter, Filz oder etwas Wachs an die Reibstellen.",
@@ -23357,6 +24289,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Fa és összeszerelhető ágyak: a fűtési szezon száraz levegőjében a fa összeszárad, a kötések meglazulnak. Húzd meg a csavarokat a mellékelt kulccsal — szorosra, de ne annyira, hogy a fa megrepedjen. Ha még mindig nyikorog, tegyél filcet vagy egy kis viaszt oda, ahol az elemek súrlódnak.",
         "ko": "원목 및 조립식 침대: 난방철 건조한 공기에 나무가 수축해 이음새가 헐거워집니다. 동봉된 렌치로 볼트와 나사를 조이되, 나무가 갈라질 만큼 세게 조이지는 마세요. 그래도 삐걱거리면 부품이 맞닿는 곳에 펠트를 대거나 왁스를 조금 바르세요.",
         "tr": "Ahşap ve kurulum gerektiren yataklar: kuru ısıtma mevsiminde ahşap kurur ve bağlantılar gevşer. Cıvata ve vidaları birlikte gelen anahtarla sıkın — sıkıca, ama ahşabı çatlatacak kadar değil. Hâlâ gıcırdıyorsa parçaların sürtündüğü yere keçe koyun ya da biraz mum sürün.",
+        "sl": "Lesene in montažne postelje: les se v suhi kurilni sezoni krči in spoji se zrahljajo. Sornike in vijake privijte s priloženim ključem – trdno, vendar ne tako močno, da bi les počil. Če postelja še vedno škripa, namestite filc ali nanesite malo voska tja, kjer se deli drgnejo.",
     },
     # ── Dishwasher: hot cleaning cycle (2026-11-19) ─────────────────────
     "Run Hot Cleaning Cycle": {
@@ -23383,6 +24316,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Forró tisztítóprogram futtatása",
         "ko": "고온 세척 코스 실행",
         "tr": "Sıcak Temizlik Programı Çalıştır",
+        "sl": "Zaženi vroč čistilni program",
     },
     "If you mostly use eco or low-temperature programmes, run the empty dishwasher on a hot programme (at least 65 °C, e.g. Intensive) once a month, ideally with a dishwasher cleaner, to remove grease, biofilm and odours. Not needed if your machine has an automatic hygiene setting switched on or you run hot programmes regularly. Skip it if the dishwasher reminds you itself (Home Connect Machine Care).": {
         "de": "Wenn Sie meist Eco- oder Niedrigtemperaturprogramme nutzen, lassen Sie die leere Spülmaschine einmal im Monat mit einem heißen Programm laufen (mindestens 65 °C, z. B. Intensiv), am besten mit einem Maschinenreiniger, um Fett, Biofilm und Gerüche zu entfernen. Nicht nötig, wenn Ihre Maschine eine automatische Hygienefunktion eingeschaltet hat oder Sie regelmäßig heiße Programme nutzen. Überspringen Sie die Aufgabe, wenn die Spülmaschine selbst daran erinnert (Home Connect Machine Care).",
@@ -23408,6 +24342,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "주로 에코나 저온 코스를 사용한다면 한 달에 한 번 빈 식기세척기를 고온 코스(65 °C 이상, 예: 강력 코스)로 돌리고, 가능하면 식기세척기 세정제를 넣어 기름때, 바이오필름, 냄새를 없애세요. 자동 위생 기능이 켜져 있거나 고온 코스를 정기적으로 사용한다면 필요하지 않습니다. 식기세척기가 직접 알려 준다면(Home Connect Machine Care) 이 작업은 건너뛰세요.",
         "tr": "Çoğunlukla eko veya düşük sıcaklık programları kullanıyorsanız, yağ, biyofilm ve kokuyu gidermek için ayda bir boş bulaşık makinesini sıcak bir programda (en az 65 °C, ör. Yoğun) çalıştırın, tercihen bir makine temizleyiciyle. Makinenizde otomatik hijyen ayarı açıksa veya düzenli olarak sıcak programlar kullanıyorsanız gerekmez. Bulaşık makineniz bunu kendisi hatırlatıyorsa (Home Connect Machine Care) bu görevi atlayın.",
         "sk": "Ak používate hlavne eko alebo nízkoteplotné programy, spustite raz mesačne prázdnu umývačku na horúci program (aspoň 65 °C, napr. intenzívny), ideálne s čistiacim prostriedkom na umývačky. Odstráni sa tak mastnota, biofilm a zápach. Nie je to potrebné, ak má umývačka zapnutú automatickú hygienickú funkciu alebo ak pravidelne používate horúce programy. Túto úlohu vynechajte, ak vám ju umývačka pripomína sama (Home Connect Machine Care).",
+        "sl": "Če večinoma uporabljate eko programe ali programe z nizko temperaturo, enkrat na mesec zaženite prazen pomivalni stroj na vročem programu (vsaj 65 °C, npr. Intenzivno), po možnosti s čistilom za pomivalne stroje. Tako odstranite maščobo, biofilm in neprijetne vonjave. To ni potrebno, če ima vaš stroj vklopljeno samodejno higiensko nastavitev ali če redno uporabljate vroče programe. Opravilo preskočite, če vas pomivalni stroj nanj opomni sam (Home Connect Machine Care).",
     },
     # ── Bathroom: toothbrushes (2026-11-19) ─────────────────────────────
     "Replace Toothbrushes and Brush Heads": {
@@ -23434,6 +24369,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Fogkefék és fogkefefejek cseréje",
         "ko": "칫솔과 칫솔모 교체",
         "tr": "Diş Fırçalarını ve Fırça Başlıklarını Değiştir",
+        "sl": "Zamenjaj zobne ščetke in nastavke",
     },
     "Every 3–4 months for everyone in the household, sooner when the bristles are frayed.": {
         "de": "Alle 3–4 Monate für alle im Haushalt, früher, wenn die Borsten ausgefranst sind.",
@@ -23459,6 +24395,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "가족 모두 3~4개월마다, 칫솔모가 벌어지면 더 일찍 교체하세요.",
         "tr": "Evdeki herkes için 3–4 ayda bir, kıllar dağılmışsa daha erken.",
         "sk": "Každé 3–4 mesiace pre všetkých v domácnosti, a to skôr, ako sú štetiny rozstrapkané.",
+        "sl": "Vsake 3–4 mesece za vse v gospodinjstvu, prej, če so ščetine razcefrane.",
     },
     # ── House Exterior: outdoor light covers (2026-11-19) ───────────────
     "Clean Outdoor Light Covers": {
@@ -23485,6 +24422,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "A kültéri lámpák burájának tisztítása",
         "ko": "실외 조명 커버 청소",
         "tr": "Dış Mekân Lamba Kapaklarını Temizle",
+        "sl": "Očisti pokrove zunanjih svetilk",
     },
     "Switch off and let them cool. Take off the glass or plastic cover, tip out the dead insects and wash it in warm soapy water. Let it dry fully before refitting so no water gets into the fitting, and check the seal while it is off.": {
         "de": "Ausschalten und abkühlen lassen. Glas- oder Kunststoffabdeckung abnehmen, tote Insekten ausleeren und in warmem Spülwasser waschen. Vor dem Wiederanbringen ganz trocknen lassen, damit kein Wasser in die Leuchte gelangt, und dabei die Dichtung prüfen.",
@@ -23510,6 +24448,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Kapcsold le, és hagyd kihűlni. Vedd le az üveg- vagy műanyag burát, öntsd ki az elpusztult rovarokat, és mosd el langyos, mosogatószeres vízben. Visszaszerelés előtt hagyd teljesen megszáradni, hogy ne jusson víz a lámpatestbe, és közben ellenőrizd a tömítést.",
         "ko": "전원을 끄고 식힌 뒤 유리나 플라스틱 커버를 분리해 죽은 벌레를 털어 내고 미지근한 비눗물로 씻으세요. 등기구에 물이 들어가지 않도록 완전히 말린 뒤 다시 달고, 그때 패킹도 확인하세요.",
         "tr": "Kapatın ve soğumasını bekleyin. Cam veya plastik kapağı çıkarın, ölü böcekleri boşaltın ve ılık sabunlu suyla yıkayın. Armatüre su girmemesi için takmadan önce tamamen kurutun ve bu arada contayı da kontrol edin.",
+        "sl": "Izklopite svetilke in pustite, da se ohladijo. Snemite stekleni ali plastični pokrov, iztresite mrtve žuželke in pokrov operite v topli milnici. Pred ponovno namestitvijo naj se popolnoma posuši, da v svetilko ne pride voda, medtem ko je snet, pa preverite tesnilo.",
     },
     # ── Windows & Doors: walls and paint (2026-11-19) ────────────────────
     "Check Walls for Cracks": {
@@ -23536,6 +24475,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Falak repedéseinek ellenőrzése",
         "ko": "벽 균열 점검",
         "tr": "Duvarlarda Çatlak Kontrolü",
+        "sl": "Preveri razpoke v stenah",
     },
     "Fine hairline cracks in the plaster: fill them and repaint. Cracks wider than about 5 mm, ones that keep growing or run diagonally from window and door corners: have a builder look at them.": {
         "de": "Feine Haarrisse im Putz: verspachteln und überstreichen. Risse breiter als etwa 5 mm, die weiter wachsen oder schräg von Fenster- und Türecken verlaufen: von einer Fachkraft ansehen lassen.",
@@ -23561,6 +24501,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "미장면의 가는 실금: 메우고 다시 칠하세요. 폭이 약 5 mm를 넘거나 계속 커지거나 창문·문 모서리에서 사선으로 뻗은 균열: 전문가에게 점검을 받으세요.",
         "tr": "Sıvadaki ince kılcal çatlaklar: macunlayıp yeniden boyayın. Yaklaşık 5 mm'den geniş, büyümeye devam eden ya da pencere ve kapı köşelerinden çapraz giden çatlakları bir uzmana gösterin.",
         "sk": "Jemné vlasové praskliny v omietke: zatmeľte ich a pretrite. Praskliny širšie ako asi 5 mm, ktoré sa zväčšujú alebo vedú šikmo od rohov okien a dverí: nechajte ich posúdiť odborníkom.",
+        "sl": "Drobne lasne razpoke v ometu: zapolnite jih in prebarvajte. Razpoke, širše od približno 5 mm, take, ki se še večajo ali potekajo diagonalno od vogalov oken in vrat: pregleda naj jih gradbenik.",
     },
     # ── Electrical Safety: aluminium wiring (2026-11-19) ────────────────
     # ── Kitchen: range hood filters and fridge water filter (2026-11-19) ───
@@ -23588,6 +24529,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Fémszűrők: áztasd forró, mosogatószeres vízbe vagy mosd el mosogatógépben, majd hagyd megszáradni. A filc- vagy papírszűrők nem moshatók — cseréld ki őket. Gyakori sütésnél tisztítsd gyakrabban.",
         "ko": "금속 필터: 주방 세제를 푼 뜨거운 물에 담그거나 식기세척기로 세척한 뒤 말리세요. 부직포나 종이 필터는 세척할 수 없으니 교체하세요. 튀김을 자주 하면 더 자주 청소하세요.",
         "tr": "Metal filtreler: bulaşık deterjanlı sıcak suda bekletin veya bulaşık makinesinde yıkayın ve kurumaya bırakın. Keçe veya kâğıt filtreler yıkanamaz — bunları değiştirin. Sık kızartma yapıyorsanız daha sık temizleyin.",
+        "sl": "Kovinski filtri: namočite jih v vroči vodi z detergentom za posodo ali jih operite v pomivalnem stroju in pustite, da se posušijo. Filtrov iz flisa ali papirja ni mogoče prati – namesto tega jih zamenjajte. Če veliko cvrete, čistite pogosteje.",
     },
     "Replace or Regenerate Hood Carbon Filter": {
         "de": "Aktivkohlefilter der Dunstabzugshaube wechseln oder regenerieren",
@@ -23613,6 +24555,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "레인지 후드 활성탄 필터 교체 또는 재생",
         "tr": "Davlumbazın Karbon Filtresini Değiştir veya Yenile",
         "sk": "Vymeniť alebo regenerovať uhlíkový filter digestora",
+        "sl": "Zamenjaj ali regeneriraj ogleni filter kuhinjske nape",
     },
     "Recirculating hoods (air not ducted outside): replace a disposable carbon filter every 3–4 months, sooner if you fry often. A regenerable one is washed or baked in the oven as the manual says instead, and replaced after 3–5 years.": {
         "de": "Umlufthauben (Luft wird nicht nach außen geführt): einen Einweg-Aktivkohlefilter alle 3–4 Monate wechseln, bei häufigem Braten früher. Ein regenerierbarer Filter wird stattdessen nach Anleitung gewaschen oder im Backofen ausgeheizt und nach 3–5 Jahren ersetzt.",
@@ -23638,6 +24581,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "순환형 레인지 후드(공기를 실외로 배출하지 않는 경우): 일회용 활성탄 필터는 3~4개월마다 교체하고, 튀김을 자주 하면 더 일찍 교체하세요. 재생형 필터는 대신 설명서대로 세척하거나 오븐에서 가열하고, 3~5년 후에 교체합니다.",
         "tr": "Sirkülasyonlu davlumbazlar (hava dışarı atılmaz): tek kullanımlık karbon filtreyi 3–4 ayda bir değiştirin, sık kızartma yapıyorsanız daha erken. Yenilenebilir filtre ise bunun yerine kılavuzda yazdığı gibi yıkanır ya da fırında ısıtılır ve 3–5 yıl sonra değiştirilir.",
         "sk": "Digestory s recirkuláciou (vzduch sa neodvádza von): jednorazový uhlíkový filter vymeňte každé 3–4 mesiace, skôr, ak často vyprážate. Regenerovateľný filter sa namiesto toho umýva alebo vypeká v rúre podľa návodu a po 3–5 rokoch sa vymieňa.",
+        "sl": "Obtočne nape (zrak se ne odvaja na prosto): ogleni filter za enkratno uporabo zamenjajte vsake 3–4 mesece, prej, če pogosto cvrete. Filter, ki ga je mogoče regenerirati, se namesto tega opere ali segreje v pečici, kot piše v priročniku, in zamenja po 3–5 letih.",
     },
     "Replace Refrigerator Water Filter": {
         "de": "Wasserfilter des Kühlschranks wechseln",
@@ -23663,6 +24607,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "A hűtő vízszűrőjének cseréje",
         "ko": "냉장고 정수 필터 교체",
         "tr": "Buzdolabı Su Filtresini Değiştir",
+        "sl": "Zamenjaj vodni filter hladilnika",
     },
     "Only fridges with a water or ice dispenser: replace the filter every 6 months or when the indicator asks, then run about 10 litres through it and throw away the first ice.": {
         "de": "Nur Kühlschränke mit Wasser- oder Eisspender: Filter alle 6 Monate oder bei Anzeige wechseln, danach etwa 10 Liter durchlaufen lassen und das erste Eis wegwerfen.",
@@ -23688,6 +24633,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "물 또는 얼음 디스펜서가 있는 냉장고 전용: 필터는 6개월마다 또는 표시등이 알릴 때 교체하고, 이후 물 약 10리터를 흘려보내고 처음 얼음은 버리세요.",
         "tr": "Yalnızca su veya buz sebili olan buzdolapları: filtreyi 6 ayda bir ya da gösterge uyardığında değiştirin, ardından yaklaşık 10 litre su akıtın ve ilk buzu atın.",
         "sk": "Len chladničky s výdajníkom vody alebo ľadu: filter meňte každých 6 mesiacov alebo keď to hlási indikátor, potom nechajte pretiecť asi 10 litrov a prvý ľad vyhoďte.",
+        "sl": "Samo hladilniki s točilnikom vode ali ledu: filter zamenjajte vsakih 6 mesecev ali ko to zahteva indikator, nato skozenj spustite približno 10 litrov in zavrzite prvi led.",
     },
     "Replace Refrigerator Carbon Filter": {
         "de": "Aktivkohlefilter des Kühlschranks wechseln",
@@ -23713,6 +24659,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "A hűtő szénszűrőjének cseréje",
         "ko": "냉장고 활성탄 필터 교체",
         "tr": "Buzdolabı Karbon Filtresini Değiştir",
+        "sl": "Zamenjaj ogleni filter hladilnika",
     },
     "Only fridges with an activated-carbon odour filter (usually behind a small flap near the fan): replace it every 6 months or when the fridge asks for it.": {
         "de": "Nur Kühlschränke mit Aktivkohle-Geruchsfilter (meist hinter einer kleinen Klappe am Lüfter): alle 6 Monate wechseln oder wenn der Kühlschrank es anzeigt.",
@@ -23738,6 +24685,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Csak aktívszenes szagszűrős hűtőknél (általában egy kis fedél mögött a ventilátor mellett): 6 havonta cseréld, vagy amikor a hűtő jelzi.",
         "ko": "활성탄 탈취 필터가 있는 냉장고 전용(대개 팬 근처의 작은 덮개 안쪽): 6개월마다 또는 냉장고가 알릴 때 교체하세요.",
         "tr": "Yalnızca aktif karbon koku filtreli buzdolapları (genellikle fanın yanındaki küçük bir kapağın arkasında): 6 ayda bir ya da buzdolabı uyardığında değiştirin.",
+        "sl": "Samo hladilniki s filtrom z aktivnim ogljem proti vonjavam (običajno za majhno loputo blizu ventilatorja): zamenjajte ga vsakih 6 mesecev ali ko hladilnik to zahteva.",
     },
     # ── Kitchen: medicines (2026-11-19) ──────────────────────────────────
     "Check Medicines and Expiry Dates": {
@@ -23764,6 +24712,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Gyógyszerek és lejárati dátumok ellenőrzése",
         "ko": "상비약과 유효기간 확인",
         "tr": "İlaçları ve Son Kullanma Tarihlerini Kontrol Et",
+        "sl": "Preveri zdravila in roke uporabnosti",
     },
     "Expired medicines can lose their effect or become unsafe: dispose of them as your country advises (in many countries pharmacies take them back), and don't flush them unless the leaflet says so. Check opened drops, syrups and ointments too; many keep only weeks after opening. Restock what you use, and store medicines dry and cool, not above the stove or in a humid bathroom.": {
         "de": "Abgelaufene Medikamente können an Wirkung verlieren oder bedenklich werden: so entsorgen, wie es vor Ort empfohlen wird (in vielen Ländern nehmen Apotheken sie zurück), und nicht über die Toilette, außer der Beipackzettel verlangt es. Auch angebrochene Tropfen, Säfte und Salben prüfen; viele halten nach dem Öffnen nur wenige Wochen. Verbrauchtes nachkaufen und Medikamente trocken und kühl lagern, nicht über dem Herd oder im feuchten Bad.",
@@ -23789,6 +24738,7 @@ _T: dict[str, dict[str, str]] = {
         "ko": "유효기간이 지난 약은 효과가 떨어지거나 안전하지 않을 수 있습니다. 국가 규정에 따라 처리하고(많은 나라에서 약국이 수거합니다), 설명서에 따로 적혀 있지 않다면 변기에 버리지 마세요. 개봉한 안약, 시럽, 연고도 확인하세요. 개봉 후 몇 주밖에 못 쓰는 것이 많습니다. 쓴 약은 채워 두고, 약은 가스레인지 위나 습한 욕실이 아닌 서늘하고 건조한 곳에 보관하세요.",
         "tr": "Süresi geçmiş ilaçlar etkisini yitirebilir veya güvensiz hale gelebilir: bunları ülkenizdeki kurallara göre atın (birçok ülkede eczaneler geri alır) ve prospektüste yazmıyorsa tuvalete dökmeyin. Açılmış damla, şurup ve merhemleri de kontrol edin; birçoğu açıldıktan sonra yalnızca birkaç hafta dayanır. Kullandıklarınızı yenileyin ve ilaçları ocağın üstünde ya da nemli banyoda değil, serin ve kuru bir yerde saklayın.",
         "sk": "Lieky po dátume spotreby môžu stratiť účinok alebo byť nebezpečné: likvidujte ich podľa pravidiel vašej krajiny (v mnohých krajinách ich berú lekárne) a nesplachujte ich do záchoda, pokiaľ to príbalový leták neuvádza. Skontrolujte aj otvorené kvapky, sirupy a masti; mnohé po otvorení vydržia len pár týždňov. Doplňte, čo ste minuli, a lieky skladujte v suchu a chlade, nie nad sporákom ani vo vlhkej kúpeľni.",
+        "sl": "Zdravila s pretečenim rokom uporabnosti lahko izgubijo učinek ali postanejo nevarna: zavrzite jih tako, kot svetujejo v vaši državi (v številnih državah jih sprejmejo lekarne), in jih ne splakujte v stranišče, razen če tako piše v priloženem navodilu. Preverite tudi odprte kapljice, sirupe in mazila; mnoga so po odprtju uporabna le nekaj tednov. Dokupite, kar uporabljate, zdravila pa hranite na suhem in hladnem, ne nad štedilnikom ali v vlažni kopalnici.",
     },
     # ── D#85, 2026-11-27: fridge and freezer cleans, baking soda, shoes & outdoor clothing ──
     "Shoes & Outdoor Clothing": {
@@ -23815,6 +24765,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Cipők és kültéri ruházat",
         "ko": "신발 및 아웃도어 의류",
         "tr": "Ayakkabılar ve Outdoor Giyim",
+        "sl": "Čevlji in oblačila za dejavnosti na prostem",
     },
     "Quick-Clean Refrigerator": {
         "de": "Kühlschrank kurz reinigen",
@@ -23840,6 +24791,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Hűtőszekrény gyors tisztítása",
         "ko": "냉장고 간단 청소",
         "tr": "Buzdolabını Hızlıca Temizle",
+        "sl": "Na hitro očisti hladilnik",
     },
     "Throw out anything spoiled or past its date, wipe up spills and wipe the door handles.": {
         "de": "Verdorbenes und Abgelaufenes wegwerfen, Verschüttetes aufwischen und die Türgriffe abwischen.",
@@ -23865,6 +24817,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Dobd ki, ami megromlott vagy lejárt, töröld fel a kiömlött foltokat, és töröld le az ajtófogantyúkat.",
         "ko": "상했거나 유통기한이 지난 것은 버리고, 흘린 자국을 닦아 내고 문 손잡이도 닦습니다.",
         "tr": "Bozulmuş veya tarihi geçmiş her şeyi atın, dökülenleri silin ve kapı kollarını silin.",
+        "sl": "Zavrzite vse, kar je pokvarjeno ali mu je pretekel rok uporabnosti, pobrišite razlito in obrišite ročaje vrat.",
     },
     "Deep-Clean Refrigerator": {
         "de": "Kühlschrank gründlich reinigen",
@@ -23890,6 +24843,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Hűtőszekrény alapos tisztítása",
         "ko": "냉장고 대청소",
         "tr": "Buzdolabını Derinlemesine Temizle",
+        "sl": "Temeljito očisti hladilnik",
     },
     "Move the food to a cool box, wash the shelves, drawers and door bins in warm soapy water, wipe out the inside and clean the door seals. Vacuum the coils and the floor behind and under the fridge where you can reach them: dusty coils cost electricity.": {
         "de": "Lebensmittel in eine Kühlbox umräumen, Ablagen, Schubladen und Türfächer in warmem Spülwasser waschen, den Innenraum auswischen und die Türdichtungen reinigen. Kühlgitter und Boden hinter und unter dem Kühlschrank absaugen, soweit erreichbar: Ein verstaubtes Kühlgitter kostet Strom.",
@@ -23915,6 +24869,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Tedd át az ételeket hűtőtáskába, mosd el a polcokat, fiókokat és ajtórekeszeket meleg, mosogatószeres vízben, töröld ki a belsejét, és tisztítsd meg az ajtótömítéseket. Porszívózd le a hátsó hűtőrácsot, valamint a padlót a hűtő mögött és alatt, ahol hozzáférsz: a poros rács miatt több áramot fogyaszt a hűtő.",
         "ko": "음식을 아이스박스로 옮기고, 선반과 서랍, 문 선반을 따뜻한 세제 물로 씻은 뒤 내부를 닦고 도어 패킹을 청소합니다. 손이 닿는 범위에서 뒷면 방열 코일과 냉장고 뒤쪽·아래쪽 바닥을 청소기로 빨아들이세요. 코일에 먼지가 쌓이면 전기가 더 듭니다.",
         "tr": "Yiyecekleri bir soğutucu çantaya alın, rafları, çekmeceleri ve kapı raflarını ılık sabunlu suyla yıkayın, içini silin ve kapı contalarını temizleyin. Arkadaki kondenser ızgarasını ve buzdolabının arkasındaki ve altındaki zemini ulaşabildiğiniz yerlerde süpürün: tozlu ızgara elektrik harcatır.",
+        "sl": "Živila preložite v hladilno torbo, police, predale in vratne police operite v topli milnici, obrišite notranjost in očistite tesnila vrat. Posesajte tuljave kondenzatorja in tla za hladilnikom in pod njim, kjer jih lahko dosežete: zaprašene tuljave povečajo porabo elektrike.",
     },
     "Quick-Clean Freezer": {
         "de": "Gefrierschrank kurz reinigen",
@@ -23940,6 +24895,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Fagyasztó gyors tisztítása",
         "ko": "냉동고 간단 청소",
         "tr": "Dondurucuyu Hızlıca Temizle",
+        "sl": "Na hitro očisti zamrzovalnik",
     },
     "Throw out anything freezer-burnt or past its date, wipe up spills and wipe the handle. Check that the door seal is clean and closes tight.": {
         "de": "Lebensmittel mit Gefrierbrand und Abgelaufenes wegwerfen, Verschüttetes aufwischen und den Griff abwischen. Prüfen, ob die Türdichtung sauber ist und dicht schließt.",
@@ -23965,6 +24921,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Dobd ki, amin fagyási égés látszik vagy ami lejárt, töröld fel a kiömlött foltokat, és töröld le a fogantyút. Ellenőrizd, hogy az ajtótömítés tiszta-e, és jól zár-e.",
         "ko": "말라서 변색된(냉동 화상) 것이나 유통기한이 지난 것은 버리고, 흘린 자국을 닦아 내고 손잡이도 닦습니다. 도어 패킹이 깨끗하고 빈틈없이 닫히는지 확인하세요.",
         "tr": "Dondurucu yanığı olmuş veya tarihi geçmiş her şeyi atın, dökülenleri silin ve kulpu silin. Kapı contasının temiz olduğunu ve sıkıca kapandığını kontrol edin.",
+        "sl": "Zavrzite vse, kar ima ožige od zamrzovanja ali mu je pretekel rok uporabnosti, pobrišite razlito in obrišite ročaj. Preverite, ali je tesnilo vrat čisto in ali dobro tesni.",
     },
     "Defrost and Clean Freezer": {
         "de": "Gefrierschrank abtauen und reinigen",
@@ -23990,6 +24947,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Fagyasztó leolvasztása és tisztítása",
         "ko": "냉동고 성에 제거 및 청소",
         "tr": "Dondurucunun Buzunu Çöz ve Temizle",
+        "sl": "Odtali in očisti zamrzovalnik",
     },
     "Move the frozen food to a cool box, switch the freezer off and let the ice melt; never chip it off with a knife. Wash and dry the inside, and vacuum the coils of a stand-alone freezer, before switching it back on. Upright freezers about every 6 months, chest freezers once a year. A frost-free freezer needs no defrosting, only the wash.": {
         "de": "Gefriergut in eine Kühlbox umräumen, das Gerät ausschalten und das Eis abtauen lassen; nie mit einem Messer abschlagen. Innenraum auswaschen und trocknen und bei einem frei stehenden Gerät das Kühlgitter absaugen, bevor es wieder eingeschaltet wird. Gefrierschränke etwa alle 6 Monate, Gefriertruhen einmal im Jahr. Ein No-Frost-Gerät muss nicht abgetaut, nur ausgewaschen werden.",
@@ -24015,6 +24973,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Tedd át a fagyasztott ételeket hűtőtáskába, kapcsold ki a fagyasztót, és hagyd, hogy a jég kiolvadjon; soha ne feszegesd le késsel. Mosd ki és töröld szárazra a belsejét, a különálló fagyasztónál pedig porszívózd le a hátsó hűtőrácsot, mielőtt visszakapcsolod. A fagyasztószekrényt nagyjából 6 havonta, a fagyasztóládát évente egyszer. A No Frost fagyasztót nem kell leolvasztani, csak kimosni.",
         "ko": "냉동식품을 아이스박스로 옮기고 냉동고 전원을 끈 뒤 얼음이 녹도록 둡니다. 칼로 얼음을 깨서 떼어 내면 절대 안 됩니다. 내부를 씻어 말리고, 단독형 냉동고라면 방열 코일을 청소기로 빨아들인 다음 전원을 다시 켜세요. 스탠드형 냉동고는 약 6개월마다, 뚜껑형 냉동고는 1년에 한 번 하세요. 성에가 끼지 않는 간접 냉각식(노프로스트) 냉동고는 성에 제거 없이 세척만 하면 됩니다.",
         "tr": "Donmuş yiyecekleri bir soğutucu çantaya alın, dondurucuyu kapatın ve buzun erimesini bekleyin; buzu asla bıçakla kazımayın. İçini yıkayıp kurulayın ve bağımsız bir dondurucuda kondenser ızgarasını süpürün, ancak ondan sonra yeniden çalıştırın. Dikey dondurucular yaklaşık 6 ayda bir, sandık tipi dondurucular yılda bir kez. No Frost bir dondurucunun buzunu çözmek gerekmez, yıkamak yeterlidir.",
+        "sl": "Zamrznjena živila preložite v hladilno torbo, zamrzovalnik izklopite in pustite, da se led stopi; nikoli ga ne odbijajte z nožem. Operite in osušite notranjost ter pri prostostoječem zamrzovalniku posesajte tuljave kondenzatorja, preden ga znova vklopite. Zamrzovalne omare približno vsakih 6 mesecev, zamrzovalne skrinje enkrat na leto. Zamrzovalnika s sistemom No Frost ni treba odtaljevati, treba ga je samo oprati.",
     },
     "Replace Baking Soda in Refrigerator and Freezer": {
         "de": "Natron in Kühl- und Gefrierschrank erneuern",
@@ -24040,6 +24999,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Szódabikarbóna cseréje a hűtőben és a fagyasztóban",
         "ko": "냉장고·냉동고 베이킹소다 교체",
         "tr": "Buzdolabı ve Dondurucudaki Karbonatı Değiştir",
+        "sl": "Zamenjaj sodo bikarbono v hladilniku in zamrzovalniku",
     },
     "An open box or small dish of baking soda (bicarbonate of soda) in the fridge and in the freezer absorbs smells. Replace it every 3 months, sooner if it starts to smell.": {
         "de": "Eine offene Packung oder ein Schälchen Natron im Kühlschrank und im Gefrierschrank bindet Gerüche. Alle 3 Monate erneuern, früher, wenn es zu riechen beginnt.",
@@ -24065,6 +25025,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Egy nyitott doboz vagy egy kis tálka szódabikarbóna a hűtőben és a fagyasztóban megköti a szagokat. Cseréld 3 havonta, hamarabb, ha szaga kezd lenni.",
         "ko": "뚜껑을 연 베이킹소다 상자나 작은 그릇에 담은 베이킹소다를 냉장고와 냉동고에 두면 냄새를 흡수합니다. 3개월마다 교체하고, 냄새가 나기 시작하면 더 일찍 바꾸세요.",
         "tr": "Buzdolabına ve dondurucuya konan açık bir kutu ya da küçük bir kap karbonat kokuları emer. 3 ayda bir, kokmaya başlarsa daha erken değiştirin.",
+        "sl": "Odprta škatla ali majhna posodica sode bikarbone (jedilne sode) v hladilniku in v zamrzovalniku vpija vonjave. Zamenjajte jo vsake 3 mesece, prej, če začne zaudarjati.",
     },
     "Clean Shoes": {
         "de": "Schuhe reinigen",
@@ -24090,6 +25051,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Cipők tisztítása",
         "ko": "신발 닦기",
         "tr": "Ayakkabıları Temizle",
+        "sl": "Očisti čevlje",
     },
     "Brush off dry dirt, wipe the uppers and soles with a damp cloth and let the shoes dry at room temperature, not on a heater. In winter wipe off road salt soon: it leaves white marks and dries out leather.": {
         "de": "Trockenen Schmutz abbürsten, Obermaterial und Sohlen mit einem feuchten Tuch abwischen und die Schuhe bei Raumtemperatur trocknen lassen, nicht auf der Heizung. Im Winter Streusalz bald abwischen: Es hinterlässt weiße Ränder und trocknet Leder aus.",
@@ -24115,6 +25077,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Keféld le a száraz szennyeződést, töröld át a felsőrészt és a talpat nedves ronggyal, és hagyd a cipőt szobahőmérsékleten megszáradni, ne a fűtőtesten. Télen mielőbb töröld le az útszóró sót: fehér foltot hagy, és kiszárítja a bőrt.",
         "ko": "마른 흙먼지를 솔로 털어 내고, 갑피와 밑창을 젖은 천으로 닦은 뒤 난방기 위가 아니라 실온에서 말립니다. 겨울에는 제설용 염화칼슘을 빨리 닦아 내세요. 하얀 얼룩이 남고 가죽이 건조해집니다.",
         "tr": "Kuru kiri fırçalayın, sayayı ve tabanları nemli bir bezle silin ve ayakkabıları kaloriferin üstünde değil, oda sıcaklığında kurumaya bırakın. Kışın yol tuzunu hemen silin: beyaz lekeler bırakır ve deriyi kurutur.",
+        "sl": "S ščetko odstranite suho umazanijo, zgornji del in podplate obrišite z vlažno krpo ter pustite, da se čevlji posušijo pri sobni temperaturi, ne na radiatorju. Pozimi čim prej obrišite cestno sol: pušča bele sledi in izsušuje usnje.",
     },
     "Inspect Shoes for Wear": {
         "de": "Schuhe auf Abnutzung prüfen",
@@ -24140,6 +25103,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Cipők kopásának ellenőrzése",
         "ko": "신발 마모 점검",
         "tr": "Ayakkabıların Yıpranmasını Kontrol Et",
+        "sl": "Preglej obrabo čevljev",
     },
     "Look at the soles and heels, the seams, the laces and the insoles. A cobbler can replace worn heels and soles as long as the rest of the shoe is sound; replace tired insoles and frayed laces yourself.": {
         "de": "Sohlen und Absätze, Nähte, Schnürsenkel und Einlegesohlen ansehen. Ein Schuster kann abgelaufene Absätze und Sohlen erneuern, solange der Rest des Schuhs in Ordnung ist; durchgetretene Einlegesohlen und ausgefranste Schnürsenkel selbst ersetzen.",
@@ -24165,6 +25129,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Nézd meg a talpat és a sarkat, a varrásokat, a cipőfűzőt és a talpbetétet. A cipész ki tudja cserélni a kopott sarkat és talpat, amíg a cipő többi része ép; az elhasznált talpbetétet és a kirojtosodott cipőfűzőt cseréld ki magad.",
         "ko": "밑창과 굽, 봉제선, 신발 끈, 깔창을 살펴봅니다. 신발의 나머지 부분이 멀쩡하다면 닳은 굽과 밑창은 구두 수선점에서 교체할 수 있습니다. 꺼진 깔창과 올이 풀린 끈은 직접 교체하세요.",
         "tr": "Tabanlara ve topuklara, dikişlere, bağcıklara ve iç tabanlıklara bakın. Ayakkabının geri kalanı sağlamsa bir ayakkabı tamircisi aşınmış topukları ve tabanları yenileyebilir; çökmüş tabanlıkları ve saçaklanmış bağcıkları kendiniz değiştirin.",
+        "sl": "Oglejte si podplate in pete, šive, vezalke in vložke. Čevljar lahko zamenja obrabljene pete in podplate, če je preostali del čevlja v dobrem stanju; izrabljene vložke in razcefrane vezalke zamenjajte sami.",
     },
     "Waterproof Shoes": {
         "de": "Schuhe imprägnieren",
@@ -24190,6 +25155,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Cipők impregnálása",
         "ko": "신발 방수 스프레이 뿌리기",
         "tr": "Ayakkabılara Su İtici Sprey Sık",
+        "sl": "Impregniraj čevlje",
     },
     "Spray clean, dry shoes with a waterproofing spray that suits the material (leather, suede, fabric), outdoors or by an open window, and let them dry for a day. Do it sooner when water soaks in instead of beading.": {
         "de": "Saubere, trockene Schuhe mit einem zum Material passenden Imprägnierspray (Leder, Wildleder, Textil) einsprühen, im Freien oder am offenen Fenster, und einen Tag trocknen lassen. Früher wiederholen, wenn Wasser einzieht, statt abzuperlen.",
@@ -24215,6 +25181,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "A tiszta, száraz cipőt fújd be az anyagához illő impregnáló spray-vel (bőr, velúr, textil), a szabadban vagy nyitott ablaknál, és hagyd egy napig száradni. Ismételd meg hamarabb, ha a víz beszívódik, és nem pereg le.",
         "ko": "깨끗하고 마른 신발에 소재(가죽, 스웨이드, 천)에 맞는 방수 스프레이를 야외나 열린 창가에서 뿌리고 하루 동안 말립니다. 물이 방울지지 않고 스며들면 더 일찍 다시 뿌리세요.",
         "tr": "Temiz ve kuru ayakkabılara, malzemeye uygun (deri, süet, kumaş) bir su itici spreyi açık havada ya da açık bir pencerenin yanında sıkın ve bir gün kurumaya bırakın. Su damla damla durmak yerine emiliyorsa daha erken tekrarlayın.",
+        "sl": "Čiste, suhe čevlje popršite z impregnacijskim pršilom, primernim za material (usnje, semiš, tkanina), na prostem ali ob odprtem oknu, in pustite, da se sušijo en dan. To storite prej, če se voda vpija, namesto da bi se zbirala v kapljice.",
     },
     "Condition Leather Shoes": {
         "de": "Lederschuhe pflegen",
@@ -24240,6 +25207,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Bőrcipők ápolása",
         "ko": "가죽 신발 크림 바르기",
         "tr": "Deri Ayakkabılara Bakım Kremi Sür",
+        "sl": "Neguj usnjene čevlje",
     },
     "Smooth leather: clean it, rub in a little shoe cream or leather conditioner, let it soak in and buff. Suede and nubuck get no cream: brush them and use a care spray made for them.": {
         "de": "Glattleder: reinigen, etwas Schuhcreme oder Lederpflege einreiben, einziehen lassen und polieren. Wildleder und Nubuk bekommen keine Creme: ausbürsten und ein dafür geeignetes Pflegespray verwenden.",
@@ -24265,6 +25233,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Sima bőr: tisztítsd meg, dörzsölj bele egy kevés cipőkrémet vagy bőrápolót, hagyd beszívódni, majd fényesítsd ki. A velúrra és a nubukra nem kell krém: keféld át őket, és használj hozzájuk való ápoló spray-t.",
         "ko": "매끈한 가죽: 깨끗이 닦고, 구두 크림이나 가죽 컨디셔너를 조금 문질러 바른 뒤 스며들게 두었다가 광을 냅니다. 스웨이드와 누벅에는 크림을 바르지 않습니다. 솔질한 뒤 전용 케어 스프레이를 사용하세요.",
         "tr": "Düz deri: temizleyin, biraz ayakkabı kremi veya deri bakım kremi sürün, emmesini bekleyin ve parlatın. Süet ve nubuka krem sürülmez: fırçalayın ve bunlar için üretilmiş bir bakım spreyi kullanın.",
+        "sl": "Gladko usnje: očistite ga, vtrite malo kreme za čevlje ali negovalnega sredstva za usnje, pustite, da se vpije, in spolirajte. Semiša in nubuka ne mažite s kremo: skrtačite ju in uporabite negovalno pršilo, namenjeno zanju.",
     },
     "Inspect Clothing for Damage": {
         "de": "Kleidung auf Schäden prüfen",
@@ -24290,6 +25259,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Ruházat sérüléseinek ellenőrzése",
         "ko": "의류 손상 점검",
         "tr": "Giysileri Hasara Karşı Kontrol Et",
+        "sl": "Preglej, ali so oblačila poškodovana",
     },
     "Check seams, zips, buttons and cuffs, above all on the jackets and trousers you rely on outdoors. A small tear or a loose button is quick to mend now, and a sticking zip often runs again with a little candle wax.": {
         "de": "Nähte, Reißverschlüsse, Knöpfe und Bündchen prüfen, vor allem an den Jacken und Hosen, auf die man sich draußen verlässt. Ein kleiner Riss oder ein loser Knopf ist jetzt schnell geflickt, und ein hakender Reißverschluss läuft mit etwas Kerzenwachs oft wieder.",
@@ -24315,6 +25285,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Ellenőrizd a varrásokat, cipzárakat, gombokat és mandzsettákat, mindenekelőtt azokon a kabátokon és nadrágokon, amelyekre a szabadban számítasz. Egy kis szakadást vagy egy laza gombot most gyorsan meg lehet javítani, az akadozó cipzár pedig gyakran újra jól fut egy kevés gyertyaviasztól.",
         "ko": "봉제선, 지퍼, 단추, 소매 끝을 점검합니다. 특히 야외에서 믿고 입는 재킷과 바지를 꼼꼼히 보세요. 작게 찢어진 곳이나 헐거운 단추는 지금 금방 고칠 수 있고, 뻑뻑한 지퍼는 양초 왁스를 조금 문지르면 다시 잘 움직이는 경우가 많습니다.",
         "tr": "Dikişleri, fermuarları, düğmeleri ve kol ağızlarını kontrol edin, özellikle de dışarıda güvendiğiniz mont ve pantolonlarda. Küçük bir yırtık ya da gevşek bir düğme şimdi çabucak onarılır, takılan bir fermuar da çoğu zaman biraz mum sürünce yeniden çalışır.",
+        "sl": "Preverite šive, zadrge, gumbe in manšete, predvsem na jaknah in hlačah, na katere se zanašate na prostem. Majhno raztrganino ali zrahljan gumb je zdaj mogoče hitro popraviti, zadrga, ki se zatika, pa z malo voska sveče pogosto spet steče.",
     },
     "Re-Waterproof Outdoor Clothing": {
         "de": "Outdoor-Kleidung nachimprägnieren",
@@ -24340,6 +25311,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Kültéri ruházat újraimpregnálása",
         "ko": "아웃도어 의류 발수 처리 다시 하기",
         "tr": "Outdoor Giysilerin Su İticiliğini Yenile",
+        "sl": "Obnovi impregnacijo oblačil za dejavnosti na prostem",
     },
     "Sprinkle water on jackets and trousers: if it soaks in instead of beading, wash them with a cleaner for technical fabrics and treat them with a wash-in or spray-on waterproofer. Gentle warmth afterwards (tumble dryer on low, if the care label allows) revives the coating.": {
         "de": "Jacken und Hosen mit etwas Wasser besprenkeln: Zieht es ein, statt abzuperlen, mit einem Waschmittel für Funktionstextilien waschen und mit einer Einwasch- oder Sprühimprägnierung behandeln. Sanfte Wärme danach (Trockner auf niedriger Stufe, wenn das Pflegeetikett es erlaubt) frischt die Imprägnierung auf.",
@@ -24365,6 +25337,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Cseppents vizet a kabátokra és nadrágokra: ha beszívódik, és nem pereg le, mosd ki őket technikai ruházathoz való mosószerrel, majd kezeld bemosó vagy spray impregnálóval. Utána az enyhe meleg (szárítógép alacsony hőfokon, ha a kezelési címke engedi) feléleszti a bevonatot.",
         "ko": "재킷과 바지에 물을 조금 뿌려 봅니다. 물이 방울지지 않고 스며들면 기능성 의류 전용 세제로 세탁한 뒤 세탁용 또는 스프레이형 발수제로 처리하세요. 그런 다음 약한 열을 가하면(케어 라벨이 허용할 경우 건조기 저온 건조) 발수 코팅이 되살아납니다.",
         "tr": "Mont ve pantolonların üzerine biraz su serpin: su damla damla durmak yerine emiliyorsa bunları teknik kumaşlar için üretilmiş bir deterjanla yıkayın ve yıkamaya eklenen ya da sprey şeklindeki bir su itici ile işlemden geçirin. Ardından hafif ısı (bakım etiketi izin veriyorsa kurutma makinesinde düşük ısı) kaplamayı canlandırır.",
+        "sl": "Jakne in hlače poškropite z vodo: če se vpija, namesto da bi se zbirala v kapljice, jih operite s pralnim sredstvom za tehnične tkanine in obdelajte z impregnacijskim sredstvom, ki ga dodate pranju ali nanesete s pršilom. Blaga toplota po tem (sušilni stroj na nizki temperaturi, če to dovoljuje etiketa za vzdrževanje) obnovi zaščitni sloj.",
     },
     # ── D#85, 2026-12-02: the microwave ──────────────────────────────────
     "Clean Microwave": {
@@ -24391,6 +25364,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Mikrohullámú sütő tisztítása",
         "ko": "전자레인지 청소",
         "tr": "Mikrodalga Fırını Temizle",
+        "sl": "Očisti mikrovalovno pečico",
     },
     "Heat a microwave-safe bowl of water with a little lemon juice or vinegar for 3–5 minutes and leave the door shut for a few more, so the steam loosens the dirt; take the bowl out carefully, it is hot. Then wipe out the inside, wash the turntable and clean the door seal. Never run the microwave empty.": {
         "de": "Eine mikrowellengeeignete Schüssel Wasser mit etwas Zitronensaft oder Essig 3–5 Minuten erhitzen und die Tür noch ein paar Minuten geschlossen lassen, damit der Dampf den Schmutz löst; die Schüssel vorsichtig herausnehmen, sie ist heiß. Dann den Innenraum auswischen, den Drehteller abwaschen und die Türdichtung reinigen. Die Mikrowelle nie leer laufen lassen.",
@@ -24416,6 +25390,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Melegíts 3–5 percig vizet egy kevés citromlével vagy ecettel egy mikrózható tálban, és hagyd az ajtót még néhány percig csukva, hogy a gőz fellazítsa a szennyeződést; a tálat óvatosan vedd ki, mert forró. Ezután töröld ki a belsejét, mosd el a forgótányért, és tisztítsd meg az ajtótömítést. Soha ne járasd üresen a mikrót.",
         "ko": "전자레인지용 그릇에 물과 레몬즙이나 식초를 조금 넣어 3~5분 데운 뒤 문을 몇 분 더 닫아 두어 증기로 때를 불리고, 뜨거운 그릇은 조심해서 꺼내세요. 그런 다음 내부를 닦고 회전 접시를 씻고 문 패킹을 청소하세요. 빈 채로 작동시키지 마세요.",
         "tr": "Mikrodalgaya uygun bir kapta suyu biraz limon suyu veya sirkeyle 3–5 dakika ısıtın ve buharın kiri yumuşatması için kapağı birkaç dakika daha kapalı tutun; kabı dikkatle çıkarın, sıcaktır. Ardından içini silin, döner tablayı yıkayın ve kapak contasını temizleyin. Mikrodalga fırını asla boş çalıştırmayın.",
+        "sl": "V posodi, primerni za mikrovalovno pečico, 3–5 minut segrevajte vodo z malo limoninega soka ali kisa in pustite vrata zaprta še nekaj minut, da para omehča umazanijo; posodo previdno vzemite ven, saj je vroča. Nato obrišite notranjost, operite vrtljivi krožnik in očistite tesnilo vrat. Mikrovalovne pečice nikoli ne vklapljajte prazne.",
     },
     # ── D#85, 2026-12-18: under the tub, and the shower curtain ──────────
     "Clean Under Freestanding Bathtub": {
@@ -24442,6 +25417,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Szabadon álló kád alatti rész tisztítása",
         "ko": "프리스탠딩 욕조 아래 청소",
         "tr": "Bağımsız Küvetin Altını Temizle",
+        "sl": "Očisti pod prostostoječo kadjo",
     },
     "Dust and hair collect under a freestanding tub, where the weekly clean does not reach. Use a flat duster or the vacuum's crevice nozzle, then wipe the floor. Look at the drain connection for damp spots while you are there.": {
         "de": "Unter einer freistehenden Wanne sammeln sich Staub und Haare, wo die wöchentliche Reinigung nicht hinkommt. Mit einem flachen Staubwedel oder der Fugendüse des Staubsaugers arbeiten, dann den Boden wischen. Dabei den Ablaufanschluss auf feuchte Stellen prüfen.",
@@ -24467,6 +25443,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "A szabadon álló kád alatt összegyűlik a por és a haj, ahová a heti takarítás nem ér el. Használj lapos portörlőt vagy a porszívó résszívó fejét, majd töröld fel a padlót. Közben nézd meg, nincs-e nedvesség a lefolyó csatlakozásánál.",
         "ko": "프리스탠딩 욕조 아래에는 매주 하는 청소가 닿지 않아 먼지와 머리카락이 쌓입니다. 납작한 먼지떨이나 청소기의 틈새 노즐로 제거한 뒤 바닥을 닦으세요. 하는 김에 배수 연결부에 물기가 없는지 확인하세요.",
         "tr": "Bağımsız küvetin altında, haftalık temizliğin ulaşmadığı yerde toz ve saç birikir. Yassı bir toz alıcı veya süpürgenin dar başlığıyla temizleyin, ardından zemini silin. Bu arada gider bağlantısında nem olup olmadığına bakın.",
+        "sl": "Pod prostostoječo kadjo se nabirajo prah in lasje, kamor tedensko čiščenje ne seže. Uporabite ploščat omelec za prah ali nastavek sesalnika za reže, nato obrišite tla. Ob tem preglejte, ali so na priključku odtoka vlažna mesta.",
     },
     "Replace Shower Curtain": {
         "de": "Duschvorhang ersetzen",
@@ -24492,6 +25469,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Zuhanyfüggöny cseréje",
         "ko": "샤워 커튼 교체",
         "tr": "Duş Perdesini Değiştir",
+        "sl": "Zamenjaj zaveso za tuš",
     },
     "How long a curtain lasts depends on its material and how well the room airs. Replace it when mildew spots no longer wash out or it stays stiff and discoloured; a fabric curtain can often be machine-washed first. Set the interval to what fits yours.": {
         "de": "Wie lange ein Vorhang hält, hängt vom Material und von der Lüftung des Raums ab. Ersetzen, wenn sich Stockflecken nicht mehr auswaschen lassen oder er steif und verfärbt bleibt; ein Stoffvorhang lässt sich oft vorher in der Maschine waschen. Das Intervall an den eigenen Vorhang anpassen.",
@@ -24517,6 +25495,7 @@ _T: dict[str, dict[str, str]] = {
         "hu": "Hogy meddig tart egy függöny, az az anyagától és a helyiség szellőzésétől függ. Cseréld ki, ha a penészfoltok már nem jönnek ki mosással, vagy ha merev és elszíneződött marad; a textilfüggöny előtte gyakran gépben is mosható. Az időközt igazítsd a sajátodhoz.",
         "ko": "커튼의 수명은 소재와 욕실의 환기 상태에 따라 달라집니다. 곰팡이 얼룩이 세탁해도 지워지지 않거나 뻣뻣하고 변색된 채로 남으면 교체하세요. 천 소재 커튼은 먼저 세탁기로 빨 수 있는 경우가 많습니다. 간격은 사용 중인 커튼에 맞게 조정하세요.",
         "tr": "Bir perdenin ömrü, malzemesine ve banyonun ne kadar iyi havalandırıldığına bağlıdır. Küf lekeleri yıkamayla çıkmadığında veya perde sert ve rengi solmuş kaldığında değiştirin; kumaş perde çoğu zaman önce makinede yıkanabilir. Aralığı kendi perdenize göre ayarlayın.",
+        "sl": "Kako dolgo zdrži zavesa, je odvisno od materiala in od tega, kako dobro se prostor zrači. Zamenjajte jo, ko se madežev plesni ne da več izprati ali ko ostane trda in razbarvana; zaveso iz blaga lahko pogosto prej operete v pralnem stroju. Interval nastavite tako, da ustreza vaši zavesi.",
     },
 }
 

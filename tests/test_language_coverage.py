@@ -62,7 +62,7 @@ class Found(NamedTuple):
     unknown: frozenset[str]
 
 
-_LATIN = frozenset({"cs", "da", "de", "en", "es", "fi", "fr", "hu", "it", "nb", "nl", "pl", "pt", "pt-br", "sk", "sv", "tr"})
+_LATIN = frozenset({"cs", "da", "de", "en", "es", "fi", "fr", "hu", "it", "nb", "nl", "pl", "pt", "pt-br", "sk", "sl", "sv", "tr"})
 
 #: Lists that are a choice: the languages each one leaves out, and why.
 #: Together with the list itself they have to be every language. Each code is
@@ -73,27 +73,27 @@ DECIDED: dict[str, tuple[frozenset[str], str]] = {
         "these write a decimal point",
     ),
     "custom_components/maintenance_supporter/helpers/intent_speech.py:FEW_FORM_LANGUAGES": (
-        frozenset({"da", "de", "en", "es", "fi", "fr", "hi", "hu", "it", "ja", "ko", "nb", "nl", "pt", "pt-br", "sk", "sv", "tr", "zh", "zh-hant"}),
-        "their spoken answers have no form of their own for 2 to 4",
+        frozenset({"da", "de", "en", "es", "fi", "fr", "hi", "hu", "it", "ja", "ko", "nb", "nl", "pt", "pt-br", "sk", "sl", "sv", "tr", "zh", "zh-hant"}),
+        "their spoken answers have no form of their own for 2 to 4 (Slovenian has a dual besides: its answers are worded to fit any number)",
     ),
     "custom_components/maintenance_supporter/frontend-src/styles.ts:BLANK_BEFORE_PERCENT": (
-        frozenset({"da", "en", "es", "hi", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "pt-br", "ru", "tr", "uk", "zh", "zh-hant"}),
+        frozenset({"da", "en", "es", "hi", "hu", "it", "ja", "ko", "nb", "nl", "pl", "pt", "pt-br", "ru", "sl", "tr", "uk", "zh", "zh-hant"}),
         "Home Assistant writes their percent without a blank; the list mirrors its own",
     ),
     "custom_components/maintenance_supporter/assist_sentences/": (
-        frozenset({"cs", "da", "fi", "hi", "hu", "ja", "ko", "nb", "pl", "pt", "pt-br", "ru", "sk", "sv", "tr", "uk", "zh", "zh-hant"}),
+        frozenset({"cs", "da", "fi", "hi", "hu", "ja", "ko", "nb", "pl", "pt", "pt-br", "ru", "sk", "sl", "sv", "tr", "uk", "zh", "zh-hant"}),
         "sentence patterns are written for six languages; every language has the answers",
     ),
     "custom_components/maintenance_supporter/helpers/intent_match.py:_FILLER": (
-        frozenset({"cs", "hi", "hu", "ja", "ko", "pl", "ru", "sk", "uk", "zh", "zh-hant"}),
+        frozenset({"cs", "hi", "hu", "ja", "ko", "pl", "ru", "sk", "sl", "uk", "zh", "zh-hant"}),
         "no article or connector of theirs stands in front of a spoken name; the English ones apply",
     ),
     "custom_components/maintenance_supporter/helpers/parts.py:_DEFAULT_SEARCH_TEMPLATES": (
-        frozenset({"cs", "da", "en", "fi", "hi", "hu", "ko", "nb", "pt", "ru", "sk", "uk", "zh", "zh-hant"}),
+        frozenset({"cs", "da", "en", "fi", "hi", "hu", "ko", "nb", "pt", "ru", "sk", "sl", "uk", "zh", "zh-hant"}),
         "no shop of the language's own: the search for a part goes to the general one",
     ),
     "scripts/build_template_history.py:LANGS": (
-        frozenset({"sk", "zh-hant"}),
+        frozenset({"sk", "sl", "zh-hant"}),
         "the table was frozen with 2.118: a later language has no earlier wording",
     ),
     # Which languages are not written in Latin letters: a text of theirs that

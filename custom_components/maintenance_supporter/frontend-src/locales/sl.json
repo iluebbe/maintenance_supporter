@@ -1573,7 +1573,7 @@
   "gs_reset_chip_one": "1 opravilo lahko ponastavi svoj števec v integraciji",
   "cal_editor_window": "Privzeto okno",
   "cal_editor_window_week": "Teden (7 dni)",
-  "cal_editor_window_fortnight": "14 dni",
+  "cal_editor_window_fortnight": "Dva tedna (14 dni)",
   "cal_editor_window_month": "Mesec (30 dni, privzeto)",
   "cal_editor_window_year": "Leto (365 dni, prazni dnevi strnjeni)",
   "cal_editor_window_past_30": "Zadnjih 30 dni (zgodovina)",
