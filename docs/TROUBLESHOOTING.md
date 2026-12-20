@@ -105,6 +105,28 @@ states yourself, it is left alone — edit the runtime trigger to track the
 entity's state with the running modes (`cool`, `heat`, `dry`, `fan_only`,
 `auto`/`heat_cool`) instead of the `hvac_action` attribute.
 
+### Sensor Chart Shows Only the Last Days
+
+The chart on a task's page draws Home Assistant's **long-term statistics**:
+hourly values at *7d* and *30d*, daily ones at *90d* and *1y*. Statistics
+exist only for a `sensor` with a `state_class`. A binary sensor, a helper
+such as `input_number`, a sensor without `state_class` and an entity the
+recorder excludes have none. The chart then draws the recorder's state
+history, which Home Assistant keeps for about ten days
+(`recorder: purge_keep_days`), and says so under the line: *No long-term
+statistics for this entity — showing recorder state history (typically the
+last ~10 days)*. A longer range would draw the same days, so its chip is
+switched off; its tooltip names the day the data begins.
+
+A sensor with statistics shows the same in a range where it has none, for
+example after it was away for some weeks. Since 2.128 the longer ranges stay
+open when older statistics lie behind such a gap, and the note stands only
+under a range that really shows recorder history.
+
+To chart a helper over months, give it a template sensor with a
+`state_class` that repeats its value and use that sensor in the rule.
+Statistics start with the day the sensor exists; the time before stays empty.
+
 ### Battery Fleet: No Sparkline or Trend Date on Some Rows
 
 The discharge sparklines and trend-based ~dates (2.51+) are computed from
