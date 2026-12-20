@@ -4,6 +4,8 @@ All notable changes to Maintenance Supporter are documented in this file.
 
 ## [Unreleased]
 
+## [2.128.0] - 2026-12-20
+
 ### ✨ New
 
 - **Slovenian** (#327, thanks borut-s) as the 25th language. The panel and the cards, the config flow, the

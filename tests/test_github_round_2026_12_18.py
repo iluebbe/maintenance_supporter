@@ -220,8 +220,8 @@ def test_buy_and_receive_round_trip_in_every_language(lang: str) -> None:
 # ─── D#85: under the tub, and the shower curtain ────────────────────────────
 
 BATHROOM = "household_bathroom"
-# The day they are dated: set to the release day when 2.128.0 ships.
-BATHROOM_DAY = "2026-12-18"
+# The day they are dated: the day 2.128.0 was released.
+BATHROOM_DAY = "2026-12-20"
 TUB = "Clean Under Freestanding Bathtub"
 CURTAIN = "Replace Shower Curtain"
 

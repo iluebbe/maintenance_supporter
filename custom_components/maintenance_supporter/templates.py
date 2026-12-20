@@ -934,7 +934,7 @@ TEMPLATES: list[ObjectTemplate] = [
                 365,
                 30,
                 "Dust and hair collect under a freestanding tub, where the weekly clean does not reach. Use a flat duster or the vacuum's crevice nozzle, then wipe the floor. Look at the drain connection for damp spots while you are there.",
-                added="2026-12-18",
+                added="2026-12-20",
             ),
             TaskTemplate(
                 "Replace Shower Curtain",
@@ -943,7 +943,7 @@ TEMPLATES: list[ObjectTemplate] = [
                 180,
                 14,
                 "How long a curtain lasts depends on its material and how well the room airs. Replace it when mildew spots no longer wash out or it stays stiff and discoloured; a fabric curtain can often be machine-washed first. Set the interval to what fits yours.",
-                added="2026-12-18",
+                added="2026-12-20",
             ),
         ],
     ),

@@ -222,7 +222,9 @@ def test_documented_test_suite_figures() -> None:
     blocks are a floor for the cases a run reports (parametrisation only adds
     to them), files are counted exactly. A figure may lag the suite by up to
     10 % — not every new test file needs a docs edit — but not more, and a
-    case count may not claim more than 30 % above the static floor."""
+    case count may not claim more than 40 % above the static floor. (30 %
+    until 2.128.0: the suite then ran 8,457 cases from 6,484 functions,
+    30.4 % above them, since the language tests run once per language.)"""
     readme, arch = _ROOT / "README.md", _ROOT / "docs" / "ARCHITECTURE.md"
     if not (readme.exists() and arch.exists()):
         pytest.skip("docs/ not mounted in this environment (enforced in CI)")
@@ -264,7 +266,7 @@ def test_documented_test_suite_figures() -> None:
             continue
         for i, (label, counted, is_cases) in enumerate(groups, start=1):
             found = num(match.group(i))
-            high = counted * 1.3 if is_cases else counted
+            high = counted * 1.4 if is_cases else counted
             if not counted * 0.9 <= found <= high:
                 wrong.append(f"{rel} says {found} {label}; the suite has {counted}{' (static floor)' if is_cases else ''}")
     assert not wrong, "stale test-suite figures:\n  " + "\n  ".join(wrong)
