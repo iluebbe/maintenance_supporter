@@ -4,6 +4,13 @@ All notable changes to Maintenance Supporter are documented in this file.
 
 ## [Unreleased]
 
+### 🐛 Fixed
+
+- **States in words in the task editor's hint, too.** Under a state rule the editor said "The task becomes
+  due after 1 change(s) to “on”. Current state: on." in stored states, right below the line that says in
+  Home Assistant's words that the rule starts due. Both lines use those words now (*Problem*, *OK*), and so
+  does the current state under a runtime rule. A rule on an attribute names the attribute's value.
+
 ## [2.128.0] - 2026-12-20
 
 ### ✨ New

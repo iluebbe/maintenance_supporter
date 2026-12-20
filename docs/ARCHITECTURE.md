@@ -320,7 +320,7 @@ custom_components/maintenance_supporter/
 │   ├── strategy/                              Code-split dashboard strategy + content-hashed chunks/
 │   ├── locales/{22 non-EN}.json               Runtime-fetched UI translations
 │   └── vendor/pdf.min.mjs, pdf.worker.min.mjs pdf.js for the work sheet's manual excerpt
-├── frontend-src/               (64,182 lines)  255 files — TypeScript sources, built into frontend/ by `node esbuild.mjs` (not automatic)
+├── frontend-src/               (64,188 lines)  255 files — TypeScript sources, built into frontend/ by `node esbuild.mjs` (not automatic)
 │   ├── maintenance-panel.ts     (2,638 lines)  Panel shell: today / dashboard / calendar / settings tabs,
 │   │                                           object detail, task detail, all-objects, deep-link router
 │   ├── maintenance-dashboard-strategy.ts (1,285 lines)  Auto-generated dashboard strategy + 4 section strategies
@@ -528,10 +528,10 @@ custom_components/maintenance_supporter/
 │   │   ├── ms-part-quick-form.ts  (208 lines)  The small form behind a part's other actions on the parts shelf: *Ordered…* (#261), *Dispose* (#218) and *Adjust stock*
 │   │   ├── ms-state-chips.ts      (193 lines)  ms-state-chips — one state or several, typed (#167 follow-up)
 │   │   └── part-order-dialog.ts   (121 lines)  #323: *Ordered...* on a buy reminder
-│   ├── __tests__/              (58,255 lines)  321 files — Web Test Runner specs in real Chromium (`npm test`); fixtures/ holds the task-summary contract
+│   ├── __tests__/              (58,324 lines)  321 files — Web Test Runner specs in real Chromium (`npm test`); fixtures/ holds the task-summary contract
 │   ├── panel/                   (4,758 lines)  20 files — The panel's views and controllers, one module each: overview, object and task pages, list toolbar, deep links
 │   ├── settings/                (2,660 lines)  20 files — The settings view's sections, one module each
-│   └── task-dialog/             (4,330 lines)  19 files — The task dialog's sections, its form state and its save payload
+│   └── task-dialog/             (4,336 lines)  19 files — The task dialog's sections, its form state and its save payload
 │
 ├── helpers/                    (42,720 lines)  128 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
 │   ├── notification_manager.py  (2,478 lines)  Multi-channel notification system

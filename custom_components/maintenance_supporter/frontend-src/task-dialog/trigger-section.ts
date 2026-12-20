@@ -481,17 +481,23 @@ export function renderTriggerLiveHint(host: TriggerHost) {
     const hours = parseFloat(host._triggerRuntimeHours);
     if (isNaN(hours)) return nothing;
     parts.push(t("trigger_hint_runtime", L).replace("{hours}", fmt(hours)));
-    parts.push(t("trigger_hint_state_now", L).replace("{value}", String(st.state)));
+    parts.push(t("trigger_hint_state_now", L).replace("{value}", stateInWords(host.hass, entityId, String(st.state))));
   } else if (host._triggerType === "state_change") {
+    // In the words Home Assistant shows, like the rule's row and the line
+    // that says the rule starts due: this one said "on" right under "reads
+    // Problem" (seen on a docs picture of 2.128.0). A rule on an attribute
+    // reads the attribute, so that is the value named as the current one.
+    const attribute = host._triggerAttribute || null;
+    const words = (state: string) => stateInWords(host.hass, entityId, state, attribute);
     const n = parseInt(host._triggerTargetChanges, 10) || 1;
-    const to = formatOrList(fieldStates(host._triggerToState), L);
+    const to = formatOrList(fieldStates(host._triggerToState).map(words), L);
     parts.push(
       (to
         ? t("trigger_hint_state_change_to", L).replace("{state}", to)
         : t("trigger_hint_state_change", L)
       ).replace("{count}", String(n)),
     );
-    parts.push(t("trigger_hint_state_now", L).replace("{value}", String(st.state)));
+    if (raw != null) parts.push(t("trigger_hint_state_now", L).replace("{value}", words(String(raw))));
   } else if (host._triggerType === "due_date") {
     const days = parseInt(host._triggerDaysBefore, 10) || 0;
     parts.push(

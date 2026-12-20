@@ -238,3 +238,72 @@ describe("task-dialog state-change latch hint (#167)", () => {
     expect(latchHint(el), "no pattern = no latch semantics").to.equal(false);
   });
 });
+
+describe("task-dialog live trigger hint: states in Home Assistant's words", () => {
+  const SALT = "binary_sensor.dishwasher_salt";
+  const shown: Record<string, string> = { on: "Problem", off: "OK" };
+  const attributeShown: Record<string, string> = { eco: "Eco" };
+
+  /** Home Assistant's own wording functions, as the panel's hass has them. */
+  function wordsLikeHa(el: MaintenanceTaskDialog): void {
+    const hass = (el as any).hass;
+    hass.formatEntityState = (_so: unknown, state: string) => shown[state] ?? state;
+    hass.formatEntityAttributeValue = (_so: unknown, _attribute: string, value: string) => attributeShown[value] ?? value;
+  }
+
+  async function stateRule(to: string, states: Record<string, unknown>, attribute = ""): Promise<string> {
+    const el = await mountCreate(states);
+    wordsLikeHa(el);
+    const id = Object.keys(states)[0];
+    (el as any)._triggerEntityId = id;
+    (el as any)._triggerEntityIds = [id];
+    (el as any)._triggerType = "state_change";
+    (el as any)._triggerToState = to;
+    (el as any)._triggerTargetChanges = "1";
+    (el as any)._triggerAttribute = attribute;
+    await el.updateComplete;
+    return hint(el)!;
+  }
+
+  it("a state rule names the state it waits for and the current one as Home Assistant shows them", async () => {
+    const text = await stateRule("off", { [SALT]: { state: "on", attributes: { device_class: "problem" } } });
+    expect(text).to.include("change(s) to “OK”");
+    expect(text).to.include("Current state: Problem.");
+    expect(text, "no stored state is left in the line").to.not.match(/\b(on|off)\b/);
+  });
+
+  it("several states it waits for are each said in words", async () => {
+    const text = await stateRule("on\noff", { [SALT]: { state: "unavailable", attributes: {} } });
+    expect(text).to.include("Problem");
+    expect(text).to.include("OK");
+    expect(text).to.not.match(/“[^”]*\b(on|off)\b[^”]*”/);
+  });
+
+  it("a rule on an attribute names the attribute's value, and nothing when the entity has none", async () => {
+    const text = await stateRule("eco", { "climate.hall": { state: "heat", attributes: { preset_mode: "eco" } } }, "preset_mode");
+    expect(text).to.include("change(s) to “Eco”");
+    expect(text).to.include("Current state: Eco.");
+    expect(text, "the entity's own state is not what the rule reads").to.not.include("heat");
+
+    const without = await stateRule("eco", { "climate.hall": { state: "heat", attributes: {} } }, "preset_mode");
+    expect(without).to.include("change(s) to “Eco”");
+    expect(without).to.not.include("Current state");
+  });
+
+  it("a state that Home Assistant has no words for stays as it is stored", async () => {
+    const text = await stateRule("docked", { "sensor.dock": { state: "cleaning", attributes: {} } });
+    expect(text).to.include("change(s) to “docked”");
+    expect(text).to.include("Current state: cleaning.");
+  });
+
+  it("a runtime rule says the current state in words", async () => {
+    const el = await mountCreate({ "switch.pump": { state: "on", attributes: {} } });
+    wordsLikeHa(el);
+    (el as any)._triggerEntityId = "switch.pump";
+    (el as any)._triggerEntityIds = ["switch.pump"];
+    (el as any)._triggerType = "runtime";
+    (el as any)._triggerRuntimeHours = "100";
+    await el.updateComplete;
+    expect(hint(el)).to.include("Current state: Problem.");
+  });
+});
