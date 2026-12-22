@@ -20,6 +20,25 @@ All notable changes to Maintenance Supporter are documented in this file.
   the completion is recorded without a result and nothing follows. Automations pass `result` to the
   `complete` action. The rule lives in the task dialog; a duplicated or replaced object and an imported
   backup keep it pointed at their own tasks.
+- **Suggested setups know 8 more integrations** (298 integrations, 642 verified signatures) and more about
+  14 they knew.
+  - *New:* VW Group EU Data Act (`cupra_eu_data_act`: service and oil change on the dates the car reports,
+    tire rotation), Jaguar Land Rover InControl (service distance, tire rotation), Bosch/Buderus Home Comfort
+    (a water softener's salt), ETA Heating (the ash box), Vaillant eBUS (heating water, the compressor's
+    inspection), Miele@LAN (salt, rinse aid, a hood's filters, a coffee machine's descaling), Anycubic Cloud
+    (`anycubic_ha_integration`: rails and rods by print hours) and Venta airwashers (rinsing the water tray
+    every two weeks, the deep clean, the hygiene disc, the HEPA filter).
+  - *Home Assistant's own integrations:* the grease and charcoal filter of Miele hoods (from 2027.1), the second
+    filter of a VeSync humidifier as a task of its own, the salt of a Viessmann softener and the water quality
+    sensor of a Hot Spring spa. Electrolux and Bambu Lab exist twice under one name, in Home Assistant and in
+    HACS: the fridge filters of the core Electrolux integration are suggested too, and a printer in the core
+    Bambu Lab integration (from 2027.1), which has no hour counter, gets *Lubricate Rails and Rods* after
+    500 hours of printing counted here. Nothing changes for the HACS ones.
+  - *From HACS:* the parts of Roomba Prime robots with Roomba+, the washboard of a Dreame station, the brushes
+    and the filter of Neakasa's robot vacuum, limescale and filter of Candy dishwashers, the desiccant of a
+    Philips pet feeder and the ventilation filter in Bosch HomeCom Easy.
+  - *Completing also resets the counter* on Xiaomi Vacuum (filter, brushes, mop) and Dreo (filter), and for the
+    new parts of Roomba+, Dreame and Candy. Tasks adopted before are offered it in the dialog.
 
 ### 🐛 Fixed
 
@@ -27,6 +46,9 @@ All notable changes to Maintenance Supporter are documented in this file.
   due after 1 change(s) to “on”. Current state: on." in stored states, right below the line that says in
   Home Assistant's words that the rule starts due. Both lines use those words now (*Problem*, *OK*), and so
   does the current state under a runtime rule. A rule on an attribute names the attribute's value.
+- **Suggested setups: Moonraker on a translated system** (#328). Since Moonraker 1.16 its sensors have translated
+  names, so on a Spanish, French or Dutch system *Replace Nozzle* was no longer suggested for a printer set up
+  on that version. It is found by its key now. Tasks that were already set up kept working.
 
 ## [2.128.0] - 2026-12-20
 

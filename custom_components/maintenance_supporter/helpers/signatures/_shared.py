@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from ._model import ConsumableSignature
 
-# 3 integrations (cars.py).
+# 4 integrations (cars.py).
 ANNUAL_SERVICE_DISTANCE_TO_SERVICE = ConsumableSignature(
     ("distance_to_service",),
     "Annual Service",
@@ -94,15 +94,16 @@ CHARGER_CABLE_TOTAL_ENERGY = ConsumableSignature(
     delta_units=5000,
 )
 
-# 6 integrations (air.py, vacuums.py).
+# 4 integrations (air.py, vacuums.py).
 FILTER_LIFE_PERCENT = ConsumableSignature(
     ("filter_life",),
     "Replace Filter",
     "percent_left",
 )
 
-# 2 integrations (air.py, vacuums.py): the filter percentage with the
-# integration's own 'reset_filter' button (Tuya robot vacuums, VeSync).
+# 3 integrations (air.py, vacuums.py): the filter percentage with the
+# integration's own 'reset_filter' button (Tuya robot vacuums, Xiaomi
+# Vacuum, Dreo).
 FILTER_LIFE_RESET_FILTER = ConsumableSignature(
     ("filter_life",),
     "Replace Filter",
@@ -127,7 +128,7 @@ HEATING_SYSTEM_PRESSURE_LOW = ConsumableSignature(
     delta_units=1,
 )
 
-# 4 integrations (heating.py).
+# 5 integrations (heating.py).
 HEATING_WATER_PRESSURE_LOW = ConsumableSignature(
     ("water_pressure",),
     "Refill Heating Water",
@@ -231,7 +232,7 @@ TIRE_ROTATION_MILEAGE = ConsumableSignature(
     delta_units=10000,
 )
 
-# 16 integrations (cars.py).
+# 17 integrations (cars.py).
 TIRE_ROTATION_ODOMETER = ConsumableSignature(
     ("odometer",),
     "Tire Rotation",

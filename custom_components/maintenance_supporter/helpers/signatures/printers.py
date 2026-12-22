@@ -25,20 +25,39 @@ from ._model import ConsumableSignature, IntegrationSignature
 SIGNATURES: dict[str, IntegrationSignature] = {
     "bambu_lab": IntegrationSignature(
         name="Bambu Lab",
-        verified="2026-07-18 @ greghesp/ha-bambulab main",
+        verified="2026-07-18 @ greghesp/ha-bambulab main; core 2026-12-22 @ home-assistant/core dev (70b3cac, 2027.1)",
         source=(
             "greghesp/ha-bambulab definitions.py (key/translation_key "
             "'total_usage_hours', UnitOfTime.HOURS, TOTAL_INCREASING lifetime "
             "usage → usage_delta every 500 print-hours; filament remaining is "
             "only a tray-sensor attribute and hms/print_error are device_class "
-            "problem → problem-sensor adoption)."
+            "problem → problem-sensor adoption). "
+            "Core has an integration of its own under the same domain from 2027.1 "
+            "(homeassistant/components/bambu_lab): no usage counter, so the engine "
+            "counts the hours the ENUM tk 'print_status' reads 'printing'. HACS has a "
+            "'print_status' too ('running' there) next to its real counter; the duty "
+            "is gated on tk 'job_name', which core creates for every printer (SENSORS, "
+            "enabled) and HACS does not have (its tk is 'subtask_name'). Every HACS "
+            "entity sets its translation_key, so they are authoritative: a renamed HACS "
+            "entity cannot open the gate."
         ),
+        translation_keys_authoritative=True,
         tasks=(
             ConsumableSignature(
                 ("total_usage_hours",),
                 "Lubricate Rails and Rods",
                 "usage_delta",
                 delta_units=500,
+            ),
+            # The core integration (2027.1): the same 500 print hours, counted by
+            # the engine. Never on a HACS install (see source).
+            ConsumableSignature(
+                ("print_status",),
+                "Lubricate Rails and Rods",
+                "runtime_hours",
+                delta_units=500,
+                on_states=("printing",),
+                require_sibling_keys=("job_name",),
             ),
             ConsumableSignature(
                 ("total_usage_hours",),
@@ -133,14 +152,26 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "moonraker": IntegrationSignature(
         name="Moonraker (Klipper)",
-        verified="2026-07-19 @ marcolivierarsenault/moonraker-home-assistant main sensor.py+base.py",
+        verified="2026-12-22 @ marcolivierarsenault/moonraker-home-assistant main (50537460, 1.16.0)",
         source=(
             "HACS moonraker: name 'Totals Filament Used' (has_entity_name → "
             "suffix totals_filament_used), METERS, TOTAL_INCREASING lifetime. "
+            "Since 1.16.0 the names are translatable (translation_key = key "
+            "'total_filament_used'; en.json keeps the English name), so a new "
+            "install on a translated system only carries the key → both spellings "
+            "are keys. "
             "NOTE: 'Totals Print Time' is a formatted STRING — unusable. "
             "Nozzle interval is an editorial default (~1000 m on brass)."
         ),
-        tasks=(ConsumableSignature(("totals_filament_used",), "Replace Nozzle", "usage_delta", delta_units=1000, unit_base="m"),),
+        tasks=(
+            ConsumableSignature(
+                ("total_filament_used", "totals_filament_used"),
+                "Replace Nozzle",
+                "usage_delta",
+                delta_units=1000,
+                unit_base="m",
+            ),
+        ),
     ),
     "ha_creality_ws": IntegrationSignature(
         name="Creality (WebSocket)",
@@ -413,6 +444,27 @@ SIGNATURES: dict[str, IntegrationSignature] = {
                 "Replace Ink or Toner",
                 "percent_left",
                 per_entity=True,
+            ),
+        ),
+    ),
+    # ─── Round 19 (2026-12-22) ───────────────────────────────────────────
+    "anycubic_ha_integration": IntegrationSignature(
+        name="Anycubic Cloud (anycubic_ha_integration)",
+        verified="2026-12-22 @ ljschmitt/hass-anycubic_cloud_v3 master (7258a1b, 0.5.6, HACS default)",
+        source=(
+            "HACS anycubic_ha_integration sensor.py: tk 'total_print_time' (DURATION, native seconds "
+            "shown in hours, TOTAL; the cloud's print_totaltime = lifetime print time) → the "
+            "anycubic_cloud duty, with the same FDM gate: tk 'curr_nozzle_temp' "
+            "(PrinterEntityType.FDM, enabled) exists on filament printers only."
+        ),
+        translation_keys_authoritative=True,
+        tasks=(
+            ConsumableSignature(
+                ("total_print_time",),
+                "Lubricate Rails and Rods",
+                "usage_delta",
+                delta_units=200,
+                require_sibling_keys=("curr_nozzle_temp",),
             ),
         ),
     ),

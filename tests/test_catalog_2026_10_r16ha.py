@@ -361,8 +361,7 @@ def test_bosch_family_shares_one_system_pressure_duty() -> None:
     same 1-bar floor — one shared object (DRY tripwire)."""
     shared = _shared.HEATING_SYSTEM_PRESSURE_LOW
     for domain in ("bosch", "bosch_homecom", "nefiteasy"):
-        (sig,) = SIGNATURES[domain].tasks
-        assert sig is shared, domain
+        assert any(sig is shared for sig in SIGNATURES[domain].tasks), domain
     assert shared.keys == ("system_pressure",) and shared.direction == "value_below" and shared.delta_units == 1
 
 

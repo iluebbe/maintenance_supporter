@@ -330,7 +330,9 @@ async def test_vesync_filter_reset_when_the_purifier_has_one(hass: HomeAssistant
     assert _reset(with_button) == "button.core_600s_reset_filter"
     (without,) = setups[older]["tasks"]
     assert without["reset"] is None
-    assert SIGNATURES["vesync"].tasks == (_shared.FILTER_LIFE_RESET_FILTER,)
+    # Its own signature since the humidifiers' second filter (round 19).
+    (own,) = SIGNATURES["vesync"].tasks
+    assert own.resets == _shared.FILTER_LIFE_RESET_FILTER.resets
     assert _shared.FILTER_LIFE_RESET_FILTER in SIGNATURES["tuya"].tasks
 
 

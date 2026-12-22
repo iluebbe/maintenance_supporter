@@ -702,4 +702,43 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             TIRE_ROTATION_ODOMETER,
         ),
     ),
+    # ─── Round 19 (2026-12-22) ───────────────────────────────────────────
+    "cupra_eu_data_act": IntegrationSignature(
+        name="VW Group EU Data Act (cupra_eu_data_act)",
+        verified="2026-12-22 @ TommiG1/HA_VAG-EU-Data-Act main (c6496a6, 0.7.0, HACS default)",
+        source=(
+            "HACS cupra_eu_data_act (all VW Group brands; not the vw_eu_data_act repository): "
+            "data.py CURATED_SENSORS_DOTTED (MEB cars) / _FLAT (the others), sensor.py sets "
+            "translation_key = curated_translation_key(). Due dates (device_class timestamp, enabled, "
+            "derived from the car's day countdown): 'service_due_date' (MEB) and 'inspection_due_date' "
+            "(flat) — one car has one of the two → one duty; 'oil_change_due_date' (flat, combustion "
+            "engines). Mileage: 'mileage_value' (dotted) / 'mileage' (flat), km or mi, "
+            "TOTAL_INCREASING and kept monotonic → tire rotation; no service duty on it, the car says "
+            "when that is due. Skipped: the day counters (disabled) and the kilometre counters "
+            "'maintenance_interval_distance_until_*' / 'inspection_distance', which are signed the "
+            "other way round (negative = still to go, positive = overdue)."
+        ),
+        translation_keys_authoritative=True,
+        tasks=(
+            ConsumableSignature(("service_due_date", "inspection_due_date"), "Annual Service", "due_date", days_before=14),
+            ConsumableSignature(("oil_change_due_date",), "Oil Service", "due_date", days_before=14),
+            ConsumableSignature(("mileage_value", "mileage"), "Tire Rotation", "usage_delta", delta_units=10000),
+        ),
+    ),
+    "jlr_incontrol": IntegrationSignature(
+        name="Jaguar Land Rover InControl",
+        verified="2026-12-22 @ willbeeching/ha-jlr-incontrol master (a5a111c, 3.0.1, HACS default)",
+        source=(
+            "HACS jlr_incontrol sensor.py (translation_key = key): 'odometer' (ODOMETER_MILES, mi, "
+            "TOTAL_INCREASING) and 'distance_to_service' (EXT_KILOMETERS_TO_SERVICE, km still to go), "
+            "each only where the car reports it. The car's own service distance replaces the generic "
+            "mileage service, as for Uconnect. Skipped: 'adblue_range' (its status key ends in "
+            "DISTANCE_TO_SERVICE too, but it is the AdBlue range)."
+        ),
+        translation_keys_authoritative=True,
+        tasks=(
+            TIRE_ROTATION_ODOMETER,
+            ANNUAL_SERVICE_DISTANCE_TO_SERVICE,
+        ),
+    ),
 }

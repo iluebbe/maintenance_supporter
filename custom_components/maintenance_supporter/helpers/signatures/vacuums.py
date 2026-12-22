@@ -19,13 +19,6 @@ from ._shared import (
     VACUUM_MAIN_BRUSH_RUNTIME,
 )
 
-# Percent-left brush and mop gauges named '<Part> Life' — shared verbatim by
-# the Xiaomi cloud vacuum and Viomi SE integrations (DRY tripwire: one object
-# per duplicated duty; both users live in this module).
-MAIN_BRUSH_LIFE_PERCENT = ConsumableSignature(("main_brush_life",), "Replace Main Brush", "percent_left")
-SIDE_BRUSH_LIFE_PERCENT = ConsumableSignature(("side_brush_life",), "Replace Side Brush", "percent_left")
-MOP_LIFE_PERCENT = ConsumableSignature(("mop_life",), "Replace Mop Pads", "percent_left")
-
 SIGNATURES: dict[str, IntegrationSignature] = {
     "roborock": IntegrationSignature(
         name="Roborock",
@@ -106,7 +99,8 @@ SIGNATURES: dict[str, IntegrationSignature] = {
         name="Dreame Vacuum",
         verified=(
             "2026-09-02 @ Tasshack/dreame-vacuum master (ae8422f2); resets 2026-09-27 @ ae8422f; "
-            "v2.0 keys and the station consumables 2026-10-25 @ master (f5b8472b)"
+            "v2.0 keys and the station consumables 2026-10-25 @ master (f5b8472b); "
+            "washboard 2026-12-22 @ master (fb5d3754, v2.0.5)"
         ),
         source=(
             "Tasshack/dreame-vacuum custom_components/dreame_vacuum/sensor.py SENSORS "
@@ -130,7 +124,11 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "reads 100 %. The tank filter has no button (the RESET_TANK_FILTER action "
             "has no ButtonEntityDescription). The new binary 'maintenance' (any "
             "consumable at 5 % or less) is device_class problem → problem-sensor "
-            "adoption, not a duty."
+            "adoption, not a duty. Since v2.0.4 the station's washboard has a counter: "
+            "WASHBOARD_CLEANING_LEFT (siid 37 piid 2, UNIT_PERCENT, gated by the "
+            "capability washboard_cleaning; its error text: 'clean washboard and reset "
+            "the counter') with 'reset_washboard_cleaning'; the *_TIME_LEFT twin "
+            "(days) is the same duty."
         ),
         translation_keys_authoritative=True,
         tasks=(
@@ -184,6 +182,13 @@ SIGNATURES: dict[str, IntegrationSignature] = {
                 "Clean Water Outlet Filter",
                 "percent_left",
                 resets=(("water_outlet_filter_dirty_left", "reset_water_outlet_filter"),),
+            ),
+            # v2.0.4: the board in the station the mops are washed on.
+            ConsumableSignature(
+                ("washboard_cleaning_left",),
+                "Clean Mop Tray",
+                "percent_left",
+                resets=(("washboard_cleaning_left", "reset_washboard_cleaning"),),
             ),
         ),
     ),
@@ -568,18 +573,21 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "xiaomi_vacuum": IntegrationSignature(
         name="Xiaomi Vacuum (cloud)",
-        verified="2026-09-25 @ roquerodrigo/ha-xiaomi-vacuum main",
+        verified="2026-12-22 @ roquerodrigo/ha-xiaomi-vacuum main (a81eb83)",
         source=(
             "roquerodrigo/ha-xiaomi-vacuum custom_components/xiaomi_vacuum/sensor/"
             "{filter,main_brush,side_brush,mop}_life.py: _attr_translation_key "
             "'filter_life' / 'main_brush_life' / 'side_brush_life' / 'mop_life', "
-            "life_base.py PERCENTAGE 'remaining life 0-100' (MIoT life-level)."
+            "life_base.py PERCENTAGE 'remaining life 0-100' (MIoT life-level). Resets: "
+            "button/reset_{filter,main_brush,side_brush,mop}.py, tk 'reset_filter' / "
+            "'reset_main_brush' / 'reset_side_brush' / 'reset_mop' (CONFIG, enabled; each "
+            "fires the model's MIoT reset action and exists only where the model has it)."
         ),
         tasks=(
-            MAIN_BRUSH_LIFE_PERCENT,
-            SIDE_BRUSH_LIFE_PERCENT,
-            FILTER_LIFE_PERCENT,
-            MOP_LIFE_PERCENT,
+            ConsumableSignature(("main_brush_life",), "Replace Main Brush", "percent_left", resets=(("main_brush_life", "reset_main_brush"),)),
+            ConsumableSignature(("side_brush_life",), "Replace Side Brush", "percent_left", resets=(("side_brush_life", "reset_side_brush"),)),
+            FILTER_LIFE_RESET_FILTER,
+            ConsumableSignature(("mop_life",), "Replace Mop Pads", "percent_left", resets=(("mop_life", "reset_mop"),)),
         ),
     ),
     "ilife": IntegrationSignature(
@@ -632,10 +640,10 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "button or service (services.yaml: clean / goto only)."
         ),
         tasks=(
-            MAIN_BRUSH_LIFE_PERCENT,
-            SIDE_BRUSH_LIFE_PERCENT,
+            ConsumableSignature(("main_brush_life",), "Replace Main Brush", "percent_left"),
+            ConsumableSignature(("side_brush_life",), "Replace Side Brush", "percent_left"),
             FILTER_LIFE_PERCENT,
-            MOP_LIFE_PERCENT,
+            ConsumableSignature(("mop_life",), "Replace Mop Pads", "percent_left"),
         ),
     ),
     "roomba_rest980": IntegrationSignature(
@@ -659,7 +667,10 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "roomba_plus": IntegrationSignature(
         name="Roomba+ (local MQTT)",
-        verified="2026-09-27 @ johnnyh1975/ha_roomba_plus main (ca95fc4, HACS default)",
+        verified=(
+            "2026-09-27 @ johnnyh1975/ha_roomba_plus main (ca95fc4, HACS default); "
+            "Prime parts 2026-12-22 @ main (72be93c, 4.8.7)"
+        ),
         source=(
             "johnnyh1975/ha_roomba_plus sensor_core.py maintenance descriptions (tk = key): "
             "'filter_remaining_hours', 'brush_remaining_hours' (the main brushes), "
@@ -671,7 +682,18 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "restarts the local countdown and pushes the part reset to the cloud). "
             "Floors ≈ 10 % of each part's default budget (the 24 h default would fire "
             "with 80 % of a 30 h bag left). bin_full is device_class problem → "
-            "problem-sensor adoption."
+            "problem-sensor adoption. "
+            "Prime robots (cloud): sensor_prime.py PrimeConsumablePartSensor, tk per part "
+            "('prime_part_filter', 'prime_part_multi_surface_brush', "
+            "'prime_part_edge_brush', 'prime_part_dirt_bag', 'prime_part_mop_pads'), the "
+            "count REMAINING; the unit is the server's own per part (minutes shown as h, "
+            "'evacuations' for the bag, about 60 in total, 'routines' for the pads, 30 in "
+            "total, category replacement), so each duty requires the unit it was read "
+            "with. Resets: button_prime.py 'part_done_*' (CONFIG, enabled; the press resets "
+            "iRobot's counter). Skipped: 'prime_part_cliff_sensors' and "
+            "'prime_part_pad_wash_cleaning' (category maintenance: 0 there means just "
+            "done), 'prime_part_pad_wash_replacement' and the two washing systems (which "
+            "part they count is not established upstream), the battery."
         ),
         tasks=(
             ConsumableSignature(
@@ -701,6 +723,48 @@ SIGNATURES: dict[str, IntegrationSignature] = {
                 "duration_left",
                 below_hours=3,
                 resets=(("part_dirt_bag", "reset_clean_base_bag"),),
+            ),
+            # Prime robots: the same parts and floors, counted by iRobot's cloud.
+            ConsumableSignature(
+                ("prime_part_filter",),
+                "Replace Filter",
+                "duration_left",
+                below_hours=6,
+                require_unit="h",
+                resets=(("prime_part_filter", "part_done_filter"),),
+            ),
+            ConsumableSignature(
+                ("prime_part_multi_surface_brush",),
+                "Replace Main Brush",
+                "duration_left",
+                below_hours=20,
+                require_unit="h",
+                resets=(("prime_part_multi_surface_brush", "part_done_multi_surface_brush"),),
+            ),
+            ConsumableSignature(
+                ("prime_part_edge_brush",),
+                "Replace Side Brush",
+                "duration_left",
+                below_hours=15,
+                require_unit="h",
+                resets=(("prime_part_edge_brush", "part_done_edge_brush"),),
+            ),
+            # About a tenth of the bag's 60 evacuations / the pads' 30 routines.
+            ConsumableSignature(
+                ("prime_part_dirt_bag",),
+                "Replace Dust Bag",
+                "value_below",
+                delta_units=6,
+                require_unit="evacuations",
+                resets=(("prime_part_dirt_bag", "part_done_dirt_bag"),),
+            ),
+            ConsumableSignature(
+                ("prime_part_mop_pads",),
+                "Replace Mop Pads",
+                "value_below",
+                delta_units=3,
+                require_unit="routines",
+                resets=(("prime_part_mop_pads", "part_done_mop_pads"),),
             ),
         ),
         translation_keys_authoritative=True,

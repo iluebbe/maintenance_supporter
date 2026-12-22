@@ -36,7 +36,9 @@ class SeededDevice:
     firing_steps: list[tuple[str, Any]] = field(default_factory=list)
 
 
-def _unit(direction: str) -> str | None:
+def _unit(sig: Any) -> str | None:
+    if sig.require_unit:
+        return str(sig.require_unit)
     return {
         "duration_left": "h",
         "usage_above": "h",
@@ -44,7 +46,7 @@ def _unit(direction: str) -> str | None:
         "percent_left": "%",
         "alert_above": "bar",
         "value_below": "bar",
-    }.get(direction)
+    }.get(sig.direction)
 
 
 # A cycle counter fires after this many transitions in the sweep; the
@@ -131,7 +133,7 @@ def seed_device(hass: HomeAssistant, source: MockConfigEntry, domain: str, sig: 
     main = entity(sig.entity_domain, key, f"{uid}_{key or sig.entity_domain}")
     healthy, firing = _healthy_and_firing(sig)
     attrs: dict[str, Any] = {}
-    if (unit := _unit(sig.direction)) is not None:
+    if (unit := _unit(sig)) is not None:
         attrs["unit_of_measurement"] = unit
     if sig.attribute:
         attrs[sig.attribute] = healthy

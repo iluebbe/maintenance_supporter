@@ -174,6 +174,7 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Clean Fluffing Roller | below the household consumable floor (default 10 %) | completing presses `reset_fluffing_roller` |
 |  |  | Clean Roller Mop Filter | below the household consumable floor (default 10 %) | completing presses `reset_roller_mop_filter` |
 |  |  | Clean Water Outlet Filter | below the household consumable floor (default 10 %) | completing presses `reset_water_outlet_filter` |
+|  |  | Clean Mop Tray | below the household consumable floor (default 10 %) | completing presses `reset_washboard_cleaning` |
 | Ecovacs | `ecovacs` | Replace Main Brush | below the household consumable floor (default 10 %) | completing presses `reset_lifespan_brush` |
 |  |  | Replace Side Brush | below the household consumable floor (default 10 %) | completing presses `reset_lifespan_side_brush` |
 |  |  | Replace Filter | below the household consumable floor (default 10 %) | one task per entity; completing presses `reset_lifespan_filter`/`reset_lifespan_hand_filter`/`reset_lifespan_dust_case_heap`/`reset_lifespan_dust_container_filter` |
@@ -239,10 +240,10 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Clean Sensors | at 60 h counted by the device |  |
 |  |  | Clean Mop Tray | at 30 h counted by the device |  |
 | Tineco | `tineco` | Clean Main Brush | while the appliance reports 'needs_cleaning' |  |
-| Xiaomi Vacuum (cloud) | `xiaomi_vacuum` | Replace Main Brush | below the household consumable floor (default 10 %) |  |
-|  |  | Replace Side Brush | below the household consumable floor (default 10 %) |  |
-|  |  | Replace Filter | below the household consumable floor (default 10 %) |  |
-|  |  | Replace Mop Pads | below the household consumable floor (default 10 %) |  |
+| Xiaomi Vacuum (cloud) | `xiaomi_vacuum` | Replace Main Brush | below the household consumable floor (default 10 %) | completing presses `reset_main_brush` |
+|  |  | Replace Side Brush | below the household consumable floor (default 10 %) | completing presses `reset_side_brush` |
+|  |  | Replace Filter | below the household consumable floor (default 10 %) | completing presses `reset_filter` |
+|  |  | Replace Mop Pads | below the household consumable floor (default 10 %) | completing presses `reset_mop` |
 | ILIFE | `ilife` | Replace Main Brush | below the household consumable floor (default 10 %) | device-type gated; completing presses `reset_main_brush` |
 |  |  | Replace Side Brush | below the household consumable floor (default 10 %) | device-type gated; completing presses `reset_side_brush` |
 |  |  | Replace Filter | below the household consumable floor (default 10 %) | device-type gated; completing presses `reset_filter` |
@@ -257,6 +258,11 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Replace Main Brush | below 20 h remaining | completing presses `reset_brush` |
 |  |  | Replace Side Brush | below 15 h remaining | completing presses `reset_side_brush` |
 |  |  | Replace Dust Bag | below 3 h remaining | completing presses `reset_clean_base_bag` |
+|  |  | Replace Filter | below 6 h remaining | completing presses `part_done_filter` |
+|  |  | Replace Main Brush | below 20 h remaining | completing presses `part_done_multi_surface_brush` |
+|  |  | Replace Side Brush | below 15 h remaining | completing presses `part_done_edge_brush` |
+|  |  | Replace Dust Bag | below 6 | completing presses `part_done_dirt_bag` |
+|  |  | Replace Mop Pads | below 3 | completing presses `part_done_mop_pads` |
 | Electrolux Wellbeing | `wellbeing` | Replace Main Brush | below the household consumable floor (default 10 %) |  |
 |  |  | Replace Side Brush | below the household consumable floor (default 10 %) |  |
 |  |  | Replace Filter | below the household consumable floor (default 10 %) | one task per entity |
@@ -292,6 +298,7 @@ due/auto-complete and un-adopt/re-adopt behave.
 | Pentair IntelliCenter | `intellicenter` | Refill Pool Salt | below 2700 |  |
 | Hot Spring spas | `hotspring` | Replace Salt Cartridge | at 2880 h counted by the device |  |
 |  |  | Water Test | below 24 h remaining |  |
+|  |  | Replace Water Quality Sensor | below the household consumable floor (default 10 %) |  |
 | Sugar Valley NeoPool | `neopool` | Replace UV Lamp | every 8000 h counted by the engine | binary_sensor entity; active: on |
 | Bestway (Lay-Z-Spa / Flowclear) | `bestway` | Replace Filter | while the appliance reports 'on' | binary_sensor entity |
 | Robonect (Husqvarna/Gardena/Flymo) | `robonect` | Replace Blades | at 100 h counted by the device | completing presses `blades_reset` |
@@ -435,6 +442,11 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Tire Rotation | every 10000 units (counter delta) |  |
 | LoJack | `lojack` | Annual Service | every 15000 units (counter delta) |  |
 |  |  | Tire Rotation | every 10000 units (counter delta) |  |
+| VW Group EU Data Act (cupra_eu_data_act) | `cupra_eu_data_act` | Annual Service | 14 days before the date the device reports |  |
+|  |  | Oil Service | 14 days before the date the device reports |  |
+|  |  | Tire Rotation | every 10000 units (counter delta) |  |
+| Jaguar Land Rover InControl | `jlr_incontrol` | Tire Rotation | every 10000 units (counter delta) |  |
+|  |  | Annual Service | below 1000 |  |
 
 ## EV chargers — cable/plug inspection by delivered energy
 
@@ -463,6 +475,7 @@ due/auto-complete and un-adopt/re-adopt behave.
 | Viessmann ViCare | `vicare` | Replace Filter | below 24 h remaining |  |
 |  |  | Annual Inspection | every 2000 units (counter delta) |  |
 |  |  | Empty Ash Pan | above 85 |  |
+|  |  | Refill Softener Salt | below 7 days remaining |  |
 | Bosch/Buderus heating | `bosch` | Refill Heating Water | below 1 |  |
 | OpenTherm Gateway | `opentherm_gw` | Refill Heating Water | below 1 |  |
 | Plugwise (Anna/Adam) | `plugwise` | Refill Heating Water | below 1 |  |
@@ -501,8 +514,13 @@ due/auto-complete and un-adopt/re-adopt behave.
 | Panasonic Aquarea (HeishaMon) | `aquarea` | Refill Heating Water | below 1 |  |
 | MCZ pellet stoves (Maestro) | `maestro_mcz` | Stove Service | below 24 h remaining |  |
 | Bosch HomeCom Easy | `bosch_homecom` | Refill Heating Water | below 1 |  |
+|  |  | Replace Ventilation Filter | below 7 days remaining | one task per entity |
 | Nefit Easy (Bosch thermostat) | `nefiteasy` | Refill Heating Water | below 1 |  |
 | Waterkotte heat pumps (BasicVent) | `waterkotte_heatpump` | Replace Ventilation Filter | below 7 days remaining |  |
+| Bosch/Buderus Home Comfort | `bosch_buderus_heating` | Refill Softener Salt | below the household consumable floor (default 10 %) |  |
+| ETA Heating | `eta_webservices` | Empty Ash Pan | above 85 |  |
+| Vaillant eBUS | `vaillant_ebus` | Refill Heating Water | below 1 |  |
+|  |  | Annual Inspection | every 2000 units (counter delta) |  |
 
 ## Air treatment — purifiers, ACs and HRV/ventilation filters
 
@@ -510,8 +528,8 @@ due/auto-complete and un-adopt/re-adopt behave.
 |---|---|---|---|---|
 | Dyson | `hass_dyson` | Replace Filter | below the household consumable floor (default 10 %) |  |
 |  |  | Descale Appliance | below 24 h remaining |  |
-| Dreo | `dreo` | Replace Filter | below the household consumable floor (default 10 %) |  |
-| VeSync (Levoit) | `vesync` | Replace Filter | below the household consumable floor (default 10 %) | completing presses `reset_filter` |
+| Dreo | `dreo` | Replace Filter | below the household consumable floor (default 10 %) | completing presses `reset_filter` |
+| VeSync (Levoit) | `vesync` | Replace Filter | below the household consumable floor (default 10 %) | one task per entity; completing presses `reset_filter` |
 | Daikin AC | `daikin` | Filter Cleaning | every 100 h counted by the engine | climate entity; active: cool/dry/fan_only/heat/heat_cool |
 | Gree AC | `gree` | Filter Cleaning | every 100 h counted by the engine | climate entity; active: auto/cool/dry/fan_only/heat |
 | Zehnder ComfoAirQ | `comfoconnect` | Replace Ventilation Filter | below 7 days remaining |  |
@@ -574,7 +592,12 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Replace Filter | below 7 days remaining | completing presses `muji_reset_filter_replace` |
 |  |  | Replace Water Filter | below the household consumable floor (default 10 %) |  |
 |  |  | Descaling | below the household consumable floor (default 10 %) |  |
+|  |  | Replace Desiccant | 2 days before the date the device reports |  |
 | Rituals Perfume Genie | `rituals_perfume_genie` | Replace Fragrance Cartridge | below the household consumable floor (default 10 %) |  |
+| Venta | `venta` | Empty and Clean Water Tank | below 24 h remaining |  |
+|  |  | Clean Appliance | below 3 days remaining |  |
+|  |  | Replace Hygiene Disc | below 7 days remaining |  |
+|  |  | Replace Filter | below 7 days remaining |  |
 
 ## Kitchen & household appliances incl. espresso machines
 
@@ -610,6 +633,8 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Refill Rinse Aid | below the household consumable floor (default 10 %) |  |
 |  |  | Refill Detergent | below the household consumable floor (default 10 %) |  |
 |  |  | Clean Tub | every 60 h counted by the engine | active: in_use; device-type gated |
+|  |  | Clean Grease Filter | above 90 |  |
+|  |  | Replace Activated Carbon | above 90 |  |
 | Electrolux / AEG | `electrolux_status` | Replace Filter | below the household consumable floor (default 10 %) |  |
 |  |  | Replace Water Filter | while the appliance reports 'Change' | completing presses `waterfilterstatereset` |
 |  |  | Replace Filter | while the appliance reports 'Change' | completing presses `airfilterstatereset` |
@@ -633,7 +658,7 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Clean Tub | every 100 units (counter delta) |  |
 | Traeger grill | `traeger` | Clean Grease Trap | every 5 units (counter delta) |  |
 |  |  | Clean Appliance | every 20 units (counter delta) |  |
-| Electrolux (OCP API) | `electrolux` | Replace Filter | below the household consumable floor (default 10 %) | one task per entity |
+| Electrolux | `electrolux` | Replace Filter | below the household consumable floor (default 10 %) | one task per entity |
 |  |  | Replace Water Filter | while the appliance reports 'Change' | completing presses `waterfilterstatereset` |
 |  |  | Replace Filter | while the appliance reports 'Change' | completing presses `airfilterstatereset`/`hepafilterreset` |
 | Electrolux Custom (OCP API) | `electrolux_custom` | Replace Filter | below the household consumable floor (default 10 %) | one task per entity |
@@ -641,8 +666,8 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Replace Filter | while the appliance reports 'Change' | completing presses `airfilterstatereset`/`hepafilterreset` |
 | GE Home (SmartHQ) | `ge_home` | Replace Water Filter | below the household consumable floor (default 10 %) |  |
 | Candy Simply-Fi | `candy` | Clean Tub | every 30 units (counter delta) |  |
-|  |  | Descaling | below 1 | completing presses `wash_maint_limescale_reset` |
-|  |  | Filter Cleaning | below 1 | completing presses `wash_maint_filter_reset` |
+|  |  | Descaling | below 1 | completing presses `wash_maint_limescale_reset`/`dishwasher_maint_limescale_reset` |
+|  |  | Filter Cleaning | below 1 | completing presses `wash_maint_filter_reset`/`dishwasher_maint_filter_reset` |
 | HomeWhiz (Beko / Grundig / Arçelik) | `homewhiz` | Refill Salt | while the appliance reports 'on' | binary_sensor entity |
 |  |  | Refill Rinse Aid | while the appliance reports 'on' | binary_sensor entity |
 |  |  | Filter Cleaning | while the appliance reports 'on' | binary_sensor entity |
@@ -681,12 +706,18 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Replace Filter | while the appliance reports 'on' | binary_sensor entity |
 | Fjäråskupan | `fjaraskupan` | Clean Grease Filter | while the appliance reports 'on' | binary_sensor entity; completing presses `reset_grease_filter` |
 |  |  | Replace Filter | while the appliance reports 'on' | binary_sensor entity |
+| Miele@LAN | `miele_lan` | Refill Salt | below the household consumable floor (default 10 %) |  |
+|  |  | Refill Rinse Aid | below the household consumable floor (default 10 %) |  |
+|  |  | Clean Grease Filter | above 90 |  |
+|  |  | Replace Activated Carbon | above 90 |  |
+|  |  | Descale Appliance | below 10 |  |
 
 ## 2D and 3D printers incl. Klipper via Moonraker
 
 | Integration | Domain | Task | Default | Notes |
 |---|---|---|---|---|
 | Bambu Lab | `bambu_lab` | Lubricate Rails and Rods | every 500 units (counter delta) |  |
+|  |  | Lubricate Rails and Rods | every 500 h counted by the engine | active: printing; device-type gated |
 |  |  | Replace Filter | every 300 units (counter delta) | models: X1C/X1E/P1S/H2 |
 |  |  | Clean Carbon Rods | every 100 units (counter delta) | models: X1/P1S/P1P |
 |  |  | Replace Purge Wiper | every 300 units (counter delta) | models: A1 |
@@ -713,6 +744,7 @@ due/auto-complete and un-adopt/re-adopt behave.
 | HP printer | `hpprinter` | Replace Ink or Toner | below the household consumable floor (default 10 %) | one task per entity |
 | Epson WorkForce | `epson_workforce` | Replace Ink or Toner | below the household consumable floor (default 10 %) | one task per entity |
 | HP Printer | `hp_printer` | Replace Ink or Toner | below the household consumable floor (default 10 %) | one task per entity |
+| Anycubic Cloud (anycubic_ha_integration) | `anycubic_ha_integration` | Lubricate Rails and Rods | every 200 units (counter delta) | device-type gated |
 
 ## Smart locks — cycle-count lubrication duties
 
@@ -795,7 +827,10 @@ due/auto-complete and un-adopt/re-adopt behave.
 |  |  | Replace Filter | below 2 days remaining | completing presses `filter_reset` |
 | EHEIM Digital (aquarium) | `eheimdigital` | Filter Cleaning | below 24 h remaining |  |
 | PetSafe ScoopFree | `petsafe` | Change Litter | at 120 h counted by the device | completing presses `reset` |
-| Neakasa litter box | `neakasa` | Refill Litter | below the household consumable floor (default 10 %) |  |
+| Neakasa | `neakasa` | Refill Litter | below the household consumable floor (default 10 %) |  |
+|  |  | Replace Filter | below the household consumable floor (default 10 %) |  |
+|  |  | Replace Main Brush | below the household consumable floor (default 10 %) |  |
+|  |  | Replace Side Brush | below the household consumable floor (default 10 %) |  |
 |  |  | Empty Waste Drawer | while the appliance reports 'on' | binary_sensor entity |
 
 ## Personal-care devices
@@ -819,6 +854,6 @@ due/auto-complete and un-adopt/re-adopt behave.
 
 ---
 
-**290 integrations / 607 verified signatures.**
+**298 integrations / 642 verified signatures.**
 Missing yours? Suggest it in
 [discussion #101](https://github.com/iluebbe/maintenance_supporter/discussions/101).

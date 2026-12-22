@@ -285,7 +285,10 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "hotspring": IntegrationSignature(
         name="Hot Spring spas",
-        verified="2026-09-25 (cartridge) / 2026-09-27 (10-day check) @ home-assistant/core 2026.9 + dev",
+        verified=(
+            "2026-09-25 (cartridge) / 2026-09-27 (10-day check) @ home-assistant/core 2026.9 + dev; "
+            "FreshWater IQ sensor 2026-12-22 @ core dev (70b3cac)"
+        ),
         source=(
             "core hotspring sensor.py (new in 2026.9): tk "
             "'water_care_120_day_timer' ('Salt cartridge age' — per the "
@@ -300,11 +303,15 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "automation fires below 1 day → duration_left at 24 h (= 1 d) "
             "for the test-strip water test; the task auto-resolves when the "
             "spa's timer starts over. 'water_care_salt_value' (unitless "
-            "reading, no documented scale) is not used."
+            "reading, no documented scale) is not used. FreshWater IQ: tk "
+            "'freshwater_iq_sensor_life' (PERCENTAGE, only with the system "
+            "installed; the docs: 'remaining FreshWater IQ sensor life, as a "
+            "percentage reported by the spa') — the exchangeable water sensor."
         ),
         tasks=(
             ConsumableSignature(("water_care_120_day_timer",), "Replace Salt Cartridge", "usage_above", above_hours=2880),
             ConsumableSignature(("water_care_10_day_timer",), "Water Test", "duration_left"),
+            ConsumableSignature(("freshwater_iq_sensor_life",), "Replace Water Quality Sensor", "percent_left"),
         ),
     ),
     "neopool": IntegrationSignature(

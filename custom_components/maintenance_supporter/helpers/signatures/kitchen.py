@@ -7,6 +7,8 @@ integration's source; drift-probed weekly)."""
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from ._model import ConsumableSignature, IntegrationSignature
 from ._shared import PRE_FILTER_CLEANING_PERCENT, SOFTENER_SALT_DAYS_UNTIL_OUT
 
@@ -49,6 +51,11 @@ ELECTROLUX_AIR_FILTER_STATE = ConsumableSignature(
     on_states=("Change",),
     resets=(("airfilterstate", "airfilterstatereset"), ("hepafilterstate", "hepafilterreset")),
 )
+
+# Miele through the cloud (core) and on the local network (HACS miele_lan):
+# the same dishwasher levels under the same keys.
+_MIELE_SALT_LEVEL = ConsumableSignature(("salt_level",), "Refill Salt", "percent_left")
+_MIELE_RINSE_AID_LEVEL = ConsumableSignature(("rinse_aid_level",), "Refill Rinse Aid", "percent_left")
 
 SIGNATURES: dict[str, IntegrationSignature] = {
     "lg_thinq": IntegrationSignature(
@@ -296,18 +303,21 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "miele": IntegrationSignature(
         name="Miele",
-        verified="2026-07-18 @ home-assistant/core dev",
+        verified="2026-07-18 @ home-assistant/core dev; hood filters 2026-12-22 @ core dev (70b3cac, 2027.1)",
         source=(
             "home-assistant/core homeassistant/components/miele/sensor.py "
             "(dishwasher salt_level/rinse_aid_level/power_disk_level PERCENTAGE "
             "fill levels; washer twin_dos_1/2_level PERCENTAGE detergent "
             "containers). Coffee descaling/degreasing counters are lifetime "
             "tallies of PERFORMED maintenance — unclear delta semantics, "
-            "skipped."
+            "skipped. 2027.1 adds the hoods' 'grease_filter_saturation' and "
+            "'charcoal_filter_saturation' (PERCENTAGE, pymiele fatFilterSaturation / "
+            "coalFilterSaturation: counts UP to 100, back to 0 with the reset on the "
+            "hood) → alert_above 90 like the other hoods."
         ),
         tasks=(
-            ConsumableSignature(("salt_level",), "Refill Salt", "percent_left"),
-            ConsumableSignature(("rinse_aid_level",), "Refill Rinse Aid", "percent_left"),
+            _MIELE_SALT_LEVEL,
+            _MIELE_RINSE_AID_LEVEL,
             # PowerDisk (dishwasher AutoDos) and TwinDos (washer) are both
             # detergent reservoirs — one any-low task per device.
             ConsumableSignature(
@@ -323,6 +333,8 @@ SIGNATURES: dict[str, IntegrationSignature] = {
                 on_states=("in_use",),
                 require_sibling_keys=("twin_dos_1_level", "twin_dos_2_level", "spin_speed"),
             ),
+            ConsumableSignature(("grease_filter_saturation",), "Clean Grease Filter", "alert_above", delta_units=90),
+            ConsumableSignature(("charcoal_filter_saturation",), "Replace Activated Carbon", "alert_above", delta_units=90),
         ),
     ),
     "electrolux_status": IntegrationSignature(
@@ -581,13 +593,18 @@ SIGNATURES: dict[str, IntegrationSignature] = {
         ),
     ),
     "electrolux": IntegrationSignature(
-        name="Electrolux (OCP API)",
+        name="Electrolux",
         verified=(
             "2026-12-09 @ TTLucian/ha-electrolux 3.9.1 (the last release under this domain; HACS default; "
-            "not the electrolux_status domain); filter states 2026-09-27 @ 60b28fa"
+            "not the electrolux_status domain); filter states 2026-09-27 @ 60b28fa; "
+            "core 2026-12-22 @ home-assistant/core dev (70b3cac)"
         ),
         source=(
-            "4.0.0 moved the integration to the domain 'electrolux_custom', see there. "
+            "Two integrations share this domain. Core homeassistant/components/electrolux "
+            "(sensor.py, fridges): tk 'filter_state_water' / 'filter_state_air' (ENUM, "
+            "states good / clean / change / buy) → latch on 'change' like the HACS "
+            "states (the match ignores case); no reset button. "
+            "4.0.0 moved the HACS integration to the domain 'electrolux_custom', see there. "
             "HACS electrolux: entity.py sets translation_key = the lowercased "
             "capability name (fppn prefix stripped) → 'filterlife', "
             "'filterlife_1', 'filterlife_2'. catalogs/catalog_ap.py "
@@ -608,7 +625,13 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "filter and which of CLEAN / CHANGE the 'filterReset' button clears is "
             "not established."
         ),
-        tasks=(ELECTROLUX_FILTER_LIFE, ELECTROLUX_WATER_FILTER_STATE, ELECTROLUX_AIR_FILTER_STATE),
+        # One signature per duty for both integrations: adopting picks it by
+        # task name and direction.
+        tasks=(
+            ELECTROLUX_FILTER_LIFE,
+            replace(ELECTROLUX_WATER_FILTER_STATE, keys=(*ELECTROLUX_WATER_FILTER_STATE.keys, "filter_state_water")),
+            replace(ELECTROLUX_AIR_FILTER_STATE, keys=(*ELECTROLUX_AIR_FILTER_STATE.keys, "filter_state_air")),
+        ),
     ),
     # ─── Drift 2026-12-07 (#317): the HACS Electrolux integration under its new domain ───
     "electrolux_custom": IntegrationSignature(
@@ -659,7 +682,10 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "candy": IntegrationSignature(
         name="Candy Simply-Fi",
-        verified="2026-09-25 @ bigmoby/home-assistant-candy main (1.5.1, HACS default)",
+        verified=(
+            "2026-09-25 @ bigmoby/home-assistant-candy main (1.5.1, HACS default); "
+            "dishwashers 2026-12-22 @ main (f479b93, 1.8.0)"
+        ),
         source=(
             "HACS candy sensor.py: tk 'wash_total_cycles' (TOTAL_INCREASING; "
             "client/model.py sums the wide Temp* wash counters — no wrap, no "
@@ -674,7 +700,12 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "self-diagnosis run, not a maintenance action; the integration schedules "
             "it itself via checkup_schedule). Resets verified 2026-09-27 @ 5e2999f: "
             "button.py tk 'wash_maint_limescale_reset' / 'wash_maint_filter_reset' "
-            "(DIAGNOSTIC; press stores last_* = total cycles, the counter restarts)."
+            "(DIAGNOSTIC; press stores last_* = total cycles, the counter restarts). "
+            "Dishwashers have the same two: tk 'dishwasher_maint_limescale' (interval by "
+            "water hardness) and 'dishwasher_maint_filter' (30 cycles), cycles_remaining "
+            "again, with 'dishwasher_maint_limescale_reset' / "
+            "'dishwasher_maint_filter_reset' (there with the counters, without full "
+            "control too)."
         ),
         tasks=(
             ConsumableSignature(("wash_total_cycles",), "Clean Tub", "usage_delta", delta_units=30),
@@ -682,18 +713,24 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             # WashMaintResetButton, tk '<counter>_reset'); read-only setups have
             # none and the duty simply keeps no completion action.
             ConsumableSignature(
-                ("wash_maint_limescale",),
+                ("wash_maint_limescale", "dishwasher_maint_limescale"),
                 "Descaling",
                 "value_below",
                 delta_units=1,
-                resets=(("wash_maint_limescale", "wash_maint_limescale_reset"),),
+                resets=(
+                    ("wash_maint_limescale", "wash_maint_limescale_reset"),
+                    ("dishwasher_maint_limescale", "dishwasher_maint_limescale_reset"),
+                ),
             ),
             ConsumableSignature(
-                ("wash_maint_filter",),
+                ("wash_maint_filter", "dishwasher_maint_filter"),
                 "Filter Cleaning",
                 "value_below",
                 delta_units=1,
-                resets=(("wash_maint_filter", "wash_maint_filter_reset"),),
+                resets=(
+                    ("wash_maint_filter", "wash_maint_filter_reset"),
+                    ("dishwasher_maint_filter", "dishwasher_maint_filter_reset"),
+                ),
             ),
         ),
     ),
@@ -1095,6 +1132,29 @@ SIGNATURES: dict[str, IntegrationSignature] = {
                 resets=(("grease_filter", "reset_grease_filter"),),
             ),
             ConsumableSignature(("carbon_filter",), "Replace Filter", "event_present", entity_domain="binary_sensor", on_states=("on",)),
+        ),
+    ),
+    # ─── Round 19 (2026-12-22) ───────────────────────────────────────────
+    "miele_lan": IntegrationSignature(
+        name="Miele@LAN",
+        verified="2026-12-22 @ tiehfood/ha-miele-at-lan main (8f274a8, 1.51.0, HACS default)",
+        source=(
+            "HACS miele_lan sensor.py (translation_key = key): dishwashers 'salt_level' / "
+            "'rinse_aid_level' (PERCENTAGE, 0 = empty; the same values as the cloud's). Hoods "
+            "'grease_filter' / 'charcoal_filter' (PERCENTAGE = operating hours against the hood's own "
+            "limit, counts UP and past 100 when overdue: extended_state.py) → alert_above 90 like "
+            "Miele's cloud sensors; the '*_filter_grade' steps 0-4 are the same filters. Coffee "
+            "machines 'drinks_until_descaling' (counts down, jumps back after the programme; above 50 "
+            "the machine descales itself with its cartridge) → value_below 10 like Home Connect's "
+            "countdown. No reset buttons."
+        ),
+        translation_keys_authoritative=True,
+        tasks=(
+            _MIELE_SALT_LEVEL,
+            _MIELE_RINSE_AID_LEVEL,
+            ConsumableSignature(("grease_filter",), "Clean Grease Filter", "alert_above", delta_units=90),
+            ConsumableSignature(("charcoal_filter",), "Replace Activated Carbon", "alert_above", delta_units=90),
+            ConsumableSignature(("drinks_until_descaling",), "Descale Appliance", "value_below", delta_units=10),
         ),
     ),
 }

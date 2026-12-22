@@ -176,8 +176,8 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     # --- Round 16 (2026-10-03) --------------------------------------------
     "neakasa": IntegrationSignature(
-        name="Neakasa litter box",
-        verified="2026-10-03 @ tabascoz/hass-neakasa main (0052c0a)",
+        name="Neakasa",
+        verified="2026-10-03 @ tabascoz/hass-neakasa main (0052c0a); robot vacuum 2026-12-22 @ main (04109a1, 1.5.3)",
         source=(
             "HACS neakasa (custom repository; Neakasa M1) — every entity class sets "
             "_attr_translation_key: sensor/sand_percent.py tk 'sand_percent' ('Cat litter level', "
@@ -186,11 +186,17 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "property binFullWaitReset == 1, NO device_class → not adoptable as a problem sensor) → "
             "latch on 'on', cleared once the bin is emptied. Skipped: the 'bin_state' / 'sand_state' "
             "ENUMs (the same two signals as text) and the clean / level buttons (actions, not "
-            "counter resets)."
+            "counter resets). Robot vacuum (Neabot Q11, category RobotCleaner): tk "
+            "'filter_life_percent', 'main_brush_life_percent', 'side_brush_life_percent' "
+            "(PERCENTAGE remaining = 100 - used minutes against const.py's 9000 / 18000 / "
+            "12000), no reset button; the *_time minutes are the same counters."
         ),
         translation_keys_authoritative=True,
         tasks=(
             ConsumableSignature(("sand_percent",), "Refill Litter", "percent_left"),
+            ConsumableSignature(("filter_life_percent",), "Replace Filter", "percent_left"),
+            ConsumableSignature(("main_brush_life_percent",), "Replace Main Brush", "percent_left"),
+            ConsumableSignature(("side_brush_life_percent",), "Replace Side Brush", "percent_left"),
             ConsumableSignature(
                 ("bin_full",),
                 "Empty Waste Drawer",

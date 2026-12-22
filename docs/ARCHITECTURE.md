@@ -71,7 +71,7 @@ This document is the map: what exists and where. The reasons behind the rules a 
 |    strategy       |    | - interval_analyzer (EWA + Weibull)
 +-------------------+    | - sensor_predictor (degradation + env)
                          | - entity_analyzer (stats + discovery)
-                         | - signatures/ (290 integrations, 607 signals)
+                         | - signatures/ (298 integrations, 642 signals)
                          | - battery_fleet, documents, parts, saved_views
                          | - notification_manager, csv_handler, qr_generator
                          +-------------------+
@@ -534,7 +534,7 @@ custom_components/maintenance_supporter/
 │   ├── settings/                (2,660 lines)  20 files — The settings view's sections, one module each
 │   └── task-dialog/             (4,402 lines)  19 files — The task dialog's sections, its form state and its save payload
 │
-├── helpers/                    (43,056 lines)  129 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
+├── helpers/                    (43,436 lines)  129 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
 │   ├── notification_manager.py  (2,478 lines)  Multi-channel notification system
 │   ├── notify_hooks.py            (438 lines)  The one send hook (#165): event `maintenance_supporter_notification`, extra-data template, event-only delivery
 │   ├── notify_icons.py             (98 lines)  Notification icons (#185): defaults per maintenance type / kind / fleet, `notify_icon_for`, `is_valid_icon`
@@ -649,23 +649,23 @@ custom_components/maintenance_supporter/
 │   ├── plain_notes.py              (53 lines)  Notes as one line of plain text: what a spoken answer or a line of the activity log can carry
 │   ├── state_rule_start.py        (128 lines)  What a state rule starts from when its sensor already reads the state it waits for (discussion #325)
 │   ├── result_check.py            (226 lines)  Passed or failed: a completion that says how the work went (D#321)
-│   └── signatures/              (7,790 lines)  19 files — Suggested-setups catalog: 290 integrations / 607 signatures
+│   └── signatures/              (8,170 lines)  19 files — Suggested-setups catalog: 298 integrations / 642 signatures
 │       ├── _model.py              (516 lines)  IntegrationSignature / ConsumableSignature + matcher mechanics
 │       ├── _discovery.py          (391 lines)  Entity-registry scan → per-duty setup proposals
 │       ├── _registry.py            (30 lines)  Merge + duplicate-domain guard
-│       ├── _shared.py             (293 lines)  Signatures shared verbatim by several integrations (DRY audit 2026-09-26 B)
-│       ├── air.py               (1,019 lines)  Air treatment — purifiers, ACs and HRV/ventilation filters
-│       ├── cars.py                (705 lines)  Cars and EVs — odometer-driven service duties
-│       ├── garden.py              (659 lines)  Robot lawn mowers, irrigation and pool/spa water care
-│       ├── heating.py             (650 lines)  Boilers, heating & water treatment
+│       ├── _shared.py             (294 lines)  Signatures shared verbatim by several integrations (DRY audit 2026-09-26 B)
+│       ├── air.py               (1,073 lines)  Air treatment — purifiers, ACs and HRV/ventilation filters
+│       ├── cars.py                (744 lines)  Cars and EVs — odometer-driven service duties
+│       ├── garden.py              (666 lines)  Robot lawn mowers, irrigation and pool/spa water care
+│       ├── heating.py             (747 lines)  Boilers, heating & water treatment
 │       ├── home_it.py             (221 lines)  NAS, home IT & safety detectors
-│       ├── kitchen.py           (1,100 lines)  Kitchen & household appliances incl. espresso machines
+│       ├── kitchen.py           (1,160 lines)  Kitchen & household appliances incl. espresso machines
 │       ├── locks.py               (298 lines)  Smart locks — cycle-count lubrication duties
 │       ├── personal.py             (95 lines)  Personal-care devices
-│       ├── pets.py                (203 lines)  Pet tech — feeders, fountains, litter boxes
-│       ├── printers.py            (419 lines)  2D and 3D printers incl. Klipper via Moonraker
+│       ├── pets.py                (209 lines)  Pet tech — feeders, fountains, litter boxes
+│       ├── printers.py            (471 lines)  2D and 3D printers incl. Klipper via Moonraker
 │       ├── transports.py          (165 lines)  Protocol/hub transports whose duties are entity-domain-gated
-│       ├── vacuums.py             (737 lines)  Cleaning robots — vacuums, mops and the Dolphin pool robot
+│       ├── vacuums.py             (801 lines)  Cleaning robots — vacuums, mops and the Dolphin pool robot
 │       ├── wallboxes.py           (196 lines)  EV chargers — cable/plug inspection by delivered energy
 │       └── xiaomi.py               (66 lines)  Xiaomi ecosystem integrations (MIoT / Xiaomi Home) — multi-category
 │
@@ -683,7 +683,7 @@ custom_components/maintenance_supporter/
 │
 ├── templates.py                 (3,331 lines)  98 object templates in 10 categories (vehicle, home, building, household,
 │                                               appliance, garden, pool, tech, pets, health)
-├── templates_i18n.py           (25,507 lines)  Translations for the template catalog (largest module)
+├── templates_i18n.py           (25,559 lines)  Translations for the template catalog (largest module)
 ├── repairs.py                     (832 lines)  Repair flows: missing trigger entity, orphan admin-panel-user,
 │                                               stale on_complete_action entity
 ├── diagnostics.py                 (274 lines)  Integration diagnostics with PII redaction
@@ -885,7 +885,7 @@ The recorder half is cached per coordinator in `helpers/prediction_cache.py`: th
 
 ## Signature Catalog & Suggested Setups
 
-Popular integrations already expose the wear signals a maintenance task wants — a Roborock reports *filter time left*, a Brother printer its *drum remaining life*. `helpers/signatures/` turns that into a curated catalog so discovery can propose an object **with its trigger pre-wired** instead of a bare calendar interval. It currently holds **290 integrations / 607 verified signatures** across 14 category data modules (air, cars, garden, heating, home_it, kitchen, locks, personal, pets, printers, transports, vacuums, wallboxes, xiaomi); `_registry.py` merges them and raises on a duplicate domain, `_model.py` holds the dataclasses and matcher mechanics, `_discovery.py` does the entity-registry scan. The generated human-readable table is `docs/INTEGRATIONS.md`.
+Popular integrations already expose the wear signals a maintenance task wants — a Roborock reports *filter time left*, a Brother printer its *drum remaining life*. `helpers/signatures/` turns that into a curated catalog so discovery can propose an object **with its trigger pre-wired** instead of a bare calendar interval. It currently holds **298 integrations / 642 verified signatures** across 14 category data modules (air, cars, garden, heating, home_it, kitchen, locks, personal, pets, printers, transports, vacuums, wallboxes, xiaomi); `_registry.py` merges them and raises on a duplicate domain, `_model.py` holds the dataclasses and matcher mechanics, `_discovery.py` does the entity-registry scan. The generated human-readable table is `docs/INTEGRATIONS.md`.
 
 **Per-duty, not per-device.** A signature describes one *duty* (`ConsumableSignature`) — replace filter, replace main brush, descale — and each duty carries its own direction semantics, which decide the trigger the adoption builds:
 

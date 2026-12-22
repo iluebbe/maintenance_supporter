@@ -59,22 +59,43 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "dreo": IntegrationSignature(
         name="Dreo",
-        verified="2026-07-18 @ JeffSteinbok/hass-dreo main; purifier re-checked 2026-10-25 (v1.11.10)",
+        verified=(
+            "2026-07-18 @ JeffSteinbok/hass-dreo main; purifier re-checked 2026-10-25 (v1.11.10); "
+            "reset 2026-12-22 @ main (ad76a9c, 1.14.2)"
+        ),
         source=(
             "JeffSteinbok/hass-dreo sensor.py (translation_key 'filter_life', unit '%', humidifiers with FILTERTIME "
-            "support; since v1.11.10 also the DR-HAP007S air purifier)."
+            "support; since v1.11.10 also the DR-HAP007S air purifier). Reset: button.py "
+            "'Reset Filter' (CONFIG, no translation_key → matched by its name; humidifiers "
+            "with a filter life, purifiers whose definition supports it), which sets the "
+            "life back to 100."
         ),
-        tasks=(FILTER_LIFE_PERCENT,),
+        tasks=(FILTER_LIFE_RESET_FILTER,),
     ),
     "vesync": IntegrationSignature(
         name="VeSync (Levoit)",
-        verified="2026-07-19 @ core/dev vesync/sensor.py; reset 2026-10-25 @ core dev (2026.11)",
+        verified=(
+            "2026-07-19 @ core/dev vesync/sensor.py; reset 2026-10-25 @ core dev (2026.11); "
+            "HEPA filter 2026-12-22 @ core dev (70b3cac) + pyvesync"
+        ),
         source=(
             "core vesync: tk 'filter_life', PERCENTAGE, MEASUREMENT (Levoit purifiers). 2026.11 adds "
             "button.py 'reset_filter' (CONFIG, purifiers with PurifierFeatures.RESET_FILTER, "
-            "device.reset_filter()) — wired as the duty's reset; older cores have no button."
+            "device.reset_filter()) — wired as the duty's reset; older cores have no button. "
+            "Humidifiers with a HEPA filter also report tk 'hepa_filter_life' (PERCENTAGE "
+            "remaining, is_humidifier only). The Sprout (pyvesync VeSyncSproutHumid) has "
+            "both, two filters replaced one at a time → one task per filter. No button: "
+            "the reset is made for purifiers only."
         ),
-        tasks=(FILTER_LIFE_RESET_FILTER,),
+        tasks=(
+            ConsumableSignature(
+                ("filter_life", "hepa_filter_life"),
+                "Replace Filter",
+                "percent_left",
+                per_entity=True,
+                resets=(("filter_life", "reset_filter"),),
+            ),
+        ),
     ),
     "daikin": IntegrationSignature(
         name="Daikin AC",
@@ -452,7 +473,7 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "localthings": IntegrationSignature(
         name="Samsung (Local Things)",
-        verified="2026-09-25 @ mbillow/localthings main",
+        verified="2026-09-25 @ mbillow/localthings main; purifier filters 2026-12-22 @ main (da8f186)",
         source=(
             "HACS localthings registry/capabilities: every % filter sensor "
             "is Samsung's filterUsage = % USED (common.filter_usage_percent: "
@@ -473,7 +494,11 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "filter_reset_button, filterReset 'On' to the same "
             "/filter/airdustfilter resource; measured on a RAC board, #449). "
             "The hepa/hood resets are only extrapolated upstream and stay "
-            "unwired."
+            "unwired. Skipped 2026-12-22 (TP1X purifier, their #927): "
+            "'dust_collector_filter_usage' (washable; the captured device reads 0 "
+            "while its status already says 'Wash', so the percentage does not "
+            "announce the washing) and 'deodorization_filter_usage' "
+            "(filterResetType uvRegeneratable: the purifier renews it itself)."
         ),
         tasks=(
             ConsumableSignature(
@@ -969,7 +994,10 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "philips_homeid": IntegrationSignature(
         name="Philips Home iD",
-        verified="2026-12-02 @ renaudallard/homeassistant_philips_homeid main 04babb9",
+        verified=(
+            "2026-12-02 @ renaudallard/homeassistant_philips_homeid main 04babb9; "
+            "pet feeder 2026-12-22 @ main (eaeab2c, 2026.12.7)"
+        ),
         source=(
             "HACS philips_homeid sensor_descriptions.py (every description sets translation_key = "
             "key). MUJI purifiers: 'muji_filter0_remaining' (D0520D) and 'muji_filter1_remaining' "
@@ -982,7 +1010,10 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "(AqAutmy) and 'rita_descale_autonomy' (DescAutmy), PERCENTAGE remaining. Skipped: "
             "'filter_pre'/'filter_hepa'/'filter_carbon'/'filter_wick' (fltsts0-2/wicksts, labelled "
             "% although the classic Philips protocol reports hours there), the 'muji_*_lifetime' "
-            "nominal values and the descale/filter status enums."
+            "nominal values and the descale/filter status enums. Pet feeders: feeder.py "
+            "_TIMESTAMPS 'feeder_desiccant_replacement' (device_class DATE = the expiryDate "
+            "of the HomeID desiccant timer; unknown without a timer) — the app's own date, "
+            "moved on when the bag is replaced there; no button."
         ),
         translation_keys_authoritative=True,
         tasks=(
@@ -1002,6 +1033,8 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             ),
             ConsumableSignature(("rita_aquaclean_autonomy",), "Replace Water Filter", "percent_left"),
             ConsumableSignature(("rita_descale_autonomy",), "Descaling", "percent_left"),
+            # Two days ahead, like the desiccant of the other pet feeders.
+            ConsumableSignature(("feeder_desiccant_replacement",), "Replace Desiccant", "due_date", days_before=2),
         ),
     ),
     "rituals_perfume_genie": IntegrationSignature(
@@ -1015,5 +1048,26 @@ SIGNATURES: dict[str, IntegrationSignature] = {
         ),
         translation_keys_authoritative=True,
         tasks=(ConsumableSignature(("fill",), "Replace Fragrance Cartridge", "percent_left", require_unit="%"),),
+    ),
+    # ─── Round 19 (2026-12-22) ───────────────────────────────────────────
+    "venta": IntegrationSignature(
+        name="Venta",
+        verified="2026-12-22 @ Michsior14/ha-venta main (186f01f, 0.11.9, HACS default)",
+        source=(
+            "HACS venta (airwashers, humidifiers, purifiers) devices/<type>.py + utils.py "
+            "venta_time_to_days_left / venta_remaining_days / venta_hepa_days_left: DAYS left, unit 'd', "
+            "DIAGNOSTIC, translation_key set on every description. 'time_to_service' (14 days: Venta's "
+            "SERVICE reminder, empty and rinse the water tray and refill it), 'time_to_clean' (182 days: "
+            "the CLEANING reminder, the deep clean), 'disc_ion_time_to_replace' (121 days: the hygiene "
+            "disc) and 'hepa_filter_time_to_replace' (AP902 / AH902). Each starts over with the reset "
+            "on the device; the integration has no buttons. The minute counters are the same clocks."
+        ),
+        translation_keys_authoritative=True,
+        tasks=(
+            ConsumableSignature(("time_to_service",), "Empty and Clean Water Tank", "duration_left"),
+            ConsumableSignature(("time_to_clean",), "Clean Appliance", "duration_left", below_hours=72),
+            ConsumableSignature(("disc_ion_time_to_replace",), "Replace Hygiene Disc", "duration_left", below_hours=168),
+            ConsumableSignature(("hepa_filter_time_to_replace",), "Replace Filter", "duration_left", below_hours=168),
+        ),
     ),
 }

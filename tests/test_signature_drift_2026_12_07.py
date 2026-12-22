@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import NamedTuple
 
@@ -210,11 +211,18 @@ async def test_electrolux_filters_under_both_domains(hass: HomeAssistant, global
 
 
 def test_the_two_electrolux_domains_share_their_signatures() -> None:
-    """One definition, so the two entries cannot drift apart."""
+    """One definition, so the two entries cannot drift apart. The old domain
+    is Home Assistant's own Electrolux integration as well (round 19): its
+    entry has that one's key on top of the fridge filters, nothing else."""
     expected = (kitchen.ELECTROLUX_FILTER_LIFE, kitchen.ELECTROLUX_WATER_FILTER_STATE, kitchen.ELECTROLUX_AIR_FILTER_STATE)
-    for domain in ("electrolux", "electrolux_custom"):
-        tasks = SIGNATURES[domain].tasks
-        assert len(tasks) == 3 and all(a is b for a, b in zip(tasks, expected, strict=True)), domain
+    tasks = SIGNATURES["electrolux_custom"].tasks
+    assert len(tasks) == 3 and all(a is b for a, b in zip(tasks, expected, strict=True))
+    life, water, air = expected
+    assert SIGNATURES["electrolux"].tasks == (
+        life,
+        replace(water, keys=(*water.keys, "filter_state_water")),
+        replace(air, keys=(*air.keys, "filter_state_air")),
+    )
     assert "electrolux_custom" in SIGNATURES["electrolux"].source, "the old entry says where the integration went"
 
 
@@ -225,7 +233,10 @@ def test_the_two_electrolux_domains_share_their_signatures() -> None:
 def test_the_probes_follow_the_move() -> None:
     probes = json.loads(PROBES.read_text(encoding="utf-8"))
     old, new = probes["electrolux"], probes["electrolux_custom"]
-    assert all("/v3.9.1/custom_components/electrolux/" in url for url in old["urls"]), "the old domain is read at its last tag"
+    core = [url for url in old["urls"] if "/home-assistant/core/dev/homeassistant/components/electrolux/" in url]
+    hacs = [url for url in old["urls"] if url not in core]
+    assert core and hacs, "the domain belongs to a core integration too (round 19)"
+    assert all("/v3.9.1/custom_components/electrolux/" in url for url in hacs), "the old domain is read at its last tag"
     assert all("/main/custom_components/electrolux_custom/" in url for url in new["urls"])
     assert '"domain": "electrolux"' in old["strings"] and '"domain": "electrolux_custom"' in new["strings"]
     daikin = probes["daikin_onecta"]

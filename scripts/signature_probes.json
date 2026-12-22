@@ -88,7 +88,9 @@
    "description.key = description.property_key.name.lower()",
    "description.key = description.action_key.name.lower()",
    "self._attr_translation_key = description.key",
-   "TANK_FILTER_LEFT = 143"
+   "DreameVacuumProperty.TANK_FILTER_LEFT: {siid: 17, piid: 1},",
+   "property_key=DreameVacuumProperty.WASHBOARD_CLEANING_LEFT,",
+   "action_key=DreameVacuumAction.RESET_WASHBOARD_CLEANING,"
   ]
  },
  "xiaomi_miot": {
@@ -233,7 +235,8 @@
    "filter_remaining_hours",
    "burner_hours",
    "compressor_hours",
-   "translation_key=\"ash_level\""
+   "translation_key=\"ash_level\"",
+   "translation_key=\"salt_supply\""
   ]
  },
  "home_connect": {
@@ -276,7 +279,9 @@
    "twin_dos_1_level",
    "twin_dos_2_level",
    "state_status",
-   "spin_speed"
+   "spin_speed",
+   "translation_key=\"grease_filter_saturation\"",
+   "translation_key=\"charcoal_filter_saturation\""
   ]
  },
  "ipp": {
@@ -306,13 +311,19 @@
  "bambu_lab": {
   "urls": [
    "https://raw.githubusercontent.com/greghesp/ha-bambulab/main/custom_components/bambu_lab/definitions.py",
-   "https://raw.githubusercontent.com/greghesp/ha-bambulab/main/custom_components/bambu_lab/pybambu/const.py"
+   "https://raw.githubusercontent.com/greghesp/ha-bambulab/main/custom_components/bambu_lab/pybambu/const.py",
+   "https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/bambu_lab/sensor.py",
+   "https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/bambu_lab/strings.json"
   ],
   "strings": [
    "total_usage_hours",
    "X1C",
    "P1S",
-   "humidity"
+   "humidity",
+   "translation_key=\"print_status\"",
+   "translation_key=\"job_name\"",
+   "\"printing\": \"Printing\"",
+   "key=\"subtask_name\""
   ]
  },
  "kia_uvo": {
@@ -352,11 +363,13 @@
  },
  "dreo": {
   "urls": [
-   "https://raw.githubusercontent.com/JeffSteinbok/hass-dreo/main/custom_components/dreo/sensor.py"
+   "https://raw.githubusercontent.com/JeffSteinbok/hass-dreo/main/custom_components/dreo/sensor.py",
+   "https://raw.githubusercontent.com/JeffSteinbok/hass-dreo/main/custom_components/dreo/button.py"
   ],
   "strings": [
    "filter_life",
-   "FILTERTIME_KEY"
+   "FILTERTIME_KEY",
+   "key=\"Reset Filter\""
   ]
  },
  "weback_vacuum": {
@@ -841,7 +854,8 @@
   ],
   "strings": [
    "translation_key=\"filter_life\"",
-   "translation_key=\"reset_filter\""
+   "translation_key=\"reset_filter\"",
+   "translation_key=\"hepa_filter_life\""
   ]
  },
  "comfoconnect": {
@@ -894,11 +908,12 @@
  },
  "moonraker": {
   "urls": [
-   "https://raw.githubusercontent.com/marcolivierarsenault/moonraker-home-assistant/main/custom_components/moonraker/sensor.py"
+   "https://raw.githubusercontent.com/marcolivierarsenault/moonraker-home-assistant/main/custom_components/moonraker/sensor.py",
+   "https://raw.githubusercontent.com/marcolivierarsenault/moonraker-home-assistant/main/custom_components/moonraker/translations/en.json"
   ],
   "strings": [
    "Totals Filament Used",
-   "total_filament_used"
+   "translation_key=\"total_filament_used\""
   ]
  },
  "philips_airpurifier_coap": {
@@ -1384,13 +1399,21 @@
    "https://raw.githubusercontent.com/roquerodrigo/ha-xiaomi-vacuum/main/custom_components/xiaomi_vacuum/sensor/filter_life.py",
    "https://raw.githubusercontent.com/roquerodrigo/ha-xiaomi-vacuum/main/custom_components/xiaomi_vacuum/sensor/main_brush_life.py",
    "https://raw.githubusercontent.com/roquerodrigo/ha-xiaomi-vacuum/main/custom_components/xiaomi_vacuum/sensor/side_brush_life.py",
-   "https://raw.githubusercontent.com/roquerodrigo/ha-xiaomi-vacuum/main/custom_components/xiaomi_vacuum/sensor/mop_life.py"
+   "https://raw.githubusercontent.com/roquerodrigo/ha-xiaomi-vacuum/main/custom_components/xiaomi_vacuum/sensor/mop_life.py",
+   "https://raw.githubusercontent.com/roquerodrigo/ha-xiaomi-vacuum/main/custom_components/xiaomi_vacuum/button/reset_filter.py",
+   "https://raw.githubusercontent.com/roquerodrigo/ha-xiaomi-vacuum/main/custom_components/xiaomi_vacuum/button/reset_main_brush.py",
+   "https://raw.githubusercontent.com/roquerodrigo/ha-xiaomi-vacuum/main/custom_components/xiaomi_vacuum/button/reset_side_brush.py",
+   "https://raw.githubusercontent.com/roquerodrigo/ha-xiaomi-vacuum/main/custom_components/xiaomi_vacuum/button/reset_mop.py"
   ],
   "strings": [
    "_attr_translation_key = \"filter_life\"",
    "_attr_translation_key = \"main_brush_life\"",
    "_attr_translation_key = \"side_brush_life\"",
-   "_attr_translation_key = \"mop_life\""
+   "_attr_translation_key = \"mop_life\"",
+   "_attr_translation_key = \"reset_filter\"",
+   "_attr_translation_key = \"reset_main_brush\"",
+   "_attr_translation_key = \"reset_side_brush\"",
+   "_attr_translation_key = \"reset_mop\""
   ]
  },
  "ilife": {
@@ -1559,7 +1582,8 @@
    "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/catalogs/catalog_ap.py",
    "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/catalogs/catalog_cr.py",
    "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/catalogs/catalog_ac.py",
-   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/sensor.py"
+   "https://raw.githubusercontent.com/TTLucian/ha-electrolux/v3.9.1/custom_components/electrolux/sensor.py",
+   "https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/electrolux/sensor.py"
   ],
   "strings": [
    "\"domain\": \"electrolux\"",
@@ -1572,7 +1596,10 @@
    "\"airFilterStateReset\": ElectroluxDevice(",
    "\"hepaFilterState\": ElectroluxDevice(",
    "\"hepaFilterReset\": ElectroluxDevice(",
-   "value = value.title()"
+   "value = value.title()",
+   "translation_key=\"filter_state_water\"",
+   "translation_key=\"filter_state_air\"",
+   "known_values={\"buy\", \"change\", \"clean\", \"good\"}"
   ]
  },
  "electrolux_custom": {
@@ -1620,7 +1647,11 @@
    "_attr_translation_key = \"wash_maint_limescale\"",
    "_attr_translation_key = \"wash_maint_filter\"",
    "\"wash_maint_limescale_reset\"",
-   "\"wash_maint_filter_reset\""
+   "\"wash_maint_filter_reset\"",
+   "_attr_translation_key = \"dishwasher_maint_limescale\"",
+   "_attr_translation_key = \"dishwasher_maint_filter\"",
+   "\"dishwasher_maint_limescale_reset\"",
+   "\"dishwasher_maint_filter_reset\""
   ]
  },
  "unraid": {
@@ -2126,7 +2157,8 @@
   ],
   "strings": [
    "translation_key=\"water_care_120_day_timer\"",
-   "translation_key=\"water_care_10_day_timer\""
+   "translation_key=\"water_care_10_day_timer\"",
+   "translation_key=\"freshwater_iq_sensor_life\""
   ]
  },
  "neopool": {
@@ -2257,7 +2289,9 @@
  "roomba_plus": {
   "urls": [
    "https://raw.githubusercontent.com/johnnyh1975/ha_roomba_plus/main/custom_components/roomba_plus/sensor_core.py",
-   "https://raw.githubusercontent.com/johnnyh1975/ha_roomba_plus/main/custom_components/roomba_plus/button.py"
+   "https://raw.githubusercontent.com/johnnyh1975/ha_roomba_plus/main/custom_components/roomba_plus/button.py",
+   "https://raw.githubusercontent.com/johnnyh1975/ha_roomba_plus/main/custom_components/roomba_plus/sensor_prime.py",
+   "https://raw.githubusercontent.com/johnnyh1975/ha_roomba_plus/main/custom_components/roomba_plus/button_prime.py"
   ],
   "strings": [
    "translation_key=\"filter_remaining_hours\"",
@@ -2267,7 +2301,15 @@
    "_attr_translation_key = \"reset_filter\"",
    "_attr_translation_key = \"reset_brush\"",
    "_attr_translation_key = \"reset_side_brush\"",
-   "_attr_translation_key = \"reset_clean_base_bag\""
+   "_attr_translation_key = \"reset_clean_base_bag\"",
+   "\"prime_part_filter\": \"part_done_filter\"",
+   "\"prime_part_multi_surface_brush\": \"part_done_multi_surface_brush\"",
+   "\"prime_part_edge_brush\": \"part_done_edge_brush\"",
+   "\"prime_part_dirt_bag\": \"part_done_dirt_bag\"",
+   "\"prime_part_mop_pads\": \"part_done_mop_pads\"",
+   "\"minutes\": UnitOfTime.HOURS",
+   "\"evacs\": \"evacuations\"",
+   "\"combo_missions\": \"routines\""
   ]
  },
  "viomise": {
@@ -2719,11 +2761,17 @@
  "neakasa": {
   "urls": [
    "https://raw.githubusercontent.com/tabascoz/hass-neakasa/main/custom_components/neakasa/sensor/sand_percent.py",
-   "https://raw.githubusercontent.com/tabascoz/hass-neakasa/main/custom_components/neakasa/binary_sensor/bin_full.py"
+   "https://raw.githubusercontent.com/tabascoz/hass-neakasa/main/custom_components/neakasa/binary_sensor/bin_full.py",
+   "https://raw.githubusercontent.com/tabascoz/hass-neakasa/main/custom_components/neakasa/sensor/filter_life_percent.py",
+   "https://raw.githubusercontent.com/tabascoz/hass-neakasa/main/custom_components/neakasa/sensor/main_brush_life_percent.py",
+   "https://raw.githubusercontent.com/tabascoz/hass-neakasa/main/custom_components/neakasa/sensor/side_brush_life_percent.py"
   ],
   "strings": [
    "_attr_translation_key = \"sand_percent\"",
-   "_attr_translation_key = \"bin_full\""
+   "_attr_translation_key = \"bin_full\"",
+   "_attr_translation_key = \"filter_life_percent\"",
+   "_attr_translation_key = \"main_brush_life_percent\"",
+   "_attr_translation_key = \"side_brush_life_percent\""
   ]
  },
  "nest_protect": {
@@ -2789,7 +2837,9 @@
    "\"systemPressure\",",
    "\"system_pressure\",",
    "name_suffix=\"hs_system_pressure\"",
-   "self._attr_translation_key = translation_key"
+   "self._attr_translation_key = translation_key",
+   "_attr_translation_key = \"ventilation_filter_remaining_time\"",
+   "_attr_native_unit_of_measurement = UnitOfTime.MINUTES"
   ]
  },
  "nefiteasy": {
@@ -3094,7 +3144,8 @@
  "philips_homeid": {
   "urls": [
    "https://raw.githubusercontent.com/renaudallard/homeassistant_philips_homeid/main/custom_components/philips_homeid/sensor_descriptions.py",
-   "https://raw.githubusercontent.com/renaudallard/homeassistant_philips_homeid/main/custom_components/philips_homeid/button.py"
+   "https://raw.githubusercontent.com/renaudallard/homeassistant_philips_homeid/main/custom_components/philips_homeid/button.py",
+   "https://raw.githubusercontent.com/renaudallard/homeassistant_philips_homeid/main/custom_components/philips_homeid/feeder.py"
   ],
   "strings": [
    "translation_key=\"muji_filter0_remaining\"",
@@ -3104,7 +3155,9 @@
    "translation_key=\"muji_reset_filter_clean\"",
    "translation_key=\"muji_reset_filter_replace\"",
    "c.async_reset_filter(\"D0520D\", \"D05207\"",
-   "c.async_reset_filter(\"D0540E\", \"D05408\""
+   "c.async_reset_filter(\"D0540E\", \"D05408\"",
+   "\"feeder_desiccant_replacement\",",
+   "device_class=SensorDeviceClass.DATE,"
   ]
  },
  "rituals_perfume_genie": {
@@ -3194,6 +3247,104 @@
    "translation_key=\"grease_filter\"",
    "translation_key=\"carbon_filter\"",
    "_attr_translation_key = \"reset_grease_filter\""
+  ]
+ },
+ "cupra_eu_data_act": {
+  "urls": [
+   "https://raw.githubusercontent.com/TommiG1/HA_VAG-EU-Data-Act/main/custom_components/cupra_eu_data_act/data.py",
+   "https://raw.githubusercontent.com/TommiG1/HA_VAG-EU-Data-Act/main/custom_components/cupra_eu_data_act/sensor.py"
+  ],
+  "strings": [
+   "translation_key=\"service_due_date\"",
+   "translation_key=\"inspection_due_date\"",
+   "translation_key=\"oil_change_due_date\"",
+   "\"mileage.value\",",
+   "self._attr_translation_key = curated_translation_key("
+  ]
+ },
+ "jlr_incontrol": {
+  "urls": [
+   "https://raw.githubusercontent.com/willbeeching/ha-jlr-incontrol/master/custom_components/jlr_incontrol/sensor.py"
+  ],
+  "strings": [
+   "translation_key=\"odometer\"",
+   "translation_key=\"distance_to_service\"",
+   "status_key=\"EXT_KILOMETERS_TO_SERVICE\""
+  ]
+ },
+ "bosch_buderus_heating": {
+  "urls": [
+   "https://raw.githubusercontent.com/SoftwareSchmied/ha-bosch-buderus-heating/main/custom_components/bosch_buderus_heating/water_softener.py",
+   "https://raw.githubusercontent.com/SoftwareSchmied/ha-bosch-buderus-heating/main/custom_components/bosch_buderus_heating/bacon/softener.py",
+   "https://raw.githubusercontent.com/SoftwareSchmied/ha-bosch-buderus-heating/main/custom_components/bosch_buderus_heating/bacon/softener_entities.py"
+  ],
+  "strings": [
+   "\"Salzfüllstand\"",
+   "\"Salt level\"",
+   "\"salt_level\": Field(\"sensor\", \"saltLevel\", \"percent\")",
+   "_attr_translation_key = \"bacon_softener_\" + key"
+  ]
+ },
+ "eta_webservices": {
+  "urls": [
+   "https://raw.githubusercontent.com/meinETA/homeassistant-eta/main/custom_components/eta_webservices/analytics/entity.py",
+   "https://raw.githubusercontent.com/meinETA/homeassistant-eta/main/custom_components/eta_webservices/analytics/forecast.py"
+  ],
+  "strings": [
+   "Spec(\"ash_fill\", (\"ash_used\", \"ash_limit\"), PERCENTAGE",
+   "f\"analytics_{spec.key}\"",
+   "out[\"ash_fill\"] = round(used / limit * 100, 1)"
+  ]
+ },
+ "vaillant_ebus": {
+  "urls": [
+   "https://raw.githubusercontent.com/MarkBovee/vaillant-ebus/main/custom_components/vaillant_ebus/backend/entity_name_keys.py",
+   "https://raw.githubusercontent.com/MarkBovee/vaillant-ebus/main/custom_components/vaillant_ebus/backend/register_map_heat_pump.py"
+  ],
+  "strings": [
+   "\"Water Pressure\": (\"water_pressure\", (\"sensor\",))",
+   "\"Compressor Runtime\": (\"compressor_runtime\", (\"sensor\",))",
+   "\"hmu.RunStatsCompressorHours\": RegisterMeta("
+  ]
+ },
+ "miele_lan": {
+  "urls": [
+   "https://raw.githubusercontent.com/tiehfood/ha-miele-at-lan/main/custom_components/miele_lan/sensor.py"
+  ],
+  "strings": [
+   "translation_key=\"salt_level\"",
+   "translation_key=\"rinse_aid_level\"",
+   "translation_key=\"grease_filter\"",
+   "translation_key=\"charcoal_filter\"",
+   "translation_key=\"drinks_until_descaling\""
+  ]
+ },
+ "anycubic_ha_integration": {
+  "urls": [
+   "https://raw.githubusercontent.com/ljschmitt/hass-anycubic_cloud_v3/master/custom_components/anycubic_ha_integration/sensor.py",
+   "https://raw.githubusercontent.com/ljschmitt/hass-anycubic_cloud_v3/master/custom_components/anycubic_ha_integration/coordinator.py"
+  ],
+  "strings": [
+   "translation_key=\"total_print_time\"",
+   "translation_key=\"curr_nozzle_temp\"",
+   "\"total_print_time\": printer.total_print_time_seconds"
+  ]
+ },
+ "venta": {
+  "urls": [
+   "https://raw.githubusercontent.com/Michsior14/ha-venta/main/custom_components/venta/const.py",
+   "https://raw.githubusercontent.com/Michsior14/ha-venta/main/custom_components/venta/devices/116.py",
+   "https://raw.githubusercontent.com/Michsior14/ha-venta/main/custom_components/venta/devices/11.py"
+  ],
+  "strings": [
+   "ATTR_TIME_TO_SERVICE = \"time_to_service\"",
+   "ATTR_TIME_TO_CLEAN = \"time_to_clean\"",
+   "ATTR_DISC_ION_TIME_TO_REPLACE = \"disc_ion_time_to_replace\"",
+   "ATTR_HEPA_FILTER_TIME_TO_REPLACE = \"hepa_filter_time_to_replace\"",
+   "translation_key=ATTR_TIME_TO_SERVICE",
+   "translation_key=ATTR_TIME_TO_CLEAN",
+   "translation_key=ATTR_DISC_ION_TIME_TO_REPLACE",
+   "translation_key=ATTR_HEPA_FILTER_TIME_TO_REPLACE"
   ]
  }
 }

@@ -16,6 +16,28 @@ from ._shared import (
     SOFTENER_SALT_LEVEL,
 )
 
+# 'Salt level' in the languages bosch_buderus_heating names its gateway
+# sensors in (water_softener.py for English and German, i18n/*.json for the
+# rest): the only thing that identifies that sensor, see the entry.
+_BOSCH_BUDERUS_SALT_LEVEL_NAMES = (
+    "salt_level",  # en
+    "salzfullstand",  # de
+    "nivo_na_solta",  # bg
+    "hladina_soli",  # cs, sk
+    "saltniveau",  # da
+    "stathme_alatiou",  # el
+    "nivel_de_sal",  # es, pt
+    "suolataso",  # fi
+    "niveau_de_sel",  # fr
+    "leibheal_salainn",  # ga
+    "razina_soli",  # hr
+    "livello_del_sale",  # it
+    "saltniva",  # nb, sv
+    "zoutniveau",  # nl
+    "poziom_soli",  # pl
+    "raven_soli",  # sl
+)
+
 SIGNATURES: dict[str, IntegrationSignature] = {
     "vicare": IntegrationSignature(
         name="Viessmann ViCare",
@@ -48,6 +70,11 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             # 2026.11 (core dev 8e864cd): tk 'ash_level' (PERCENTAGE, DIAGNOSTIC;
             # PyViCare heating.boiler.ash.level.current, pellet boilers).
             ConsumableSignature(("ash_level",), "Empty Ash Pan", "alert_above", delta_units=85),
+            # 2026-12-22 (core dev 70b3cac): tk 'salt_supply' (DAYS; PyViCare
+            # water.softener.salt.level.days 'remaining', Vitoset Aqua softeners;
+            # the docs: the number of days the salt lasts). A week ahead, as
+            # for the other softeners that count days.
+            ConsumableSignature(("salt_supply",), "Refill Softener Salt", "duration_left", below_hours=168),
         ),
     ),
     "bosch": IntegrationSignature(
@@ -592,7 +619,10 @@ SIGNATURES: dict[str, IntegrationSignature] = {
     ),
     "bosch_homecom": IntegrationSignature(
         name="Bosch HomeCom Easy",
-        verified="2026-10-03 @ serbanb11/bosch-homecom-hass main (d9c28a6)",
+        verified=(
+            "2026-10-03 @ serbanb11/bosch-homecom-hass main (d9c28a6); "
+            "ventilation filter 2026-12-22 @ main (fd07192, 1.7.1)"
+        ),
         source=(
             "HACS bosch_homecom sensor.py: K40/ICOM coordinators get "
             "BoschComK40ExtraSensor('systemPressure', translation_key "
@@ -602,9 +632,23 @@ SIGNATURES: dict[str, IntegrationSignature] = {
             "'hs_system_pressure' (no translation_key, bar) reading the same "
             "heat_sources.systemPressure — its id ends in _system_pressure too, "
             "so the duty watches both copies of one reading (any-low). "
-            "value_below 1 bar → the shared bosch duty."
+            "value_below 1 bar → the shared bosch duty. "
+            "BoschComSensorVentilationFilter: tk 'ventilation_filter_remaining_time' "
+            "(DURATION, native minutes, shown in days; one per ventilation zone, only "
+            "where the gateway serves /ventilation/{zone}/filter/remainingTime), the "
+            "time left until the filter needs changing. No button for it (the disabled "
+            "'bacon_filter_reset' belongs to the air purifiers)."
         ),
-        tasks=(HEATING_SYSTEM_PRESSURE_LOW,),
+        tasks=(
+            HEATING_SYSTEM_PRESSURE_LOW,
+            ConsumableSignature(
+                ("ventilation_filter_remaining_time",),
+                "Replace Ventilation Filter",
+                "duration_left",
+                below_hours=168,
+                per_entity=True,
+            ),
+        ),
     ),
     "nefiteasy": IntegrationSignature(
         name="Nefit Easy (Bosch thermostat)",
@@ -645,6 +689,59 @@ SIGNATURES: dict[str, IntegrationSignature] = {
                 "duration_left",
                 below_hours=168,
             ),
+        ),
+    ),
+    # ─── Round 19 (2026-12-22) ───────────────────────────────────────────
+    "bosch_buderus_heating": IntegrationSignature(
+        name="Bosch/Buderus Home Comfort",
+        verified="2026-12-22 @ SoftwareSchmied/ha-bosch-buderus-heating main (2ce2c78, 0.9.5, HACS default)",
+        source=(
+            "HACS bosch_buderus_heating makes a water softener's salt level in two ways, both in % and "
+            "enabled. HomeCom account: bacon/softener_entities.py, tk 'bacon_softener_salt_level'. "
+            "Gateway: the reading /swCircuits/<circuit>/sensor/saltLevel (water_softener.py "
+            "SOFTENER_CAPABILITIES, unit fixed to '%') WITHOUT a translation key; sensor.py builds its "
+            "name in Home Assistant's language ('<softener> – Salzfüllstand'), so the entity id and "
+            "original_name end in the localized words → all of them are keys. The low-salt binary "
+            "(device_class problem on the gateway, alarm at 20 % unless set otherwise) → "
+            "problem-sensor adoption. 'Salt alert threshold' is a setting."
+        ),
+        translation_keys_authoritative=True,
+        tasks=(
+            ConsumableSignature(
+                ("bacon_softener_salt_level", *_BOSCH_BUDERUS_SALT_LEVEL_NAMES),
+                "Refill Softener Salt",
+                "percent_left",
+            ),
+        ),
+    ),
+    "eta_webservices": IntegrationSignature(
+        name="ETA Heating",
+        verified="2026-12-22 @ meinETA/homeassistant-eta main (ea6c131, 2.4.1, HACS default)",
+        source=(
+            "HACS eta_webservices analytics/entity.py: tk 'analytics_ash_fill' (PERCENTAGE; "
+            "analytics/forecast.py: the fuel burnt since the ash box was emptied against the boiler's "
+            "own limit × 100, back to 0 when emptying is confirmed at the boiler) → alert_above 85 like "
+            "ViCare's ash level. 'analytics_ash_days' and 'analytics_ash_date' forecast the same box: "
+            "one duty. Pellet store sensors are fuel inventory, not wear."
+        ),
+        translation_keys_authoritative=True,
+        tasks=(ConsumableSignature(("analytics_ash_fill",), "Empty Ash Pan", "alert_above", delta_units=85),),
+    ),
+    "vaillant_ebus": IntegrationSignature(
+        name="Vaillant eBUS",
+        verified="2026-12-22 @ MarkBovee/vaillant-ebus main (f72ccd0, 1.19.0, HACS default)",
+        source=(
+            "HACS vaillant_ebus backend/register_map_*.py (translation_key from entity_name_keys.py): "
+            "'water_pressure' (ctlv2 / bai / Broadcast WaterPressure, bar) → the shared heating-loop "
+            "duty; 'compressor_runtime' (hmu.RunStatsCompressorHours, h, TOTAL_INCREASING lifetime) → "
+            "the inspection every 2,000 h ViCare's compressor has. The keys are authoritative: the heat "
+            "pump's own copy 'status_water_pressure' would otherwise match by its ending, and "
+            "'compressor_runtime_dhw' / '_hc' (minutes) are shares of the total."
+        ),
+        translation_keys_authoritative=True,
+        tasks=(
+            HEATING_WATER_PRESSURE_LOW,
+            ConsumableSignature(("compressor_runtime",), "Annual Inspection", "usage_delta", delta_units=2000),
         ),
     ),
 }

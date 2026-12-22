@@ -15,6 +15,7 @@ produces; buttons the integration ships disabled are seeded disabled.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import NamedTuple
 
 import pytest
@@ -479,8 +480,9 @@ async def test_electrolux_fridge_filter_states(hass: HomeAssistant, global_entry
     assert _reset(_by_name(setups, status)["Replace Filter"]) == "button.aeg_fridge_cr_airfilterstatereset"
     assert _reset(_by_name(setups, ocp)["Replace Filter"]) == "button.electrolux_fridge_reset_air_filter"
 
-    water = {c: next(s for s in SIGNATURES[c].tasks if s.keys == ("waterfilterstate",)) for c in ("electrolux", "electrolux_status")}
-    assert water["electrolux"] is water["electrolux_status"]
+    water = {c: next(s for s in SIGNATURES[c].tasks if s.keys[0] == "waterfilterstate") for c in ("electrolux", "electrolux_status")}
+    # The first domain is the core integration's too, with its own key (round 19).
+    assert replace(water["electrolux"], keys=("waterfilterstate",)) == water["electrolux_status"]
 
 
 # ── drift fixes ──────────────────────────────────────────────────────────────
@@ -756,8 +758,8 @@ async def test_viomise_shares_the_xiaomi_cloud_duties(hass: HomeAssistant, globa
     )
     setups = {s["device_id"]: s for s in discover_integration_setups(hass)}
     assert set(_by_name(setups, robot)) == {"Replace Main Brush", "Replace Side Brush", "Replace Filter", "Replace Mop Pads"}
-    assert set(SIGNATURES["viomise"].tasks) == set(SIGNATURES["xiaomi_vacuum"].tasks)
-    assert all(a is b for a, b in zip(SIGNATURES["viomise"].tasks, SIGNATURES["xiaomi_vacuum"].tasks, strict=True))
+    # The same duties; only the Xiaomi integration has reset buttons (round 19).
+    assert SIGNATURES["viomise"].tasks == tuple(replace(sig, resets=()) for sig in SIGNATURES["xiaomi_vacuum"].tasks)
 
 
 async def test_petsafe_rake_counter_and_sonicare_brush_head(hass: HomeAssistant, global_entry: MockConfigEntry) -> None:
