@@ -883,8 +883,10 @@ class MaintenanceSectionStrategy extends HTMLElement {
     // listed every task in the house; a renamed object dropped out until the
     // dashboard was regenerated (audit 2026-09-29). filter_areas is live and
     // exact: an empty area shows the card's empty state.
+    // Both together narrow further, as in the card and as documented; the
+    // area was dropped beside a list of objects (bug round 2026-12-22, K7).
     if (config?.filter_objects?.length) card.filter_objects = config.filter_objects;
-    else if (config?.area_id) card.filter_areas = [config.area_id];
+    if (config?.area_id) card.filter_areas = [config.area_id];
 
     const cards: CardConfig[] = [];
     if (config?.title) {

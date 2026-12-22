@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Jellemző elem-élettartamok",
-        "description": "Csak százalék nélküli elemeknél használjuk: olyan Battery Notes-bejegyzésnél, amelynek csak típusa és cseredátuma van, vagy csak „alacsony”-t jelentő érzékelőnél. Esedékesség = utolsó csere + ez az élettartam. A szintet jelentő elemek előrejelzése a mért kisülésből jön. Ha a flotta már három cserét látott egy típusból, a medián időköz veszi át a beépített értéket — a saját értéked mindig nyer.\n\nBeépített értékek (hónap): {defaults}"
+        "description": "Csak százalék nélküli elemeknél használjuk: olyan Battery Notes-bejegyzésnél, amelynek csak típusa és cseredátuma van, vagy csak „alacsony”-t jelentő érzékelőnél. Esedékesség = utolsó csere + ez az élettartam. A szintet jelentő elemek előrejelzése a mért kisülésből jön. Ha egy eszköznek már két saját elemcsere-időköze van, vagy az azonos modellű eszközöknek együtt három, ezek mediánja váltja fel a beépített értéket — a saját értéked mindig nyer.\n\nBeépített értékek (hónap): {defaults}"
       }
     },
     "error": {

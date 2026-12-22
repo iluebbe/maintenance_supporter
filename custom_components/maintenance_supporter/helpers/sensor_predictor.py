@@ -667,7 +667,10 @@ class SensorPredictor:
             except (TypeError, ValueError):
                 current_env = None
 
-        if not env_points or len(env_points) < 10:
+        # The recorder's statistics are the entity's STATE; an attribute has
+        # none. Compared with them, a room's temperature stood beside its
+        # humidity and the factor ran to its limit (bug round 2026-12-22, H11).
+        if env_attribute or not env_points or len(env_points) < 10:
             return EnvironmentalAnalysis(
                 entity_id=env_entity_id,
                 current_value=current_env,
@@ -753,7 +756,10 @@ class SensorPredictor:
             # Negative correlation: higher env → shorter intervals needed
             deviation = (current_env - avg_env) / abs(avg_env)
             # Scale: correlation strength * deviation * sensitivity
-            adjustment_factor = 1.0 - correlation * deviation * 0.5
+            # The sign was the other way round: where heat had shortened the
+            # intervals, a hot day suggested a longer one (bug round
+            # 2026-12-22, H2).
+            adjustment_factor = 1.0 + correlation * deviation * 0.5
             adjustment_factor = max(
                 DEFAULT_ENVIRONMENTAL_FACTOR_MIN,
                 min(DEFAULT_ENVIRONMENTAL_FACTOR_MAX, adjustment_factor),

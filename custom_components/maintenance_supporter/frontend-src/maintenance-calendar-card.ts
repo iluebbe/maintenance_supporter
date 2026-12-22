@@ -216,7 +216,8 @@ export class MaintenanceCalendarCard extends LitElement {
     if (this.hass && this._pastDays > 0 && (changedProps.has("_objects") || changedProps.has("_pastDays"))) {
       void this._loadPastHistories();
     }
-    if (changedProps.has("hass") && this.hass && this.objects === undefined) this._follow.sync(this.hass.connection);
+    // Not once it is out of the page: nobody would end that (K1).
+    if (changedProps.has("hass") && this.hass && this.objects === undefined && this.isConnected) this._follow.sync(this.hass.connection);
     const person = this._configuredPerson;
     if (this.hass && person && person !== this._personAskedFor) {
       this._personAskedFor = person;
@@ -719,6 +720,12 @@ class MaintenanceCalendarCardEditor extends LitElement {
     );
   }
 
+  /** A user's name, from the person that belongs to them. */
+  private _personName(userId: string): string | undefined {
+    const person = Object.values(this.hass?.states ?? {}).find((s) => s.entity_id?.startsWith("person.") && s.attributes?.user_id === userId);
+    return person?.attributes.friendly_name as string | undefined;
+  }
+
   render() {
     const L = this._lang;
     const currentWindow = this._config.past_days ? `past-${this._config.past_days}` : `${this._config.window_days ?? 30}`;
@@ -773,6 +780,11 @@ class MaintenanceCalendarCardEditor extends LitElement {
             <option value="current_user" ?selected=${userFilter === "current_user"}>
               ${t("cal_editor_my_tasks", L)}
             </option>
+            ${userFilter && userFilter !== "current_user"
+              // Somebody's id, written in YAML: without an option of its own
+              // the list said "All users" (bug round 2026-12-22, K9).
+              ? html`<option value=${userFilter} selected>${this._personName(userFilter) ?? t("bulk_assign_one", L)}</option>`
+              : nothing}
           </select>
         </div>
         ${checkField({ cls: "row toggle", inputCls: "objf", checked: this._config.show_object_filter !== false, boxAfter: true,

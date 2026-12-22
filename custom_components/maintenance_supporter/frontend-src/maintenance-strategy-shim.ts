@@ -68,7 +68,12 @@ const BUNDLE_URL =
 
 let _bundle: Promise<unknown> | null = null;
 function loadBundle(): Promise<unknown> {
-  if (!_bundle) _bundle = import(/* @vite-ignore */ BUNDLE_URL);
+  // A failed load is asked for again the next time: kept, it answered every
+  // later visit until the page was reloaded (bug round 2026-12-22, K8).
+  _bundle ??= import(/* @vite-ignore */ BUNDLE_URL).catch((err: unknown) => {
+    _bundle = null;
+    throw err;
+  });
   return _bundle;
 }
 

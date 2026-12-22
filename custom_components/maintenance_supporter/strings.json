@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Typical battery lifetimes",
-        "description": "Only used for batteries without a percentage: a Battery Notes note that has just a type and a last-replaced date, or a sensor that only reports \"low\". Their due date is last replaced + this lifetime. Batteries that report a level get their forecast from the measured discharge instead. Once the fleet has seen three replacements of a type, the median interval takes over from the built-in value — your own value always wins.\n\nBuilt-in values (months): {defaults}"
+        "description": "Only used for batteries without a percentage: a Battery Notes note that has just a type and a last-replaced date, or a sensor that only reports \"low\". Their due date is last replaced + this lifetime. Batteries that report a level get their forecast from the measured discharge instead. Once a device has two battery intervals of its own, or devices of the same model have three between them, their median takes over from the built-in value — your own value always wins.\n\nBuilt-in values (months): {defaults}"
       }
     },
     "error": {

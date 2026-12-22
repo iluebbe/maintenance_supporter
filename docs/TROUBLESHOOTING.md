@@ -185,6 +185,10 @@ logger:
 3. Remove the `custom_components/maintenance_supporter/` directory from your HA config folder
 4. Restart Home Assistant
 
+Deleting the global entry also removes the voice sentences it installed in `custom_sentences/` (2.129+). A sentence file
+you edited yourself stays, and so does one left behind by an older version: delete
+`custom_sentences/<language>/maintenance_supporter.yaml` by hand.
+
 > **Note:** Recorder history (entity state history in the HA database) is not automatically removed. To purge it, use the `recorder.purge_entities` service targeting this integration's entities (in the UI you can pick the Maintenance Supporter device or select the entities directly — they follow the `sensor.<object>_<task>` naming described under [Entity naming](EXAMPLES.md#entity-naming)).
 
 **Reinstalling later** is a documented fresh start: re-adding the integration

@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "Record a replacement automatically when a low battery recovers",
   "settings_battery_auto_record_hint": "When a battery that was low rises above the recovery threshold, the replacement date is recorded in Battery Notes and the spare cells are taken from stock — no tap needed.",
   "settings_battery_lifetimes": "Typical battery lifetimes",
-  "settings_battery_lifetimes_hint": "Only used for batteries without a percentage: a Battery Notes note that has just a type and a last-replaced date, or a sensor that only reports \"low\". Their due date is last replaced + this lifetime. Batteries that report a level get their forecast from the measured discharge instead. Once the fleet has seen three replacements of a type, the median interval takes over from the built-in value — your own value always wins.",
+  "settings_battery_lifetimes_hint": "Only used for batteries without a percentage: a Battery Notes note that has just a type and a last-replaced date, or a sensor that only reports \"low\". Their due date is last replaced + this lifetime. Batteries that report a level get their forecast from the measured discharge instead. Once a device has two battery intervals of its own, or devices of the same model have three between them, their median takes over from the built-in value — your own value always wins.",
   "settings_battery_lifetime_months": "months",
   "settings_battery_lifetime_reset": "Use default",
   "settings_battery_lifetime_in_fleet": "in your fleet",

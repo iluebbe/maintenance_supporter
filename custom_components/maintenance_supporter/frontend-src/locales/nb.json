@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "Registrer bytte automatisk når et svakt batteri kommer seg",
   "settings_battery_auto_record_hint": "Når et batteri som var svakt stiger over gjenopprettingsterskelen, registreres byttedatoen i Battery Notes og reservecellene trekkes fra lageret — uten et trykk.",
   "settings_battery_lifetimes": "Typiske batterilevetider",
-  "settings_battery_lifetimes_hint": "Brukes bare for batterier uten prosent: et Battery Notes-notat med bare type og byttedato, eller en sensor som bare melder «lavt». Forfall = siste bytte + denne levetiden. Batterier som melder nivå får prognosen fra målt utlading. Når flåten har sett tre bytter av en type, overtar medianintervallet fra den innebygde verdien — din egen verdi vinner alltid.",
+  "settings_battery_lifetimes_hint": "Brukes bare for batterier uten prosent: et Battery Notes-notat med bare type og byttedato, eller en sensor som bare melder «lavt». Forfall = siste bytte + denne levetiden. Batterier som melder nivå får prognosen fra målt utlading. Når en enhet har to egne batteriintervaller, eller enheter av samme modell har tre til sammen, overtar medianen deres for den innebygde verdien — din egen verdi vinner alltid.",
   "settings_battery_lifetime_months": "måneder",
   "settings_battery_lifetime_reset": "Bruk standard",
   "settings_battery_lifetime_in_fleet": "i flåten din",

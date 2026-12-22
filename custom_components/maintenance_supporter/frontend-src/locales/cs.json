@@ -755,7 +755,7 @@
   "settings_battery_auto_record": "Automaticky zaznamenat výměnu, když se vybitá baterie zotaví",
   "settings_battery_auto_record_hint": "Když se vybitá baterie dostane nad práh zotavení, datum výměny se zapíše do Battery Notes a náhradní články se odečtou ze zásoby — bez jediného klepnutí.",
   "settings_battery_lifetimes": "Typická životnost baterií",
-  "settings_battery_lifetimes_hint": "Použije se jen u baterií bez procent: poznámka Battery Notes jen s typem a datem výměny nebo senzor hlásící pouze „slabá“. Splatnost = poslední výměna + tato životnost. Baterie hlásící úroveň mají prognózu z naměřeného vybíjení. Po třech výměnách daného typu nahradí medián intervalů vestavěnou hodnotu — vaše hodnota má vždy přednost.",
+  "settings_battery_lifetimes_hint": "Použije se jen u baterií bez procent: poznámka Battery Notes jen s typem a datem výměny nebo senzor hlásící pouze „slabá“. Splatnost = poslední výměna + tato životnost. Baterie hlásící úroveň mají prognózu z naměřeného vybíjení. Jakmile má zařízení dva vlastní intervaly mezi výměnami, nebo zařízení stejného modelu dohromady tři, nahradí jejich medián vestavěnou hodnotu — vaše hodnota má vždy přednost.",
   "settings_battery_lifetime_months": "měsíců",
   "settings_battery_lifetime_reset": "Použít výchozí",
   "settings_battery_lifetime_in_fleet": "ve vaší flotile",

@@ -115,6 +115,10 @@ def pause_due_for_auto_resume(obj: dict[str, Any], today: date) -> bool:
         return True
 
 
+#: What belongs to the one occurrence that is due, beside the anchor.
+CYCLE_MODIFIERS = ("last_planned_due", "planned_day", "due_override")
+
+
 def clear_cycle_modifiers(task_state: dict[str, Any]) -> None:
     """Drop the previous cycle's per-occurrence modifiers from a task dict.
 
@@ -124,9 +128,8 @@ def clear_cycle_modifiers(task_state: dict[str, Any]) -> None:
     later than ``last_performed``. Both describe the cycle being abandoned, so
     both must go when a task is re-anchored.
     """
-    task_state.pop("last_planned_due", None)
-    task_state.pop("planned_day", None)
-    task_state.pop("due_override", None)
+    for key in CYCLE_MODIFIERS:
+        task_state.pop(key, None)
 
 
 def write_anchor(task_state: dict[str, Any], date_str: str | None, *, clear_modifiers: bool = True, keep_grid: bool = False) -> None:
@@ -261,7 +264,8 @@ def release_from_inert(entry_data: Mapping[str, Any], store: MaintenanceStore | 
     nothing would ever end their pause. None when there are none. Archiving
     and switching off reload the object whichever way they are done, so its
     setup is the one place that asks. Mutates the Store's anchors (the caller
-    saves). An archived task, or one in an archived object, stays as it is."""
+    saves). An archived task, or one in an archived object, stays as it is.
+    The Store remembers what it ended, for the Undo (``restore_released``)."""
     tasks: Mapping[str, Mapping[str, Any]] = entry_data.get(CONF_TASKS) or {}
     if (entry_data.get(CONF_OBJECT) or {}).get("archived_at") is not None:
         return None
@@ -272,5 +276,43 @@ def release_from_inert(entry_data: Mapping[str, Any], store: MaintenanceStore | 
             continue
         for tid in waiting_for(now, follow_id):
             if tasks[tid].get("archived_at") is None:
+                before = {"task": now[tid], "state": _cycle_of(store, tid)}
                 now[tid] = released[tid] = stop_waiting(tid, now, follow_id, store, today_iso)
+                if store is not None:
+                    store.released_waits.setdefault(follow_id, {})[tid] = {**before, "after": _cycle_of(store, tid)}
     return {**tasks, **released} if released else None
+
+
+def _cycle_of(store: MaintenanceStore | None, task_id: str) -> dict[str, Any]:
+    """Where a task's cycle stands: its anchor, the modifiers and how much
+    has been recorded."""
+    state = store.get_task_state(task_id) if store is not None else {}
+    return {
+        **{key: state.get(key) for key in ("last_performed", *CYCLE_MODIFIERS)},
+        "entries": len(state.get("history") or []),
+    }
+
+
+def restore_released(tasks: Mapping[str, Mapping[str, Any]], store: MaintenanceStore | None, follow_id: str) -> dict[str, Any]:
+    """The Undo of archiving a follow-up task (D#321): the tasks that waited
+    for it wait again, with the dates they had. Undo restored the follow-up
+    alone, and the test of the smoke alarm still to be replaced ran on, done
+    today (bug round 2026-12-22, F5). Left alone: one that was done, moved or
+    paused by hand since. Mutates the Store (the caller saves)."""
+    restored: dict[str, Any] = {}
+    if store is None:
+        return restored
+    for tid, was in store.released_waits.pop(follow_id, {}).items():
+        task = tasks.get(tid)
+        if task is None or task.get("archived_at") is not None:
+            continue
+        waits = {**waits_of(task), follow_id: waits_of(was["task"]).get(follow_id)}
+        if is_task_paused(task):
+            if waits_of(task):
+                restored[tid] = {**task, PAUSED_FOR_KEY: waits}
+            continue
+        if _cycle_of(store, tid) != was["after"]:
+            continue
+        restored[tid] = {**task, PAUSED_FOR_KEY: waits, "paused_at": was["task"].get("paused_at"), "paused_until": None}
+        store.update_task_state(tid, **{key: value for key, value in was["state"].items() if key != "entries"})
+    return restored

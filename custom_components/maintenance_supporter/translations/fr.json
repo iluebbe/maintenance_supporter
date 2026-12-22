@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Durées de vie typiques des piles",
-        "description": "Utilisé uniquement pour les piles sans pourcentage : une note Battery Notes qui ne connaît qu'un type et une date de remplacement, ou un capteur qui ne signale que « faible ». Leur échéance est dernier remplacement + cette durée. Les piles qui remontent un niveau sont prévues d'après la décharge mesurée. Dès que le parc a vu trois remplacements d'un type, l'intervalle médian remplace la valeur intégrée — votre valeur l'emporte toujours.\n\nValeurs intégrées (mois): {defaults}"
+        "description": "Utilisé uniquement pour les piles sans pourcentage : une note Battery Notes qui ne connaît qu'un type et une date de remplacement, ou un capteur qui ne signale que « faible ». Leur échéance est dernier remplacement + cette durée. Les piles qui remontent un niveau sont prévues d'après la décharge mesurée. Dès qu'un appareil a deux intervalles de pile à lui, ou que les appareils du même modèle en ont trois ensemble, leur médiane remplace la valeur intégrée — votre valeur l'emporte toujours.\n\nValeurs intégrées (mois): {defaults}"
       }
     },
     "error": {

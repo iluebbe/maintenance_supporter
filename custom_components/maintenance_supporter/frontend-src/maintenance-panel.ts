@@ -661,7 +661,9 @@ export class MaintenanceSupporterPanel extends LitElement {
   updated(changedProps: Map<string, unknown>): void {
     super.updated(changedProps);
     syncLocaleFromHass(this, changedProps);
-    if (changedProps.has("hass") && this.hass) {
+    // Out of the page it starts nothing: it subscribed again, for good, and
+    // wrote its own state into the history entry of the next page (K1).
+    if (changedProps.has("hass") && this.hass && this.isConnected) {
       if (!this._dataLoaded) {
         this._dataLoaded = true;
         this._watchConnection(this.hass.connection);

@@ -7,6 +7,7 @@ import { openHtmlInNewTab, preopenTab, signApiPath } from "../helpers/document-u
 import { buildObjectReportHtml, type ReportLabels } from "../helpers/report";
 import { buildTaskWorksheetHtml, type WorksheetExcerpt, type WorksheetLabels } from "../helpers/worksheet";
 import { describePartLink } from "../helpers/shared-parts";
+import { effectivePhase } from "../helpers/phases";
 import { docDisplayName } from "../helpers/document-categories";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
 
@@ -120,6 +121,7 @@ export async function printTaskWorksheet(host: PrintHost, entryId: string, taskI
       nextDue: t("next_due", L),
       lastDone: t("last_performed", L),
       priority: t("priority", L),
+      phase: t("phase_current", L),
       checklist: t("checklist", L),
       notes: t("notes_label", L),
       scanView: t("worksheet_scan_view", L),
@@ -138,7 +140,8 @@ export async function printTaskWorksheet(host: PrintHost, entryId: string, taskI
     // location. A pool owned by another object (#111) names that object, and
     // a link that resolves to nothing prints "Unknown part" rather than the
     // blank line the old own-parts-only lookup produced.
-    const partsLines = (task.consumes_parts || []).map((link) =>
+    // For a task with a cycle, those of the step that is due (K5).
+    const partsLines = (effectivePhase(task)?.consumesParts ?? task.consumes_parts ?? []).map((link) =>
       describePartLink(link, obj.entry_id, host._objects, L),
     );
     const sheet = (pages: WorksheetExcerpt | null) => buildTaskWorksheetHtml(

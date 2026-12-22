@@ -14,9 +14,10 @@
 import { LitElement, html, css, nothing } from "lit";
 import { StatesRedrawGate } from "../helpers/hass-changes";
 import { property, state } from "lit/decorators.js";
-import { t, ensureLocale, langOf, syncLocaleFromHass } from "../styles";
+import { t, ensureLocale, formatDate, langOf, syncLocaleFromHass } from "../styles";
 import { registerCustomCard } from "../helpers/register-card";
 import { runWs } from "../helpers/ws-run";
+import { CardRefresh } from "../helpers/card-refresh";
 import { VACATION_BUFFER_DAYS_RANGE } from "../helpers/setting-ranges";
 import { confirmAction } from "../helpers/confirm";
 import { focusInvalidDate } from "../helpers/date-fields";
@@ -76,7 +77,8 @@ export class MaintenanceVacationSectionCard extends LitElement {
   @state() private _localBuffer = "3";
   @state() private _dirty = false;
 
-  private _loaded = false;
+  private _localeAsked = false;
+  private readonly _refresh = new CardRefresh(() => this._load(true), () => this._dirty || this._busy);
 
   setConfig(config: CardConfig): void {
     this._config = config;
@@ -98,23 +100,29 @@ export class MaintenanceVacationSectionCard extends LitElement {
     super.updated(changedProps);
     // #163 tripwire: the date field's typed-entry placeholder formats a date.
     syncLocaleFromHass(this, changedProps);
-    if (changedProps.has("hass") && this.hass && !this._loaded) {
-      this._loaded = true;
-      void this._load();
+    if (!changedProps.has("hass") || !this.hass) return;
+    this._refresh.sync();
+    if (!this._localeAsked) {
+      this._localeAsked = true;
       void ensureLocale(this._lang).then(() => this.requestUpdate());
     }
   }
 
-  private async _load(): Promise<void> {
+  /** `refresh`: read in the background; an error is shown only while there
+   *  is nothing else, and what somebody types meanwhile stays. */
+  private async _load(refresh = false): Promise<boolean> {
     const r = await runWs<VacationState>(this, { type: "maintenance_supporter/vacation/state" }, {
-      onError: (m) => { this._error = m; },
+      onError: (m) => { if (!refresh || !this._state) this._error = m; },
     });
-    if (!r) return;
+    if (!r) return false;
+    if (!this._state) this._error = "";
     this._state = r;
+    if (refresh && this._dirty) return true;
     this._localStart = r.start || "";
     this._localEnd = r.end || "";
     this._localBuffer = String(r.buffer_days ?? 3);
     this._dirty = false;
+    return true;
   }
 
   /** One vacation write — helpers/ws-run runWs with the busy flag and the
@@ -186,7 +194,7 @@ export class MaintenanceVacationSectionCard extends LitElement {
     const L = this._lang;
     const s = this._state;
     if (!s) {
-      return html`<ha-card><div class="loading">${t("loading", L)}</div></ha-card>`;
+      return html`<ha-card>${this._error ? notice("error", this._error) : html`<div class="loading">${t("loading", L)}</div>`}</ha-card>`;
     }
     const exemptCount = s.exempt_task_ids?.length ?? 0;
     // The settings' rule (helpers/vacation-phase): a window that has passed
@@ -295,7 +303,7 @@ export class MaintenanceVacationSectionCard extends LitElement {
             : html`
                 <div class="readonly">
                   ${enabled && s.start && s.end
-                    ? html`<div>${s.start} → ${s.end}</div>`
+                    ? html`<div>${formatDate(s.start, L)} → ${formatDate(s.end, L)}</div>`
                     : nothing}
                   <button class="btn link" @click=${this._onDeepLink}>
                     ${t("vacation_open_panel", L)}

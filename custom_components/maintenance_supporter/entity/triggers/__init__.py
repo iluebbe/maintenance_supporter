@@ -82,7 +82,7 @@ def _idle_mode(trigger_config: Mapping[str, Any]) -> str:
 def trigger_runtime_stale(old: Any, new: Any) -> bool:
     """Whether a trigger edit invalidates the task's persisted trigger
     runtime (counter baselines, runtime hours, change counts): another type,
-    other entities or an edited counting start value. The ONE rule for the
+    other entities, another attribute of them or an edited counting start value. The ONE rule for the
     WebSocket update and the options flow.
 
     The entities are compared normalized. An old task stores only the legacy
@@ -97,6 +97,10 @@ def trigger_runtime_stale(old: Any, new: Any) -> bool:
     if old_tc.get("type") != new_tc.get("type"):
         return True
     if new_tc.get("type") != TriggerType.COMPOUND and normalize_entity_ids(old_tc) != normalize_entity_ids(new_tc):
+        return True
+    # The filter's hours are no start value for the brush's (bug round
+    # 2026-12-22, F6).
+    if (old_tc.get("attribute") or None) != (new_tc.get("attribute") or None):
         return True
     # D#275: the two kinds of the idle rule start their count at different
     # moments (the last change, the start of an outage). Kept across a switch

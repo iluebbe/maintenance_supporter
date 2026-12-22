@@ -12,6 +12,7 @@ import { property, state } from "lit/decorators.js";
 import { t, ensureLocale, langOf } from "../styles";
 import { registerCustomCard } from "../helpers/register-card";
 import { runWs } from "../helpers/ws-run";
+import { CardRefresh } from "../helpers/card-refresh";
 import { sectionCardSharedStyles } from "./section-card-shared-styles";
 import { fetchSettingsOnce } from "../helpers/settings-cache";
 import { canWrite, NO_DELEGATION, type WriteAccess } from "../helpers/permissions";
@@ -59,6 +60,7 @@ export class MaintenanceGroupsSectionCard extends LitElement {
   @state() private _access: WriteAccess = NO_DELEGATION;
 
   private _hasInitiallyLoaded = false;
+  private readonly _refresh = new CardRefresh(() => this._load(true), () => this._busy);
 
   setConfig(config: CardConfig): void {
     this._config = config;
@@ -82,21 +84,26 @@ export class MaintenanceGroupsSectionCard extends LitElement {
 
   updated(changedProps: Map<string, unknown>): void {
     super.updated(changedProps);
-    if (changedProps.has("hass") && this.hass && !this._hasInitiallyLoaded) {
+    if (!changedProps.has("hass") || !this.hass) return;
+    this._refresh.sync();
+    if (!this._hasInitiallyLoaded) {
       this._hasInitiallyLoaded = true;
-      void this._load();
       void fetchSettingsOnce(this.hass).then((s) => { this._access = s.access; });
       void ensureLocale(this._lang).then(() => this.requestUpdate());
     }
   }
 
-  private async _load(): Promise<void> {
+  /** `refresh`: read in the background; an error is shown only while there
+   *  is nothing else. */
+  private async _load(refresh = false): Promise<boolean> {
     const r = await runWs<GroupsResp>(this, { type: "maintenance_supporter/groups" }, {
-      onError: (m) => { this._error = m; },
+      onError: (m) => { if (!refresh || !this._loaded) this._error = m; },
     });
-    if (r === undefined) return;
+    if (r === undefined) return false;
+    if (!this._loaded) this._error = "";
     this._groups = r?.groups || {};
     this._loaded = true;
+    return true;
   }
 
   /** One group mutation — helpers/ws-run runWs with the busy flag, the
@@ -167,7 +174,7 @@ export class MaintenanceGroupsSectionCard extends LitElement {
   render() {
     const L = this._lang;
     if (!this._loaded) {
-      return html`<ha-card><div class="loading">${t("loading", L)}</div></ha-card>`;
+      return html`<ha-card>${this._error ? notice("error", this._error) : html`<div class="loading">${t("loading", L)}</div>`}</ha-card>`;
     }
     const ids = Object.keys(this._groups);
 

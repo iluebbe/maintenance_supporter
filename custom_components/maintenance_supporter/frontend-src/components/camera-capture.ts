@@ -459,8 +459,10 @@ export class MsCameraCapture extends LitElement {
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this._gen++;
-    this._stopStream();
+    // Closed, not only without its picture: Home Assistant takes a hidden
+    // panel out of the page and puts the same element back, and the open
+    // viewfinder was black then (bug round 2026-12-22, K11).
+    this.close();
   }
 
   private get _video(): HTMLVideoElement | null {
@@ -512,7 +514,8 @@ export class MsCameraCapture extends LitElement {
 
   private async _shoot(): Promise<void> {
     const video = this._video;
-    if (!video || this._busy || this._switching) return;
+    // Without a picture there is nothing to take (a black one was attached).
+    if (!video || !this._stream || this._busy || this._switching) return;
     this._busy = true;
     try {
       const w = video.videoWidth || 640;

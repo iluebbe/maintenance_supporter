@@ -43,7 +43,7 @@ from .helpers.entry_tasks import write_task
 from .helpers.global_options import entry_option
 from .helpers.issues import DEVICE_LINK_LOST_PREFIX, STALE_ACTION_PREFIX
 from .helpers.rule_edit import apply_rule_edit
-from .helpers.schedule import FLAT_RECURRENCE_KEYS, Schedule, read_legacy_fields
+from .helpers.schedule import FLAT_RECURRENCE_KEYS, KIND_MANUAL, Schedule, read_legacy_fields
 from .helpers.task_fields import FLOW_CARRIED_TRIGGER_KEYS
 from .models.maintenance_task import MaintenanceTask
 
@@ -390,11 +390,12 @@ class MissingTriggerEntityRepairFlow(RepairsFlow):
         fields = read_legacy_fields(task_dict)
         task_dict.pop("trigger_config", None)
 
-        # A calendar schedule (weekdays, nth weekday, day of month, a
-        # calendar) stays: rebuilt from the flat fields, which cannot say it,
-        # the task became manual (bug audit 2026-10-16, N3).
-        if Schedule.parse(task_dict).is_calendar_kind:
-            return f"Sensor trigger removed (entity was: {old_entity_id}). The calendar schedule stays."
+        # The schedule beside the rule stays: rebuilt from the flat fields,
+        # which cannot say weekdays (bug audit 2026-10-16, N3), a one-time
+        # date, a season or the end of a series, the task became manual or ran
+        # through the winter (bug round 2026-12-22, G2).
+        if task_dict.get("schedule") and Schedule.parse(task_dict).kind != KIND_MANUAL:
+            return f"Sensor trigger removed (entity was: {old_entity_id}). The schedule stays."
 
         # Rebuild the recurrence from a flat spec (drop the nested schedule so
         # the change takes effect; the caller normalizes back to nested).

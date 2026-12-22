@@ -755,7 +755,7 @@
   "settings_battery_auto_record": "Vervanging automatisch vastleggen wanneer een lege batterij herstelt",
   "settings_battery_auto_record_hint": "Als een batterij die leeg was boven de hersteldrempel komt, wordt de vervangdatum in Battery Notes vastgelegd en worden de reservecellen van de voorraad afgeboekt — zonder tik.",
   "settings_battery_lifetimes": "Gebruikelijke batterijlevensduur",
-  "settings_battery_lifetimes_hint": "Alleen gebruikt voor batterijen zonder percentage: een Battery Notes-notitie met enkel een type en een vervangdatum, of een sensor die alleen „bijna leeg“ meldt. Hun vervaldatum is laatste vervanging + deze levensduur. Batterijen die een niveau melden krijgen hun voorspelling uit de gemeten ontlading. Zodra de vloot drie vervangingen van een type heeft gezien, vervangt het mediane interval de ingebouwde waarde — je eigen waarde wint altijd.",
+  "settings_battery_lifetimes_hint": "Alleen gebruikt voor batterijen zonder percentage: een Battery Notes-notitie met enkel een type en een vervangdatum, of een sensor die alleen „bijna leeg“ meldt. Hun vervaldatum is laatste vervanging + deze levensduur. Batterijen die een niveau melden krijgen hun voorspelling uit de gemeten ontlading. Zodra een apparaat twee eigen batterij-intervallen heeft, of apparaten van hetzelfde model er samen drie hebben, vervangt hun mediaan de ingebouwde waarde — je eigen waarde wint altijd.",
   "settings_battery_lifetime_months": "maanden",
   "settings_battery_lifetime_reset": "Standaard gebruiken",
   "settings_battery_lifetime_in_fleet": "in je vloot",

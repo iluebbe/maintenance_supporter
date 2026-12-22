@@ -4,6 +4,7 @@
   "interval_days": "{days} nap",
   "cal_last": "Utolsó",
   "cal_day": "Nap",
+  "cal_last_day": "A hónap utolsó napja",
   "last_performed": "Utoljára elvégezve",
   "due": "Esedékes",
   "never": "Soha",

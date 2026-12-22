@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Typická životnosť batérií",
-        "description": "Používa sa iba pre batérie bez percent: záznam Battery Notes, ktorý má len typ a dátum poslednej výmeny, alebo senzor, ktorý hlási iba „slabá“. Ich termín = posledná výmena + táto životnosť. Batérie, ktoré hlásia úroveň, dostanú predpoveď podľa nameraného vybíjania. Keď sa medzi batériami vyskytnú tri výmeny daného typu, vstavanú hodnotu nahradí medián intervalu – vaša vlastná hodnota má vždy prednosť.\n\nVstavané hodnoty (mesiace): {defaults}"
+        "description": "Používa sa iba pre batérie bez percent: záznam Battery Notes, ktorý má len typ a dátum poslednej výmeny, alebo senzor, ktorý hlási iba „slabá“. Ich termín = posledná výmena + táto životnosť. Batérie, ktoré hlásia úroveň, dostanú predpoveď podľa nameraného vybíjania. Keď má zariadenie dva vlastné intervaly medzi výmenami alebo zariadenia rovnakého modelu spolu tri, vstavanú hodnotu nahradí ich medián – vaša vlastná hodnota má vždy prednosť.\n\nVstavané hodnoty (mesiace): {defaults}"
       }
     },
     "error": {

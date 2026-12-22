@@ -755,7 +755,7 @@
   "settings_battery_auto_record": "Registrar el reemplazo automáticamente cuando una batería baja se recupera",
   "settings_battery_auto_record_hint": "Cuando una batería que estaba baja supera el umbral de recuperación, la fecha de reemplazo se registra en Battery Notes y las pilas de repuesto se descuentan del stock — sin pulsar nada.",
   "settings_battery_lifetimes": "Duraciones típicas de las pilas",
-  "settings_battery_lifetimes_hint": "Solo se usa para pilas sin porcentaje: una nota de Battery Notes que solo tiene tipo y fecha de sustitución, o un sensor que solo avisa de « baja ». Su vencimiento es última sustitución + esta duración. Las pilas que informan de un nivel obtienen su previsión de la descarga medida. Cuando la flota ha visto tres sustituciones de un tipo, el intervalo mediano sustituye al valor integrado — tu valor siempre gana.",
+  "settings_battery_lifetimes_hint": "Solo se usa para pilas sin porcentaje: una nota de Battery Notes que solo tiene tipo y fecha de sustitución, o un sensor que solo avisa de « baja ». Su vencimiento es última sustitución + esta duración. Las pilas que informan de un nivel obtienen su previsión de la descarga medida. Cuando un dispositivo tiene dos intervalos de pila propios, o los dispositivos del mismo modelo suman tres, su mediana sustituye al valor integrado — tu valor siempre gana.",
   "settings_battery_lifetime_months": "meses",
   "settings_battery_lifetime_reset": "Usar predeterminado",
   "settings_battery_lifetime_in_fleet": "en tu flota",

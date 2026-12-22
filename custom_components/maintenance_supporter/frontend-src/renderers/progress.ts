@@ -43,7 +43,13 @@ export function computeTrend(
   let toward: 1 | -1;
   const type = tc.type || "threshold";
   if (type === "threshold") {
-    if (tc.trigger_above != null) toward = 1;
+    if (tc.trigger_above != null && tc.trigger_below != null) {
+      // Between two limits, the nearer one counts: a pressure falling to its
+      // lower limit read as "easing" (bug round 2026-12-22, H8).
+      const now = row.trigger_current_value;
+      toward = now != null && now - tc.trigger_below < tc.trigger_above - now ? -1 : 1;
+    }
+    else if (tc.trigger_above != null) toward = 1;
     else if (tc.trigger_below != null) toward = -1;
     else return null; // discrete = / \u2260 levels have no gradient
   } else if (type === "counter" || type === "runtime" || type === "state_change") {
@@ -84,7 +90,7 @@ export function computeTrend(
       ? row.trigger_baseline_value + tc.trigger_target_value
       : tc.trigger_target_value;
   const target =
-    type === "threshold" ? (tc.trigger_above ?? tc.trigger_below)
+    type === "threshold" ? (toward > 0 ? tc.trigger_above : tc.trigger_below)
     : type === "counter" ? counterTarget
     : type === "runtime" ? tc.trigger_runtime_hours
     : tc.trigger_target_changes;

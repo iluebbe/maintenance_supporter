@@ -4,6 +4,7 @@
   "interval_days": "{days} 天",
   "cal_last": "最後",
   "cal_day": "日",
+  "cal_last_day": "當月最後一天",
   "last_performed": "最後執行時間",
   "due": "到期",
   "never": "從未",

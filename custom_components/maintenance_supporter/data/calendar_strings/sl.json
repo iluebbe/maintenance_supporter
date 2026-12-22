@@ -4,6 +4,7 @@
   "interval_days": "{days} dni",
   "cal_last": "Zadnji",
   "cal_day": "Dan",
+  "cal_last_day": "Zadnji dan v mesecu",
   "last_performed": "Zadnjič opravljeno",
   "due": "Rok",
   "never": "Nikoli",

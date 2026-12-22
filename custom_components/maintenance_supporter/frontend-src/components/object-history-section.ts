@@ -104,6 +104,9 @@ export class MaintenanceObjectHistorySection extends LitElement {
       this._from = "";
       this._to = "";
     }
+    // Narrowed to a task that is gone (deleted, moved), the list was empty
+    // under "All tasks" (bug round 2026-12-22, K12).
+    if (this._filterTask && !this.tasks.some((task) => task.id === this._filterTask)) this._filterTask = "";
     // In willUpdate, so the "Loading…" hint lands in this very render.
     if (this.entryId && (changed.has("entryId") || changed.has("tasks") || (changed.has("hass") && changed.get("hass") === undefined))) {
       void this._histories.sync(this.hass, this.tasks.map((task) => ({ entryId: this.entryId, task })));

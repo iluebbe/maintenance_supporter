@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "Wechsel automatisch erfassen, wenn eine leere Batterie sich erholt",
   "settings_battery_auto_record_hint": "Steigt eine zuvor leere Batterie über die Erholungsschwelle, wird das Wechseldatum in Battery Notes eingetragen und die Ersatzzellen werden vom Bestand abgezogen – ohne Antippen.",
   "settings_battery_lifetimes": "Typische Batterie-Lebensdauern",
-  "settings_battery_lifetimes_hint": "Wird nur für Batterien ohne Prozentanzeige verwendet: eine Battery-Notes-Notiz, die nur Typ und Austauschdatum kennt, oder ein Sensor, der nur „schwach“ meldet. Deren Fälligkeit ist letzter Wechsel + diese Lebensdauer. Batterien mit Füllstand bekommen ihre Prognose aus der gemessenen Entladung. Sobald die Flotte drei Wechsel eines Typs gesehen hat, ersetzt das mittlere Intervall den eingebauten Wert — dein eigener Wert gewinnt immer.",
+  "settings_battery_lifetimes_hint": "Wird nur für Batterien ohne Prozentanzeige verwendet: eine Battery-Notes-Notiz, die nur Typ und Austauschdatum kennt, oder ein Sensor, der nur „schwach“ meldet. Deren Fälligkeit ist letzter Wechsel + diese Lebensdauer. Batterien mit Füllstand bekommen ihre Prognose aus der gemessenen Entladung. Sobald ein Gerät zwei eigene Batterie-Intervalle hat oder Geräte desselben Modells zusammen drei, ersetzt deren mittleres Intervall den eingebauten Wert — dein eigener Wert gewinnt immer.",
   "settings_battery_lifetime_months": "Monate",
   "settings_battery_lifetime_reset": "Standard verwenden",
   "settings_battery_lifetime_in_fleet": "in deiner Flotte",

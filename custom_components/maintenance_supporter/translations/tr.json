@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Tipik pil ömürleri",
-        "description": "Yalnızca yüzdesi olmayan piller için kullanılır: sadece tür ve değişim tarihi olan bir Battery Notes notu ya da yalnızca \"düşük\" bildiren bir sensör. Vade = son değişim + bu ömür. Seviye bildiren pillerin tahmini ölçülen deşarjdan gelir. Filo bir türden üç değişim gördüğünde ortanca aralık yerleşik değerin yerini alır — kendi değerin her zaman kazanır.\n\nYerleşik değerler (ay): {defaults}"
+        "description": "Yalnızca yüzdesi olmayan piller için kullanılır: sadece tür ve değişim tarihi olan bir Battery Notes notu ya da yalnızca \"düşük\" bildiren bir sensör. Vade = son değişim + bu ömür. Seviye bildiren pillerin tahmini ölçülen deşarjdan gelir. Bir cihazın kendi iki pil aralığı olduğunda ya da aynı modeldeki cihazların toplam üç aralığı olduğunda, bunların ortancası yerleşik değerin yerini alır — kendi değerin her zaman kazanır.\n\nYerleşik değerler (ay): {defaults}"
       }
     },
     "error": {

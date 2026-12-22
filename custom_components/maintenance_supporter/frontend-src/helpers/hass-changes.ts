@@ -24,6 +24,8 @@ export function onlyStatesChanged(old: object, cur: object): boolean {
 
 interface GateHost extends ReactiveControllerHost {
   readonly hasUpdated: boolean;
+  /** False once the element was taken out of the page. */
+  readonly isConnected?: boolean;
   hass?: object;
 }
 
@@ -62,6 +64,9 @@ export class StatesRedrawGate implements ReactiveController {
   private _drawn: DrawnReads | undefined;
   /** A draw was asked for outright (`drawNext`): the next update draws. */
   private _asked = false;
+  /** Drawn while out of the page: back in it, the host is told of `hass`
+   *  once more, so that what follows it (a subscription) starts then. */
+  private _drawnAway = false;
 
   constructor(
     private readonly host: GateHost,
@@ -90,7 +95,7 @@ export class StatesRedrawGate implements ReactiveController {
     const wait = HASS_STATES_REDRAW_MS - (performance.now() - this._lastDraw);
     if (wait <= 0) return false;
     this._held ??= old;
-    if (!this._timer) {
+    if (!this._timer && this.host.isConnected !== false) {
       this._timer = window.setTimeout(() => {
         this._timer = 0;
         this.host.requestUpdate();
@@ -112,6 +117,22 @@ export class StatesRedrawGate implements ReactiveController {
     }
   }
 
+  /** Out of the page, a held change waits for the way back. Its timer drew
+   *  the detached card or panel, which took the change for a start, loaded
+   *  and subscribed again, and nobody ended that (bug round 2026-12-22, K1). */
+  hostDisconnected(): void {
+    if (this._timer) {
+      clearTimeout(this._timer);
+      this._timer = 0;
+    }
+  }
+
+  hostConnected(): void {
+    if (!this._held && !this._drawnAway) return;
+    this._drawnAway = false;
+    (this.host as unknown as { requestUpdate(name: string): void }).requestUpdate("hass");
+  }
+
   /** An update that draws has begun: it is the one that was asked for. */
   hostUpdate(): void {
     this._asked = false;
@@ -119,6 +140,7 @@ export class StatesRedrawGate implements ReactiveController {
 
   hostUpdated(): void {
     this._lastDraw = performance.now();
+    if (this.host.isConnected === false) this._drawnAway = true;
     if (this.reads && this.host.hass) this._drawn = this.reads(this.host.hass);
   }
 }

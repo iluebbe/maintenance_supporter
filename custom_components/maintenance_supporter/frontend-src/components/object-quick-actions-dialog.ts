@@ -81,6 +81,9 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
   }
 
   public async openFor(entryId: string): Promise<void> {
+    this._session++;
+    // Something the last opening waits for no longer disables this one.
+    this._busy = false;
     // Another object's data must not show under this one's id while it loads.
     if (entryId !== this._entryId) this._data = null;
     this._entryId = entryId;
@@ -92,7 +95,12 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
     ]);
   }
 
+  /** Which opening of the dialog this is: the answer to an action started in
+   *  an earlier one leaves the present one alone (K2). */
+  private _session = 0;
+
   public close(): void {
+    this._session++;
     this._loadSeq++; // a load still in flight belongs to the closed dialog
     this._open = false;
     this._data = null;
@@ -122,10 +130,11 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
 
   /** helpers/ws-run runWs bound to this dialog's busy flag and error line. */
   private _runWs(payload: Record<string, unknown>): Promise<unknown> {
+    const session = this._session;
     this._error = "";
     return runWs(this, payload, {
-      busy: (b) => { this._busy = b; },
-      onError: (m) => { this._error = m; },
+      busy: (b) => { if (session === this._session) this._busy = b; },
+      onError: (m) => { if (session === this._session) this._error = m; },
     });
   }
 
@@ -146,15 +155,23 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
   }
 
   private async _onDelete(): Promise<void> {
-    if (!this._entryId || !this._data) return;
+    // The object the question names, taken before anything is awaited: its
+    // text takes a moment, and with another object opened meanwhile that one
+    // was deleted under the first one's name (bug round 2026-12-22, K3).
+    const entryId = this._entryId;
+    if (!entryId || !this._data) return;
+    const session = this._session;
+    this._busy = true;
+    const message = await deleteObjectMessage(this.hass, entryId, this._data.object.name, this._lang);
+    if (session !== this._session) return;
+    this._busy = false;
     const ok = await confirmAction(this.hass, {
       title: t("delete", this._lang),
-      message: await deleteObjectMessage(this.hass, this._entryId, this._data.object.name, this._lang),
+      message,
       confirmText: t("delete", this._lang),
       danger: true,
     });
-    if (!ok) return;
-    const entryId = this._entryId;
+    if (!ok || session !== this._session) return;
     if ((await this._runWs({ type: "maintenance_supporter/object/delete", entry_id: entryId })) === undefined) return;
     this.dispatchEvent(
       new CustomEvent("object-deleted", {
@@ -162,11 +179,13 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
         bubbles: true, composed: true,
       }),
     );
-    this.close();
+    if (session === this._session) this.close();
   }
 
   private async _onArchiveObject(): Promise<void> {
-    if (!this._entryId || !this._data) return;
+    const entryId = this._entryId;
+    if (!entryId || !this._data) return;
+    const session = this._session;
     const archived = !!this._data.object.archived;
     if (!archived) {
       const ok = await confirmAction(this.hass, {
@@ -174,9 +193,8 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
         message: t("confirm_archive_object", this._lang),
         confirmText: t("archive_object", this._lang),
       });
-      if (!ok) return;
+      if (!ok || session !== this._session) return;
     }
-    const entryId = this._entryId;
     const res = await this._runWs({
       type: archived
         ? "maintenance_supporter/object/unarchive"
@@ -190,7 +208,7 @@ export class MaintenanceObjectQuickActionsDialog extends LitElement {
         bubbles: true, composed: true,
       }),
     );
-    this.close();
+    if (session === this._session) this.close();
   }
 
   private _onTaskClick(taskId: string): void {

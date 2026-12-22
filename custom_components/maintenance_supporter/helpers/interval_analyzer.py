@@ -41,6 +41,22 @@ from .least_squares import linear_fit
 from .schedule import read_legacy_fields
 
 
+def _calendar_days(earlier: datetime, later: datetime) -> int:
+    """The days between two completions as the calendar counts them, the way
+    the learning on completion does. Counted as full 24 hours, a weekly task
+    done in the evening and then in the morning took six days, and so did
+    one over the change to summer time (bug round 2026-12-22, H5)."""
+    return (dt_util.as_local(later).date() - dt_util.as_local(earlier).date()).days
+
+
+def within_adaptive_limits(config: Mapping[str, Any], days: int) -> int:
+    """*days* kept between the shortest and the longest interval the user
+    allows for the task."""
+    shortest = config.get("min_interval_days", DEFAULT_ADAPTIVE_MIN_INTERVAL)
+    longest = config.get("max_interval_days", DEFAULT_ADAPTIVE_MAX_INTERVAL)
+    return int(max(shortest, min(longest, days)))
+
+
 def month_overrides(raw: Any) -> dict[int, float] | None:
     """Manual seasonal factors as ``{month 1-12: factor}``.
 
@@ -362,7 +378,7 @@ class IntervalAnalyzer:
         # Compute intervals between consecutive completions
         intervals: list[int] = []
         for i in range(1, len(completed_dates)):
-            delta = (completed_dates[i] - completed_dates[i - 1]).days
+            delta = _calendar_days(completed_dates[i - 1], completed_dates[i])
             if delta > 0:  # Skip same-day completions
                 intervals.append(delta)
 
@@ -534,7 +550,7 @@ class IntervalAnalyzer:
 
         result: list[tuple[int, int]] = []
         for i in range(1, len(completed_dates)):
-            delta = (completed_dates[i] - completed_dates[i - 1]).days
+            delta = _calendar_days(completed_dates[i - 1], completed_dates[i])
             if delta > 0:
                 result.append((delta, completed_dates[i].month))
 

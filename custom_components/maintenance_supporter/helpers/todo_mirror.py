@@ -58,6 +58,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_state_change_event
+from homeassistant.helpers.start import async_at_started
 
 from ..const import (
     COMPLETION_PROVENANCE_NOTES,
@@ -76,6 +77,7 @@ from .assignees import task_user_ids
 from .coordinator_data import task_results
 from .global_options import global_option
 from .managed_timer import ManagedTimer
+from .object_ready import async_wait_object_ready
 from .parts import PART_REF_FIELD
 from .phases import task_label
 from .sanitize import sanitize_mirror_todo_entities, sanitize_todo_person_lists
@@ -299,12 +301,26 @@ def _row_id(rec: Mapping[str, Any]) -> tuple[Any, Any]:
     return rec.get("uid"), rec.get("summary")
 
 
+#: On a row's record: its task is done, the row is still to be taken off.
+_ROW_DONE = "done"
+
+
 @callback
 def schedule_check(hass: HomeAssistant) -> None:
     """Ask the mirror (if set up) to re-check its lists soon — safe from anywhere."""
     mirror = hass.data.get(DOMAIN, {}).get(TODO_MIRROR_KEY)
     if mirror is not None:
         mirror.schedule_check()
+
+
+@callback
+def object_loaded(hass: HomeAssistant) -> None:
+    """An object is set up again: a row ticked while it was not loaded (its
+    reload, a setup retry) waits for it. Nothing asked again until that list
+    changed the next time (bug round 2026-12-22, J5)."""
+    mirror = hass.data.get(DOMAIN, {}).get(TODO_MIRROR_KEY)
+    if mirror is not None:
+        mirror.check_if_used()
 
 
 @callback
@@ -344,12 +360,26 @@ class TodoMirror:
         self._recheck = False
         self._debounce = ManagedTimer(hass, f"{DOMAIN}_todo_mirror")
         self._defaults_seen: tuple[tuple[str, ...], tuple[tuple[str, str], ...]] = ((), ())
+        self._unsub_started: CALLBACK_TYPE | None = None
 
     async def async_setup(self) -> None:
         """Arm the list listeners for every task that names a list (the
         entries' data is readable before they are loaded)."""
         self._defaults_seen = self._inherited_lists()
         self._arm_listeners(self._configured_lists())
+
+        # Ticks made while Home Assistant was down (J5).
+        @callback
+        def _started(_hass: HomeAssistant) -> None:
+            self.check_if_used()
+
+        self._unsub_started = async_at_started(self._hass, _started)
+
+    @callback
+    def check_if_used(self) -> None:
+        """Look at the lists soon, when any task has one."""
+        if self._configured_lists():
+            self.schedule_check()
 
     @callback
     def defaults_maybe_changed(self) -> None:
@@ -365,6 +395,9 @@ class TodoMirror:
 
     @callback
     def async_teardown(self) -> None:
+        if self._unsub_started is not None:
+            self._unsub_started()
+            self._unsub_started = None
         self._debounce.close()
         for unsub in self._listening.values():
             unsub()
@@ -481,7 +514,7 @@ class TodoMirror:
             # Rows we no longer want: list dropped from the config, task no
             # longer due, or the row text changed (task/object renamed).
             for eid, rec in list(record.items()):
-                if eid in wanted and rec.get("summary") == summary:
+                if eid in wanted and rec.get("summary") == summary and not rec.get(_ROW_DONE):
                     continue
                 # Forgotten only once it is off the list: a removal that
                 # did not happen (the list not loaded yet, a cloud list
@@ -576,6 +609,8 @@ class TodoMirror:
                 checked_on: str | None = None
                 gone: list[str] = []
                 for eid, rec in record.items():
+                    if rec.get(_ROW_DONE):
+                        continue  # only waits to be taken off its list
                     rows = await rows_of(eid)
                     if rows is None:
                         continue  # list not loaded — leave the record alone
@@ -608,9 +643,25 @@ class TodoMirror:
                         store.update_task_state(task_id, **{MIRROR_STATE_KEY: None})
                         store.async_delay_save()
                     await self._complete(ce, coordinator, task_id, checked_on)
-                    for eid, rec in record.items():
-                        await self._remove_item(eid, rec)
+                    # A row that could not be taken off (its list is
+                    # unavailable) stays on record as done: forgotten, it
+                    # stood there for good (bug round 2026-12-22, J4).
+                    left = {eid: {**rec, _ROW_DONE: True} for eid, rec in record.items() if not await self._remove_item(eid, rec)}
                     cache.clear()
+                    # The completion can reload the object (a part's buy
+                    # reminder, a task that waited for this one). The
+                    # coordinator held here was shut down then: the next tick
+                    # was written, but its row came back (J3).
+                    await async_wait_object_ready(self._hass, ce.entry_id)
+                    rd = getattr(ce, "runtime_data", None)
+                    store, coordinator = getattr(rd, "store", None), getattr(rd, "coordinator", None)
+                    if store is None or coordinator is None:
+                        break
+                    if left:
+                        async with self._lock:
+                            now = store.get_task_state(task_id).get(MIRROR_STATE_KEY) or {}
+                            store.update_task_state(task_id, **{MIRROR_STATE_KEY: {**left, **now}})
+                            store.async_delay_save()
                 elif gone:
                     # Hand-deleted rows: forget them so the reconcile below
                     # re-adds them while the task is still due. From the
@@ -628,6 +679,8 @@ class TodoMirror:
                         if forgotten:
                             store.update_task_state(task_id, **{MIRROR_STATE_KEY: current or None})
                             store.async_delay_save()
+            if store is None or coordinator is None:
+                continue  # gone in the meantime; its next setup asks again
             # Converge on the last computed status (rows for lists that just
             # appeared, rows deleted by hand, nothing after a completion).
             results = task_results(coordinator)

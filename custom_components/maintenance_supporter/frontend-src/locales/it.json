@@ -755,7 +755,7 @@
   "settings_battery_auto_record": "Registra automaticamente la sostituzione quando una batteria scarica si riprende",
   "settings_battery_auto_record_hint": "Quando una batteria che era scarica supera la soglia di ripresa, la data di sostituzione viene registrata in Battery Notes e le pile di ricambio vengono scalate dalla scorta — senza alcun tocco.",
   "settings_battery_lifetimes": "Durate tipiche delle batterie",
-  "settings_battery_lifetimes_hint": "Usato solo per batterie senza percentuale: una nota Battery Notes con solo tipo e data di sostituzione, o un sensore che segnala solo « scarica ». La scadenza è ultima sostituzione + questa durata. Le batterie che riportano un livello ricavano la previsione dalla scarica misurata. Dopo tre sostituzioni dello stesso tipo, l'intervallo mediano sostituisce il valore integrato — il tuo valore vince sempre.",
+  "settings_battery_lifetimes_hint": "Usato solo per batterie senza percentuale: una nota Battery Notes con solo tipo e data di sostituzione, o un sensore che segnala solo « scarica ». La scadenza è ultima sostituzione + questa durata. Le batterie che riportano un livello ricavano la previsione dalla scarica misurata. Quando un dispositivo ha due intervalli di batteria propri, o i dispositivi dello stesso modello ne hanno tre in tutto, la loro mediana sostituisce il valore integrato — il tuo valore vince sempre.",
   "settings_battery_lifetime_months": "mesi",
   "settings_battery_lifetime_reset": "Usa predefinito",
   "settings_battery_lifetime_in_fleet": "nel tuo parco",

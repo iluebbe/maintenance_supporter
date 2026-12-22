@@ -4,6 +4,7 @@
   "interval_days": "{days} gün",
   "cal_last": "Son",
   "cal_day": "Gün",
+  "cal_last_day": "Ayın son günü",
   "last_performed": "Son yapılma",
   "due": "Vade",
   "never": "Hiç",

@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Durações típicas das pilhas",
-        "description": "Usado apenas para pilhas sem percentagem: uma nota do Battery Notes só com tipo e data de substituição, ou um sensor que apenas reporta « fraca ». O vencimento é última substituição + esta duração. Pilhas que reportam nível obtêm a previsão da descarga medida. Após três substituições de um tipo, o intervalo mediano substitui o valor integrado — o seu valor ganha sempre.\n\nValores integrados (meses): {defaults}"
+        "description": "Usado apenas para pilhas sem percentagem: uma nota do Battery Notes só com tipo e data de substituição, ou um sensor que apenas reporta « fraca ». O vencimento é última substituição + esta duração. Pilhas que reportam nível obtêm a previsão da descarga medida. Quando um dispositivo tem dois intervalos de pilha próprios, ou dispositivos do mesmo modelo somam três, a mediana deles substitui o valor integrado — o seu valor ganha sempre.\n\nValores integrados (meses): {defaults}"
       }
     },
     "error": {

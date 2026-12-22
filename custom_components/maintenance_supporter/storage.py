@@ -143,6 +143,9 @@ class MaintenanceStore:
         """Initialize the store."""
         self._store: Store[dict[str, Any]] = Store(hass, STORE_VERSION, f"{STORE_KEY_PREFIX}.{entry_id}")
         self._data: dict[str, Any] = {"version": STORE_VERSION, "tasks": {}}
+        #: The waits ended by archiving a follow-up task (D#321), per follow-up,
+        #: for the Undo a moment later (helpers.pause). Not saved.
+        self.released_waits: dict[str, dict[str, dict[str, Any]]] = {}
 
     # ------------------------------------------------------------------
     # Load / Save / Remove

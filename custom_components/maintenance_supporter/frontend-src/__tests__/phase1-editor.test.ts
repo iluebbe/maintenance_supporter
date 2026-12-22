@@ -338,7 +338,7 @@ describe("task dialog: a sensor rule beside the date of a one-time task", () => 
     const msg = sensor.saves()[0];
     expect(msg.schedule_type).to.equal("sensor_based");
     expect(msg.due_date).to.equal(null);
-    expect(msg.schedule).to.equal(undefined);
+    expect(msg.schedule).to.equal(null);
     expect(msg.trigger_config).to.include({ entity_id: "sensor.level" });
   });
 
@@ -358,7 +358,7 @@ describe("task dialog: a sensor rule beside the date of a one-time task", () => 
     const msg = d.saves()[0];
     expect(msg.schedule_type).to.equal("sensor_based");
     expect(msg.due_date).to.equal(null);
-    expect(msg.schedule).to.equal(undefined);
+    expect(msg.schedule).to.equal(null);
   });
 });
 

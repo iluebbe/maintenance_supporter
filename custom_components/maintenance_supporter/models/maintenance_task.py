@@ -256,7 +256,7 @@ class MaintenanceTask:
         if grid is None:
             return
         override = parse_iso_date(self.due_override)
-        if override is None or override >= grid or (grid - day).days * 2 <= schedule.span_days():
+        if schedule.covers_coming(day, grid, override):
             self._advance_planned_anchor(grid)
             return
         if schedule.is_calendar_kind:

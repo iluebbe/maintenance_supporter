@@ -17,6 +17,7 @@ import type { MaintenanceTask } from "../types";
 import { displayTimeZone, ymdIn } from "./ha-time";
 import { escapeHtml as esc } from "./html-escape";
 import { notesPrintText } from "./notes-markdown";
+import { effectivePhase, phaseLabel } from "./phases";
 
 export interface WorksheetLabels {
   title: string;          // "Work sheet"
@@ -26,6 +27,7 @@ export interface WorksheetLabels {
   nextDue: string;
   lastDone: string;
   priority: string;
+  phase: string;          // "Current phase"
   checklist: string;
   notes: string;
   parts: string;         // "Required parts"
@@ -88,7 +90,13 @@ export function buildTaskWorksheetHtml(
     meta.push([L.priority, esc(L.priorityLabel(task.priority))]);
   }
 
-  const checklist = (task.checklist || [])
+  // A task with a cycle: the step that is due, with its own checklist, as the
+  // complete dialog has it. The sheet printed the task's own list and parts
+  // (bug round 2026-12-22, K5).
+  const phase = effectivePhase(task);
+  if (phase) meta.splice(1, 0, [L.phase, esc(phaseLabel(task))]);
+
+  const checklist = (phase?.checklist ?? task.checklist ?? [])
     .map((item) => `<li><span class="box"></span>${esc(item)}</li>`)
     .join("");
 

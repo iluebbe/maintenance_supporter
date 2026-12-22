@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Paristojen tyypilliset käyttöiät",
-        "description": "Käytetään vain paristoille ilman prosenttilukua: Battery Notes -merkintä, jolla on vain tyyppi ja vaihtopäivä, tai anturi, joka ilmoittaa vain ”vähissä”. Erääntyminen = viimeisin vaihto + tämä käyttöikä. Tasoa raportoivien paristojen ennuste tulee mitatusta purkautumisesta. Kun laivasto on nähnyt kolme saman tyypin vaihtoa, mediaaniväli korvaa sisäänrakennetun arvon — oma arvosi voittaa aina.\n\nSisäänrakennetut arvot (kuukautta): {defaults}"
+        "description": "Käytetään vain paristoille ilman prosenttilukua: Battery Notes -merkintä, jolla on vain tyyppi ja vaihtopäivä, tai anturi, joka ilmoittaa vain ”vähissä”. Erääntyminen = viimeisin vaihto + tämä käyttöikä. Tasoa raportoivien paristojen ennuste tulee mitatusta purkautumisesta. Kun laitteella on kaksi omaa paristoväliä tai saman mallin laitteilla yhteensä kolme, niiden mediaani korvaa sisäänrakennetun arvon — oma arvosi voittaa aina.\n\nSisäänrakennetut arvot (kuukautta): {defaults}"
       }
     },
     "error": {

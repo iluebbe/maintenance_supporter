@@ -63,7 +63,7 @@ def _slots(rule: Any) -> list[tuple[str, str, dict[str, Any]]]:
 def _counts_the_same(old: Mapping[str, Any], new: Mapping[str, Any]) -> bool:
     """Whether two conditions on one sensor count the same thing (the rule of
     a plain edit, and the attribute they read)."""
-    return old.get("attribute") == new.get("attribute") and not trigger_runtime_stale(old, new)
+    return not trigger_runtime_stale(old, new)
 
 
 def carried_slots(old: Any, new: Any) -> dict[str, str]:
@@ -104,18 +104,21 @@ def apply_rule_edit(hass: HomeAssistant, store: Any, entry_id: str, task_id: str
     if not compound and not stale:
         return reseed_edited_state_rule(hass, store, task_id, old, new)
 
+    # First of all: an AND/OR rule of limits has no progress to change, and
+    # its old activation stayed open (bug round 2026-12-22, F4).
+    ended = False
+    if old and not {(rule.get("type"), entity) for _slot, entity, rule in _slots(old)} & {
+        (rule.get("type"), entity) for _slot, entity, rule in _slots(new)
+    }:
+        ended = _end_open_episode(hass, store, entry_id, task_id)
     carried = carried_slots(old, new)
     if compound:
         progress = store.get_trigger_runtime(task_id)
         kept = {slot: progress[was] for slot, was in carried.items() if progress.get(was)}
         if not stale and kept == progress:
-            return False
+            return ended
     else:
         kept = {}
-    if old and not {(rule.get("type"), entity) for _slot, entity, rule in _slots(old)} & {
-        (rule.get("type"), entity) for _slot, entity, rule in _slots(new)
-    }:
-        _end_open_episode(hass, store, entry_id, task_id)
     store.clear_trigger_runtime(task_id)
     # #325: a new rule starts due on a sensor that reads its To-state
     # already. A condition added to an AND/OR rule does not.
@@ -128,9 +131,11 @@ def apply_rule_edit(hass: HomeAssistant, store: Any, entry_id: str, task_id: str
     return True
 
 
-def _end_open_episode(hass: HomeAssistant, store: Any, entry_id: str, task_id: str) -> None:
-    """Close the activation the old rule left open, if there is one."""
+def _end_open_episode(hass: HomeAssistant, store: Any, entry_id: str, task_id: str) -> bool:
+    """Close the activation the old rule left open; True when there was one."""
     runtime = get_runtime_data(hass, entry_id)
     coordinator = runtime.coordinator if runtime is not None else None
-    if coordinator is not None and coordinator.trigger_already_announced(task_id):
-        store.update_task_state(task_id, trigger_cleared_at=dt_util.utcnow().isoformat())
+    if coordinator is None or not coordinator.trigger_already_announced(task_id):
+        return False
+    store.update_task_state(task_id, trigger_cleared_at=dt_util.utcnow().isoformat())
+    return True

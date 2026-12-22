@@ -78,12 +78,14 @@ export interface FailedOutcome {
   due: string;
   paused: string[];
   nothing?: true;
+  /** The day the task that becomes due was last done, when there is one. */
+  done?: string;
 }
 
 /** A sibling, as far as what a failed result does with it goes. */
 type FollowTask = Pick<MaintenanceTask, "id" | "name">
   & Partial<Pick<MaintenanceTask,
-    "archived_at" | "enabled" | "is_done" | "paused_at" | "paused_for" | "interval_days" | "schedule" | "trigger_config" | "trigger_active" | "status">>;
+    "archived_at" | "enabled" | "is_done" | "paused_at" | "paused_for" | "last_performed" | "trigger_config" | "trigger_active" | "status">>;
 
 /** The ids of the tasks a paused task waits for; none for a pause by hand. */
 function waitIds(task: Partial<Pick<MaintenanceTask, "paused_at" | "paused_for">> | null | undefined): string[] {
@@ -92,14 +94,14 @@ function waitIds(task: Partial<Pick<MaintenanceTask, "paused_at" | "paused_for">
 
 /** Does the server leave this task alone instead of making it due
  *  (coordinator_lifecycle `_async_make_due`)? It is archived, switched off,
- *  done for good or paused, or it needs its sensor and its interval both
- *  and the sensor is quiet. One that waits for `failedId` itself is let go
+ *  done for good or paused, or it needs its sensor and its schedule both
+ *  and the sensor is quiet (the server reads only the rule's "all", with an
+ *  interval or without: bug round 2026-12-22, F2). One that waits for `failedId` itself is let go
  *  first and does become due, unless it waits for another one too. */
 function cannotBecomeDue(task: FollowTask, failedId: string): boolean {
   if (task.archived_at || task.enabled === false || task.is_done) return true;
   if (task.paused_at && waitIds(task).join() !== failedId) return true;
-  const needsBoth = task.trigger_config?.trigger_combinator === "all"
-    && ((task.interval_days ?? 0) > 0 || (task.schedule?.kind === "interval" && (task.schedule.every ?? 0) > 0));
+  const needsBoth = task.trigger_config?.trigger_combinator === "all";
   // Due already, it keeps its date and the others still wait for it.
   return needsBoth && !task.trigger_active && task.status !== "overdue" && task.status !== "triggered";
 }
@@ -123,12 +125,14 @@ export function failedOutcome(
     .filter((other): other is FollowTask => !!other?.name && !other.archived_at && (!other.paused_at || waitIds(other).length > 0))
     .map((other) => other.name);
   if (rule.pause_self && task!.name) paused.push(task!.name);
-  return { due: due.name, paused };
+  return { due: due.name, paused, ...(due.last_performed ? { done: due.last_performed.slice(0, 10) } : {}) };
 }
 
-/** What a failed result does, as the sentence under the question. */
-export function failedOutcomeText(outcome: FailedOutcome, lang: string): string {
-  if (outcome.nothing) return t("result_failed_note_nothing", lang).split("{task}").join(outcome.due);
+/** What a failed result does, as the sentence under the question. `day`: the
+ *  day it is entered for; with the follow-up task done after it, the server
+ *  leaves that one alone. */
+export function failedOutcomeText(outcome: FailedOutcome, lang: string, day?: string): string {
+  if (outcome.nothing || (day && outcome.done && outcome.done > day)) return t("result_failed_note_nothing", lang).split("{task}").join(outcome.due);
   const key = outcome.paused.length ? "result_failed_note_pause" : "result_failed_note";
   return t(key, lang).split("{task}").join(outcome.due).split("{tasks}").join(outcome.paused.join(", "));
 }

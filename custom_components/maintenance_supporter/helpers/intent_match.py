@@ -89,6 +89,42 @@ _FILLER: dict[str, frozenset[str]] = {
     "tr": _words(_EN, ("icin",)),
 }
 
+# What turns a phrase into a "no", a question or a plan, folded. "Der Ölwechsel
+# am Auto ist noch nicht erledigt" hands over the name "Ölwechsel am Auto ist
+# noch nicht", and the two names in it were enough: the task was completed (bug
+# round 2026-12-22, J1). Anywhere in the phrase, but for the verbs, which ask
+# only as its first word.
+_OTHERWISE_EN = (
+    ("not", "never", "cannot", "cant", "isn", "isnt", "wasn", "wasnt", "hasn", "hasnt", "haven", "havent", "didn", "didnt", "don", "dont"),
+    ("when", "who", "whose", "why", "how", "whether", "should", "must"),
+)
+_OTHERWISE: dict[str, frozenset[str]] = {
+    "en": _words(*_OTHERWISE_EN),
+    "de": _words(
+        *_OTHERWISE_EN,
+        ("nicht", "nichts", "nie", "niemals", "kein", "keine", "keinen", "keiner", "keinem", "keins"),
+        ("wann", "wer", "wem", "wen", "wessen", "wo", "warum", "wieso", "weshalb", "wie", "was", "ob"),
+        ("wird", "werden", "werde", "muss", "mussen", "soll", "sollen", "sollte"),
+    ),
+    "fr": _words(*_OTHERWISE_EN, ("ne", "pas", "jamais", "aucun", "aucune"), ("quand", "qui", "pourquoi", "comment", "sera", "faut", "doit")),
+    "es": _words(*_OTHERWISE_EN, ("no", "nunca", "jamas", "tampoco"), ("cuando", "quien", "quienes", "como", "sera", "debe")),
+    "it": _words(*_OTHERWISE_EN, ("non", "mai", "nessuno"), ("quando", "chi", "perche", "come", "sara", "deve")),
+    "nl": _words(
+        *_OTHERWISE_EN,
+        ("niet", "nooit", "geen", "niets"),
+        ("wanneer", "wie", "waarom", "hoe", "wordt", "moet", "moeten"),
+    ),
+}
+_ASKS_EN = ("is", "are", "was", "were", "has", "have", "did", "do", "does", "can", "could", "will")
+_ASKS_FIRST: dict[str, frozenset[str]] = {
+    "en": _words(_ASKS_EN),
+    "de": _words(_ASKS_EN, ("ist", "sind", "war", "waren", "wurde", "wurden", "hat", "hast", "haben", "habt", "kann")),
+    "fr": _words(_ASKS_EN, ("est", "sont", "etait", "as", "avez", "avons", "ont")),
+    "es": _words(_ASKS_EN, ("esta", "estan", "fue", "ha", "han", "has", "hemos")),
+    "it": _words(_ASKS_EN, ("e", "sono", "era", "hai", "ha", "hanno", "abbiamo", "avete")),
+    "nl": _words(_ASKS_EN, ("zijn", "werd", "heeft", "hebben", "hebt")),
+}
+
 # Inflection endings tried when a word is not found as it was spoken. Folded,
 # so "filtri"/"filtros"/"Filtern" all reach "filtr"/"filtro"/"filter"; the
 # stem must keep four letters so short words never turn into wildcards.
@@ -198,6 +234,28 @@ def _nothing_else_said(phrase: str, span: tuple[int, int], language: str | None)
     )
 
 
+def _says_otherwise(row: dict[str, Any], phrase: str, language: str | None) -> bool:
+    """Whether *phrase* denies, asks or plans the row's task instead of
+    naming it (``_OTHERWISE``); the words of its own names do not count."""
+    lang = normalize_language_code(language)
+    named = set(re.findall(r"\w+", fold(f"{row['name']} {row['object_name']}")))
+    words = re.findall(r"\w+", phrase)
+    if any(word in _OTHERWISE.get(lang, _OTHERWISE["en"]) and word not in named for word in words):
+        return True
+    return bool(words) and words[0] in _ASKS_FIRST.get(lang, _ASKS_FIRST["en"]) and words[0] not in named
+
+
+def _names_another_object(row: dict[str, Any], tokens: list[str], object_words: frozenset[str]) -> bool:
+    """Whether a spoken word only fits inside a longer word of the row's
+    object while it is a word of another object's name: "descale on the
+    washer" completed the Dishwasher's, the only one with that task (bug
+    round 2026-12-22, J6)."""
+    name, obj = fold(row["name"]), fold(row["object_name"])
+    return any(
+        not _token_in(tok, name) and not _word_in(tok, obj) and any(stem in object_words for stem in _stems(tok)) for tok in tokens
+    )
+
+
 def match_rows(query: str, rows: list[dict[str, Any]], language: str | None = None) -> list[dict[str, Any]]:
     """The rows (``name`` + ``object_name``) a spoken *query* can mean.
 
@@ -224,7 +282,14 @@ def match_rows(query: str, rows: list[dict[str, Any]], language: str | None = No
     if not tokens:
         return exact
     hays = {id(r): fold(f"{r['name']} {r['object_name']}") for r in rows}
-    matches = [r for r in rows if all(_token_in(tok, hays[id(r)]) for tok in tokens)]
+    object_words = frozenset(word for r in rows for word in re.findall(r"\w+", fold(r["object_name"])))
+    matches = [
+        r
+        for r in rows
+        if all(_token_in(tok, hays[id(r)]) for tok in tokens)
+        and not _names_another_object(r, tokens, object_words)
+        and not _says_otherwise(r, q, language)
+    ]
     if exact:
         # Several rows share the spoken name exactly: that IS the ambiguity.
         return exact
@@ -239,7 +304,9 @@ def match_rows(query: str, rows: list[dict[str, Any]], language: str | None = No
         within = [(r, span) for r in rows if (span := _spoken_at(r["name"], q)) is not None]
         with_object = [r for r, _span in within if _spoken_at(r["object_name"], q) is not None]
         with_object += [r for r in rows if r not in with_object and _compound_with_object(r, q)]
-        return with_object or [r for r, span in within if _nothing_else_said(q, span, language)]
+        if with_object:
+            return [r for r in with_object if not _says_otherwise(r, q, language)]
+        return [r for r, span in within if _nothing_else_said(q, span, language)]
     if len(matches) > 1:
         # Whole words before parts of words: "descale on the washer" fitted
         # the Dishwasher's Descale too, and the suggested "Descale on

@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Gebruikelijke batterijlevensduur",
-        "description": "Alleen gebruikt voor batterijen zonder percentage: een Battery Notes-notitie met enkel een type en een vervangdatum, of een sensor die alleen „bijna leeg“ meldt. Hun vervaldatum is laatste vervanging + deze levensduur. Batterijen die een niveau melden krijgen hun voorspelling uit de gemeten ontlading. Zodra de vloot drie vervangingen van een type heeft gezien, vervangt het mediane interval de ingebouwde waarde — je eigen waarde wint altijd.\n\nIngebouwde waarden (maanden): {defaults}"
+        "description": "Alleen gebruikt voor batterijen zonder percentage: een Battery Notes-notitie met enkel een type en een vervangdatum, of een sensor die alleen „bijna leeg“ meldt. Hun vervaldatum is laatste vervanging + deze levensduur. Batterijen die een niveau melden krijgen hun voorspelling uit de gemeten ontlading. Zodra een apparaat twee eigen batterij-intervallen heeft, of apparaten van hetzelfde model er samen drie hebben, vervangt hun mediaan de ingebouwde waarde — je eigen waarde wint altijd.\n\nIngebouwde waarden (maanden): {defaults}"
       }
     },
     "error": {

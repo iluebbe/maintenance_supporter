@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Typiske batterilevetider",
-        "description": "Brukes bare for batterier uten prosent: et Battery Notes-notat med bare type og byttedato, eller en sensor som bare melder «lavt». Forfall = siste bytte + denne levetiden. Batterier som melder nivå får prognosen fra målt utlading. Når flåten har sett tre bytter av en type, overtar medianintervallet fra den innebygde verdien — din egen verdi vinner alltid.\n\nInnebygde verdier (måneder): {defaults}"
+        "description": "Brukes bare for batterier uten prosent: et Battery Notes-notat med bare type og byttedato, eller en sensor som bare melder «lavt». Forfall = siste bytte + denne levetiden. Batterier som melder nivå får prognosen fra målt utlading. Når en enhet har to egne batteriintervaller, eller enheter av samme modell har tre til sammen, overtar medianen deres for den innebygde verdien — din egen verdi vinner alltid.\n\nInnebygde verdier (måneder): {defaults}"
       }
     },
     "error": {

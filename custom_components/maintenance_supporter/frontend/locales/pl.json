@@ -755,7 +755,7 @@
   "settings_battery_auto_record": "Automatycznie rejestruj wymianę, gdy słaba bateria się regeneruje",
   "settings_battery_auto_record_hint": "Gdy słaba bateria wzrośnie powyżej progu regeneracji, data wymiany zostaje zapisana w Battery Notes, a zapasowe ogniwa zdjęte ze stanu — bez żadnego kliknięcia.",
   "settings_battery_lifetimes": "Typowa żywotność baterii",
-  "settings_battery_lifetimes_hint": "Używane tylko dla baterii bez procentu: notatka Battery Notes z samym typem i datą wymiany albo czujnik zgłaszający tylko „niski”. Termin = ostatnia wymiana + ta żywotność. Baterie raportujące poziom dostają prognozę z mierzonego rozładowania. Po trzech wymianach danego typu mediana odstępów zastępuje wbudowaną wartość — Twoja wartość zawsze wygrywa.",
+  "settings_battery_lifetimes_hint": "Używane tylko dla baterii bez procentu: notatka Battery Notes z samym typem i datą wymiany albo czujnik zgłaszający tylko „niski”. Termin = ostatnia wymiana + ta żywotność. Baterie raportujące poziom dostają prognozę z mierzonego rozładowania. Gdy urządzenie ma dwa własne odstępy między wymianami albo urządzenia tego samego modelu mają ich łącznie trzy, ich mediana zastępuje wbudowaną wartość — Twoja wartość zawsze wygrywa.",
   "settings_battery_lifetime_months": "mies.",
   "settings_battery_lifetime_reset": "Użyj domyślnej",
   "settings_battery_lifetime_in_fleet": "w Twojej flocie",

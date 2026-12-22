@@ -387,6 +387,12 @@ def observe_replacements(hass: HomeAssistant, batteries: list[Any]) -> int:
                 dates = sorted({iso, *(d for d in dates if d != min(dates))})
                 anchored = True
             else:
+                if dates and iso < max(dates):
+                    # Earlier than the latest swap on record: that one was
+                    # entered with a wrong day and is corrected now. Kept
+                    # beside it, a "lifetime" of a few weeks was learned from
+                    # the slip (bug round 2026-12-22, H9).
+                    dates.remove(max(dates))
                 dates.append(iso)
                 dates = sorted(set(dates))[-_LOG_DATES_CAP:]
         log[key] = {"type": ctype, "model": model, "dates": dates, "anchored": anchored}

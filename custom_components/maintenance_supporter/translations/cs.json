@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Typická životnost baterií",
-        "description": "Použije se jen u baterií bez procent: poznámka Battery Notes jen s typem a datem výměny nebo senzor hlásící pouze „slabá“. Splatnost = poslední výměna + tato životnost. Baterie hlásící úroveň mají prognózu z naměřeného vybíjení. Po třech výměnách daného typu nahradí medián intervalů vestavěnou hodnotu — vaše hodnota má vždy přednost.\n\nVestavěné hodnoty (měsíce): {defaults}"
+        "description": "Použije se jen u baterií bez procent: poznámka Battery Notes jen s typem a datem výměny nebo senzor hlásící pouze „slabá“. Splatnost = poslední výměna + tato životnost. Baterie hlásící úroveň mají prognózu z naměřeného vybíjení. Jakmile má zařízení dva vlastní intervaly mezi výměnami, nebo zařízení stejného modelu dohromady tři, nahradí jejich medián vestavěnou hodnotu — vaše hodnota má vždy přednost.\n\nVestavěné hodnoty (měsíce): {defaults}"
       }
     },
     "error": {

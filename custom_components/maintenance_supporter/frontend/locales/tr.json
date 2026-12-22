@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "Zayıf bir pil toparlandığında değişimi otomatik kaydet",
   "settings_battery_auto_record_hint": "Zayıf olan bir pil toparlanma eşiğinin üzerine çıktığında, değişim tarihi Battery Notes'a kaydedilir ve yedek piller stoktan düşülür — dokunmaya gerek yok.",
   "settings_battery_lifetimes": "Tipik pil ömürleri",
-  "settings_battery_lifetimes_hint": "Yalnızca yüzdesi olmayan piller için kullanılır: sadece tür ve değişim tarihi olan bir Battery Notes notu ya da yalnızca \"düşük\" bildiren bir sensör. Vade = son değişim + bu ömür. Seviye bildiren pillerin tahmini ölçülen deşarjdan gelir. Filo bir türden üç değişim gördüğünde ortanca aralık yerleşik değerin yerini alır — kendi değerin her zaman kazanır.",
+  "settings_battery_lifetimes_hint": "Yalnızca yüzdesi olmayan piller için kullanılır: sadece tür ve değişim tarihi olan bir Battery Notes notu ya da yalnızca \"düşük\" bildiren bir sensör. Vade = son değişim + bu ömür. Seviye bildiren pillerin tahmini ölçülen deşarjdan gelir. Bir cihazın kendi iki pil aralığı olduğunda ya da aynı modeldeki cihazların toplam üç aralığı olduğunda, bunların ortancası yerleşik değerin yerini alır — kendi değerin her zaman kazanır.",
   "settings_battery_lifetime_months": "ay",
   "settings_battery_lifetime_reset": "Varsayılanı kullan",
   "settings_battery_lifetime_in_fleet": "filonda",

@@ -4,6 +4,7 @@
   "interval_days": "{days} dagen",
   "cal_last": "Laatste",
   "cal_day": "Dag",
+  "cal_last_day": "Laatste dag van de maand",
   "last_performed": "Laatst uitgevoerd",
   "due": "Vervalt",
   "never": "Nooit",

@@ -55,4 +55,15 @@ describe("strategy shim registration", () => {
     expect(picker().length).to.equal(before);
     expect(customElements.get("ll-strategy-section-maintenance-supporter-budget")).to.be.a("function");
   });
+
+  it("a bundle that could not be loaded is asked for again (bug round 2026-12-22, K8)", async () => {
+    // Nothing is served at the bundle's address here: every load fails. Kept,
+    // the first failure answered each later visit with the very same error.
+    const groups = customElements.get("ll-strategy-section-maintenance-supporter-groups") as unknown as { generate(config: object, hass: object): Promise<unknown> };
+    const refused = () => groups.generate({}, {}).then(() => null, (err: unknown) => err);
+    const [first, second] = [await refused(), await refused()];
+    expect(first).to.be.an.instanceOf(Error);
+    expect(second).to.be.an.instanceOf(Error);
+    expect(second === first, "another attempt, another error").to.equal(false);
+  });
 });

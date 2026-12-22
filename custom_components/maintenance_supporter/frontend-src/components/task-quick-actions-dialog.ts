@@ -67,6 +67,13 @@ interface MaintenanceObjectFull {
   parts?: MaintenancePart[];
 }
 
+/** The task a button of the dialog acts on, and the opening it belongs to. */
+interface Target {
+  entry_id: string;
+  task_id: string;
+  session: number;
+}
+
 export class MaintenanceTaskQuickActionsDialog extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
 
@@ -110,6 +117,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
   /** Open the dialog. Loads fresh data from /object via WS so dialog stays in
    *  sync even if the underlying card has stale data. */
   public async openFor(entryId: string, taskId: string): Promise<void> {
+    this._session++;
     // Reopened for ANOTHER task while open: never show the previous one
     // under the new ids until the fresh load lands.
     if (entryId !== this._entryId || taskId !== this._taskId) this._task = null;
@@ -153,7 +161,22 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
   /** #104: when spare parts count (the complete dialog explains them). */
   @state() private _partsCostMode: PartsCostMode = "purchase";
 
+  /** Which opening of the dialog this is. The answer to an action started in
+   *  an earlier one reports what it did, but no longer closes the dialog
+   *  opened since, nor shows its error there (bug round 2026-12-22, K2). */
+  private _session = 0;
+
+  /** What a button acts on, taken when it is pressed. */
+  private _target(): Target | null {
+    return this._entryId && this._taskId ? { entry_id: this._entryId, task_id: this._taskId, session: this._session } : null;
+  }
+
+  private _isOpenFor(target: Target): boolean {
+    return target.session === this._session;
+  }
+
   public close(): void {
+    this._session++;
     this._loadSeq++; // a load still in flight belongs to the closed dialog
     this._open = false;
     this._task = null;
@@ -199,36 +222,47 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
   }
 
   /** helpers/ws-run runWs bound to this dialog's busy flag and error line. */
-  private _runWs<T = unknown>(payload: Record<string, unknown>): Promise<T | undefined> {
-    this._error = "";
-    return runWs<T>(this, payload, {
-      busy: (b) => { this._busy = b; },
-      onError: (m) => { this._error = m; },
+  private _runWs<T = unknown>(target: Target, payload: Record<string, unknown>): Promise<T | undefined> {
+    if (this._isOpenFor(target)) this._error = "";
+    return runWs<T>(this, { ...payload, entry_id: target.entry_id, task_id: target.task_id }, {
+      busy: (b) => { if (this._isOpenFor(target)) this._busy = b; },
+      onError: (m) => { if (this._isOpenFor(target)) this._error = m; },
     });
+  }
+
+  /** One action that ends the dialog: sent, reported, closed. */
+  private async _fire<T = unknown>(target: Target | null, action: string, payload: Record<string, unknown>): Promise<T | undefined> {
+    if (!target) return undefined;
+    const res = await this._runWs<T>(target, payload);
+    if (res === undefined) return undefined;
+    this._notifyChanged(action, target);
+    if (this._isOpenFor(target)) this.close();
+    return res;
   }
 
   /** #323: record the order of the reminder's part, or take it back. */
   private async _onPartOrder(): Promise<void> {
-    const entryId = this._entryId;
+    const target = this._target();
     const part = this._buyPart;
-    if (!entryId || !part || this._busy) return;
+    if (!target || !part || this._busy) return;
+    const entryId = target.entry_id;
     this._error = "";
     const done = part.on_order
       ? await cancelPartOrder(this.hass, entryId, part, {
           lang: this._lang,
-          busy: (b) => { this._busy = b; },
-          onError: (m) => { this._error = m; },
+          busy: (b) => { if (this._isOpenFor(target)) this._busy = b; },
+          onError: (m) => { if (this._isOpenFor(target)) this._error = m; },
         })
       : await recordPartOrder(this.hass, entryId, part, this._lang);
     if (!done) return;
-    this._notifyChanged(part.on_order ? "order_cancel" : "order");
-    await this._loadTask();
+    this._notifyChanged(part.on_order ? "order_cancel" : "order", target);
+    if (this._isOpenFor(target)) await this._loadTask();
   }
 
-  private _notifyChanged(action: string): void {
+  private _notifyChanged(action: string, target: Target): void {
     this.dispatchEvent(
       new CustomEvent("task-action-fired", {
-        detail: { entry_id: this._entryId, task_id: this._taskId, action },
+        detail: { entry_id: target.entry_id, task_id: target.task_id, action },
         bubbles: true,
         composed: true,
       }),
@@ -294,7 +328,7 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
         }),
       );
       if (ok) {
-        this._notifyChanged("complete");
+        this._notifyChanged("complete", { entry_id: entryId, task_id: taskId, session: this._session });
         this.close();
       }
     } finally {
@@ -304,44 +338,38 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
   }
 
   private async _onQuickComplete(): Promise<void> {
-    const entryId = this._entryId!;
+    const target = this._target()!;
+    const entryId = target.entry_id;
     const task = this._task!;
     this._busy = true;
     try {
       const outcome = await quickComplete(this.hass, entryId, task.id, this._lang);
       if (outcome.result === "dialog") {
-        await this._onComplete(true);
+        if (this._isOpenFor(target)) await this._onComplete(true);
         return;
       }
       if (outcome.result === "failed") {
-        this._error = outcome.message;
+        if (this._isOpenFor(target)) this._error = outcome.message;
         return;
       }
       if (outcome.result === "already") {
         this.dispatchEvent(new CustomEvent("hass-notification", { detail: { message: outcome.message }, bubbles: true, composed: true }));
-        this.close();
+        if (this._isOpenFor(target)) this.close();
         return;
       }
-      this._notifyChanged("complete");
+      this._notifyChanged("complete", target);
       confirmQuickComplete(this, this.hass, { entryId, taskId: task.id, taskName: task.name }, outcome.undo, this._lang, () => undefined);
-      this.close();
+      if (this._isOpenFor(target)) this.close();
     } finally {
-      this._busy = false;
+      if (this._isOpenFor(target)) this._busy = false;
     }
   }
 
   private async _onSkipConfirm(): Promise<void> {
-    if (!this._entryId || !this._taskId) return;
-    const ok = await this._runWs({
+    await this._fire(this._target(), "skip", {
       type: "maintenance_supporter/task/skip",
-      entry_id: this._entryId,
-      task_id: this._taskId,
       reason: this._skipReason.trim() || null,
     });
-    if (ok !== undefined) {
-      this._notifyChanged("skip");
-      this.close();
-    }
   }
 
   /** A date typed wrong stays in its field, in red: Reset and Postpone do
@@ -353,45 +381,27 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
   }
 
   private async _onResetConfirm(): Promise<void> {
-    if (!this._entryId || !this._taskId || this._wrongDate()) return;
-    const ok = await this._runWs({
+    if (this._wrongDate()) return;
+    await this._fire(this._target(), "reset", {
       type: "maintenance_supporter/task/reset",
-      entry_id: this._entryId,
-      task_id: this._taskId,
       date: this._resetDate || undefined,
     });
-    if (ok !== undefined) {
-      this._notifyChanged("reset");
-      this.close();
-    }
   }
 
   /** Postpone and Snooze are household actions like Skip and Reset
    *  (helpers/permissions HOUSEHOLD_ACTIONS) — the panel's ⋮ menu offered
    *  them, the dashboard's dialog did not (audit 2026-09-29). */
   private async _onPostponeConfirm(): Promise<void> {
-    if (!this._entryId || !this._taskId || this._wrongDate() || !this._postponeDate) return;
-    const ok = await this._runWs({
+    if (this._wrongDate() || !this._postponeDate) return;
+    await this._fire(this._target(), "postpone", {
       type: "maintenance_supporter/task/postpone",
-      entry_id: this._entryId,
-      task_id: this._taskId,
       until: this._postponeDate,
     });
-    if (ok !== undefined) {
-      this._notifyChanged("postpone");
-      this.close();
-    }
   }
 
   private async _onSnooze(): Promise<void> {
-    if (!this._entryId || !this._taskId) return;
-    const ok = await this._runWs<SnoozeResult>({
-      type: "maintenance_supporter/task/snooze",
-      entry_id: this._entryId,
-      task_id: this._taskId,
-    });
+    const ok = await this._fire<SnoozeResult>(this._target(), "snooze", { type: "maintenance_supporter/task/snooze" });
     if (ok !== undefined) {
-      this._notifyChanged("snooze");
       // #193: the dialog closes, so Home Assistant's own toast says for how
       // long (a card has no toast of its own).
       this.dispatchEvent(new CustomEvent("hass-notification", {
@@ -399,71 +409,42 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
         bubbles: true,
         composed: true,
       }));
-      this.close();
     }
   }
 
   private _onEdit(): void {
-    if (!this._entryId || !this._taskId) return;
+    const target = this._target();
+    if (!target) return;
     import("../dialog-mount").then(({ openEditTaskDialog }) => {
-      openEditTaskDialog(this._entryId!, this._taskId!);
-      this.close();
+      openEditTaskDialog(target.entry_id, target.task_id);
+      if (this._isOpenFor(target)) this.close();
     });
   }
 
   private _onQr(): void {
-    if (!this._entryId || !this._taskId || !this._task) return;
+    const target = this._target();
+    if (!target || !this._task) return;
+    const names = { task_name: this._task.name, object_name: this._objectName };
     import("../dialog-mount").then(({ openQrDialog }) => {
-      openQrDialog({
-        entry_id: this._entryId!,
-        task_id: this._taskId!,
-        task_name: this._task!.name,
-        object_name: this._objectName,
-      });
-      this.close();
+      openQrDialog({ entry_id: target.entry_id, task_id: target.task_id, ...names });
+      if (this._isOpenFor(target)) this.close();
     });
   }
 
   private async _onDelete(): Promise<void> {
-    if (!this._entryId || !this._taskId) return;
-    const extra = await askDeleteTask(confirmDialog(this.hass), this._task, this._lang);
+    // The task the question names, not the one open when it is answered.
+    const target = this._target();
+    const extra = target && await askDeleteTask(confirmDialog(this.hass), this._task, this._lang);
     if (!extra) return;
-    const ok = await this._runWs({
-      type: "maintenance_supporter/task/delete",
-      entry_id: this._entryId,
-      task_id: this._taskId,
-      ...extra,
-    });
-    if (ok !== undefined) {
-      this._notifyChanged("delete");
-      this.close();
-    }
+    await this._fire(target, "delete", { type: "maintenance_supporter/task/delete", ...extra });
   }
 
   private async _onArchive(): Promise<void> {
-    if (!this._entryId || !this._taskId) return;
-    const ok = await this._runWs({
-      type: "maintenance_supporter/task/archive",
-      entry_id: this._entryId,
-      task_id: this._taskId,
-    });
-    if (ok !== undefined) {
-      this._notifyChanged("archive");
-      this.close();
-    }
+    await this._fire(this._target(), "archive", { type: "maintenance_supporter/task/archive" });
   }
 
   private async _onUnarchive(): Promise<void> {
-    if (!this._entryId || !this._taskId) return;
-    const ok = await this._runWs({
-      type: "maintenance_supporter/task/unarchive",
-      entry_id: this._entryId,
-      task_id: this._taskId,
-    });
-    if (ok !== undefined) {
-      this._notifyChanged("unarchive");
-      this.close();
-    }
+    await this._fire(this._target(), "unarchive", { type: "maintenance_supporter/task/unarchive" });
   }
 
   private _onOpenInPanel(): void {
@@ -476,33 +457,30 @@ export class MaintenanceTaskQuickActionsDialog extends LitElement {
   }
 
   private async _applySuggestion(): Promise<void> {
-    if (!this._entryId || !this._taskId || !this._task?.suggested_interval) return;
-    const ok = await this._runWs({
+    const target = this._target();
+    if (!target || !this._task?.suggested_interval) return;
+    const ok = await this._runWs(target, {
       type: "maintenance_supporter/task/apply_suggestion",
-      entry_id: this._entryId,
-      task_id: this._taskId,
       interval: this._task.suggested_interval,
     });
     if (ok !== undefined) {
+      this._notifyChanged("apply_suggestion", target);
+      if (!this._isOpenFor(target)) return;
       this._showToast(t("suggestion_applied", this._lang));
-      this._notifyChanged("apply_suggestion");
       // Refresh local task so the recommendation card hides
       await this._loadTask();
     }
   }
 
   private async _reanalyzeInterval(): Promise<void> {
-    if (!this._entryId || !this._taskId) return;
+    const target = this._target();
+    if (!target) return;
     const r = await this._runWs<{
       recommended_interval: number | null;
       confidence: string;
       data_points: number;
-    }>({
-      type: "maintenance_supporter/task/analyze_interval",
-      entry_id: this._entryId,
-      task_id: this._taskId,
-    });
-    if (r === undefined) return;
+    }>(target, { type: "maintenance_supporter/task/analyze_interval" });
+    if (r === undefined || !this._isOpenFor(target)) return;
     this._showToast(r?.recommended_interval
       // The analyzer always works in DAYS (helpers/interval_analyzer.py), so
       // the unit is pinned here rather than taken from the task's own unit.

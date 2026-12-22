@@ -430,7 +430,9 @@ function renderKPIBar(task: MaintenanceTask, ctx: TaskDetailContext) {
   const warnWithin = fromSensor ? (tc?.trigger_days_before ?? 0) : task.warning_days;
   const schedule = scheduleFact(task, L);
   const daysClass = daysUntil !== null && daysUntil !== undefined
-    ? (daysUntil < 0 ? "overdue" : (daysUntil <= warnWithin ? "warning" : ""))
+    // The status caps the warning days to the interval: a weekly task just
+    // done is OK, and its tile was amber (bug round 2026-12-22, H7).
+    ? (daysUntil < 0 ? "overdue" : (daysUntil <= warnWithin && task.status !== "ok" ? "warning" : ""))
     : "";
   // A task its sensor makes due has no date either, but the forecast below
   // knows when the limit is reached: the two tiles read "—" above a card

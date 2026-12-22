@@ -398,7 +398,8 @@ export interface MaintenanceTask {
   next_due?: string | null;
   /** #189: titles of the calendar events behind next_due (calendar kind). */
   next_event_titles?: string[];
-  /** #266: coming due dates (ISO) of a calendar-kind schedule, from the engine. */
+  /** #266: coming due dates (ISO) of a calendar-kind schedule, and of an
+   *  interval with a season, an end or the planned anchor, from the engine. */
   upcoming_dates?: string[];
   /** Per-occurrence postpone: the ISO date the current cycle was deferred to. */
   due_override?: string | null;

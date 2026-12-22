@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Typische Batterie-Lebensdauern",
-        "description": "Wird nur für Batterien ohne Prozentanzeige verwendet: eine Battery-Notes-Notiz, die nur Typ und Austauschdatum kennt, oder ein Sensor, der nur „schwach“ meldet. Deren Fälligkeit ist letzter Wechsel + diese Lebensdauer. Batterien mit Füllstand bekommen ihre Prognose aus der gemessenen Entladung. Sobald die Flotte drei Wechsel eines Typs gesehen hat, ersetzt das mittlere Intervall den eingebauten Wert — dein eigener Wert gewinnt immer.\n\nEingebaute Werte (Monate): {defaults}"
+        "description": "Wird nur für Batterien ohne Prozentanzeige verwendet: eine Battery-Notes-Notiz, die nur Typ und Austauschdatum kennt, oder ein Sensor, der nur „schwach“ meldet. Deren Fälligkeit ist letzter Wechsel + diese Lebensdauer. Batterien mit Füllstand bekommen ihre Prognose aus der gemessenen Entladung. Sobald ein Gerät zwei eigene Batterie-Intervalle hat oder Geräte desselben Modells zusammen drei, ersetzt deren mittleres Intervall den eingebauten Wert — dein eigener Wert gewinnt immer.\n\nEingebaute Werte (Monate): {defaults}"
       }
     },
     "error": {

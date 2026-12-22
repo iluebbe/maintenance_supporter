@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "Kirjaa vaihto automaattisesti, kun tyhjä paristo toipuu",
   "settings_battery_auto_record_hint": "Kun tyhjänä ollut paristo nousee toipumisrajan yläpuolelle, vaihtopäivä kirjataan Battery Notesiin ja varaparistot vähennetään varastosta — ilman yhtään napautusta.",
   "settings_battery_lifetimes": "Paristojen tyypilliset käyttöiät",
-  "settings_battery_lifetimes_hint": "Käytetään vain paristoille ilman prosenttilukua: Battery Notes -merkintä, jolla on vain tyyppi ja vaihtopäivä, tai anturi, joka ilmoittaa vain ”vähissä”. Erääntyminen = viimeisin vaihto + tämä käyttöikä. Tasoa raportoivien paristojen ennuste tulee mitatusta purkautumisesta. Kun laivasto on nähnyt kolme saman tyypin vaihtoa, mediaaniväli korvaa sisäänrakennetun arvon — oma arvosi voittaa aina.",
+  "settings_battery_lifetimes_hint": "Käytetään vain paristoille ilman prosenttilukua: Battery Notes -merkintä, jolla on vain tyyppi ja vaihtopäivä, tai anturi, joka ilmoittaa vain ”vähissä”. Erääntyminen = viimeisin vaihto + tämä käyttöikä. Tasoa raportoivien paristojen ennuste tulee mitatusta purkautumisesta. Kun laitteella on kaksi omaa paristoväliä tai saman mallin laitteilla yhteensä kolme, niiden mediaani korvaa sisäänrakennetun arvon — oma arvosi voittaa aina.",
   "settings_battery_lifetime_months": "kuukautta",
   "settings_battery_lifetime_reset": "Käytä oletusta",
   "settings_battery_lifetime_in_fleet": "laivastossasi",

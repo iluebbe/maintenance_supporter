@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "低电量电池恢复时自动记录更换",
   "settings_battery_auto_record_hint": "当原本低电量的电池回升到恢复阈值以上时，更换日期会记录到 Battery Notes，备用电池会从库存中扣除——无需任何点击。",
   "settings_battery_lifetimes": "电池典型寿命",
-  "settings_battery_lifetimes_hint": "仅用于没有百分比的电池：只有类型和更换日期的 Battery Notes 记录，或只报告“低电量”的传感器。其到期日 = 上次更换 + 此寿命。报告电量的电池改用实测放电来预测。同一类型出现三次更换后，中位间隔将取代内置值——你自己的值始终优先。",
+  "settings_battery_lifetimes_hint": "仅用于没有百分比的电池：只有类型和更换日期的 Battery Notes 记录，或只报告“低电量”的传感器。其到期日 = 上次更换 + 此寿命。报告电量的电池改用实测放电来预测。当某个设备有两个自己的更换间隔，或同型号设备合计有三个时，其中位数将取代内置值——你自己的值始终优先。",
   "settings_battery_lifetime_months": "个月",
   "settings_battery_lifetime_reset": "使用默认值",
   "settings_battery_lifetime_in_fleet": "在你的电池群中",

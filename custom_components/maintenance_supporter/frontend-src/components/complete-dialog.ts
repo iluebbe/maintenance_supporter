@@ -581,7 +581,7 @@ export class MaintenanceCompleteDialog extends LitElement {
             ><ha-icon .icon=${RESULT_ICONS[result]}></ha-icon>${t(RESULT_LABELS[result], L)}</button>
           `)}
         </div>
-        ${this.failedOutcome && !past ? html`<div class="result-note">${failedOutcomeText(this.failedOutcome, L)}</div>` : nothing}
+        ${this.failedOutcome && !past ? html`<div class="result-note">${failedOutcomeText(this.failedOutcome, L, this._completedAt?.slice(0, 10))}</div>` : nothing}
       </div>
     `;
   }

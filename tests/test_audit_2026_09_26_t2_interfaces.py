@@ -257,19 +257,19 @@ async def test_the_task_form_saves_despite_stale_select_values(hass: HomeAssista
     """``rotation_strategy: None`` (persisted by every panel save), a pool
     member or assignee no longer offered, and a free-text task type
     came back as select defaults and failed validation: the options-flow
-    task form could not be saved at all."""
+    task form could not be saved at all. A deactivated person who is on the
+    task stays on it (bug round 2026-12-22, G3)."""
     anna = await hass.auth.async_create_user("Anna")
     ben = await hass.auth.async_create_user("Ben")
     carl = await hass.auth.async_create_user("Carl")
     entry = await _setup(
         hass,
         rotation_strategy=None,
-        assignee_pool=[anna.id, carl.id, ben.id],
+        assignee_pool=[anna.id, carl.id, ben.id, "gone"],
         responsible_user_id=carl.id,
         type="filter_swap",
     )
-    # Deactivated: no longer offered, but — unlike a deleted user — never
-    # cleaned out of the task.
+    # Deactivated: offered for this task alone. "gone" is nobody's id.
     await hass.auth.async_deactivate_user(carl)
     result = await _open_edit_task(hass, entry)
     assert result["step_id"] == "edit_task"
@@ -281,8 +281,8 @@ async def test_the_task_form_saves_despite_stale_select_values(hass: HomeAssista
         if isinstance(getattr(key, "description", None), dict) and "suggested_value" in key.description
     }
     assert suggested["rotation_strategy"] == ""
-    assert suggested["assignee_pool"] == [anna.id, ben.id]
-    assert suggested["responsible_user_id"] == ""
+    assert suggested["assignee_pool"] == [anna.id, carl.id, ben.id]
+    assert suggested["responsible_user_id"] == carl.id
     assert defaults["type"] == "filter_swap"
 
     # The form as the UI submits it: every pre-filled value untouched.
@@ -291,7 +291,8 @@ async def test_the_task_form_saves_despite_stale_select_values(hass: HomeAssista
     assert result["step_id"] == "task_action"
     task = _entry(hass, entry).data[CONF_TASKS][TASK]
     assert task["type"] == "filter_swap"
-    assert task["assignee_pool"] == [anna.id, ben.id]
+    assert task["assignee_pool"] == [anna.id, carl.id, ben.id]
+    assert task["responsible_user_id"] == carl.id
     assert "rotation_strategy" not in task
 
 

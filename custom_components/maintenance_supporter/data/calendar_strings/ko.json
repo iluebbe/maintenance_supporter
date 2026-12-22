@@ -4,6 +4,7 @@
   "interval_days": "{days}일",
   "cal_last": "마지막",
   "cal_day": "일",
+  "cal_last_day": "매월 마지막 날",
   "last_performed": "마지막 수행",
   "due": "예정일",
   "never": "없음",

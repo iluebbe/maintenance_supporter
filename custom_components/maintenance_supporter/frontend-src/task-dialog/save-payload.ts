@@ -84,6 +84,10 @@ export function buildSavePayload(form: TaskForm): Record<string, unknown> {
       // save.
       const kept = keptSchedule(form);
       if (kept) data.schedule = { ...kept };
+      // Its row taken away from the rules: said outright, or the server keeps
+      // it, as it does for a dialog that knows nothing of it (bug round
+      // 2026-12-22, F1).
+      else if (form._taskId && !keptDate && form._scheduleType === "sensor_based") data.schedule = null;
     }
   }
 

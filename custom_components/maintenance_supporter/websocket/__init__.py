@@ -352,7 +352,8 @@ def _build_task_summary(
         # #189: titles of the calendar events behind next_due (calendar kind).
         "next_event_titles": list(ct.next_event_titles),
         # #266: the coming dates of a weekdays / nth-weekday / day-of-month /
-        # calendar task, from the engine; the Calendar tab cannot step those.
+        # calendar task, from the engine; the Calendar tab cannot step those,
+        # nor an interval with a season, an end or the planned anchor.
         "upcoming_dates": upcoming_occurrences(
             task_data, today=dt_util.now().date(), times_performed=ct.times_performed or 0
         ),

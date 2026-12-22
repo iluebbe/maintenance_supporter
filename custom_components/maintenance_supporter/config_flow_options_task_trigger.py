@@ -19,7 +19,7 @@ from .const import (
 )
 from .helpers.aggregate import store_of
 from .helpers.rule_edit import apply_rule_edit
-from .helpers.schedule import read_legacy_fields
+from .helpers.schedule import Schedule, read_legacy_fields
 from .helpers.state_match import state_list
 from .helpers.template_rule import template_text
 
@@ -277,6 +277,11 @@ class TriggerStepsMixin(TriggerConfigMixin):
             if CONF_TASK_INTERVAL_DAYS not in self._current_task and not compound:
                 updated_task["interval_days"] = None
         if CONF_TASK_INTERVAL_DAYS in self._current_task:
+            # It replaces weekdays or another calendar schedule, as in the
+            # panel: those win over the flat fields, and the days typed here
+            # were dropped without a word (bug round 2026-12-22, G7).
+            if Schedule.parse(updated_task).is_calendar_kind:
+                updated_task.pop("schedule", None)
             updated_task["interval_days"] = int(self._current_task[CONF_TASK_INTERVAL_DAYS])
             # Always with its unit: normalize_task_storage falls back to the
             # stored unit for an absent flat key, so "10 days" was saved as

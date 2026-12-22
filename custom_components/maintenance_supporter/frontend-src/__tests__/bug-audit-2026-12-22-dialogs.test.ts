@@ -94,12 +94,13 @@ describe("R3: what the completion dialog says a failed result does", () => {
     expect(outcome({ paused_at: "2026-01-01", paused_for: { test: "2026-01-01", other: "2026-01-01" } })?.nothing, "it waits for another one as well").to.equal(true);
   });
 
-  it("nothing follows for a task that needs its sensor and its interval while the sensor is quiet", () => {
+  it("nothing follows for a task that needs its sensor beside its schedule while the sensor is quiet", () => {
     const both = { trigger_config: { ...RULE, trigger_combinator: "all" }, interval_days: 90, trigger_active: false, status: "ok" };
     expect(outcome(both)?.nothing).to.equal(true);
     expect(outcome({ ...both, trigger_active: true })?.nothing).to.equal(undefined);
     expect(outcome({ ...both, status: "overdue" })?.nothing, "due already: the others wait for it").to.equal(undefined);
-    expect(outcome({ ...both, interval_days: null })?.nothing, "no interval, one leg").to.equal(undefined);
+    // The server asks for the rule's "all" alone (bug round 2026-12-22, F2).
+    expect(outcome({ ...both, interval_days: null })?.nothing, "weekdays or a date beside it").to.equal(true);
     expect(outcome({ ...both, trigger_config: RULE })?.nothing, "whichever comes first").to.equal(undefined);
   });
 
@@ -204,7 +205,8 @@ describe("D1/T1: a sensor rule leaves the schedule beside it alone", () => {
     p._intervalDays = "";
     p._removeRule("schedule");
     await p._save();
-    expect("schedule" in updates(sent)[0]).to.equal(false);
+    // Said outright: left out, the server keeps it (bug round 2026-12-22, F1).
+    expect(updates(sent)[0].schedule).to.equal(null);
   });
 
   it("without the sensor rule it is the schedule", async () => {

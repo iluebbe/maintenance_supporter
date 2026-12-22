@@ -71,9 +71,15 @@ export class MaintenancePartOrderDialog extends LitElement {
         quantity: detail.amount,
         ...(detail.date ? { expected_date: detail.date } : {}),
       },
-      { lang: question.lang, busy: (b) => { this._busy = b; }, onError: (m) => { this._error = m; } },
+      {
+        lang: question.lang,
+        // Only while this question is the one on the screen: a late answer
+        // closed the next one as recorded (bug round 2026-12-22, K2).
+        busy: (b) => { if (this._question === question) this._busy = b; },
+        onError: (m) => { if (this._question === question) this._error = m; },
+      },
     );
-    if (result !== undefined) this._close(true);
+    if (result !== undefined && this._question === question) this._close(true);
   }
 
   protected render() {

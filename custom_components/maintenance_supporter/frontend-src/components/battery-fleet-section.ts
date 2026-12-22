@@ -10,6 +10,7 @@ import { t, countText, ensureLocale, langOf, formatDate, formatNumber, syncLocal
 import { reuseWaitingText } from "../helpers/part-reuse";
 import { LS_KEYS, lsGet, lsSet } from "../helpers/storage-keys";
 import { runWs } from "../helpers/ws-run";
+import { CardRefresh } from "../helpers/card-refresh";
 import { canWrite, NO_DELEGATION, type WriteAccess } from "../helpers/permissions";
 import { fetchSettingsOnce } from "../helpers/settings-cache";
 import { addDaysIso, haToday } from "../helpers/ha-time";
@@ -157,6 +158,10 @@ export class MaintenanceBatteryFleetSection extends LitElement {
   @state() private _access: WriteAccess = NO_DELEGATION;
   private _historyRequested = false;
   private _localeReady = false;
+  private readonly _refresh = new CardRefresh(
+    () => this._load(true),
+    () => this._marking || this._loading || this._choosing !== null || this._disposeFor !== null,
+  );
 
   private get _lang(): string {
     return langOf(this.hass);
@@ -168,7 +173,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
 
   connectedCallback(): void {
     super.connectedCallback();
-    if (this.hass) this._load();
+    if (this.hass) void this._refresh.run();
   }
 
   updated(changed: Map<string, unknown>): void {
@@ -177,11 +182,11 @@ export class MaintenanceBatteryFleetSection extends LitElement {
     // stand-alone battery-fleet card (no panel / task card on the page to do
     // it) still renders DD/MM vs MM/DD the way the profile says.
     syncLocaleFromHass(this, changed);
+    if (changed.has("hass") && this.hass) this._refresh.sync();
     if (changed.has("hass") && this.hass && !this._localeReady) {
       this._localeReady = true;
       ensureLocale(this._lang).then(() => this.requestUpdate());
       void fetchSettingsOnce(this.hass).then((s) => { this._access = s.access; });
-      if (this._ov === null && !this._loading) this._load();
     }
     // The roster is drawn open: its history loads now. Home Assistant's
     // ha-expansion-panel fires no event for a panel that starts open, so
@@ -192,13 +197,17 @@ export class MaintenanceBatteryFleetSection extends LitElement {
     if (!this._historyRequested && this._ov?.all?.length && this._rosterOpen()) void this._fetchHistory();
   }
 
-  private async _load(): Promise<void> {
-    this._error = "";
+  /** `refresh`: read in the background; an error is shown only while there
+   *  is nothing else. */
+  private async _load(refresh = false): Promise<boolean> {
+    const quiet = refresh && this._ov !== null;
+    if (!quiet) this._error = "";
     const ov = await runWs<Overview>(this, { type: "maintenance_supporter/battery_fleet/overview" }, {
       busy: (b) => { this._loading = b; },
-      onError: (m) => { this._error = m; },
+      onError: (m) => { if (!quiet) this._error = m; },
     });
     if (ov !== undefined) this._ov = ov;
+    return ov !== undefined;
   }
 
   /** One fleet action — helpers/ws-run runWs behind the `_marking` guard,

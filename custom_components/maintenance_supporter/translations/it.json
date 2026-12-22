@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Durate tipiche delle batterie",
-        "description": "Usato solo per batterie senza percentuale: una nota Battery Notes con solo tipo e data di sostituzione, o un sensore che segnala solo « scarica ». La scadenza è ultima sostituzione + questa durata. Le batterie che riportano un livello ricavano la previsione dalla scarica misurata. Dopo tre sostituzioni dello stesso tipo, l'intervallo mediano sostituisce il valore integrato — il tuo valore vince sempre.\n\nValori predefiniti (mesi): {defaults}"
+        "description": "Usato solo per batterie senza percentuale: una nota Battery Notes con solo tipo e data di sostituzione, o un sensore che segnala solo « scarica ». La scadenza è ultima sostituzione + questa durata. Le batterie che riportano un livello ricavano la previsione dalla scarica misurata. Quando un dispositivo ha due intervalli di batteria propri, o i dispositivi dello stesso modello ne hanno tre in tutto, la loro mediana sostituisce il valore integrato — il tuo valore vince sempre.\n\nValori predefiniti (mesi): {defaults}"
       }
     },
     "error": {

@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "Samodejno zabeleži zamenjavo, ko si prazna baterija opomore",
   "settings_battery_auto_record_hint": "Ko baterija, ki je bila prazna, naraste nad prag okrevanja, se datum zamenjave zabeleži v Battery Notes in nadomestne celice se odštejejo iz zaloge – brez dotika.",
   "settings_battery_lifetimes": "Običajne življenjske dobe baterij",
-  "settings_battery_lifetimes_hint": "Uporablja se samo za baterije brez odstotkov: opomba Battery Notes, ki ima le vrsto in datum zadnje zamenjave, ali senzor, ki sporoča samo »low«. Njihov rok je datum zadnje zamenjave + ta življenjska doba. Baterije, ki sporočajo raven, dobijo napoved iz izmerjenega praznjenja. Ko je bilo v naboru opravljenih vsaj tri zamenjave določene vrste, srednji interval prevzame mesto vgrajene vrednosti – vaša lastna vrednost pa ima vedno prednost.",
+  "settings_battery_lifetimes_hint": "Uporablja se samo za baterije brez odstotkov: opomba Battery Notes, ki ima le vrsto in datum zadnje zamenjave, ali senzor, ki sporoča samo »low«. Njihov rok je datum zadnje zamenjave + ta življenjska doba. Baterije, ki sporočajo raven, dobijo napoved iz izmerjenega praznjenja. Ko ima naprava dva lastna intervala med zamenjavama ali naprave istega modela skupaj tri, vgrajeno vrednost nadomesti njihova mediana – vaša lastna vrednost pa ima vedno prednost.",
   "settings_battery_lifetime_months": "mes.",
   "settings_battery_lifetime_reset": "Uporabi privzeto",
   "settings_battery_lifetime_in_fleet": "v vašem naboru",

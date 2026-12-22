@@ -46,7 +46,13 @@ export class MaintenanceGroupDialog extends LitElement {
     this._open = true;
   }
 
+  /** Which opening of the dialog this is: a save that answers late leaves
+   *  the group opened since alone (bug round 2026-12-22, K2). */
+  private _session = 0;
+
   private _reset(): void {
+    this._session++;
+    this._loading = false;
     this._groupId = null;
     this._name = "";
     this._description = "";
@@ -55,6 +61,7 @@ export class MaintenanceGroupDialog extends LitElement {
   }
 
   private _close(): void {
+    this._session++;
     this._open = false;
   }
 
@@ -81,6 +88,7 @@ export class MaintenanceGroupDialog extends LitElement {
     }
     this._error = "";
     const task_refs = this._buildTaskRefs();
+    const session = this._session;
     const res = await runWs(
       this,
       this._groupId
@@ -97,10 +105,14 @@ export class MaintenanceGroupDialog extends LitElement {
             description: this._description,
             task_refs,
           },
-      { busy: (b) => { this._loading = b; }, fallbackKey: "save_error", onError: (m) => { this._error = m; } },
+      {
+        busy: (b) => { if (session === this._session) this._loading = b; },
+        fallbackKey: "save_error",
+        onError: (m) => { if (session === this._session) this._error = m; },
+      },
     );
     if (res === undefined) return;
-    this._open = false;
+    if (session === this._session) this._open = false;
     this.dispatchEvent(new CustomEvent("group-saved"));
   };
 

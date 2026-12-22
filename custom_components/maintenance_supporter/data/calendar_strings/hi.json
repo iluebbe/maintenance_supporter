@@ -4,6 +4,7 @@
   "interval_days": "{days} दिन",
   "cal_last": "अंतिम",
   "cal_day": "दिन",
+  "cal_last_day": "महीने का अंतिम दिन",
   "last_performed": "अंतिम बार किया गया",
   "due": "देय",
   "never": "कभी नहीं",

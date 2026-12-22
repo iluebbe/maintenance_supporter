@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "저전량 배터리가 회복되면 교체를 자동으로 기록",
   "settings_battery_auto_record_hint": "저전량이던 배터리가 회복 임계값 위로 올라가면 교체 날짜가 Battery Notes에 기록되고 예비 전지가 재고에서 차감됩니다. 탭할 필요가 없습니다.",
   "settings_battery_lifetimes": "배터리 일반 수명",
-  "settings_battery_lifetimes_hint": "백분율이 없는 배터리에만 사용됩니다: 종류와 교체일만 있는 Battery Notes 메모나 \"낮음\"만 알리는 센서입니다. 만기 = 마지막 교체 + 이 수명. 잔량을 보고하는 배터리는 실측 방전으로 예측합니다. 같은 종류의 교체를 3회 기록하면 중앙값 간격이 내장값을 대체합니다. 직접 설정한 값이 항상 우선합니다.",
+  "settings_battery_lifetimes_hint": "백분율이 없는 배터리에만 사용됩니다: 종류와 교체일만 있는 Battery Notes 메모나 \"낮음\"만 알리는 센서입니다. 만기 = 마지막 교체 + 이 수명. 잔량을 보고하는 배터리는 실측 방전으로 예측합니다. 한 기기의 교체 간격이 2개, 또는 같은 모델 기기들의 간격이 합쳐서 3개 모이면 그 중앙값이 내장값을 대체합니다. 직접 설정한 값이 항상 우선합니다.",
   "settings_battery_lifetime_months": "개월",
   "settings_battery_lifetime_reset": "기본값 사용",
   "settings_battery_lifetime_in_fleet": "내 장치에 사용 중",

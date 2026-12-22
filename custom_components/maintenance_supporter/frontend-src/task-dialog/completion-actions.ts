@@ -178,6 +178,7 @@ export function renderCompletionActionsSection(host: CompletionActionsHost, L: s
         .hass=${host.hass}
         .value=${host._actionService}
         @value-changed=${(e: CustomEvent) => {
+          const before = host._actionService;
           host._actionService = e.detail.value || "";
           // Schema changed → drop fields the new service doesn't accept.
           const newSchema = serviceSchema(host);
@@ -186,6 +187,10 @@ export function renderCompletionActionsSection(host: CompletionActionsHost, L: s
             host._actionData = Object.fromEntries(
               Object.entries(host._actionData).filter(([k]) => allowed.has(k)),
             );
+          } else if (host._actionService !== before) {
+            // A service that describes no fields shows none either: those of
+            // the one before were sent with it (bug round 2026-12-22, F7).
+            host._actionData = {};
           }
         }}
       ></ha-service-picker>

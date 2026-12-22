@@ -79,6 +79,12 @@ interface FlatTask {
   task: MaintenanceTask;
 }
 
+/** How long after a failed request the documents are asked for again. */
+const DOCS_RETRY_MS = 60_000;
+
+/** How many documents are linked to the object's tasks. */
+const linkCount = (obj: MaintenanceObjectResponse): number => obj.tasks.reduce((sum, tk) => sum + (tk.document_count ?? 0), 0);
+
 export class MaintenanceSupporterCard extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
   /** A change of only `states` redraws at most once a second, as in the
@@ -115,7 +121,11 @@ export class MaintenanceSupporterCard extends LitElement {
   private _userNamesLoaded = false;
   /** entry_id → (task_id → documents) for the row chips. */
   @state() private _taskDocs: Record<string, Record<string, CardDoc[]>> = {};
-  private _docsLoadedFor = new Set<string>();
+  /** Per object, how many document links its tasks had when they were read,
+   *  and when to ask again after a request that failed. Read once and never
+   *  again, a manual linked later had no chip and a deleted one kept its own
+   *  until the page was reloaded (bug round 2026-12-22, K10). */
+  private _docsLoadedFor = new Map<string, { links: number; retryAt: number }>();
   /** The document and people requests that are out, for the first draw. */
   private _docsInFlight: Promise<void> = Promise.resolve();
   private _namesInFlight: Promise<void> = Promise.resolve();
@@ -214,7 +224,8 @@ export class MaintenanceSupporterCard extends LitElement {
       void this._loadUserNames();
     }
     void this._loadMissingDocuments();
-    if (changedProps.has("hass") && this.hass) this._follow.sync(this.hass.connection);
+    // Not once it is out of the page: nobody would end that (K1).
+    if (changedProps.has("hass") && this.hass && this.isConnected) this._follow.sync(this.hass.connection);
   }
 
   private async _loadData(): Promise<void> {
@@ -300,15 +311,16 @@ export class MaintenanceSupporterCard extends LitElement {
     return this._namesInFlight;
   }
 
-  /** Documents: same shape of guard as the names — once per object, and only
-   *  for objects that actually have a document attached to one of their
-   *  tasks; all of them in one request (one per object was 28 on every
+  /** Documents: same shape of guard as the names — once per object and count
+   *  of links, and only for objects that have (or had) a document attached to
+   *  one of their tasks; all of them in one request (one per object was 28 on every
    *  mount on one home, perf 2026-11-05). */
   private _loadMissingDocuments(): Promise<void> {
     if (!this.hass || this._config.show_documents === false) return this._docsInFlight;
-    const missing = this._objects.filter(
-      (obj) => !this._docsLoadedFor.has(obj.entry_id) && obj.tasks.some((tk) => (tk.document_count ?? 0) > 0),
-    );
+    const missing = this._objects.filter((obj) => {
+      const known = this._docsLoadedFor.get(obj.entry_id);
+      return linkCount(obj) !== (known?.links ?? 0) || (!!known?.retryAt && Date.now() >= known.retryAt);
+    });
     if (missing.length) {
       // With what is already on its way (updated() may have asked first).
       this._docsInFlight = Promise.all([this._docsInFlight, this._loadDocuments(missing)]).then(() => undefined, () => undefined);
@@ -324,7 +336,7 @@ export class MaintenanceSupporterCard extends LitElement {
    *  not yet restarted) is asked once per object, as before. A failure leaves
    *  the rows without chips rather than breaking the card. */
   private async _loadDocuments(objects: MaintenanceObjectResponse[]): Promise<void> {
-    for (const obj of objects) this._docsLoadedFor.add(obj.entry_id);
+    for (const obj of objects) this._docsLoadedFor.set(obj.entry_id, { links: linkCount(obj), retryAt: 0 });
     const ask = (params: Record<string, unknown>) =>
       this.hass.connection.sendMessagePromise({ type: "maintenance_supporter/documents/list", ...params }) as Promise<{ documents: CardDocument[] }>;
     // Only what THIS load asked for, merged when it is in: a copy of the
@@ -353,7 +365,10 @@ export class MaintenanceSupporterCard extends LitElement {
         try {
           for (const doc of (await ask({ entry_id: obj.entry_id })).documents || []) file(obj.entry_id, doc);
         } catch {
-          // no chips for this object; the card is unaffected otherwise
+          // No chips for this object now (what it had stays); asked again.
+          delete next[obj.entry_id];
+          const known = this._docsLoadedFor.get(obj.entry_id);
+          if (known) known.retryAt = Date.now() + DOCS_RETRY_MS;
         }
       }));
     }

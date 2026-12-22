@@ -4,6 +4,7 @@
   "interval_days": "{days} dager",
   "cal_last": "Siste",
   "cal_day": "Dag",
+  "cal_last_day": "Siste dag i måneden",
   "last_performed": "Sist utført",
   "due": "Forfaller",
   "never": "Aldri",

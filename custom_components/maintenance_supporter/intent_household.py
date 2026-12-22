@@ -67,6 +67,11 @@ from .parts_runtime import async_change_part_stock, async_part_purchase, open_bu
 # said and written into a reminder (helpers/i18n).
 _DECIMAL_COMMA = DECIMAL_COMMA_LANGUAGES
 _NUMBER = re.compile(r"-?\d[\d\s.,'’]*")
+# What stands before and after the digits when an engine writes out what it
+# heard: "minus 18", "- 18", "12 Komma 5". Left out, a freezer at minus 18 was
+# recorded at 18 degrees and its task completed (bug round 2026-12-22, J2).
+_SPOKEN_MINUS = re.compile(r"(?:^\s*[-\u2212\u2013]\s*|(?<!\S)[\u2212\u2013]|\b(?:minus|negative|negativ|moins|menos|meno|min)\s+)$", re.IGNORECASE)
+_SPOKEN_DECIMAL = re.compile(r"(?:komma|punkt|comma|point|dot|virgule|coma|punto|virgola|punt)\b\s*(\d+)?", re.IGNORECASE)
 
 
 def _lang(language: str | None) -> str:
@@ -95,6 +100,14 @@ def parse_spoken_number(text: str, language: str | None) -> float | None:
     if match is None:
         return None
     raw = re.sub(r"[\s'’]", "", match.group(0)).rstrip(".,")
+    if not raw.startswith("-") and _SPOKEN_MINUS.search(str(text)[: match.start()]):
+        raw = f"-{raw}"
+    decimals = _SPOKEN_DECIMAL.match(str(text), match.end())
+    if decimals is not None:
+        whole = re.sub(r"[.,]", "", raw)
+        # A decimal mark without digits after it ("12 Komma fünf") was not
+        # understood; the 12 alone would be another reading.
+        return float(f"{whole}.{decimals.group(1)}") if decimals.group(1) else None
     comma_decimal = _lang(language) in _DECIMAL_COMMA
     if "," in raw and "." in raw:
         decimal = "," if raw.rfind(",") > raw.rfind(".") else "."

@@ -248,6 +248,18 @@ def phases_to_text(defs: dict[str, Any], sequence: list[str]) -> str:
     return "\n".join(lines)
 
 
+def _split_phase_line(line: str, known: Mapping[str, str]) -> tuple[str, str]:
+    """A line's step name and its checklist part. A name may hold a colon
+    itself ("Swap: disks"): the whole line or its longest start that names a
+    step in *known* comes first, then the first colon (bug round 2026-12-22,
+    G4: two such steps became one, and their parts and history were gone)."""
+    if line.lower() in known:
+        return line, ""
+    cuts = [i for i, char in enumerate(line) if char == ":"]
+    cut = next((i for i in reversed(cuts) if line[:i].strip().lower() in known), cuts[0] if cuts else len(line))
+    return line[:cut].strip(), line[cut + 1 :]
+
+
 def parse_phases_text(
     text: str, existing_defs: dict[str, Any] | None
 ) -> tuple[dict[str, dict[str, Any]], list[str]]:
@@ -272,8 +284,7 @@ def parse_phases_text(
         line = line.strip()
         if not line:
             continue
-        name, _, checklist_raw = line.partition(":")
-        name = name.strip()
+        name, checklist_raw = _split_phase_line(line, by_name)
         if not name:
             continue
         pid = by_name.get(name.lower())
@@ -286,6 +297,11 @@ def parse_phases_text(
             defs[pid]["name"] = name
         if checklist_raw.strip() and pid not in checklist_set:
             items = [item.strip() for item in checklist_raw.split(";") if item.strip()]
+            # A list left as it was written keeps its items: one with a
+            # semicolon in it was cut in two.
+            kept = defs[pid].get("checklist")
+            if isinstance(kept, list) and checklist_raw.strip() == "; ".join(str(item) for item in kept).strip():
+                items = kept
             if items:
                 defs[pid]["checklist"] = items
                 checklist_set.add(pid)

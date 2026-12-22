@@ -60,11 +60,11 @@ All notable changes to Maintenance Supporter are documented in this file.
   it.) Resetting the follow-up task, correcting its date or pausing and resuming it could leave the waiting tasks
   paused for years; a follow-up that failed itself let them go too early; a failure entered later ignored a
   replacement made in between; and one that also waits for its sensor kept the others waiting while it was not due.
-  Archived or switched off, the follow-up lets them go as well.
+  Archived or switched off, the follow-up lets them go as well, and *Undo* of the archiving gives them their wait back.
 - **A task brought forward keeps its plan.** With a schedule *from the planned date* or on fixed days, a task done
   long before its date because a failed test (or you) moved it up lost the next occurrence: an alarm planned for
   2032 and replaced in 2026 was due again in 2042. It is due in 2032 now. Done shortly before its date, it still
-  covers that date.
+  covers that date, and the preview in the task dialog says the same dates.
 - **"Changes from OK" with a hold time** counts a fault that changes its name in between. A dock that went from *OK*
   to one error and on to another never became due, however long it was in trouble.
 - **Editing a sensor rule keeps what belongs to it.** Saving a task with a sensor rule and a schedule in the task
@@ -72,10 +72,30 @@ All notable changes to Maintenance Supporter are documented in this file.
   progress of a counter or a runtime rule, or gave it to another condition. And a rule moved to another sensor no
   longer stays due because the old sensor was.
 - **A state rule on an attribute reads the attribute.** It compared the entity's state, so "`hvac_action` becomes
-  `heating`" never came.
+  `heating`" never came. An attribute that is left out for a while, as a thermostat does while it is off, is no change.
+- **A sensor rule in *Configure*.** Editing a rule on a text attribute (`hvac_action`) turned it into a rule on the
+  entity's state, which never came true. A safety interval typed for a task with fixed weekdays was dropped without a
+  word, and the repair *Remove sensor trigger* took a fixed date, a season and the end of a series with it.
+- **A schedule removed beside a sensor rule** in the task dialog is gone after saving; it came back.
+- **A runtime rule on an attribute** counts while the attribute reads `false` or `0`, and a counter switched to another
+  attribute of its sensor starts from that one's value.
 - **A state rule starts due** also after its sensor was replaced in a repair and in a duplicated object, when the
   sensor already reads the state.
 - **A template rule that ended by the clock** (`now()`) between two looks is recorded as done, where the task is set to.
+- **Voice: a question completes nothing.** "Ist der Ölwechsel am Auto schon erledigt?" and "Mark the oil change on the
+  car as not done" completed the task. "Descale on the washer" no longer completes the dishwasher's, and "minus 18 degrees" is
+  recorded as -18, not as 18.
+- **To-do lists.** Two tasks of one object ticked at the same time are both done; the second one could come back. A row
+  on a list that was unavailable is taken off once the list is back, and a row ticked while Home Assistant restarted
+  counts.
+- **Adaptive intervals.** Where heat had shortened the interval, a hot day suggested a longer one: the influence of the
+  surroundings had the wrong sign. It also stays within your shortest and longest interval now, does not outrun a
+  forecast of the sensor, and is no longer worked out for an attribute, which has no statistics. Days are counted as the
+  calendar does, so a weekly task done in the evening and then in the morning took seven days, not six.
+- **The calendar** draws the coming dates of an interval with a season, an end or the planned date from the schedule. It
+  went on through the winter and past the end. "Last day of the month" is written out instead of "Day -1".
+- **Batteries.** A replacement date corrected to an earlier day is no longer learned as a second, very short battery life,
+  and the settings text says when a learned value takes over.
 - **Spare parts:** an order placed after the buy reminder was done gets its *Receive* reminder while the stock is
   low. A renamed part renames its open reminder. Taking back "it arrived" by voice brings back the same reminder. By
   voice, the shopping list leaves out what is on order, and "I bought the filters" without a number books the amount
@@ -84,7 +104,8 @@ All notable changes to Maintenance Supporter are documented in this file.
   in the rotation.
 - **The task dialog.** Escape while typing a date gives up the date, not the whole dialog. A task made *From a
   template* keeps the template's fixed date, season and note. A slow save no longer closes the dialog opened
-  after it, and its refusal is said in a message. A refused save scrolls to its reason. Data of a completion
+  after it, and its refusal is said in a message. The same goes for the quick actions, the order question, a group and a
+  part: *Delete* in an object's quick actions could delete the object opened meanwhile. A refused save scrolls to its reason. Data of a completion
   action that is not a JSON object is refused instead of dropped. *By device* finds a device linked meanwhile. The
   states a runtime rule counts can hold a comma. "Triggered as soon as you save" stands only where it is so.
 - **History and readings.** Correcting a cost of 12.05 in the history could make it 127; an emptied amount of a part
@@ -95,17 +116,29 @@ All notable changes to Maintenance Supporter are documented in this file.
   a failed result made due is no longer marked *Postponed*.
 - **Sensor charts.** The dashed projection crosses the limit on the right day, and the battery list draws its own again.
   A rule on an attribute is drawn from the values the task noted, not from the entity's state. A range without
-  data says so and keeps its buttons. A switch with thousands of changes is no longer a flat line.
+  data says so and keeps its buttons. A switch with thousands of changes is no longer a flat line. Between two limits
+  the list's arrow points at the nearer one.
 - **Notes.** A link into an app always belongs to the note on screen; it could open the one shown before. In one-line notes
   a date or an ordinal at the start stays ("15. Dezember"), and printed addresses keep their underscores.
 - **Lists.** Grouped by area, *No area* stands at the end, not in the middle of the alphabet. While selecting, a click on the object's name ticks the row. Bulk actions count and change only what the list
   shows.
-- **Finding the way.** Back to a deleted task shows its object. What was opened while the panel reloads stays open. After an
+- **Finding the way.** The printed code of a task that was moved opens it where it is now. Back to a deleted task shows
+  its object. What was opened while the panel reloads stays open. After an
   update of Home Assistant in a hidden tab the panel notices that it is out of date.
 - **Settings.** A switch, a checklist step or a budget the server refused goes back. *Notify anyway* in the vacation preview
   can be taken back. *Check first* does not answer for a text changed since.
 - **Buttons** nobody could use are gone: *New task* without an object, *Add first task* and *Edit seasonal factors* for
   people who may only read.
+- **The budget, vacation, groups and battery cards** follow changes made elsewhere within a minute, and try again when Home
+  Assistant was still starting; both needed a reload of the page. A card or panel that was left stops loading in the
+  background.
+- **The task card** shows a manual linked after the page was opened, and the calendar card's editor names a user written
+  in YAML. A dashboard section with an area and a list of objects uses both.
+- **The work sheet of a task with a cycle** prints the checklist and the parts of the step that is due.
+- **Photos in the history** load after the page was open for more than five minutes; they opened "401: Unauthorized".
+- **In *Configure*,** saving a task keeps a person whose account is switched off, *Last performed* can be emptied, and
+  the text of *Edit phases* keeps a step whose name has a colon.
+- **Uninstalling** removes the voice sentences from the config folder and the repair about the missing main entry.
 - **A work sheet opened through a link** (the iOS and macOS apps) says that the manual's pages are printed from the PDF.
 - **The card** takes one person in `filter_users` without a list.
 - **The diagnostics download** leaves out what groups are described as and whose tasks a saved view shows.

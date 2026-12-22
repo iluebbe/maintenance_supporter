@@ -4,6 +4,7 @@
   "interval_days": "{days} dni",
   "cal_last": "Ostatni",
   "cal_day": "Dzień",
+  "cal_last_day": "Ostatni dzień miesiąca",
   "last_performed": "Ostatnio wykonano",
   "due": "Termin",
   "never": "Nigdy",

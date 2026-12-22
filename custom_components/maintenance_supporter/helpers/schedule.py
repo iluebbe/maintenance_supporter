@@ -351,6 +351,18 @@ class Schedule:
         """True when the recurrence has an end condition (count and/or until)."""
         return self.ends_count is not None or self.ends_until is not None
 
+    def covers_coming(self, day: date, grid: date, override: date | None) -> bool:
+        """Whether closing the cycle on *day* covers the coming occurrence
+        *grid* of a planned series or a calendar kind.
+
+        Not when the task had been brought forward (*override*) and *day* is
+        nearer to the occurrence before: the series then keeps its coming
+        date. The model and the preview both ask here: the preview had its
+        own rule and showed 2042 where completing gives 2032 (bug round
+        2026-12-22, H1).
+        """
+        return override is None or override >= grid or (grid - day).days * 2 <= self.span_days()
+
     @property
     def is_calendar_kind(self) -> bool:
         """A fixed calendar (weekdays, nth weekday, day of month, calendar
@@ -890,9 +902,16 @@ def preview_occurrences(
         # A task never done is planned from the day it was made, as the
         # model counts it (audit 2026-11-14, D9-7): from today, one made on
         # the 31st previewed the 30th.
-        pday = schedule.carry_planned_day(pday or (lpd or lp or created).day, grid)
+        previous = lpd or lp or created
+        if schedule.covers_coming(nxt, grid, override):
+            pday = schedule.carry_planned_day(pday or previous.day, grid)
+            lpd = grid
+        elif not schedule.is_calendar_kind:
+            # Brought forward and nearer to the date before: the plan goes on
+            # from there, as MaintenanceTask._cover_occurrence has it.
+            pday = schedule.carry_planned_day(pday or previous.day, previous)
+            lpd = previous
         lp = nxt
-        lpd = grid
         override = None
         times += 1
     return occurrences, series_ended
@@ -906,16 +925,21 @@ def upcoming_occurrences(
     task: Mapping[str, Any], *, today: date, times_performed: int = 0, count: int = UPCOMING_OCCURRENCES
 ) -> list[str]:
     """The coming due dates (ISO) of a weekdays / nth-weekday / day-of-month /
-    calendar task, from the engine (#266).
+    calendar task, from the engine (#266), and of an interval with a season,
+    an end or the planned anchor.
 
     The Calendar tab projected only flat intervals, by adding days in the
     frontend; a calendar kind showed its next date and nothing after. Those
     dates cannot be stepped there (the #103 lesson), so the task summary
-    carries them. Other kinds return an empty list: an interval is stepped by
-    the frontend as before, and a one-off or manual task has no series.
+    carries them. A plain interval is stepped by the frontend as before; one
+    with a season was drawn right through the winter, one with an end past
+    it, and an overdue planned one off its own grid (bug round 2026-12-22,
+    H4). A one-off or manual task has no series: an empty list.
     """
     try:
         sched = Schedule.parse(task)
+        if sched.kind == KIND_INTERVAL:
+            return _upcoming_of_interval(sched, task, today=today, times_performed=times_performed, count=count)
         if sched.kind not in _CALENDAR_KINDS:
             return []
         lp_raw = task.get("last_performed")
@@ -934,6 +958,27 @@ def upcoming_occurrences(
     except (TypeError, ValueError):  # pragma: no cover - malformed legacy data
         return []
     return [d.isoformat() for d in dates if d >= today]
+
+
+def _upcoming_of_interval(
+    sched: Schedule, task: Mapping[str, Any], *, today: date, times_performed: int, count: int
+) -> list[str]:
+    """The coming dates of an interval the frontend cannot step by adding
+    days, its next due date first (so a series that ends with it does not
+    read as "nothing known"). Overdue, they are the ones after doing it
+    today. Empty for a plain interval and for one that waits for a sensor."""
+    if task.get("trigger_config") or not (sched.season_months or sched.is_finite() or sched.anchor == "planned"):
+        return []
+    lp_raw = task.get("last_performed")
+    lp = parse_iso_date(lp_raw[:10]) if isinstance(lp_raw, str) and lp_raw else None
+    state = cycle_state(task)
+    due = sched.next_due(last_performed=lp, today=today, times_performed=times_performed, **state)
+    if due is not None and due < today:
+        state["due_override"] = today
+    dates, _ended = preview_occurrences(
+        sched, last_performed=lp, times_performed=times_performed, today=today, count=count, **state
+    )
+    return [d.isoformat() for d in dates]
 
 
 def is_recurring(task: Mapping[str, Any]) -> bool:

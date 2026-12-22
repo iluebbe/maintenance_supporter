@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "Automaticky zaznamenať výmenu, keď sa slabá batéria zotaví",
   "settings_battery_auto_record_hint": "Keď batéria, ktorá bola slabá, stúpne nad prah zotavenia, dátum výmeny sa zaznamená v Battery Notes a náhradné články sa odpíšu zo skladu – bez ťuknutia.",
   "settings_battery_lifetimes": "Typická životnosť batérií",
-  "settings_battery_lifetimes_hint": "Používa sa iba pre batérie bez percent: záznam Battery Notes, ktorý má len typ a dátum poslednej výmeny, alebo senzor, ktorý hlási iba „slabá“. Ich termín = posledná výmena + táto životnosť. Batérie, ktoré hlásia úroveň, dostanú predpoveď podľa nameraného vybíjania. Keď sa medzi batériami vyskytnú tri výmeny daného typu, vstavanú hodnotu nahradí medián intervalu – vaša vlastná hodnota má vždy prednosť.",
+  "settings_battery_lifetimes_hint": "Používa sa iba pre batérie bez percent: záznam Battery Notes, ktorý má len typ a dátum poslednej výmeny, alebo senzor, ktorý hlási iba „slabá“. Ich termín = posledná výmena + táto životnosť. Batérie, ktoré hlásia úroveň, dostanú predpoveď podľa nameraného vybíjania. Keď má zariadenie dva vlastné intervaly medzi výmenami alebo zariadenia rovnakého modelu spolu tri, vstavanú hodnotu nahradí ich medián – vaša vlastná hodnota má vždy prednosť.",
   "settings_battery_lifetime_months": "mesiacov",
   "settings_battery_lifetime_reset": "Použiť predvolené",
   "settings_battery_lifetime_in_fleet": "vo vašich batériách",

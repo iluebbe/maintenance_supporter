@@ -298,7 +298,7 @@ export class DeepLinkController implements ReactiveController {
       return;
     }
 
-    const entryId = params.get("entry_id");
+    let entryId = params.get("entry_id");
     if (!entryId) return;
     this.handled = true;
 
@@ -315,12 +315,20 @@ export class DeepLinkController implements ReactiveController {
     const cleanUrl = window.location.pathname + window.location.hash;
     history.replaceState(history.state, "", cleanUrl);
 
-    // Validate that the referenced object exists
-    const obj = this.host._getObject(entryId);
+    // Validate that the referenced object exists. A task moved to another
+    // object keeps its id, and its printed codes name the old object: they
+    // opened that one's page without a word (bug round 2026-12-22, J7).
+    const named = this.host._getObject(entryId);
+    const moved = taskId && !named?.tasks.some((t) => t.id === taskId)
+      ? this.host._objects.find((o) => o.tasks.some((t) => t.id === taskId))
+      : undefined;
+    const obj = moved ?? named;
     if (!obj) {
       this.host._showOverview();
       return;
     }
+
+    entryId = obj.entry_id;
 
     // Navigate to the right view
     if (taskId) {

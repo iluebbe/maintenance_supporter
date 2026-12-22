@@ -985,13 +985,15 @@ async def ws_update_task(
         and msg.get("schedule_type") in (None, "sensor_based")
         and msg.get("interval_days") is None
     )
+    # A `schedule` that is there and empty takes it away: the dialog says so
+    # when its row was removed from the rules (bug round 2026-12-22, F1).
     # What a sensor rule leaves standing beside it: the weekdays or the date
     # of a task that had both a rule and a calendar schedule, and the season
     # and the end of the series of an interval. The flat fields cannot say
     # any of it, and a save without a change dropped it (bug audit
     # 2026-12-22, T1 and D1).
     keeps_beside_rule = (
-        not msg.get("schedule")
+        "schedule" not in msg
         and msg.get("schedule_type") == "sensor_based"
         and (
             stored_schedule.kind == KIND_INTERVAL

@@ -145,6 +145,9 @@ def _recurrence_text(task: MaintenanceTask, lang: str) -> str:
                 return f"{ordinal} {name}"
             # day_of_month
             day = raw.get("day")
+            if day == -1:
+                # It said "Day -1" (bug round 2026-12-22, H6).
+                return _cal_t("cal_last_day", lang)
             return f"{_cal_t('cal_day', lang)} {day}" if isinstance(day, int) else ""
         except (ImportError, KeyError, LookupError, ValueError):
             return ""

@@ -74,7 +74,9 @@ from .const import (
     ScheduleType,
     TriggerType,
 )
+from .entity.triggers import normalize_entity_ids
 from .helpers.completes_itself import holds_until_done
+from .helpers.entity_attributes import get_entity_attributes
 from .helpers.global_options import get_default_warning_days
 from .helpers.numbers import is_number
 from .helpers.state_match import state_list, stored_states
@@ -626,20 +628,25 @@ class TriggerConfigMixin:
             )
         )
 
-        # Add numeric attributes
+        # Add the numeric attributes, the ones the panel suggests for this kind
+        # of entity (hvac_action is a text) and the one the edited rule reads,
+        # whatever it says now. A stored one that was not offered fell back to
+        # the state, and the rule never fired again (bug round 2026-12-22, G1).
+        edited = self._stored_trigger()
+        stored_attr = edited.get("attribute") if self._trigger_entity_id in normalize_entity_ids(edited) else None
+        offered = {*get_entity_attributes(self.hass, self._trigger_entity_id or "")["suggested_attributes"], stored_attr}
         for attr_name, attr_value in state.attributes.items():
-            if attr_name.startswith("_"):
+            if attr_name.startswith("_") and attr_name != stored_attr:
                 continue
             try:
                 float(attr_value)
-                options.append(
-                    selector.SelectOptionDict(
-                        value=attr_name,
-                        label=f"{attr_name}: {attr_value}",
-                    )
-                )
             except (ValueError, TypeError):
-                continue
+                if attr_name not in offered or isinstance(attr_value, (list, dict)):
+                    continue
+            options.append(selector.SelectOptionDict(value=attr_name, label=f"{attr_name}: {attr_value}"))
+        if stored_attr and all(o["value"] != stored_attr for o in options):
+            # Not reported at the moment (a device that is off leaves it out).
+            options.append(selector.SelectOptionDict(value=stored_attr, label=stored_attr))
 
         if not options:
             # No numeric data available - show error on entity select step
@@ -660,8 +667,9 @@ class TriggerConfigMixin:
         current_state = state.state
         unit = state.attributes.get("unit_of_measurement", "")
 
-        stored_attr = self._stored_trigger().get("attribute") or "_state"
-        attr_default = stored_attr if any(o["value"] == stored_attr for o in options) else "_state"
+        attr_default = edited.get("attribute") or "_state"
+        if all(o["value"] != attr_default for o in options):
+            attr_default = "_state"
         schema_dict: dict[Any, Any] = {
             vol.Required(CONF_TRIGGER_ATTRIBUTE, default=attr_default): selector.SelectSelector(
                 selector.SelectSelectorConfig(

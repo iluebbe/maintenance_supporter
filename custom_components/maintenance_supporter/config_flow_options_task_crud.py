@@ -284,8 +284,10 @@ class TaskCrudMixin:
                 else:
                     updated_task.pop(CONF_TASK_DOCUMENTATION_URL, None)
                 submitted_lp = str(user_input[CONF_TASK_LAST_PERFORMED]) if user_input.get(CONF_TASK_LAST_PERFORMED) else None
-                lp_changed = submitted_lp is not None and submitted_lp != current_lp
-                if lp_changed and submitted_lp is not None:
+                # Emptied, the task was never done, as the field's help says
+                # (bug round 2026-12-22, G6).
+                lp_changed = submitted_lp != (current_lp or None)
+                if lp_changed:
                     write_anchor(updated_task, submitted_lp)
                 # Only when the form showed them (two active users or more):
                 # not shown, they read as cleared and every save dissolved
@@ -362,7 +364,7 @@ class TaskCrudMixin:
                 # form re-submits the pre-filled one on every save, and
                 # writing it (with clear_modifiers) rolled completions and
                 # postpones back (bug audit 2026-09-27).
-                if lp_changed and submitted_lp is not None and self._selected_task_id:
+                if lp_changed and self._selected_task_id:
                     lp_store = store_of(self.config_entry)
                     if lp_store is not None:
                         lp_store.set_anchor(
@@ -380,12 +382,6 @@ class TaskCrudMixin:
 
         type_options = [t.value for t in MaintenanceTypeEnum]
 
-        # Build optional keys with defaults only when the task has a value
-        last_performed_key = (
-            vol.Optional(CONF_TASK_LAST_PERFORMED, default=current_lp)
-            if current_lp
-            else vol.Optional(CONF_TASK_LAST_PERFORMED)
-        )
         # Clearable text fields carry the stored value as a SUGGESTED value:
         # the frontend leaves an emptied field out of the submission, and a
         # ``default=<stored>`` then re-inserted it — notes, the link, the
@@ -394,6 +390,7 @@ class TaskCrudMixin:
         def _suggested(key: str, value: Any) -> vol.Optional:
             return vol.Optional(key, description={"suggested_value": value}) if value else vol.Optional(key)
 
+        last_performed_key = _suggested(CONF_TASK_LAST_PERFORMED, current_lp)
         notes_key = _suggested(CONF_TASK_NOTES, task.get(CONF_TASK_NOTES))
         doc_url_key = _suggested(CONF_TASK_DOCUMENTATION_URL, task.get(CONF_TASK_DOCUMENTATION_URL))
         icon_key = _suggested(CONF_TASK_ICON, task.get(CONF_TASK_ICON))
@@ -410,8 +407,12 @@ class TaskCrudMixin:
         # Build user dropdown options
         users = await self.hass.auth.async_get_users()
         user_options = [selector.SelectOptionDict(value="", label="\u2014")]
+        # Somebody on the task whose account is switched off stays on it, as
+        # the panel has it: not offered, any save here took them off for good
+        # (bug round 2026-12-22, G3).
+        on_task = {task.get(CONF_RESPONSIBLE_USER_ID), *(task.get("assignee_pool") or []), *(task.get("weekday_assignees") or {})}
         for user in users:
-            if not user.is_active or user.system_generated:
+            if user.system_generated or not (user.is_active or user.id in on_task):
                 continue
             user_options.append(selector.SelectOptionDict(value=user.id, label=user.name or user.id))
 
@@ -428,7 +429,7 @@ class TaskCrudMixin:
         )
         # Rotation pool options = the real users (no empty sentinel).
         pool_options = [o for o in user_options if o["value"]]
-        self._edit_pool_shown = len(pool_options) >= 2
+        self._edit_pool_shown = sum(user.is_active and not user.system_generated for user in users) >= 2
         pool_default = select_default(task.get("assignee_pool") or [], pool_options)
         rotation_default = select_default(task.get("rotation_strategy"), ["", *ROTATION_STRATEGIES])
         # A task created over the WS API may carry a free-text type the
@@ -574,7 +575,7 @@ class TaskCrudMixin:
                                 )
                             ),
                         }
-                        if len(pool_options) >= 2
+                        if self._edit_pool_shown
                         else dict[Any, Any]()
                     ),
                     icon_key: selector.IconSelector(),

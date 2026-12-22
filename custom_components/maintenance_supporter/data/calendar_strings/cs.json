@@ -4,6 +4,7 @@
   "interval_days": "{days} dní",
   "cal_last": "Poslední",
   "cal_day": "Den",
+  "cal_last_day": "Poslední den měsíce",
   "last_performed": "Naposledy provedeno",
   "due": "Termín",
   "never": "Nikdy",

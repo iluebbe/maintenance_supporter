@@ -297,7 +297,10 @@ class RuntimeTrigger(BaseTrigger):
     def _tracked_value(self, state: State) -> str:
         """The tracked string: the configured attribute if set, else the state."""
         if self.attribute:
-            return str(state.attributes.get(self.attribute, "") or "")
+            # False and 0 are values: a rule that counts while the attribute
+            # reads "false" or "0" never did (bug round 2026-12-22, H10).
+            value = state.attributes.get(self.attribute)
+            return "" if value is None else str(value)
         return str(state.state)
 
     def _accumulate_elapsed(self, now: datetime | None = None) -> None:

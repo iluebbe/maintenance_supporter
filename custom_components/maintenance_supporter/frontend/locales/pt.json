@@ -755,7 +755,7 @@
   "settings_battery_auto_record": "Registar automaticamente a substituição quando uma bateria fraca recupera",
   "settings_battery_auto_record_hint": "Quando uma bateria que estava fraca sobe acima do limiar de recuperação, a data de substituição é registada no Battery Notes e as pilhas sobressalentes são retiradas do stock — sem qualquer toque.",
   "settings_battery_lifetimes": "Durações típicas das pilhas",
-  "settings_battery_lifetimes_hint": "Usado apenas para pilhas sem percentagem: uma nota do Battery Notes só com tipo e data de substituição, ou um sensor que apenas reporta « fraca ». O vencimento é última substituição + esta duração. Pilhas que reportam nível obtêm a previsão da descarga medida. Após três substituições de um tipo, o intervalo mediano substitui o valor integrado — o seu valor ganha sempre.",
+  "settings_battery_lifetimes_hint": "Usado apenas para pilhas sem percentagem: uma nota do Battery Notes só com tipo e data de substituição, ou um sensor que apenas reporta « fraca ». O vencimento é última substituição + esta duração. Pilhas que reportam nível obtêm a previsão da descarga medida. Quando um dispositivo tem dois intervalos de pilha próprios, ou dispositivos do mesmo modelo somam três, a mediana deles substitui o valor integrado — o seu valor ganha sempre.",
   "settings_battery_lifetime_months": "meses",
   "settings_battery_lifetime_reset": "Usar predefinição",
   "settings_battery_lifetime_in_fleet": "na sua frota",

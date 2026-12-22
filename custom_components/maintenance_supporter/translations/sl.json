@@ -1447,7 +1447,7 @@
       },
       "battery_lifetimes": {
         "title": "Običajne življenjske dobe baterij",
-        "description": "Uporablja se samo za baterije brez odstotkov: opomba Battery Notes, ki ima le vrsto in datum zadnje zamenjave, ali senzor, ki sporoča samo »low«. Njihov rok je datum zadnje zamenjave + ta življenjska doba. Baterije, ki sporočajo raven, dobijo napoved iz izmerjenega praznjenja. Ko je bilo v naboru opravljenih vsaj tri zamenjave določene vrste, srednji interval prevzame mesto vgrajene vrednosti – vaša lastna vrednost pa ima vedno prednost.\n\nVgrajene vrednosti (meseci): {defaults}"
+        "description": "Uporablja se samo za baterije brez odstotkov: opomba Battery Notes, ki ima le vrsto in datum zadnje zamenjave, ali senzor, ki sporoča samo »low«. Njihov rok je datum zadnje zamenjave + ta življenjska doba. Baterije, ki sporočajo raven, dobijo napoved iz izmerjenega praznjenja. Ko ima naprava dva lastna intervala med zamenjavama ali naprave istega modela skupaj tri, vgrajeno vrednost nadomesti njihova mediana – vaša lastna vrednost pa ima vedno prednost.\n\nVgrajene vrednosti (meseci): {defaults}"
       }
     },
     "error": {

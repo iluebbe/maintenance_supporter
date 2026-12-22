@@ -95,6 +95,7 @@ from .helpers.task_trace import TASK_TRACE_KEY, TaskTrace
 from .helpers.task_trace import forget_entry as forget_trace_entry
 from .helpers.template_updates import async_sync_entry_bases
 from .helpers.todo_mirror import TODO_MIRROR_KEY, TodoMirror
+from .helpers.todo_mirror import object_loaded as _todo_mirror_object_loaded
 from .helpers.todo_mirror import settings_changed as _todo_mirror_settings_changed
 from .helpers.update_state import async_remember_running_version
 from .helpers.user_orphans import async_prune_task_user_orphans, async_sync_admin_panel_orphan_issues
@@ -674,6 +675,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MaintenanceSupporterConf
         # books it now. At startup the pass after "started" covers it.
         if hass.state is CoreState.running:
             schedule_resync(hass)
+            _todo_mirror_object_loaded(hass)
 
         # #148: a battery type that becomes known only after fleet setup (a
         # Battery Notes note added later, a typed low-only Matter binary)
@@ -1027,6 +1029,10 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
         # state (no summary sensors / panel / digests) — surface it right away
         # as a fixable repair issue so the user can restore it (#86).
         _sync_missing_global_entry_issue(hass)
+        # Its voice sentences go with it, as when the setting is turned off:
+        # left behind, "what maintenance is due" was answered with an error
+        # for good (bug round 2026-12-22, G5).
+        await async_sync_assist_sentences(hass, False)
         return
 
     # Every repair issue about the object — its device link, a broken part
@@ -1091,6 +1097,8 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     async_dispatcher_send(hass, SIGNAL_OBJECT_ENTRY_REMOVED, entry.entry_id)
     # Its buy-task rows in the shopping list are orphans now (bug audit 2026-08-29).
     _schedule_shopping_resync(hass)
+    # The last object gone, nothing misses the main entry any more (G5).
+    _sync_missing_global_entry_issue(hass)
 
 
 async def async_remove_config_entry_device(

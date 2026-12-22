@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "残量の少ない電池が回復したら交換を自動で記録",
   "settings_battery_auto_record_hint": "残量が少なかった電池が回復しきい値を上回ると、交換日が Battery Notes に記録され、予備の電池が在庫から差し引かれます。タップは不要です。",
   "settings_battery_lifetimes": "電池の標準寿命",
-  "settings_battery_lifetimes_hint": "パーセント表示のない電池にのみ使います：種類と交換日だけの Battery Notes メモや「残量低下」しか報告しないセンサーです。期日は最終交換日＋この寿命。残量を報告する電池は実測の放電から予測します。同じ種類の交換を3回記録すると、中央値の間隔が内蔵値に代わります。自分で設定した値が常に優先されます。",
+  "settings_battery_lifetimes_hint": "パーセント表示のない電池にのみ使います：種類と交換日だけの Battery Notes メモや「残量低下」しか報告しないセンサーです。期日は最終交換日＋この寿命。残量を報告する電池は実測の放電から予測します。同じデバイスの交換間隔が2回分、または同じモデルのデバイス全体で3回分そろうと、その中央値が内蔵値に代わります。自分で設定した値が常に優先されます。",
   "settings_battery_lifetime_months": "か月",
   "settings_battery_lifetime_reset": "既定値に戻す",
   "settings_battery_lifetime_in_fleet": "使用中",

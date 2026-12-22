@@ -90,6 +90,14 @@ DECIDED: dict[str, tuple[frozenset[str], str]] = {
         frozenset({"cs", "hi", "hu", "ja", "ko", "pl", "ru", "sk", "sl", "uk", "zh", "zh-hant"}),
         "no article or connector of theirs stands in front of a spoken name; the English ones apply",
     ),
+    "custom_components/maintenance_supporter/helpers/intent_match.py:_OTHERWISE": (
+        frozenset({"cs", "da", "fi", "hi", "hu", "ja", "ko", "nb", "pl", "pt", "pt-br", "ru", "sk", "sl", "sv", "tr", "uk", "zh", "zh-hant"}),
+        "the words that make a sentence no completion; only the six languages with sentence patterns bring sentences here",
+    ),
+    "custom_components/maintenance_supporter/helpers/intent_match.py:_ASKS_FIRST": (
+        frozenset({"cs", "da", "fi", "hi", "hu", "ja", "ko", "nb", "pl", "pt", "pt-br", "ru", "sk", "sl", "sv", "tr", "uk", "zh", "zh-hant"}),
+        "the verbs a question starts with, for the same six",
+    ),
     "custom_components/maintenance_supporter/helpers/parts.py:_DEFAULT_SEARCH_TEMPLATES": (
         frozenset({"cs", "da", "en", "fi", "hi", "hu", "ko", "nb", "pt", "ru", "sk", "sl", "uk", "zh", "zh-hant"}),
         "no shop of the language's own: the search for a part goes to the general one",

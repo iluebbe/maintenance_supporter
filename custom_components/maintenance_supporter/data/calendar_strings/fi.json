@@ -4,6 +4,7 @@
   "interval_days": "{days} päivää",
   "cal_last": "Viimeisin",
   "cal_day": "Päivä",
+  "cal_last_day": "Kuukauden viimeinen päivä",
   "last_performed": "Viimeksi suoritettu",
   "due": "Erääntyy",
   "never": "Ei koskaan",

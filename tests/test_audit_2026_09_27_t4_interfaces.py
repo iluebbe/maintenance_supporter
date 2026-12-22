@@ -122,6 +122,8 @@ def _defaults(schema: vol.Schema) -> dict[str, Any]:
     for key in schema.schema:
         if isinstance(key, vol.Optional | vol.Required) and key.default is not vol.UNDEFINED:
             out[str(key)] = key.default()
+        elif str(key) == "last_performed" and key.description:
+            out[str(key)] = key.description["suggested_value"]
     return {k: v for k, v in out.items() if v is not None}
 
 

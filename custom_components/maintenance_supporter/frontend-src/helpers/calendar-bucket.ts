@@ -13,7 +13,8 @@
  * Weekdays / nth-weekday / day-of-month / calendar schedules (#266): their
  * dates cannot be stepped by adding days, so the backend sends them as
  * `upcoming_dates` (computed by the schedule engine) and they are drawn as
- * given, under the same cap.
+ * given, under the same cap. So are those of an interval with a season, an
+ * end or the planned anchor (bug round 2026-12-22, H4).
  *
  * A rotation (D#284) brings its dates with the person on duty for each
  * (`upcoming_turns`), and they are drawn as given too. Under a person filter

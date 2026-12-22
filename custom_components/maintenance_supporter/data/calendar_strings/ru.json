@@ -4,6 +4,7 @@
   "interval_days": "{days} дней",
   "cal_last": "Последний",
   "cal_day": "День",
+  "cal_last_day": "Последний день месяца",
   "last_performed": "Последнее выполнение",
   "due": "Срок",
   "never": "Никогда",

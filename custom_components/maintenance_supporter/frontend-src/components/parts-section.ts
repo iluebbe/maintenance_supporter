@@ -264,14 +264,20 @@ export class MaintenancePartsSection extends LitElement {
   /** helpers/ws-run runWs bound to the busy flag and the error line;
    *  undefined = refused (the reason is on the error line). */
   private _send<T>(msg: Record<string, unknown>): Promise<T | null | undefined> {
+    const entryId = this.entryId;
     this._error = "";
     return runWs<T>(this, msg, {
       busy: (b) => { this._busy = b; },
-      onError: (m) => { this._error = m; },
+      onError: (m) => { if (entryId === this.entryId) this._error = m; },
     });
   }
 
+  /** Which opening of the edit form this is: a save that answers late does
+   *  not throw away the form opened since (bug round 2026-12-22, K2). */
+  private _formSession = 0;
+
   private _openAdd(): void {
+    this._formSession++;
     this._editing = { ...EMPTY_FORM };
     this._opened = null;
     this._moveTo = "";
@@ -285,6 +291,7 @@ export class MaintenancePartsSection extends LitElement {
   private async _move(): Promise<void> {
     const f = this._editing;
     if (this._busy || !f?.id || !this._moveTo) return;
+    const session = this._formSession;
     const result = await this._send<{ success: boolean }>({
       type: "maintenance_supporter/part/move",
       entry_id: this.entryId,
@@ -292,12 +299,15 @@ export class MaintenancePartsSection extends LitElement {
       target_entry_id: this._moveTo,
     });
     if (result === undefined) return;
-    this._editing = null;
-    this._moveTo = "";
+    if (session === this._formSession) {
+      this._editing = null;
+      this._moveTo = "";
+    }
     this._notifyChanged();
   }
 
   private _openEdit(part: MaintenancePart): void {
+    this._formSession++;
     this._editing = {
       id: part.id,
       name: part.name,
@@ -357,6 +367,7 @@ export class MaintenancePartsSection extends LitElement {
   private async _save(): Promise<void> {
     const f = this._editing;
     if (this._busy || !f || !f.name.trim()) return;
+    const session = this._formSession;
     const payload = this._formValue(f);
     const opened = this._opened;
     if (f.id && opened) {
@@ -369,7 +380,7 @@ export class MaintenancePartsSection extends LitElement {
     const type = f.id ? "maintenance_supporter/part/update" : "maintenance_supporter/part/create";
     const result = await this._send<{ part_id?: string }>(f.id ? { type, part_id: f.id, ...payload } : { type, ...payload });
     if (result !== undefined) {
-      this._editing = null;
+      if (session === this._formSession) this._editing = null;
       this._notifyChanged();
     }
   }

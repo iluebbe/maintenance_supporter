@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Typiske batterilevetider",
-        "description": "Bruges kun til batterier uden procent: en Battery Notes-note med kun type og udskiftningsdato, eller en sensor der kun melder \"lavt\". Forfaldsdato = seneste udskiftning + denne levetid. Batterier der melder niveau får prognosen fra den målte afladning. Når flåden har set tre udskiftninger af en type, overtager medianintervallet fra den indbyggede værdi — din egen værdi vinder altid.\n\nIndbyggede værdier (måneder): {defaults}"
+        "description": "Bruges kun til batterier uden procent: en Battery Notes-note med kun type og udskiftningsdato, eller en sensor der kun melder \"lavt\". Forfaldsdato = seneste udskiftning + denne levetid. Batterier der melder niveau får prognosen fra den målte afladning. Når en enhed har to batteriintervaller af sine egne, eller enheder af samme model har tre tilsammen, overtager deres median fra den indbyggede værdi — din egen værdi vinder altid.\n\nIndbyggede værdier (måneder): {defaults}"
       }
     },
     "error": {

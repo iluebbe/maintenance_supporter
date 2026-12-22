@@ -18,8 +18,8 @@ from ..const import (
 from ..domain import tasks as domain_tasks
 from ..domain.errors import DomainError
 from ..helpers.aggregate import get_store, get_task_results, object_name
-from ..helpers.entry_tasks import write_task
-from ..helpers.pause import clear_cycle_modifiers, reanchor_recurring_task, wants_fresh_cycle
+from ..helpers.entry_tasks import write_task, write_tasks
+from ..helpers.pause import clear_cycle_modifiers, reanchor_recurring_task, restore_released, wants_fresh_cycle
 from ..helpers.permissions import require_write
 from ..helpers.schedule import is_recurring
 from ..helpers.task_trace import get_trace
@@ -227,7 +227,11 @@ async def ws_unarchive_task(
         # so an imported due_override can't out-rank it in merge_task_data.
         clear_cycle_modifiers(td)
 
-    write_task(hass, entry, task_id, td)
+    # The Undo gives the tasks that waited for this one their wait back (F5).
+    waiting = restore_released(entry.data[CONF_TASKS], store, task_id) if msg.get("undo") else {}
+    if waiting and store is not None:
+        store.async_delay_save()
+    write_tasks(hass, entry, {**waiting, task_id: td})
 
     await hass.config_entries.async_reload(entry.entry_id)
 

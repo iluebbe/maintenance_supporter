@@ -7,7 +7,8 @@ from collections.abc import Mapping
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
-from homeassistant.core import Event, HomeAssistant, callback
+from homeassistant.const import STATE_UNKNOWN
+from homeassistant.core import Event, HomeAssistant, State, callback
 from homeassistant.helpers.event import (
     EventStateChangedData,
     async_track_state_change_event,
@@ -136,6 +137,14 @@ class StateChangeTrigger(BaseTrigger):
             return norm_state(state) not in self._from_states
         return None
 
+    def _watched(self, state: State) -> str:
+        """The text the rule compares. Without a To side, an attribute that is
+        not there says nothing, like an unavailable entity: a thermostat that
+        is off leaves its action out, and "from idle to anything" fired (bug
+        round 2026-12-22, F3). With one, the entity left it."""
+        text = watched_text(state, self.attribute)
+        return STATE_UNKNOWN if not text and self.attribute and self._to_states is None else text
+
     async def async_setup(self) -> None:
         """Set up state change trigger.
 
@@ -144,7 +153,7 @@ class StateChangeTrigger(BaseTrigger):
         appears (old_state=None), so the trigger will self-heal automatically.
         """
         state = self.hass.states.get(self.entity_id)
-        if state is None or state.state in UNAVAILABLE_STATES:
+        if state is None or self._watched(state) in UNAVAILABLE_STATES:
             # No USABLE state yet — the #131 family: trigger setup races both
             # the entity's registration AND its device readiness (a Zigbee /
             # Z-Wave problem sensor restores as unavailable long before it
@@ -161,7 +170,7 @@ class StateChangeTrigger(BaseTrigger):
             self._unsub_listener = async_track_state_change_event(self.hass, [self.entity_id], self._handle_state_transition)
             return
 
-        self._settle_on(watched_text(state, self.attribute))
+        self._settle_on(self._watched(state))
 
         # Register state change listener (override base: we handle events differently)
         self._unsub_listener = async_track_state_change_event(self.hass, [self.entity_id], self._handle_state_transition)
@@ -349,7 +358,7 @@ class StateChangeTrigger(BaseTrigger):
             return
         # Safety net: only commit while the state still holds.
         live = self.hass.states.get(self.entity_id)
-        if live is None or not self._still_holds(pending, watched_text(live, self.attribute)):
+        if live is None or not self._still_holds(pending, self._watched(live)):
             self._persist_runtime_soon()
             return
         _LOGGER.debug(
@@ -415,7 +424,7 @@ class StateChangeTrigger(BaseTrigger):
             # Entity removed from state machine
             return
 
-        new_val = watched_text(new_state, self.attribute)
+        new_val = self._watched(new_state)
 
         # Entity appeared for the first time (old_state=None)
         if old_state is None:
@@ -439,7 +448,7 @@ class StateChangeTrigger(BaseTrigger):
                 self._settle_on(new_val)
             return
 
-        old_val = watched_text(old_state, self.attribute)
+        old_val = self._watched(old_state)
 
         # Handle unavailable/unknown with log-once pattern
         if new_val in UNAVAILABLE_STATES:
@@ -451,7 +460,9 @@ class StateChangeTrigger(BaseTrigger):
                 self._interrupted_pending = self._pending_state
             self._clear_pending()
             if not self._logged_unavailable:
-                _LOGGER.warning(
+                _LOGGER.log(
+                    # An attribute alone that is left out is nothing to warn about.
+                    logging.WARNING if new_state.state in UNAVAILABLE_STATES else logging.DEBUG,
                     "Trigger entity %s became %s",
                     self.entity_id,
                     new_val,
@@ -563,11 +574,12 @@ class StateChangeTrigger(BaseTrigger):
         return change
 
     def _cleared_detail(self, value: float) -> dict[str, Any]:
-        """The state the entity is in now, instead of the reset count."""
+        """The state the entity is in now (or the attribute the rule reads),
+        instead of the reset count."""
         live = self.hass.states.get(self.entity_id)
         detail: dict[str, Any] = {"entity": self.entity_id}
         if live is not None:
-            detail["state"] = live.state[:HISTORY_DETAIL_CHARS]
+            detail["state"] = self._watched(live)[:HISTORY_DETAIL_CHARS]
         detail.update(update_versions(live))
         return detail
 

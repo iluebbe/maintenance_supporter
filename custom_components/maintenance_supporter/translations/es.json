@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Duraciones típicas de las pilas",
-        "description": "Solo se usa para pilas sin porcentaje: una nota de Battery Notes que solo tiene tipo y fecha de sustitución, o un sensor que solo avisa de « baja ». Su vencimiento es última sustitución + esta duración. Las pilas que informan de un nivel obtienen su previsión de la descarga medida. Cuando la flota ha visto tres sustituciones de un tipo, el intervalo mediano sustituye al valor integrado — tu valor siempre gana.\n\nValores integrados (meses): {defaults}"
+        "description": "Solo se usa para pilas sin porcentaje: una nota de Battery Notes que solo tiene tipo y fecha de sustitución, o un sensor que solo avisa de « baja ». Su vencimiento es última sustitución + esta duración. Las pilas que informan de un nivel obtienen su previsión de la descarga medida. Cuando un dispositivo tiene dos intervalos de pila propios, o los dispositivos del mismo modelo suman tres, su mediana sustituye al valor integrado — tu valor siempre gana.\n\nValores integrados (meses): {defaults}"
       }
     },
     "error": {

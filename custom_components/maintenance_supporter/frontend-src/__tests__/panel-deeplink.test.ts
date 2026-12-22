@@ -205,12 +205,26 @@ describe("panel deep links (QR scan routing)", () => {
   });
 
   it("an unknown entry_id lands safely on the overview", async () => {
-    setDeepLink("entry_id=does-not-exist&task_id=t1&action=complete");
+    setDeepLink("entry_id=does-not-exist&task_id=gone&action=complete");
     const { el } = await mountPanel([obj("e1", [task({ name: "Real" })])]);
     await settleRaf(el);
 
-    expect(sr(el).querySelector(".task-header")).to.be.null;
+    expect(sr(el).querySelector(".task-header") === null).to.equal(true);
     expect(sr(el).querySelector(".task-table"), "overview dashboard rendered").to.exist;
     expect(window.location.search).to.equal("");
   });
+
+  // Bug round 2026-12-22, J7: a moved task keeps its id, its printed codes
+  // name the object it was on.
+  for (const old of ["e1", "deleted"]) {
+    it(`the code of a task moved to another object opens it there (${old})`, async () => {
+      setDeepLink(`entry_id=${old}&task_id=t1&action=complete`);
+      const moved = task({ name: "Moved" });
+      const { el } = await mountPanel([obj("e1", [task({ name: "Stayed" })]), obj("e2", [moved])]);
+      await settleRaf(el);
+      await waitForOpenCompleteDialog(el);
+      const dlg = completeDialog(el)!;
+      expect([dlg.entryId, dlg.taskId, dlg.taskName]).to.deep.equal(["e2", "t1", "Moved"]);
+    });
+  }
 });

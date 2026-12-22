@@ -542,8 +542,11 @@ part's `auto_buy_task` off (#247; ignored for any other task). Recurrence edit: 
 flat interval edit rebuilds from flat and drops the nested schedule. A month
 restriction (`months` on `nth_weekday` / `day_of_month`, the yearly template
 tasks) is kept when the sent schedule of the same kind leaves `months` out;
-`months: []` clears it. `unarchive` takes `undo?` like `task/resume`: `true`
-keeps a recurring task's dates instead of starting a fresh cycle; a task of an
+`months: []` clears it. Beside a sensor rule a weekday, monthly or calendar
+schedule stays when the message has no `schedule`; `schedule: null` takes it
+away (2.129). `unarchive` takes `undo?` like `task/resume`: `true`
+keeps a recurring task's dates instead of starting a fresh cycle, and tasks
+that waited for it (`paused_for`) wait again; a task of an
 archived object is refused (`archived`, 2.104) — unarchive the object instead.
 `last_performed` is stored as `YYYY-MM-DD` whatever ISO form was sent.
 `move` (2.82): `{entry_id, task_id, target_entry_id}` → `{task_id, entry_id}` — the task
@@ -669,7 +672,9 @@ another user's assignments need write permission, else `unauthorized`.
   environmental_entity?, environmental_attribute?}` → `{"success": true,
   environmental_entity, environmental_attribute}`. Correlates an outside signal
   (outdoor temperature…) with the interval; `environmental_entity: null` clears
-  the binding (and drops the attribute with it).
+  the binding (and drops the attribute with it). Bind an entity's state: an
+  attribute has no long-term statistics to compare with, so it changes no
+  suggestion.
 
 ---
 

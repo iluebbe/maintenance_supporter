@@ -1446,7 +1446,7 @@
       },
       "battery_lifetimes": {
         "title": "Typiska batterilivslängder",
-        "description": "Används bara för batterier utan procent: en Battery Notes-anteckning med bara typ och bytesdatum, eller en sensor som bara rapporterar ”lågt”. Deras förfallodatum är senaste byte + denna livslängd. Batterier som rapporterar nivå får sin prognos från den uppmätta urladdningen. När flottan sett tre byten av en typ tar medianintervallet över från det inbyggda värdet — ditt eget värde vinner alltid.\n\nInbyggda värden (månader): {defaults}"
+        "description": "Används bara för batterier utan procent: en Battery Notes-anteckning med bara typ och bytesdatum, eller en sensor som bara rapporterar ”lågt”. Deras förfallodatum är senaste byte + denna livslängd. Batterier som rapporterar nivå får sin prognos från den uppmätta urladdningen. När en enhet har två egna batteriintervall, eller enheter av samma modell har tre tillsammans, tar deras median över från det inbyggda värdet — ditt eget värde vinner alltid.\n\nInbyggda värden (månader): {defaults}"
       }
     },
     "error": {

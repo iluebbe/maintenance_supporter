@@ -1668,8 +1668,12 @@ class GlobalOptionsFlow(OptionsFlow):
                 from .helpers.todo_mirror import mirror_todo_error
 
                 if mirror_todo_error(self.hass, [own]):
+                    refused = next((u for u in await self._members() if u.id == user_id), None)
                     return self.async_show_form(
-                        step_id="member_avatar", data_schema=self._member_schema(user_id, user_input), errors={"todo_list": "invalid_mirror_todo"}
+                        step_id="member_avatar",
+                        data_schema=self._member_schema(user_id, user_input),
+                        errors={"todo_list": "invalid_mirror_todo"},
+                        description_placeholders=self._member_placeholders(user_id, refused.name if refused else None),
                     )
                 lists[user_id] = own
             else:
@@ -1684,12 +1688,16 @@ class GlobalOptionsFlow(OptionsFlow):
         color_name = (
             AVATAR_COLOR_NAMES[AVATAR_PALETTE.index(current["color"])] if current.get("color") in AVATAR_PALETTE else "auto"
         )
-        default = member_display({}, user_id, user.name)
         return self.async_show_form(
             step_id="member_avatar",
             data_schema=self._member_schema(user_id, {"initials": current.get("initials", ""), "color": color_name}),
-            description_placeholders={"member": user.name or user_id[:8], "initials": default.get("initials", "")},
+            description_placeholders=self._member_placeholders(user_id, user.name),
         )
+
+    @staticmethod
+    def _member_placeholders(user_id: str, name: str | None) -> dict[str, str]:
+        """The values of the member step's text, on the refused form too."""
+        return {"member": name or user_id[:8], "initials": member_display({}, user_id, name).get("initials", "")}
 
     def _member_schema(self, user_id: str, values: Mapping[str, Any]) -> vol.Schema:
         """The member step's fields: initials, colour, their own to-do list (#273)."""

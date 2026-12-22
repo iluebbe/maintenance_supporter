@@ -60,7 +60,7 @@ from .helpers.completes_itself import holds_until_done
 from .helpers.dates import local_date_from_iso, parse_iso_date, parse_persisted_utc, stamp_instant
 from .helpers.entry_tasks import write_tasks
 from .helpers.global_options import global_option
-from .helpers.interval_analyzer import IntervalAnalyzer, hemisphere
+from .helpers.interval_analyzer import IntervalAnalyzer, hemisphere, within_adaptive_limits
 from .helpers.issues import (
     async_purge_task_issues,
     async_purge_unnamed_entity_issues,
@@ -509,6 +509,19 @@ class RefreshMixin(TriggerBridgeMixin):
                         task_result.degradation_data_points = deg.data_points
                         task_result.prediction_cycles = deg.cycles_learned
 
+                    # Environmental factor. Before the threshold's own forecast
+                    # and within the limits the user set: applied last, it
+                    # suggested 13 days beside a limit reached in 10, and 45
+                    # with a maximum of 30 (bug round 2026-12-22, H3).
+                    if prediction.environmental:
+                        env = prediction.environmental
+                        task_result.environmental_factor = env.adjustment_factor
+                        task_result.environmental_entity = env.entity_id
+                        task_result.environmental_correlation = env.correlation
+                        si = task_result.suggested_interval
+                        if si is not None and env.adjustment_factor != 1.0 and env.has_sufficient_data:
+                            task_result.suggested_interval = within_adaptive_limits(adaptive_cfg, int(si * env.adjustment_factor))
+
                     # Threshold prediction
                     if prediction.threshold_prediction:
                         tp = prediction.threshold_prediction
@@ -534,20 +547,6 @@ class RefreshMixin(TriggerBridgeMixin):
                             if _takes_day_suggestion(task._schedule()):
                                 task_result.suggested_interval = max(1, int(tp.days_until_threshold * 0.9))
 
-                    # Environmental factor
-                    if prediction.environmental:
-                        env = prediction.environmental
-                        task_result.environmental_factor = env.adjustment_factor
-                        task_result.environmental_entity = env.entity_id
-                        task_result.environmental_correlation = env.correlation
-
-                        # Apply environmental factor to suggested interval
-                        si = task_result.suggested_interval
-                        if si is not None and env.adjustment_factor != 1.0 and env.has_sufficient_data:
-                            task_result.suggested_interval = max(
-                                1,
-                                int(si * env.adjustment_factor),
-                            )
             except Exception:  # noqa: BLE001 - one task's prediction failure must not break the whole coordinator update
                 self._log_analysis_failure(task_id, "prediction", "Sensor prediction failed for task %s")
 

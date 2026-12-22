@@ -4,6 +4,7 @@
   "interval_days": "{days} jours",
   "cal_last": "Dernier",
   "cal_day": "Jour",
+  "cal_last_day": "Dernier jour du mois",
   "last_performed": "Dernière exécution",
   "due": "Échéance",
   "never": "Jamais",

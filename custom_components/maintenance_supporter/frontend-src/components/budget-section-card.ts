@@ -12,6 +12,7 @@ import { property, state } from "lit/decorators.js";
 import { t, syncLocaleFromHass, currencySymbolOf, langOf, formatCost, syncCurrencyDecimals} from "../styles";
 import { registerCustomCard } from "../helpers/register-card";
 import { runWs } from "../helpers/ws-run";
+import { CardRefresh } from "../helpers/card-refresh";
 import { sectionCardSharedStyles } from "./section-card-shared-styles";
 import type { BudgetStatus, HomeAssistant } from "../types";
 import { budgetLevel } from "../helpers/budget-level";
@@ -44,7 +45,7 @@ export class MaintenanceBudgetSectionCard extends LitElement {
   @state() private _localYearly = "";
   @state() private _dirty = false;
 
-  private _loaded = false;
+  private readonly _refresh = new CardRefresh(() => this._load(true), () => this._dirty || this._busy);
 
   setConfig(config: CardConfig): void {
     this._config = config;
@@ -66,22 +67,24 @@ export class MaintenanceBudgetSectionCard extends LitElement {
     super.updated(changedProps);
     // Standalone card: nothing else feeds the profile number format in (#163).
     syncLocaleFromHass(this, changedProps);
-    if (changedProps.has("hass") && this.hass && !this._loaded) {
-      this._loaded = true;
-      void this._load();
-    }
+    if (changedProps.has("hass") && this.hass) this._refresh.sync();
   }
 
-  private async _load(): Promise<void> {
+  /** `refresh`: read in the background; an error is shown only while there
+   *  is nothing else, and what somebody types meanwhile stays. */
+  private async _load(refresh = false): Promise<boolean> {
     const r = await runWs<BudgetStatus>(this, { type: "maintenance_supporter/budget_status" }, {
-      onError: (m) => { this._error = m; },
+      onError: (m) => { if (!refresh || !this._status) this._error = m; },
     });
-    if (!r) return;
+    if (!r) return false;
+    if (!this._status) this._error = "";
     this._status = r;
     syncCurrencyDecimals(r);
+    if (refresh && this._dirty) return true;
     this._localMonthly = r.monthly_budget ? String(r.monthly_budget) : "";
     this._localYearly = r.yearly_budget ? String(r.yearly_budget) : "";
     this._dirty = false;
+    return true;
   }
 
   private async _save(): Promise<void> {
@@ -112,7 +115,7 @@ export class MaintenanceBudgetSectionCard extends LitElement {
     const L = this._lang;
     const s = this._status;
     if (!s) {
-      return html`<ha-card><div class="loading">${t("loading", L)}</div></ha-card>`;
+      return html`<ha-card>${this._error ? notice("error", this._error) : html`<div class="loading">${t("loading", L)}</div>`}</ha-card>`;
     }
     const sym = currencySymbolOf(s);
     const tracks = [

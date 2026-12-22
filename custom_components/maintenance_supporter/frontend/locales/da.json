@@ -758,7 +758,7 @@
   "settings_battery_auto_record": "Registrér udskiftning automatisk, når et svagt batteri kommer sig",
   "settings_battery_auto_record_hint": "Når et batteri, der var svagt, stiger over gendannelsestærsklen, registreres udskiftningsdatoen i Battery Notes, og reservecellerne trækkes fra lageret — uden et tryk.",
   "settings_battery_lifetimes": "Typiske batterilevetider",
-  "settings_battery_lifetimes_hint": "Bruges kun til batterier uden procent: en Battery Notes-note med kun type og udskiftningsdato, eller en sensor der kun melder \"lavt\". Forfaldsdato = seneste udskiftning + denne levetid. Batterier der melder niveau får prognosen fra den målte afladning. Når flåden har set tre udskiftninger af en type, overtager medianintervallet fra den indbyggede værdi — din egen værdi vinder altid.",
+  "settings_battery_lifetimes_hint": "Bruges kun til batterier uden procent: en Battery Notes-note med kun type og udskiftningsdato, eller en sensor der kun melder \"lavt\". Forfaldsdato = seneste udskiftning + denne levetid. Batterier der melder niveau får prognosen fra den målte afladning. Når en enhed har to batteriintervaller af sine egne, eller enheder af samme model har tre tilsammen, overtager deres median fra den indbyggede værdi — din egen værdi vinder altid.",
   "settings_battery_lifetime_months": "måneder",
   "settings_battery_lifetime_reset": "Brug standard",
   "settings_battery_lifetime_in_fleet": "i din flåde",
