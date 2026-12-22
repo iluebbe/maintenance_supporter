@@ -35,4 +35,10 @@ uv pip install --system pytest pytest-cov pytest-xdist "pytest-homeassistant-cus
 # this core's conversation integration pins (voice audit 2026-09-30).
 conversation_reqs=$(python -c 'import json, pathlib, homeassistant.components as c; print(" ".join(json.loads((pathlib.Path(c.__path__[0]) / "conversation" / "manifest.json").read_text())["requirements"]))')
 uv pip install --system $conversation_reqs
+# habluetooth: pht-cc patches functions inside it for every test, and nothing in
+# the packages above holds its version back. 10.0.0 (2026-12-20) dropped one of
+# them and all tests of all legs failed in their setup. This core pins the
+# version it runs with in its own constraints file: take that one.
+constraints=$(python -c 'import pathlib, homeassistant as h; print(pathlib.Path(h.__path__[0]) / "package_constraints.txt")')
+uv pip install --system --constraint "$constraints" habluetooth
 python -c 'import homeassistant.const as c; print("Home Assistant", c.__version__, "via pht-cc", "'"$pht"'")'
