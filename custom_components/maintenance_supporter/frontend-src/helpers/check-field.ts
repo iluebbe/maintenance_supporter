@@ -25,7 +25,9 @@ export interface CheckFieldOptions {
   inputCls?: string;
   checked: boolean;
   disabled?: boolean;
-  onChange: (e: Event) => void;
+  /** May answer with a promise: resolving to false, the change was refused
+   *  and the box goes back (`snapBack`). */
+  onChange: (e: Event) => unknown;
   /** What the box stands for, where several share one handler. */
   value?: string;
   /** Its tooltip, and its name where the label is nothing. */
@@ -34,16 +36,33 @@ export interface CheckFieldOptions {
   boxAfter?: boolean;
 }
 
+/** A refused change shows the old state again. The browser flips a box or a
+ *  switch before the server is asked; with the state unchanged Lit writes
+ *  nothing, and it stayed flipped (bug audit 2026-12-22). Not `live()`: a
+ *  redraw while the answer is out would flip it back and forth. */
+export function snapBack(e: Event, onChange: (e: Event) => unknown): void {
+  const box = (e.currentTarget ?? e.target) as HTMLInputElement;
+  const asked = box.checked;
+  const answer = onChange(e);
+  // Only a promise is an answer: `() => (this.x = box.checked)` gives false too.
+  if (!(answer instanceof Promise)) return;
+  void answer.then((ok) => {
+    if (ok === false && box.checked === asked) box.checked = !asked;
+  });
+}
+
 export function checkField(o: CheckFieldOptions, label: unknown): TemplateResult {
+  // Lit calls a handler on its component, and some handlers are plain methods.
+  const onChange = function (this: unknown, e: Event) { snapBack(e, (ev) => o.onChange.call(this, ev)); };
   const bare = label === nothing;
   const name = bare ? o.title ?? nothing : nothing;
   if (haHas("ha-checkbox")) {
     const ha = html`<ha-checkbox class=${bare ? `bare-box ${o.inputCls ?? ""}` : o.inputCls ?? nothing} value=${o.value ?? nothing} title=${o.title ?? nothing} aria-label=${name}
-      .checked=${o.checked} .disabled=${!!o.disabled} @change=${o.onChange}>${label}</ha-checkbox>`;
+      .checked=${o.checked} .disabled=${!!o.disabled} @change=${onChange}>${label}</ha-checkbox>`;
     return o.cls ? html`<span class=${o.cls}>${ha}</span>` : ha;
   }
   const box = html`<input type="checkbox" class=${o.inputCls ?? nothing} value=${o.value ?? nothing} title=${o.title ?? nothing} aria-label=${name}
-    .checked=${o.checked} ?disabled=${!!o.disabled} @change=${o.onChange} />`;
+    .checked=${o.checked} ?disabled=${!!o.disabled} @change=${onChange} />`;
   if (bare) return o.cls ? html`<span class=${o.cls}>${box}</span>` : box;
   return o.boxAfter
     ? html`<label class=${o.cls ?? nothing}>${label}${box}</label>`

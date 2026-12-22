@@ -37,7 +37,7 @@ export type ObjectsViewHost = Pick<
 function warrantyLabel(ws: ReturnType<typeof warrantyStatus>, iso: string, L: string): string {
   if (ws.kind === "expired") return t("warranty_expired", L);
   if (ws.kind === "expiring") {
-    return t("warranty_expires_in", L).replace("{days}", String(ws.days ?? 0));
+    return ws.days ? countText("warranty_expires_in", "warranty_expires_in_one", ws.days, L, "days") : t("warranty_expires_today", L);
   }
   return t("warranty_valid_until", L).replace("{date}", formatDate(iso, L));
 }
@@ -147,7 +147,7 @@ export function renderAllObjects(host: ObjectsViewHost) {
         </ha-button>
       ` : nothing}
     </div>
-    ${host._bulk.objMode ? host._bulk.renderObjBar(all.roots, L) : nothing}
+    ${host._bulk.objMode ? host._bulk.renderObjBar(visible, L) : nothing}
     ${tableMode
       ? renderObjectsTable(host, all)
       : host._groupByMode === "area"

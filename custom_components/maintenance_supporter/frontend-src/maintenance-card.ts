@@ -40,6 +40,8 @@ import { renderLastDone } from "./renderers/progress";
 import { ACTIONABLE_STATUSES, isActionableStatus, isInertTask, statusRank } from "./status-constants";
 import type { MaintenanceCompleteDialog, TaskCompletedDetail } from "./components/complete-dialog";
 import { confirmQuickComplete, offerUndoToast } from "./helpers/undo-completion";
+import { hasObjectForTask } from "./helpers/object-tree";
+import { broughtForward } from "./helpers/result-check";
 // The Battery Fleet card ships in this globally-loaded bundle so it is
 // available on every dashboard without another extra_module_url entry.
 import "./components/battery-fleet-card";
@@ -450,8 +452,9 @@ export class MaintenanceSupporterCard extends LitElement {
     const entityFilter = entity_ids?.length ? new Set(entity_ids) : null;
     // People (#310): the ids as configured, with `current_user` standing for
     // whoever is logged in on this screen, as it does in a saved view.
+    // One person written without a list in YAML is a text, not an array.
     const userFilter = filter_users?.length
-      ? new Set(filter_users.map((id) => (id === CURRENT_USER ? (this.hass.user?.id ?? "") : id)).filter(Boolean))
+      ? new Set(([] as string[]).concat(filter_users).map((id) => (id === CURRENT_USER ? (this.hass.user?.id ?? "") : id)).filter(Boolean))
       : null;
     const hasDueRange =
       filter_due_min_days !== undefined || filter_due_max_days !== undefined;
@@ -644,8 +647,10 @@ export class MaintenanceSupporterCard extends LitElement {
               ? html`
                   <button type="button" class="row-icon-btn hdr-add" title="${t("new_object", L)}" aria-label=${t("new_object", L)}
                     @click=${() => openCreateObjectDialog()}><ha-svg-icon .path=${mdiPlusBox}></ha-svg-icon></button>
-                  <button type="button" class="row-icon-btn hdr-add" title="${t("add_task", L)}" aria-label=${t("add_task", L)}
-                    @click=${() => openCreateTaskDialog("", this._objects)}><ha-svg-icon .path=${mdiPlaylistPlus}></ha-svg-icon></button>
+                  ${hasObjectForTask(this._objects)
+                    ? html`<button type="button" class="row-icon-btn hdr-add" title="${t("add_task", L)}" aria-label=${t("add_task", L)}
+                        @click=${() => openCreateTaskDialog("", this._objects)}><ha-svg-icon .path=${mdiPlaylistPlus}></ha-svg-icon></button>`
+                    : nothing}
                 `
               : nothing}
           </div>
@@ -676,7 +681,7 @@ export class MaintenanceSupporterCard extends LitElement {
                           ${compact && this._assigneeName(task)
                             ? html`<span class="compact-assignee" title="${this._assigneeName(task)}">${this._assigneeAvatars(task)}</span>`
                             : nothing}${renderTaskTitle(task.name, task.next_event_titles, triggerDetailText(task, this._lang))}
-                          ${(task as any).due_override
+                          ${(task as any).due_override && !broughtForward(task.id, this._objects.find((o) => o.entry_id === entry_id)?.tasks)
                             ? html`<ha-svg-icon
                                 class="postponed-icon"
                                 .path=${mdiCalendarClock}

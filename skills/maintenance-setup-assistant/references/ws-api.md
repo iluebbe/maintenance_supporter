@@ -358,7 +358,8 @@ completion with the credits left out (`null` without one). With `use`, a buy tas
                    "recommended": false, "reasons": [], "dwelling_mismatch": false,
                    "tasks": [ {"name":"Descaling","type":"cleaning",
                                "schedule_type":"time_based",
-                               "interval_days":90,"warning_days":7} ] } ] }
+                               "interval_days":90,"warning_days":7,
+                               "schedule":null,"notes":null} ] } ] }
 ```
 **Call this before hand-building anything.** The integration ships 98 object templates,
 curated (heating, heat pump, frost protection, garden,

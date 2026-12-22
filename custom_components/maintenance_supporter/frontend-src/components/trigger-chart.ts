@@ -68,6 +68,8 @@ export class MaintenanceTriggerChart extends LitElement {
   @property({ attribute: false }) public rangeDays = 30;
   @property({ type: Boolean }) public showRange = true;
   @property({ type: Boolean }) public busy = false;
+  /** The range holds no data: said so, under chips that lead to another. */
+  @property({ type: Boolean }) public noData = false;
   /** Reflects the parent's "hide outliers" state (filtering happens upstream). */
   @property({ type: Boolean }) public hideOutliers = false;
   /** Show the outlier toggle chip (only where a raw oscillating series exists). */
@@ -134,11 +136,24 @@ export class MaintenanceTriggerChart extends LitElement {
           : nothing}
         ${pts.length < 2
           ? html`<div class="chart-empty">
-              <ha-icon icon="mdi:chart-line"></ha-icon> ${t("loading_chart", L)}
+              <ha-icon icon="mdi:chart-line"></ha-icon> ${t(this.noData ? "chart_no_data_in_range" : "loading_chart", L)}
             </div>`
           : this._renderSvg(W, pts)}
       </div>
     `;
+  }
+
+  /** The projection up to where it leaves the axis, along its own slope. Only
+   *  its value was brought back to the axis, at the same day: a level gone in
+   *  ten days was drawn to reach zero in thirty, and crossed the limit on the
+   *  wrong day (bug audit 2026-12-22). */
+  private _projectionInside(lo: number, hi: number): [ChartPoint, ChartPoint] | null {
+    if (this.projection?.length !== 2) return null;
+    const [from, to] = this.projection;
+    const end = Math.max(lo, Math.min(hi, to.val));
+    if (end === to.val) return [from, to];
+    const part = Math.max(0, Math.min(1, (end - from.val) / (to.val - from.val)));
+    return [from, { ts: from.ts + part * (to.ts - from.ts), val: end }];
   }
 
   private _renderSvg(W: number, pts: ChartPoint[]) {
@@ -177,7 +192,8 @@ export class MaintenanceTriggerChart extends LitElement {
     // collapsed the line to zero width — the production degradation
     // projection never rendered (found via the design-system previews,
     // 2026-08-24).
-    const projEnd = this.projection && this.projection.length === 2 ? this.projection[1].ts : null;
+    const projection = this._projectionInside(niceMin, niceMax);
+    const projEnd = projection ? projection[1].ts : null;
     const tsMax = projEnd != null ? Math.max(pts[pts.length - 1].ts, projEnd) : pts[pts.length - 1].ts;
     const tsSpan = tsMax - tsMin || 1;
 
@@ -278,9 +294,9 @@ export class MaintenanceTriggerChart extends LitElement {
               <text x="${W - PAD_R - 4}" y="${px(toY(this.targetValue) - 5)}" text-anchor="end" class="zone-label">${this.targetMark} ${fmtNum(this.targetValue, L)} ${this.unit}</text>`
             : nothing}
 
-          ${this.projection && this.projection.length === 2
-            ? svg`<line x1="${px(toX(this.projection[0].ts))}" y1="${px(toY(this.projection[0].val))}"
-                x2="${px(Math.min(toX(this.projection[1].ts), W - PAD_R))}" y2="${px(toY(Math.max(niceMin, Math.min(niceMax, this.projection[1].val))))}"
+          ${projection
+            ? svg`<line x1="${px(toX(projection[0].ts))}" y1="${px(toY(projection[0].val))}"
+                x2="${px(Math.min(toX(projection[1].ts), W - PAD_R))}" y2="${px(toY(projection[1].val))}"
                 stroke="var(--warning-color, #ff9800)" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8" />`
             : nothing}
 

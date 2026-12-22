@@ -60,7 +60,8 @@ export interface TaskDetailContext {
   /** Opens a manual document (signed path / weblink) — panel-owned. */
   openManualDoc: (doc: ManualDocRef) => void;
   /** #73: persist one checklist tick (panel sends the full state via WS). */
-  setChecklistItem: (item: string, done: boolean) => void;
+  /** Resolves to false when the server refused the tick. */
+  setChecklistItem: (item: string, done: boolean) => unknown;
   /** #139: re-point the phase cursor (operator repair / mid-cycle adoption). */
   setPhaseCursor: (cursor: number) => void;
   isOperator: boolean;
@@ -70,6 +71,9 @@ export interface TaskDetailContext {
   /** D#321: the name of the task this one is paused for (a failed result
    *  paused it until that task is done); null otherwise. */
   waitsFor?: string | null;
+  /** D#321: a failed result made the task due; its moved date is no
+   *  postponement. */
+  broughtForward?: boolean;
   partOrder?: () => void;
   actionLoading: boolean;
   moreMenuOpen: boolean;
@@ -210,7 +214,7 @@ function renderTaskHeader(task: MaintenanceTask, ctx: TaskDetailContext) {
         ${order ? html`<span class="postponed-badge on-order" title="${t("part_order_hint", L)}">
           <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${orderText(order, L)}
         </span>` : nothing}
-        ${task.due_override && task.due_override !== order?.expected ? html`<span class="postponed-badge" title="${t("postponed_to", L)}">
+        ${task.due_override && !ctx.broughtForward && task.due_override !== order?.expected ? html`<span class="postponed-badge" title="${t("postponed_to", L)}">
           <ha-icon icon="mdi:calendar-arrow-right"></ha-icon>${formatDate(task.due_override, L)}
         </span>` : nothing}
         ${renderUserBadge(task, ctx.getUserName, ctx.getPerson)}
@@ -589,11 +593,11 @@ export function renderOverviewTab(task: MaintenanceTask, ctx: TaskDetailContext)
       ${hasSeasonalData
         ? collapsible("seasonal", "seasonal_chart_title", html`
             ${renderSeasonalCardExpanded(task, L)}
-            <div class="seasonal-actions">
+            ${ctx.isOperator ? nothing : html`<div class="seasonal-actions">
               <ha-button appearance="plain" @click=${() => ctx.openSeasonalOverrides(task)}>
                 ${t("edit_seasonal_overrides", L)}
               </ha-button>
-            </div>
+            </div>`}
           `, ctx)
         : nothing}
       ${renderPhasesCard(task, ctx)}

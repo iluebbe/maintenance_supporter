@@ -147,7 +147,9 @@ function renderVacationPreviewRows(host: Host, rows: VacationPreviewRow[], L: st
           const statusKey = `vacation_event_${e.status}`;
           return `${formatDate(e.date, L)} (${t(statusKey, L)})`;
         }).join(" · ");
-        const isExempt = !row.will_suppress;
+        // The list as ticked, not the loaded preview's word: a tap on the
+        // button changes the list, and could not be taken back here.
+        const isExempt = host._vacExempt.has(row.task_id);
         return html`
           <div class="vac-preview-row ${isExempt ? "exempt" : ""}">
             <div class="vac-preview-info">

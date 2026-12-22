@@ -166,11 +166,11 @@ describe("DRY round 4 (frontend)", () => {
         },
       );
       const p = el as unknown as {
-        _bulk: { objSelected: Set<string>; objArchive: () => void }; updateComplete: Promise<unknown>;
+        _bulk: { objSelected: Set<string>; objArchive: (objs: unknown[]) => void }; _objects: unknown[]; updateComplete: Promise<unknown>;
       };
       const toasts = captureToasts(el);
       p._bulk.objSelected = new Set(["e1", "e2"]);
-      p._bulk.objArchive();
+      p._bulk.objArchive(p._objects);
       await new Promise((r) => setTimeout(r, 60));
       expect(toasts.map((x) => x.message)).to.deep.equal([bulkResultMessage(
         t("bulk_objects_archived_one", "en"),

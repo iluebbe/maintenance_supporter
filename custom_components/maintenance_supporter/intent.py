@@ -774,6 +774,7 @@ def _part_snapshot(hass: HomeAssistant) -> list[dict[str, Any]]:
                     # #208: a reusable part's used ones still count as owned.
                     "reuse": part.get("reuse"),
                     "restoring": store.get_part_restoring(part_id) if store is not None else 0,
+                    "on_order": store is not None and store.get_part_order(part_id) is not None,
                 }
             )
     return rows

@@ -78,6 +78,10 @@ TO_REDACT = {
     # under notification_texts.
     "title",
     "message",
+    # In the main entry's options (bug audit 2026-12-22): what somebody typed
+    # about a group, and whose tasks a saved view shows.
+    "description",
+    "user_id",
 }
 
 REDACTED = "**REDACTED**"

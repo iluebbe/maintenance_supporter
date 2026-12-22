@@ -4,6 +4,7 @@
 import { html, nothing } from "lit";
 import { settingIntRange } from "../helpers/setting-ranges";
 import { haHas } from "../helpers/ha-has";
+import { snapBack } from "../helpers/check-field";
 import { typed } from "../helpers/typed-value";
 import type { SettingsViewHost } from "./host";
 
@@ -17,14 +18,15 @@ export function switchesAreHa(): boolean {
 
 /** An on/off setting: Home Assistant's settings row with a switch, as in
  *  HA's own settings; our label + checkbox where HA has not registered
- *  them. */
-export function switchRow(label: unknown, desc: unknown, checked: boolean, onChange: (on: boolean) => void, cls = "") {
+ *  them. `onChange` answers like checkField's. */
+export function switchRow(label: unknown, desc: unknown, checked: boolean, onChange: (on: boolean) => unknown, cls = "") {
+  const changed = (e: Event) => snapBack(e, () => onChange((e.target as HTMLInputElement).checked));
   if (switchesAreHa()) {
     return html`
       <ha-settings-row class="ha-setting-row${cls ? " " + cls : ""}">
         <span slot="heading">${label}</span>
         ${desc ? html`<span slot="description">${desc}</span>` : nothing}
-        <ha-switch .checked=${checked} @change=${(e: Event) => onChange((e.target as HTMLInputElement).checked)}></ha-switch>
+        <ha-switch .checked=${checked} @change=${changed}></ha-switch>
       </ha-settings-row>`;
   }
   return html`
@@ -33,7 +35,7 @@ export function switchRow(label: unknown, desc: unknown, checked: boolean, onCha
         <span class="setting-label">${label}</span>
         ${desc !== undefined ? html`<span class="setting-desc">${desc}</span>` : nothing}
       </span>
-      <input type="checkbox" .checked=${checked} @change=${(e: Event) => onChange((e.target as HTMLInputElement).checked)} />
+      <input type="checkbox" .checked=${checked} @change=${changed} />
     </label>`;
 }
 

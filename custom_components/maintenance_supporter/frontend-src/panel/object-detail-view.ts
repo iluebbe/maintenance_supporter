@@ -104,7 +104,7 @@ function objMenuEntries(host: ObjectDetailHost, obj: MaintenanceObjectResponse, 
 export function renderObjectDetail(host: ObjectDetailHost) {
   if (!host._selectedEntryId) return nothing;
   const obj = host._getObject(host._selectedEntryId);
-  if (!obj) return html`<p>Object not found.</p>`;
+  if (!obj) return html`<p>${t("ws_err_not_found", host._lang)}</p>`;
   // Drawn for real: nothing left for the idle warm-up.
   host._objectWarmedUp = true;
   const content = renderObjectPage(host, obj);
@@ -252,10 +252,10 @@ export function renderObjectPage(host: ObjectDetailHost, obj: MaintenanceObjectR
       ${obj.tasks.length === 0
         ? html`<div class="empty-state-centered">
             <p class="empty">${t("no_tasks_yet", L)}</p>
-            <ha-button appearance="filled" @click=${() => {
+            ${isOperator || o.archived ? nothing : html`<ha-button appearance="filled" class="add-first-task" @click=${() => {
               void host._ui<MaintenanceTaskDialog>("maintenance-task-dialog")
                 .then((d) => d?.openCreate(obj.entry_id));
-            }}>${t("add_first_task", L)}</ha-button>
+            }}>${t("add_first_task", L)}</ha-button>`}
           </div>`
         : html`<div class="task-table object-tasks">${[...visibleTasks].sort((a, b) =>
             statusRank(a.status) - statusRank(b.status) || (a.days_until_due ?? 99999) - (b.days_until_due ?? 99999),

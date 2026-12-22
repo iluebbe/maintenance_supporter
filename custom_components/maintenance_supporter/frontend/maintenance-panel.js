@@ -1,5 +1,5 @@
 /*! maintenance_supporter frontend 2.128.0 */
-import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGMH.js";import{f as Wo,i as Ko}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-NG3QR7SZ.js";import{a as Yt,b as ja,c as Ea,d as Oa,e as Ca,i as Go}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-5DXQNPWN.js";import{a as Wa,b as We,c as Er,d as oi,e as Ka}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QNKKFQYP.js";import{a as eo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RT5TCBBE.js";import{a as Ga,b as Ya,c as Qa,d as Xa,e as Za,f as Ja,g as Or,h as Zn,i as _i,j as Lr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-LYMUMKUO.js";import{a as kr,b as $r}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-YI5VZ5WY.js";import{a as Mr,b as mo,c as Vn,d as Dr,e as go,g as Ar,h as _o}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-GO7OOOSB.js";import{a as Ir,j as et,o as bo,t as vo,u as Li}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-CVGRMRC6.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-P6RSAEES.js";import{b as wo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JOJHV2QF.js";import{a as Ve,b as Di,g as fo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-J7CX7JC7.js";import{a as Bn,b as li,c as ci}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-TOCYSOJJ.js";import{b as xo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-AFC3EETM.js";import{d as Na,e as Tr,f as qa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-CCHPJW3C.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-WRIUPYOH.js";import{a as Ba,b as Va}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-6UIK3OI7.js";import{c as Ua}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QOZF6UEP.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-FBNLRW7E.js";import{a as jr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-IGDL6A7H.js";import{A as So,B as To,C as jo,D as Hr,E as Lo,F as Fo,G as No,H as qo,I as Bo,J as Uo,a as Ae,b as Fe,c as nr,d as Rt,e as pa,f as At,g as It,h as ka,i as $a,j as D,k as Lt,l as ut,m as he,n as co,o as hi,p as Rr,q as Ft,r as po,s as mi,t as Pr,u as gi,v as uo,w as ho,x as ko,y as Pe,z as $o}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-5PEGJ6WY.js";import{a as ni,b as pt,c as Ma,d as Eo,e as Wn,f as Oo,g as Co,h as Kn,i as Ro,j as Po,k as Gn,l as Yn,m as Qn,n as Mo,o as Xn,p as Do,q as Ao,r as Io,s as Ho,t as zo,v as zr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-FQWPXZAE.js";import{a as Ra,b as Pa,c as Sr,e as La,f as Fa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-SDYHD5PP.js";import{a as io,b as kt,d as ro,f as no,g as so,h as ao,i as oo,j as ui,k as lo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QJPBWDSU.js";import{a as to,c as Hi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-6VRONH3X.js";import{a as de,c as Fs,d as di,f as Un,g as pi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-2X6PTHNS.js";import{a as Cr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JN7N2S6S.js";import{a as Ns,b as rr,c as qs,d as Gt}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-PAHKABBG.js";import{a as $t,b as yo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-YDF33OOM.js";import{a as He,b as Ht,c as zt,d as Xe,e as wt,f as Ai,g as Ii,h as ai,i as Ze,j as Je}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-XAORRNGK.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-47GL4U5B.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-M7WDTURQ.js";import{b as ri,c as yr,d as xa,e as xr,f as wr,g as ct}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-PTR5VP2E.js";import{f as Da,j as Aa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-UDEG7NYL.js";import{b as si,c as Ia,i as Ha,j as za}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-O6Z4RBDC.js";import{a as wa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QPNJOQVB.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-UQFJSR4B.js";import{b as fr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-KWVKGWTU.js";import{a as fa,b as ba,c as va,d as ya}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-SBXJ5GAK.js";import{a as ua,b as ha}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-2K6TSUVA.js";import{a as z,b as re,c as Q}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JBAWZ6ZU.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-2F3OUOTO.js";import{a as Dt,b as _a,c as vr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-HQNVGYX3.js";import{n as zi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-HMGQ2XFA.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-EXAWKAJ4.js";import{a as Re}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-O6HK76FS.js";import{a as X}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-IP4CL4T4.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-WUIUUOPH.js";import{a as Ks,b as _t,c as ft,d as Nn,e as Gs,g as at,h as bt,i as Pt,j as Ti,k as sr,l as Ys}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-R3W6ZMZY.js";import{a as dt,c as Ta}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BKQAGPYJ.js";import{a as Sa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-H3XC6DZO.js";import{a as Jt,c as O,d as da,e as hr,f as Qe,g as mr,h as Mi,j as gr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-HPCZY7K2.js";import{b as Pi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QUMB3C2N.js";import{a as ye}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-O2X2WTL4.js";import{a as B,b as ma,c as ga,d as br}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-PRSU7JCJ.js";import{a as _r,b as ei,c as ti,e as ii}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-FX23BVCW.js";import{a as Ws,b as S,c as v}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-GHG5AM5X.js";import{$ as we,A as ji,B as Be,Ba as ca,C as ea,Ca as Zt,E as or,F as lr,G as lt,H as ge,J as ae,K as qn,M as Ie,N as cr,O as Qt,P as vt,Q as Mt,S as G,T as Ue,W as Y,Y as Xt,Z as ta,_ as Z,a as _,aa as dr,b as U,ba as ia,ca as Ei,da as Oi,e as l,ea as F,f as ie,fa as ce,g as ki,h as u,ha as yt,ia as pr,j as $i,k as V,ka as ra,l as Fn,la as na,m as Bs,ma as Ci,n as Us,oa as ur,p as K,pa as sa,q as a,qa as aa,r as Si,s as xe,sa as oa,t as Vs,u as ar,v as Qs,va as Ri,w as Xs,wa as xt,x as Zs,xa as la,y as ot,z as Js}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-KK277SW7.js";var ld=["assignee_pool","required_completion_fields","checklist","labels","mirror_todo_entities","next_event_titles","upcoming_dates","upcoming_turns","history","readings"],cd=["checklist_progress"],dd=["tasks","parts"],pd=["manual_docs","battery_fleet_excluded"];function Jn(i,n,e=[]){for(let t of n)i[t]===void 0&&(i[t]=[]);for(let t of e)i[t]===void 0&&(i[t]={})}function ud(i){let n=i;Jn(n,dd),n.object&&typeof n.object=="object"&&Jn(n.object,pd);for(let e of n.tasks)Jn(e,ld,cd);return i}function tt(i){for(let n of i)ud(n);return i}function Fi(i,n){if(n.objects)return n.objects;let e=n.delta||[],t=n.removed||[];if(!e.length&&!t.length)return null;let r=new Map(i.map(s=>[s.entry_id,s]));for(let s of e)r.set(s.entry_id,s);for(let s of t)r.delete(s);return[...r.values()]}function Yo(i,n){return n.objects&&tt(n.objects),n.delta&&tt(n.delta),Fi(i,n)}var Qo=i=>Gs(i)?i._$litType$.h:i.strings,Fr=_t(class extends ft{constructor(i){super(i),this.et=new WeakMap}render(i){return[i]}update(i,[n]){let e=Nn(this.it)?Qo(this.it):null,t=Nn(n)?Qo(n):null;if(e!==null&&(t===null||e!==t)){let r=Ti(i).pop(),s=this.et.get(e);if(s===void 0){let o=document.createDocumentFragment();s=$i(u,o),s.setConnected(!1),this.et.set(e,s)}Pt(s,[r]),at(s,void 0,r)}if(t!==null){if(e===null||e!==t){let r=this.et.get(t);if(r!==void 0){let s=Ti(r).pop();Ys(i),at(i,void 0,s),Pt(i,[s])}}this.it=n}else this.it=void 0;return this.render(n)}});var hd=168*3600*1e3;function Xo(){try{let i=re(z.objectsCache);if(!i)return null;let n=JSON.parse(i);return n.v!==Fn||!Number.isFinite(n.at)||Date.now()-n.at>hd||!Array.isArray(n.objects)||n.objects.length===0?null:{objects:n.objects,stats:n.stats??null,...n.extras&&typeof n.extras=="object"?{extras:n.extras}:{}}}catch{return null}}function es(i,n,e){if(!(!Array.isArray(i)||i.length===0))try{let t={v:Fn,at:Date.now(),objects:i,stats:n,...e?{extras:e}:{}};Q(z.objectsCache,JSON.stringify(t))}catch{}}var Zo=[2e3,5e3,1e4,3e4];function Nr(i,n,e,{onLost:t}={}){let r=!1,s=0,o=0,c=!1,d=null,p=0,h=null,m=()=>{h&&clearTimeout(h),h=null},g=()=>{o+=1,c=!1},f=()=>{if(r||d||c||i.connected===!1)return;m();let T=++o,x=s;c=!0,i.subscribeMessage(n,e,{resubscribe:!1}).then(b=>{if(T!==o){if(x===s)try{b()}catch{}return}if(c=!1,r){try{b()}catch{}return}d=b,p=0},()=>{T===o&&(c=!1,!r&&(p+=1,h=setTimeout(f,Zo[Math.min(p,Zo.length)-1])))})},k=()=>{d||g(),f()},w=()=>{s+=1,d=null,g(),m(),t?.()};return i.addEventListener?.("ready",k),i.addEventListener?.("disconnected",w),f(),{retryNow:f,close(){if(r)return;r=!0,m(),i.removeEventListener?.("ready",k),i.removeEventListener?.("disconnected",w);let T=d;d=null;try{T?.()}catch{}}}}var Jo=U`
+import{a as Yo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-GX3TXZKI.js";import{f as Qo,i as Xo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-BCWI5R72.js";import{a as Yt,b as Oa,c as Ca,d as Ra,e as Pa,i as Zo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-LEHOBO6L.js";import{a as Ya,b as We,c as Or,d as oi,e as Qa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QNKKFQYP.js";import{a as ro}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-V2FR5EC7.js";import{a as Xa,b as Za,c as Ja,d as eo,e as to,f as io,g as Cr,h as Jn,i as _i,j as Fr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-MUUATB6Y.js";import{a as $r,b as Sr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-GHZRJO5P.js";import{a as Dr,b as fo,c as bo,d as Wn,e as Ar,f as vo,h as Ir,i as yo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-4LHTBR3Q.js";import{a as Hr,j as et,o as wo,t as ko,u as Fi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-E6ZJ6EPI.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-3DGUWC2N.js";import{b as To}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JOJHV2QF.js";import{a as Ve,b as Di,g as xo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-J7CX7JC7.js";import{a as Un,b as li,c as ci}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-Z6CLZSMP.js";import{b as So}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-AFC3EETM.js";import{d as Ua,e as jr,f as Va}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-VN7YLGI6.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-E36JPK2E.js";import{a as Wa,b as Ga}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QAGG55NZ.js";import{c as Ka}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QOZF6UEP.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-NNWGAGIZ.js";import{a as Er}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-C5PUVZ7R.js";import{A as Oo,B as Co,C as Ro,D as zr,E as Bo,F as Uo,G as Vo,H as Wo,I as Ko,J as Go,a as Ie,b as Ne,c as sr,d as Rt,e as ha,f as At,g as It,h as Sa,i as Ta,j as M,k as Lt,l as ut,m as me,n as ho,o as hi,p as Pr,q as Ft,r as mo,s as mi,t as Mr,u as gi,v as go,w as _o,x as jo,y as Pe,z as Eo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-FIYFYV5W.js";import{a as ni,b as pt,c as Aa,d as Po,e as Kn,f as Mo,g as Do,h as Gn,i as Ao,j as Io,k as Yn,l as Qn,m as Xn,n as Ho,o as Zn,p as zo,q as Lo,r as Fo,s as No,t as qo,v as Lr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JKUUNA7P.js";import{a as Ma,b as Da,c as Tr,e as qa,f as Ba}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-NROONXVG.js";import{a as so,b as kt,d as ao,f as oo,g as lo,h as co,i as po,j as ui,k as uo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QJPBWDSU.js";import{a as no,c as zi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-MAFZ6CZU.js";import{a as pe,c as qs,d as di,f as Vn,g as pi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RV4O2HK4.js";import{a as Rr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JN7N2S6S.js";import{a as Bs,b as nr,c as Us,d as Gt}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-PAHKABBG.js";import{a as $t,b as $o}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-4THZTMYS.js";import{a as ze,b as Ht,c as zt,d as Ai,e as Xe,f as wt,g as Ii,h as Hi,i as ai,j as Ze,k as Je}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-4QZSGWZ5.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-ARPXWBRZ.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-M7WDTURQ.js";import{b as ri,c as xr,d as ka,e as wr,f as kr,g as ct}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-PTR5VP2E.js";import{f as Ia,j as Ha}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-FL4EOIUH.js";import{b as si,c as za,i as La,j as Fa,k as Na}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-USTL4WZE.js";import{a as $a}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QPNJOQVB.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-HOYQCZX6.js";import{b as br}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-EKNXGUTM.js";import{a as va,b as ya,c as xa,d as wa}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-ZWBVC2PN.js";import{a as ma,b as ga}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-7W3N5OSK.js";import{a as F,b as ie,c as Q}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-JBAWZ6ZU.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-2F3OUOTO.js";import{a as Dt,b as ba,c as yr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-ZWTJQSQL.js";import{n as Li}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-HMGQ2XFA.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-DYGJS4X5.js";import{a as Re}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-3ETD5LXL.js";import{b as X}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-GMPHWMJC.js";import"/maintenance_supporter_panelfiles/panel-chunks/chunk-C4A6N43D.js";import{a as Ys,b as _t,c as ft,d as qn,e as Qs,g as at,h as bt,i as Pt,j as Ti,k as ar,l as Xs}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-NI2LCI7A.js";import{a as dt,c as Ea}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-WQ7YT5EO.js";import{a as ja}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-IQCQD65U.js";import{a as Jt,c as O,d as ua,e as mr,f as Qe,g as gr,h as Mi,j as _r}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-3MJ7Y5FW.js";import{b as Pi}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-QUMB3C2N.js";import{a as ye}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-ITIANTHC.js";import{a as B,b as _a,c as fa,d as vr}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-L3CCW77K.js";import{a as fr,b as ei,c as ti,e as ii}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-6INQ5HTN.js";import{a as Gs,b as S,c as v}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-MNJYLXA7.js";import{$ as ra,A as ji,B as Be,C as ia,Da as pa,E as lr,Ea as Zt,F as cr,G as lt,H as _e,J as ae,K as Bn,M as He,N as dr,O as Qt,P as vt,Q as Mt,S as K,T as Ue,W as Y,_ as Xt,a as _,aa as J,b as U,ba as we,ca as pr,da as na,e as l,ea as Ei,f as Z,fa as Oi,g as ki,ga as N,h as u,ha as ce,j as $i,ja as yt,k as V,ka as ur,l as Nn,m as Vs,ma as sa,n as Ws,na as aa,oa as Ci,p as G,q as a,qa as hr,r as Si,ra as oa,s as xe,sa as la,t as Ks,u as or,ua as ca,v as Zs,w as Js,x as ea,xa as Ri,y as ot,ya as xt,z as ta,za as da}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-I2TR4WPX.js";var md=["assignee_pool","required_completion_fields","checklist","labels","mirror_todo_entities","next_event_titles","upcoming_dates","upcoming_turns","history","readings"],gd=["checklist_progress"],_d=["tasks","parts"],fd=["manual_docs","battery_fleet_excluded"];function es(i,r,e=[]){for(let t of r)i[t]===void 0&&(i[t]=[]);for(let t of e)i[t]===void 0&&(i[t]={})}function bd(i){let r=i;es(r,_d),r.object&&typeof r.object=="object"&&es(r.object,fd);for(let e of r.tasks)es(e,md,gd);return i}function tt(i){for(let r of i)bd(r);return i}function Ni(i,r){if(r.objects)return r.objects;let e=r.delta||[],t=r.removed||[];if(!e.length&&!t.length)return null;let n=new Map(i.map(s=>[s.entry_id,s]));for(let s of e)n.set(s.entry_id,s);for(let s of t)n.delete(s);return[...n.values()]}function Jo(i,r){return r.objects&&tt(r.objects),r.delta&&tt(r.delta),Ni(i,r)}var el=i=>Qs(i)?i._$litType$.h:i.strings,Nr=_t(class extends ft{constructor(i){super(i),this.et=new WeakMap}render(i){return[i]}update(i,[r]){let e=qn(this.it)?el(this.it):null,t=qn(r)?el(r):null;if(e!==null&&(t===null||e!==t)){let n=Ti(i).pop(),s=this.et.get(e);if(s===void 0){let o=document.createDocumentFragment();s=$i(u,o),s.setConnected(!1),this.et.set(e,s)}Pt(s,[n]),at(s,void 0,n)}if(t!==null){if(e===null||e!==t){let n=this.et.get(t);if(n!==void 0){let s=Ti(n).pop();Xs(i),at(i,void 0,s),Pt(i,[s])}}this.it=r}else this.it=void 0;return this.render(r)}});var vd=168*3600*1e3;function tl(){try{let i=ie(F.objectsCache);if(!i)return null;let r=JSON.parse(i);return r.v!==Nn||!Number.isFinite(r.at)||Date.now()-r.at>vd||!Array.isArray(r.objects)||r.objects.length===0?null:{objects:r.objects,stats:r.stats??null,...r.extras&&typeof r.extras=="object"?{extras:r.extras}:{}}}catch{return null}}function ts(i,r,e){if(!(!Array.isArray(i)||i.length===0))try{let t={v:Nn,at:Date.now(),objects:i,stats:r,...e?{extras:e}:{}};Q(F.objectsCache,JSON.stringify(t))}catch{}}var il=[2e3,5e3,1e4,3e4];function qr(i,r,e,{onLost:t}={}){let n=!1,s=0,o=0,c=!1,d=null,p=0,h=null,m=()=>{h&&clearTimeout(h),h=null},g=()=>{o+=1,c=!1},f=()=>{if(n||d||c||i.connected===!1)return;m();let T=++o,y=s;c=!0,i.subscribeMessage(r,e,{resubscribe:!1}).then(b=>{if(T!==o){if(y===s)try{b()}catch{}return}if(c=!1,n){try{b()}catch{}return}d=b,p=0},()=>{T===o&&(c=!1,!n&&(p+=1,h=setTimeout(f,il[Math.min(p,il.length)-1])))})},w=()=>{d||g(),f()},k=()=>{s+=1,d=null,g(),m(),t?.()};return i.addEventListener?.("ready",w),i.addEventListener?.("disconnected",k),f(),{retryNow:f,close(){if(n)return;n=!0,m(),i.removeEventListener?.("ready",w),i.removeEventListener?.("disconnected",k);let T=d;d=null;try{T?.()}catch{}}}}var rl=U`
   /* #170: reference chips in front of list names. */
   .task-name .ref-chip, .today-task .ref-chip, .object-card-name .ref-chip, .objects-table-name .ref-chip { margin-right: 6px; }
 
@@ -2725,7 +2725,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
     from { opacity: 0; }
     to { opacity: 1; }
   }
-`;var qr=300*1e3,el=30,Br=14,Ur=365;function tl(i){return i<=35?"hour":"day"}function Ni(i,n,e,t){return`${i}:${n}:${e}:${t?"counter":"level"}`}var Vr=class{constructor(n){this._cache=new Map;this._pending=new Map;this._begin=new Map;this._pendingBegin=new Map;this._hass=n}updateHass(n){this._hass=n}async getDetailStats(n,e,t=el){return this._getStats(n,tl(t),t,e)}detailFromHistory(n,e,t=el){return this._cache.get(Ni(n,tl(t),t,e))?.fromHistory===!0}async getStatisticsBegin(n,e){let t=Ni(n,"day",Ur,e),r=this._begin.get(t);if(r&&Date.now()-r.fetchedAt<qr)return r.begin;let s=this._cache.get(t);if(s&&!s.fromHistory&&s.points.length>=2&&Date.now()-s.fetchedAt<qr)return s.points[0].ts;let o=this._pendingBegin.get(t);if(o)return o;let c=(async()=>{try{let d=await this._fetchStatistics(n,"day",Ur,e),p=d.length?d[0].ts:null;return this._begin.set(t,{fetchedAt:Date.now(),begin:p}),d.length>=2&&this._cache.set(t,{entityId:n,fetchedAt:Date.now(),period:"day",points:d,fromHistory:!1}),p}catch(d){return console.warn(`[maintenance-supporter] Failed to fetch the start of the statistics for ${n}:`,d),null}})();this._pendingBegin.set(t,c);try{return await c}finally{this._pendingBegin.delete(t)}}async getMiniStats(n,e){return this._getStats(n,"day",Br,e)}async getBatchMiniStats(n){let e=new Map,t=[];for(let d of n){let p=Ni(d.entityId,"day",Br,d.isCounter),h=this._cache.get(p);h&&Date.now()-h.fetchedAt<qr?e.set(Je(d.entityId,d.isCounter),h.points):t.push(d)}if(t.length===0)return e;let r=t.filter(d=>d.isCounter).map(d=>d.entityId),s=t.filter(d=>!d.isCounter).map(d=>d.entityId),o=new Date(Date.now()-Br*24*60*60*1e3).toISOString(),c=[];return r.length>0&&c.push(this._fetchBatch(r,"day",o,["state","sum","change"],!0,e)),s.length>0&&c.push(this._fetchBatch(s,"day",o,["mean","min","max"],!1,e)),await Promise.all(c),e}clearCache(){this._cache.clear(),this._pending.clear(),this._begin.clear(),this._pendingBegin.clear()}async _getStats(n,e,t,r){let s=Ni(n,e,t,r),o=this._cache.get(s);if(o&&Date.now()-o.fetchedAt<qr)return o.points;if(this._pending.has(s))return this._pending.get(s);let c=this._fetchAndNormalize(n,e,t,r,s);this._pending.set(s,c);try{return await c}finally{this._pending.delete(s)}}async _fetchAndNormalize(n,e,t,r,s){let o=new Date(Date.now()-t*24*60*60*1e3).toISOString();try{let c=await this._fetchStatistics(n,e,t,r),d=!1;if(c.length<2){let p=await this._fetchHistoryFallback(n,o);p.length>=2&&(c=p,d=!0)}return this._cache.set(s,{entityId:n,fetchedAt:Date.now(),period:e,points:c,fromHistory:d}),c}catch(c){return console.warn(`[maintenance-supporter] Failed to fetch statistics for ${n}:`,c),[]}}async _fetchStatistics(n,e,t,r){let s=await this._hass.connection.sendMessagePromise({type:"recorder/statistics_during_period",start_time:new Date(Date.now()-t*24*60*60*1e3).toISOString(),statistic_ids:[n],period:e,types:r?["state","sum","change"]:["mean","min","max"]});return this._normalizeRows(s[n]||[],r)}async _fetchHistoryFallback(n,e){try{let r=(await this._hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:e,end_time:new Date().toISOString(),entity_ids:[n],minimal_response:!0,no_attributes:!0}))?.[n]||[];if(r.length>1e3){let c=Math.ceil(r.length/500);r=r.filter((d,p)=>p%c===0||p===r.length-1)}let s=[],o=null;for(let c of r){let d=c.s??c.state;if(d==null||d==="unknown"||d==="unavailable")continue;let p;if(d==="on"||d==="open"||d==="true")p=1;else if(d==="off"||d==="closed"||d==="false")p=0;else if(p=parseFloat(d),!Number.isFinite(p))continue;let h=c.lu??c.last_updated??c.last_changed,m=typeof h=="number"?h*1e3:h!=null?Date.parse(h):NaN;Number.isFinite(m)&&(o!=null&&o!==p&&s.push({ts:m,val:o}),s.push({ts:m,val:p}),o=p)}return s.sort((c,d)=>c.ts-d.ts),s.length&&o!=null&&s.push({ts:Date.now(),val:o}),s}catch(t){return console.warn(`[maintenance-supporter] History fallback failed for ${n}:`,t),[]}}async _fetchBatch(n,e,t,r,s,o){try{let c=await this._hass.connection.sendMessagePromise({type:"recorder/statistics_during_period",start_time:t,statistic_ids:n,period:e,types:r});for(let d of n){let p=c[d]||[],h=this._normalizeRows(p,s);o.set(Je(d,s),h),this._cache.set(Ni(d,e,Br,s),{entityId:d,fetchedAt:Date.now(),period:e,points:h})}}catch(c){console.warn("[maintenance-supporter] Batch statistics fetch failed:",c)}}_normalizeRows(n,e){let t=[];for(let r of n){let s=null;if(e?s=r.state??null:s=r.mean??null,s===null)continue;let o={ts:r.start,val:s};e||(r.min!=null&&(o.min=r.min),r.max!=null&&(o.max=r.max)),t.push(o)}return t.sort((r,s)=>r.ts-s.ts),t}};function it(i,n){let e=i??0;return e<1024?`${e} B`:e<1024*1024?`${Y(e/1024,n,1)} KB`:`${Y(e/(1024*1024),n,1)} MB`}var St=["manual","warranty","invoice","spare_parts","photo","other"],Wr={manual:"mdi:book-open-variant",warranty:"mdi:shield-check",invoice:"mdi:receipt-text-outline",spare_parts:"mdi:cog-outline",photo:"mdi:image-outline",other:"mdi:file-document-outline"};function _e(i){return i.title||i.filename||i.url||""}function fi(i){return(i.tags||[]).find(n=>St.includes(n))??"other"}function il(i){return(i.tags||[]).includes("photo")}var Kr=8,ts=["newest","oldest","title","category"];function is(i){return ts.includes(i??"")?i:"newest"}function rl(i,n){let e=new Intl.Collator(void 0,{numeric:!0,sensitivity:"base"}),t=c=>_e(c).trim(),r=(c,d)=>e.compare(t(c),t(d)),s=c=>c.kind==="weblink"?St.length+1:St.indexOf(fi(c)),o=[...i];switch(n){case"oldest":return o.sort((c,d)=>(c.added_at||"").localeCompare(d.added_at||""));case"title":return o.sort(r);case"category":return o.sort((c,d)=>s(c)-s(d)||r(c,d));default:return o.sort((c,d)=>(d.added_at||"").localeCompare(c.added_at||""))}}function Gr(i,n){let e=rr(n);if(!e.length)return i;let t=[];for(let r of i){let s=Gt(e,[{text:r.title,weight:3},{text:r.filename,weight:2},{text:(r.tags||[]).join(" "),weight:2},{text:r.description,weight:2},{text:r.url,weight:1}]);s>0&&t.push({doc:r,score:s})}return t.sort((r,s)=>s.score-r.score).map(r=>r.doc)}var md=6e4,J=class extends V{constructor(){super(...arguments);this.canWrite=!1;this._docs=[];this._filter="";this._loaded=!1;this._busy=!1;this._error="";this._hint="";this._addingLink=!1;this._linkUrl="";this._linkTitle="";this._category="manual";this._thumbs={};this._lightboxUrl="";this._lightboxDoc="";this._resigned=new Map;this._editingId="";this._editTitle="";this._editCategory="manual";this._editDescription="";this._linkDescription="";this._sort=is(re(z.docSort));this._dragOver=!1;this._loadedFor=null;this._loadSeq=0;this._localeReady=!1;this._labelKeydown=We(e=>e.currentTarget.querySelector("input")?.click());this._singlePick=Ba()}_isImage(e){return e.kind==="file"&&(e.mime||"").startsWith("image/")}async _sign(e){return hr(this.hass,e.id)}get _lang(){return K(this.hass)}updated(e){if(super.updated(e),this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate())),this.hass&&this.entryId&&this._loadedFor!==this.entryId){let t=this._loadedFor!==null;this._loadedFor=this.entryId,t&&this._resetForObject(),this._load()}}_resetForObject(){this._docs=[],this._loaded=!1,this._thumbs={},this._filter="",this._error="",this._hint="",this._addingLink=!1,this._linkUrl="",this._linkTitle="",this._linkDescription="",this._editingId="",this._lightboxUrl=""}async _load(){let e=this.entryId,t=++this._loadSeq,r=()=>t!==this._loadSeq||e!==this.entryId,s="",o=await B(this,{type:"maintenance_supporter/documents/list",entry_id:e},{onError:c=>{s=c}});if(!r()){if(this._loaded=!0,o===void 0){this._error=s;return}this._docs=o?.documents||[],this._error="",this._thumbs={},this._loadThumbs(r)}}async _write(e,t,r){this._error="",await B(this,e,{busy:s=>{this._busy=s},fallbackKey:r,reload:async()=>{t?.(),await this._load()},onError:s=>{this._error=s}})}async _signed(e){await B(this,e,{onError:t=>{this._error=t}})}async _loadThumbs(e=()=>!1){await Promise.all(this._docs.filter(t=>this._isImage(t)).map(async t=>{try{let r=await this._sign(t);if(e())return;this._thumbs={...this._thumbs,[t.id]:r}}catch{}}))}async _resign(e,t){let r=this._docs.find(o=>o.id===e);if(!r||!t)return;let s=this._resigned.get(e);if(s?.from!==t){if(s&&Date.now()-s.at<md){this._thumbs[e]===t&&(this._thumbs=Object.fromEntries(Object.entries(this._thumbs).filter(([o])=>o!==e)));return}this._resigned.set(e,{from:t,at:Date.now()});try{let o=await this._sign(r);this._thumbs[e]===t&&(this._thumbs={...this._thumbs,[e]:o}),this._lightboxUrl===t&&(this._lightboxUrl=o)}catch{}}}_category_of(e){return fi(e)}_onFileInput(e){let t=e.target,r=Array.from(t.files??[]);r.length&&this._uploadFiles(r),t.value=""}_onDrop(e){if(e.preventDefault(),this._dragOver=!1,!this.canWrite||this._busy)return;let t=Array.from(e.dataTransfer?.files??[]);t.length&&this._uploadFiles(t)}_onDragOver(e){this.canWrite&&(e.preventDefault(),this._dragOver=!0)}_onDragLeave(e){let t=e.relatedTarget;(!t||!e.currentTarget.contains(t))&&(this._dragOver=!1)}async _uploadFiles(e,t){let r=t??this._category,s=this.entryId;this._busy=!0,this._error="",this._hint="";let o=0,c=0,d=[];try{for(let p of e){let h;try{h=await Ua(this.hass,s,p,[r])}catch(m){let g=m instanceof Error&&m.message==="doc_too_large"?"doc_too_large":"doc_upload_failed";d.push(`${p.name}: ${a(g,this._lang)}`);continue}h.duplicate_in_object?c++:h.deduped&&o++}if(s!==this.entryId)return;c?this._hint=a("doc_dup_in_object",this._lang):o&&(this._hint=a("doc_deduped",this._lang)),await this._load()}finally{d.length&&s===this.entryId&&(this._error=d.join(" \xB7 ")),this._busy=!1}}async _download(e){await this._signed(()=>mr(this.hass,e.id,e.filename||e.title||"document"))}async _preview(e){if(this._isImage(e)){this._lightboxDoc=e.id;let t=this._thumbs[e.id];t?this._lightboxUrl=t:await this._signed(async()=>{this._lightboxUrl=await this._sign(e)});return}await this._signed(()=>Qe(this.hass,e.id))}_openDoc(e){e.kind==="file"?this._preview(e):de(e.url)&&window.open(e.url,"_blank","noopener")}_startEdit(e){this._editingId=e.id,this._editTitle=e.title||"",this._editCategory=this._category_of(e),this._editDescription=e.description||"",this._addingLink=!1,this._error=""}_cancelEdit(){this._editingId=""}_setSort(e){this._sort=is(e),Q(z.docSort,this._sort)}async _saveEdit(e){let t=(e.tags||[]).filter(s=>!St.includes(s)),r=e.kind==="file"?[this._editCategory,...t]:e.tags??[];await this._write({type:"maintenance_supporter/documents/update",doc_id:e.id,title:this._editTitle.trim()||e.filename||e.url||"",tags:r,description:this._editDescription.trim()},()=>{this._editingId=""})}async _delete(e){let t=_e(e);await fr(this.hass,{title:a("delete",this._lang),message:a("doc_delete_confirm",this._lang).replace("{name}",t),confirmText:a("delete",this._lang),danger:!0})&&await this._write({type:"maintenance_supporter/documents/delete",doc_id:e.id})}async _addLink(){let e=this._linkUrl.trim();if(!e)return;let t=this.entryId;await this._write({type:"maintenance_supporter/documents/add_link",entry_id:t,url:e,title:this._linkTitle.trim()||null,description:this._linkDescription.trim()||null},()=>{this._linkUrl="",this._linkTitle="",this._linkDescription="",this._addingLink=!1},"doc_link_not_allowed")}render(){let e=this._lang;return l`
+`;var Br=300*1e3,nl=30,Ur=14,Vr=365;function sl(i){return i<=35?"hour":"day"}function qi(i,r,e,t){return`${i}:${r}:${e}:${t?"counter":"level"}`}var al=new Map([["on",1],["open",1],["true",1],["off",0],["closed",0],["false",0]]),Wr=class{constructor(r){this._cache=new Map;this._pending=new Map;this._begin=new Map;this._pendingBegin=new Map;this._hass=r}updateHass(r){this._hass=r}async getDetailStats(r,e,t=nl){return this._getStats(r,sl(t),t,e)}detailFromHistory(r,e,t=nl){return this._cache.get(qi(r,sl(t),t,e))?.fromHistory===!0}async getStatisticsBegin(r,e){let t=qi(r,"day",Vr,e),n=this._begin.get(t);if(n&&Date.now()-n.fetchedAt<Br)return n.begin;let s=this._cache.get(t);if(s&&!s.fromHistory&&s.points.length>=2&&Date.now()-s.fetchedAt<Br)return s.points[0].ts;let o=this._pendingBegin.get(t);if(o)return o;let c=(async()=>{try{let d=await this._fetchStatistics(r,"day",Vr,e),p=d.length?d[0].ts:null;return this._begin.set(t,{fetchedAt:Date.now(),begin:p}),d.length>=2&&this._cache.set(t,{entityId:r,fetchedAt:Date.now(),period:"day",points:d,fromHistory:!1}),p}catch(d){return console.warn(`[maintenance-supporter] Failed to fetch the start of the statistics for ${r}:`,d),null}})();this._pendingBegin.set(t,c);try{return await c}finally{this._pendingBegin.delete(t)}}async getMiniStats(r,e){return this._getStats(r,"day",Ur,e)}async getBatchMiniStats(r){let e=new Map,t=[];for(let d of r){let p=qi(d.entityId,"day",Ur,d.isCounter),h=this._cache.get(p);h&&Date.now()-h.fetchedAt<Br?e.set(Je(d.entityId,d.isCounter),h.points):t.push(d)}if(t.length===0)return e;let n=t.filter(d=>d.isCounter).map(d=>d.entityId),s=t.filter(d=>!d.isCounter).map(d=>d.entityId),o=new Date(Date.now()-Ur*24*60*60*1e3).toISOString(),c=[];return n.length>0&&c.push(this._fetchBatch(n,"day",o,["state","sum","change"],!0,e)),s.length>0&&c.push(this._fetchBatch(s,"day",o,["mean","min","max"],!1,e)),await Promise.all(c),e}clearCache(){this._cache.clear(),this._pending.clear(),this._begin.clear(),this._pendingBegin.clear()}async _getStats(r,e,t,n){let s=qi(r,e,t,n),o=this._cache.get(s);if(o&&Date.now()-o.fetchedAt<Br)return o.points;if(this._pending.has(s))return this._pending.get(s);let c=this._fetchAndNormalize(r,e,t,n,s);this._pending.set(s,c);try{return await c}finally{this._pending.delete(s)}}async _fetchAndNormalize(r,e,t,n,s){let o=new Date(Date.now()-t*24*60*60*1e3).toISOString();try{let c=await this._fetchStatistics(r,e,t,n),d=!1;if(c.length<2){let p=await this._fetchHistoryFallback(r,o);p.length>=2&&(c=p,d=!0)}return this._cache.set(s,{entityId:r,fetchedAt:Date.now(),period:e,points:c,fromHistory:d}),c}catch(c){return console.warn(`[maintenance-supporter] Failed to fetch statistics for ${r}:`,c),[]}}async _fetchStatistics(r,e,t,n){let s=await this._hass.connection.sendMessagePromise({type:"recorder/statistics_during_period",start_time:new Date(Date.now()-t*24*60*60*1e3).toISOString(),statistic_ids:[r],period:e,types:n?["state","sum","change"]:["mean","min","max"]});return this._normalizeRows(s[r]||[],n)}async _fetchHistoryFallback(r,e){try{let n=(await this._hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:e,end_time:new Date().toISOString(),entity_ids:[r],minimal_response:!0,no_attributes:!0}))?.[r]||[];if(n.length>1e3&&!n.some(c=>al.has(c.s??c.state??""))){let c=Math.ceil(n.length/500);n=n.filter((d,p)=>p%c===0||p===n.length-1)}let s=[],o=null;for(let c of n){let d=c.s??c.state;if(d==null||d==="unknown"||d==="unavailable")continue;let p=al.get(d)??parseFloat(d);if(!Number.isFinite(p))continue;let h=c.lu??c.last_updated??c.last_changed,m=typeof h=="number"?h*1e3:h!=null?Date.parse(h):NaN;Number.isFinite(m)&&(o!=null&&o!==p&&s.push({ts:m,val:o}),s.push({ts:m,val:p}),o=p)}return s.sort((c,d)=>c.ts-d.ts),s.length&&o!=null&&s.push({ts:Date.now(),val:o}),s}catch(t){return console.warn(`[maintenance-supporter] History fallback failed for ${r}:`,t),[]}}async _fetchBatch(r,e,t,n,s,o){try{let c=await this._hass.connection.sendMessagePromise({type:"recorder/statistics_during_period",start_time:t,statistic_ids:r,period:e,types:n});for(let d of r){let p=c[d]||[],h=this._normalizeRows(p,s);o.set(Je(d,s),h),this._cache.set(qi(d,e,Ur,s),{entityId:d,fetchedAt:Date.now(),period:e,points:h})}}catch(c){console.warn("[maintenance-supporter] Batch statistics fetch failed:",c)}}_normalizeRows(r,e){let t=[];for(let n of r){let s=null;if(e?s=n.state??null:s=n.mean??null,s===null)continue;let o={ts:n.start,val:s};e||(n.min!=null&&(o.min=n.min),n.max!=null&&(o.max=n.max)),t.push(o)}return t.sort((n,s)=>n.ts-s.ts),t}};function it(i,r){let e=i??0;return e<1024?`${e} B`:e<1024*1024?`${Y(e/1024,r,1)} KB`:`${Y(e/(1024*1024),r,1)} MB`}var St=["manual","warranty","invoice","spare_parts","photo","other"],Kr={manual:"mdi:book-open-variant",warranty:"mdi:shield-check",invoice:"mdi:receipt-text-outline",spare_parts:"mdi:cog-outline",photo:"mdi:image-outline",other:"mdi:file-document-outline"};function fe(i){return i.title||i.filename||i.url||""}function fi(i){return(i.tags||[]).find(r=>St.includes(r))??"other"}function ol(i){return(i.tags||[]).includes("photo")}var Gr=8,is=["newest","oldest","title","category"];function rs(i){return is.includes(i??"")?i:"newest"}function ll(i,r){let e=new Intl.Collator(void 0,{numeric:!0,sensitivity:"base"}),t=c=>fe(c).trim(),n=(c,d)=>e.compare(t(c),t(d)),s=c=>c.kind==="weblink"?St.length+1:St.indexOf(fi(c)),o=[...i];switch(r){case"oldest":return o.sort((c,d)=>(c.added_at||"").localeCompare(d.added_at||""));case"title":return o.sort(n);case"category":return o.sort((c,d)=>s(c)-s(d)||n(c,d));default:return o.sort((c,d)=>(d.added_at||"").localeCompare(c.added_at||""))}}function Yr(i,r){let e=nr(r);if(!e.length)return i;let t=[];for(let n of i){let s=Gt(e,[{text:n.title,weight:3},{text:n.filename,weight:2},{text:(n.tags||[]).join(" "),weight:2},{text:n.description,weight:2},{text:n.url,weight:1}]);s>0&&t.push({doc:n,score:s})}return t.sort((n,s)=>s.score-n.score).map(n=>n.doc)}var yd=6e4,ee=class extends V{constructor(){super(...arguments);this.canWrite=!1;this._docs=[];this._filter="";this._loaded=!1;this._busy=!1;this._error="";this._hint="";this._addingLink=!1;this._linkUrl="";this._linkTitle="";this._category="manual";this._thumbs={};this._lightboxUrl="";this._lightboxDoc="";this._resigned=new Map;this._editingId="";this._editTitle="";this._editCategory="manual";this._editDescription="";this._linkDescription="";this._sort=rs(ie(F.docSort));this._dragOver=!1;this._loadedFor=null;this._loadSeq=0;this._localeReady=!1;this._labelKeydown=We(e=>e.currentTarget.querySelector("input")?.click());this._singlePick=Wa()}_isImage(e){return e.kind==="file"&&(e.mime||"").startsWith("image/")}async _sign(e){return mr(this.hass,e.id)}get _lang(){return G(this.hass)}updated(e){if(super.updated(e),this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate())),this.hass&&this.entryId&&this._loadedFor!==this.entryId){let t=this._loadedFor!==null;this._loadedFor=this.entryId,t&&this._resetForObject(),this._load()}}_resetForObject(){this._docs=[],this._loaded=!1,this._thumbs={},this._filter="",this._error="",this._hint="",this._addingLink=!1,this._linkUrl="",this._linkTitle="",this._linkDescription="",this._editingId="",this._lightboxUrl=""}async _load(){let e=this.entryId,t=++this._loadSeq,n=()=>t!==this._loadSeq||e!==this.entryId,s="",o=await B(this,{type:"maintenance_supporter/documents/list",entry_id:e},{onError:c=>{s=c}});if(!n()){if(this._loaded=!0,o===void 0){this._error=s;return}this._docs=o?.documents||[],this._error="",this._thumbs={},this._loadThumbs(n)}}async _write(e,t,n){this._error="",await B(this,e,{busy:s=>{this._busy=s},fallbackKey:n,reload:async()=>{t?.(),await this._load()},onError:s=>{this._error=s}})}async _signed(e){await B(this,e,{onError:t=>{this._error=t}})}async _loadThumbs(e=()=>!1){await Promise.all(this._docs.filter(t=>this._isImage(t)).map(async t=>{try{let n=await this._sign(t);if(e())return;this._thumbs={...this._thumbs,[t.id]:n}}catch{}}))}async _resign(e,t){let n=this._docs.find(o=>o.id===e);if(!n||!t)return;let s=this._resigned.get(e);if(s?.from!==t){if(s&&Date.now()-s.at<yd){this._thumbs[e]===t&&(this._thumbs=Object.fromEntries(Object.entries(this._thumbs).filter(([o])=>o!==e)));return}this._resigned.set(e,{from:t,at:Date.now()});try{let o=await this._sign(n);this._thumbs[e]===t&&(this._thumbs={...this._thumbs,[e]:o}),this._lightboxUrl===t&&(this._lightboxUrl=o)}catch{}}}_category_of(e){return fi(e)}_onFileInput(e){let t=e.target,n=Array.from(t.files??[]);n.length&&this._uploadFiles(n),t.value=""}_onDrop(e){if(e.preventDefault(),this._dragOver=!1,!this.canWrite||this._busy)return;let t=Array.from(e.dataTransfer?.files??[]);t.length&&this._uploadFiles(t)}_onDragOver(e){this.canWrite&&(e.preventDefault(),this._dragOver=!0)}_onDragLeave(e){let t=e.relatedTarget;(!t||!e.currentTarget.contains(t))&&(this._dragOver=!1)}async _uploadFiles(e,t){let n=t??this._category,s=this.entryId;this._busy=!0,this._error="",this._hint="";let o=0,c=0,d=[];try{for(let p of e){let h;try{h=await Ka(this.hass,s,p,[n])}catch(m){let g=m instanceof Error&&m.message==="doc_too_large"?"doc_too_large":"doc_upload_failed";d.push(`${p.name}: ${a(g,this._lang)}`);continue}h.duplicate_in_object?c++:h.deduped&&o++}if(s!==this.entryId)return;c?this._hint=a("doc_dup_in_object",this._lang):o&&(this._hint=a("doc_deduped",this._lang)),await this._load()}finally{d.length&&s===this.entryId&&(this._error=d.join(" \xB7 ")),this._busy=!1}}async _download(e){await this._signed(()=>gr(this.hass,e.id,e.filename||e.title||"document"))}async _preview(e){if(this._isImage(e)){this._lightboxDoc=e.id;let t=this._thumbs[e.id];t?this._lightboxUrl=t:await this._signed(async()=>{this._lightboxUrl=await this._sign(e)});return}await this._signed(()=>Qe(this.hass,e.id))}_openDoc(e){e.kind==="file"?this._preview(e):pe(e.url)&&window.open(e.url,"_blank","noopener")}_startEdit(e){this._editingId=e.id,this._editTitle=e.title||"",this._editCategory=this._category_of(e),this._editDescription=e.description||"",this._addingLink=!1,this._error=""}_cancelEdit(){this._editingId=""}_setSort(e){this._sort=rs(e),Q(F.docSort,this._sort)}async _saveEdit(e){let t=(e.tags||[]).filter(s=>!St.includes(s)),n=e.kind==="file"?[this._editCategory,...t]:e.tags??[];await this._write({type:"maintenance_supporter/documents/update",doc_id:e.id,title:this._editTitle.trim()||e.filename||e.url||"",tags:n,description:this._editDescription.trim()},()=>{this._editingId=""})}async _delete(e){let t=fe(e);await br(this.hass,{title:a("delete",this._lang),message:a("doc_delete_confirm",this._lang).replace("{name}",t),confirmText:a("delete",this._lang),danger:!0})&&await this._write({type:"maintenance_supporter/documents/delete",doc_id:e.id})}async _addLink(){let e=this._linkUrl.trim();if(!e)return;let t=this.entryId;await this._write({type:"maintenance_supporter/documents/add_link",entry_id:t,url:e,title:this._linkTitle.trim()||null,description:this._linkDescription.trim()||null},()=>{this._linkUrl="",this._linkTitle="",this._linkDescription="",this._addingLink=!1},"doc_link_not_allowed")}render(){let e=this._lang;return l`
       <div
         class="doc-zone ${this._dragOver?"drag-over":""}"
         @dragover=${this._onDragOver}
@@ -2809,15 +2809,15 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
             <ha-icon icon="mdi:sort"></ha-icon>
             <select class="sort-select" aria-label=${a("doc_sort",e)} .value=${this._sort}
               @change=${t=>this._setSort(t.target.value)}>
-              ${ts.map(t=>l`<option value=${t} ?selected=${t===this._sort}>${a(`doc_sort_${t}`,e)}</option>`)}
+              ${is.map(t=>l`<option value=${t} ?selected=${t===this._sort}>${a(`doc_sort_${t}`,e)}</option>`)}
             </select>
           </div>`:u}
-      ${this._loaded&&this._docs.length>=Kr?l`<div class="doc-filter">
+      ${this._loaded&&this._docs.length>=Gr?l`<div class="doc-filter">
             <ha-icon icon="mdi:magnify"></ha-icon>
             <input type="search" aria-label=${a("doc_search",e)} placeholder=${a("doc_search",e)}
               .value=${this._filter} @input=${t=>this._filter=t.target.value} />
           </div>`:u}
-      ${this._loaded?this._docs.length===0?l`<div class="doc-empty">${a("documents_empty",e)}</div>`:(()=>{let t=this._filter.trim()?Gr(this._docs,this._filter):rl(this._docs,this._sort);return t.length===0?l`<div class="doc-empty">${a("doc_search_none",e)}</div>`:l`<div class="doc-list">${t.map(r=>this._renderDoc(r,e))}</div>`})():l`<div class="doc-empty">${a("loading",e)}</div>`}
+      ${this._loaded?this._docs.length===0?l`<div class="doc-empty">${a("documents_empty",e)}</div>`:(()=>{let t=this._filter.trim()?Yr(this._docs,this._filter):ll(this._docs,this._sort);return t.length===0?l`<div class="doc-empty">${a("doc_search_none",e)}</div>`:l`<div class="doc-list">${t.map(n=>this._renderDoc(n,e))}</div>`})():l`<div class="doc-empty">${a("loading",e)}</div>`}
 
       ${this._lightboxUrl?l`<div class="lightbox top-layer" popover="manual" ${Dt} @click=${()=>this._lightboxUrl=""}>
             <img class="lightbox-img" src=${this._lightboxUrl} @click=${t=>t.stopPropagation()}
@@ -2827,9 +2827,9 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
             </button>
           </div>`:u}
       </div>
-    `}_renderDoc(e,t){if(this._editingId===e.id)return this._renderEdit(e,t);let r=e.kind==="file",s=this._category_of(e),o=r?`${a(`doc_cat_${s}`,t)} \xB7 ${it(e.size,t)}`:a("doc_link_badge",t),c=this._thumbs[e.id];return l`
+    `}_renderDoc(e,t){if(this._editingId===e.id)return this._renderEdit(e,t);let n=e.kind==="file",s=this._category_of(e),o=n?`${a(`doc_cat_${s}`,t)} \xB7 ${it(e.size,t)}`:a("doc_link_badge",t),c=this._thumbs[e.id];return l`
       <div class="doc-row">
-        ${r&&c?l`<img
+        ${n&&c?l`<img
               class="doc-thumb"
               src=${c}
               alt=${e.title||""}
@@ -2837,9 +2837,9 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
               @click=${()=>this._preview(e)}
               @error=${()=>this._resign(e.id,c)}
             />`:l`<ha-icon
-              class="doc-icon ${r?"clickable":""}"
-              icon=${r?Wr[s]:"mdi:link-variant"}
-              @click=${()=>r&&this._preview(e)}
+              class="doc-icon ${n?"clickable":""}"
+              icon=${n?Kr[s]:"mdi:link-variant"}
+              @click=${()=>n&&this._preview(e)}
             ></ha-icon>`}
         <div
           class="doc-info"
@@ -2849,12 +2849,12 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
           @click=${()=>this._openDoc(e)}
           @keydown=${We(()=>this._openDoc(e))}
         >
-          <div class="doc-title">${_e(e)}</div>
+          <div class="doc-title">${fe(e)}</div>
           <div class="doc-meta">${o}</div>
           ${e.description?l`<div class="doc-desc">${e.description}</div>`:u}
         </div>
         <div class="doc-row-actions">
-          ${r?l`
+          ${n?l`
                 <button class="icon-btn" title=${a("doc_open",t)} @click=${()=>this._preview(e)}>
                   <ha-icon icon="mdi:eye-outline"></ha-icon>
                 </button>
@@ -2862,7 +2862,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
                   <ha-icon icon="mdi:download"></ha-icon>
                 </button>`:l`<a
                 class="icon-btn"
-                href=${de(e.url)?e.url:"#"}
+                href=${pe(e.url)?e.url:"#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 title=${a("doc_open",t)}
@@ -2876,7 +2876,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
                 </button>`:u}
         </div>
       </div>
-    `}_renderEdit(e,t){let r=e.kind==="file";return l`
+    `}_renderEdit(e,t){let n=e.kind==="file";return l`
       <div class="doc-row editing">
         <input
           class="edit-title"
@@ -2886,7 +2886,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
           ?disabled=${this._busy}
           @input=${s=>this._editTitle=s.target.value}
         />
-        ${r?l`<select
+        ${n?l`<select
               class="cat-select"
               ?disabled=${this._busy}
               @change=${s=>this._editCategory=s.target.value}
@@ -2908,7 +2908,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
           <ha-icon icon="mdi:close"></ha-icon>
         </button>
       </div>
-    `}};J.styles=[Va,vr,U`
+    `}};ee.styles=[Ga,yr,U`
     :host { display: block; margin: 8px 0 4px; }
     .doc-zone { position: relative; }
     .doc-zone.drag-over {
@@ -3034,49 +3034,49 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
     .icon-btn.danger { color: var(--error-color, #f44336); }
     .icon-btn[disabled] { opacity: 0.4; pointer-events: none; }
     .icon-btn ha-icon { --mdc-icon-size: 20px; }
-  `],_([S({attribute:!1})],J.prototype,"hass",2),_([S({attribute:!1})],J.prototype,"entryId",2),_([S({type:Boolean})],J.prototype,"canWrite",2),_([v()],J.prototype,"_docs",2),_([v()],J.prototype,"_filter",2),_([v()],J.prototype,"_loaded",2),_([v()],J.prototype,"_busy",2),_([v()],J.prototype,"_error",2),_([v()],J.prototype,"_hint",2),_([v()],J.prototype,"_addingLink",2),_([v()],J.prototype,"_linkUrl",2),_([v()],J.prototype,"_linkTitle",2),_([v()],J.prototype,"_category",2),_([v()],J.prototype,"_thumbs",2),_([v()],J.prototype,"_lightboxUrl",2),_([v()],J.prototype,"_editingId",2),_([v()],J.prototype,"_editTitle",2),_([v()],J.prototype,"_editCategory",2),_([v()],J.prototype,"_editDescription",2),_([v()],J.prototype,"_linkDescription",2),_([v()],J.prototype,"_sort",2),_([v()],J.prototype,"_dragOver",2);customElements.get("maintenance-documents-section")||customElements.define("maintenance-documents-section",J);var gd=new Set([8,12,13,14]),nl=i=>i.normalize("NFKC");function qi(i){let n=(i??"").replace(/[\s-]/g,"");if(!/^\p{Nd}+$/u.test(n))return null;let e=nl(n);if(!/^\d+$/.test(e)||!gd.has(e.length))return null;let t=0;for(let r=e.length-2,s=2;r>=0;r--,s++)t+=Number(e[r])*(s%2===0?3:1);return(10-t%10)%10===Number(e[e.length-1])?e:null}function sl(i){return i.padStart(14,"0")}function _d(i){let n=[i.gtin,...i.alt_gtins??[]].filter(e=>typeof e=="string"&&e!=="");return[...new Set(n.map(e=>sl(nl(e))))]}function al(i){return(i??[]).join(", ")}function ol(i){return i.split(/[,;\n]+/).map(n=>n.trim()).filter(Boolean)}function Yr(i,n,e){let t=n.trim();if(!t)return{rows:[...i],code:null};let r=t.toLocaleLowerCase().split(/\s+/).filter(Boolean),s=c=>i.filter(d=>{let p=[...e(d),...c?[d.gtin,...d.alt_gtins??[]]:[]].filter(Boolean).join(" ").toLocaleLowerCase();return r.every(h=>p.includes(h))}),o=qi(t);if(o){let c=sl(o),d=i.filter(h=>_d(h).includes(c));if(d.length)return{rows:d,code:o};let p=s(!1);return p.length?{rows:p,code:null}:{rows:[],code:o}}return{rows:s(!0),code:null}}var Tt=_t(class extends ft{constructor(){super(...arguments),this.key=u}render(i,n){return this.key=i,n}update(i,[n,e]){return n!==this.key&&(Pt(i),this.key=n),e}});function Qr(i,n,e){return a(`part_waiting_${i}`,e).replace("{count}",Y(n,e))}function je(){return _r("ha-dropdown")}var ll=i=>i.filter(n=>!!n);function ht(i,n,e=""){return l`
-    <div class="popup-menu${e?" "+e:""}" role="menu" @keydown=${Wa} @click=${t=>t.stopPropagation()}>
-      ${ll(i).map(t=>t==="divider"?l`<div class="popup-menu-divider"></div>`:l`<div role="menuitem" tabindex="0" class="popup-menu-item${t.cls?" "+t.cls:""}${t.danger?" danger":""}${t.selected?" selected":""}"
-            @click=${()=>{n(),t.action()}}>${t.icon?l`<ha-icon icon=${t.icon}></ha-icon> `:u}${t.label}</div>`)}
-    </div>`}function ke(i,n,e={}){let t=ll(n);return l`
+  `],_([S({attribute:!1})],ee.prototype,"hass",2),_([S({attribute:!1})],ee.prototype,"entryId",2),_([S({type:Boolean})],ee.prototype,"canWrite",2),_([v()],ee.prototype,"_docs",2),_([v()],ee.prototype,"_filter",2),_([v()],ee.prototype,"_loaded",2),_([v()],ee.prototype,"_busy",2),_([v()],ee.prototype,"_error",2),_([v()],ee.prototype,"_hint",2),_([v()],ee.prototype,"_addingLink",2),_([v()],ee.prototype,"_linkUrl",2),_([v()],ee.prototype,"_linkTitle",2),_([v()],ee.prototype,"_category",2),_([v()],ee.prototype,"_thumbs",2),_([v()],ee.prototype,"_lightboxUrl",2),_([v()],ee.prototype,"_editingId",2),_([v()],ee.prototype,"_editTitle",2),_([v()],ee.prototype,"_editCategory",2),_([v()],ee.prototype,"_editDescription",2),_([v()],ee.prototype,"_linkDescription",2),_([v()],ee.prototype,"_sort",2),_([v()],ee.prototype,"_dragOver",2);customElements.get("maintenance-documents-section")||customElements.define("maintenance-documents-section",ee);var xd=new Set([8,12,13,14]),cl=i=>i.normalize("NFKC");function Bi(i){let r=(i??"").replace(/[\s-]/g,"");if(!/^\p{Nd}+$/u.test(r))return null;let e=cl(r);if(!/^\d+$/.test(e)||!xd.has(e.length))return null;let t=0;for(let n=e.length-2,s=2;n>=0;n--,s++)t+=Number(e[n])*(s%2===0?3:1);return(10-t%10)%10===Number(e[e.length-1])?e:null}function dl(i){return i.padStart(14,"0")}function wd(i){let r=[i.gtin,...i.alt_gtins??[]].filter(e=>typeof e=="string"&&e!=="");return[...new Set(r.map(e=>dl(cl(e))))]}function pl(i){return(i??[]).join(", ")}function ul(i){return i.split(/[,;\n]+/).map(r=>r.trim()).filter(Boolean)}function Qr(i,r,e){let t=r.trim();if(!t)return{rows:[...i],code:null};let n=t.toLocaleLowerCase().split(/\s+/).filter(Boolean),s=c=>i.filter(d=>{let p=[...e(d),...c?[d.gtin,...d.alt_gtins??[]]:[]].filter(Boolean).join(" ").toLocaleLowerCase();return n.every(h=>p.includes(h))}),o=Bi(t);if(o){let c=dl(o),d=i.filter(h=>wd(h).includes(c));if(d.length)return{rows:d,code:o};let p=s(!1);return p.length?{rows:p,code:null}:{rows:[],code:o}}return{rows:s(!0),code:null}}var Tt=_t(class extends ft{constructor(){super(...arguments),this.key=u}render(i,r){return this.key=i,r}update(i,[r,e]){return r!==this.key&&(Pt(i),this.key=r),e}});function Xr(i,r,e){return a(`part_waiting_${i}`,e).replace("{count}",Y(r,e))}function je(){return fr("ha-dropdown")}var hl=i=>i.filter(r=>!!r);function ht(i,r,e=""){return l`
+    <div class="popup-menu${e?" "+e:""}" role="menu" @keydown=${Ya} @click=${t=>t.stopPropagation()}>
+      ${hl(i).map(t=>t==="divider"?l`<div class="popup-menu-divider"></div>`:l`<div role="menuitem" tabindex="0" class="popup-menu-item${t.cls?" "+t.cls:""}${t.danger?" danger":""}${t.selected?" selected":""}"
+            @click=${()=>{r(),t.action()}}>${t.icon?l`<ha-icon icon=${t.icon}></ha-icon> `:u}${t.label}</div>`)}
+    </div>`}function ke(i,r,e={}){let t=hl(r);return l`
     <ha-dropdown class=${e.cls??""} placement=${e.placement??"bottom-end"}
-      @wa-select=${r=>{let s=r.detail?.item,o=t[Number(s?.value??s?.getAttribute("value"))];o&&o!=="divider"&&o.action()}}>
+      @wa-select=${n=>{let s=n.detail?.item,o=t[Number(s?.value??s?.getAttribute("value"))];o&&o!=="divider"&&o.action()}}>
       ${i}
-      ${t.map((r,s)=>r==="divider"?l`<wa-divider></wa-divider>`:l`<ha-dropdown-item value=${String(s)} class=${`${r.cls??""}${r.selected?" selected":""}`} variant=${r.danger?"danger":"default"}>
-            ${r.icon?l`<ha-icon slot="icon" icon=${r.icon}></ha-icon>`:u}${r.label}
+      ${t.map((n,s)=>n==="divider"?l`<wa-divider></wa-divider>`:l`<ha-dropdown-item value=${String(s)} class=${`${n.cls??""}${n.selected?" selected":""}`} variant=${n.danger?"danger":"default"}>
+            ${n.icon?l`<ha-icon slot="icon" icon=${n.icon}></ha-icon>`:u}${n.label}
           </ha-dropdown-item>`)}
-    </ha-dropdown>`}var Ee=class extends V{constructor(){super(...arguments);this.canWrite=!1;this._docs=[];this._loaded=!1;this._busy=!1;this._error="";this._attachId="";this._filter="";this._loadedKey="";this._localeReady=!1;this._loadSeq=0}get _lang(){return K(this.hass)}get _refId(){return this.partId||this.taskId||""}get _linkField(){return this.partId?"part_ids":"task_ids"}_movedOn(){return!!this.hass&&!!this.entryId&&!!this._refId&&this._loadedKey!==`${this.entryId}|${this._refId}`}willUpdate(e){super.willUpdate(e),this._movedOn()&&(this._docs=[],this._loaded=!1,this._attachId="",this._filter="",this._error="")}updated(e){super.updated(e),this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate())),this._movedOn()&&(this._loadedKey=`${this.entryId}|${this._refId}`,this._load())}async _load(){let e=++this._loadSeq,t="",r=await B(this,{type:"maintenance_supporter/documents/list",entry_id:this.entryId},{onError:s=>{t=s}});if(e===this._loadSeq){if(t&&(this._error=t),this._loaded=!0,r===void 0){this._docs=[];return}this._docs=r?.documents||[],this._error=""}}async _update(e){this._error="",await B(this,{type:"maintenance_supporter/documents/update",...e},{busy:t=>{this._busy=t},reload:()=>this._load(),onError:t=>{this._error=t}})}async _signed(e){await B(this,e,{onError:t=>{this._error=t}})}_links(e){return e[this._linkField]||[]}_linked(){return this._docs.filter(e=>this._links(e).includes(this._refId))}_available(){return this._docs.filter(e=>!this._links(e).includes(this._refId))}async _setLinks(e,t){await this._update({doc_id:e.id,[this._linkField]:t})}_link(){let e=this._docs.find(t=>t.id===this._attachId);e&&(this._attachId="",this._setLinks(e,[...this._links(e),this._refId]))}_unlink(e){this._setLinks(e,this._links(e).filter(t=>t!==this._refId))}_isPdf(e){return e.mime==="application/pdf"||(e.filename||"").toLowerCase().endsWith(".pdf")}_pageFor(e){return this._isPdf(e)&&this.taskId?e.task_pages?.[this.taskId]:void 0}async _open(e){if(e.kind==="weblink"){de(e.url)&&window.open(e.url,"_blank","noopener");return}let t=this._pageFor(e);await this._signed(()=>Qe(this.hass,e.id,t?`#page=${t}`:""))}async _setPage(e,t){this.taskId&&await this._update({doc_id:e.id,task_pages:{[this.taskId]:t}})}async _download(e){await this._signed(()=>mr(this.hass,e.id,e.filename||e.title||"document"))}render(){if(!this._loaded)return u;let e=this._lang;if(this._docs.length===0)return this._error?l`<div class="task-docs">
+    </ha-dropdown>`}var Ee=class extends V{constructor(){super(...arguments);this.canWrite=!1;this._docs=[];this._loaded=!1;this._busy=!1;this._error="";this._attachId="";this._filter="";this._loadedKey="";this._localeReady=!1;this._loadSeq=0}get _lang(){return G(this.hass)}get _refId(){return this.partId||this.taskId||""}get _linkField(){return this.partId?"part_ids":"task_ids"}_movedOn(){return!!this.hass&&!!this.entryId&&!!this._refId&&this._loadedKey!==`${this.entryId}|${this._refId}`}willUpdate(e){super.willUpdate(e),this._movedOn()&&(this._docs=[],this._loaded=!1,this._attachId="",this._filter="",this._error="")}updated(e){super.updated(e),this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate())),this._movedOn()&&(this._loadedKey=`${this.entryId}|${this._refId}`,this._load())}async _load(){let e=++this._loadSeq,t="",n=await B(this,{type:"maintenance_supporter/documents/list",entry_id:this.entryId},{onError:s=>{t=s}});if(e===this._loadSeq){if(t&&(this._error=t),this._loaded=!0,n===void 0){this._docs=[];return}this._docs=n?.documents||[],this._error=""}}async _update(e){this._error="",await B(this,{type:"maintenance_supporter/documents/update",...e},{busy:t=>{this._busy=t},reload:()=>this._load(),onError:t=>{this._error=t}})}async _signed(e){await B(this,e,{onError:t=>{this._error=t}})}_links(e){return e[this._linkField]||[]}_linked(){return this._docs.filter(e=>this._links(e).includes(this._refId))}_available(){return this._docs.filter(e=>!this._links(e).includes(this._refId))}async _setLinks(e,t){await this._update({doc_id:e.id,[this._linkField]:t})}_link(){let e=this._docs.find(t=>t.id===this._attachId);e&&(this._attachId="",this._setLinks(e,[...this._links(e),this._refId]))}_unlink(e){this._setLinks(e,this._links(e).filter(t=>t!==this._refId))}_isPdf(e){return e.mime==="application/pdf"||(e.filename||"").toLowerCase().endsWith(".pdf")}_pageFor(e){return this._isPdf(e)&&this.taskId?e.task_pages?.[this.taskId]:void 0}async _open(e){if(e.kind==="weblink"){pe(e.url)&&window.open(e.url,"_blank","noopener");return}let t=this._pageFor(e);await this._signed(()=>Qe(this.hass,e.id,t?`#page=${t}`:""))}async _setPage(e,t){this.taskId&&await this._update({doc_id:e.id,task_pages:{[this.taskId]:t}})}async _download(e){await this._signed(()=>gr(this.hass,e.id,e.filename||e.title||"document"))}render(){if(!this._loaded)return u;let e=this._lang;if(this._docs.length===0)return this._error?l`<div class="task-docs">
             <h3><ha-icon icon="mdi:paperclip"></ha-icon> ${a("documents",e)}</h3>
             <div class="tdoc-error">${this._error}</div>
-          </div>`:u;let t=this._linked(),r=this._available();return l`
+          </div>`:u;let t=this._linked(),n=this._available();return l`
       <div class="task-docs">
         <h3><ha-icon icon="mdi:paperclip"></ha-icon> ${a("documents",e)} (${t.length})</h3>
         ${this._error?l`<div class="tdoc-error">${this._error}</div>`:u}
-        ${t.length>=Kr?l`<div class="doc-filter">
+        ${t.length>=Gr?l`<div class="doc-filter">
               <ha-icon icon="mdi:magnify"></ha-icon>
               <input type="search" aria-label=${a("doc_search",e)} placeholder=${a("doc_search",e)}
                 .value=${this._filter} @input=${s=>this._filter=s.target.value} />
             </div>`:u}
-        ${t.length===0?l`<div class="tdoc-empty">${a(this.partId?"doc_part_none":"doc_task_none",e)}</div>`:(()=>{let s=Gr(t,this._filter);return s.length===0?l`<div class="tdoc-empty">${a("doc_search_none",e)}</div>`:l`<div class="tdoc-list">${s.map(o=>this._renderRow(o,e))}</div>`})()}
-        ${this.canWrite&&r.length?je()?l`<div class="tdoc-attach">${ke(l`<button class="tdoc-btn" slot="trigger" type="button" ?disabled=${this._busy}>
+        ${t.length===0?l`<div class="tdoc-empty">${a(this.partId?"doc_part_none":"doc_task_none",e)}</div>`:(()=>{let s=Yr(t,this._filter);return s.length===0?l`<div class="tdoc-empty">${a("doc_search_none",e)}</div>`:l`<div class="tdoc-list">${s.map(o=>this._renderRow(o,e))}</div>`})()}
+        ${this.canWrite&&n.length?je()?l`<div class="tdoc-attach">${ke(l`<button class="tdoc-btn" slot="trigger" type="button" ?disabled=${this._busy}>
                 <ha-icon icon="mdi:link-variant-plus"></ha-icon> ${a("doc_link_existing",e)}
-              </button>`,r.map(s=>({label:_e(s),action:()=>{this._attachId=s.id,this._link()}})),{placement:"bottom-start"})}</div>`:l`<div class="tdoc-attach">
+              </button>`,n.map(s=>({label:fe(s),action:()=>{this._attachId=s.id,this._link()}})),{placement:"bottom-start"})}</div>`:l`<div class="tdoc-attach">
               <select
                 class="tdoc-select"
                 ?disabled=${this._busy}
                 @change=${s=>this._attachId=s.target.value}
               >
                 <option value="" ?selected=${!this._attachId}>${a("doc_link_existing",e)}</option>
-                ${r.map(s=>l`<option value=${s.id} ?selected=${s.id===this._attachId}>${_e(s)}</option>`)}
+                ${n.map(s=>l`<option value=${s.id} ?selected=${s.id===this._attachId}>${fe(s)}</option>`)}
               </select>
               <button class="tdoc-btn" ?disabled=${this._busy||!this._attachId} @click=${this._link}>
                 <ha-icon icon="mdi:link-variant-plus"></ha-icon> ${a("doc_attach",e)}
               </button>
             </div>`:u}
       </div>
-    `}_renderRow(e,t){let r=e.kind==="file",s=this._isPdf(e),o=this._pageFor(e),c=fi(e),d=r?it(e.size,t):a("doc_link_badge",t);return l`
+    `}_renderRow(e,t){let n=e.kind==="file",s=this._isPdf(e),o=this._pageFor(e),c=fi(e),d=n?it(e.size,t):a("doc_link_badge",t);return l`
       <div class="tdoc-row">
-        <ha-icon class="tdoc-icon" icon=${r?Wr[c]:"mdi:link-variant"}></ha-icon>
+        <ha-icon class="tdoc-icon" icon=${n?Kr[c]:"mdi:link-variant"}></ha-icon>
         <div
           class="tdoc-info"
           role="button"
@@ -3085,7 +3085,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
           @click=${()=>this._open(e)}
           @keydown=${We(()=>{this._open(e)})}
         >
-          <div class="tdoc-title">${_e(e)}</div>
+          <div class="tdoc-title">${fe(e)}</div>
           ${e.description?l`<div class="tdoc-desc">${e.description}</div>`:u}
           <div class="tdoc-meta">
             ${d}${o?l` · <span class="tdoc-pagetag">${a("doc_page",t)} ${o}</span>`:u}
@@ -3104,9 +3104,9 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
               @change=${p=>{let h=parseInt(p.target.value,10);this._setPage(e,Number.isFinite(h)&&h>=1?h:0)}}
             />`:u}
         <button class="icon-btn" title=${a("doc_open",t)} @click=${()=>this._open(e)}>
-          <ha-icon icon=${r?"mdi:eye-outline":"mdi:open-in-new"}></ha-icon>
+          <ha-icon icon=${n?"mdi:eye-outline":"mdi:open-in-new"}></ha-icon>
         </button>
-        ${r?l`<button class="icon-btn" title=${a("doc_download",t)} @click=${()=>this._download(e)}>
+        ${n?l`<button class="icon-btn" title=${a("doc_download",t)} @click=${()=>this._download(e)}>
               <ha-icon icon="mdi:download"></ha-icon>
             </button>`:u}
         ${this.canWrite?l`<button class="icon-btn" title=${a("doc_unlink",t)} ?disabled=${this._busy} @click=${()=>this._unlink(e)}>
@@ -3114,7 +3114,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
             </button>`:u}
       </div>
     `}};Ee.styles=U`
-    ${ca}
+    ${pa}
     :host { display: block; }
     .task-docs { margin-top: 20px; }
     h3 {
@@ -3173,11 +3173,11 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
     }
     .tdoc-btn ha-icon { --mdc-icon-size: 18px; }
     .tdoc-btn[disabled] { opacity: 0.5; pointer-events: none; }
-  `,_([S({attribute:!1})],Ee.prototype,"hass",2),_([S({attribute:!1})],Ee.prototype,"entryId",2),_([S({attribute:!1})],Ee.prototype,"taskId",2),_([S({attribute:!1})],Ee.prototype,"partId",2),_([S({type:Boolean})],Ee.prototype,"canWrite",2),_([v()],Ee.prototype,"_docs",2),_([v()],Ee.prototype,"_loaded",2),_([v()],Ee.prototype,"_busy",2),_([v()],Ee.prototype,"_error",2),_([v()],Ee.prototype,"_attachId",2),_([v()],Ee.prototype,"_filter",2);customElements.get("maintenance-task-documents")||customElements.define("maintenance-task-documents",Ee);function fd(i){let n=i.package_size;return typeof n=="number"&&Number.isFinite(n)&&n>0?n:1}var Oe=class extends V{constructor(){super();this.notBooked=!1;this.formOnly=!1;this.current=!1;this._open=!1;this._qty="";this._invalid=!1;this._busy=!1;this._error="";this.addEventListener("click",e=>e.stopPropagation())}get _lang(){return K(this.hass)}firstUpdated(){this.formOnly&&this._start()}focus(){this.shadowRoot?.querySelector("button, input")?.focus()}_askHost(){this.dispatchEvent(new CustomEvent("part-form-open",{detail:{kind:"use"},bubbles:!0,composed:!0}))}_start(){this._qty=String(fd(this.sparePart)),this._invalid=!1,this._error="",this._open=!0,this.updateComplete.then(()=>this.shadowRoot?.querySelector("input")?.select())}_close(){this._open=!1,this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}async _use(){if(this._busy)return;let e=parseFloat(this._qty);if(!Number.isFinite(e)||e<=0){this._invalid=!0;return}this._invalid=!1;let t=await B(this,{type:"maintenance_supporter/part/use",entry_id:this.entryId,part_id:this.sparePart.id,quantity:e},{busy:r=>{this._busy=r},onError:r=>{this._error=r}});t!==void 0&&(this.dispatchEvent(new CustomEvent("part-used",{detail:{partId:this.sparePart.id,stock:t?.stock??0,restoring:t?.restoring??0},bubbles:!0,composed:!0})),this._close())}render(){let e=this._lang;if(!this.formOnly)return l`<button class="use-pill part-pill" title=${a("part_use_hint",e)}
+  `,_([S({attribute:!1})],Ee.prototype,"hass",2),_([S({attribute:!1})],Ee.prototype,"entryId",2),_([S({attribute:!1})],Ee.prototype,"taskId",2),_([S({attribute:!1})],Ee.prototype,"partId",2),_([S({type:Boolean})],Ee.prototype,"canWrite",2),_([v()],Ee.prototype,"_docs",2),_([v()],Ee.prototype,"_loaded",2),_([v()],Ee.prototype,"_busy",2),_([v()],Ee.prototype,"_error",2),_([v()],Ee.prototype,"_attachId",2),_([v()],Ee.prototype,"_filter",2);customElements.get("maintenance-task-documents")||customElements.define("maintenance-task-documents",Ee);function kd(i){let r=i.package_size;return typeof r=="number"&&Number.isFinite(r)&&r>0?r:1}var Oe=class extends V{constructor(){super();this.notBooked=!1;this.formOnly=!1;this.current=!1;this._open=!1;this._qty="";this._invalid=!1;this._busy=!1;this._error="";this.addEventListener("click",e=>e.stopPropagation())}get _lang(){return G(this.hass)}firstUpdated(){this.formOnly&&this._start()}focus(){this.shadowRoot?.querySelector("button, input")?.focus()}_askHost(){this.dispatchEvent(new CustomEvent("part-form-open",{detail:{kind:"use"},bubbles:!0,composed:!0}))}_start(){this._qty=String(kd(this.sparePart)),this._invalid=!1,this._error="",this._open=!0,this.updateComplete.then(()=>this.shadowRoot?.querySelector("input")?.select())}_close(){this._open=!1,this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}async _use(){if(this._busy)return;let e=parseFloat(this._qty);if(!Number.isFinite(e)||e<=0){this._invalid=!0;return}this._invalid=!1;let t=await B(this,{type:"maintenance_supporter/part/use",entry_id:this.entryId,part_id:this.sparePart.id,quantity:e},{busy:n=>{this._busy=n},onError:n=>{this._error=n}});t!==void 0&&(this.dispatchEvent(new CustomEvent("part-used",{detail:{partId:this.sparePart.id,stock:t?.stock??0,restoring:t?.restoring??0},bubbles:!0,composed:!0})),this._close())}render(){let e=this._lang;if(!this.formOnly)return l`<button class="use-pill part-pill" title=${a("part_use_hint",e)}
         aria-expanded=${this.current?"true":"false"}
         @click=${()=>this._askHost()}>
         <ha-icon icon="mdi:package-variant-minus"></ha-icon>${a("part_use",e)}
-      </button>`;if(!this._open)return u;let t=this.sparePart.stock,r=typeof t=="number"&&parseFloat(this._qty)>t;return l`
+      </button>`;if(!this._open)return u;let t=this.sparePart.stock,n=typeof t=="number"&&parseFloat(this._qty)>t;return l`
       <div class="part-form use-form">
         <div class="foot">
           <label class="amount">
@@ -3193,7 +3193,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
                 @input=${s=>this._qty=s.target.value}
                 @keydown=${oi(()=>{this._use()},()=>this._close())}
               />
-              ${this.sparePart.unit?l`<span class="unit">${dr(this.sparePart.unit,e)}</span>`:u}
+              ${this.sparePart.unit?l`<span class="unit">${pr(this.sparePart.unit,e)}</span>`:u}
             </span>
           </label>
           <span class="actions">
@@ -3203,11 +3203,11 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
             </ha-button>
           </span>
         </div>
-        ${r?l`<div class="note over-stock" role="status">${a("part_over_stock",e).replace("{qty}",we(t,this.sparePart.unit,e))}</div>`:u}
+        ${n?l`<div class="note over-stock" role="status">${a("part_over_stock",e).replace("{qty}",we(t,this.sparePart.unit,e))}</div>`:u}
         ${this.notBooked?l`<div class="note">${a("part_use_not_booked",e)}</div>`:u}
         ${this._error?ye("error",this._error):u}
       </div>
-    `}};Oe.styles=[kr,$r,U`
+    `}};Oe.styles=[$r,Sr,U`
     :host {
       display: inline-flex;
       max-width: 100%;
@@ -3248,21 +3248,21 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
     .use-form .over-stock {
       color: color-mix(in srgb, var(--warning-color, #ff9800) 55%, var(--primary-text-color, #212121));
     }
-  `],_([S({attribute:!1})],Oe.prototype,"hass",2),_([S({attribute:!1})],Oe.prototype,"entryId",2),_([S({attribute:!1})],Oe.prototype,"sparePart",2),_([S({type:Boolean})],Oe.prototype,"notBooked",2),_([S({type:Boolean,attribute:"form-only",reflect:!0})],Oe.prototype,"formOnly",2),_([S({type:Boolean,reflect:!0})],Oe.prototype,"current",2),_([v()],Oe.prototype,"_open",2),_([v()],Oe.prototype,"_qty",2),_([v()],Oe.prototype,"_invalid",2),_([v()],Oe.prototype,"_busy",2),_([v()],Oe.prototype,"_error",2);customElements.get("ms-part-use")||customElements.define("ms-part-use",Oe);function bd(i){return xr(i)}var Nt=i=>i.trim()===""?NaN:parseFloat(i),ne=class extends V{constructor(){super();this.currencySymbol="\u20AC";this.onUse=!1;this.formOnly=!1;this.current=!1;this._open=!1;this._qty="";this._price="";this._total="";this._date="";this._dateShown=!1;this._expires="";this._expiresShown=!1;this._expiresAuto=!1;this._notes="";this._notesShown=!1;this._invalid="";this._busy=!1;this._error="";this.addEventListener("click",e=>e.stopPropagation())}get _lang(){return K(this.hass)}firstUpdated(){this.formOnly&&this._start()}focus(){this.shadowRoot?.querySelector("button, input")?.focus()}_askHost(){this.dispatchEvent(new CustomEvent("part-form-open",{detail:{kind:"buy"},bubbles:!0,composed:!0}))}_start(){let e=this.sparePart;this._qty=String(bd(e)),this._price=typeof e.cost=="number"?String(e.cost):"",this._total="",this._followPrice(),this._date=ge(),this._dateShown=!1,this._expires=e.reuse?"":Bn(this._date,e.shelf_life_days),this._expiresAuto=this._expires!=="",this._expiresShown=this._expires!=="",this._notes="",this._notesShown=!1,this._invalid="",this._error="",this._open=!0,this.updateComplete.then(()=>this.shadowRoot?.querySelector("input.qty")?.select())}_close(){this._open=!1,this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}_followPrice(){let e=Nt(this._qty),t=Nt(this._price);Number.isFinite(e)&&Number.isFinite(t)?this._total=String(yr(e*t)):this._price.trim()===""&&(this._total="")}_followTotal(){let e=Nt(this._qty),t=Nt(this._total);Number.isFinite(e)&&e>0&&Number.isFinite(t)?this._price=String(yr(t/e)):this._total.trim()===""&&(this._price="")}async _record(){if(this._busy)return;let e=Nt(this._qty),t=Nt(this._total);if(!Number.isFinite(e)||e<=0){this._invalid="qty";return}if(this._total.trim()!==""&&(!Number.isFinite(t)||t<0)){this._invalid="total";return}if(wa(this.shadowRoot))return;if(this._expires&&this._expires<(this._date||ge())){this._invalid="expires",this._error=a("part_expires_too_early",this._lang);return}this._invalid="";let r={type:"maintenance_supporter/part/purchase",entry_id:this.entryId,part_id:this.sparePart.id,quantity:e};this._total.trim()!==""&&(r.cost=yr(t)),this._date&&this._date!==ge()&&(r.date=this._date),this._expires?r.expires=this._expires:!this.sparePart.reuse&&this.sparePart.shelf_life_days&&(r.expires=null),this._notes.trim()&&(r.notes=this._notes.trim());let s=await B(this,r,{busy:o=>{this._busy=o},onError:o=>{this._error=o}});s!==void 0&&(this.dispatchEvent(new CustomEvent("part-bought",{detail:{partId:this.sparePart.id,stock:s?.stock??0},bubbles:!0,composed:!0})),this._close())}_keys(e){e.target?.tagName==="INPUT"&&oi(()=>{this._record()},()=>this._close())(e)}_add(e){e==="date"?this._dateShown=!0:e==="expires"?this._expiresShown=!0:this._notesShown=!0;let t=e==="notes"?"input.notes-input":`.f.${e==="date"?"bought-on":"expires"} ms-date-field`;this.updateComplete.then(()=>{let r=this.shadowRoot?.querySelector(t);(r?.shadowRoot?.querySelector("input")??r)?.focus()})}render(){let e=this._lang;if(!this.formOnly)return l`<button class="buy-pill part-pill" title=${a("part_bought_hint",e)}
+  `],_([S({attribute:!1})],Oe.prototype,"hass",2),_([S({attribute:!1})],Oe.prototype,"entryId",2),_([S({attribute:!1})],Oe.prototype,"sparePart",2),_([S({type:Boolean})],Oe.prototype,"notBooked",2),_([S({type:Boolean,attribute:"form-only",reflect:!0})],Oe.prototype,"formOnly",2),_([S({type:Boolean,reflect:!0})],Oe.prototype,"current",2),_([v()],Oe.prototype,"_open",2),_([v()],Oe.prototype,"_qty",2),_([v()],Oe.prototype,"_invalid",2),_([v()],Oe.prototype,"_busy",2),_([v()],Oe.prototype,"_error",2);customElements.get("ms-part-use")||customElements.define("ms-part-use",Oe);function $d(i){return wr(i)}var Nt=i=>i.trim()===""?NaN:parseFloat(i),re=class extends V{constructor(){super();this.currencySymbol="\u20AC";this.onUse=!1;this.formOnly=!1;this.current=!1;this._open=!1;this._qty="";this._price="";this._total="";this._date="";this._dateShown=!1;this._expires="";this._expiresShown=!1;this._expiresAuto=!1;this._notes="";this._notesShown=!1;this._invalid="";this._busy=!1;this._error="";this.addEventListener("click",e=>e.stopPropagation())}get _lang(){return G(this.hass)}firstUpdated(){this.formOnly&&this._start()}focus(){this.shadowRoot?.querySelector("button, input")?.focus()}_askHost(){this.dispatchEvent(new CustomEvent("part-form-open",{detail:{kind:"buy"},bubbles:!0,composed:!0}))}_start(){let e=this.sparePart;this._qty=String($d(e)),this._price=typeof e.cost=="number"?String(e.cost):"",this._total="",this._followPrice(),this._date=_e(),this._dateShown=!1,this._expires=e.reuse?"":Un(this._date,e.shelf_life_days),this._expiresAuto=this._expires!=="",this._expiresShown=this._expires!=="",this._notes="",this._notesShown=!1,this._invalid="",this._error="",this._open=!0,this.updateComplete.then(()=>this.shadowRoot?.querySelector("input.qty")?.select())}_close(){this._open=!1,this.dispatchEvent(new CustomEvent("part-form-close",{bubbles:!0,composed:!0}))}_followPrice(){let e=Nt(this._qty),t=Nt(this._price);Number.isFinite(e)&&Number.isFinite(t)?this._total=String(xr(e*t)):this._price.trim()===""&&(this._total="")}_followTotal(){let e=Nt(this._qty),t=Nt(this._total);Number.isFinite(e)&&e>0&&Number.isFinite(t)?this._price=String(xr(t/e)):this._total.trim()===""&&(this._price="")}async _record(){if(this._busy)return;let e=Nt(this._qty),t=Nt(this._total);if(!Number.isFinite(e)||e<=0){this._invalid="qty";return}if(this._total.trim()!==""&&(!Number.isFinite(t)||t<0)){this._invalid="total";return}if($a(this.shadowRoot))return;if(this._expires&&this._expires<(this._date||_e())){this._invalid="expires",this._error=a("part_expires_too_early",this._lang);return}this._invalid="";let n={type:"maintenance_supporter/part/purchase",entry_id:this.entryId,part_id:this.sparePart.id,quantity:e};this._total.trim()!==""&&(n.cost=xr(t)),this._date&&this._date!==_e()&&(n.date=this._date),this._expires?n.expires=this._expires:!this.sparePart.reuse&&this.sparePart.shelf_life_days&&(n.expires=null),this._notes.trim()&&(n.notes=this._notes.trim());let s=await B(this,n,{busy:o=>{this._busy=o},onError:o=>{this._error=o}});s!==void 0&&(this.dispatchEvent(new CustomEvent("part-bought",{detail:{partId:this.sparePart.id,stock:s?.stock??0},bubbles:!0,composed:!0})),this._close())}_keys(e){e.target?.tagName==="INPUT"&&oi(()=>{this._record()},()=>this._close())(e)}_add(e){e==="date"?this._dateShown=!0:e==="expires"?this._expiresShown=!0:this._notesShown=!0;let t=e==="notes"?"input.notes-input":`.f.${e==="date"?"bought-on":"expires"} ms-date-field`;this.updateComplete.then(()=>{let n=this.shadowRoot?.querySelector(t);(n?.shadowRoot?.querySelector("input")??n)?.focus()})}render(){let e=this._lang;if(!this.formOnly)return l`<button class="buy-pill part-pill" title=${a("part_bought_hint",e)}
         aria-expanded=${this.current?"true":"false"}
         @click=${()=>this._askHost()}>
         <ha-icon icon="mdi:cart-plus"></ha-icon>${a("part_bought",e)}
-      </button>`;if(!this._open)return u;let t=this.sparePart,r=typeof t.package_size=="number"&&t.package_size>0?t.package_size:null,s=Nt(this._qty),o=this.currencySymbol,c=!t.reuse,d=[];return this._dateShown||d.push(["date","mdi:calendar-edit",a("part_bought_other_day",e)]),c&&!this._expiresShown&&d.push(["expires","mdi:timer-sand",a("part_expires_add",e)]),this._notesShown||d.push(["notes","mdi:note-plus-outline",a("part_bought_add_note",e)]),l`
+      </button>`;if(!this._open)return u;let t=this.sparePart,n=typeof t.package_size=="number"&&t.package_size>0?t.package_size:null,s=Nt(this._qty),o=this.currencySymbol,c=!t.reuse,d=[];return this._dateShown||d.push(["date","mdi:calendar-edit",a("part_bought_other_day",e)]),c&&!this._expiresShown&&d.push(["expires","mdi:timer-sand",a("part_expires_add",e)]),this._notesShown||d.push(["notes","mdi:note-plus-outline",a("part_bought_add_note",e)]),l`
       <div class="part-form buy-form" @keydown=${p=>this._keys(p)}>
         <div class="grid amounts">
           <label class="f">
-            <span>${r?a("part_bought_packages",e).replace("{size}",we(r,t.unit,e)):a("part_bought_quantity",e)}</span>
+            <span>${n?a("part_bought_packages",e).replace("{size}",we(n,t.unit,e)):a("part_bought_quantity",e)}</span>
             <input class="qty ${this._invalid==="qty"?"invalid":""}" type="number" min="0" step="any" inputmode="decimal"
               .value=${Re(this._qty)}
               @input=${p=>{this._qty=p.target.value,this._followPrice()}} />
           </label>
           <label class="f">
-            <span>${r?a("part_bought_price_package",e):a("part_bought_price_each",e)} (${o})</span>
+            <span>${n?a("part_bought_price_package",e):a("part_bought_price_each",e)} (${o})</span>
             <input class="price" type="number" min="0" step="0.01" inputmode="decimal"
               .value=${Re(this._price)}
               @input=${p=>{this._price=p.target.value,this._followPrice()}} />
@@ -3278,7 +3278,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
               ${this._dateShown?l`<div class="f date bought-on">
                     <span>${a("part_bought_date",e)}</span>
                     <ms-date-field compact kind="date" .hass=${this.hass} .lang=${e} .value=${this._date}
-                      @value-changed=${p=>{this._date=p.detail.value||ge(),this._expiresAuto&&(this._expires=Bn(this._date,t.shelf_life_days))}}></ms-date-field>
+                      @value-changed=${p=>{this._date=p.detail.value||_e(),this._expiresAuto&&(this._expires=Un(this._date,t.shelf_life_days))}}></ms-date-field>
                   </div>`:u}
               ${c&&this._expiresShown?l`<div class="f date expires">
                     <span>${a("part_expires",e)}</span>
@@ -3301,7 +3301,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
         ${this._error?ye("error",this._error):u}
         <div class="foot">
           <span class="adds">
-            ${Number.isFinite(s)&&s>0?a("part_bought_adds",e).replace("{qty}",we(wr(t,s),t.unit,e)):u}
+            ${Number.isFinite(s)&&s>0?a("part_bought_adds",e).replace("{qty}",we(kr(t,s),t.unit,e)):u}
           </span>
           <span class="actions">
             <ha-button size="small" appearance="plain" variant="neutral" class="part-pill cancel" @click=${()=>this._close()}>${a("cancel",e)}</ha-button>
@@ -3311,7 +3311,7 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
           </span>
         </div>
       </div>
-    `}};ne.styles=[kr,$r,U`
+    `}};re.styles=[$r,Sr,U`
     :host {
       display: inline-flex;
       max-width: 100%;
@@ -3331,27 +3331,27 @@ import{a as Vo}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-RENGLGM
     .grid.dates {
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     }
-  `],_([S({attribute:!1})],ne.prototype,"hass",2),_([S({attribute:!1})],ne.prototype,"entryId",2),_([S({attribute:!1})],ne.prototype,"sparePart",2),_([S({attribute:!1})],ne.prototype,"currencySymbol",2),_([S({type:Boolean})],ne.prototype,"onUse",2),_([S({type:Boolean,attribute:"form-only",reflect:!0})],ne.prototype,"formOnly",2),_([S({type:Boolean,reflect:!0})],ne.prototype,"current",2),_([v()],ne.prototype,"_open",2),_([v()],ne.prototype,"_qty",2),_([v()],ne.prototype,"_price",2),_([v()],ne.prototype,"_total",2),_([v()],ne.prototype,"_date",2),_([v()],ne.prototype,"_dateShown",2),_([v()],ne.prototype,"_expires",2),_([v()],ne.prototype,"_expiresShown",2),_([v()],ne.prototype,"_notes",2),_([v()],ne.prototype,"_notesShown",2),_([v()],ne.prototype,"_invalid",2),_([v()],ne.prototype,"_busy",2),_([v()],ne.prototype,"_error",2);customElements.get("ms-part-purchase")||customElements.define("ms-part-purchase",ne);var cl=/^mailto:([^?\s]+@[^?\s]+)(?:\?(.*))?$/i,Xr=i=>{try{return decodeURIComponent(i)}catch{return i}};function dl(i){let n=cl.exec((i??"").trim());return n?Xr(n[1]):null}function vd(i){return(cl.exec(i.trim())?.[2]??"").split("&").filter(Boolean).map(e=>{let t=e.indexOf("=");return t<0?[Xr(e).toLowerCase(),""]:[Xr(e.slice(0,t)).toLowerCase(),Xr(e.slice(t+1))]})}function Zr(i){return!!dl(i.product_url)&&!!i.order_lines?.length}function pl(i){let n=new Map;for(let e of i){if(!Zr(e))continue;let t=dl(e.product_url),r=t.toLowerCase(),s=n.get(r)??{address:t,link:e.product_url,parts:[]};s.parts.push(e),n.set(r,s)}return[...n.values()].map(({address:e,link:t,parts:r})=>{let s=vd(t),o=s.find(([m])=>m==="subject")?.[1]||r.map(m=>m.name).join(", "),c=s.find(([m])=>m==="body")?.[1],d=r.map(m=>m.order_lines.join(`
+  `],_([S({attribute:!1})],re.prototype,"hass",2),_([S({attribute:!1})],re.prototype,"entryId",2),_([S({attribute:!1})],re.prototype,"sparePart",2),_([S({attribute:!1})],re.prototype,"currencySymbol",2),_([S({type:Boolean})],re.prototype,"onUse",2),_([S({type:Boolean,attribute:"form-only",reflect:!0})],re.prototype,"formOnly",2),_([S({type:Boolean,reflect:!0})],re.prototype,"current",2),_([v()],re.prototype,"_open",2),_([v()],re.prototype,"_qty",2),_([v()],re.prototype,"_price",2),_([v()],re.prototype,"_total",2),_([v()],re.prototype,"_date",2),_([v()],re.prototype,"_dateShown",2),_([v()],re.prototype,"_expires",2),_([v()],re.prototype,"_expiresShown",2),_([v()],re.prototype,"_notes",2),_([v()],re.prototype,"_notesShown",2),_([v()],re.prototype,"_invalid",2),_([v()],re.prototype,"_busy",2),_([v()],re.prototype,"_error",2);customElements.get("ms-part-purchase")||customElements.define("ms-part-purchase",re);var ml=/^mailto:([^?\s]+@[^?\s]+)(?:\?(.*))?$/i,Zr=i=>{try{return decodeURIComponent(i)}catch{return i}};function gl(i){let r=ml.exec((i??"").trim());return r?Zr(r[1]):null}function Sd(i){return(ml.exec(i.trim())?.[2]??"").split("&").filter(Boolean).map(e=>{let t=e.indexOf("=");return t<0?[Zr(e).toLowerCase(),""]:[Zr(e.slice(0,t)).toLowerCase(),Zr(e.slice(t+1))]})}function Jr(i){return!!gl(i.product_url)&&!!i.order_lines?.length}function _l(i){let r=new Map;for(let e of i){if(!Jr(e))continue;let t=gl(e.product_url),n=t.toLowerCase(),s=r.get(n)??{address:t,link:e.product_url,parts:[]};s.parts.push(e),r.set(n,s)}return[...r.values()].map(({address:e,link:t,parts:n})=>{let s=Sd(t),o=s.find(([m])=>m==="subject")?.[1]||n.map(m=>m.name).join(", "),c=s.find(([m])=>m==="body")?.[1],d=n.map(m=>m.order_lines.join(`
 `)).join(`
 
 `),h=[["subject",o],...s.filter(([m])=>m!=="subject"&&m!=="body"),["body",c?`${c}
 
-${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join("&");return{address:e,url:`mailto:${e}?${h}`,partIds:r.map(m=>m.id)}})}var yd=["charge","sharpen","clean","dry","refill","restore"],xd=500,wd={name:"",vendor:"",mpn:"",gtin:"",alt_gtins:"",storage_location:"",product_url:"",unit:"",cost:"",stock:"",reuse:"",restoring:"",shelf_life_days:"",cost_mode:"",reorder_threshold:"",restock_quantity:"",package_size:"",auto_buy_task:!0,notes:""},pe=class extends V{constructor(){super(...arguments);this.parts=[];this.canWrite=!1;this.currencySymbol="\u20AC";this.partsCostMode="purchase";this.fleet=!1;this.moveTargets=[];this._editing=null;this._opened=null;this._busy=!1;this._error="";this._formFor=null;this._docsFor=null;this._moveTo="";this._mailPick=new Set;this._booked=new Map;this._shown=[];this._sourceOf=new WeakMap}get _lang(){return K(this.hass)}connectedCallback(){super.connectedCallback(),xe(this._lang).then(()=>this.requestUpdate())}willUpdate(e){super.willUpdate(e),(!this.hasUpdated||e.has("parts")||e.has("_booked"))&&this._layBooked();let t=this._editing?.id;e.has("parts")&&t&&!this.parts.some(r=>r.id===t)&&(this._editing=null,this._moveTo=""),!(!e.has("entryId")||e.get("entryId")===void 0)&&(this._editing=null,this._opened=null,this._moveTo="",this._formFor=null,this._docsFor=null,this._mailPick=new Set,this._error="")}_layBooked(){let e=this._booked;if(e.size){let t=new Set(this.parts),r=new Map([...e].filter(([,s])=>t.has(s.of)));r.size!==e.size&&(this._booked=e=r)}this._shown=e.size?this.parts.map(t=>{let r=e.get(t.id);if(!r)return t;let s={...t,...r.patch};return this._sourceOf.set(s,t),s}):this.parts}_book(e,t){let r=this._sourceOf.get(e)??e;if(!this.parts.includes(r))return;let s=this._booked.get(r.id),o=new Map(this._booked);o.set(r.id,{of:r,patch:{...s?.of===r?s.patch:{},...t}}),this._booked=o}get _mailParts(){let e=this._shown.filter(t=>Zr(t));return e.length>=2?e:[]}_toggleMailPick(e,t){let r=new Set(this._mailPick);t?r.add(e.id):r.delete(e.id),this._mailPick=r}_renderMailBar(e){let t=this._lang,r=pl(e.filter(s=>this._mailPick.has(s.id)));return r.length?l`
+${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join("&");return{address:e,url:`mailto:${e}?${h}`,partIds:n.map(m=>m.id)}})}var Td=["charge","sharpen","clean","dry","refill","restore"],jd=500,Ed={name:"",vendor:"",mpn:"",gtin:"",alt_gtins:"",storage_location:"",product_url:"",unit:"",cost:"",stock:"",reuse:"",restoring:"",shelf_life_days:"",cost_mode:"",reorder_threshold:"",restock_quantity:"",package_size:"",auto_buy_task:!0,notes:""},ue=class extends V{constructor(){super(...arguments);this.parts=[];this.canWrite=!1;this.currencySymbol="\u20AC";this.partsCostMode="purchase";this.fleet=!1;this.moveTargets=[];this._editing=null;this._opened=null;this._busy=!1;this._error="";this._formFor=null;this._docsFor=null;this._moveTo="";this._mailPick=new Set;this._booked=new Map;this._shown=[];this._sourceOf=new WeakMap}get _lang(){return G(this.hass)}connectedCallback(){super.connectedCallback(),xe(this._lang).then(()=>this.requestUpdate())}willUpdate(e){super.willUpdate(e),(!this.hasUpdated||e.has("parts")||e.has("_booked"))&&this._layBooked();let t=this._editing?.id;e.has("parts")&&t&&!this.parts.some(n=>n.id===t)&&(this._editing=null,this._moveTo=""),!(!e.has("entryId")||e.get("entryId")===void 0)&&(this._editing=null,this._opened=null,this._moveTo="",this._formFor=null,this._docsFor=null,this._mailPick=new Set,this._error="")}_layBooked(){let e=this._booked;if(e.size){let t=new Set(this.parts),n=new Map([...e].filter(([,s])=>t.has(s.of)));n.size!==e.size&&(this._booked=e=n)}this._shown=e.size?this.parts.map(t=>{let n=e.get(t.id);if(!n)return t;let s={...t,...n.patch};return this._sourceOf.set(s,t),s}):this.parts}_book(e,t){let n=this._sourceOf.get(e)??e;if(!this.parts.includes(n))return;let s=this._booked.get(n.id),o=new Map(this._booked);o.set(n.id,{of:n,patch:{...s?.of===n?s.patch:{},...t}}),this._booked=o}get _mailParts(){let e=this._shown.filter(t=>Jr(t));return e.length>=2?e:[]}_toggleMailPick(e,t){let n=new Set(this._mailPick);t?n.add(e.id):n.delete(e.id),this._mailPick=n}_renderMailBar(e){let t=this._lang,n=_l(e.filter(s=>this._mailPick.has(s.id)));return n.length?l`
       <div class="mail-bar">
-        ${r.map(s=>l`<a class="mail-order" href=${s.url} target="_blank" rel="noopener noreferrer"
+        ${n.map(s=>l`<a class="mail-order" href=${s.url} target="_blank" rel="noopener noreferrer"
             @click=${()=>setTimeout(()=>{let o=new Set(this._mailPick);for(let c of s.partIds)o.delete(c);this._mailPick=o})}
             ><ha-icon icon="mdi:email-fast-outline"></ha-icon>${a("part_mail_order",t).replace("{n}",Y(s.partIds.length,t,0)).replace("{address}",s.address)}</a>`)}
         <ha-icon-button class="mail-clear" title=${a("part_mail_clear",t)} @click=${()=>this._mailPick=new Set}
           ><ha-icon icon="mdi:close"></ha-icon
         ></ha-icon-button>
       </div>
-    `:u}_notifyChanged(){this.dispatchEvent(new CustomEvent("parts-changed",{bubbles:!0,composed:!0}))}_send(e){return this._error="",B(this,e,{busy:t=>{this._busy=t},onError:t=>{this._error=t}})}_openAdd(){this._editing={...wd},this._opened=null,this._moveTo="",this._formFor=null,this._error="",this._revealEditForm()}async _move(){let e=this._editing;this._busy||!e?.id||!this._moveTo||await this._send({type:"maintenance_supporter/part/move",entry_id:this.entryId,part_id:e.id,target_entry_id:this._moveTo})===void 0||(this._editing=null,this._moveTo="",this._notifyChanged())}_openEdit(e){this._editing={id:e.id,name:e.name,vendor:e.vendor||"",mpn:e.mpn||"",gtin:e.gtin||"",alt_gtins:al(e.alt_gtins),storage_location:e.storage_location||"",product_url:e.product_url||"",unit:dr(e.unit,this._lang)||"",cost:e.cost!=null?String(e.cost):"",stock:e.stock!=null?String(e.stock):"",reuse:e.reuse||"",restoring:e.restoring?String(e.restoring):"",shelf_life_days:e.shelf_life_days!=null?String(e.shelf_life_days):"",cost_mode:e.cost_mode||"",reorder_threshold:e.reorder_threshold!=null?String(e.reorder_threshold):"",restock_quantity:e.restock_quantity!=null?String(e.restock_quantity):"",package_size:e.package_size!=null?String(e.package_size):"",auto_buy_task:!!e.auto_buy_task,notes:e.notes||""},this._opened={...this._editing},this._moveTo="",this._formFor=null,this._error="",this._revealEditForm()}_formValue(e){let t=r=>r.trim()===""?null:Number(r);return{entry_id:this.entryId,name:e.name.trim(),vendor:e.vendor.trim()||null,mpn:e.mpn.trim()||null,gtin:e.gtin.trim()||null,alt_gtins:ol(e.alt_gtins),storage_location:e.storage_location.trim()||null,product_url:e.product_url.trim()||null,unit:ia(e.unit,this._lang),cost:t(e.cost),stock:t(e.stock),reuse:e.reuse||null,...e.reuse?{restoring:t(e.restoring)??0}:{},shelf_life_days:e.reuse?null:t(e.shelf_life_days),...this.fleet?{}:{cost_mode:e.cost_mode||null},reorder_threshold:t(e.reorder_threshold),restock_quantity:t(e.restock_quantity),package_size:t(e.package_size),auto_buy_task:e.auto_buy_task,notes:e.notes.trim()||null}}async _save(){let e=this._editing;if(this._busy||!e||!e.name.trim())return;let t=this._formValue(e),r=this._opened;e.id&&r&&(e.stock===r.stock&&delete t.stock,e.restoring===r.restoring&&e.reuse===r.reuse&&delete t.restoring);let s=e.id?"maintenance_supporter/part/update":"maintenance_supporter/part/create";await this._send(e.id?{type:s,part_id:e.id,...t}:{type:s,...t})!==void 0&&(this._editing=null,this._notifyChanged())}async _delete(e){!await fr(this.hass,{title:a("delete",this._lang),message:a("part_delete_confirm",this._lang).replace("{name}",e.name),confirmText:a("delete",this._lang),danger:!0})||await this._send({type:"maintenance_supporter/part/delete",entry_id:this.entryId,part_id:e.id})===void 0||(this._editing?.id===e.id&&(this._editing=null,this._moveTo=""),this._notifyChanged())}async _restock(e,t){if(this._busy)return;let r=await this._send({type:"maintenance_supporter/part/restock",entry_id:this.entryId,part_id:e.id,delta:t});r!==void 0&&(this._closePartForm(e.id,"adjust"),this._book(e,{stock:r?.stock}),this._notifyChanged())}async _readyAgain(e){if(this._busy)return;let t=await this._send({type:"maintenance_supporter/part/ready_again",entry_id:this.entryId,part_id:e.id});t&&(this._book(e,{stock:t.stock,restoring:t.restoring}),this._notifyChanged())}async _dispose(e,t){if(this._busy)return;let r=await this._send({type:"maintenance_supporter/part/dispose",entry_id:this.entryId,part_id:e.id,quantity:t});r!==void 0&&(this._closePartForm(e.id,"dispose"),r&&(this._book(e,{stock:r.stock,restoring:r.restoring}),this._notifyChanged()))}_onUsed(e,t){this._book(e,{stock:t.stock,restoring:t.restoring}),this._notifyChanged()}_renderUse(e){return!this.canWrite||!(typeof e.stock=="number"&&e.stock>0)?u:l`<ms-part-use
+    `:u}_notifyChanged(){this.dispatchEvent(new CustomEvent("parts-changed",{bubbles:!0,composed:!0}))}_send(e){return this._error="",B(this,e,{busy:t=>{this._busy=t},onError:t=>{this._error=t}})}_openAdd(){this._editing={...Ed},this._opened=null,this._moveTo="",this._formFor=null,this._error="",this._revealEditForm()}async _move(){let e=this._editing;this._busy||!e?.id||!this._moveTo||await this._send({type:"maintenance_supporter/part/move",entry_id:this.entryId,part_id:e.id,target_entry_id:this._moveTo})===void 0||(this._editing=null,this._moveTo="",this._notifyChanged())}_openEdit(e){this._editing={id:e.id,name:e.name,vendor:e.vendor||"",mpn:e.mpn||"",gtin:e.gtin||"",alt_gtins:pl(e.alt_gtins),storage_location:e.storage_location||"",product_url:e.product_url||"",unit:pr(e.unit,this._lang)||"",cost:e.cost!=null?String(e.cost):"",stock:e.stock!=null?String(e.stock):"",reuse:e.reuse||"",restoring:e.restoring?String(e.restoring):"",shelf_life_days:e.shelf_life_days!=null?String(e.shelf_life_days):"",cost_mode:e.cost_mode||"",reorder_threshold:e.reorder_threshold!=null?String(e.reorder_threshold):"",restock_quantity:e.restock_quantity!=null?String(e.restock_quantity):"",package_size:e.package_size!=null?String(e.package_size):"",auto_buy_task:!!e.auto_buy_task,notes:e.notes||""},this._opened={...this._editing},this._moveTo="",this._formFor=null,this._error="",this._revealEditForm()}_formValue(e){let t=n=>n.trim()===""?null:Number(n);return{entry_id:this.entryId,name:e.name.trim(),vendor:e.vendor.trim()||null,mpn:e.mpn.trim()||null,gtin:e.gtin.trim()||null,alt_gtins:ul(e.alt_gtins),storage_location:e.storage_location.trim()||null,product_url:e.product_url.trim()||null,unit:na(e.unit,this._lang),cost:t(e.cost),stock:t(e.stock),reuse:e.reuse||null,...e.reuse?{restoring:t(e.restoring)??0}:{},shelf_life_days:e.reuse?null:t(e.shelf_life_days),...this.fleet?{}:{cost_mode:e.cost_mode||null},reorder_threshold:t(e.reorder_threshold),restock_quantity:t(e.restock_quantity),package_size:t(e.package_size),auto_buy_task:e.auto_buy_task,notes:e.notes.trim()||null}}async _save(){let e=this._editing;if(this._busy||!e||!e.name.trim())return;let t=this._formValue(e),n=this._opened;e.id&&n&&(e.stock===n.stock&&delete t.stock,e.restoring===n.restoring&&e.reuse===n.reuse&&delete t.restoring);let s=e.id?"maintenance_supporter/part/update":"maintenance_supporter/part/create";await this._send(e.id?{type:s,part_id:e.id,...t}:{type:s,...t})!==void 0&&(this._editing=null,this._notifyChanged())}async _delete(e){!await br(this.hass,{title:a("delete",this._lang),message:a("part_delete_confirm",this._lang).replace("{name}",e.name),confirmText:a("delete",this._lang),danger:!0})||await this._send({type:"maintenance_supporter/part/delete",entry_id:this.entryId,part_id:e.id})===void 0||(this._editing?.id===e.id&&(this._editing=null,this._moveTo=""),this._notifyChanged())}async _restock(e,t){if(this._busy)return;let n=await this._send({type:"maintenance_supporter/part/restock",entry_id:this.entryId,part_id:e.id,delta:t});n!==void 0&&(this._closePartForm(e.id,"adjust"),this._book(e,{stock:n?.stock}),this._notifyChanged())}async _readyAgain(e){if(this._busy)return;let t=await this._send({type:"maintenance_supporter/part/ready_again",entry_id:this.entryId,part_id:e.id});t&&(this._book(e,{stock:t.stock,restoring:t.restoring}),this._notifyChanged())}async _dispose(e,t){if(this._busy)return;let n=await this._send({type:"maintenance_supporter/part/dispose",entry_id:this.entryId,part_id:e.id,quantity:t});n!==void 0&&(this._closePartForm(e.id,"dispose"),n&&(this._book(e,{stock:n.stock,restoring:n.restoring}),this._notifyChanged()))}_onUsed(e,t){this._book(e,{stock:t.stock,restoring:t.restoring}),this._notifyChanged()}_renderUse(e){return!this.canWrite||!(typeof e.stock=="number"&&e.stock>0)?u:l`<ms-part-use
       ?current=${this._formFor?.id===e.id&&this._formFor.kind==="use"}
       data-form-trigger=${`${e.id}|use`}
       .hass=${this.hass}
       .entryId=${this.entryId}
       .sparePart=${e}
-    ></ms-part-use>`}_renderPartForm(e){if(!this.canWrite||this._formFor?.id!==e.id)return u;let t=this._lang,r=this._formFor.kind,s=ri(e,this.partsCostMode,this.fleet)==="use",o=()=>this._closePartForm(e.id,r),c=typeof e.package_size=="number"&&e.package_size>0?e.package_size:null,d=typeof e.stock=="number"?e.stock:0,p;return r==="use"?p=l`<ms-part-use
+    ></ms-part-use>`}_renderPartForm(e){if(!this.canWrite||this._formFor?.id!==e.id)return u;let t=this._lang,n=this._formFor.kind,s=ri(e,this.partsCostMode,this.fleet)==="use",o=()=>this._closePartForm(e.id,n),c=typeof e.package_size=="number"&&e.package_size>0?e.package_size:null,d=typeof e.stock=="number"?e.stock:0,p;return n==="use"?p=l`<ms-part-use
         form-only
         .hass=${this.hass}
         .entryId=${this.entryId}
@@ -3359,7 +3359,7 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
         ?notBooked=${s}
         @part-used=${h=>this._onUsed(e,h.detail)}
         @part-form-close=${o}
-      ></ms-part-use>`:r==="buy"?p=l`<ms-part-purchase
+      ></ms-part-use>`:n==="buy"?p=l`<ms-part-purchase
         form-only
         .hass=${this.hass}
         .entryId=${this.entryId}
@@ -3368,12 +3368,12 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
         ?onUse=${s}
         @part-bought=${h=>this._onBought(e,h.detail)}
         @part-form-close=${o}
-      ></ms-part-purchase>`:r==="order"?p=l`<ms-part-quick-form
+      ></ms-part-purchase>`:n==="order"?p=l`<ms-part-quick-form
         data-kind="order"
         .hass=${this.hass}
         .lang=${t}
         .label=${c?a("part_bought_packages",t).replace("{size}",we(c,e.unit,t)):a("part_order_qty",t)}
-        .value=${String(xr(e))}
+        .value=${String(wr(e))}
         .dateLabel=${a("part_order_date",t)}
         .hint=${a("part_order_hint",t)}
         .confirmLabel=${a("part_order_confirm",t)}
@@ -3382,7 +3382,7 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
         .error=${this._error}
         @quick-commit=${h=>this._order(e,h.detail.amount,h.detail.date)}
         @part-form-close=${o}
-      ></ms-part-quick-form>`:r==="dispose"?p=l`<ms-part-quick-form
+      ></ms-part-quick-form>`:n==="dispose"?p=l`<ms-part-quick-form
         data-kind="dispose"
         danger
         .lang=${t}
@@ -3401,7 +3401,7 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
         data-kind="adjust"
         .lang=${t}
         .label=${a("part_adjust_by",t)}
-        .value=${String(wr(e))}
+        .value=${String(kr(e))}
         .unit=${e.unit||""}
         .check=${h=>h!==0}
         .preview=${h=>a("part_adjust_new",t).replace("{qty}",we(Math.max(0,Math.round((d+h)*1e6)/1e6),e.unit,t))}
@@ -3410,17 +3410,17 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
         .error=${this._error}
         @quick-commit=${h=>this._restock(e,h.detail.amount)}
         @part-form-close=${o}
-      ></ms-part-quick-form>`,l`<div class="part-do-form">${Tt(`${e.id}|${r}`,p)}</div>`}get _errorInForm(){let e=this._formFor?.kind;return!!this._editing||e==="order"||e==="dispose"||e==="adjust"}_closePartForm(e,t){let r=this._formFor;if(!r||r.id!==e||r.kind!==t)return;this._formFor=null;let s=`${r.id}|${r.kind}`;this.updateComplete.then(()=>[...this.shadowRoot?.querySelectorAll("[data-form-trigger]")??[]].find(o=>o.dataset.formTrigger===s)?.focus())}_togglePartForm(e,t){let r=this._formFor?.id===e.id&&this._formFor.kind===t;this._formFor=r?null:{id:e.id,kind:t},this._error="",!r&&this.updateComplete.then(()=>this.shadowRoot?.querySelector(".part-do-form")?.scrollIntoView({block:"nearest"}))}_revealEditForm(){this.updateComplete.then(()=>{let e=this.shadowRoot?.querySelector(".part-form");e?.scrollIntoView({block:"nearest"}),e?.querySelector("input")?.focus({preventScroll:!0})})}_onBought(e,t){this._book(e,{stock:t.stock}),this._notifyChanged()}_renderBought(e){return!this.canWrite||typeof e.stock!="number"?u:l`<ms-part-purchase
+      ></ms-part-quick-form>`,l`<div class="part-do-form">${Tt(`${e.id}|${n}`,p)}</div>`}get _errorInForm(){let e=this._formFor?.kind;return!!this._editing||e==="order"||e==="dispose"||e==="adjust"}_closePartForm(e,t){let n=this._formFor;if(!n||n.id!==e||n.kind!==t)return;this._formFor=null;let s=`${n.id}|${n.kind}`;this.updateComplete.then(()=>[...this.shadowRoot?.querySelectorAll("[data-form-trigger]")??[]].find(o=>o.dataset.formTrigger===s)?.focus())}_togglePartForm(e,t){let n=this._formFor?.id===e.id&&this._formFor.kind===t;this._formFor=n?null:{id:e.id,kind:t},this._error="",!n&&this.updateComplete.then(()=>this.shadowRoot?.querySelector(".part-do-form")?.scrollIntoView({block:"nearest"}))}_revealEditForm(){this.updateComplete.then(()=>{let e=this.shadowRoot?.querySelector(".part-form");e?.scrollIntoView({block:"nearest"}),e?.querySelector("input")?.focus({preventScroll:!0})})}_onBought(e,t){this._book(e,{stock:t.stock}),this._notifyChanged()}_renderBought(e){return!this.canWrite||typeof e.stock!="number"?u:l`<ms-part-purchase
       ?current=${this._formFor?.id===e.id&&this._formFor.kind==="buy"}
       data-form-trigger=${`${e.id}|buy`}
       .hass=${this.hass}
       .entryId=${this.entryId}
       .sparePart=${e}
-    ></ms-part-purchase>`}_renderDispose(e,t){let r=this._formFor?.id===e.id&&this._formFor.kind==="dispose";return l`<button class="ready-again dispose ${r?"current":""}" title=${a("part_dispose_hint",t)}
-      aria-expanded=${r?"true":"false"} data-form-trigger=${`${e.id}|dispose`} .disabled=${this._busy}
+    ></ms-part-purchase>`}_renderDispose(e,t){let n=this._formFor?.id===e.id&&this._formFor.kind==="dispose";return l`<button class="ready-again dispose ${n?"current":""}" title=${a("part_dispose_hint",t)}
+      aria-expanded=${n?"true":"false"} data-form-trigger=${`${e.id}|dispose`} .disabled=${this._busy}
       @click=${()=>this._togglePartForm(e,"dispose")}>
       <ha-icon icon="mdi:trash-can-outline"></ha-icon>${a("part_dispose",t)}
-    </button>`}async _order(e,t,r){if(this._busy)return;let s=await this._send({type:"maintenance_supporter/part/order",entry_id:this.entryId,part_id:e.id,quantity:t,...r?{expected_date:r}:{}});s!==void 0&&(this._closePartForm(e.id,"order"),this._book(e,{on_order:s?.on_order??{quantity:t,expected:r||null}}),this._notifyChanged())}async _cancelOrder(e){this._busy||await this._send({type:"maintenance_supporter/part/order_cancel",entry_id:this.entryId,part_id:e.id})===void 0||(this._book(e,{on_order:null}),this._notifyChanged())}_renderOrder(e,t){let r=e.on_order;if(r){let o=It(r,t);return l`<div class="part-waiting part-order">
+    </button>`}async _order(e,t,n){if(this._busy)return;let s=await this._send({type:"maintenance_supporter/part/order",entry_id:this.entryId,part_id:e.id,quantity:t,...n?{expected_date:n}:{}});s!==void 0&&(this._closePartForm(e.id,"order"),this._book(e,{on_order:s?.on_order??{quantity:t,expected:n||null}}),this._notifyChanged())}async _cancelOrder(e){this._busy||await this._send({type:"maintenance_supporter/part/order_cancel",entry_id:this.entryId,part_id:e.id})===void 0||(this._book(e,{on_order:null}),this._notifyChanged())}_renderOrder(e,t){let n=e.on_order;if(n){let o=It(n,t);return l`<div class="part-waiting part-order">
         <span class="waiting-badge order-badge" title=${a("part_order_hint",t)}
           ><ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${o}</span
         >
@@ -3433,28 +3433,28 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
         @click=${()=>this._togglePartForm(e,"order")}>
         <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${a("part_order_btn",t)}
       </button>
-    </div>`}_identLine(e){let t=e.alt_gtins?.length?` +${e.alt_gtins.length}`:"";return[e.vendor,e.mpn?`MPN: ${e.mpn}`:"",e.gtin?`GTIN: ${e.gtin}${t}`:""].filter(Boolean).join(" \xB7 ")}_renderRow(e,t=!1){let r=this._lang,s=e.stock!==null&&e.stock!==void 0,o=this._identLine(e),c=this._docsFor===e.id,d=this._renderUse(e),p=this._renderBought(e),h=this._renderOrder(e,r),m=this._renderPartForm(e);return l`
+    </div>`}_identLine(e){let t=e.alt_gtins?.length?` +${e.alt_gtins.length}`:"";return[e.vendor,e.mpn?`MPN: ${e.mpn}`:"",e.gtin?`GTIN: ${e.gtin}${t}`:""].filter(Boolean).join(" \xB7 ")}_renderRow(e,t=!1){let n=this._lang,s=e.stock!==null&&e.stock!==void 0,o=this._identLine(e),c=this._docsFor===e.id,d=this._renderUse(e),p=this._renderBought(e),h=this._renderOrder(e,n),m=this._renderPartForm(e);return l`
       <div class="part-row ${e.is_low?"low":""} ${m!==u?"form-open":""}">
-        ${t?Zr(e)?X({inputCls:"mail-pick",title:a("part_mail_pick",r),checked:this._mailPick.has(e.id),onChange:g=>this._toggleMailPick(e,g.target.checked)},u):l`<span class="mail-pick"></span>`:u}
+        ${t?Jr(e)?X({inputCls:"mail-pick",title:a("part_mail_pick",n),checked:this._mailPick.has(e.id),onChange:g=>this._toggleMailPick(e,g.target.checked)},u):l`<span class="mail-pick"></span>`:u}
         <ha-icon class="part-icon" icon=${e.is_low?"mdi:cart-arrow-down":"mdi:package-variant-closed"}></ha-icon>
         <div class="part-main">
           <div class="part-name">
-            ${Fs(e.shopping_url)?l`<a href=${e.shopping_url} target="_blank" rel="noopener noreferrer">${e.name}</a>`:e.name}
+            ${qs(e.shopping_url)?l`<a href=${e.shopping_url} target="_blank" rel="noopener noreferrer">${e.name}</a>`:e.name}
             ${s?l`<span class="stock-badge ${e.is_low?"low":""}"
-                  >${we(e.stock,e.unit,r)}${e.reorder_threshold!=null?l`<span class="threshold">/${Y(e.reorder_threshold,r)}</span>`:u}</span
+                  >${we(e.stock,e.unit,n)}${e.reorder_threshold!=null?l`<span class="threshold">/${Y(e.reorder_threshold,n)}</span>`:u}</span
                 >`:u}
-            ${s?li(e.batches,e.unit,r):u}
+            ${s?li(e.batches,e.unit,n):u}
           </div>
           ${s&&e.reuse&&(e.restoring??0)>0?l`<div class="part-waiting">
-                <span class="waiting-badge">${Qr(e.reuse,e.restoring,r)}</span>
-                ${this.canWrite?l`<button class="ready-again" title=${a("part_ready_again_hint",r)} .disabled=${this._busy}
+                <span class="waiting-badge">${Xr(e.reuse,e.restoring,n)}</span>
+                ${this.canWrite?l`<button class="ready-again" title=${a("part_ready_again_hint",n)} .disabled=${this._busy}
                         @click=${()=>this._readyAgain(e)}>
-                        <ha-icon icon="mdi:check"></ha-icon>${a(`part_reuse_${e.reuse}`,r)}
+                        <ha-icon icon="mdi:check"></ha-icon>${a(`part_reuse_${e.reuse}`,n)}
                       </button>
-                      ${this._renderDispose(e,r)}`:u}
+                      ${this._renderDispose(e,n)}`:u}
               </div>`:u}
           ${(e.short_for??[]).map(g=>l`<div class="part-short-for">
-              <ha-icon icon="mdi:timer-sand-complete"></ha-icon>${a("part_short_for_task",r).replace("{task}",g.task_name).replace("{date}",F(g.due,r)).replace("{usable}",we(g.usable,e.unit,r)).replace("{needed}",we(g.needed,e.unit,r))}
+              <ha-icon icon="mdi:timer-sand-complete"></ha-icon>${a("part_short_for_task",n).replace("{task}",g.task_name).replace("{date}",N(g.due,n)).replace("{usable}",we(g.usable,e.unit,n)).replace("{needed}",we(g.needed,e.unit,n))}
             </div>`)}
           ${d!==u||p!==u||h!==u?l`<div class="part-do"
                 @part-form-open=${g=>this._togglePartForm(e,g.detail.kind)}
@@ -3467,24 +3467,24 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
           ${e.notes?l`<div class="part-notes">${di(e.notes)}</div>`:u}
         </div>
         <ha-icon-button
-          title=${a("documents",r)}
+          title=${a("documents",n)}
           class=${c?"docs-open":""}
           @click=${()=>this._docsFor=c?null:e.id}
           ><ha-icon icon="mdi:paperclip"></ha-icon
         ></ha-icon-button>
         ${this.canWrite?l`
               <ha-icon-button
-                title=${a("part_restock",r)}
+                title=${a("part_restock",n)}
                 class=${this._formFor?.id===e.id&&this._formFor.kind==="adjust"?"docs-open":""}
                 data-form-trigger=${`${e.id}|adjust`}
                 .disabled=${this._busy}
                 @click=${()=>this._togglePartForm(e,"adjust")}
                 ><ha-icon icon="mdi:plus-minus-variant"></ha-icon
               ></ha-icon-button>
-              <ha-icon-button title=${a("edit",r)} .disabled=${this._busy} @click=${()=>this._openEdit(e)}
+              <ha-icon-button title=${a("edit",n)} .disabled=${this._busy} @click=${()=>this._openEdit(e)}
                 ><ha-icon icon="mdi:pencil"></ha-icon
               ></ha-icon-button>
-              <ha-icon-button title=${a("delete",r)} .disabled=${this._busy} @click=${()=>this._delete(e)}
+              <ha-icon-button title=${a("delete",n)} .disabled=${this._busy} @click=${()=>this._delete(e)}
                 ><ha-icon icon="mdi:delete-outline"></ha-icon
               ></ha-icon-button>
             `:u}
@@ -3498,17 +3498,17 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
               .canWrite=${this.canWrite}
             ></maintenance-task-documents>
           </div>`:u}
-    `}_field(e,t,r={}){let s=this._editing;return l`
-      <label class="form-field ${r.wide?"wide":""}">
+    `}_field(e,t,n={}){let s=this._editing;return l`
+      <label class="form-field ${n.wide?"wide":""}">
         <span>${e}</span>
         <input
-          type=${r.type||"text"}
+          type=${n.type||"text"}
           .value=${Re(String(s[t]??""))}
-          placeholder=${r.placeholder||""}
+          placeholder=${n.placeholder||""}
           @input=${o=>{this._editing[t]=o.target.value,this.requestUpdate()}}
         />
       </label>
-    `}_renderCostMode(e){let t=this._editing,r=s=>a(s==="use"?"settings_parts_cost_use":"settings_parts_cost_purchase",e);return l`
+    `}_renderCostMode(e){let t=this._editing,n=s=>a(s==="use"?"settings_parts_cost_use":"settings_parts_cost_purchase",e);return l`
       <label class="form-field span-2">
         <span>${a("part_cost_mode",e)}</span>
         <select
@@ -3516,9 +3516,9 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
           .value=${t.cost_mode}
           @change=${s=>{this._editing={...this._editing,cost_mode:s.target.value}}}
         >
-          <option value="" ?selected=${!t.cost_mode}>${a("part_cost_mode_house",e).replace("{mode}",r(this.partsCostMode))}</option>
-          <option value="purchase" ?selected=${t.cost_mode==="purchase"}>${r("purchase")}</option>
-          <option value="use" ?selected=${t.cost_mode==="use"}>${r("use")}</option>
+          <option value="" ?selected=${!t.cost_mode}>${a("part_cost_mode_house",e).replace("{mode}",n(this.partsCostMode))}</option>
+          <option value="purchase" ?selected=${t.cost_mode==="purchase"}>${n("purchase")}</option>
+          <option value="use" ?selected=${t.cost_mode==="use"}>${n("use")}</option>
         </select>
       </label>
       <div class="form-hint">${a("part_cost_mode_hint",e)}</div>
@@ -3545,10 +3545,10 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
             <select
               class="reuse-select"
               .value=${t.reuse}
-              @change=${r=>{this._editing={...this._editing,reuse:r.target.value}}}
+              @change=${n=>{this._editing={...this._editing,reuse:n.target.value}}}
             >
               <option value="" ?selected=${!t.reuse}>${a("part_reuse_none",e)}</option>
-              ${yd.map(r=>l`<option value=${r} ?selected=${t.reuse===r}>${a(`part_reuse_${r}`,e)}</option>`)}
+              ${Td.map(n=>l`<option value=${n} ?selected=${t.reuse===n}>${a(`part_reuse_${n}`,e)}</option>`)}
             </select>
           </label>
           ${t.reuse?this._field(a("part_restoring",e),"restoring",{type:"number"}):u}
@@ -3561,7 +3561,7 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
           ${this._field(a("part_cost",e),"cost",{type:"number"})}
           ${this._field(a("part_package_size",e),"package_size",{type:"number"})}
           ${this._field(t.package_size.trim()?a("part_restock_packages",e):a("part_restock_quantity",e),"restock_quantity",{type:"number"})}
-          ${X({cls:"form-field checkbox",checked:t.auto_buy_task,onChange:r=>{this._editing={...t,auto_buy_task:r.target.checked}}},l`<span>${a("part_auto_buy",e)}</span>`)}
+          ${X({cls:"form-field checkbox",checked:t.auto_buy_task,onChange:n=>{this._editing={...t,auto_buy_task:n.target.checked}}},l`<span>${a("part_auto_buy",e)}</span>`)}
           ${t.package_size.trim()?l`<div class="form-hint">${a("part_package_hint",e)}</div>`:u}
           ${this.fleet?u:this._renderCostMode(e)}
         </div>
@@ -3573,9 +3573,9 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
             <span>${a("notes_label",e)}</span>
             <textarea
               rows="2"
-              maxlength=${xd}
+              maxlength=${jd}
               .value=${t.notes}
-              @input=${r=>{this._editing={...this._editing,notes:r.target.value}}}
+              @input=${n=>{this._editing={...this._editing,notes:n.target.value}}}
             ></textarea>
           </label>
           <div class="form-hint">${a("notes_markdown_hint",e)}</div>
@@ -3587,10 +3587,10 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
                   <select
                     class="move-select"
                     .value=${this._moveTo}
-                    @change=${r=>{this._moveTo=r.target.value}}
+                    @change=${n=>{this._moveTo=n.target.value}}
                   >
                     <option value="" ?selected=${!this._moveTo}>${a("part_move_choose",e)}</option>
-                    ${this.moveTargets.map(r=>l`<option value=${r.entry_id} ?selected=${this._moveTo===r.entry_id}>${r.name}</option>`)}
+                    ${this.moveTargets.map(n=>l`<option value=${n.entry_id} ?selected=${this._moveTo===n.entry_id}>${n.name}</option>`)}
                   </select>
                 </label>
                 <ha-button class="move-btn" appearance="plain" .disabled=${this._busy||!this._moveTo} @click=${()=>this._move()}
@@ -3607,14 +3607,14 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
           >
         </div>
       </div>
-    `}_inventoryValue(){let e=0,t=!1;for(let r of this._shown){let s=xa(r),o=typeof r.stock=="number"?r.stock:null;s!==null&&o!==null&&(e+=s*o,t=!0)}return t?e:null}render(){let e=this._lang;if(!this.parts.length&&!this.canWrite)return u;let t=this._mailParts;return l`
+    `}_inventoryValue(){let e=0,t=!1;for(let n of this._shown){let s=ka(n),o=typeof n.stock=="number"?n.stock:null;s!==null&&o!==null&&(e+=s*o,t=!0)}return t?e:null}render(){let e=this._lang;if(!this.parts.length&&!this.canWrite)return u;let t=this._mailParts;return l`
       <div class="section-head">
         <h3>
           <ha-icon icon="mdi:package-variant"></ha-icon>
           ${a("parts_section",e)} (${this.parts.length})
           ${this._inventoryValue()!==null?l`<span class="inventory-value" title=${a("parts_inventory_value",e)}
                 >${a("parts_inventory_value",e)}:
-                ${Z(this._inventoryValue(),this.currencySymbol,e)}</span>`:u}
+                ${J(this._inventoryValue(),this.currencySymbol,e)}</span>`:u}
         </h3>
         ${this.canWrite&&!this._editing?l`<ha-button appearance="plain" @click=${()=>this._openAdd()}>
               <ha-icon icon="mdi:plus"></ha-icon> ${a("part_add",e)}
@@ -3623,8 +3623,8 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
       ${this._error&&!this._errorInForm?ye("error",this._error):u}
       ${this._editing&&!this._editing.id?this._renderForm():u}
       ${this._renderMailBar(t)}
-      ${this._shown.map(r=>this._renderRow(r,t.length>0))}
-    `}};pe.styles=U`
+      ${this._shown.map(n=>this._renderRow(n,t.length>0))}
+    `}};ue.styles=U`
     ${ci}
     /* D#292: too little of it will be good when a task is due */
     .part-short-for {
@@ -4048,31 +4048,31 @@ ${d}`:d]].map(([m,g])=>`${encodeURIComponent(m)}=${encodeURIComponent(g)}`).join
       font-size: 13px;
       margin: 4px 0;
     }
-  `,_([S({attribute:!1})],pe.prototype,"hass",2),_([S({attribute:!1})],pe.prototype,"entryId",2),_([S({attribute:!1})],pe.prototype,"parts",2),_([S({type:Boolean})],pe.prototype,"canWrite",2),_([S({attribute:!1})],pe.prototype,"currencySymbol",2),_([S({attribute:!1})],pe.prototype,"partsCostMode",2),_([S({type:Boolean})],pe.prototype,"fleet",2),_([S({attribute:!1})],pe.prototype,"moveTargets",2),_([v()],pe.prototype,"_editing",2),_([v()],pe.prototype,"_busy",2),_([v()],pe.prototype,"_error",2),_([v()],pe.prototype,"_formFor",2),_([v()],pe.prototype,"_docsFor",2),_([v()],pe.prototype,"_moveTo",2),_([v()],pe.prototype,"_mailPick",2),_([v()],pe.prototype,"_booked",2);customElements.get("maintenance-parts-section")||customElements.define("maintenance-parts-section",pe);var Jr={readings:!0,parts:!0,photos:!0,documents:!0,checklist:!0,notes:!0,costs:!0,person:!0,refs:!0,qr:!1,bare:!0,docDescriptions:!0};function kd(i){return!!(i.notes&&i.notes.trim()||i.cost!=null||i.duration!=null||i.readings.length||i.parts.length||i.photoIds.length||i.checklist||i.result)}var $d=6;function ul(i,n,e,t,r,s,o,c={}){let d=c.options??{layout:"chronological",include:Jr},p=d.include,h=c.data??{objectRef:null,tasks:[],photos:{},fmtNumber:C=>String(C)},m=n.filter(C=>C.type==="completed"&&(p.bare!==!1||kd(C))),{totalCost:g}=Or(m),f=C=>p.refs&&h.objectRef&&C.taskRefNo!=null&&C.refNo!=null?`${h.objectRef}.${C.taskRefNo}-${C.refNo}`:null,k=C=>p.refs&&h.objectRef&&C.taskRefNo!=null?`${h.objectRef}.${C.taskRefNo}`:null,w=[[e.refNumber,p.refs&&h.objectRef?`#${h.objectRef}`:null],[e.manufacturer,i.manufacturer],[e.model,i.model],[e.serial,i.serial_number],[e.installed,i.installation_date?t(i.installation_date):null]].filter(([,C])=>C).map(([C,$])=>`<div class="meta-row"><span>${O(C)}</span><strong>${O($)}</strong></div>`).join(""),T=C=>{let $=[];if(p.readings&&C.readings.length){let L=C.readings.map(N=>{let W=`${h.fmtNumber(N.value)}${N.unit?` ${O(N.unit)}`:""}`,ee=N.delta!=null?` <span class="delta">(${N.delta>=0?"+":"\u2212"}${h.fmtNumber(Math.abs(N.delta))})</span>`:"";return`${N.name?`${O(N.name)}: `:""}${W}${ee}`});$.push(`<div class="fact"><span class="k">${O(e.readings)}</span>${L.join(" \xB7 ")}</div>`)}if(p.parts&&C.parts.length&&$.push(`<div class="fact"><span class="k">${O(e.parts)}</span>${C.parts.map(L=>`${O(L.name)} \xD7 ${h.fmtNumber(L.quantity)}`).join(", ")}</div>`),p.checklist&&C.checklist&&$.push(`<div class="fact"><span class="k">${O(e.checklist)}</span>${C.checklist.done}/${C.checklist.total}</div>`),p.photos&&C.photoIds.length){let L=C.photoIds.slice(0,$d),N=L.map(ee=>{let se=h.photos[ee],M=se?.name||ee.slice(0,8);return se?.url?`<figure class="photo"><img src="${O(se.url)}" alt="" /><figcaption>${O(M)}</figcaption></figure>`:`<figure class="photo"><figcaption>${O(M)}</figcaption></figure>`}),W=C.photoIds.length>L.length?`<span class="more">+${C.photoIds.length-L.length}</span>`:"";$.push(`<div class="fact"><span class="k">${O(e.photos)}</span><div class="photos">${N.join("")}${W}</div></div>`)}return $.length?`<div class="details">${$.join("")}</div>`:""},x=C=>[C.result?e.results[C.result]:null,p.notes?pi(C.notes):null,p.person&&C.completedBy?`${e.completedBy}: ${C.completedBy}`:null].filter(Boolean).join(" \xB7 "),b=C=>p.costs?`<td class="num">${C.cost!=null?O(s(C.cost)):O(e.none)}</td>
-        <td class="num">${C.duration!=null?O(r(C.duration)):O(e.none)}</td>`:"",j=C=>C?`<span class="ref">#${O(C)}</span>`:"",y=p.costs?5:3,P=C=>`<thead><tr>
+  `,_([S({attribute:!1})],ue.prototype,"hass",2),_([S({attribute:!1})],ue.prototype,"entryId",2),_([S({attribute:!1})],ue.prototype,"parts",2),_([S({type:Boolean})],ue.prototype,"canWrite",2),_([S({attribute:!1})],ue.prototype,"currencySymbol",2),_([S({attribute:!1})],ue.prototype,"partsCostMode",2),_([S({type:Boolean})],ue.prototype,"fleet",2),_([S({attribute:!1})],ue.prototype,"moveTargets",2),_([v()],ue.prototype,"_editing",2),_([v()],ue.prototype,"_busy",2),_([v()],ue.prototype,"_error",2),_([v()],ue.prototype,"_formFor",2),_([v()],ue.prototype,"_docsFor",2),_([v()],ue.prototype,"_moveTo",2),_([v()],ue.prototype,"_mailPick",2),_([v()],ue.prototype,"_booked",2);customElements.get("maintenance-parts-section")||customElements.define("maintenance-parts-section",ue);var en={readings:!0,parts:!0,photos:!0,documents:!0,checklist:!0,notes:!0,costs:!0,person:!0,refs:!0,qr:!1,bare:!0,docDescriptions:!0};function Od(i){return!!(i.notes&&i.notes.trim()||i.cost!=null||i.duration!=null||i.readings.length||i.parts.length||i.photoIds.length||i.checklist||i.result)}var Cd=6;function fl(i,r,e,t,n,s,o,c={}){let d=c.options??{layout:"chronological",include:en},p=d.include,h=c.data??{objectRef:null,tasks:[],photos:{},fmtNumber:C=>String(C)},m=r.filter(C=>C.type==="completed"&&(p.bare!==!1||Od(C))),{totalCost:g}=Cr(m),f=C=>p.refs&&h.objectRef&&C.taskRefNo!=null&&C.refNo!=null?`${h.objectRef}.${C.taskRefNo}-${C.refNo}`:null,w=C=>p.refs&&h.objectRef&&C.taskRefNo!=null?`${h.objectRef}.${C.taskRefNo}`:null,k=[[e.refNumber,p.refs&&h.objectRef?`#${h.objectRef}`:null],[e.manufacturer,i.manufacturer],[e.model,i.model],[e.serial,i.serial_number],[e.installed,i.installation_date?t(i.installation_date):null]].filter(([,C])=>C).map(([C,$])=>`<div class="meta-row"><span>${O(C)}</span><strong>${O($)}</strong></div>`).join(""),T=C=>{let $=[];if(p.readings&&C.readings.length){let L=C.readings.map(I=>{let W=`${h.fmtNumber(I.value)}${I.unit?` ${O(I.unit)}`:""}`,se=I.delta!=null?` <span class="delta">(${I.delta>=0?"+":"\u2212"}${h.fmtNumber(Math.abs(I.delta))})</span>`:"";return`${I.name?`${O(I.name)}: `:""}${W}${se}`});$.push(`<div class="fact"><span class="k">${O(e.readings)}</span>${L.join(" \xB7 ")}</div>`)}if(p.parts&&C.parts.length&&$.push(`<div class="fact"><span class="k">${O(e.parts)}</span>${C.parts.map(L=>`${O(L.name)} \xD7 ${h.fmtNumber(L.quantity)}`).join(", ")}</div>`),p.checklist&&C.checklist&&$.push(`<div class="fact"><span class="k">${O(e.checklist)}</span>${C.checklist.done}/${C.checklist.total}</div>`),p.photos&&C.photoIds.length){let L=C.photoIds.slice(0,Cd),I=L.map(se=>{let Ae=h.photos[se],te=Ae?.name||se.slice(0,8);return Ae?.url?`<figure class="photo"><img src="${O(Ae.url)}" alt="" /><figcaption>${O(te)}</figcaption></figure>`:`<figure class="photo"><figcaption>${O(te)}</figcaption></figure>`}),W=C.photoIds.length>L.length?`<span class="more">+${C.photoIds.length-L.length}</span>`:"";$.push(`<div class="fact"><span class="k">${O(e.photos)}</span><div class="photos">${I.join("")}${W}</div></div>`)}return $.length?`<div class="details">${$.join("")}</div>`:""},y=C=>[C.result?e.results[C.result]:null,p.notes?pi(C.notes):null,p.person&&C.completedBy?`${e.completedBy}: ${C.completedBy}`:null].filter(Boolean).join(" \xB7 "),b=C=>p.costs?`<td class="num">${C.cost!=null?O(s(C.cost)):O(e.none)}</td>
+        <td class="num">${C.duration!=null?O(n(C.duration)):O(e.none)}</td>`:"",E=C=>C?`<span class="ref">#${O(C)}</span>`:"",x=p.costs?5:3,P=C=>`<thead><tr>
     <th>${O(e.colDate)}</th>
     ${C?`<th>${O(e.colTask)}</th>`:"<th></th>"}
     ${p.costs?`<th class="num">${O(e.colCost)}</th><th class="num">${O(e.colDuration)}</th>`:""}
     <th>${O(e.colNotes)}</th>
-  </tr></thead>`,E=(C,$)=>{let L=x(C),N=T(C),W=$?O(C.phaseName?`${C.taskName} \xB7 ${C.phaseName}`:C.taskName):O(C.phaseName||"");return`<tr class="entry">
-        <td class="nowrap">${O(t(C.timestamp))}${j(f(C))}</td>
-        <td>${$?`${W} ${j(k(C))}`:W}</td>
+  </tr></thead>`,j=(C,$)=>{let L=y(C),I=T(C),W=$?O(C.phaseName?`${C.taskName} \xB7 ${C.phaseName}`:C.taskName):O(C.phaseName||"");return`<tr class="entry">
+        <td class="nowrap">${O(t(C.timestamp))}${E(f(C))}</td>
+        <td>${$?`${W} ${E(w(C))}`:W}</td>
         ${b(C)}
-        <td class="notes">${O(L)||(N?"":O(e.none))}</td>
-      </tr>${N?`<tr class="entry-details"><td colspan="${y}" class="details-cell">${N}</td></tr>`:""}`},A;if(d.layout==="by_task"){let C=new Map(h.tasks.map(N=>[N.id,N])),$=[...h.tasks.map(N=>N.id)];for(let N of m)$.includes(N.taskId)||$.push(N.taskId);A=`${$.map(N=>{let W=m.filter(le=>le.taskId===N);if(!W.length)return"";let ee=C.get(N),se=ee?.name||W[0].taskName,M=p.refs?ee?.ref??k(W[0]):null,te=p.documents&&ee?.documents.length?`<div class="fact"><span class="k">${O(e.documents)}</span>${ee.documents.map(le=>`${O(le.title)}${le.page?` (${O(e.page(le.page))})`:""}${p.docDescriptions!==!1&&le.description?` \u2014 <span class="doc-desc">${O(le.description)}</span>`:""}`).join(", ")}</div>`:"",be=p.qr&&ee?.qrDataUri?`<figure class="qr"><img src="${O(ee.qrDataUri)}" alt="" /><figcaption>${O(e.scanHint)}</figcaption></figure>`:"",qe=W.reduce((le,I)=>le+(I.cost??0),0);return`<section class="task">
+        <td class="notes">${O(L)||(I?"":O(e.none))}</td>
+      </tr>${I?`<tr class="entry-details"><td colspan="${x}" class="details-cell">${I}</td></tr>`:""}`},z;if(d.layout==="by_task"){let C=new Map(h.tasks.map(I=>[I.id,I])),$=[...h.tasks.map(I=>I.id)];for(let I of m)$.includes(I.taskId)||$.push(I.taskId);z=`${$.map(I=>{let W=m.filter(de=>de.taskId===I);if(!W.length)return"";let se=C.get(I),Ae=se?.name||W[0].taskName,te=p.refs?se?.ref??w(W[0]):null,D=p.documents&&se?.documents.length?`<div class="fact"><span class="k">${O(e.documents)}</span>${se.documents.map(de=>`${O(de.title)}${de.page?` (${O(e.page(de.page))})`:""}${p.docDescriptions!==!1&&de.description?` \u2014 <span class="doc-desc">${O(de.description)}</span>`:""}`).join(", ")}</div>`:"",le=p.qr&&se?.qrDataUri?`<figure class="qr"><img src="${O(se.qrDataUri)}" alt="" /><figcaption>${O(e.scanHint)}</figcaption></figure>`:"",oe=W.reduce((de,A)=>de+(A.cost??0),0);return`<section class="task">
   <div class="task-head">
     <div class="task-title">
-      <h2>${O(se)} ${j(M)}</h2>
-      ${ee?.schedule?`<div class="schedule">${O(ee.schedule)}</div>`:""}
-      ${te}
-      <div class="task-count">${O(e.entriesLabel(W.length))}${p.costs&&qe!==0?` \xB7 ${O(s(qe))}`:""}</div>
+      <h2>${O(Ae)} ${E(te)}</h2>
+      ${se?.schedule?`<div class="schedule">${O(se.schedule)}</div>`:""}
+      ${D}
+      <div class="task-count">${O(e.entriesLabel(W.length))}${p.costs&&oe!==0?` \xB7 ${O(s(oe))}`:""}</div>
     </div>
-    ${be}
+    ${le}
   </div>
   <table>
     ${P(!1)}
     <tbody>
-${W.map(le=>E(le,!1)).join(`
+${W.map(de=>j(de,!1)).join(`
 `)}
     </tbody>
   </table>
@@ -4083,10 +4083,10 @@ ${W.map(le=>E(le,!1)).join(`
     <td>${O(e.totalLabel)}</td>
     <td class="num">${p.costs?O(s(g)):""}</td>
   </tr></tfoot>
-</table>`}else A=`<table>
+</table>`}else z=`<table>
   ${P(!0)}
   <tbody>
-${m.map(C=>E(C,!0)).join(`
+${m.map(C=>j(C,!0)).join(`
 `)}
   </tbody>
   <tfoot><tr>
@@ -4148,11 +4148,11 @@ ${m.map(C=>E(C,!0)).join(`
 <body>
 <h1>${O(e.title)} \u2014 ${O(i.name)}</h1>
 <p class="sub">${O(e.generated)} ${O(t(o))} \xB7 ${O(e.entriesLabel(m.length))}</p>
-${w?`<div class="meta">${w}</div>`:""}
-${A}
+${k?`<div class="meta">${k}</div>`:""}
+${z}
 ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
 </body>
-</html>`}var Sd=60,fe=class extends V{constructor(){super(...arguments);this.entryId="";this.object=null;this.tasks=[];this.currencySymbol="\u20AC";this.userName=()=>null;this._filterTask="";this._from="";this._to="";this._expanded=!1;this._printOpen=!1;this._printLayout="chronological";this._printInclude={...Jr};this._printing=!1;this._loadedFor=null;this._histories=new eo(this);this._localeReady=!1}connectedCallback(){super.connectedCallback();try{let e=JSON.parse(re(z.printOptions)||"null");(e?.layout==="by_task"||e?.layout==="chronological")&&(this._printLayout=e.layout),e?.include&&typeof e.include=="object"&&(this._printInclude={...Jr,...e.include})}catch{}}_savePrintOptions(){Q(z.printOptions,JSON.stringify({layout:this._printLayout,include:this._printInclude}))}_toggleInclude(e,t){this._printInclude={...this._printInclude,[e]:t},this._savePrintOptions()}get _lang(){return K(this.hass)}willUpdate(e){super.willUpdate(e),this.entryId&&this._loadedFor!==this.entryId&&(this._loadedFor=this.entryId,this._filterTask="",this._from="",this._to=""),this.entryId&&(e.has("entryId")||e.has("tasks")||e.has("hass")&&e.get("hass")===void 0)&&this._histories.sync(this.hass,this.tasks.map(t=>({entryId:this.entryId,task:t})))}updated(e){super.updated(e),!this._localeReady&&this.hass&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate()))}get _entries(){return Za(this.tasks.map(e=>({id:e.id,name:e.name,history:this._histories.historyOf(this.entryId,e),ref_no:e.ref_no,reading_unit:e.reading_unit})))}get _capped(){return this.tasks.some(e=>this._histories.historyOf(this.entryId,e).length>=Ga)}_openTask(e){this.dispatchEvent(new CustomEvent("open-task",{detail:{taskId:e},bubbles:!0,composed:!0}))}async _bookletData(e){let t=this._printInclude,r=this._lang,s=[];if(t.documents||t.photos)try{s=(await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/documents/list",entry_id:this.entryId})).documents||[]}catch{s=[]}let o=new Map;t.qr&&this._printLayout==="by_task"&&await Promise.all(this.tasks.map(async p=>{try{let h=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/qr/generate",entry_id:this.entryId,task_id:p.id,url_mode:"server",action:"view"});h.svg_data_uri&&o.set(p.id,h.svg_data_uri)}catch{}}));let c=this.tasks.map(p=>({id:p.id,name:p.name,ref:Fe(this.object,p),schedule:xt(p,r)||null,documents:s.filter(h=>(h.task_ids||[]).includes(p.id)&&!il(h)).map(h=>({title:_e(h),page:h.task_pages?.[p.id]??null,description:h.description||null})),qrDataUri:o.get(p.id)??null})),d={};if(t.photos){let p=[...new Set(e.filter(m=>m.type==="completed").flatMap(m=>m.photoIds))].slice(0,Sd),h=new Map(s.map(m=>[m.id,m]));await Promise.all(p.map(async m=>{let g=h.get(m),f=g&&_e(g)||m.slice(0,8);try{d[m]={name:f,url:new URL(await hr(this.hass,m),window.location.origin).href}}catch{d[m]={name:f,url:null}}}))}return{tasks:c,photos:d}}_filteredEntries(){return Ja(this._entries,{taskId:this._filterTask||null,from:this._from||null,to:this._to||null})}async _print(){let e=this._lang,t=this.object;if(!t||this._printing)return;let r=gr();this._printing=!0;let s,o;try{await this._histories.settled(),s=this._filteredEntries(),o=await this._bookletData(s)}catch(h){throw r?.close(),h}finally{this._printing=!1}this._printOpen=!1;let c={title:a("service_record_title",e),generated:a("report_generated",e),manufacturer:a("manufacturer",e),model:a("model",e),serial:a("serial_number_label",e),installed:a("installed",e),colDate:a("date",e),colTask:a("task_name",e),colCost:a("cost",e),colDuration:a("duration",e),colNotes:a("notes_label",e),completedBy:a("completed_by",e),totalLabel:a("report_total_cost",e),entriesLabel:h=>`${h} ${a("service_record_entries",e)}`,capNote:a("object_history_cap_note",e),none:"\u2014",readings:a("print_inc_readings",e),parts:a("print_inc_parts",e),photos:a("print_inc_photos",e),documents:a("print_inc_documents",e),checklist:a("print_inc_checklist",e),refNumber:a("ref_number",e),scanHint:a("report_scan_hint",e),page:h=>a("search_page",e).replace("{page}",String(h)),results:{passed:a(si.passed,e),failed:a(si.failed,e)}},d=s.map(h=>({...h,completedBy:Xa(h,m=>this.userName(m),e),notes:h.notes?to(h.notes,e):null})),p=ul(t,d,c,h=>h?F(h,e):"",h=>Ci(h,e),h=>Z(h,this.currencySymbol,e),new Date().toISOString(),{capped:this._capped,options:{layout:this._printLayout,include:this._printInclude},data:{objectRef:Ae(t),tasks:o.tasks,photos:o.photos,fmtNumber:h=>Y(h,e)}});Mi(p,r,e,this.hass)}_renderPrintOptions(){let e=this._lang,t=this._printInclude,r=(o,c,d=!1)=>X({cls:`opt ${d?"disabled":""}`,checked:t[o],disabled:d,onChange:p=>this._toggleInclude(o,p.target.checked)},l`<span>${a(c,e)}</span>`),s=this._printLayout==="by_task";return l`
+</html>`}var Rd=60,be=class extends V{constructor(){super(...arguments);this.entryId="";this.object=null;this.tasks=[];this.currencySymbol="\u20AC";this.userName=()=>null;this._filterTask="";this._from="";this._to="";this._expanded=!1;this._printOpen=!1;this._printLayout="chronological";this._printInclude={...en};this._printing=!1;this._loadedFor=null;this._histories=new ro(this);this._localeReady=!1}connectedCallback(){super.connectedCallback();try{let e=JSON.parse(ie(F.printOptions)||"null");(e?.layout==="by_task"||e?.layout==="chronological")&&(this._printLayout=e.layout),e?.include&&typeof e.include=="object"&&(this._printInclude={...en,...e.include})}catch{}}_savePrintOptions(){Q(F.printOptions,JSON.stringify({layout:this._printLayout,include:this._printInclude}))}_toggleInclude(e,t){this._printInclude={...this._printInclude,[e]:t},this._savePrintOptions()}get _lang(){return G(this.hass)}willUpdate(e){super.willUpdate(e),this.entryId&&this._loadedFor!==this.entryId&&(this._loadedFor=this.entryId,this._filterTask="",this._from="",this._to=""),this.entryId&&(e.has("entryId")||e.has("tasks")||e.has("hass")&&e.get("hass")===void 0)&&this._histories.sync(this.hass,this.tasks.map(t=>({entryId:this.entryId,task:t})))}updated(e){super.updated(e),!this._localeReady&&this.hass&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate()))}get _entries(){return to(this.tasks.map(e=>({id:e.id,name:e.name,history:this._histories.historyOf(this.entryId,e),ref_no:e.ref_no,reading_unit:e.reading_unit})))}get _capped(){return this.tasks.some(e=>this._histories.historyOf(this.entryId,e).length>=Xa)}_openTask(e){this.dispatchEvent(new CustomEvent("open-task",{detail:{taskId:e},bubbles:!0,composed:!0}))}async _bookletData(e){let t=this._printInclude,n=this._lang,s=[];if(t.documents||t.photos)try{s=(await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/documents/list",entry_id:this.entryId})).documents||[]}catch{s=[]}let o=new Map;t.qr&&this._printLayout==="by_task"&&await Promise.all(this.tasks.map(async p=>{try{let h=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/qr/generate",entry_id:this.entryId,task_id:p.id,url_mode:"server",action:"view"});h.svg_data_uri&&o.set(p.id,h.svg_data_uri)}catch{}}));let c=this.tasks.map(p=>({id:p.id,name:p.name,ref:Ne(this.object,p),schedule:xt(p,n)||null,documents:s.filter(h=>(h.task_ids||[]).includes(p.id)&&!ol(h)).map(h=>({title:fe(h),page:h.task_pages?.[p.id]??null,description:h.description||null})),qrDataUri:o.get(p.id)??null})),d={};if(t.photos){let p=[...new Set(e.filter(m=>m.type==="completed").flatMap(m=>m.photoIds))].slice(0,Rd),h=new Map(s.map(m=>[m.id,m]));await Promise.all(p.map(async m=>{let g=h.get(m),f=g&&fe(g)||m.slice(0,8);try{d[m]={name:f,url:new URL(await mr(this.hass,m),window.location.origin).href}}catch{d[m]={name:f,url:null}}}))}return{tasks:c,photos:d}}_filteredEntries(){return io(this._entries,{taskId:this._filterTask||null,from:this._from||null,to:this._to||null})}async _print(){let e=this._lang,t=this.object;if(!t||this._printing)return;let n=_r();this._printing=!0;let s,o;try{await this._histories.settled(),s=this._filteredEntries(),o=await this._bookletData(s)}catch(h){throw n?.close(),h}finally{this._printing=!1}this._printOpen=!1;let c={title:a("service_record_title",e),generated:a("report_generated",e),manufacturer:a("manufacturer",e),model:a("model",e),serial:a("serial_number_label",e),installed:a("installed",e),colDate:a("date",e),colTask:a("task_name",e),colCost:a("cost",e),colDuration:a("duration",e),colNotes:a("notes_label",e),completedBy:a("completed_by",e),totalLabel:a("report_total_cost",e),entriesLabel:h=>`${h} ${a("service_record_entries",e)}`,capNote:a("object_history_cap_note",e),none:"\u2014",readings:a("print_inc_readings",e),parts:a("print_inc_parts",e),photos:a("print_inc_photos",e),documents:a("print_inc_documents",e),checklist:a("print_inc_checklist",e),refNumber:a("ref_number",e),scanHint:a("report_scan_hint",e),page:h=>a("search_page",e).replace("{page}",String(h)),results:{passed:a(si.passed,e),failed:a(si.failed,e)}},d=s.map(h=>({...h,completedBy:eo(h,m=>this.userName(m),e),notes:h.notes?no(h.notes,e):null})),p=fl(t,d,c,h=>h?N(h,e):"",h=>Ci(h,e),h=>J(h,this.currencySymbol,e),new Date().toISOString(),{capped:this._capped,options:{layout:this._printLayout,include:this._printInclude},data:{objectRef:Ie(t),tasks:o.tasks,photos:o.photos,fmtNumber:h=>Y(h,e)}});Mi(p,n,e,this.hass)}_renderPrintOptions(){let e=this._lang,t=this._printInclude,n=(o,c,d=!1)=>X({cls:`opt ${d?"disabled":""}`,checked:t[o],disabled:d,onChange:p=>this._toggleInclude(o,p.target.checked)},l`<span>${a(c,e)}</span>`),s=this._printLayout==="by_task";return l`
       <div class="print-options" role="dialog" aria-label=${a("print_options_title",e)}>
         <div class="po-title">${a("print_options_title",e)}</div>
         <div class="po-group">
@@ -4164,18 +4164,18 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
         </div>
         <div class="po-group">
           <span class="po-label">${a("print_include",e)}</span>
-          ${r("readings","print_inc_readings")}
-          ${r("parts","print_inc_parts")}
-          ${r("photos","print_inc_photos")}
-          ${r("checklist","print_inc_checklist")}
-          ${r("notes","print_inc_notes")}
-          ${r("costs","print_inc_costs")}
-          ${r("person","print_inc_person")}
-          ${r("refs","print_inc_refs")}
-          ${r("bare","print_inc_bare")}
-          ${r("documents","print_inc_documents",!s)}
-          ${r("docDescriptions","print_inc_doc_desc",!s)}
-          ${r("qr","print_inc_qr",!s)}
+          ${n("readings","print_inc_readings")}
+          ${n("parts","print_inc_parts")}
+          ${n("photos","print_inc_photos")}
+          ${n("checklist","print_inc_checklist")}
+          ${n("notes","print_inc_notes")}
+          ${n("costs","print_inc_costs")}
+          ${n("person","print_inc_person")}
+          ${n("refs","print_inc_refs")}
+          ${n("bare","print_inc_bare")}
+          ${n("documents","print_inc_documents",!s)}
+          ${n("docDescriptions","print_inc_doc_desc",!s)}
+          ${n("qr","print_inc_qr",!s)}
         </div>
         <div class="po-actions">
           <ha-button appearance="plain" @click=${()=>{this._printOpen=!1}}>${a("cancel",e)}</ha-button>
@@ -4183,11 +4183,11 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
             ${this._printing?a("loading",e):a("print_button",e)}
           </ha-button>
         </div>
-      </div>`}render(){let e=this._lang;if(!this._entries.length&&!this._histories.loading)return u;let r=this._filteredEntries(),{completed:s,totalCost:o}=Or(r),c=this._expanded?r:r.slice(0,15);return l`
+      </div>`}render(){let e=this._lang;if(!this._entries.length&&!this._histories.loading)return u;let n=this._filteredEntries(),{completed:s,totalCost:o}=Cr(n),c=this._expanded?n:n.slice(0,15);return l`
       <div class="section">
         <h3>
           ${a("object_history_section",e)}
-          <span class="count">${r.length}</span>
+          <span class="count">${n.length}</span>
           ${this._histories.loading?l`<span class="loading-hint">${a("loading",e)}</span>`:u}
           <ha-button appearance="plain" class="print-btn" @click=${()=>{this._printOpen=!this._printOpen}}>
             <ha-icon icon="mdi:printer-outline"></ha-icon>
@@ -4229,35 +4229,35 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
           ></ms-date-field>
         </div>
 
-        ${r.length===0?l`<p class="empty">${a("object_history_empty",e)}</p>`:l`
+        ${n.length===0?l`<p class="empty">${a("object_history_empty",e)}</p>`:l`
               <div class="rows">
                 ${c.map(d=>l`
                   <div class="row">
-                    <span class="date" title=${ce(d.timestamp,e)}>${F(d.timestamp,e)}</span>
-                    <span class="type type-${d.type}" style="--type-color: ${Xs(d.type)}">${a(d.type,e)}</span>
-                    ${d.result?l`<span class="type result-${d.result}" style="--type-color: ${za[d.result]}">${a(si[d.result],e)}</span>`:u}
+                    <span class="date" title=${ce(d.timestamp,e)}>${N(d.timestamp,e)}</span>
+                    <span class="type type-${d.type}" style="--type-color: ${Js(d.type)}">${a(d.type,e)}</span>
+                    ${d.result?l`<span class="type result-${d.result}" style="--type-color: ${Na[d.result]}">${a(si[d.result],e)}</span>`:u}
                     <button class="task-link" @click=${()=>this._openTask(d.taskId)}>${d.taskName}${d.phaseName?` \xB7 ${d.phaseName}`:""}</button>
                     <span class="facts">
-                      ${d.cost!=null?l`<span>${ta(d.cost,this.currencySymbol,e)}</span>`:u}
-                      ${d.partsCost!=null?l`<span class="parts-cost" title=${a(d.partsCounted?"history_parts_counted_hint":"history_parts_info_hint",e)}>${a(d.partsCounted?"history_parts_counted":"history_parts_info",e).replace("{amount}",Z(d.partsCost,this.currencySymbol,e))}</span>`:u}
-                      ${d.purchaseCost!=null?l`<span class="parts-cost">${a("history_purchase_stock",e).replace("{amount}",Z(d.purchaseCost,this.currencySymbol,e))}</span>`:u}
+                      ${d.cost!=null?l`<span>${ra(d.cost,this.currencySymbol,e)}</span>`:u}
+                      ${d.partsCost!=null?l`<span class="parts-cost" title=${a(d.partsCounted?"history_parts_counted_hint":"history_parts_info_hint",e)}>${a(d.partsCounted?"history_parts_counted":"history_parts_info",e).replace("{amount}",J(d.partsCost,this.currencySymbol,e))}</span>`:u}
+                      ${d.purchaseCost!=null?l`<span class="parts-cost">${a("history_purchase_stock",e).replace("{amount}",J(d.purchaseCost,this.currencySymbol,e))}</span>`:u}
                       ${d.duration!=null?l`<span>${Ci(d.duration,e)}</span>`:u}
                     </span>
-                    ${d.notes?l`<span class="notes" title=${Hi(d.notes,e)}>${Hi(d.notes,e)}</span>`:u}
+                    ${d.notes?l`<span class="notes" title=${zi(d.notes,e)}>${zi(d.notes,e)}</span>`:u}
                   </div>
                 `)}
               </div>
-              ${r.length>c.length?l`<ha-button appearance="plain" class="more" @click=${()=>{this._expanded=!0}}>
-                    ${a("show_all",e)} (${r.length})
+              ${n.length>c.length?l`<ha-button appearance="plain" class="more" @click=${()=>{this._expanded=!0}}>
+                    ${a("show_all",e)} (${n.length})
                   </ha-button>`:u}
               <div class="totals">
                 ${s} ${a("service_record_entries",e)} · ${a("report_total_cost",e)}:
-                <strong>${Z(o,this.currencySymbol,e)}</strong>
+                <strong>${J(o,this.currencySymbol,e)}</strong>
               </div>
               ${this._capped?l`<p class="cap-note">${a("object_history_cap_note",e)}</p>`:u}
             `}
       </div>
-    `}};fe.styles=U`
+    `}};be.styles=U`
     .section { margin-top: 28px; }
     h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
     .count {
@@ -4350,21 +4350,21 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
     @media (max-width: 640px) {
       .notes { padding-left: 0; }
     }
-  `,_([S({attribute:!1})],fe.prototype,"hass",2),_([S()],fe.prototype,"entryId",2),_([S({attribute:!1})],fe.prototype,"object",2),_([S({attribute:!1})],fe.prototype,"tasks",2),_([S()],fe.prototype,"currencySymbol",2),_([S({attribute:!1})],fe.prototype,"userName",2),_([v()],fe.prototype,"_filterTask",2),_([v()],fe.prototype,"_from",2),_([v()],fe.prototype,"_to",2),_([v()],fe.prototype,"_expanded",2),_([v()],fe.prototype,"_printOpen",2),_([v()],fe.prototype,"_printLayout",2),_([v()],fe.prototype,"_printInclude",2),_([v()],fe.prototype,"_printing",2);customElements.get("maintenance-object-history-section")||customElements.define("maintenance-object-history-section",fe);var Td={name:"name",notes:"notes_label",recurrence:"task_section_schedule",warning_days:"warning_days"},en=i=>`${i.task_id}|${i.field}`,tn=i=>`new|${i.key}`;function hl(i,n){let e=xt({schedule:i??null},n),t=i?.season_months||[];return t.length?`${e} \xB7 ${[...t].sort((r,s)=>r-s).map(r=>ur(r-1,n,"short")).join(", ")}`:e}var Ke=class extends V{constructor(){super(...arguments);this.entryId="";this._updates=null;this._open=!1;this._busy=!1;this._error="";this._picked=new Set}get _lang(){return K(this.hass)}updated(e){e.has("entryId")&&this._load()}async _load(){let e=this.entryId;if(this._updates=null,!(!e||!this.hass))try{let t=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/template_updates",entry_id:e,language:this.hass.language});this.entryId===e&&(this._updates=t)}catch{}}get _count(){return this._updates?this._updates.changes.length+this._updates.new_tasks.length:0}_openDialog(){let e=this._updates;e&&(this._picked=new Set([...e.changes.filter(t=>!t.conflict).map(en),...e.new_tasks.map(tn)]),this._error="",this._open=!0)}_toggle(e,t){let r=new Set(this._picked);t?r.add(e):r.delete(e),this._picked=r}async _apply(){let e=this._updates;!e||await B(this,{type:"maintenance_supporter/template_updates/apply",entry_id:this.entryId,changes:e.changes.map(r=>({task_id:r.task_id,field:r.field,accept:this._picked.has(en(r))})),new_tasks:e.new_tasks.map(r=>({key:r.key,accept:this._picked.has(tn(r))}))},{busy:r=>{this._busy=r},fallbackKey:"save_error",onError:r=>{this._error=r}})===void 0||(this._open=!1,Pi(this,a("template_updates_done",this._lang)),this.dispatchEvent(new CustomEvent("template-updates-applied",{bubbles:!0,composed:!0})),await this._load())}_value(e,t){let r=this._lang;return e==="recurrence"?hl(t,r):e==="warning_days"?Ue(Number(t),"day",r):typeof t=="string"&&t?t:e==="notes"?a("template_updates_no_notes",r):"\u2014"}_renderChange(e){let t=this._lang;return X({cls:`tpl-change${e.conflict?" conflict":""}`,checked:this._picked.has(en(e)),onChange:r=>this._toggle(en(e),r.target.checked)},l`<span class="tpl-change-text">
-      <span class="tpl-field">${a(Td[e.field],t)}</span>
+  `,_([S({attribute:!1})],be.prototype,"hass",2),_([S()],be.prototype,"entryId",2),_([S({attribute:!1})],be.prototype,"object",2),_([S({attribute:!1})],be.prototype,"tasks",2),_([S()],be.prototype,"currencySymbol",2),_([S({attribute:!1})],be.prototype,"userName",2),_([v()],be.prototype,"_filterTask",2),_([v()],be.prototype,"_from",2),_([v()],be.prototype,"_to",2),_([v()],be.prototype,"_expanded",2),_([v()],be.prototype,"_printOpen",2),_([v()],be.prototype,"_printLayout",2),_([v()],be.prototype,"_printInclude",2),_([v()],be.prototype,"_printing",2);customElements.get("maintenance-object-history-section")||customElements.define("maintenance-object-history-section",be);var Pd={name:"name",notes:"notes_label",recurrence:"task_section_schedule",warning_days:"warning_days"},tn=i=>`${i.task_id}|${i.field}`,rn=i=>`new|${i.key}`;function bl(i,r){let e=xt({schedule:i??null},r),t=i?.season_months||[];return t.length?`${e} \xB7 ${[...t].sort((n,s)=>n-s).map(n=>hr(n-1,r,"short")).join(", ")}`:e}var Ke=class extends V{constructor(){super(...arguments);this.entryId="";this._updates=null;this._open=!1;this._busy=!1;this._error="";this._picked=new Set}get _lang(){return G(this.hass)}updated(e){e.has("entryId")&&this._load()}async _load(){let e=this.entryId;if(this._updates=null,!(!e||!this.hass))try{let t=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/template_updates",entry_id:e,language:this.hass.language});this.entryId===e&&(this._updates=t)}catch{}}get _count(){return this._updates?this._updates.changes.length+this._updates.new_tasks.length:0}_openDialog(){let e=this._updates;e&&(this._picked=new Set([...e.changes.filter(t=>!t.conflict).map(tn),...e.new_tasks.map(rn)]),this._error="",this._open=!0)}_toggle(e,t){let n=new Set(this._picked);t?n.add(e):n.delete(e),this._picked=n}async _apply(){let e=this._updates;!e||await B(this,{type:"maintenance_supporter/template_updates/apply",entry_id:this.entryId,changes:e.changes.map(n=>({task_id:n.task_id,field:n.field,accept:this._picked.has(tn(n))})),new_tasks:e.new_tasks.map(n=>({key:n.key,accept:this._picked.has(rn(n))}))},{busy:n=>{this._busy=n},fallbackKey:"save_error",onError:n=>{this._error=n}})===void 0||(this._open=!1,Pi(this,a("template_updates_done",this._lang)),this.dispatchEvent(new CustomEvent("template-updates-applied",{bubbles:!0,composed:!0})),await this._load())}_value(e,t){let n=this._lang;return e==="recurrence"?bl(t,n):e==="warning_days"?Ue(Number(t),"day",n):typeof t=="string"&&t?t:e==="notes"?a("template_updates_no_notes",n):"\u2014"}_renderChange(e){let t=this._lang;return X({cls:`tpl-change${e.conflict?" conflict":""}`,checked:this._picked.has(tn(e)),onChange:n=>this._toggle(tn(e),n.target.checked)},l`<span class="tpl-change-text">
+      <span class="tpl-field">${a(Pd[e.field],t)}</span>
       <span class="tpl-values ${e.field}">
         <span class="tpl-before">${this._value(e.field,e.before)}</span>
         <span class="tpl-arrow" aria-hidden="true">→</span>
         <span class="tpl-after">${this._value(e.field,e.after)}</span>
       </span>
       ${e.conflict?l`<span class="tpl-conflict">${a("template_updates_conflict",t)}</span>`:u}
-    </span>`)}_renderDialog(){let e=this._updates;if(!this._open||!e)return u;let t=this._lang,r=new Map;for(let o of e.changes)r.set(o.task_id,[...r.get(o.task_id)||[],o]);let s=a("template_updates_title",t);return l`
+    </span>`)}_renderDialog(){let e=this._updates;if(!this._open||!e)return u;let t=this._lang,n=new Map;for(let o of e.changes)n.set(o.task_id,[...n.get(o.task_id)||[],o]);let s=a("template_updates_title",t);return l`
       <ha-dialog open .headerTitle=${ei(s)} .accessibleLabel=${ti(s)} @closed=${()=>{this._open=!1}}>
         ${ii(s)}
         <div class="content">
           <p class="hint">${a("template_updates_hint",t)}</p>
           ${this._error?ye("error",this._error):u}
-          ${[...r.values()].map(o=>l`
+          ${[...n.values()].map(o=>l`
             <div class="tpl-task">
               <div class="tpl-task-name">${o[0].task_name}</div>
               ${o.map(c=>this._renderChange(c))}
@@ -4372,9 +4372,9 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
           ${e.new_tasks.length?l`
             <div class="tpl-task tpl-new">
               <div class="tpl-task-name">${a("template_updates_new_tasks",t)}</div>
-              ${e.new_tasks.map(o=>X({cls:"tpl-change tpl-new-task",checked:this._picked.has(tn(o)),onChange:c=>this._toggle(tn(o),c.target.checked)},l`<span class="tpl-change-text">
+              ${e.new_tasks.map(o=>X({cls:"tpl-change tpl-new-task",checked:this._picked.has(rn(o)),onChange:c=>this._toggle(rn(o),c.target.checked)},l`<span class="tpl-change-text">
                 <span class="tpl-new-name">${o.name}</span>
-                <span class="tpl-values">${hl(o.schedule,t)}</span>
+                <span class="tpl-values">${bl(o.schedule,t)}</span>
               </span>`))}
             </div>`:u}
         </div>
@@ -4386,11 +4386,11 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
           </ha-button>
         </div>
       </ha-dialog>
-    `}render(){let e=this._updates,t=this._count;if(!e||!t)return u;let r=this._lang,s=G("template_updates_banner","template_updates_banner_one",t,r).replace("{template}",e.template_name||"");return l`
+    `}render(){let e=this._updates,t=this._count;if(!e||!t)return u;let n=this._lang,s=K("template_updates_banner","template_updates_banner_one",t,n).replace("{template}",e.template_name||"");return l`
       <div class="tpl-banner" role="status">
         <ha-icon icon="mdi:file-replace-outline"></ha-icon>
         <span class="tpl-banner-text">${s}</span>
-        <ha-button appearance="plain" class="tpl-review" @click=${()=>this._openDialog()}>${a("template_updates_review",r)}</ha-button>
+        <ha-button appearance="plain" class="tpl-review" @click=${()=>this._openDialog()}>${a("template_updates_review",n)}</ha-button>
       </div>
       ${this._renderDialog()}
     `}};Ke.styles=U`
@@ -4418,98 +4418,98 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
     .tpl-conflict { font-size: 12px; color: var(--warning-color, #ff9800); }
     .dialog-actions { display: flex; align-items: center; gap: 8px; padding-top: 16px; }
     .spacer { flex: 1; }
-  `,_([S({attribute:!1})],Ke.prototype,"hass",2),_([S({attribute:!1})],Ke.prototype,"entryId",2),_([v()],Ke.prototype,"_updates",2),_([v()],Ke.prototype,"_open",2),_([v()],Ke.prototype,"_busy",2),_([v()],Ke.prototype,"_error",2),_([v()],Ke.prototype,"_picked",2);customElements.get("maintenance-template-updates")||customElements.define("maintenance-template-updates",Ke);var jd={entity:{domain:["sensor","binary_sensor"]}},me=class me extends V{constructor(){super(...arguments);this.flat=!1;this._ov=null;this._loading=!1;this._marking=!1;this._choosing=null;this._error="";this._disposeFor=null;this._disposeQty="1";this._disposeInvalid=!1;this._history=null;this._rosterSort=me._storedSort();this._typeFilter=null;this._recorded=[];this._access=io;this._historyRequested=!1;this._localeReady=!1;this._markAll=async()=>{await this._mark(void 0)};this._repair=async()=>{await this._act({type:"maintenance_supporter/battery_fleet/setup",language:this._lang})};this._loadHistory=async e=>{Q(z.batteryRosterOpen,e?"1":"0"),e&&await this._fetchHistory()}}get _lang(){return K(this.hass)}get _canWrite(){return kt(this.hass?.user,this._access)}connectedCallback(){super.connectedCallback(),this.hass&&this._load()}updated(e){vt(this,e),e.has("hass")&&this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate()),ui(this.hass).then(t=>{this._access=t.access}),this._ov===null&&!this._loading&&this._load()),!this._historyRequested&&this._ov?.all?.length&&this._rosterOpen()&&this._fetchHistory()}async _load(){this._error="";let e=await B(this,{type:"maintenance_supporter/battery_fleet/overview"},{busy:t=>{this._loading=t},onError:t=>{this._error=t}});e!==void 0&&(this._ov=e)}async _act(e,t){return this._marking?!1:(this._error="",await B(this,e,{busy:s=>{this._marking=s},reload:async()=>{t?.(),await this._load()},onError:s=>{this._error=s}})!==void 0)}async _dispose(e,t){let r=Ka(this._disposeQty);this._disposeInvalid=r===null,r!==null&&await this._act({type:"maintenance_supporter/part/dispose",entry_id:e,part_id:t,quantity:r})&&(this._disposeFor=null)}_renderDispose(e,t,r){return this._disposeFor!==t.part_id?l`<button class="bf-charged bf-dispose" title=${a("part_dispose_hint",r)} .disabled=${this._marking}
-        @click=${()=>{this._disposeFor=t.part_id,this._disposeQty="1",this._disposeInvalid=!1}}><ha-icon icon="mdi:trash-can-outline"></ha-icon>${a("part_dispose",r)}</button>`:l`<input
+  `,_([S({attribute:!1})],Ke.prototype,"hass",2),_([S({attribute:!1})],Ke.prototype,"entryId",2),_([v()],Ke.prototype,"_updates",2),_([v()],Ke.prototype,"_open",2),_([v()],Ke.prototype,"_busy",2),_([v()],Ke.prototype,"_error",2),_([v()],Ke.prototype,"_picked",2);customElements.get("maintenance-template-updates")||customElements.define("maintenance-template-updates",Ke);var Md={entity:{domain:["sensor","binary_sensor"]}},ge=class ge extends V{constructor(){super(...arguments);this.flat=!1;this._ov=null;this._loading=!1;this._marking=!1;this._choosing=null;this._error="";this._disposeFor=null;this._disposeQty="1";this._disposeInvalid=!1;this._history=null;this._rosterSort=ge._storedSort();this._typeFilter=null;this._recorded=[];this._access=so;this._historyRequested=!1;this._localeReady=!1;this._markAll=async()=>{await this._mark(void 0)};this._repair=async()=>{await this._act({type:"maintenance_supporter/battery_fleet/setup",language:this._lang})};this._loadHistory=async e=>{Q(F.batteryRosterOpen,e?"1":"0"),e&&await this._fetchHistory()}}get _lang(){return G(this.hass)}get _canWrite(){return kt(this.hass?.user,this._access)}connectedCallback(){super.connectedCallback(),this.hass&&this._load()}updated(e){vt(this,e),e.has("hass")&&this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate()),ui(this.hass).then(t=>{this._access=t.access}),this._ov===null&&!this._loading&&this._load()),!this._historyRequested&&this._ov?.all?.length&&this._rosterOpen()&&this._fetchHistory()}async _load(){this._error="";let e=await B(this,{type:"maintenance_supporter/battery_fleet/overview"},{busy:t=>{this._loading=t},onError:t=>{this._error=t}});e!==void 0&&(this._ov=e)}async _act(e,t){return this._marking?!1:(this._error="",await B(this,e,{busy:s=>{this._marking=s},reload:async()=>{t?.(),await this._load()},onError:s=>{this._error=s}})!==void 0)}async _dispose(e,t){let n=Qa(this._disposeQty);this._disposeInvalid=n===null,n!==null&&await this._act({type:"maintenance_supporter/part/dispose",entry_id:e,part_id:t,quantity:n})&&(this._disposeFor=null)}_renderDispose(e,t,n){return this._disposeFor!==t.part_id?l`<button class="bf-charged bf-dispose" title=${a("part_dispose_hint",n)} .disabled=${this._marking}
+        @click=${()=>{this._disposeFor=t.part_id,this._disposeQty="1",this._disposeInvalid=!1}}><ha-icon icon="mdi:trash-can-outline"></ha-icon>${a("part_dispose",n)}</button>`:l`<input
         class="bf-dispose-qty${this._disposeInvalid?" invalid":""}"
         type="number"
         min="1"
         max=${String(t.restoring)}
         .value=${Re(this._disposeQty)}
-        aria-label=${a("part_dispose_how_many",r)}
-        title=${a("part_dispose_how_many",r)}
+        aria-label=${a("part_dispose_how_many",n)}
+        title=${a("part_dispose_how_many",n)}
         @input=${s=>this._disposeQty=s.target.value}
         @keydown=${oi(()=>{this._dispose(e,t.part_id)},()=>this._disposeFor=null)}
-      /><button class="bf-charged bf-dispose confirm" title=${a("part_dispose_hint",r)} .disabled=${this._marking}
-        @click=${()=>this._dispose(e,t.part_id)}><ha-icon icon="mdi:check"></ha-icon>${a("part_dispose",r)}</button
-      ><button class="bf-charged bf-dispose" title=${a("cancel",r)} @click=${()=>this._disposeFor=null}
+      /><button class="bf-charged bf-dispose confirm" title=${a("part_dispose_hint",n)} .disabled=${this._marking}
+        @click=${()=>this._dispose(e,t.part_id)}><ha-icon icon="mdi:check"></ha-icon>${a("part_dispose",n)}</button
+      ><button class="bf-charged bf-dispose" title=${a("cancel",n)} @click=${()=>this._disposeFor=null}
         ><ha-icon icon="mdi:close"></ha-icon
-      ></button>`}_markOne(e,t){if(e.cell_choices&&e.cell_choices.length>1){this._choosing={entityId:e.entity_id,list:t,selected:e.cells_installed||e.cell_choices[0].type};return}this._mark([e.entity_id])}async _confirmCells(){let e=this._choosing;e&&(this._choosing=null,await this._act({type:"maintenance_supporter/battery_fleet/mark_replaced",entity_ids:[e.entityId],cells:{[e.entityId]:e.selected}}))}_renderCellChooser(e,t,r){let s=this._choosing;return!s||s.entityId!==e.entity_id||s.list!==t||!e.cell_choices?u:l`
-      <div class="bf-cells" role="group" aria-label=${a("battery_fleet_cells_question",r)}>
-        <div class="bf-cells-q">${a("battery_fleet_cells_question",r)}</div>
+      ></button>`}_markOne(e,t){if(e.cell_choices&&e.cell_choices.length>1){this._choosing={entityId:e.entity_id,list:t,selected:e.cells_installed||e.cell_choices[0].type};return}this._mark([e.entity_id])}async _confirmCells(){let e=this._choosing;e&&(this._choosing=null,await this._act({type:"maintenance_supporter/battery_fleet/mark_replaced",entity_ids:[e.entityId],cells:{[e.entityId]:e.selected}}))}_renderCellChooser(e,t,n){let s=this._choosing;return!s||s.entityId!==e.entity_id||s.list!==t||!e.cell_choices?u:l`
+      <div class="bf-cells" role="group" aria-label=${a("battery_fleet_cells_question",n)}>
+        <div class="bf-cells-q">${a("battery_fleet_cells_question",n)}</div>
         ${e.cell_choices.map(o=>l`
           <label class="bf-cell-choice">
             <input type="radio" name=${`cells-${e.entity_id}`} .checked=${s.selected===o.type}
               @change=${()=>{this._choosing={...s,selected:o.type}}} />
             <span>${o.name}</span>
-            ${o.rechargeable?l`<span class="bf-cell-tag">${a("battery_fleet_cells_rechargeable",r)}</span>`:u}
+            ${o.rechargeable?l`<span class="bf-cell-tag">${a("battery_fleet_cells_rechargeable",n)}</span>`:u}
           </label>`)}
         <div class="bf-cells-actions">
-          <ha-button size="small" appearance="plain" variant="neutral" class="bf-cells-cancel" @click=${()=>{this._choosing=null}}>${a("cancel",r)}</ha-button>
+          <ha-button size="small" appearance="plain" variant="neutral" class="bf-cells-cancel" @click=${()=>{this._choosing=null}}>${a("cancel",n)}</ha-button>
           <ha-button size="small" appearance="accent" class="bf-cells-ok" .disabled=${this._marking} @click=${()=>this._confirmCells()}>
-            ${a("battery_fleet_mark_one",r)}
+            ${a("battery_fleet_mark_one",n)}
           </ha-button>
         </div>
       </div>
-    `}async _mark(e){await this._act({type:"maintenance_supporter/battery_fleet/mark_replaced",...e?{entity_ids:e}:{}})}async _setExcluded(e,t){await this._act({type:"maintenance_supporter/battery_fleet/set_excluded",entity_id:e,excluded:t})}async _addBattery(e){let t=e.detail?.value;t&&await this._act({type:"maintenance_supporter/battery_fleet/set_included",entity_id:t,included:!0})}async _setTrackSelf(e){await this._setFleetOption("set_track_self_charging",e.target)}async _setDueWithoutSensor(e){await this._setFleetOption("set_due_without_sensor",e.target)}async _setAskCells(e){await this._setFleetOption("set_ask_cells",e.target)}async _setFleetOption(e,t){let r=t.checked;await this._act({type:`maintenance_supporter/battery_fleet/${e}`,enabled:r})||(t.checked=!r)}_rosterOpen(){return re(z.batteryRosterOpen)!=="0"}_predictedTitle(e,t){if(e.forecast_overdue)return a("battery_fleet_forecast_overdue",t);let r=this._predictedDate(this._forecastDays(e)??0);if(e.predicted_source==="trend")return a("battery_fleet_predicted_trend",t).replace("{date}",r).replace("{confidence}",a("cal_confidence_"+(e.prediction_confidence||"medium"),t));if(e.lifetime_months!=null&&e.lifetime_source){let s=a("lifetime_source_"+e.lifetime_source,t).replace("{n}",String(e.lifetime_samples??0));return a("battery_fleet_predicted_typical",t).replace("{date}",r).replace("{months}",String(e.lifetime_months)).replace("{type}",e.battery_type).replace("{source}",s)}return a("battery_fleet_predicted_on",t).replace("{date}",r)}async _fetchHistory(){if(!this._historyRequested){this._historyRequested=!0;try{let e=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/battery_fleet/overview_history"});this._history=e.series}catch{this._history=null}}}_sparkline(e){let t=this._history?.[e.entity_id];if(!t||t.points.length<2)return u;let r=110,s=24,o=2,c=t.points[0][0],d=t.points[t.points.length-1][0],p=Date.now()/1e3,h=e.status!=="low"&&e.predicted_source==="trend"&&e.days_until!=null?p+e.days_until*86400:null,m=Math.max(d,h??d),g=x=>m===c?o:o+(x-c)/(m-c)*(r-2*o),f=x=>o+(1-Math.min(100,Math.max(0,x))/100)*(s-2*o),k=t.points.map(([x,b])=>`${D(g(x))},${D(f(b))}`).join(" "),w=t.points[t.points.length-1][1],T=D(f(t.threshold));return l`<svg
+    `}async _mark(e){await this._act({type:"maintenance_supporter/battery_fleet/mark_replaced",...e?{entity_ids:e}:{}})}async _setExcluded(e,t){await this._act({type:"maintenance_supporter/battery_fleet/set_excluded",entity_id:e,excluded:t})}async _addBattery(e){let t=e.detail?.value;t&&await this._act({type:"maintenance_supporter/battery_fleet/set_included",entity_id:t,included:!0})}async _setTrackSelf(e){await this._setFleetOption("set_track_self_charging",e.target)}async _setDueWithoutSensor(e){await this._setFleetOption("set_due_without_sensor",e.target)}async _setAskCells(e){await this._setFleetOption("set_ask_cells",e.target)}async _setFleetOption(e,t){let n=t.checked;await this._act({type:`maintenance_supporter/battery_fleet/${e}`,enabled:n})||(t.checked=!n)}_rosterOpen(){return ie(F.batteryRosterOpen)!=="0"}_predictedTitle(e,t){if(e.forecast_overdue)return a("battery_fleet_forecast_overdue",t);let n=this._predictedDate(this._forecastDays(e)??0);if(e.predicted_source==="trend")return a("battery_fleet_predicted_trend",t).replace("{date}",n).replace("{confidence}",a("cal_confidence_"+(e.prediction_confidence||"medium"),t));if(e.lifetime_months!=null&&e.lifetime_source){let s=a("lifetime_source_"+e.lifetime_source,t).replace("{n}",String(e.lifetime_samples??0));return a("battery_fleet_predicted_typical",t).replace("{date}",n).replace("{months}",String(e.lifetime_months)).replace("{type}",e.battery_type).replace("{source}",s)}return a("battery_fleet_predicted_on",t).replace("{date}",n)}async _fetchHistory(){if(!this._historyRequested){this._historyRequested=!0;try{let e=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/battery_fleet/overview_history"});this._history=e.series}catch{this._history=null}}}_sparkline(e){let t=this._history?.[e.entity_id];if(!t||t.points.length<2)return u;let n=110,s=24,o=2,c=t.points[0][0],d=t.points[t.points.length-1][0],p=Date.now()/1e3,h=e.status!=="low"&&e.predicted_source==="trend"&&e.days_until!=null?p+e.days_until*86400:null,m=Math.max(d,h??d),g=y=>m===c?o:o+(y-c)/(m-c)*(n-2*o),f=y=>o+(1-Math.min(100,Math.max(0,y))/100)*(s-2*o),w=t.points.map(([y,b])=>`${M(g(y))},${M(f(b))}`).join(" "),k=t.points[t.points.length-1][1],T=M(f(t.threshold));return l`<svg
       class="bf-spark"
-      viewBox="0 0 ${r} ${s}"
+      viewBox="0 0 ${n} ${s}"
       role="img"
       aria-label=${a("battery_fleet_sparkline_hint",this._lang)}
     >
       <title>${a("battery_fleet_sparkline_hint",this._lang)}</title>
-      <line class="bf-spark-th" x1="0" y1=${T} x2=${r} y2=${T}></line>
-      <polyline class="bf-spark-line" points=${k}></polyline>
-      ${h!==null?l`<line
+      <line class="bf-spark-th" x1="0" y1=${T} x2=${n} y2=${T}></line>
+      <polyline class="bf-spark-line" points=${w}></polyline>
+      ${h!==null?Z`<line
             class="bf-spark-proj"
-            x1=${D(g(d))}
-            y1=${D(f(w))}
-            x2=${D(g(h))}
+            x1=${M(g(d))}
+            y1=${M(f(k))}
+            x2=${M(g(h))}
             y2=${T}
           ></line>`:u}
-    </svg>`}static _storedSort(){return re(z.batteryRosterSort)==="name"?"name":"urgency"}_setSort(e){this._rosterSort=e,Q(z.batteryRosterSort,e)}_sortedRoster(e){let t=this._typeFilter===null?e:e.filter(s=>s.battery_type===this._typeFilter);if(this._rosterSort==="name")return t;let r=s=>s.status==="low"?-1e3+(s.level??101)/101:s.days_until??1/0;return[...t].sort((s,o)=>r(s)-r(o)||s.device_name.localeCompare(o.device_name)||(s.area_name||"").localeCompare(o.area_name||""))}_areaOf(e){let t=(e.area_name||"").trim();return!t||e.device_name.toLowerCase().includes(t.toLowerCase())?"":t}_predictedDate(e){return F(Ie(ge(),e),this._lang)}_forecastDays(e){return e.forecast_days!==void 0?e.forecast_days:e.days_until}_fmtDate(e){return Number.isFinite(e)?F(new Date(e).toISOString(),this._lang):"\u2014"}_shoppingLine(e){return Object.entries(e).map(([t,r])=>l`<button
+    </svg>`}static _storedSort(){return ie(F.batteryRosterSort)==="name"?"name":"urgency"}_setSort(e){this._rosterSort=e,Q(F.batteryRosterSort,e)}_sortedRoster(e){let t=this._typeFilter===null?e:e.filter(s=>s.battery_type===this._typeFilter);if(this._rosterSort==="name")return t;let n=s=>s.status==="low"?-1e3+(s.level??101)/101:s.days_until??1/0;return[...t].sort((s,o)=>n(s)-n(o)||s.device_name.localeCompare(o.device_name)||(s.area_name||"").localeCompare(o.area_name||""))}_areaOf(e){let t=(e.area_name||"").trim();return!t||e.device_name.toLowerCase().includes(t.toLowerCase())?"":t}_predictedDate(e){return N(He(_e(),e),this._lang)}_forecastDays(e){return e.forecast_days!==void 0?e.forecast_days:e.days_until}_fmtDate(e){return Number.isFinite(e)?N(new Date(e).toISOString(),this._lang):"\u2014"}_shoppingLine(e){return Object.entries(e).map(([t,n])=>l`<button
         class="bf-type-chip ${this._typeFilter===t?"bf-type-chip-active":""}"
         title=${a("battery_fleet_filter_type",this._lang)}
         @click=${()=>this._toggleTypeFilter(t)}
       >
-        ${r}× ${t}
-      </button>`)}_toggleTypeFilter(e){if(this._typeFilter=this._typeFilter===e?null:e,this._typeFilter!==null){let t=this.shadowRoot?.querySelector(".bf-roster");t instanceof HTMLDetailsElement?t.open||(t.open=!0):t&&!t.expanded&&(t.expanded=!0,this._loadHistory(!0))}}async _recordJump(e,t){await this._act({type:"maintenance_supporter/battery_fleet/record_replacement",entity_id:e,replaced_at:new Date(t.at*1e3).toISOString()},()=>{this._recorded=[...this._recorded,e]})}_levelTone(e,t){let r=t.low_threshold??20;return e<=r?"bad":e<=r+20?"warn":"good"}_levelBar(e){let t=e.level;return t==null?u:l`<span class="bf-bar" aria-hidden="true"
+        ${n}× ${t}
+      </button>`)}_toggleTypeFilter(e){if(this._typeFilter=this._typeFilter===e?null:e,this._typeFilter!==null){let t=this.shadowRoot?.querySelector(".bf-roster");t instanceof HTMLDetailsElement?t.open||(t.open=!0):t&&!t.expanded&&(t.expanded=!0,this._loadHistory(!0))}}async _recordJump(e,t){await this._act({type:"maintenance_supporter/battery_fleet/record_replacement",entity_id:e,replaced_at:new Date(t.at*1e3).toISOString()},()=>{this._recorded=[...this._recorded,e]})}_levelTone(e,t){let n=t.low_threshold??20;return e<=n?"bad":e<=n+20?"warn":"good"}_levelBar(e){let t=e.level;return t==null?u:l`<span class="bf-bar" aria-hidden="true"
       ><span class="bf-bar-fill bf-bar-${this._levelTone(t,e)}" style="width: ${Math.min(100,Math.max(0,t))}%"></span
-    ></span>`}_jumpButton(e,t){let r=this._history?.[e.entity_id]?.jump;return!r||this._recorded.includes(e.entity_id)?u:l`<button
+    ></span>`}_jumpButton(e,t){let n=this._history?.[e.entity_id]?.jump;return!n||this._recorded.includes(e.entity_id)?u:l`<button
       class="bf-mark bf-jump"
-      title=${a("battery_fleet_record_replacement",t).replace("{date}",this._fmtDate(r.at*1e3))}
+      title=${a("battery_fleet_record_replacement",t).replace("{date}",this._fmtDate(n.at*1e3))}
       .disabled=${this._marking}
-      @click=${()=>this._recordJump(e.entity_id,r)}
+      @click=${()=>this._recordJump(e.entity_id,n)}
     >
       <ha-icon icon="mdi:calendar-sync"></ha-icon>
-    </button>`}_renderRow(e,t,r){let s=e.available===!1?l`<span class="bf-offline">${a("battery_fleet_offline",t)}</span>`:e.no_sensor?l`<span class="bf-offline bf-nosensor">${a("battery_fleet_no_sensor",t)}</span>`:u,o=`${e.quantity}\xD7 ${e.battery_type}`,c=l`<span class="bf-type" title=${o}>${o}</span>`,d=this._canWrite,p=d&&(r.mark==="always"||e.no_sensor||e.can_mark_replaced),h=this._forecastDays(e);return l`
+    </button>`}_renderRow(e,t,n){let s=e.available===!1?l`<span class="bf-offline">${a("battery_fleet_offline",t)}</span>`:e.no_sensor?l`<span class="bf-offline bf-nosensor">${a("battery_fleet_no_sensor",t)}</span>`:u,o=`${e.quantity}\xD7 ${e.battery_type}`,c=l`<span class="bf-type" title=${o}>${o}</span>`,d=this._canWrite,p=d&&(n.mark==="always"||e.no_sensor||e.can_mark_replaced),h=this._forecastDays(e);return l`
       <div class="bf-row">
         <span class="bf-dev"
           >${e.device_name}${this._areaOf(e)?l`<span class="bf-area">${this._areaOf(e)}</span>`:u}</span
         >
-        ${r.status?l`<span class="bf-status bf-${e.status}"
+        ${n.status?l`<span class="bf-status bf-${e.status}"
                 >${e.no_sensor&&e.status==="low"?a("battery_fleet_status_due",t):a("battery_fleet_status_"+e.status,t)}</span
               >${c}${s}`:l`${s}${c}`}
-        ${r.recharge&&e.rechargeable?l`<span class="bf-recharge" title=${a("battery_fleet_rechargeable",t)}
+        ${n.recharge&&e.rechargeable?l`<span class="bf-recharge" title=${a("battery_fleet_rechargeable",t)}
               ><ha-icon icon="mdi:battery-charging-outline"></ha-icon
             ></span>`:u}
-        ${r.sparkline?this._sparkline(e):u}
+        ${n.sparkline?this._sparkline(e):u}
         ${this._levelBar(e)}
         ${e.level!=null?l`<span class="bf-level bf-level-${this._levelTone(e.level,e)}">${e.level}%</span>`:u}
         ${p?l`<button
-              class="bf-mark${r.mark==="replaced"?" bf-replaced":""}"
+              class="bf-mark${n.mark==="replaced"?" bf-replaced":""}"
               title=${e.rechargeable?a("battery_fleet_mark_recharged",t):a("battery_fleet_mark_one",t)}
               .disabled=${this._marking}
-              @click=${()=>this._markOne(e,r.list)}
+              @click=${()=>this._markOne(e,n.list)}
             >
               <ha-icon icon="mdi:battery-sync"></ha-icon>
             </button>`:u}
-        ${r.jump&&d?this._jumpButton(e,t):u}
-        ${r.predicted&&h!=null?l`<span
+        ${n.jump&&d?this._jumpButton(e,t):u}
+        ${n.predicted&&h!=null?l`<span
               class="bf-predicted ${e.predicted_source==="trend"?"bf-trend":""} ${e.forecast_overdue?"bf-overdue":""} ${e.forecast_overdue&&e.status==="ok"?"bf-quiet":""}"
               title=${this._predictedTitle(e,t)}
               >${e.forecast_overdue?l`<ha-icon icon="mdi:calendar-alert"></ha-icon>`:u}~${this._predictedDate(h)}</span
             >`:u}
-        ${r.exclude&&d?l`<button
+        ${n.exclude&&d?l`<button
               class="bf-mark bf-exclude"
               title=${a("battery_fleet_exclude",t)}
               .disabled=${this._marking}
@@ -4518,13 +4518,13 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
               <ha-icon icon="mdi:eye-off-outline"></ha-icon>
             </button>`:u}
       </div>
-      ${this._renderCellChooser(e,r.list,t)}
-    `}render(){let e=this._lang;if(this._loading&&this._ov===null)return l`<div class="bf-card"><div class="bf-loading">…</div></div>`;let t=this._ov;if(!t)return this._error?l`<div class="bf-card"><div class="bf-error">${this._error}</div></div>`:u;let r=t.low.length;return l`
+      ${this._renderCellChooser(e,n.list,t)}
+    `}render(){let e=this._lang;if(this._loading&&this._ov===null)return l`<div class="bf-card"><div class="bf-loading">…</div></div>`;let t=this._ov;if(!t)return this._error?l`<div class="bf-card"><div class="bf-error">${this._error}</div></div>`:u;let n=t.low.length;return l`
       <div class="bf-card">
         <div class="bf-head">
           <ha-icon icon="mdi:battery-alert"></ha-icon>
           <span class="bf-title">${a("battery_fleet_title",e)}</span>
-          <span class="bf-count ${r?"bad":"ok"}">${r}</span>
+          <span class="bf-count ${n?"bad":"ok"}">${n}</span>
         </div>
         ${this._error?l`<div class="bf-error">${this._error}</div>`:u}
 
@@ -4537,7 +4537,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
               </div>
             `:u}
 
-        ${r===0?l`<div class="bf-empty">${a("battery_fleet_none_low",e)}</div>`:l`
+        ${n===0?l`<div class="bf-empty">${a("battery_fleet_none_low",e)}</div>`:l`
               <div class="bf-shopping">
                 <span class="bf-label">${a("battery_fleet_buy_now",e)}</span>
                 <span class="bf-list">${this._shoppingLine(t.needs_now)}</span>
@@ -4558,7 +4558,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
                 ${t.charging.map(s=>l`<span class="bf-charge-item">
                     <span class="bf-charge-name">${s.name}</span>
                     <span>${a("battery_fleet_ready",e).replace("{count}",Y(s.stock,e))}</span>
-                    ${s.restoring>0?l`<span class="bf-charge-waiting">${Qr(s.reuse,s.restoring,e)}</span>
+                    ${s.restoring>0?l`<span class="bf-charge-waiting">${Xr(s.reuse,s.restoring,e)}</span>
                           ${this._canWrite?l`<button
                                 class="bf-charged"
                                 title=${a("part_ready_again_hint",e)}
@@ -4580,7 +4580,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
               </div>
             `:u}
         ${t.all?.length?l`
-              ${jr({cls:"bf-roster",open:this._rosterOpen(),onToggle:this._loadHistory,header:l`${a("battery_fleet_all",e)} (${t.all.length})`},l`
+              ${Er({cls:"bf-roster",open:this._rosterOpen(),onToggle:this._loadHistory,header:l`${a("battery_fleet_all",e)} (${t.all.length})`},l`
                 <div class="bf-roster-tools">
                   <button
                     class="bf-sort ${this._rosterSort==="urgency"?"bf-sort-active":""}"
@@ -4603,14 +4603,14 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
               `)}
             `:u}
         ${this._renderExcluded(t,e)}
-        <div class="bf-total">${a("battery_fleet_total",e).replace("{n}",String(t.total))}</div>
+        <div class="bf-total">${K("battery_fleet_total","battery_fleet_total_one",t.total,e)}</div>
       </div>
     `}_renderRosterSettings(e,t){return l`
                 <div class="bf-add">
                   <span class="bf-label">${a("battery_fleet_add",t)}</span>
                   <ha-selector
                     .hass=${this.hass}
-                    .selector=${jd}
+                    .selector=${Md}
                     .value=${""}
                     @value-changed=${this._addBattery}
                   ></ha-selector>
@@ -4626,14 +4626,14 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
         ${e.excluded?.length?l`
               <div class="bf-excluded">
                 <span class="bf-label">${a("battery_fleet_excluded",t)}</span>
-                ${e.excluded.map(r=>l`
+                ${e.excluded.map(n=>l`
                     <span class="bf-excluded-chip">
-                      ${r.device_name}
+                      ${n.device_name}
                       ${this._canWrite?l`<button
                             class="bf-mark"
                             title=${a("battery_fleet_include",t)}
                             .disabled=${this._marking}
-                            @click=${()=>this._setExcluded(r.entity_id,!1)}
+                            @click=${()=>this._setExcluded(n.entity_id,!1)}
                           >
                             <ha-icon icon="mdi:eye-outline"></ha-icon>
                           </button>`:u}
@@ -4641,7 +4641,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
                   `)}
               </div>
             `:u}
-    `}};me.styles=U`
+    `}};ge.styles=U`
     /* The query container of the row layout (see "In a narrow list" below):
      * the list's own width, not the screen's. */
     .bf-card {
@@ -5213,7 +5213,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       accent-color: var(--primary-color);
       margin: 0;
     }
-  `,_([S({attribute:!1})],me.prototype,"hass",2),_([S({type:Boolean})],me.prototype,"flat",2),_([v()],me.prototype,"_ov",2),_([v()],me.prototype,"_loading",2),_([v()],me.prototype,"_marking",2),_([v()],me.prototype,"_choosing",2),_([v()],me.prototype,"_error",2),_([v()],me.prototype,"_disposeFor",2),_([v()],me.prototype,"_disposeQty",2),_([v()],me.prototype,"_disposeInvalid",2),_([v()],me.prototype,"_history",2),_([v()],me.prototype,"_rosterSort",2),_([v()],me.prototype,"_typeFilter",2),_([v()],me.prototype,"_recorded",2),_([v()],me.prototype,"_access",2);var rs=me;customElements.get("maintenance-battery-fleet-section")||customElements.define("maintenance-battery-fleet-section",rs);var Ed={days:1,weeks:7,months:30.4368,years:365.25};function rn(i,n){return!i||i<=0?0:i*(Ed[n||"days"]??1)}function nn(i){let n=rn(i.interval_days,i.interval_unit);return n>0?n:i.cycle_days!=null&&i.cycle_days>0?i.cycle_days:0}function sn(i,n,e,t){let r=t!=null&&Number.isFinite(t)?t:rn(i,e);if(r<=0||n==null)return{pct:0,overflow:!1};let s=(r-n)/r*100;return{pct:Math.max(0,Math.min(100,s)),overflow:s>100}}var ns=5;function Od(i,n){let e=[];for(let t=0;t<n;t++)e.push(Ie(i,t));return e}function Cd(i){if(!i||i.length===0)return null;let n=i.map(e=>ct(e)).filter(e=>e!==null&&e>=0);return n.length===0?null:n.reduce((e,t)=>e+t,0)/n.length}function ss(i){return(i.assignee_pool?.length??0)>=2&&!!i.rotation_strategy}function as(i){return Array.isArray(i.upcoming_turns)?i.upcoming_turns:[]}function Rd(i,n){return ss(i)?as(i).find(e=>e.date===n)?.user_id??null:i.responsible_user_id??null}function ml(i){let{windowStart:n,windowEnd:e,task:t,entryId:r,objectName:s}=i,o=i.limit??ns,c=[],d=(b,j)=>({date:b,entry_id:r,task_id:t.id,task_name:t.name,object_name:s,status:j&&ji(t.status)?"ok":t.status,days_until_due:j?null:t.days_until_due??null,projected:j,schedule_type:t.schedule_type,interval_days:t.interval_days??null,interval_unit:t.interval_unit??null,responsible_user_id:j?Rd(t,b):t.responsible_user_id??null,avg_cost:Cd(t.history),adaptive_enabled:!!t.adaptive_config?.enabled,prediction_confidence:t.threshold_prediction_confidence??null}),p=Math.max(1,Math.round(rn(t.interval_days,t.interval_unit))),h=b=>typeof b=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(b),m=Array.isArray(t.upcoming_dates)?t.upcoming_dates.filter(h):[],g=ss(t)?as(t).slice(1).map(b=>b.date).filter(h):[],f=m.length?m[m.length-1]:"",k=g.length&&g[g.length-1]>=f?g:m,w=b=>{for(let j of k){if(c.length>=o)break;j>b&&j>=n&&j<=e&&c.push(d(j,!0))}};if(ji(t.status)){if(c.push(d(n,!1)),k.length)return w(n),c;if(t.schedule_type==="time_based"&&t.interval_days&&t.interval_days>0){let b=Ie(n,p),j=1;for(;b<=e&&j<o;)c.push(d(b,!0)),j++,b=Ie(b,p)}return c}let T=t.next_due;if(typeof T!="string"||!T)return c;let x=T.slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(x))return c;if(x>=n&&x<=e)c.push(d(x,!1));else if(x>e)return c;if(k.length)return w(x),c;if(t.schedule_type==="time_based"&&t.interval_days&&t.interval_days>0){let b=Ie(x,p),j=c.length;for(;b<=e&&j<o;)b>=n&&(c.push(d(b,!0)),j++),b=Ie(b,p)}return c}function gl(i,n,e,t=null){let r=Od(n,e),s=r[0],o=r[r.length-1],c=[];for(let p of i){let h=p.object?.name||"",m=p.entry_id,g=p.tasks||[];for(let f of g){let k=ss(f);if(t&&!k&&!Di(f,t)||f.enabled===!1)continue;if(!(t&&k)){c.push(...ml({windowStart:s,windowEnd:o,task:f,entryId:m,objectName:h}));continue}let w=ml({windowStart:s,windowEnd:o,task:f,entryId:m,objectName:h,limit:Math.max(ns,as(f).length)}),T=f.assignee_pool??[];c.push(...w.filter(x=>x.responsible_user_id?x.responsible_user_id===t:T.includes(t)).slice(0,ns))}}let d=new Map;for(let p of r)d.set(p,[]);for(let p of c){let h=d.get(p.date);h&&h.push(p)}for(let[,p]of d)p.sort((h,m)=>{let g=ot(h.status),f=ot(m.status);if(g!==f)return g-f;if(h.projected!==m.projected)return h.projected?1:-1;let k=h.object_name.localeCompare(m.object_name);return k!==0?k:h.task_name.localeCompare(m.task_name)});return r.map(p=>({date:p,events:d.get(p)??[]}))}var Pd={completed:"ok",reset:"ok",skipped:"due_soon",missed:"overdue",triggered:"triggered",trigger_replaced:"triggered",trigger_removed:"ok",updated:"ok"};function an(i,n){return`${i}/${n}`}function _l(i,n,e){let t=fl(n,e)[0],r=[];for(let s of i)for(let o of s.tasks||[]){let c=o.history||[],d=o.history_count??c.length;if(d<=c.length)continue;let p=c.map(g=>qn(g?.timestamp)).filter(g=>!!g),h=p.length?p.reduce((g,f)=>g<f?g:f):"";if(h&&h<t)continue;let m=an(s.entry_id,o.id);r.push({entryId:s.entry_id,taskId:o.id,key:m,sig:`${m}:${d}:${Md(JSON.stringify(c))}`})}return r}function Md(i){let n=2166136261;for(let e=0;e<i.length;e++)n^=i.charCodeAt(e),n=Math.imul(n,16777619);return(n>>>0).toString(36)}function fl(i,n){let e=[];for(let t=n-1;t>=0;t--)e.push(Ie(i,-t));return e}function bl(i,n,e,t=null,r={}){let s=fl(n,e),o=s[0],c=s[s.length-1],d=new Map;for(let h of s)d.set(h,[]);for(let h of i){let m=h.object?.name||"",g=h.entry_id,f=h.tasks||[];for(let k of f){let w=(k.assignee_pool?.length??0)>=2,T=!t||Di(k,t);if(!w&&!T)continue;let x=r[an(g,k.id)]??(k.history||[]);for(let b of x){if(typeof b?.timestamp!="string")continue;let j=w&&typeof b.completed_by=="string"&&b.completed_by?b.completed_by:null;if(t&&(j?j!==t:!T))continue;let y=qn(b.timestamp);if(!y||y<o||y>c)continue;let P=d.get(y);if(!P)continue;let E=b.type??"completed";P.push({date:y,entry_id:g,task_id:k.id,task_name:k.name,object_name:m,status:Pd[E]??"ok",days_until_due:null,projected:!1,schedule_type:k.schedule_type,interval_days:k.interval_days??null,responsible_user_id:j??k.responsible_user_id??null,avg_cost:ct(b),adaptive_enabled:!!k.adaptive_config?.enabled,prediction_confidence:null,history_timestamp:b.timestamp,history_type:E,history_cost:ct(b),history_notes:typeof b.notes=="string"?b.notes:null,history_duration:typeof b.duration=="number"?b.duration:null})}}}let p={completed:0,reset:1,skipped:2,triggered:3,trigger_replaced:4,updated:5};for(let[,h]of d)h.sort((m,g)=>{let f=p[m.history_type??""]??99,k=p[g.history_type??""]??99;if(f!==k)return f-k;let w=m.object_name.localeCompare(g.object_name);return w!==0?w:m.task_name.localeCompare(g.task_name)});return s.map(h=>({date:h,events:d.get(h)??[]}))}var vl=U`
+  `,_([S({attribute:!1})],ge.prototype,"hass",2),_([S({type:Boolean})],ge.prototype,"flat",2),_([v()],ge.prototype,"_ov",2),_([v()],ge.prototype,"_loading",2),_([v()],ge.prototype,"_marking",2),_([v()],ge.prototype,"_choosing",2),_([v()],ge.prototype,"_error",2),_([v()],ge.prototype,"_disposeFor",2),_([v()],ge.prototype,"_disposeQty",2),_([v()],ge.prototype,"_disposeInvalid",2),_([v()],ge.prototype,"_history",2),_([v()],ge.prototype,"_rosterSort",2),_([v()],ge.prototype,"_typeFilter",2),_([v()],ge.prototype,"_recorded",2),_([v()],ge.prototype,"_access",2);var ns=ge;customElements.get("maintenance-battery-fleet-section")||customElements.define("maintenance-battery-fleet-section",ns);var Dd={days:1,weeks:7,months:30.4368,years:365.25};function nn(i,r){return!i||i<=0?0:i*(Dd[r||"days"]??1)}function sn(i){let r=nn(i.interval_days,i.interval_unit);return r>0?r:i.cycle_days!=null&&i.cycle_days>0?i.cycle_days:0}function an(i,r,e,t){let n=t!=null&&Number.isFinite(t)?t:nn(i,e);if(n<=0||r==null)return{pct:0,overflow:!1};let s=(n-r)/n*100;return{pct:Math.max(0,Math.min(100,s)),overflow:s>100}}var ss=5;function Ad(i,r){let e=[];for(let t=0;t<r;t++)e.push(He(i,t));return e}function Id(i){if(!i||i.length===0)return null;let r=i.map(e=>ct(e)).filter(e=>e!==null&&e>=0);return r.length===0?null:r.reduce((e,t)=>e+t,0)/r.length}function as(i){return(i.assignee_pool?.length??0)>=2&&!!i.rotation_strategy}function os(i){return Array.isArray(i.upcoming_turns)?i.upcoming_turns:[]}function Hd(i,r){return as(i)?os(i).find(e=>e.date===r)?.user_id??null:i.responsible_user_id??null}function vl(i){let{windowStart:r,windowEnd:e,task:t,entryId:n,objectName:s}=i,o=i.limit??ss,c=[],d=(b,E)=>({date:b,entry_id:n,task_id:t.id,task_name:t.name,object_name:s,status:E&&ji(t.status)?"ok":t.status,days_until_due:E?null:t.days_until_due??null,projected:E,schedule_type:t.schedule_type,interval_days:t.interval_days??null,interval_unit:t.interval_unit??null,responsible_user_id:E?Hd(t,b):t.responsible_user_id??null,avg_cost:Id(t.history),adaptive_enabled:!!t.adaptive_config?.enabled,prediction_confidence:t.threshold_prediction_confidence??null}),p=Math.max(1,Math.round(nn(t.interval_days,t.interval_unit))),h=b=>typeof b=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(b),m=Array.isArray(t.upcoming_dates)?t.upcoming_dates.filter(h):[],g=as(t)?os(t).slice(1).map(b=>b.date).filter(h):[],f=m.length?m[m.length-1]:"",w=g.length&&g[g.length-1]>=f?g:m,k=b=>{for(let E of w){if(c.length>=o)break;E>b&&E>=r&&E<=e&&c.push(d(E,!0))}};if(ji(t.status)){if(c.push(d(r,!1)),w.length)return k(r),c;if(t.schedule_type==="time_based"&&t.interval_days&&t.interval_days>0){let b=He(r,p),E=1;for(;b<=e&&E<o;)c.push(d(b,!0)),E++,b=He(b,p)}return c}let T=t.next_due;if(typeof T!="string"||!T)return c;let y=T.slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(y))return c;if(y>=r&&y<=e)c.push(d(y,!1));else if(y>e)return c;if(w.length)return k(y),c;if(t.schedule_type==="time_based"&&t.interval_days&&t.interval_days>0){let b=He(y,p),E=c.length;for(;b<=e&&E<o;)b>=r&&(c.push(d(b,!0)),E++),b=He(b,p)}return c}function yl(i,r,e,t=null){let n=Ad(r,e),s=n[0],o=n[n.length-1],c=[];for(let p of i){let h=p.object?.name||"",m=p.entry_id,g=p.tasks||[];for(let f of g){let w=as(f);if(t&&!w&&!Di(f,t)||f.enabled===!1)continue;if(!(t&&w)){c.push(...vl({windowStart:s,windowEnd:o,task:f,entryId:m,objectName:h}));continue}let k=vl({windowStart:s,windowEnd:o,task:f,entryId:m,objectName:h,limit:Math.max(ss,os(f).length)}),T=f.assignee_pool??[];c.push(...k.filter(y=>y.responsible_user_id?y.responsible_user_id===t:T.includes(t)).slice(0,ss))}}let d=new Map;for(let p of n)d.set(p,[]);for(let p of c){let h=d.get(p.date);h&&h.push(p)}for(let[,p]of d)p.sort((h,m)=>{let g=ot(h.status),f=ot(m.status);if(g!==f)return g-f;if(h.projected!==m.projected)return h.projected?1:-1;let w=h.object_name.localeCompare(m.object_name);return w!==0?w:h.task_name.localeCompare(m.task_name)});return n.map(p=>({date:p,events:d.get(p)??[]}))}var zd={completed:"ok",reset:"ok",skipped:"due_soon",missed:"overdue",triggered:"triggered",trigger_replaced:"triggered",trigger_removed:"ok",updated:"ok"};function on(i,r){return`${i}/${r}`}function xl(i,r,e){let t=wl(r,e)[0],n=[];for(let s of i)for(let o of s.tasks||[]){let c=o.history||[],d=o.history_count??c.length;if(d<=c.length)continue;let p=c.map(g=>Bn(g?.timestamp)).filter(g=>!!g),h=p.length?p.reduce((g,f)=>g<f?g:f):"";if(h&&h<t)continue;let m=on(s.entry_id,o.id);n.push({entryId:s.entry_id,taskId:o.id,key:m,sig:`${m}:${d}:${Ld(JSON.stringify(c))}`})}return n}function Ld(i){let r=2166136261;for(let e=0;e<i.length;e++)r^=i.charCodeAt(e),r=Math.imul(r,16777619);return(r>>>0).toString(36)}function wl(i,r){let e=[];for(let t=r-1;t>=0;t--)e.push(He(i,-t));return e}function kl(i,r,e,t=null,n={}){let s=wl(r,e),o=s[0],c=s[s.length-1],d=new Map;for(let h of s)d.set(h,[]);for(let h of i){let m=h.object?.name||"",g=h.entry_id,f=h.tasks||[];for(let w of f){let k=(w.assignee_pool?.length??0)>=2,T=!t||Di(w,t);if(!k&&!T)continue;let y=n[on(g,w.id)]??(w.history||[]);for(let b of y){if(typeof b?.timestamp!="string")continue;let E=k&&typeof b.completed_by=="string"&&b.completed_by?b.completed_by:null;if(t&&(E?E!==t:!T))continue;let x=Bn(b.timestamp);if(!x||x<o||x>c)continue;let P=d.get(x);if(!P)continue;let j=b.type??"completed";P.push({date:x,entry_id:g,task_id:w.id,task_name:w.name,object_name:m,status:zd[j]??"ok",days_until_due:null,projected:!1,schedule_type:w.schedule_type,interval_days:w.interval_days??null,responsible_user_id:E??w.responsible_user_id??null,avg_cost:ct(b),adaptive_enabled:!!w.adaptive_config?.enabled,prediction_confidence:null,history_timestamp:b.timestamp,history_type:j,history_cost:ct(b),history_notes:typeof b.notes=="string"?b.notes:null,history_duration:typeof b.duration=="number"?b.duration:null})}}}let p={completed:0,reset:1,skipped:2,triggered:3,trigger_replaced:4,updated:5};for(let[,h]of d)h.sort((m,g)=>{let f=p[m.history_type??""]??99,w=p[g.history_type??""]??99;if(f!==w)return f-w;let k=m.object_name.localeCompare(g.object_name);return k!==0?k:m.task_name.localeCompare(g.task_name)});return s.map(h=>({date:h,events:d.get(h)??[]}))}var $l=U`
   .cal-controls {
     display: flex;
     gap: 12px;
@@ -5506,23 +5506,23 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
     .cal-pill-day { font-size: 17px; }
     .cal-user-filter { margin-left: 0; width: 100%; }
   }
-`;function yl(i){let n=window;n.customCards=n.customCards||[],n.customCards.some(e=>e.type===i.type)||n.customCards.push(i)}function xl(i,n,e=t=>import(t)){let t=window,r;try{let h=new URL(n);r=h.origin+h.pathname}catch{return}let s=`__msCardHeal:${i[0]}:${r}`;if(t[s])return;t[s]=!0;let o=0,c=0,d=!1,p=()=>{if(o+=1,i.some(m=>!customElements.get(m))&&c<3&&!d){c+=1,d=!0;try{let m=new URL(n);m.searchParams.set("heal",`${Date.now()}`),e(m.href).catch(()=>{}).finally(()=>{d=!1})}catch{return}}o<20&&window.setTimeout(p,o<8?500:2e3)};window.setTimeout(p,250)}var Dd=5e3;function wl(i,n,e,t){let r=window,s=r[i];if(e&&s&&s.connection===n.connection&&Date.now()-s.at<Dd)return s.answer;let o=t(),c={at:Date.now(),connection:n.connection,answer:o};return r[i]=c,o.catch(()=>{r[i]===c&&delete r[i]}),o}function kl(i,{first:n=!1}={}){return wl("__msObjectsFetch",i,n,()=>i.connection.sendMessagePromise({type:"maintenance_supporter/objects",compact:!0}).then(e=>tt(e.objects||[]))).then(e=>[...e])}function $l(i,{first:n=!1}={}){return wl("__msStatisticsFetch",i,n,()=>i.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}))}var Ad=15e3;function Bi(){let i=window;return i.__msObjectsHubs||=new WeakMap}function Id(i){let n={objects:null,listeners:new Set,live:null,linger:null,lost:!1};return Bi().set(i,n),n.live=Nr(i,e=>{let t=e;t.objects&&n.lost&&(n.lost=!1,lo()),t.objects&&tt(t.objects),t.delta&&tt(t.delta),(t.objects||n.objects)&&(n.objects=Fi(n.objects??[],t)??n.objects);for(let r of[...n.listeners])r(t)},{type:"maintenance_supporter/subscribe",deltas:!0,compact:!0},{onLost:()=>{n.objects=null,n.lost=!0}}),n}function Hd(i,n){let e=Bi().get(i),t=e??Id(i);e&&e.live?.retryNow(),t.linger&&(clearTimeout(t.linger),t.linger=null),t.listeners.add(n);let r=!1;return()=>{r||(r=!0,t.listeners.delete(n),!(t.listeners.size||t.linger)&&(t.linger=setTimeout(()=>{t.linger=null,!t.listeners.size&&(Bi().get(i)===t&&Bi().delete(i),t.live?.close())},Ad)))}}var on=class{constructor(n,e){this.onEvent=n;this.load=e;this.release=null;this.connection=null}get started(){return this.connection!==null}sync(n){if(n===this.connection)return;let e=this.connection===null;this.connection=n,e&&this.load(),this.release?.(),this.release=Hd(n,this.onEvent),e||this.load()}stop(){this.release?.(),this.release=null,this.connection=null}};function ln(i){let n=Bi().get(i)?.objects;return n?[...n]:null}function Sl(i){let n=ln(i.connection);return n?Promise.resolve(n):kl(i,{first:!0}).then(e=>ln(i.connection)??e)}var $e=class extends V{constructor(){super(...arguments);this._config={type:"custom:maintenance-supporter-calendar-card"};this._objects=[];this._stats=null;this._windowDays=30;this._pastDays=0;this._userFilter="";this._objectFilter="";this._configuredObjects=[];this._pastHistory={};this._pastHistorySig="";this._pastSeq=0;this._follow=new on(e=>{let t=Fi(this._objects,e);t!==null&&(this._objects=t),e.objects&&this.hass&&this._loadIncomplete&&this._loadData()},()=>{this._loadData()});this._loadIncomplete=!1;this._statesGate=new Yt(this);this._onHistorySaved=e=>{let t=e.detail;!t?.entry_id||!t.task_id||!(an(t.entry_id,t.task_id)in this._pastHistory)||(this._pastHistorySig="",this._loadPastHistories())};this._person=null;this._personAskedFor="";this._clickSeq=0}static getConfigElement(){return document.createElement("maintenance-supporter-calendar-card-editor")}static getStubConfig(){return{type:"custom:maintenance-supporter-calendar-card",window_days:30,show_window_chips:!0,show_user_filter:!0}}setConfig(e){if(this._config={...e},this._windowDays=e.window_days&&[7,14,30,365].includes(e.window_days)?e.window_days:30,this._pastDays=e.past_days&&[30,90].includes(e.past_days)?e.past_days:0,this._userFilter=typeof e.user_filter=="string"?e.user_filter:"",typeof e.object_filter=="string")this._objectFilter=e.object_filter,this._configuredObjects=[];else if(Array.isArray(e.object_filter)){let t=e.object_filter.filter(r=>typeof r=="string"&&r!=="");this._objectFilter=t.length===1?t[0]:"",this._configuredObjects=t.length>1?t:[]}else this._objectFilter="",this._configuredObjects=[]}getCardSize(){return 6}get _lang(){return K(this.hass)}connectedCallback(){super.connectedCallback(),window.addEventListener("history-entry-saved",this._onHistorySaved)}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("history-entry-saved",this._onHistorySaved),this._follow.stop()}shouldUpdate(e){return!this._statesGate.hold(e)}willUpdate(e){super.willUpdate(e),this._statesGate.release(e),e.has("objects")&&this.objects&&(this._objects=this.objects),e.has("stats")&&this.stats&&(this._stats=this.stats,Mt(this.stats.budget))}updated(e){super.updated(e),vt(this,e),this.hass&&this._pastDays>0&&(e.has("_objects")||e.has("_pastDays"))&&this._loadPastHistories(),e.has("hass")&&this.hass&&this.objects===void 0&&this._follow.sync(this.hass.connection);let t=this._configuredPerson;this.hass&&t&&t!==this._personAskedFor&&(this._personAskedFor=t,this._loadPersonName(t))}get _configuredPerson(){let e=this._config.user_filter;return typeof e=="string"&&e!=="current_user"?e:""}async _loadPersonName(e){try{let r=((await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/users/list"})).users||[]).find(s=>s.id===e)?.name;r&&e===this._configuredPerson&&(this._person={id:e,name:r})}catch{}}async _loadData(){try{let[e,t]=await Promise.all([Sl(this.hass),$l(this.hass,{first:!0})]);this._objects=ln(this.hass.connection)??e,this._stats=t,Mt(this._stats.budget),this._loadIncomplete=!1}catch{this._loadIncomplete=!0}}async _loadPastHistories(){let e=_l(this._objects,ge(),this._pastDays||30),t=e.map(o=>o.sig).join("|");if(t===this._pastHistorySig)return;this._pastHistorySig=t;let r=++this._pastSeq,s=await Promise.all(e.map(async o=>{try{let c=await Cr(this.hass,o.entryId,o.taskId);return c?[o.key,c]:null}catch{return null}}));r===this._pastSeq&&(this._pastHistory=Object.fromEntries(s.filter(o=>o!==null)))}_onEventClick(e){let t=++this._clickSeq;if(e.history_timestamp&&Qs.includes(String(e.history_type||"completed"))){this._openHistoryEntry(e,t);return}this._openTask(e)}_openTask(e){let t=new CustomEvent("maintenance-supporter-open-task",{detail:{entry_id:e.entry_id,task_id:e.task_id},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)&&(Ko(e.entry_id,e.task_id)||this.dispatchEvent(new CustomEvent("ll-custom",{detail:{type:"maintenance-supporter:open-task",entry_id:e.entry_id,task_id:e.task_id},bubbles:!0,composed:!0})))}async _openHistoryEntry(e,t){try{let r=await ui(this.hass);if(!kt(this.hass?.user,r.access)){this._openTask(e);return}}catch{}try{let r=await ho(this.hass,e.entry_id,e.task_id,e.history_timestamp);if(t!==this._clickSeq||!r||Wo(r))return}catch{}this.dispatchEvent(new CustomEvent("ll-custom",{detail:{type:"maintenance-supporter:edit-history",entry_id:e.entry_id,task_id:e.task_id,original_timestamp:e.history_timestamp},bubbles:!0,composed:!0}))}render(){if(!this.hass)return u;let e=this._lang,t=this._config.show_window_chips!==!1,r=this._config.show_user_filter!==!1,s=this._config.title,o=null;this._userFilter&&(o=this._userFilter==="current_user"?this.hass?.user?.id??null:this._userFilter);let c=y=>{let P=y.toLowerCase();return this._objects.find(A=>A.entry_id===y||A.object.name.toLowerCase()===P)?.entry_id??null},d=new Set(this._configuredObjects.map(c).filter(y=>y!==null)),p=d.size?this._objects.filter(y=>d.has(y.entry_id)):this._objects,h=this._config.show_object_filter!==!1&&p.length>1,m=this._objectFilter?c(this._objectFilter):null,g=m&&p.some(y=>y.entry_id===m)?p.filter(y=>y.entry_id===m):p,f=ge(),k=this._pastDays>0,w=k?bl(g,f,this._pastDays,o,this._pastHistory):gl(g,f,this._windowDays,o),T=this._windowDays===365||k,x=T?w.filter(y=>y.events.length>0):w,b=y=>{let P=`cal-status-${y.status}`,E=y.projected?"cal-event-projected":"",A=y.status==="overdue"&&y.days_until_due!=null?yt(y.days_until_due,e):"",C=y.projected&&y.interval_days?l`<span class="cal-event-recur">${y.interval_unit&&y.interval_unit!=="days"?na(y.interval_days,y.interval_unit,e):y.interval_days===1?a("cal_every_day",e):a("cal_every_n_days",e).replace("{n}",String(y.interval_days))}</span>`:u,$=y.schedule_type==="sensor_based",L=$?l`<ha-icon class="cal-event-icon cal-source-sensor"
+`;function Sl(i){let r=window;r.customCards=r.customCards||[],r.customCards.some(e=>e.type===i.type)||r.customCards.push(i)}function Tl(i,r,e=t=>import(t)){let t=window,n;try{let h=new URL(r);n=h.origin+h.pathname}catch{return}let s=`__msCardHeal:${i[0]}:${n}`;if(t[s])return;t[s]=!0;let o=0,c=0,d=!1,p=()=>{if(o+=1,i.some(m=>!customElements.get(m))&&c<3&&!d){c+=1,d=!0;try{let m=new URL(r);m.searchParams.set("heal",`${Date.now()}`),e(m.href).catch(()=>{}).finally(()=>{d=!1})}catch{return}}o<20&&window.setTimeout(p,o<8?500:2e3)};window.setTimeout(p,250)}var Fd=5e3;function jl(i,r,e,t){let n=window,s=n[i];if(e&&s&&s.connection===r.connection&&Date.now()-s.at<Fd)return s.answer;let o=t(),c={at:Date.now(),connection:r.connection,answer:o};return n[i]=c,o.catch(()=>{n[i]===c&&delete n[i]}),o}function El(i,{first:r=!1}={}){return jl("__msObjectsFetch",i,r,()=>i.connection.sendMessagePromise({type:"maintenance_supporter/objects",compact:!0}).then(e=>tt(e.objects||[]))).then(e=>[...e])}function Ol(i,{first:r=!1}={}){return jl("__msStatisticsFetch",i,r,()=>i.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}))}var Nd=15e3;function Ui(){let i=window;return i.__msObjectsHubs||=new WeakMap}function qd(i){let r={objects:null,listeners:new Set,live:null,linger:null,lost:!1};return Ui().set(i,r),r.live=qr(i,e=>{let t=e;t.objects&&r.lost&&(r.lost=!1,uo()),t.objects&&tt(t.objects),t.delta&&tt(t.delta),(t.objects||r.objects)&&(r.objects=Ni(r.objects??[],t)??r.objects);for(let n of[...r.listeners])n(t)},{type:"maintenance_supporter/subscribe",deltas:!0,compact:!0},{onLost:()=>{r.objects=null,r.lost=!0}}),r}function Bd(i,r){let e=Ui().get(i),t=e??qd(i);e&&e.live?.retryNow(),t.linger&&(clearTimeout(t.linger),t.linger=null),t.listeners.add(r);let n=!1;return()=>{n||(n=!0,t.listeners.delete(r),!(t.listeners.size||t.linger)&&(t.linger=setTimeout(()=>{t.linger=null,!t.listeners.size&&(Ui().get(i)===t&&Ui().delete(i),t.live?.close())},Nd)))}}var ln=class{constructor(r,e){this.onEvent=r;this.load=e;this.release=null;this.connection=null}get started(){return this.connection!==null}sync(r){if(r===this.connection)return;let e=this.connection===null;this.connection=r,e&&this.load(),this.release?.(),this.release=Bd(r,this.onEvent),e||this.load()}stop(){this.release?.(),this.release=null,this.connection=null}};function cn(i){let r=Ui().get(i)?.objects;return r?[...r]:null}function Cl(i){let r=cn(i.connection);return r?Promise.resolve(r):El(i,{first:!0}).then(e=>cn(i.connection)??e)}var $e=class extends V{constructor(){super(...arguments);this._config={type:"custom:maintenance-supporter-calendar-card"};this._objects=[];this._stats=null;this._windowDays=30;this._pastDays=0;this._userFilter="";this._objectFilter="";this._configuredObjects=[];this._pastHistory={};this._pastHistorySig="";this._pastSeq=0;this._follow=new ln(e=>{let t=Ni(this._objects,e);t!==null&&(this._objects=t),e.objects&&this.hass&&this._loadIncomplete&&this._loadData()},()=>{this._loadData()});this._loadIncomplete=!1;this._statesGate=new Yt(this);this._onHistorySaved=e=>{let t=e.detail;!t?.entry_id||!t.task_id||!(on(t.entry_id,t.task_id)in this._pastHistory)||(this._pastHistorySig="",this._loadPastHistories())};this._person=null;this._personAskedFor="";this._clickSeq=0}static getConfigElement(){return document.createElement("maintenance-supporter-calendar-card-editor")}static getStubConfig(){return{type:"custom:maintenance-supporter-calendar-card",window_days:30,show_window_chips:!0,show_user_filter:!0}}setConfig(e){if(this._config={...e},this._windowDays=e.window_days&&[7,14,30,365].includes(e.window_days)?e.window_days:30,this._pastDays=e.past_days&&[30,90].includes(e.past_days)?e.past_days:0,this._userFilter=typeof e.user_filter=="string"?e.user_filter:"",typeof e.object_filter=="string")this._objectFilter=e.object_filter,this._configuredObjects=[];else if(Array.isArray(e.object_filter)){let t=e.object_filter.filter(n=>typeof n=="string"&&n!=="");this._objectFilter=t.length===1?t[0]:"",this._configuredObjects=t.length>1?t:[]}else this._objectFilter="",this._configuredObjects=[]}getCardSize(){return 6}get _lang(){return G(this.hass)}connectedCallback(){super.connectedCallback(),window.addEventListener("history-entry-saved",this._onHistorySaved)}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("history-entry-saved",this._onHistorySaved),this._follow.stop()}shouldUpdate(e){return!this._statesGate.hold(e)}willUpdate(e){super.willUpdate(e),this._statesGate.release(e),e.has("objects")&&this.objects&&(this._objects=this.objects),e.has("stats")&&this.stats&&(this._stats=this.stats,Mt(this.stats.budget))}updated(e){super.updated(e),vt(this,e),this.hass&&this._pastDays>0&&(e.has("_objects")||e.has("_pastDays"))&&this._loadPastHistories(),e.has("hass")&&this.hass&&this.objects===void 0&&this._follow.sync(this.hass.connection);let t=this._configuredPerson;this.hass&&t&&t!==this._personAskedFor&&(this._personAskedFor=t,this._loadPersonName(t))}get _configuredPerson(){let e=this._config.user_filter;return typeof e=="string"&&e!=="current_user"?e:""}async _loadPersonName(e){try{let n=((await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/users/list"})).users||[]).find(s=>s.id===e)?.name;n&&e===this._configuredPerson&&(this._person={id:e,name:n})}catch{}}async _loadData(){try{let[e,t]=await Promise.all([Cl(this.hass),Ol(this.hass,{first:!0})]);this._objects=cn(this.hass.connection)??e,this._stats=t,Mt(this._stats.budget),this._loadIncomplete=!1}catch{this._loadIncomplete=!0}}async _loadPastHistories(){let e=xl(this._objects,_e(),this._pastDays||30),t=e.map(o=>o.sig).join("|");if(t===this._pastHistorySig)return;this._pastHistorySig=t;let n=++this._pastSeq,s=await Promise.all(e.map(async o=>{try{let c=await Rr(this.hass,o.entryId,o.taskId);return c?[o.key,c]:null}catch{return null}}));n===this._pastSeq&&(this._pastHistory=Object.fromEntries(s.filter(o=>o!==null)))}_onEventClick(e){let t=++this._clickSeq;if(e.history_timestamp&&Zs.includes(String(e.history_type||"completed"))){this._openHistoryEntry(e,t);return}this._openTask(e)}_openTask(e){let t=new CustomEvent("maintenance-supporter-open-task",{detail:{entry_id:e.entry_id,task_id:e.task_id},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(t)&&(Xo(e.entry_id,e.task_id)||this.dispatchEvent(new CustomEvent("ll-custom",{detail:{type:"maintenance-supporter:open-task",entry_id:e.entry_id,task_id:e.task_id},bubbles:!0,composed:!0})))}async _openHistoryEntry(e,t){try{let n=await ui(this.hass);if(!kt(this.hass?.user,n.access)){this._openTask(e);return}}catch{}try{let n=await _o(this.hass,e.entry_id,e.task_id,e.history_timestamp);if(t!==this._clickSeq||!n||Qo(n))return}catch{}this.dispatchEvent(new CustomEvent("ll-custom",{detail:{type:"maintenance-supporter:edit-history",entry_id:e.entry_id,task_id:e.task_id,original_timestamp:e.history_timestamp},bubbles:!0,composed:!0}))}render(){if(!this.hass)return u;let e=this._lang,t=this._config.show_window_chips!==!1,n=this._config.show_user_filter!==!1,s=this._config.title,o=null;this._userFilter&&(o=this._userFilter==="current_user"?this.hass?.user?.id??null:this._userFilter);let c=x=>{let P=x.toLowerCase();return this._objects.find(z=>z.entry_id===x||z.object.name.toLowerCase()===P)?.entry_id??null},d=new Set(this._configuredObjects.map(c).filter(x=>x!==null)),p=d.size?this._objects.filter(x=>d.has(x.entry_id)):this._objects,h=this._config.show_object_filter!==!1&&p.length>1,m=this._objectFilter?c(this._objectFilter):null,g=m&&p.some(x=>x.entry_id===m)?p.filter(x=>x.entry_id===m):p,f=_e(),w=this._pastDays>0,k=w?kl(g,f,this._pastDays,o,this._pastHistory):yl(g,f,this._windowDays,o),T=this._windowDays===365||w,y=T?k.filter(x=>x.events.length>0):k,b=x=>{let P=`cal-status-${x.status}`,j=x.projected?"cal-event-projected":"",z=x.status==="overdue"&&x.days_until_due!=null?yt(x.days_until_due,e):"",C=x.projected&&x.interval_days?l`<span class="cal-event-recur">${x.interval_unit&&x.interval_unit!=="days"?aa(x.interval_days,x.interval_unit,e):x.interval_days===1?a("cal_every_day",e):a("cal_every_n_days",e).replace("{n}",String(x.interval_days))}</span>`:u,$=x.schedule_type==="sensor_based",L=$?l`<ha-icon class="cal-event-icon cal-source-sensor"
                 title="${a("cal_source_sensor",e)}" icon="mdi:trending-up"></ha-icon>`:l`<ha-icon class="cal-event-icon cal-source-time"
-                title="${y.adaptive_enabled?a("cal_source_time_adaptive",e):a("cal_source_time",e)}"
-                icon="${y.adaptive_enabled?"mdi:clock-time-four-outline":"mdi:clock-outline"}"></ha-icon>`,N=$&&y.prediction_confidence&&y.status!=="triggered"&&!y.projected?l`<span class="cal-event-prediction cal-conf-${y.prediction_confidence}"><span class="cal-pred-word">${a("cal_predicted",e)} · </span>${a(`cal_confidence_${y.prediction_confidence}`,e)}</span>`:u,W=Qt(this._stats?.budget),ee=y.history_type?a(y.history_type,e):a(y.status,e);return l`
-        <div class="cal-event ${E}"
-          @click=${()=>this._onEventClick(y)}>
+                title="${x.adaptive_enabled?a("cal_source_time_adaptive",e):a("cal_source_time",e)}"
+                icon="${x.adaptive_enabled?"mdi:clock-time-four-outline":"mdi:clock-outline"}"></ha-icon>`,I=$&&x.prediction_confidence&&x.status!=="triggered"&&!x.projected?l`<span class="cal-event-prediction cal-conf-${x.prediction_confidence}"><span class="cal-pred-word">${a("cal_predicted",e)} · </span>${a(`cal_confidence_${x.prediction_confidence}`,e)}</span>`:u,W=Qt(this._stats?.budget),se=x.history_type?a(x.history_type,e):a(x.status,e);return l`
+        <div class="cal-event ${j}"
+          @click=${()=>this._onEventClick(x)}>
           ${L}
-          <span class="cal-status-pill ${P}" title=${ee}><ha-icon class="cal-state-icon"
-            icon=${ea[y.history_type??y.status]??"mdi:circle-medium"}></ha-icon><span class="cal-state-label">${ee}</span></span>
+          <span class="cal-status-pill ${P}" title=${se}><ha-icon class="cal-state-icon"
+            icon=${ia[x.history_type??x.status]??"mdi:circle-medium"}></ha-icon><span class="cal-state-label">${se}</span></span>
           <div class="cal-event-body">
-            <div class="cal-event-title"><span class="cal-event-object">${y.object_name}</span><span class="cal-event-sep"> · </span><span class="cal-event-task">${y.task_name}</span>${A?l`<span class="cal-event-due"><span class="cal-paren"> (</span>${A}<span class="cal-paren">)</span></span>`:u}</div>
-            ${N}
+            <div class="cal-event-title"><span class="cal-event-object">${x.object_name}</span><span class="cal-event-sep"> · </span><span class="cal-event-task">${x.task_name}</span>${z?l`<span class="cal-event-due"><span class="cal-paren"> (</span>${z}<span class="cal-paren">)</span></span>`:u}</div>
+            ${I}
             ${C}
           </div>
-          ${y.avg_cost!=null&&y.avg_cost!==0?l`<span class="cal-event-cost">${Z(y.avg_cost,W,e)}</span>`:u}
+          ${x.avg_cost!=null&&x.avg_cost!==0?l`<span class="cal-event-cost">${J(x.avg_cost,W,e)}</span>`:u}
         </div>
-      `},j=y=>{let[P,E,A]=y.date.split("-").map(Number),C=new Date(P,E-1,A),$=y.date===f,L=sa(C,e,"short"),N=aa(C,e,"long");return l`
+      `},E=x=>{let[P,j,z]=x.date.split("-").map(Number),C=new Date(P,j-1,z),$=x.date===f,L=oa(C,e,"short"),I=la(C,e,"long");return l`
         <div class="cal-day-row">
           <div class="cal-day-pill ${$?"cal-today":""}">
             <span class="cal-pill-weekday">${L}</span>
@@ -5530,54 +5530,54 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
           </div>
           <div class="cal-day-content">
             <div class="cal-day-header">
-              <span class="cal-day-month">${N}</span>
+              <span class="cal-day-month">${I}</span>
               ${$?l`<span class="cal-day-today-badge">${a("today",e)}</span>`:u}
             </div>
-            ${y.events.length===0?l`<div class="cal-empty">${a("cal_no_events",e)}</div>`:y.events.map(b)}
+            ${x.events.length===0?l`<div class="cal-empty">${a("cal_no_events",e)}</div>`:x.events.map(b)}
           </div>
         </div>
       `};return l`
       <ha-card .header=${s}>
-        ${t||r||h?l`
+        ${t||n||h?l`
               <div class="cal-controls">
                 ${t?l`
                       <div class="cal-window-chips cal-past-chips" title="${a("cal_past_windows",e)}">
-                        ${[30,90].map(y=>l`
-                          <button class="cal-window-chip cal-past-chip ${this._pastDays===y?"active":""}"
-                            @click=${()=>{this._pastDays=y}}>
-                            −${Tl(y,e)}
+                        ${[30,90].map(x=>l`
+                          <button class="cal-window-chip cal-past-chip ${this._pastDays===x?"active":""}"
+                            @click=${()=>{this._pastDays=x}}>
+                            −${Rl(x,e)}
                           </button>
                         `)}
                       </div>
                       <span class="cal-chip-separator" aria-hidden="true"></span>
                       <div class="cal-window-chips" title="${a("cal_forward_windows",e)}">
-                        ${[7,14,30,365].map(y=>l`
-                          <button class="cal-window-chip ${this._pastDays===0&&this._windowDays===y?"active":""}"
-                            @click=${()=>{this._windowDays=y,this._pastDays=0}}>
-                            +${Tl(y,e)}
+                        ${[7,14,30,365].map(x=>l`
+                          <button class="cal-window-chip ${this._pastDays===0&&this._windowDays===x?"active":""}"
+                            @click=${()=>{this._windowDays=x,this._pastDays=0}}>
+                            +${Rl(x,e)}
                           </button>
                         `)}
                       </div>
                     `:u}
-                ${r||h?l`<div class="cal-filters">
-                      ${r?this._renderUserFilter(e):u}
+                ${n||h?l`<div class="cal-filters">
+                      ${n?this._renderUserFilter(e):u}
                       ${h?this._renderObjectFilter(e,p,m):u}
                     </div>`:u}
               </div>
             `:u}
         <div class="cal-rolling">
-          ${x.length===0&&T?l`<div class="cal-empty">${a("cal_no_events",e)}</div>`:x.map(j)}
+          ${y.length===0&&T?l`<div class="cal-empty">${a("cal_no_events",e)}</div>`:y.map(E)}
         </div>
       </ha-card>
-    `}_renderUserFilter(e){let t=[{value:"",label:a("all_users",e)},{value:"current_user",label:a("my_tasks",e)}],r=this._configuredPerson;return r&&t.push({value:r,label:this._person?.id===r?this._person.name:a("bulk_assign_one",e)}),this._renderFilter(t,this._userFilter,s=>{this._userFilter=s})}_renderObjectFilter(e,t,r){let s=[{value:"",label:a("all_objects",e)},...[...t].sort((o,c)=>o.object.name.localeCompare(c.object.name)).map(o=>({value:o.entry_id,label:o.object.name}))];return this._renderFilter(s,r??"",o=>{this._objectFilter=o})}_renderFilter(e,t,r){if(!je())return l`
+    `}_renderUserFilter(e){let t=[{value:"",label:a("all_users",e)},{value:"current_user",label:a("my_tasks",e)}],n=this._configuredPerson;return n&&t.push({value:n,label:this._person?.id===n?this._person.name:a("bulk_assign_one",e)}),this._renderFilter(t,this._userFilter,s=>{this._userFilter=s})}_renderObjectFilter(e,t,n){let s=[{value:"",label:a("all_objects",e)},...[...t].sort((o,c)=>o.object.name.localeCompare(c.object.name)).map(o=>({value:o.entry_id,label:o.object.name}))];return this._renderFilter(s,n??"",o=>{this._objectFilter=o})}_renderFilter(e,t,n){if(!je())return l`
         <select class="cal-user-filter" .value=${t}
-          @change=${o=>r(o.target.value)}>
+          @change=${o=>n(o.target.value)}>
           ${e.map(o=>l`<option value=${o.value} ?selected=${o.value===t}>${o.label}</option>`)}
         </select>`;let s=e.find(o=>o.value===t)??e[0];return ke(l`<button class="cal-filter-chip ${t?"active":""}" slot="trigger" type="button">
-        <span>${s.label}</span><ha-icon icon="mdi:menu-down"></ha-icon></button>`,e.map(o=>({label:o.label,selected:o.value===t,action:()=>r(o.value)})),{cls:"cal-filter-menu"})}};$e.styles=[Zt,vl,U`
+        <span>${s.label}</span><ha-icon icon="mdi:menu-down"></ha-icon></button>`,e.map(o=>({label:o.label,selected:o.value===t,action:()=>n(o.value)})),{cls:"cal-filter-menu"})}};$e.styles=[Zt,$l,U`
       :host { display: block; }
       ha-card { padding: 0; overflow: hidden; }
-    `],_([S({attribute:!1})],$e.prototype,"hass",2),_([S({attribute:!1})],$e.prototype,"objects",2),_([S({attribute:!1})],$e.prototype,"stats",2),_([v()],$e.prototype,"_config",2),_([v()],$e.prototype,"_objects",2),_([v()],$e.prototype,"_stats",2),_([v()],$e.prototype,"_windowDays",2),_([v()],$e.prototype,"_pastDays",2),_([v()],$e.prototype,"_userFilter",2),_([v()],$e.prototype,"_objectFilter",2),_([v()],$e.prototype,"_pastHistory",2),_([v()],$e.prototype,"_person",2);function Tl(i,n){return i===365?a("chart_range_1y",n):i===7||i===30||i===90?a(`chart_range_${i}d`,n):a("chart_range_7d",n).replace("7",String(i))}var zd=[{value:7,key:"cal_editor_window_week"},{value:14,key:"cal_editor_window_fortnight"},{value:30,key:"cal_editor_window_month"},{value:365,key:"cal_editor_window_year"}],Ld=[{value:30,key:"cal_editor_window_past_30"},{value:90,key:"cal_editor_window_past_90"}],bi=class extends V{constructor(){super(...arguments);this._config={type:"custom:maintenance-supporter-calendar-card"}}get _lang(){return K(this.hass)}setConfig(e){this._config={...e}}updated(){let e=this._lang;e&&!Si(e)&&xe(e).then(()=>{Si(e)&&this.requestUpdate()})}_valueChanged(e,t){let r={...this._config,[e]:t};e==="show_window_chips"&&t===!0&&delete r.show_window_chips,e==="show_user_filter"&&t===!0&&delete r.show_user_filter,e==="show_object_filter"&&t===!0&&delete r.show_object_filter,e==="title"&&(!t||typeof t=="string"&&t.trim()==="")&&delete r.title,e==="user_filter"&&t===""&&delete r.user_filter,this._emit(r)}_windowChanged(e){let t={...this._config};e.startsWith("past-")?(t.past_days=Number(e.slice(5)),delete t.window_days):(t.window_days=Number(e),delete t.past_days),this._emit(t)}_emit(e){this._config=e,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:e},bubbles:!0,composed:!0}))}render(){let e=this._lang,t=this._config.past_days?`past-${this._config.past_days}`:`${this._config.window_days??30}`,r=this._config.show_window_chips!==!1,s=this._config.show_user_filter!==!1,o=this._config.user_filter??"",c=this._config.title??"";return l`
+    `],_([S({attribute:!1})],$e.prototype,"hass",2),_([S({attribute:!1})],$e.prototype,"objects",2),_([S({attribute:!1})],$e.prototype,"stats",2),_([v()],$e.prototype,"_config",2),_([v()],$e.prototype,"_objects",2),_([v()],$e.prototype,"_stats",2),_([v()],$e.prototype,"_windowDays",2),_([v()],$e.prototype,"_pastDays",2),_([v()],$e.prototype,"_userFilter",2),_([v()],$e.prototype,"_objectFilter",2),_([v()],$e.prototype,"_pastHistory",2),_([v()],$e.prototype,"_person",2);function Rl(i,r){return i===365?a("chart_range_1y",r):i===7||i===30||i===90?a(`chart_range_${i}d`,r):a("chart_range_7d",r).replace("7",String(i))}var Ud=[{value:7,key:"cal_editor_window_week"},{value:14,key:"cal_editor_window_fortnight"},{value:30,key:"cal_editor_window_month"},{value:365,key:"cal_editor_window_year"}],Vd=[{value:30,key:"cal_editor_window_past_30"},{value:90,key:"cal_editor_window_past_90"}],bi=class extends V{constructor(){super(...arguments);this._config={type:"custom:maintenance-supporter-calendar-card"}}get _lang(){return G(this.hass)}setConfig(e){this._config={...e}}updated(){let e=this._lang;e&&!Si(e)&&xe(e).then(()=>{Si(e)&&this.requestUpdate()})}_valueChanged(e,t){let n={...this._config,[e]:t};e==="show_window_chips"&&t===!0&&delete n.show_window_chips,e==="show_user_filter"&&t===!0&&delete n.show_user_filter,e==="show_object_filter"&&t===!0&&delete n.show_object_filter,e==="title"&&(!t||typeof t=="string"&&t.trim()==="")&&delete n.title,e==="user_filter"&&t===""&&delete n.user_filter,this._emit(n)}_windowChanged(e){let t={...this._config};e.startsWith("past-")?(t.past_days=Number(e.slice(5)),delete t.window_days):(t.window_days=Number(e),delete t.past_days),this._emit(t)}_emit(e){this._config=e,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:e},bubbles:!0,composed:!0}))}render(){let e=this._lang,t=this._config.past_days?`past-${this._config.past_days}`:`${this._config.window_days??30}`,n=this._config.show_window_chips!==!1,s=this._config.show_user_filter!==!1,o=this._config.user_filter??"",c=this._config.title??"";return l`
       <div class="editor">
         <div class="row">
           <label for="title">${a("card_title",e)}</label>
@@ -5594,11 +5594,11 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
             id="window"
             @change=${d=>this._windowChanged(d.target.value)}
           >
-            ${zd.map(d=>l`<option value="${d.value}" ?selected=${`${d.value}`===t}>${a(d.key,e)}</option>`)}
-            ${Ld.map(d=>l`<option value="past-${d.value}" ?selected=${`past-${d.value}`===t}>${a(d.key,e)}</option>`)}
+            ${Ud.map(d=>l`<option value="${d.value}" ?selected=${`${d.value}`===t}>${a(d.key,e)}</option>`)}
+            ${Vd.map(d=>l`<option value="past-${d.value}" ?selected=${`past-${d.value}`===t}>${a(d.key,e)}</option>`)}
           </select>
         </div>
-        ${X({cls:"row toggle",inputCls:"chips",checked:r,boxAfter:!0,onChange:d=>this._valueChanged("show_window_chips",d.target.checked)},l`<span>${a("cal_editor_show_chips",e)}</span>`)}
+        ${X({cls:"row toggle",inputCls:"chips",checked:n,boxAfter:!0,onChange:d=>this._valueChanged("show_window_chips",d.target.checked)},l`<span>${a("cal_editor_show_chips",e)}</span>`)}
         <div class="hint">${a("cal_editor_chips_hint",e)}</div>
         ${X({cls:"row toggle",inputCls:"userf",checked:s,boxAfter:!0,onChange:d=>this._valueChanged("show_user_filter",d.target.checked)},l`<span>${a("cal_editor_show_user_filter",e)}</span>`)}
         <div class="row">
@@ -5643,16 +5643,16 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       font-size: 12px;
       color: var(--secondary-text-color, #666);
     }
-  `,_([S({attribute:!1})],bi.prototype,"hass",2),_([v()],bi.prototype,"_config",2);customElements.get("maintenance-supporter-calendar-card")||customElements.define("maintenance-supporter-calendar-card",$e);customElements.get("maintenance-supporter-calendar-card-editor")||customElements.define("maintenance-supporter-calendar-card-editor",bi);xl(["maintenance-supporter-calendar-card"],import.meta.url);yl({type:"maintenance-supporter-calendar-card",name:"Maintenance Supporter \u2014 Calendar",description:"Rolling calendar of maintenance tasks with 7/14/30/365 day windows, source icons, and prediction-confidence pills.",preview:!0});var ze=class extends V{constructor(){super(...arguments);this._statesGate=new Yt(this);this.objects=[];this._summary=null;this._loaded=!1;this._busy=!1;this._error="";this._query="";this._results=[];this._expanded=!1;this._initiallyLoaded=!1;this._searchTimer=0;this._searchSeq=0}shouldUpdate(e){return!this._statesGate.hold(e)}willUpdate(e){super.willUpdate(e),this._statesGate.release(e)}get _lang(){return K(this.hass)}connectedCallback(){super.connectedCallback(),this._initiallyLoaded&&this._load()}updated(e){super.updated(e),e.has("hass")&&this.hass&&!this._initiallyLoaded&&(this._initiallyLoaded=!0,this._load(),xe(this._lang).then(()=>this.requestUpdate()))}async _load(){let e=await B(this,{type:"maintenance_supporter/documents/storage"},{busy:t=>{this._busy=t},onError:t=>{this._error=t}});this._loaded=!0,e!==void 0&&(this._summary=e,this._error="")}_nameFor(e){return this.objects.find(r=>r.object?.id===e)?.object?.name||e.slice(0,8)}_entryFor(e){return this.objects.find(t=>t.object?.id===e)?.entry_id}_toggle(){this._expanded=!this._expanded}_openObject(e){this.dispatchEvent(new CustomEvent("open-object",{detail:{entry_id:e},bubbles:!0,composed:!0}))}_onSearch(e){this._query=e.target.value,clearTimeout(this._searchTimer),this._searchTimer=window.setTimeout(()=>{this._doSearch()},250)}async _doSearch(){let e=this._query.trim(),t=++this._searchSeq;if(!e){this._results=[];return}let r="",s=await B(this,{type:"maintenance_supporter/documents/search",query:e},{onError:o=>{r=o}});if(t===this._searchSeq){if(s===void 0){this._error=r,this._results=[];return}this._results=s?.results||[]}}async _openResult(e){if(e.kind==="weblink"){de(e.url)&&window.open(e.url,"_blank","noopener");return}await B(this,()=>Qe(this.hass,e.id),{onError:t=>{this._error=t}})}_renderResult(e,t){return l`
+  `,_([S({attribute:!1})],bi.prototype,"hass",2),_([v()],bi.prototype,"_config",2);customElements.get("maintenance-supporter-calendar-card")||customElements.define("maintenance-supporter-calendar-card",$e);customElements.get("maintenance-supporter-calendar-card-editor")||customElements.define("maintenance-supporter-calendar-card-editor",bi);Tl(["maintenance-supporter-calendar-card"],import.meta.url);Sl({type:"maintenance-supporter-calendar-card",name:"Maintenance Supporter \u2014 Calendar",description:"Rolling calendar of maintenance tasks with 7/14/30/365 day windows, source icons, and prediction-confidence pills.",preview:!0});var Le=class extends V{constructor(){super(...arguments);this._statesGate=new Yt(this);this.objects=[];this._summary=null;this._loaded=!1;this._busy=!1;this._error="";this._query="";this._results=[];this._expanded=!1;this._initiallyLoaded=!1;this._searchTimer=0;this._searchSeq=0}shouldUpdate(e){return!this._statesGate.hold(e)}willUpdate(e){super.willUpdate(e),this._statesGate.release(e)}get _lang(){return G(this.hass)}connectedCallback(){super.connectedCallback(),this._initiallyLoaded&&this._load()}updated(e){super.updated(e),e.has("hass")&&this.hass&&!this._initiallyLoaded&&(this._initiallyLoaded=!0,this._load(),xe(this._lang).then(()=>this.requestUpdate()))}async _load(){let e=await B(this,{type:"maintenance_supporter/documents/storage"},{busy:t=>{this._busy=t},onError:t=>{this._error=t}});this._loaded=!0,e!==void 0&&(this._summary=e,this._error="")}_nameFor(e){return this.objects.find(n=>n.object?.id===e)?.object?.name||e.slice(0,8)}_entryFor(e){return this.objects.find(t=>t.object?.id===e)?.entry_id}_toggle(){this._expanded=!this._expanded}_openObject(e){this.dispatchEvent(new CustomEvent("open-object",{detail:{entry_id:e},bubbles:!0,composed:!0}))}_onSearch(e){this._query=e.target.value,clearTimeout(this._searchTimer),this._searchTimer=window.setTimeout(()=>{this._doSearch()},250)}async _doSearch(){let e=this._query.trim(),t=++this._searchSeq;if(!e){this._results=[];return}let n="",s=await B(this,{type:"maintenance_supporter/documents/search",query:e},{onError:o=>{n=o}});if(t===this._searchSeq){if(s===void 0){this._error=n,this._results=[];return}this._results=s?.results||[]}}async _openResult(e){if(e.kind==="weblink"){pe(e.url)&&window.open(e.url,"_blank","noopener");return}await B(this,()=>Qe(this.hass,e.id),{onError:t=>{this._error=t}})}_renderResult(e,t){return l`
       <div class="obj-row result-row" title=${a("doc_open",t)} @click=${()=>this._openResult(e)}>
         <ha-icon icon=${e.kind==="weblink"?"mdi:link-variant":"mdi:file-document-outline"}></ha-icon>
         <div class="result-info">
-          <div class="result-title">${_e(e)}</div>
+          <div class="result-title">${fe(e)}</div>
           <div class="result-obj">${e.object_name}</div>
         </div>
         <ha-icon class="result-open" icon=${e.kind==="weblink"?"mdi:open-in-new":"mdi:eye-outline"}></ha-icon>
       </div>
-    `}render(){if(!this._loaded||!this._summary)return u;let e=this._summary;if(!e.document_count)return u;let t=this._lang,r=Object.entries(e.by_object??{}).filter(([,s])=>s.files>0||s.links>0).map(([s,o])=>({id:s,name:this._nameFor(s),entry:this._entryFor(s),...o})).sort((s,o)=>o.bytes-s.bytes);return l`
+    `}render(){if(!this._loaded||!this._summary)return u;let e=this._summary;if(!e.document_count)return u;let t=this._lang,n=Object.entries(e.by_object??{}).filter(([,s])=>s.files>0||s.links>0).map(([s,o])=>({id:s,name:this._nameFor(s),entry:this._entryFor(s),...o})).sort((s,o)=>o.bytes-s.bytes);return l`
       <ha-card>
         <div class="card-content">
           <div class="header">
@@ -5713,19 +5713,19 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
 
                   ${this._error?ye("error",this._error):u}
 
-                  ${this._query.trim()?this._results.length?l`<div class="obj-list">${this._results.map(s=>this._renderResult(s,t))}</div>`:l`<div class="search-empty">${a("doc_search_none",t)}</div>`:r.length?l`<div class="obj-list">${r.map(s=>this._renderObjRow(s,t))}</div>`:u}
+                  ${this._query.trim()?this._results.length?l`<div class="obj-list">${this._results.map(s=>this._renderResult(s,t))}</div>`:l`<div class="search-empty">${a("doc_search_none",t)}</div>`:n.length?l`<div class="obj-list">${n.map(s=>this._renderObjRow(s,t))}</div>`:u}
                 </div>
               `:u}
         </div>
       </ha-card>
-    `}_renderObjRow(e,t){let r=e.entry;return l`
+    `}_renderObjRow(e,t){let n=e.entry;return l`
       <div
-        class="obj-row ${r?"clickable":""}"
-        role=${r?"button":u}
-        tabindex=${r?"0":u}
-        aria-label=${r?e.name:u}
-        @click=${r?()=>this._openObject(r):void 0}
-        @keydown=${r?We(()=>this._openObject(r)):void 0}
+        class="obj-row ${n?"clickable":""}"
+        role=${n?"button":u}
+        tabindex=${n?"0":u}
+        aria-label=${n?e.name:u}
+        @click=${n?()=>this._openObject(n):void 0}
+        @keydown=${n?We(()=>this._openObject(n)):void 0}
       >
         <span class="obj-name">${e.name}</span>
         <span class="obj-meta">
@@ -5733,9 +5733,9 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
           ${e.links>0?l`<ha-icon icon="mdi:link-variant"></ha-icon>${e.links}`:u}
         </span>
         <span class="obj-size">${it(e.bytes,t)}</span>
-        ${r?l`<ha-icon class="obj-go" icon="mdi:chevron-right"></ha-icon>`:u}
+        ${n?l`<ha-icon class="obj-go" icon="mdi:chevron-right"></ha-icon>`:u}
       </div>
-    `}};ze.styles=U`
+    `}};Le.styles=U`
     ha-card { margin-top: 16px; }
     .card-content { padding: 16px; }
     .index-status {
@@ -5815,20 +5815,20 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
     .icon-btn:hover { background: var(--secondary-background-color, rgba(0,0,0,0.06)); }
     .icon-btn[disabled] { opacity: 0.4; pointer-events: none; }
     .error { color: var(--error-color, #f44336); font-size: 13px; margin-top: 6px; }
-  `,_([S({attribute:!1})],ze.prototype,"hass",2),_([S({attribute:!1})],ze.prototype,"objects",2),_([v()],ze.prototype,"_summary",2),_([v()],ze.prototype,"_loaded",2),_([v()],ze.prototype,"_busy",2),_([v()],ze.prototype,"_error",2),_([v()],ze.prototype,"_query",2),_([v()],ze.prototype,"_results",2),_([v()],ze.prototype,"_expanded",2);customElements.get("maintenance-storage-section-card")||customElements.define("maintenance-storage-section-card",ze);var Fd=["month_jan","month_feb","month_mar","month_apr","month_may","month_jun","month_jul","month_aug","month_sep","month_oct","month_nov","month_dec"],Ge=class extends V{constructor(){super(...arguments);this._open=!1;this._loading=!1;this._error="";this._entryId="";this._taskId="";this._values=new Array(12).fill("");this._save=async()=>{let e=this._buildOverrides();e!==null&&await this._send(e)!==void 0&&(this._open=!1,this.dispatchEvent(new CustomEvent("overrides-saved")))};this._clearAll=async()=>{await this._send({})!==void 0&&(this._values=new Array(12).fill(""),this._open=!1,this.dispatchEvent(new CustomEvent("overrides-saved")))}}get _lang(){return K(this.hass)}open(e,t,r){if(this._entryId=e,this._taskId=t,this._values=new Array(12).fill(""),r)for(let[s,o]of Object.entries(r)){let c=parseInt(s,10);c>=1&&c<=12&&typeof o=="number"&&(this._values[c-1]=o.toString())}this._error="",this._open=!0}_close(){this._open=!1}_buildOverrides(){let e={};for(let t=0;t<12;t++){let r=this._values[t].trim();if(!r)continue;let s=parseFloat(r);if(Number.isNaN(s))return this._error=`${a("month_"+["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][t],this._lang)}: ${a("seasonal_override_invalid",this._lang)}`,null;if(s<zi[0]||s>zi[1])return this._error=a("seasonal_override_range",this._lang),null;e[t+1]=s}return e}_send(e){return this._error="",B(this,{type:"maintenance_supporter/task/seasonal_overrides",entry_id:this._entryId,task_id:this._taskId,overrides:e},{busy:t=>{this._loading=t},fallbackKey:"save_error",onError:t=>{this._error=t}})}render(){if(!this._open)return l``;let e=this._lang;return l`
+  `,_([S({attribute:!1})],Le.prototype,"hass",2),_([S({attribute:!1})],Le.prototype,"objects",2),_([v()],Le.prototype,"_summary",2),_([v()],Le.prototype,"_loaded",2),_([v()],Le.prototype,"_busy",2),_([v()],Le.prototype,"_error",2),_([v()],Le.prototype,"_query",2),_([v()],Le.prototype,"_results",2),_([v()],Le.prototype,"_expanded",2);customElements.get("maintenance-storage-section-card")||customElements.define("maintenance-storage-section-card",Le);var Wd=["month_jan","month_feb","month_mar","month_apr","month_may","month_jun","month_jul","month_aug","month_sep","month_oct","month_nov","month_dec"],Ge=class extends V{constructor(){super(...arguments);this._open=!1;this._loading=!1;this._error="";this._entryId="";this._taskId="";this._values=new Array(12).fill("");this._save=async()=>{let e=this._buildOverrides();e!==null&&await this._send(e)!==void 0&&(this._open=!1,this.dispatchEvent(new CustomEvent("overrides-saved")))};this._clearAll=async()=>{await this._send({})!==void 0&&(this._values=new Array(12).fill(""),this._open=!1,this.dispatchEvent(new CustomEvent("overrides-saved")))}}get _lang(){return G(this.hass)}open(e,t,n){if(this._entryId=e,this._taskId=t,this._values=new Array(12).fill(""),n)for(let[s,o]of Object.entries(n)){let c=parseInt(s,10);c>=1&&c<=12&&typeof o=="number"&&(this._values[c-1]=o.toString())}this._error="",this._open=!0}_close(){this._open=!1}_buildOverrides(){let e={};for(let t=0;t<12;t++){let n=this._values[t].trim();if(!n)continue;let s=parseFloat(n);if(Number.isNaN(s))return this._error=`${a("month_"+["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][t],this._lang)}: ${a("seasonal_override_invalid",this._lang)}`,null;if(s<Li[0]||s>Li[1])return this._error=a("seasonal_override_range",this._lang),null;e[t+1]=s}return e}_send(e){return this._error="",B(this,{type:"maintenance_supporter/task/seasonal_overrides",entry_id:this._entryId,task_id:this._taskId,overrides:e},{busy:t=>{this._loading=t},fallbackKey:"save_error",onError:t=>{this._error=t}})}render(){if(!this._open)return l``;let e=this._lang;return l`
       <ha-dialog open .headerTitle=${ei(a("seasonal_overrides_title",e))} .accessibleLabel=${ti(a("seasonal_overrides_title",e))} @closed=${this._close}>
         ${ii(a("seasonal_overrides_title",e))}
         <div class="content">
           <p class="hint">${a("seasonal_overrides_hint",e)}</p>
           ${this._error?ye("error",this._error):u}
           <div class="months">
-            ${Fd.map((t,r)=>l`
+            ${Wd.map((t,n)=>l`
               <label class="month">
                 <span class="mn">${a(t,e)}</span>
-                <input type="number" step="0.1" min=${zi[0]} max=${zi[1]}
+                <input type="number" step="0.1" min=${Li[0]} max=${Li[1]}
                   placeholder="1.0"
-                  .value=${Re(this._values[r])}
-                  @input=${s=>{let o=[...this._values];o[r]=s.target.value,this._values=o}} />
+                  .value=${Re(this._values[n])}
+                  @input=${s=>{let o=[...this._values];o[n]=s.target.value,this._values=o}} />
               </label>
             `)}
           </div>
@@ -5893,7 +5893,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       padding-top: 16px;
     }
     .spacer { flex: 1; }
-  `,_([S({attribute:!1})],Ge.prototype,"hass",2),_([v()],Ge.prototype,"_open",2),_([v()],Ge.prototype,"_loading",2),_([v()],Ge.prototype,"_error",2),_([v()],Ge.prototype,"_entryId",2),_([v()],Ge.prototype,"_taskId",2),_([v()],Ge.prototype,"_values",2);customElements.get("maintenance-seasonal-overrides-dialog")||customElements.define("maintenance-seasonal-overrides-dialog",Ge);var Le=class extends V{constructor(){super(...arguments);this.objects=[];this._open=!1;this._loading=!1;this._error="";this._groupId=null;this._name="";this._description="";this._selected=new Set;this._toggleTask=(e,t)=>{let r=`${e}:${t}`,s=new Set(this._selected);s.has(r)?s.delete(r):s.add(r),this._selected=s};this._save=async()=>{let e=this._name.trim();if(!e){this._error=a("group_name_required",this._lang);return}this._error="";let t=this._buildTaskRefs();await B(this,this._groupId?{type:"maintenance_supporter/group/update",group_id:this._groupId,name:e,description:this._description,task_refs:t}:{type:"maintenance_supporter/group/create",name:e,description:this._description,task_refs:t},{busy:s=>{this._loading=s},fallbackKey:"save_error",onError:s=>{this._error=s}})!==void 0&&(this._open=!1,this.dispatchEvent(new CustomEvent("group-saved")))}}get _lang(){return K(this.hass)}openCreate(){this._reset(),this._open=!0}openEdit(e,t){this._reset(),this._groupId=e,this._name=t.name,this._description=t.description||"",this._selected=new Set(t.task_refs.map(r=>`${r.entry_id}:${r.task_id}`)),this._open=!0}_reset(){this._groupId=null,this._name="",this._description="",this._selected=new Set,this._error=""}_close(){this._open=!1}_buildTaskRefs(){return[...this._selected].map(e=>{let[t,r]=e.split(":",2);return{entry_id:t,task_id:r}})}render(){if(!this._open)return l``;let e=this._lang,t=this._groupId?a("edit_group",e):a("new_group",e);return l`
+  `,_([S({attribute:!1})],Ge.prototype,"hass",2),_([v()],Ge.prototype,"_open",2),_([v()],Ge.prototype,"_loading",2),_([v()],Ge.prototype,"_error",2),_([v()],Ge.prototype,"_entryId",2),_([v()],Ge.prototype,"_taskId",2),_([v()],Ge.prototype,"_values",2);customElements.get("maintenance-seasonal-overrides-dialog")||customElements.define("maintenance-seasonal-overrides-dialog",Ge);var Fe=class extends V{constructor(){super(...arguments);this.objects=[];this._open=!1;this._loading=!1;this._error="";this._groupId=null;this._name="";this._description="";this._selected=new Set;this._toggleTask=(e,t)=>{let n=`${e}:${t}`,s=new Set(this._selected);s.has(n)?s.delete(n):s.add(n),this._selected=s};this._save=async()=>{let e=this._name.trim();if(!e){this._error=a("group_name_required",this._lang);return}this._error="";let t=this._buildTaskRefs();await B(this,this._groupId?{type:"maintenance_supporter/group/update",group_id:this._groupId,name:e,description:this._description,task_refs:t}:{type:"maintenance_supporter/group/create",name:e,description:this._description,task_refs:t},{busy:s=>{this._loading=s},fallbackKey:"save_error",onError:s=>{this._error=s}})!==void 0&&(this._open=!1,this.dispatchEvent(new CustomEvent("group-saved")))}}get _lang(){return G(this.hass)}openCreate(){this._reset(),this._open=!0}openEdit(e,t){this._reset(),this._groupId=e,this._name=t.name,this._description=t.description||"",this._selected=new Set(t.task_refs.map(n=>`${n.entry_id}:${n.task_id}`)),this._open=!0}_reset(){this._groupId=null,this._name="",this._description="",this._selected=new Set,this._error=""}_close(){this._open=!1}_buildTaskRefs(){return[...this._selected].map(e=>{let[t,n]=e.split(":",2);return{entry_id:t,task_id:n}})}render(){if(!this._open)return l``;let e=this._lang,t=this._groupId?a("edit_group",e):a("new_group",e);return l`
       <ha-dialog open .headerTitle=${ei(t)} .accessibleLabel=${ti(t)} @closed=${this._close}>
         ${ii(t)}
         <div class="content">
@@ -5902,22 +5902,22 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
             label="${a("name",e)}"
             required
             .value=${this._name}
-            @input=${r=>this._name=r.target.value}
+            @input=${n=>this._name=n.target.value}
           ></ms-textfield>
           <ms-textfield
             label="${a("description_optional",e)}"
             .value=${this._description}
-            @input=${r=>this._description=r.target.value}
+            @input=${n=>this._description=n.target.value}
           ></ms-textfield>
 
           <div class="section-title">${a("group_select_tasks",e)}</div>
           ${this.objects.length===0?l`<div class="hint">${a("no_objects",e)}</div>`:l`
               <div class="objects">
-                ${[...this.objects].sort((r,s)=>r.object.name.localeCompare(s.object.name)).map(r=>l`
+                ${[...this.objects].sort((n,s)=>n.object.name.localeCompare(s.object.name)).map(n=>l`
                   <div class="object-block">
-                    <div class="object-name">${r.object.name}</div>
-                    ${r.tasks.length===0?l`<div class="hint small">${a("no_tasks_short",e)}</div>`:[...r.tasks].sort((s,o)=>s.name.localeCompare(o.name)).map(s=>{let o=`${r.entry_id}:${s.id}`,c=this._selected.has(o);return l`
-                          ${X({cls:"task-row",checked:c,onChange:()=>this._toggleTask(r.entry_id,s.id)},l`<span>${s.name}</span>`)}
+                    <div class="object-name">${n.object.name}</div>
+                    ${n.tasks.length===0?l`<div class="hint small">${a("no_tasks_short",e)}</div>`:[...n.tasks].sort((s,o)=>s.name.localeCompare(o.name)).map(s=>{let o=`${n.entry_id}:${s.id}`,c=this._selected.has(o);return l`
+                          ${X({cls:"task-row",checked:c,onChange:()=>this._toggleTask(n.entry_id,s.id)},l`<span>${s.name}</span>`)}
                         `})}
                   </div>
                 `)}
@@ -5936,7 +5936,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
           </ha-button>
         </div>
       </ha-dialog>
-    `}};Le.styles=U`
+    `}};Fe.styles=U`
     .content {
       display: flex;
       flex-direction: column;
@@ -6000,8 +6000,8 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       gap: 8px;
       padding-top: 16px;
     }
-  `,_([S({attribute:!1})],Le.prototype,"hass",2),_([S({attribute:!1})],Le.prototype,"objects",2),_([v()],Le.prototype,"_open",2),_([v()],Le.prototype,"_loading",2),_([v()],Le.prototype,"_error",2),_([v()],Le.prototype,"_groupId",2),_([v()],Le.prototype,"_name",2),_([v()],Le.prototype,"_description",2),_([v()],Le.prototype,"_selected",2);customElements.get("maintenance-group-dialog")||customElements.define("maintenance-group-dialog",Le);var rt=class extends V{constructor(){super(...arguments);this._open=!1;this._busy=!1;this._error="";this._name="";this._views=[];this._filters=null;this._localeReady=!1;this._save=async()=>{let e=this._name.trim();if(!e||this._busy||!this._filters)return;let t=await this._runWs({type:"maintenance_supporter/views/save",name:e,filters:this._filters});t!==void 0&&(this._name="",this._emitChanged(t?.views||[]))};this._delete=async e=>{if(this._busy)return;let t=await this._runWs({type:"maintenance_supporter/views/delete",view_id:e});t!==void 0&&this._emitChanged(t?.views||[])}}get _lang(){return K(this.hass)}updated(e){e.has("hass")&&this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate())),e.has("_open")&&this._open&&ya(this.shadowRoot)}async open(e,t){this._open=!0,this._error="",this._name="",this._filters=e,this._views=t}_close(){this._open=!1}_emitChanged(e){this._views=e,this.dispatchEvent(new CustomEvent("saved-views-changed",{bubbles:!0,composed:!0,detail:{views:e}}))}_runWs(e){return this._error="",B(this,e,{busy:t=>{this._busy=t},onError:t=>{this._error=t}})}render(){if(!this._open)return l``;let e=this._lang;return va(()=>this._close(),l`
-        ${ba()?u:l`<div class="title">${a("views_dialog_title",e)}</div>`}
+  `,_([S({attribute:!1})],Fe.prototype,"hass",2),_([S({attribute:!1})],Fe.prototype,"objects",2),_([v()],Fe.prototype,"_open",2),_([v()],Fe.prototype,"_loading",2),_([v()],Fe.prototype,"_error",2),_([v()],Fe.prototype,"_groupId",2),_([v()],Fe.prototype,"_name",2),_([v()],Fe.prototype,"_description",2),_([v()],Fe.prototype,"_selected",2);customElements.get("maintenance-group-dialog")||customElements.define("maintenance-group-dialog",Fe);var rt=class extends V{constructor(){super(...arguments);this._open=!1;this._busy=!1;this._error="";this._name="";this._views=[];this._filters=null;this._localeReady=!1;this._save=async()=>{let e=this._name.trim();if(!e||this._busy||!this._filters)return;let t=await this._runWs({type:"maintenance_supporter/views/save",name:e,filters:this._filters});t!==void 0&&(this._name="",this._emitChanged(t?.views||[]))};this._delete=async e=>{if(this._busy)return;let t=await this._runWs({type:"maintenance_supporter/views/delete",view_id:e});t!==void 0&&this._emitChanged(t?.views||[])}}get _lang(){return G(this.hass)}updated(e){e.has("hass")&&this.hass&&!this._localeReady&&(this._localeReady=!0,xe(this._lang).then(()=>this.requestUpdate())),e.has("_open")&&this._open&&wa(this.shadowRoot)}async open(e,t){this._open=!0,this._error="",this._name="",this._filters=e,this._views=t}_close(){this._open=!1}_emitChanged(e){this._views=e,this.dispatchEvent(new CustomEvent("saved-views-changed",{bubbles:!0,composed:!0,detail:{views:e}}))}_runWs(e){return this._error="",B(this,e,{busy:t=>{this._busy=t},onError:t=>{this._error=t}})}render(){if(!this._open)return l``;let e=this._lang;return xa(()=>this._close(),l`
+        ${ya()?u:l`<div class="title">${a("views_dialog_title",e)}</div>`}
         <div class="hint">${a("views_dialog_hint",e)}</div>
         ${this._error?ye("error",this._error):u}
 
@@ -6039,7 +6039,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
         <div class="actions">
           <ha-button appearance="plain" @click=${this._close}>${a("close",e)}</ha-button>
         </div>
-    `,{title:a("views_dialog_title",e)})}};rt.styles=[fa,U`
+    `,{title:a("views_dialog_title",e)})}};rt.styles=[va,U`
     :host {
       --ms-modal-max-height: 90dvh;
       --ms-modal-gap: 12px;
@@ -6106,49 +6106,49 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       gap: 8px;
       padding-top: 8px;
     }
-  `],_([S({attribute:!1})],rt.prototype,"hass",2),_([v()],rt.prototype,"_open",2),_([v()],rt.prototype,"_busy",2),_([v()],rt.prototype,"_error",2),_([v()],rt.prototype,"_name",2),_([v()],rt.prototype,"_views",2);customElements.get("maintenance-saved-views-dialog")||customElements.define("maintenance-saved-views-dialog",rt);var Nd=12e4;function Ui(i,n,e,t=!1){let r=n.filter(g=>g.type==="triggered").map(g=>({at:ae(g.timestamp),entity:typeof g.trigger_change?.entity=="string"?g.trigger_change.entity:""})).filter(g=>Number.isFinite(g.at)).sort((g,f)=>g.at-f.at),s=i.map(g=>({e:g,at:Date.parse(g.at)})).filter(g=>Number.isFinite(g.at)).sort((g,f)=>g.at-f.at),o=(g,f)=>f.find(k=>k.entity&&Math.abs(k.at-g)<=Nd)?.entity??"",c=s.filter(({e:g})=>g.kind==="trigger_cleared"&&typeof g.entity=="string").map(({e:g,at:f})=>({at:f,entity:g.entity})),d=[],p=null;for(let{e:g,at:f}of s)g.kind==="status"&&(g.to==="triggered"&&!p?(p={entityId:o(f,r),start:f,end:null,own:!0},d.push(p)):g.from==="triggered"&&p&&(p.end=f,p.entityId||(p.entityId=o(f,c)),p=null));let h=s.length?s[0].at:1/0,m=n.filter(g=>g.type==="completed"||g.type==="skipped"||g.type==="reset").map(g=>ae(g.timestamp)).filter(g=>Number.isFinite(g)).sort((g,f)=>g-f);for(let g of r){if(g.at>=h)break;let f=m.find(k=>k>g.at)??null;d.push(f===null||f>h?{entityId:g.entity,start:g.at,end:g.at,own:!0,endUnknown:!0}:{entityId:g.entity,start:g.at,end:f,own:!0})}return d.filter(g=>g.start<e).map(g=>g.end===null&&!t||g.end!==null&&g.end>e?{...g,end:e}:g).sort((g,f)=>g.start-f.start)}var qd=new Set(["unavailable","unknown"]);function Ol(i){return i.trim().toLowerCase()}function Cl(i){return Math.max(0,Number(i.trigger_for_minutes)||0)*6e4}function jt(i){return typeof i=="number"&&Number.isFinite(i)?i:null}function jl(i){let n=Ir(i).map(Ol);return n.length>1?n:n[0]??null}function El(i,n){return typeof i=="string"?n===i:i.includes(n)}function Rl(i){if((i.trigger_target_changes??1)!==1)return null;let n=jl(i.trigger_to_state),e=jl(i.trigger_from_state);return!n&&!e?null:{kind:"state",to:n,from:e,holdMs:Cl(i)}}function Pl(i){let n={kind:"number",above:jt(i.trigger_above),below:jt(i.trigger_below),equals:jt(i.trigger_equals),notEquals:jt(i.trigger_not_equals),holdMs:Cl(i)};return n.above===null&&n.below===null&&n.equals===null&&n.notEquals===null?null:n}function os(i){return!!i&&(i.type||"threshold")==="threshold"&&jt(i.trigger_above)===null&&jt(i.trigger_below)===null&&(jt(i.trigger_equals)!==null||jt(i.trigger_not_equals)!==null)}function dn(i){return!i||i.attribute?null:i.type==="state_change"?Rl(i):os(i)?Pl(i):null}function Ml(i){if(i.attribute)return null;let n=i.type||"threshold";return n==="state_change"?Rl(i):n==="threshold"?Pl(i):null}function Dl(i){let n=i.type||"threshold";return n==="counter"||n==="runtime"?!0:n==="state_change"&&(i.trigger_target_changes??1)>1}var cn=1e-9;function Bd(i,n){let e=Ol(i);if(qd.has(e))return null;if(n.kind==="state")return n.to?El(n.to,e):n.from===null||!El(n.from,e);let t=Number(e);return e===""||!Number.isFinite(t)?null:n.above!==null&&t>n.above||n.below!==null&&t<n.below||n.equals!==null&&Math.abs(t-n.equals)<=Math.max(cn,cn*Math.abs(n.equals))?!0:n.notEquals!==null&&Math.abs(t-n.notEquals)>Math.max(cn,cn*Math.abs(n.notEquals))}function ls(i,n,e,t){if(!i.length)return[];let r=new Set([e,t]);for(let d of i)for(let p of d)r.add(Math.max(e,p.start)),r.add(Math.min(t,p.end));let s=[...r].filter(d=>d>=e&&d<=t).sort((d,p)=>d-p),o=(d,p)=>{let h=d.findIndex(m=>m.start<=p&&p<m.end);if(h<0)return"nodata";if(d[h].kind!=="gone")return d[h].kind;for(let m=h-1;m>=0;m--)if(d[m].kind==="alarm"||d[m].kind==="ok")return d[m].kind;return"gone"},c=[];for(let d=0;d+1<s.length;d++){let[p,h]=[s[d],s[d+1]],m=i.map(w=>o(w,p)),g=m.filter(w=>w==="alarm").length,f=m.filter(w=>w==="alarm"||w==="ok").length,k;(n==="any"?g>0:g===m.length)?k="alarm":f>0?k="ok":k=m.every(w=>w==="nodata")?"nodata":"gone",c.push({start:p,end:h,kind:k})}return Al(c)}function Vi(i){let n=i.lu??i.lc;return typeof n=="number"?n*1e3:Date.parse(i.last_updated??i.last_changed??"")}function pn(i,n,e,t){let r=(i??[]).map(h=>({at:Vi(h),state:h.s??h.state})).filter(h=>Number.isFinite(h.at)&&typeof h.state=="string").sort((h,m)=>h.at-m.at),s=[],o=null,c=0,d=!1;r.forEach((h,m)=>{let g=Bd(h.state,n),f=g===null?"gone":g?"alarm":"ok";f!==o&&(o=f,c=h.at,d=m===0&&h.at<=e);let k=Math.max(e,h.at),w=Math.min(t,m+1<r.length?r[m+1].at:t);if(w<=k)return;let T=s[s.length-1];T&&T.kind===f&&T.end===k?T.end=w:s.push({start:k,end:w,kind:f,since:c,open:d})});let p=s.map(({since:h,open:m,...g})=>g.kind==="alarm"&&!m&&g.end-h<n.holdMs&&g.end<t?{...g,kind:"ok"}:g);return Al(p)}function Al(i){let n=[];for(let e of i){let t=n[n.length-1];t&&t.kind===e.kind&&t.end===e.start?t.end=e.end:n.push({...e})}return n}function vi(i,n){let e=[],t=null;for(let r of n)r.kind==="alarm"&&!t?(t={entityId:i,start:r.start,end:null},e.push(t)):r.kind==="ok"&&t&&(t.end=r.start,t=null);return e}function qt(i){let n=null;for(let e of i)(!n||e.start>n.start)&&(n=e);return n}function Wi(i,n){if(i.end===null)return null;for(let e of n??[]){if(e.type!=="completed")continue;let t=ae(e.timestamp);if(t>=i.end-12e4&&t<=i.end+3e5)return e}return null}function un(i,n){let e=[...i??[]],t=typeof n?.last_changed=="string"?Date.parse(n.last_changed):NaN;if(typeof n?.state!="string"||!Number.isFinite(t))return e;let r=-1/0;for(let s of e){let o=Vi(s);Number.isFinite(o)&&o>r&&(r=o)}return t>r&&e.push({s:n.state,lu:t/1e3}),e}function Ki(i){let n=NaN;for(let e of i??[]){let t=Vi(e);Number.isFinite(t)&&!(t>=n)&&(n=t)}return n}var Ud=24;function Il(i,n,e,t){let r=e-n;if(!i.length||!(r>0)||!(t>0))return null;let s=f=>f/r*t;if(i.every(f=>s((f.end??e)-f.start)>=Ud))return null;let o=qt(i),c=i.filter(f=>f.start>=o.start-12*36e5),d=Math.min(...c.map(f=>f.start)),p=Math.max(...c.map(f=>f.end??e)),h=Math.max(p-d,20*6e4)*.2,m=Math.max(n,d-h),g=Math.min(e,p+h);return g-m>=r*.5?null:{start:m,end:g}}function nt(i,n,e){return e>n?Math.min(100,Math.max(0,(i-n)/(e-n)*100)):0}var cs=864e5,zl=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],Vd=zl.map(i=>i.days),Wd=480;function Me(i,n){return Object.entries(n).reduce((e,[t,r])=>e.split(`{${t}}`).join(r),i)}function Kd(i,n,e){let t=lr();return lt(i,t)===lt(n,t)?Oi(new Date(n),e):ce(st(n),e)}function st(i){return new Date(i).toISOString()}function Hl(i){return typeof i=="string"?i.trim():""}function ds(i,n,e){let t=Math.min(i[0]?.start??e,e);return t>n?[{start:n,end:t,kind:"nodata"},...i]:i}var Gd={kind:"state",to:"triggered",from:null,holdMs:0};function Yd(i){return i.includes(".")}var ue=class extends V{constructor(){super(...arguments);this.entityIds=[];this.rule=null;this.logic="any";this.conditions=[];this.compoundLogic="AND";this.resultEntity="";this.history=[];this.rangeDays=30;this.lang="en";this.entryId="";this.taskId="";this.revision="";this._rows=null;this._own=null;this._width=0;this._loadedFor="";this._now=0;this._ro=null}connectedCallback(){super.connectedCallback(),this._ro=new ResizeObserver(e=>{let t=Math.floor(e[0]?.contentRect?.width||0);t&&Math.abs(t-this._width)>2&&(this._width=t)}),this._ro.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._ro?.disconnect(),this._ro=null}_ids(){return this.conditions.length?[...new Set(this.conditions.flatMap(e=>e.entityIds))]:this.entityIds}_fetchIds(){let e=this._ids();return(this.conditions.length>0||e.length>1)&&this.resultEntity&&!e.includes(this.resultEntity)?[...e,this.resultEntity]:e}updated(){let e=this._fetchIds(),t=`${e.join(",")}|${this.rangeDays}|${this.revision}|${this.entryId}|${this.taskId}`;this.hass&&e.length&&t!==this._loadedFor&&(this._loadedFor=t,this._load(t,e))}async _load(e,t){let r=Date.now(),s=this.hass.connection,o=s.sendMessagePromise({type:"history/history_during_period",start_time:st(r-this.rangeDays*cs),end_time:st(r),entity_ids:t,minimal_response:!0,no_attributes:!0,significant_changes_only:!1}).then(h=>h??{},()=>({})),c=this.entryId&&this.taskId?s.sendMessagePromise({type:"maintenance_supporter/task/trace",entry_id:this.entryId,task_id:this.taskId}).then(h=>({events:h?.events??[],history:h?.history??[],createdAt:h?.created_at?ae(h.created_at):NaN}),()=>null):Promise.resolve(null),[d,p]=await Promise.all([o,c]);e===this._loadedFor&&(this._now=r,this._own=p,this._rows=d)}_ownStart(){let e=this._own;if(!e)return NaN;if(Number.isFinite(e.createdAt))return e.createdAt;let t=[...e.events.map(r=>Date.parse(r.at)),...e.history.map(r=>ae(r.timestamp))].filter(r=>Number.isFinite(r));return t.length?Math.min(...t):NaN}_history(){return this._own?.history.length?this._own.history:this.history}_emitRange(e){e!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:e},bubbles:!0,composed:!0}))}_renderChips(e,t,r){return l`<div class="range-chips" role="group">
-      ${zl.map(s=>{let o=s.days!==this.rangeDays&&mi(s.days,Vd,e,t);return l`<button class="range-chip ${this.rangeDays===s.days?"active":""}" ?disabled=${o}
-          title=${o?Me(a("timeline_range_no_more",r),{date:F(st(e),r)}):""}
-          @click=${()=>this._emitRange(s.days)}>${a(s.key,r)}</button>`})}
-    </div>`}_lanes(e,t,r,s,o){let c=this.conditions.length>0,d=[];if(c)this.conditions.forEach((b,j)=>{let y=`c${j}`;if(!b.rule){let C=a(b.counts?"timeline_condition_counts":"timeline_condition_not_drawn",o);d.push({id:y,name:b.label,kind:"condition",segs:[],eps:[],note:C});return}let P=b.rule,E=b.entityIds.map(C=>({eid:C,segs:ds(pn(e[C],P,t,r),t,r)})),A=E.length===1?E[0].segs:ls(E.map(C=>C.segs),b.logic,t,r);if(d.push({id:y,name:b.label,kind:"condition",segs:A,eps:vi(y,A)}),E.length>1)for(let C of E)d.push({id:`${y}:${C.eid}`,name:He(this.hass,C.eid),kind:"sub",segs:C.segs,eps:vi(C.eid,C.segs)})});else if(this.rule){let b=this.rule,j=this.entityIds.length>1;for(let y of this.entityIds){let P=pn(e[y],b,t,r),E=j?ds(P,t,r):P;d.push({id:y,name:He(this.hass,y),kind:"entity",segs:E,eps:vi(y,E)})}}let p=this._own;if(!c&&this.entityIds.length===1){if(p){for(let b of Ui(p.events,p.history,s))(b.end??b.start)>=t&&d[0].eps.push({...b,entityId:d[0].id});d[0].eps.sort((b,j)=>b.start-j.start)}return{result:null,lanes:d}}let m=c?this.compoundLogic==="AND":this.logic==="all",g=a(m?"timeline_result_all":"timeline_result_any",o),f=this.resultEntity?e[this.resultEntity]:void 0,k=Ki(f),w=p?Ui(p.events,p.history,r,!0).filter(b=>(b.end??r)>=t):[],T=!!p&&(p.events.some(b=>b.kind==="status")||w.length>0),x;if(Number.isFinite(k)){let b=pn(f,Gd,t,r),j=vi("result",b);if(p)for(let y of Ui(p.events,p.history,k))(y.end??y.start)>=t&&j.push({...y,entityId:"result"});j.sort((y,P)=>y.start-P.start),x={id:"result",name:g,kind:"result",segs:p?b:ds(b,t,r),eps:j}}else if(T)x={id:"result",name:g,kind:"result",segs:[],eps:w.map(b=>({...b,entityId:"result"}))};else{let b=d.filter(P=>P.kind==="condition"||P.kind==="entity"),y=b.every(P=>!P.note)?ls(b.map(P=>P.segs),m?"all":"any",t,r):[{start:t,end:r,kind:"nodata"}];x={id:"result",name:g,kind:"result",segs:y,eps:vi("result",y)}}if(!c&&p){for(let b of Ui(p.events,p.history,s)){let j=d.find(y=>y.id===b.entityId);j&&(b.end??b.start)>=t&&j.eps.push(b)}for(let b of d)b.eps.sort((j,y)=>j.start-y.start)}return{result:x,lanes:d}}render(){let e=this.lang,t=this._ids();if(!t.length||!this.rule&&!this.conditions.length)return u;let r=this._rows;if(r===null)return l`${this._renderChips(NaN,Date.now(),e)}<div class="tl-note">${a("loading_chart",e)}</div>`;let s=Object.fromEntries(this._fetchIds().map(H=>[H,un(r[H],this.hass?.states?.[H])])),o=Math.max(Date.now(),this._now),c=t.map(H=>Ki(s[H])).filter(H=>Number.isFinite(H)),d=c.length?Math.min(...c):o,p=this._ownStart(),h=Number.isFinite(p)?Math.min(p,d):c.length?d:NaN,m=this._renderChips(h,o,e);if(!Number.isFinite(h))return l`${m}<div class="tl-note">${a("timeline_no_data",e)}</div>`;let g=Math.max(o-this.rangeDays*cs,h),{result:f,lanes:k}=this._lanes(s,g,o,d,e),w=this.conditions.length>0,T=H=>qt(H.eps)?.start??-1/0,x=w||k.length===1?k:k.filter(H=>H.eps.length).sort((H,ve)=>T(ve)-T(H)),b=k.length-x.length,j=this._width>0&&this._width<Wd,y=this._width||600,P=j?y:y-Math.max(90,y*.32)-12,E=f?.eps.length?f.eps:x.flatMap(H=>H.eps),A=Il(E,g,o,P),C=H=>!!A&&H.eps.some(ve=>ve.start<A.end&&(ve.end??o)>A.start),$=A?w?x.filter(H=>!H.note):x.filter(C):[],L=f?f.eps:[],N=[f,...x].filter(H=>!!H),W=(H,ve,ir,sd,ad,od=!1)=>H.some(zs=>zs.segs.some(Ct=>Ct.kind===sd&&Ct.start<ir&&Ct.end>ve&&nt(Math.min(Ct.end,ir),ve,ir)-nt(Math.max(Ct.start,ve),ve,ir)>=ad&&!(od&&zs.eps.some(Ls=>Ls.start<=Ct.start&&(Ls.end??o)>=Ct.end)))),ee=W(N,g,o,"gone",.6,!0)||!!A&&W($,A.start,A.end,"gone",0),se=W(N,g,o,"nodata",.6),te=(f?[f]:A?$:x).some(H=>H.eps.some(ve=>Wi(ve,this._history()))),qe=!!this._own&&d>g+6e4&&Number.isFinite(p)&&p<d?nt(d,g,o):null,le=A===null,I=this._renderSummary(this._summaryEpisode(f,x),!w&&this.entityIds.length>1,g,e);return!w&&k.length>1&&!x.length&&!f?.eps.length?l`${m}${I}`:l`
+  `],_([S({attribute:!1})],rt.prototype,"hass",2),_([v()],rt.prototype,"_open",2),_([v()],rt.prototype,"_busy",2),_([v()],rt.prototype,"_error",2),_([v()],rt.prototype,"_name",2),_([v()],rt.prototype,"_views",2);customElements.get("maintenance-saved-views-dialog")||customElements.define("maintenance-saved-views-dialog",rt);var Kd=12e4;function Vi(i,r,e,t=!1){let n=r.filter(g=>g.type==="triggered").map(g=>({at:ae(g.timestamp),entity:typeof g.trigger_change?.entity=="string"?g.trigger_change.entity:""})).filter(g=>Number.isFinite(g.at)).sort((g,f)=>g.at-f.at),s=i.map(g=>({e:g,at:Date.parse(g.at)})).filter(g=>Number.isFinite(g.at)).sort((g,f)=>g.at-f.at),o=(g,f)=>f.find(w=>w.entity&&Math.abs(w.at-g)<=Kd)?.entity??"",c=s.filter(({e:g})=>g.kind==="trigger_cleared"&&typeof g.entity=="string").map(({e:g,at:f})=>({at:f,entity:g.entity})),d=[],p=null;for(let{e:g,at:f}of s)g.kind==="status"&&(g.to==="triggered"&&!p?(p={entityId:o(f,n),start:f,end:null,own:!0},d.push(p)):g.from==="triggered"&&p&&(p.end=f,p.entityId||(p.entityId=o(f,c)),p=null));let h=s.length?s[0].at:1/0,m=r.filter(g=>g.type==="completed"||g.type==="skipped"||g.type==="reset").map(g=>ae(g.timestamp)).filter(g=>Number.isFinite(g)).sort((g,f)=>g-f);for(let g of n){if(g.at>=h)break;let f=m.find(w=>w>g.at)??null;d.push(f===null||f>h?{entityId:g.entity,start:g.at,end:g.at,own:!0,endUnknown:!0}:{entityId:g.entity,start:g.at,end:f,own:!0})}return d.filter(g=>g.start<e).map(g=>g.end===null&&!t||g.end!==null&&g.end>e?{...g,end:e}:g).sort((g,f)=>g.start-f.start)}var Gd=new Set(["unavailable","unknown"]);function Dl(i){return i.trim().toLowerCase()}function Al(i){return Math.max(0,Number(i.trigger_for_minutes)||0)*6e4}function jt(i){return typeof i=="number"&&Number.isFinite(i)?i:null}function Pl(i){let r=Hr(i).map(Dl);return r.length>1?r:r[0]??null}function Ml(i,r){return typeof i=="string"?r===i:i.includes(r)}function Il(i){if((i.trigger_target_changes??1)!==1)return null;let r=Pl(i.trigger_to_state),e=Pl(i.trigger_from_state);return!r&&!e?null:{kind:"state",to:r,from:e,holdMs:Al(i)}}function Hl(i){let r={kind:"number",above:jt(i.trigger_above),below:jt(i.trigger_below),equals:jt(i.trigger_equals),notEquals:jt(i.trigger_not_equals),holdMs:Al(i)};return r.above===null&&r.below===null&&r.equals===null&&r.notEquals===null?null:r}function ls(i){return!!i&&(i.type||"threshold")==="threshold"&&jt(i.trigger_above)===null&&jt(i.trigger_below)===null&&(jt(i.trigger_equals)!==null||jt(i.trigger_not_equals)!==null)}function pn(i){return!i||i.attribute?null:i.type==="state_change"?Il(i):ls(i)?Hl(i):null}function zl(i){if(i.attribute)return null;let r=i.type||"threshold";return r==="state_change"?Il(i):r==="threshold"?Hl(i):null}function Ll(i){let r=i.type||"threshold";return r==="counter"||r==="runtime"?!0:r==="state_change"&&(i.trigger_target_changes??1)>1}var dn=1e-9;function Yd(i,r){let e=Dl(i);if(Gd.has(e))return null;if(r.kind==="state")return r.to?Ml(r.to,e):r.from===null||!Ml(r.from,e);let t=Number(e);return e===""||!Number.isFinite(t)?null:r.above!==null&&t>r.above||r.below!==null&&t<r.below||r.equals!==null&&Math.abs(t-r.equals)<=Math.max(dn,dn*Math.abs(r.equals))?!0:r.notEquals!==null&&Math.abs(t-r.notEquals)>Math.max(dn,dn*Math.abs(r.notEquals))}function cs(i,r,e,t){if(!i.length)return[];let n=new Set([e,t]);for(let d of i)for(let p of d)n.add(Math.max(e,p.start)),n.add(Math.min(t,p.end));let s=[...n].filter(d=>d>=e&&d<=t).sort((d,p)=>d-p),o=(d,p)=>{let h=d.findIndex(m=>m.start<=p&&p<m.end);if(h<0)return"nodata";if(d[h].kind!=="gone")return d[h].kind;for(let m=h-1;m>=0;m--)if(d[m].kind==="alarm"||d[m].kind==="ok")return d[m].kind;return"gone"},c=[];for(let d=0;d+1<s.length;d++){let[p,h]=[s[d],s[d+1]],m=i.map(k=>o(k,p)),g=m.filter(k=>k==="alarm").length,f=m.filter(k=>k==="alarm"||k==="ok").length,w;(r==="any"?g>0:g===m.length)?w="alarm":f>0?w="ok":w=m.every(k=>k==="nodata")?"nodata":"gone",c.push({start:p,end:h,kind:w})}return Fl(c)}function Wi(i){let r=i.lu??i.lc;return typeof r=="number"?r*1e3:Date.parse(i.last_updated??i.last_changed??"")}function un(i,r,e,t){let n=(i??[]).map(h=>({at:Wi(h),state:h.s??h.state})).filter(h=>Number.isFinite(h.at)&&typeof h.state=="string").sort((h,m)=>h.at-m.at),s=[],o=null,c=0,d=!1;n.forEach((h,m)=>{let g=Yd(h.state,r),f=g===null?"gone":g?"alarm":"ok";f!==o&&(o=f,c=h.at,d=m===0&&h.at<=e);let w=Math.max(e,h.at),k=Math.min(t,m+1<n.length?n[m+1].at:t);if(k<=w)return;let T=s[s.length-1];T&&T.kind===f&&T.end===w?T.end=k:s.push({start:w,end:k,kind:f,since:c,open:d})});let p=s.map(({since:h,open:m,...g})=>g.kind==="alarm"&&!m&&g.end-h<r.holdMs&&g.end<t?{...g,kind:"ok"}:g);return Fl(p)}function Fl(i){let r=[];for(let e of i){let t=r[r.length-1];t&&t.kind===e.kind&&t.end===e.start?t.end=e.end:r.push({...e})}return r}function vi(i,r){let e=[],t=null;for(let n of r)n.kind==="alarm"&&!t?(t={entityId:i,start:n.start,end:null},e.push(t)):n.kind==="ok"&&t&&(t.end=n.start,t=null);return e}function qt(i){let r=null;for(let e of i)(!r||e.start>r.start)&&(r=e);return r}function Ki(i,r){if(i.end===null)return null;for(let e of r??[]){if(e.type!=="completed")continue;let t=ae(e.timestamp);if(t>=i.end-12e4&&t<=i.end+3e5)return e}return null}function hn(i,r){let e=[...i??[]],t=typeof r?.last_changed=="string"?Date.parse(r.last_changed):NaN;if(typeof r?.state!="string"||!Number.isFinite(t))return e;let n=-1/0;for(let s of e){let o=Wi(s);Number.isFinite(o)&&o>n&&(n=o)}return t>n&&e.push({s:r.state,lu:t/1e3}),e}function Gi(i){let r=NaN;for(let e of i??[]){let t=Wi(e);Number.isFinite(t)&&!(t>=r)&&(r=t)}return r}var Qd=24;function Nl(i,r,e,t){let n=e-r;if(!i.length||!(n>0)||!(t>0))return null;let s=f=>f/n*t;if(i.every(f=>s((f.end??e)-f.start)>=Qd))return null;let o=qt(i),c=i.filter(f=>f.start>=o.start-12*36e5),d=Math.min(...c.map(f=>f.start)),p=Math.max(...c.map(f=>f.end??e)),h=Math.max(p-d,20*6e4)*.2,m=Math.max(r,d-h),g=Math.min(e,p+h);return g-m>=n*.5?null:{start:m,end:g}}function nt(i,r,e){return e>r?Math.min(100,Math.max(0,(i-r)/(e-r)*100)):0}var ds=864e5,Bl=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],Xd=Bl.map(i=>i.days),Zd=480;function Me(i,r){return Object.entries(r).reduce((e,[t,n])=>e.split(`{${t}}`).join(n),i)}function Jd(i,r,e){let t=cr();return lt(i,t)===lt(r,t)?Oi(new Date(r),e):ce(st(r),e)}function st(i){return new Date(i).toISOString()}function ql(i){return typeof i=="string"?i.trim():""}function ps(i,r,e){let t=Math.min(i[0]?.start??e,e);return t>r?[{start:r,end:t,kind:"nodata"},...i]:i}var ep={kind:"state",to:"triggered",from:null,holdMs:0};function tp(i){return i.includes(".")}var he=class extends V{constructor(){super(...arguments);this.entityIds=[];this.rule=null;this.logic="any";this.conditions=[];this.compoundLogic="AND";this.resultEntity="";this.history=[];this.rangeDays=30;this.lang="en";this.entryId="";this.taskId="";this.revision="";this._rows=null;this._own=null;this._width=0;this._loadedFor="";this._now=0;this._ro=null}connectedCallback(){super.connectedCallback(),this._ro=new ResizeObserver(e=>{let t=Math.floor(e[0]?.contentRect?.width||0);t&&Math.abs(t-this._width)>2&&(this._width=t)}),this._ro.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._ro?.disconnect(),this._ro=null}_ids(){return this.conditions.length?[...new Set(this.conditions.flatMap(e=>e.entityIds))]:this.entityIds}_fetchIds(){let e=this._ids();return(this.conditions.length>0||e.length>1)&&this.resultEntity&&!e.includes(this.resultEntity)?[...e,this.resultEntity]:e}updated(){let e=this._fetchIds(),t=`${e.join(",")}|${this.rangeDays}|${this.revision}|${this.entryId}|${this.taskId}`;this.hass&&e.length&&t!==this._loadedFor&&(this._loadedFor=t,this._load(t,e))}async _load(e,t){let n=Date.now(),s=this.hass.connection,o=s.sendMessagePromise({type:"history/history_during_period",start_time:st(n-this.rangeDays*ds),end_time:st(n),entity_ids:t,minimal_response:!0,no_attributes:!0,significant_changes_only:!1}).then(h=>h??{},()=>({})),c=this.entryId&&this.taskId?s.sendMessagePromise({type:"maintenance_supporter/task/trace",entry_id:this.entryId,task_id:this.taskId}).then(h=>({events:h?.events??[],history:h?.history??[],createdAt:h?.created_at?ae(h.created_at):NaN}),()=>null):Promise.resolve(null),[d,p]=await Promise.all([o,c]);e===this._loadedFor&&(this._now=n,this._own=p,this._rows=d)}_ownStart(){let e=this._own;if(!e)return NaN;if(Number.isFinite(e.createdAt))return e.createdAt;let t=[...e.events.map(n=>Date.parse(n.at)),...e.history.map(n=>ae(n.timestamp))].filter(n=>Number.isFinite(n));return t.length?Math.min(...t):NaN}_history(){return this._own?.history.length?this._own.history:this.history}_emitRange(e){e!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:e},bubbles:!0,composed:!0}))}_renderChips(e,t,n){return l`<div class="range-chips" role="group">
+      ${Bl.map(s=>{let o=s.days!==this.rangeDays&&mi(s.days,Xd,e,t);return l`<button class="range-chip ${this.rangeDays===s.days?"active":""}" ?disabled=${o}
+          title=${o?Me(a("timeline_range_no_more",n),{date:N(st(e),n)}):""}
+          @click=${()=>this._emitRange(s.days)}>${a(s.key,n)}</button>`})}
+    </div>`}_lanes(e,t,n,s,o){let c=this.conditions.length>0,d=[];if(c)this.conditions.forEach((b,E)=>{let x=`c${E}`;if(!b.rule){let C=a(b.counts?"timeline_condition_counts":"timeline_condition_not_drawn",o);d.push({id:x,name:b.label,kind:"condition",segs:[],eps:[],note:C});return}let P=b.rule,j=b.entityIds.map(C=>({eid:C,segs:ps(un(e[C],P,t,n),t,n)})),z=j.length===1?j[0].segs:cs(j.map(C=>C.segs),b.logic,t,n);if(d.push({id:x,name:b.label,kind:"condition",segs:z,eps:vi(x,z)}),j.length>1)for(let C of j)d.push({id:`${x}:${C.eid}`,name:ze(this.hass,C.eid),kind:"sub",segs:C.segs,eps:vi(C.eid,C.segs)})});else if(this.rule){let b=this.rule,E=this.entityIds.length>1;for(let x of this.entityIds){let P=un(e[x],b,t,n),j=E?ps(P,t,n):P;d.push({id:x,name:ze(this.hass,x),kind:"entity",segs:j,eps:vi(x,j)})}}let p=this._own;if(!c&&this.entityIds.length===1){if(p){for(let b of Vi(p.events,p.history,s))(b.end??b.start)>=t&&d[0].eps.push({...b,entityId:d[0].id});d[0].eps.sort((b,E)=>b.start-E.start)}return{result:null,lanes:d}}let m=c?this.compoundLogic==="AND":this.logic==="all",g=a(m?"timeline_result_all":"timeline_result_any",o),f=this.resultEntity?e[this.resultEntity]:void 0,w=Gi(f),k=p?Vi(p.events,p.history,n,!0).filter(b=>(b.end??n)>=t):[],T=!!p&&(p.events.some(b=>b.kind==="status")||k.length>0),y;if(Number.isFinite(w)){let b=un(f,ep,t,n),E=vi("result",b);if(p)for(let x of Vi(p.events,p.history,w))(x.end??x.start)>=t&&E.push({...x,entityId:"result"});E.sort((x,P)=>x.start-P.start),y={id:"result",name:g,kind:"result",segs:p?b:ps(b,t,n),eps:E}}else if(T)y={id:"result",name:g,kind:"result",segs:[],eps:k.map(b=>({...b,entityId:"result"}))};else{let b=d.filter(P=>P.kind==="condition"||P.kind==="entity"),x=b.every(P=>!P.note)?cs(b.map(P=>P.segs),m?"all":"any",t,n):[{start:t,end:n,kind:"nodata"}];y={id:"result",name:g,kind:"result",segs:x,eps:vi("result",x)}}if(!c&&p){for(let b of Vi(p.events,p.history,s)){let E=d.find(x=>x.id===b.entityId);E&&(b.end??b.start)>=t&&E.eps.push(b)}for(let b of d)b.eps.sort((E,x)=>E.start-x.start)}return{result:y,lanes:d}}render(){let e=this.lang,t=this._ids();if(!t.length||!this.rule&&!this.conditions.length)return u;let n=this._rows;if(n===null)return l`${this._renderChips(NaN,Date.now(),e)}<div class="tl-note">${a("loading_chart",e)}</div>`;let s=Object.fromEntries(this._fetchIds().map(H=>[H,hn(n[H],this.hass?.states?.[H])])),o=Math.max(Date.now(),this._now),c=t.map(H=>Gi(s[H])).filter(H=>Number.isFinite(H)),d=c.length?Math.min(...c):o,p=this._ownStart(),h=Number.isFinite(p)?Math.min(p,d):c.length?d:NaN,m=this._renderChips(h,o,e);if(!Number.isFinite(h))return l`${m}<div class="tl-note">${a("timeline_no_data",e)}</div>`;let g=Math.max(o-this.rangeDays*ds,h),{result:f,lanes:w}=this._lanes(s,g,o,d,e),k=this.conditions.length>0,T=H=>qt(H.eps)?.start??-1/0,y=k||w.length===1?w:w.filter(H=>H.eps.length).sort((H,ve)=>T(ve)-T(H)),b=w.length-y.length,E=this._width>0&&this._width<Zd,x=this._width||600,P=E?x:x-Math.max(90,x*.32)-12,j=f?.eps.length?f.eps:y.flatMap(H=>H.eps),z=Nl(j,g,o,P),C=H=>!!z&&H.eps.some(ve=>ve.start<z.end&&(ve.end??o)>z.start),$=z?k?y.filter(H=>!H.note):y.filter(C):[],L=f?f.eps:[],I=[f,...y].filter(H=>!!H),W=(H,ve,rr,pd,ud,hd=!1)=>H.some(Fs=>Fs.segs.some(Ct=>Ct.kind===pd&&Ct.start<rr&&Ct.end>ve&&nt(Math.min(Ct.end,rr),ve,rr)-nt(Math.max(Ct.start,ve),ve,rr)>=ud&&!(hd&&Fs.eps.some(Ns=>Ns.start<=Ct.start&&(Ns.end??o)>=Ct.end)))),se=W(I,g,o,"gone",.6,!0)||!!z&&W($,z.start,z.end,"gone",0),Ae=W(I,g,o,"nodata",.6),D=(f?[f]:z?$:y).some(H=>H.eps.some(ve=>Ki(ve,this._history()))),oe=!!this._own&&d>g+6e4&&Number.isFinite(p)&&p<d?nt(d,g,o):null,de=z===null,A=this._renderSummary(this._summaryEpisode(f,y),!k&&this.entityIds.length>1,g,e);return!k&&w.length>1&&!y.length&&!f?.eps.length?l`${m}${A}`:l`
       ${m}
-      ${I}
-      <div class="tl-lanes ${j?"narrow":""}">
-        ${f?this._renderLane(f,g,o,{zoomed:!1,readable:le,boundary:qe,bands:[],L:e,labels:w}):u}
-        ${x.map(H=>this._renderLane(H,g,o,{zoomed:!1,readable:le,boundary:qe,bands:le?L:[],L:e,labels:!f||!w}))}
+      ${A}
+      <div class="tl-lanes ${E?"narrow":""}">
+        ${f?this._renderLane(f,g,o,{zoomed:!1,readable:de,boundary:oe,bands:[],L:e,labels:k}):u}
+        ${y.map(H=>this._renderLane(H,g,o,{zoomed:!1,readable:de,boundary:oe,bands:de?L:[],L:e,labels:!f||!k}))}
         <div class="tl-name tl-axis-spacer"></div>
         ${this._renderAxis(g,o,e)}
       </div>
-      ${!w&&b?l`<div class="tl-quiet">${Me(a("timeline_more_quiet",e),{n:String(b)})}</div>`:u}
-      ${qe!==null?l`<div class="tl-quiet tl-before">${Me(a("timeline_before_recorder",e),{date:F(st(d),e)})}</div>`:u}
-      ${A?this._renderZoom(f&&f.eps.some(H=>H.start<A.end&&(H.end??o)>A.start)?f:null,$,A,j,L,w,e):u}
+      ${!k&&b?l`<div class="tl-quiet">${Me(a("timeline_more_quiet",e),{n:String(b)})}</div>`:u}
+      ${oe!==null?l`<div class="tl-quiet tl-before">${Me(a("timeline_before_recorder",e),{date:N(st(d),e)})}</div>`:u}
+      ${z?this._renderZoom(f&&f.eps.some(H=>H.start<z.end&&(H.end??o)>z.start)?f:null,$,z,E,L,k,e):u}
       <div class="tl-legend">
         <span><i class="sw alarm"></i>${a("triggered",e)}</span>
         ${f&&L.length?l`<span><i class="sw band"></i>${a("timeline_band",e)}</span>`:u}
-        ${ee?l`<span><i class="sw gone"></i>${a("timeline_unreachable",e)}</span>`:u}
-        ${se?l`<span><i class="sw nodata"></i>${a("timeline_nodata",e)}</span>`:u}
+        ${se?l`<span><i class="sw gone"></i>${a("timeline_unreachable",e)}</span>`:u}
+        ${Ae?l`<span><i class="sw nodata"></i>${a("timeline_nodata",e)}</span>`:u}
         <span><i class="sw ok"></i>${a("ok",e)}</span>
-        ${te?l`<span><i class="tl-done-dot"></i>${a("completed",e)}</span>`:u}
+        ${D?l`<span><i class="tl-done-dot"></i>${a("completed",e)}</span>`:u}
       </div>
-    `}_summaryEpisode(e,t){let r=qt(t.filter(o=>o.kind==="entity").flatMap(o=>o.eps));if(e&&(this.conditions.length||this.logic==="all"))return qt(e.eps)??null;let s=e?qt(e.eps):null;return r&&(!s||r.start>=s.start-12e4)?r:s??r}_renderSummary(e,t,r,s){if(!e)return l`<div class="tl-last quiet">${Me(a("timeline_none",s),{when:ce(st(r),s)})}</div>`;let o=Yd(e.entityId),c=o?this.hass?.states?.[e.entityId]:void 0,d=o&&e.entityId.startsWith("update."),p=[],h=ce(st(e.start),s),m=t&&o?He(this.hass,e.entityId):"";if(e.endUnknown)p.push(Me(a("timeline_last",s),{when:h})),m&&p.push(m);else if(e.end===null){p.push(Me(a("timeline_since",s),{when:h})),m&&p.push(m);let g=d?Hl(c?.attributes?.latest_version):"";g&&p.push(Me(a("trigger_update_offered",s),{latest:g}))}else{p.push(Me(a("timeline_last",s),{when:h})),m&&p.push(m);let g=d?Hl(c?.attributes?.installed_version):"";g&&p.push(Me(a("trigger_update_installed",s),{installed:g})),p.push(Me(a("timeline_ok_after",s),{duration:Pe(e.end-e.start,s)}));let f=Wi(e,this._history());f&&p.push(a(f.auto?"timeline_auto_done":"timeline_done",s))}return l`<div class="tl-last ${e.end===null?"open":""}">${p.join(" \xB7 ")}</div>`}_renderLane(e,t,r,s){let{zoomed:o,readable:c,boundary:d,bands:p,L:h}=s,m=($,L)=>{let N=nt($,t,r),W=nt(L,t,r);return(N+W)/2>50?`right:${100-W}%;width:${W-N}%`:`left:${N}%;width:${W-N}%`},g=$=>$.endUnknown?this._episodeText($,h,!0):`${ce(st($.start),h)} \u2013 ${$.end===null?"\u2026":Kd($.start,$.end,h)}${$.end===null?"":` \xB7 ${Pe($.end-$.start,h)}`}`,f=$=>$.start<r&&$.end>t,k=($,L)=>m(Math.max($,t),Math.min(L,r));if(e.note)return l`
+    `}_summaryEpisode(e,t){let n=qt(t.filter(o=>o.kind==="entity").flatMap(o=>o.eps));if(e&&(this.conditions.length||this.logic==="all"))return qt(e.eps)??null;let s=e?qt(e.eps):null;return n&&(!s||n.start>=s.start-12e4)?n:s??n}_renderSummary(e,t,n,s){if(!e)return l`<div class="tl-last quiet">${Me(a("timeline_none",s),{when:ce(st(n),s)})}</div>`;let o=tp(e.entityId),c=o?this.hass?.states?.[e.entityId]:void 0,d=o&&e.entityId.startsWith("update."),p=[],h=ce(st(e.start),s),m=t&&o?ze(this.hass,e.entityId):"";if(e.endUnknown)p.push(Me(a("timeline_last",s),{when:h})),m&&p.push(m);else if(e.end===null){p.push(Me(a("timeline_since",s),{when:h})),m&&p.push(m);let g=d?ql(c?.attributes?.latest_version):"";g&&p.push(Me(a("trigger_update_offered",s),{latest:g}))}else{p.push(Me(a("timeline_last",s),{when:h})),m&&p.push(m);let g=d?ql(c?.attributes?.installed_version):"";g&&p.push(Me(a("trigger_update_installed",s),{installed:g})),p.push(Me(a("timeline_ok_after",s),{duration:Pe(e.end-e.start,s)}));let f=Ki(e,this._history());f&&p.push(a(f.auto?"timeline_auto_done":"timeline_done",s))}return l`<div class="tl-last ${e.end===null?"open":""}">${p.join(" \xB7 ")}</div>`}_renderLane(e,t,n,s){let{zoomed:o,readable:c,boundary:d,bands:p,L:h}=s,m=($,L)=>{let I=nt($,t,n),W=nt(L,t,n);return(I+W)/2>50?`right:${100-W}%;width:${W-I}%`:`left:${I}%;width:${W-I}%`},g=$=>$.endUnknown?this._episodeText($,h,!0):`${ce(st($.start),h)} \u2013 ${$.end===null?"\u2026":Jd($.start,$.end,h)}${$.end===null?"":` \xB7 ${Pe($.end-$.start,h)}`}`,f=$=>$.start<n&&$.end>t,w=($,L)=>m(Math.max($,t),Math.min(L,n));if(e.note)return l`
         <div class="tl-name ${e.kind}" title=${e.name}>${e.name}</div>
-        <div class="tl-cell ${e.kind}"><div class="tl-nocourse">${e.note}</div></div>`;let w=$=>l`<span class="tl-mark ${$.end===null?"open":""}" style=${k($.start,$.end??r)} title=${g($)}></span>`,T=p.filter($=>f({start:$.start,end:$.end??r})).map($=>l`<span class="tl-band" style=${k($.start,$.end??r)}></span>`),x=o?e.segs.filter($=>$.kind!=="ok"&&$.kind!=="alarm"&&f($)).map($=>l`<span class="tl-seg ${$.kind}" style=${k($.start,$.end)}></span>`):e.segs.filter($=>($.kind==="nodata"||$.kind==="gone"&&nt($.end,t,r)-nt($.start,t,r)>=.6)&&f($)).map($=>l`<span class="tl-seg ${$.kind}" style=${k($.start,$.end)}></span>`),b=o?[...e.segs.filter($=>$.kind==="alarm"&&f($)).map($=>l`<span class="tl-seg alarm" style=${k($.start,$.end)}></span>`),...e.eps.filter($=>($.own||!e.segs.length)&&f({start:$.start,end:$.end??r})).map(w)]:e.eps.filter($=>f({start:$.start,end:$.end??r})).map(w),j=d!==null?l`<span class="tl-boundary" style="left:${d}%"></span>`:u,y=e.kind==="result"||e.kind==="entity"&&this.entityIds.length===1&&!this.conditions.length,P=c&&y?e.eps.map($=>({e:$,done:Wi($,this._history())})).filter(({e:$,done:L})=>L&&$.end!==null&&$.end>=t&&$.end<=r).map(({e:$})=>l`<span class="tl-tick" style="left:${nt($.end,t,r)}%" title=${ce(st($.end),h)}>✓</span>`):[],E=qt(e.eps),C=s.labels!==!1&&e.kind!=="sub"?o?e.eps.filter($=>f({start:$.start,end:$.end??r})).map($=>this._episodeText($,h)):c&&E&&f({start:E.start,end:E.end??r})?[this._episodeText(E,h)]:[]:[];return l`
+        <div class="tl-cell ${e.kind}"><div class="tl-nocourse">${e.note}</div></div>`;let k=$=>l`<span class="tl-mark ${$.end===null?"open":""}" style=${w($.start,$.end??n)} title=${g($)}></span>`,T=p.filter($=>f({start:$.start,end:$.end??n})).map($=>l`<span class="tl-band" style=${w($.start,$.end??n)}></span>`),y=o?e.segs.filter($=>$.kind!=="ok"&&$.kind!=="alarm"&&f($)).map($=>l`<span class="tl-seg ${$.kind}" style=${w($.start,$.end)}></span>`):e.segs.filter($=>($.kind==="nodata"||$.kind==="gone"&&nt($.end,t,n)-nt($.start,t,n)>=.6)&&f($)).map($=>l`<span class="tl-seg ${$.kind}" style=${w($.start,$.end)}></span>`),b=o?[...e.segs.filter($=>$.kind==="alarm"&&f($)).map($=>l`<span class="tl-seg alarm" style=${w($.start,$.end)}></span>`),...e.eps.filter($=>($.own||!e.segs.length)&&f({start:$.start,end:$.end??n})).map(k)]:e.eps.filter($=>f({start:$.start,end:$.end??n})).map(k),E=d!==null?l`<span class="tl-boundary" style="left:${d}%"></span>`:u,x=e.kind==="result"||e.kind==="entity"&&this.entityIds.length===1&&!this.conditions.length,P=c&&x?e.eps.map($=>({e:$,done:Ki($,this._history())})).filter(({e:$,done:L})=>L&&$.end!==null&&$.end>=t&&$.end<=n).map(({e:$})=>l`<span class="tl-tick" style="left:${nt($.end,t,n)}%" title=${ce(st($.end),h)}>✓</span>`):[],j=qt(e.eps),C=s.labels!==!1&&e.kind!=="sub"?o?e.eps.filter($=>f({start:$.start,end:$.end??n})).map($=>this._episodeText($,h)):c&&j&&f({start:j.start,end:j.end??n})?[this._episodeText(j,h)]:[]:[];return l`
       <div class="tl-name ${e.kind}" title=${e.name}>${e.name}</div>
       <div class="tl-cell ${e.kind}">
-        <div class="tl-track ${e.kind}" role="img" aria-label=${`${e.name}: ${e.eps.map(g).join(", ")||a("ok",h)}`}>${x}${b}${T}${j}${P}</div>
+        <div class="tl-track ${e.kind}" role="img" aria-label=${`${e.name}: ${e.eps.map(g).join(", ")||a("ok",h)}`}>${y}${b}${T}${E}${P}</div>
         ${C.length?l`<div class="tl-labels">${C.join(" \xB7 ")}</div>`:u}
-      </div>`}_episodeText(e,t,r=!!e.own){let o=(d=>r?ce(st(d),t):Oi(new Date(d),t))(e.start);if(e.endUnknown)return Me(a("timeline_episode_unknown_end",t),{start:o});if(e.end===null)return Me(a("timeline_episode_open",t),{start:o});let c={start:o,end:Oi(new Date(e.end),t),duration:Pe(e.end-e.start,t)};return Me(a(Wi(e,this._history())?"timeline_episode_done":"timeline_episode",t),c)}_renderAxis(e,t,r){let s=Math.max(2,Math.min(5,Math.floor((this._width||600)/130)+1)),o=gi(e,t,s);return l`<div class="tl-axis">
-      ${o.map((c,d)=>{let p=hi(c,r,e,t);if(d>0&&p===hi(o[d-1],r,e,t))return u;let h=d===0?"start":d===o.length-1?"end":"mid";return l`<span class="tl-axis-tick ${h}" style="left:${nt(c,e,t)}%">${p}</span>`})}
-    </div>`}_renderZoom(e,t,r,s,o,c,d){let h=r.end-r.start<cs?`${Ft(r.start,d)} \u2013 ${Oi(new Date(r.end),d)}`:`${Ft(r.start,d)} \u2013 ${Ft(r.end,d)}`,m={zoomed:!0,readable:!0,boundary:null,L:d};return l`
+      </div>`}_episodeText(e,t,n=!!e.own){let o=(d=>n?ce(st(d),t):Oi(new Date(d),t))(e.start);if(e.endUnknown)return Me(a("timeline_episode_unknown_end",t),{start:o});if(e.end===null)return Me(a("timeline_episode_open",t),{start:o});let c={start:o,end:Oi(new Date(e.end),t),duration:Pe(e.end-e.start,t)};return Me(a(Ki(e,this._history())?"timeline_episode_done":"timeline_episode",t),c)}_renderAxis(e,t,n){let s=Math.max(2,Math.min(5,Math.floor((this._width||600)/130)+1)),o=gi(e,t,s);return l`<div class="tl-axis">
+      ${o.map((c,d)=>{let p=hi(c,n,e,t);if(d>0&&p===hi(o[d-1],n,e,t))return u;let h=d===0?"start":d===o.length-1?"end":"mid";return l`<span class="tl-axis-tick ${h}" style="left:${nt(c,e,t)}%">${p}</span>`})}
+    </div>`}_renderZoom(e,t,n,s,o,c,d){let h=n.end-n.start<ds?`${Ft(n.start,d)} \u2013 ${Oi(new Date(n.end),d)}`:`${Ft(n.start,d)} \u2013 ${Ft(n.end,d)}`,m={zoomed:!0,readable:!0,boundary:null,L:d};return l`
       <div class="tl-zoom">
         <div class="tl-zoom-head">${Me(a("timeline_zoom",d),{range:h})}</div>
         <div class="tl-lanes ${s?"narrow":""}">
-          ${e?this._renderLane(e,r.start,r.end,{...m,bands:[],labels:c}):u}
-          ${t.map(g=>this._renderLane(g,r.start,r.end,{...m,bands:o,labels:!c}))}
+          ${e?this._renderLane(e,n.start,n.end,{...m,bands:[],labels:c}):u}
+          ${t.map(g=>this._renderLane(g,n.start,n.end,{...m,bands:o,labels:!c}))}
           <div class="tl-name tl-axis-spacer"></div>
-          ${this._renderAxis(r.start,r.end,d)}
+          ${this._renderAxis(n.start,n.end,d)}
         </div>
-      </div>`}};ue.styles=U`
+      </div>`}};he.styles=U`
     :host {
       display: block;
       width: 100%;
@@ -6250,29 +6250,29 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       border: 1px solid var(--divider-color);
     }
     .tl-done-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--success-color, #4caf50); }
-  `,_([S({attribute:!1})],ue.prototype,"hass",2),_([S({attribute:!1})],ue.prototype,"entityIds",2),_([S({attribute:!1})],ue.prototype,"rule",2),_([S()],ue.prototype,"logic",2),_([S({attribute:!1})],ue.prototype,"conditions",2),_([S()],ue.prototype,"compoundLogic",2),_([S()],ue.prototype,"resultEntity",2),_([S({attribute:!1})],ue.prototype,"history",2),_([S({attribute:!1})],ue.prototype,"rangeDays",2),_([S()],ue.prototype,"lang",2),_([S()],ue.prototype,"entryId",2),_([S()],ue.prototype,"taskId",2),_([S()],ue.prototype,"revision",2),_([v()],ue.prototype,"_rows",2),_([v()],ue.prototype,"_own",2),_([v()],ue.prototype,"_width",2);customElements.get("maintenance-state-timeline")||customElements.define("maintenance-state-timeline",ue);var Qd=["on","1","true"];function Ll(i,n,e,t,r){let s=new Set((n?.length?n:Qd).map(h=>h.trim().toLowerCase()).filter(Boolean)),o=(i??[]).map(h=>({at:Vi(h),state:h.s??h.state})).filter(h=>Number.isFinite(h.at)&&typeof h.state=="string").sort((h,m)=>h.at-m.at),c=[],d=(h,m)=>{let g=r!==null&&r>0?Math.min(m,h+r):m,f=Math.max(h,e),k=Math.min(g,t);k>f&&c.push([f,k])},p=null;for(let h of o){let m=s.has(h.state.toLowerCase());m&&p===null?p=h.at:!m&&p!==null&&(d(p,h.at),p=null)}return p!==null&&d(p,t),c}function Fl(i,n,e,t=1){let r=or(),s=[],o=lt(n,r);for(let c=0;c<800;c++){let d=ae(o);if(!(d<e))break;let p=Ie(o,t),h=ae(p),m=0;for(let[g,f]of i){let k=Math.max(g,d,n),w=Math.min(f,h,e);w>k&&(m+=w-k)}s.push({day:o,start:d,end:h,hours:m/36e5}),o=p}return s}function Nl(i,n,e){return typeof i!="number"||typeof n!="number"||!(n>i)||!(e>0)?null:(n-i)/e*864e5}var Bt=864e5,ql=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],Xd=ql.map(i=>i.days);function ps(i,n){return Object.entries(n).reduce((e,[t,r])=>e.split(`{${t}}`).join(r),i)}var Ce=class extends V{constructor(){super(...arguments);this.entityId="";this.onStates=null;this.capSeconds=null;this.rangeDays=30;this.lang="en";this.history=[];this.current=null;this.target=null;this.revision="";this._rows=null;this._now=0;this._loadedFor=""}updated(){let e=`${this.entityId}|${this.rangeDays}|${this.revision}`;this.hass&&this.entityId&&e!==this._loadedFor&&(this._loadedFor=e,this._load(e))}async _load(e){let t=Date.now(),r=[];try{r=(await this.hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:new Date(t-this.rangeDays*Bt).toISOString(),end_time:new Date(t).toISOString(),entity_ids:[this.entityId],minimal_response:!0,no_attributes:!0,significant_changes_only:!1}))?.[this.entityId]??[]}catch{r=[]}e===this._loadedFor&&(this._now=t,this._rows=r)}_emitRange(e){e!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:e},bubbles:!0,composed:!0}))}render(){let e=this.lang,t=this._rows,r=Math.max(Date.now(),this._now),s=t?un(t,this.hass?.states?.[this.entityId]):null,o=s?Ki(s):NaN,c=Number.isFinite(o)&&o>r-this.rangeDays*Bt+Bt?o:NaN,d=l`<div class="range-chips" role="group">
-      ${ql.map($=>{let L=$.days!==this.rangeDays&&mi($.days,Xd,Number.isFinite(c)?c:null,r);return l`<button class="range-chip ${this.rangeDays===$.days?"active":""}" ?disabled=${L}
-          title=${L?ps(a("timeline_range_no_more",e),{date:F(new Date(c).toISOString(),e)}):""}
+  `,_([S({attribute:!1})],he.prototype,"hass",2),_([S({attribute:!1})],he.prototype,"entityIds",2),_([S({attribute:!1})],he.prototype,"rule",2),_([S()],he.prototype,"logic",2),_([S({attribute:!1})],he.prototype,"conditions",2),_([S()],he.prototype,"compoundLogic",2),_([S()],he.prototype,"resultEntity",2),_([S({attribute:!1})],he.prototype,"history",2),_([S({attribute:!1})],he.prototype,"rangeDays",2),_([S()],he.prototype,"lang",2),_([S()],he.prototype,"entryId",2),_([S()],he.prototype,"taskId",2),_([S()],he.prototype,"revision",2),_([v()],he.prototype,"_rows",2),_([v()],he.prototype,"_own",2),_([v()],he.prototype,"_width",2);customElements.get("maintenance-state-timeline")||customElements.define("maintenance-state-timeline",he);var ip=["on","1","true"];function Ul(i,r,e,t,n){let s=new Set((r?.length?r:ip).map(h=>h.trim().toLowerCase()).filter(Boolean)),o=(i??[]).map(h=>({at:Wi(h),state:h.s??h.state})).filter(h=>Number.isFinite(h.at)&&typeof h.state=="string").sort((h,m)=>h.at-m.at),c=[],d=(h,m)=>{let g=n!==null&&n>0?Math.min(m,h+n):m,f=Math.max(h,e),w=Math.min(g,t);w>f&&c.push([f,w])},p=null;for(let h of o){let m=s.has(h.state.toLowerCase());m&&p===null?p=h.at:!m&&p!==null&&(d(p,h.at),p=null)}return p!==null&&d(p,t),c}function Vl(i,r,e,t=1){let n=lr(),s=[],o=lt(r,n);for(let c=0;c<800;c++){let d=ae(o);if(!(d<e))break;let p=He(o,t),h=ae(p),m=0;for(let[g,f]of i){let w=Math.max(g,d,r),k=Math.min(f,h,e);k>w&&(m+=k-w)}s.push({day:o,start:d,end:h,hours:m/36e5}),o=p}return s}function Wl(i,r,e){return typeof i!="number"||typeof r!="number"||!(r>i)||!(e>0)?null:(r-i)/e*864e5}var Bt=864e5,Kl=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],rp=Kl.map(i=>i.days);function us(i,r){return Object.entries(r).reduce((e,[t,n])=>e.split(`{${t}}`).join(n),i)}var Ce=class extends V{constructor(){super(...arguments);this.entityId="";this.onStates=null;this.capSeconds=null;this.rangeDays=30;this.lang="en";this.history=[];this.current=null;this.target=null;this.revision="";this._rows=null;this._now=0;this._loadedFor=""}updated(){let e=`${this.entityId}|${this.rangeDays}|${this.revision}`;this.hass&&this.entityId&&e!==this._loadedFor&&(this._loadedFor=e,this._load(e))}async _load(e){let t=Date.now(),n=[];try{n=(await this.hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:new Date(t-this.rangeDays*Bt).toISOString(),end_time:new Date(t).toISOString(),entity_ids:[this.entityId],minimal_response:!0,no_attributes:!0,significant_changes_only:!1}))?.[this.entityId]??[]}catch{n=[]}e===this._loadedFor&&(this._now=t,this._rows=n)}_emitRange(e){e!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:e},bubbles:!0,composed:!0}))}render(){let e=this.lang,t=this._rows,n=Math.max(Date.now(),this._now),s=t?hn(t,this.hass?.states?.[this.entityId]):null,o=s?Gi(s):NaN,c=Number.isFinite(o)&&o>n-this.rangeDays*Bt+Bt?o:NaN,d=l`<div class="range-chips" role="group">
+      ${Kl.map($=>{let L=$.days!==this.rangeDays&&mi($.days,rp,Number.isFinite(c)?c:null,n);return l`<button class="range-chip ${this.rangeDays===$.days?"active":""}" ?disabled=${L}
+          title=${L?us(a("timeline_range_no_more",e),{date:N(new Date(c).toISOString(),e)}):""}
           @click=${()=>this._emitRange($.days)}>${a($.key,e)}</button>`})}
-    </div>`;if(!s)return l`${d}<div class="rb-note">${a("loading_chart",e)}</div>`;if(!Number.isFinite(o))return l`${d}<div class="rb-note">${a("timeline_no_data",e)}</div>`;let p=Math.max(r-this.rangeDays*Bt,o),h=this.capSeconds&&this.capSeconds>0?this.capSeconds*1e3:null,m=Ll(s,this.onStates,p,r,h),g=r-p>62*Bt,f=Fl(m,p,r,g?7:1),w=f.reduce(($,L)=>$+L.hours,0)/Math.max((r-p)/Bt,1/24),T=Math.max(.5,...f.map($=>$.hours)),{ticks:x,niceMax:b}=Lt(0,T,3),j=b||T,y=this.history.filter($=>$.type==="completed"||$.type==="reset").map($=>ae($.timestamp)).filter($=>Number.isFinite($)&&$>=p&&$<=r),P=r-p>=Bt,E=P?Nl(this.current,this.target,w):null,A=$=>oa(f[$].day,e),C=f.length>2?[0,Math.floor((f.length-1)/2),f.length-1]:f.map(($,L)=>L);return l`
+    </div>`;if(!s)return l`${d}<div class="rb-note">${a("loading_chart",e)}</div>`;if(!Number.isFinite(o))return l`${d}<div class="rb-note">${a("timeline_no_data",e)}</div>`;let p=Math.max(n-this.rangeDays*Bt,o),h=this.capSeconds&&this.capSeconds>0?this.capSeconds*1e3:null,m=Ul(s,this.onStates,p,n,h),g=n-p>62*Bt,f=Vl(m,p,n,g?7:1),k=f.reduce(($,L)=>$+L.hours,0)/Math.max((n-p)/Bt,1/24),T=Math.max(.5,...f.map($=>$.hours)),{ticks:y,niceMax:b}=Lt(0,T,3),E=b||T,x=this.history.filter($=>$.type==="completed"||$.type==="reset").map($=>ae($.timestamp)).filter($=>Number.isFinite($)&&$>=p&&$<=n),P=n-p>=Bt,j=P?Wl(this.current,this.target,k):null,z=$=>ca(f[$].day,e),C=f.length>2?[0,Math.floor((f.length-1)/2),f.length-1]:f.map(($,L)=>L);return l`
       ${d}
       <div class="rb-plot">
-        <div class="rb-y">${x.slice().reverse().map($=>l`<span style="bottom:${$/j*100}%">${he($,"h",e)}</span>`)}</div>
+        <div class="rb-y">${y.slice().reverse().map($=>l`<span style="bottom:${$/E*100}%">${me($,"h",e)}</span>`)}</div>
         <div class="rb-area">
-          ${x.map($=>l`<span class="rb-grid" style="bottom:${$/j*100}%"></span>`)}
+          ${y.map($=>l`<span class="rb-grid" style="bottom:${$/E*100}%"></span>`)}
           <div class="rb-bars">
-            ${f.map($=>{let L=y.filter(W=>W>=$.start&&W<$.end),N=`${g?`${F($.day,e)} \u2013 ${F(Ie($.day,6),e)}`:F($.day,e)}: ${he($.hours,"h",e)}`;return l`<div class="rb-col" title=${N}>
-                <div class="rb-bar ${$.hours>0?"some":""}" style="height:${$.hours/j*100}%"></div>
-                ${L.length?l`<span class="rb-service" title=${L.map(W=>F(new Date(W).toISOString(),e)).join(", ")}></span>`:u}
+            ${f.map($=>{let L=x.filter(W=>W>=$.start&&W<$.end),I=`${g?`${N($.day,e)} \u2013 ${N(He($.day,6),e)}`:N($.day,e)}: ${me($.hours,"h",e)}`;return l`<div class="rb-col" title=${I}>
+                <div class="rb-bar ${$.hours>0?"some":""}" style="height:${$.hours/E*100}%"></div>
+                ${L.length?l`<span class="rb-service" title=${L.map(W=>N(new Date(W).toISOString(),e)).join(", ")}></span>`:u}
               </div>`})}
           </div>
         </div>
       </div>
-      <div class="rb-x">${C.map($=>l`<span style="left:${($+.5)/f.length*100}%">${A($)}</span>`)}</div>
+      <div class="rb-x">${C.map($=>l`<span style="left:${($+.5)/f.length*100}%">${z($)}</span>`)}</div>
       <div class="rb-foot">
-        ${P?l`<span>${ps(a("runtime_avg_per_day",e),{hours:he(w,"h",e)})}</span>`:u}
-        ${E!==null?l`<span>${ps(a("runtime_target_in",e),{span:Pe(E,e)})}</span>`:u}
-        ${y.length?l`<span class="rb-legend"><i class="rb-service"></i>${a("completed",e)}</span>`:u}
+        ${P?l`<span>${us(a("runtime_avg_per_day",e),{hours:me(k,"h",e)})}</span>`:u}
+        ${j!==null?l`<span>${us(a("runtime_target_in",e),{span:Pe(j,e)})}</span>`:u}
+        ${x.length?l`<span class="rb-legend"><i class="rb-service"></i>${a("completed",e)}</span>`:u}
       </div>
     `}};Ce.styles=U`
     :host { display: block; width: 100%; }
@@ -6301,64 +6301,64 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
     .rb-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12.5px; color: var(--primary-text-color); }
     .rb-legend { display: inline-flex; align-items: center; gap: 5px; color: var(--secondary-text-color); font-size: 12px; }
     .rb-legend .rb-service { position: static; transform: none; display: inline-block; }
-  `,_([S({attribute:!1})],Ce.prototype,"hass",2),_([S()],Ce.prototype,"entityId",2),_([S({attribute:!1})],Ce.prototype,"onStates",2),_([S({attribute:!1})],Ce.prototype,"capSeconds",2),_([S({attribute:!1})],Ce.prototype,"rangeDays",2),_([S()],Ce.prototype,"lang",2),_([S({attribute:!1})],Ce.prototype,"history",2),_([S({attribute:!1})],Ce.prototype,"current",2),_([S({attribute:!1})],Ce.prototype,"target",2),_([S()],Ce.prototype,"revision",2),_([v()],Ce.prototype,"_rows",2);customElements.get("maintenance-runtime-bars")||customElements.define("maintenance-runtime-bars",Ce);var Zd=60,Jd=20,Bl=30,ep={approaching:"\u2197",stable:"\u2192",easing:"\u2198"};function mn(i,n){let e=i.trigger_config,t=Xe(e);if(!e||!t||i.battery_fleet_task)return null;let r,s=e.type||"threshold";if(s==="threshold")if(e.trigger_above!=null)r=1;else if(e.trigger_below!=null)r=-1;else return null;else if(s==="counter"||s==="runtime"||s==="state_change")r=1;else return null;let o=n.get(Je(t,Ze(e)))||[],c=s==="runtime"||s==="state_change",d=o.length>=2?o.map(w=>({ts:w.ts,val:w.val})):c?[]:(i.history||[]).filter(w=>w.trigger_value!=null).map(w=>({ts:ae(w.timestamp),val:w.trigger_value}));if(i.trigger_current_value!=null&&(d=[...d,{ts:Date.now(),val:i.trigger_current_value}]),d.length<2)return null;d.sort((w,T)=>w.ts-T.ts);let p=d.map(w=>w.val),h=Math.max(...p)-Math.min(...p),m=p[p.length-1]-p[0],g=e.trigger_delta_mode&&i.trigger_baseline_value!=null&&e.trigger_target_value!=null?i.trigger_baseline_value+e.trigger_target_value:e.trigger_target_value,f=s==="threshold"?e.trigger_above??e.trigger_below:s==="counter"?g:s==="runtime"?e.trigger_runtime_hours:e.trigger_target_changes,k=typeof f=="number"?Math.max(Math.abs(f-p[0]),h):h;return k===0||Math.abs(m)<k*(typeof f=="number"?.05:.15)?"stable":Math.sign(m)===r?"approaching":"easing"}function us(i){return i>0?Math.ceil(i):Math.trunc(i)||0}var tp={s:{from:7200,factor:3600,unit:"h"},min:{from:120,factor:60,unit:"h"},m:{from:1e3,factor:1e3,unit:"km"}};function hn(i,n,e){let t=tp[e];return!t||Math.max(Math.abs(i),Math.abs(n))<t.from?{a:i,b:n,unit:e}:{a:i/t.factor,b:n/t.factor,unit:t.unit}}function hs(i,n,e){return{progress:Y(Math.max(0,i),e,{maximumFractionDigits:1}),target:Ue(n,"day",e??"en")}}function gn(i,n){let e=i.trigger_config??null;if(!e)return u;let t=e.type||"threshold",r=i.trigger_entity_info?.unit_of_measurement??"",s=0,o="",c="";if(t==="threshold"){let h=i.trigger_current_value??null;if(h==null)return u;let m=e.trigger_above,g=e.trigger_below;if(m!=null&&g!=null){let f=(m+g)/2,k=Math.abs(m-g)/2||1;s=Math.min(100,Math.max(0,Math.abs(h-f)/k*100));let w=Math.abs(h-m)<=Math.abs(h-g)?m:g,T=hn(h,w,r);o=`${he(T.a,"",n?.lang)} / ${Y(T.b,n?.lang)}`,c=T.unit}else if(m!=null){let f=i.trigger_entity_info?.min,k=m>0?0:f!=null&&f<m?f:m<0?2*m:-100,w=m-k||1;s=Math.min(100,Math.max(0,(h-k)/w*100));let T=hn(h,m,r);o=`${he(T.a,"",n?.lang)} / ${Y(T.b,n?.lang)}`,c=T.unit}else if(g!=null){let f=i.trigger_entity_info?.max,k=f!=null&&f>g?f:g>0?g*2:g<0?0:100,w=k-g||1;s=Math.min(100,Math.max(0,(k-h)/w*100));let T=hn(h,g,r);o=`${he(T.a,"",n?.lang)} / ${Y(T.b,n?.lang)}`,c=T.unit}else if(e.trigger_equals!=null||e.trigger_not_equals!=null){let f=e.trigger_equals!=null?`= ${he(e.trigger_equals,r,n?.lang)}`:`\u2260 ${he(e.trigger_not_equals??0,r,n?.lang)}`;o=`${he(h,"",n?.lang)} (${f})`,s=i.trigger_active?100:0}else return u}else if(t==="counter"){let h=e.trigger_target_value||1,m;if(e.trigger_delta_mode?(m=i.trigger_current_delta??null,m==null&&i.trigger_baseline_value!=null&&i.trigger_current_value!=null&&(m=i.trigger_current_value-i.trigger_baseline_value)):m=i.trigger_current_value??null,m==null)return u;s=Math.min(100,Math.max(0,m/h*100));let g=hn(m,h,r);o=`${he(g.a,"",n?.lang)} / ${Y(g.b,n?.lang)}`,c=g.unit}else if(t==="state_change"){let h=e.trigger_target_changes||1,m=i.trigger_current_value??null;if(m==null)return u;s=Math.min(100,Math.max(0,m/h*100)),o=`${Y(m,n?.lang,0)} / ${Y(h,n?.lang,0)}`}else if(t==="runtime"){let h=e.trigger_runtime_hours||100,m=i.trigger_current_value??null;if(m==null)return u;s=Math.min(100,Math.max(0,m/h*100)),o=`${he(m,"",n?.lang)}h / ${Y(h,n?.lang)}h`}else if(t==="due_date"){let h=i.trigger_current_value??null;if(h==null)return u;let m=e.trigger_days_before??0;s=h<=m?100:Math.max(0,100-(h-m)/30*100),o=yt(us(h),n?.lang)}else if(t==="idle"){let h=e.trigger_idle_days??0,m=i.trigger_current_value??null;if(m==null||h<=0)return u;s=Math.min(100,Math.max(0,m/h*100));let g=hs(m,h,n?.lang);o=`${g.progress} / ${g.target}`}else if(t==="compound"){let h=Ht(e),m=e.conditions?.length||0;o=`${h} (${m})`,s=i.trigger_active?100:0}else return u;if(i.battery_fleet_task&&t==="threshold"&&i.trigger_current_value!=null){let h=Math.round(i.trigger_current_value),m=e.trigger_above??0;s=h>m?100:m>0?Math.max(0,h/(m+1)*100):0,o=a("battery_fleet_progress",n?.lang??"en").replace("{n}",Y(h,n?.lang,0)),c=""}let d=s>=100,p=s>90?"var(--error-color, #f44336)":s>70?"var(--warning-color, #ff9800)":"var(--primary-color)";return l`
+  `,_([S({attribute:!1})],Ce.prototype,"hass",2),_([S()],Ce.prototype,"entityId",2),_([S({attribute:!1})],Ce.prototype,"onStates",2),_([S({attribute:!1})],Ce.prototype,"capSeconds",2),_([S({attribute:!1})],Ce.prototype,"rangeDays",2),_([S()],Ce.prototype,"lang",2),_([S({attribute:!1})],Ce.prototype,"history",2),_([S({attribute:!1})],Ce.prototype,"current",2),_([S({attribute:!1})],Ce.prototype,"target",2),_([S()],Ce.prototype,"revision",2),_([v()],Ce.prototype,"_rows",2);customElements.get("maintenance-runtime-bars")||customElements.define("maintenance-runtime-bars",Ce);var np=60,sp=20,Gl=30,ap={approaching:"\u2197",stable:"\u2192",easing:"\u2198"};function gn(i,r){let e=i.trigger_config,t=Ai(e);if(!e||!t||i.battery_fleet_task)return null;let n,s=e.type||"threshold";if(s==="threshold")if(e.trigger_above!=null)n=1;else if(e.trigger_below!=null)n=-1;else return null;else if(s==="counter"||s==="runtime"||s==="state_change")n=1;else return null;let o=r.get(Je(Xe(e)??"",Ze(e)))||[],c=s==="runtime"||s==="state_change",d=o.length>=2?o.map(k=>({ts:k.ts,val:k.val})):c?[]:(i.history||[]).filter(k=>k.trigger_value!=null).map(k=>({ts:ae(k.timestamp),val:k.trigger_value}));if(i.trigger_current_value!=null&&(d=[...d,{ts:Date.now(),val:i.trigger_current_value}]),d.length<2)return null;d.sort((k,T)=>k.ts-T.ts);let p=d.map(k=>k.val),h=Math.max(...p)-Math.min(...p),m=p[p.length-1]-p[0],g=e.trigger_delta_mode&&i.trigger_baseline_value!=null&&e.trigger_target_value!=null?i.trigger_baseline_value+e.trigger_target_value:e.trigger_target_value,f=s==="threshold"?e.trigger_above??e.trigger_below:s==="counter"?g:s==="runtime"?e.trigger_runtime_hours:e.trigger_target_changes,w=typeof f=="number"?Math.max(Math.abs(f-p[0]),h):h;return w===0||Math.abs(m)<w*(typeof f=="number"?.05:.15)?"stable":Math.sign(m)===n?"approaching":"easing"}function hs(i){return i>0?Math.ceil(i):Math.trunc(i)||0}var op={s:{from:7200,factor:3600,unit:"h"},min:{from:120,factor:60,unit:"h"},m:{from:1e3,factor:1e3,unit:"km"}};function mn(i,r,e){let t=op[e];return!t||Math.max(Math.abs(i),Math.abs(r))<t.from?{a:i,b:r,unit:e}:{a:i/t.factor,b:r/t.factor,unit:t.unit}}function ms(i,r,e){return{progress:Y(Math.max(0,i),e,{maximumFractionDigits:1}),target:Ue(r,"day",e??"en")}}function _n(i,r){let e=i.trigger_config??null;if(!e)return u;let t=e.type||"threshold",n=i.trigger_entity_info?.unit_of_measurement??"",s=0,o="",c="";if(t==="threshold"){let h=i.trigger_current_value??null;if(h==null)return u;let m=e.trigger_above,g=e.trigger_below;if(m!=null&&g!=null){let f=(m+g)/2,w=Math.abs(m-g)/2||1;s=Math.min(100,Math.max(0,Math.abs(h-f)/w*100));let k=Math.abs(h-m)<=Math.abs(h-g)?m:g,T=mn(h,k,n);o=`${me(T.a,"",r?.lang)} / ${Y(T.b,r?.lang)}`,c=T.unit}else if(m!=null){let f=i.trigger_entity_info?.min,w=m>0?0:f!=null&&f<m?f:m<0?2*m:-100,k=m-w||1;s=Math.min(100,Math.max(0,(h-w)/k*100));let T=mn(h,m,n);o=`${me(T.a,"",r?.lang)} / ${Y(T.b,r?.lang)}`,c=T.unit}else if(g!=null){let f=i.trigger_entity_info?.max,w=f!=null&&f>g?f:g>0?g*2:g<0?0:100,k=w-g||1;s=Math.min(100,Math.max(0,(w-h)/k*100));let T=mn(h,g,n);o=`${me(T.a,"",r?.lang)} / ${Y(T.b,r?.lang)}`,c=T.unit}else if(e.trigger_equals!=null||e.trigger_not_equals!=null){let f=e.trigger_equals!=null?`= ${me(e.trigger_equals,n,r?.lang)}`:`\u2260 ${me(e.trigger_not_equals??0,n,r?.lang)}`;o=`${me(h,"",r?.lang)} (${f})`,s=i.trigger_active?100:0}else return u}else if(t==="counter"){let h=e.trigger_target_value||1,m;if(e.trigger_delta_mode?(m=i.trigger_current_delta??null,m==null&&i.trigger_baseline_value!=null&&i.trigger_current_value!=null&&(m=i.trigger_current_value-i.trigger_baseline_value)):m=i.trigger_current_value??null,m==null)return u;s=Math.min(100,Math.max(0,m/h*100));let g=mn(m,h,n);o=`${me(g.a,"",r?.lang)} / ${Y(g.b,r?.lang)}`,c=g.unit}else if(t==="state_change"){let h=e.trigger_target_changes||1,m=i.trigger_current_value??null;if(m==null)return u;s=Math.min(100,Math.max(0,m/h*100)),o=`${Y(m,r?.lang,0)} / ${Y(h,r?.lang,0)}`}else if(t==="runtime"){let h=e.trigger_runtime_hours||100,m=i.trigger_current_value??null;if(m==null)return u;s=Math.min(100,Math.max(0,m/h*100)),o=`${me(m,"",r?.lang)}h / ${Y(h,r?.lang)}h`}else if(t==="due_date"){let h=i.trigger_current_value??null;if(h==null)return u;let m=e.trigger_days_before??0;s=h<=m?100:Math.max(0,100-(h-m)/30*100),o=yt(hs(h),r?.lang)}else if(t==="idle"){let h=e.trigger_idle_days??0,m=i.trigger_current_value??null;if(m==null||h<=0)return u;s=Math.min(100,Math.max(0,m/h*100));let g=ms(m,h,r?.lang);o=`${g.progress} / ${g.target}`}else if(t==="compound"){let h=Ht(e),m=e.conditions?.length||0;o=`${h} (${m})`,s=i.trigger_active?100:0}else return u;if(i.battery_fleet_task&&t==="threshold"&&i.trigger_current_value!=null){let h=Math.round(i.trigger_current_value),m=e.trigger_above??0;s=h>m?100:m>0?Math.max(0,h/(m+1)*100):0,o=a("battery_fleet_progress",r?.lang??"en").replace("{n}",Y(h,r?.lang,0)),c=""}let d=s>=100,p=s>90?"var(--error-color, #f44336)":s>70?"var(--warning-color, #ff9800)":"var(--primary-color)";return l`
     <div class="trigger-progress">
       <div class="trigger-progress-bar">
         <div class="trigger-progress-fill${d?" overflow":""}" style="width:${s}%;background:${p}"></div>
       </div>
-      <span class="trigger-progress-label"><span class="trigger-progress-text"><span class="tp-num">${o}</span>${c?l` <span class="tp-unit">${c}</span>`:u}</span>${n?.trend?l`<i class="trend-arrow trend-${n.trend}" title="${a(`trend_${n.trend}`,n.lang??"en")}" aria-label="${a(`trend_${n.trend}`,n.lang??"en")}">${ep[n.trend]}</i>`:u}</span>
+      <span class="trigger-progress-label"><span class="trigger-progress-text"><span class="tp-num">${o}</span>${c?l` <span class="tp-unit">${c}</span>`:u}</span>${r?.trend?l`<i class="trend-arrow trend-${r.trend}" title="${a(`trend_${r.trend}`,r.lang??"en")}" aria-label="${a(`trend_${r.trend}`,r.lang??"en")}">${ap[r.trend]}</i>`:u}</span>
     </div>
-  `}function _n(i,n,e){let t=Xe(i.trigger_config);if(!t||i.battery_fleet_task)return u;let r=n.get(Je(t,Ze(i.trigger_config)))||[],s=[];if(r.length>=2)s=r.map(y=>({ts:y.ts,val:y.val}));else{if(!i.history)return u;if(Ii(i.trigger_config))return u;for(let y of i.history)y.trigger_value!=null&&s.push({ts:ae(y.timestamp),val:y.trigger_value})}if(i.trigger_current_value!=null&&!Ii(i.trigger_config)&&s.push({ts:Date.now(),val:i.trigger_current_value}),s.length<2)return u;s.sort((y,P)=>y.ts-P.ts);let o=Zd,c=Jd,d=s.map(y=>y.val),p=Math.min(...d),h=Math.max(...d),m=h-p||1;p-=m*.1,h+=m*.1;let g=s[0].ts,k=s[s.length-1].ts-g||1,w=y=>(y-g)/k*o,T=y=>2+(1-(y-p)/(h-p))*(c-4),x=s;if(x.length>Bl){let y=Math.ceil(x.length/Bl);x=x.filter((P,E)=>E%y===0||E===x.length-1)}let b=x.map(y=>`${D(w(y.ts))},${D(T(y.val))}`).join(" "),j=i.trigger_active?"var(--error-color, #f44336)":"var(--primary-color)";return l`
+  `}function fn(i,r,e){if(!Ai(i.trigger_config)||i.battery_fleet_task)return u;let n=r.get(Je(Xe(i.trigger_config)??"",Ze(i.trigger_config)))||[],s=[];if(n.length>=2)s=n.map(x=>({ts:x.ts,val:x.val}));else{if(!i.history)return u;if(Hi(i.trigger_config))return u;for(let x of i.history)x.trigger_value!=null&&s.push({ts:ae(x.timestamp),val:x.trigger_value})}if(i.trigger_current_value!=null&&!Hi(i.trigger_config)&&s.push({ts:Date.now(),val:i.trigger_current_value}),s.length<2)return u;s.sort((x,P)=>x.ts-P.ts);let o=np,c=sp,d=s.map(x=>x.val),p=Math.min(...d),h=Math.max(...d),m=h-p||1;p-=m*.1,h+=m*.1;let g=s[0].ts,w=s[s.length-1].ts-g||1,k=x=>(x-g)/w*o,T=x=>2+(1-(x-p)/(h-p))*(c-4),y=s;if(y.length>Gl){let x=Math.ceil(y.length/Gl);y=y.filter((P,j)=>j%x===0||j===y.length-1)}let b=y.map(x=>`${M(k(x.ts))},${M(T(x.val))}`).join(" "),E=i.trigger_active?"var(--error-color, #f44336)":"var(--primary-color)";return l`
     <svg class="mini-sparkline" viewBox="0 0 ${o} ${c}" preserveAspectRatio="none" role="img" aria-label="${a("chart_mini_sparkline",e)}">
-      <polyline points="${b}" fill="none" stroke="${j}" stroke-width="1.5" stroke-linejoin="round" />
+      <polyline points="${b}" fill="none" stroke="${E}" stroke-width="1.5" stroke-linejoin="round" />
     </svg>
-  `}function ms(i,n,e="last-done"){let t=ra(i,n);return t?l`<span class="${e}" title="${a("last_performed",n)}: ${F(i,n)}">${t}</span>`:null}function fn(i,n,e,t="due-text"){return(i==null?ms(n,e,`${t} last-done`):null)??l`<span class="${t}">${yt(i,e)}</span>`}function Ul(i,n){let e=n,t=nn(i);if(i.days_until_due==null||t<=0)return u;let r=i.trigger_config?.trigger_combinator==="all"&&i.last_performed&&i.next_due?cr(i.last_performed.slice(0,10),i.next_due):null,{pct:s,overflow:o}=sn(i.interval_days,i.days_until_due,i.interval_unit,r??t),c="var(--success-color, #4caf50)";return i.status==="overdue"?c="var(--error-color, #f44336)":i.status==="due_soon"&&(c="var(--warning-color, #ff9800)"),l`
+  `}function gs(i,r,e="last-done"){let t=sa(i,r);return t?l`<span class="${e}" title="${a("last_performed",r)}: ${N(i,r)}">${t}</span>`:null}function bn(i,r,e,t="due-text"){return(i==null?gs(r,e,`${t} last-done`):null)??l`<span class="${t}">${yt(i,e)}</span>`}function Yl(i,r){let e=r,t=sn(i);if(i.days_until_due==null||t<=0)return u;let n=i.trigger_config?.trigger_combinator==="all"&&i.last_performed&&i.next_due?dr(i.last_performed.slice(0,10),i.next_due):null,{pct:s,overflow:o}=an(i.interval_days,i.days_until_due,i.interval_unit,n??t),c="var(--success-color, #4caf50)";return i.status==="overdue"?c="var(--error-color, #f44336)":i.status==="due_soon"&&(c="var(--warning-color, #ff9800)"),l`
     <div class="days-progress">
       <div class="days-progress-labels">
-        <span>${i.last_performed?`${a("last_performed",e)}: ${F(i.last_performed,e)}`:""}</span>
-        <span>${i.next_due?`${a("next_due",e)}: ${F(i.next_due,e)}`:""}</span>
+        <span>${i.last_performed?`${a("last_performed",e)}: ${N(i.last_performed,e)}`:""}</span>
+        <span>${i.next_due?`${a("next_due",e)}: ${N(i.next_due,e)}`:""}</span>
       </div>
       <div class="days-progress-bar" role="progressbar" aria-valuenow="${Math.round(s)}" aria-valuemin="0" aria-valuemax="100" aria-label="${a("days_progress",e)}">
         <div class="days-progress-fill${o?" overflow":""}" style="width:${s}%;background:${c}"></div>
       </div>
       <div class="days-progress-text">${yt(i.days_until_due,e)}</div>
     </div>
-  `}var bn=210,Ye=46,mt=14,gt=12,Vl=14,ip=20+Vl,Wl=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],rp=Wl.map(i=>i.days),oe=class extends V{constructor(){super(...arguments);this.points=[];this.events=[];this.unit="";this.lang="en";this.thresholdAbove=null;this.thresholdBelow=null;this.targetValue=null;this.targetMark="\u25C6";this.forceZero=!1;this.integerTicks=!1;this.dataStart=null;this.projection=null;this.rangeDays=30;this.showRange=!0;this.busy=!1;this.hideOutliers=!1;this.showOutlierToggle=!0;this._width=0;this._hover=null;this._ro=null}connectedCallback(){super.connectedCallback(),this._ro=new ResizeObserver(e=>{let t=Math.floor(e[0]?.contentRect?.width||0);t&&Math.abs(t-this._width)>2&&(this._width=t)}),this._ro.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._ro?.disconnect(),this._ro=null}_emitRange(e){e!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:e},bubbles:!0,composed:!0}))}_toggleOutliers(){this.dispatchEvent(new CustomEvent("outlier-toggle",{detail:{hide:!this.hideOutliers},bubbles:!0,composed:!0}))}render(){let e=this._width||320,t=[...this.points].sort((s,o)=>s.ts-o.ts),r=this.lang;return l`
+  `}var vn=210,Ye=46,mt=14,gt=12,Ql=14,lp=20+Ql,Xl=[{days:7,key:"chart_range_7d"},{days:30,key:"chart_range_30d"},{days:90,key:"chart_range_90d"},{days:365,key:"chart_range_1y"}],cp=Xl.map(i=>i.days),ne=class extends V{constructor(){super(...arguments);this.points=[];this.events=[];this.unit="";this.lang="en";this.thresholdAbove=null;this.thresholdBelow=null;this.targetValue=null;this.targetMark="\u25C6";this.forceZero=!1;this.integerTicks=!1;this.dataStart=null;this.projection=null;this.rangeDays=30;this.showRange=!0;this.busy=!1;this.noData=!1;this.hideOutliers=!1;this.showOutlierToggle=!0;this._width=0;this._hover=null;this._ro=null}connectedCallback(){super.connectedCallback(),this._ro=new ResizeObserver(e=>{let t=Math.floor(e[0]?.contentRect?.width||0);t&&Math.abs(t-this._width)>2&&(this._width=t)}),this._ro.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._ro?.disconnect(),this._ro=null}_emitRange(e){e!==this.rangeDays&&this.dispatchEvent(new CustomEvent("range-change",{detail:{days:e},bubbles:!0,composed:!0}))}_toggleOutliers(){this.dispatchEvent(new CustomEvent("outlier-toggle",{detail:{hide:!this.hideOutliers},bubbles:!0,composed:!0}))}render(){let e=this._width||320,t=[...this.points].sort((s,o)=>s.ts-o.ts),n=this.lang;return l`
       <div class="chart-wrap">
         ${this.showRange?l`<div class="range-chips" role="group">
               ${this.showOutlierToggle?l`<button
                     class="range-chip outlier-chip ${this.hideOutliers?"active":""}"
                     ?disabled=${this.busy}
-                    title=${a("hide_outliers",r)}
+                    title=${a("hide_outliers",n)}
                     @click=${()=>this._toggleOutliers()}
                   ><ha-icon icon="mdi:filter-variant"></ha-icon></button>`:u}
-              ${Wl.map(s=>{let o=s.days!==this.rangeDays&&mi(s.days,rp,this.dataStart,Date.now());return l`<button
+              ${Xl.map(s=>{let o=s.days!==this.rangeDays&&mi(s.days,cp,this.dataStart,Date.now());return l`<button
                   class="range-chip ${this.rangeDays===s.days?"active":""}"
                   ?disabled=${this.busy||o}
-                  title=${o&&this.dataStart!==null?a("timeline_range_no_more",r).split("{date}").join(F(new Date(this.dataStart).toISOString(),r)):""}
+                  title=${o&&this.dataStart!==null?a("timeline_range_no_more",n).split("{date}").join(N(new Date(this.dataStart).toISOString(),n)):""}
                   @click=${()=>this._emitRange(s.days)}
-                >${a(s.key,r)}</button>`})}
+                >${a(s.key,n)}</button>`})}
             </div>`:u}
         ${t.length<2?l`<div class="chart-empty">
-              <ha-icon icon="mdi:chart-line"></ha-icon> ${a("loading_chart",r)}
+              <ha-icon icon="mdi:chart-line"></ha-icon> ${a(this.noData?"chart_no_data_in_range":"loading_chart",n)}
             </div>`:this._renderSvg(e,t)}
       </div>
-    `}_renderSvg(e,t){let r=this.lang,s=e-Ye-mt,o=bn-ip,c=o-gt,d=1/0,p=-1/0;for(let M of t)d=Math.min(d,M.min??M.val),p=Math.max(p,M.max??M.val);this.thresholdAbove!=null&&(d=Math.min(d,this.thresholdAbove),p=Math.max(p,this.thresholdAbove)),this.thresholdBelow!=null&&(d=Math.min(d,this.thresholdBelow),p=Math.max(p,this.thresholdBelow)),this.targetValue!=null&&(d=Math.min(d,this.targetValue),p=Math.max(p,this.targetValue)),this.forceZero&&(d=Math.min(d,0));let h=(p-d||1)*.06,m=this.forceZero&&d>=0?0:d>=0?Math.max(0,d-h):d-h,{ticks:g,niceMin:f,niceMax:k}=Lt(m,p+h,4,this.integerTicks);d>=0&&f<0&&(f=0,g=g.filter(M=>M>=0));let w=g.length>1?g[1]-g[0]:0,T=t[0].ts,x=this.projection&&this.projection.length===2?this.projection[1].ts:null,b=x!=null?Math.max(t[t.length-1].ts,x):t[t.length-1].ts,j=b-T||1,y=M=>Ye+(M-T)/j*s,P=M=>gt+(1-(M-f)/(k-f||1))*c,E=t.map(M=>`${D(y(M.ts))},${D(P(M.val))}`).join(" "),A=`M${D(y(t[0].ts))},${o} `+t.map(M=>`L${D(y(M.ts))},${D(P(M.val))}`).join(" ")+` L${D(y(t[t.length-1].ts))},${o} Z`,C="",$=t.filter(M=>M.min!=null&&M.max!=null);if($.length>=2){let M=$.map(be=>`${D(y(be.ts))},${D(P(be.max))}`),te=[...$].reverse().map(be=>`${D(y(be.ts))},${D(P(be.min))}`);C=`M${M[0]} `+M.slice(1).map(be=>`L${be}`).join(" ")+` L${te.join(" L")} Z`}let L=[];if(this.thresholdBelow!=null){let M=P(this.thresholdBelow);L.push({y:M,h:Math.max(0,o-M),lineY:M,label:`\u25BC ${ut(this.thresholdBelow,r)}`,labelY:Math.min(o-4,M+13)})}if(this.thresholdAbove!=null){let M=P(this.thresholdAbove);L.push({y:gt,h:Math.max(0,M-gt),lineY:M,label:`\u25B2 ${ut(this.thresholdAbove,r)}`,labelY:Math.max(gt+11,M-5)})}let N=t[t.length-1],W=(this.events||[]).filter(M=>M.ts>=T&&M.ts<=b),ee=gi(T,b,Math.max(2,Math.min(5,Math.floor(s/110)+1))),se=this._hover;return l`
+    `}_projectionInside(e,t){if(this.projection?.length!==2)return null;let[n,s]=this.projection,o=Math.max(e,Math.min(t,s.val));if(o===s.val)return[n,s];let c=Math.max(0,Math.min(1,(o-n.val)/(s.val-n.val)));return[n,{ts:n.ts+c*(s.ts-n.ts),val:o}]}_renderSvg(e,t){let n=this.lang,s=e-Ye-mt,o=vn-lp,c=o-gt,d=1/0,p=-1/0;for(let D of t)d=Math.min(d,D.min??D.val),p=Math.max(p,D.max??D.val);this.thresholdAbove!=null&&(d=Math.min(d,this.thresholdAbove),p=Math.max(p,this.thresholdAbove)),this.thresholdBelow!=null&&(d=Math.min(d,this.thresholdBelow),p=Math.max(p,this.thresholdBelow)),this.targetValue!=null&&(d=Math.min(d,this.targetValue),p=Math.max(p,this.targetValue)),this.forceZero&&(d=Math.min(d,0));let h=(p-d||1)*.06,m=this.forceZero&&d>=0?0:d>=0?Math.max(0,d-h):d-h,{ticks:g,niceMin:f,niceMax:w}=Lt(m,p+h,4,this.integerTicks);d>=0&&f<0&&(f=0,g=g.filter(D=>D>=0));let k=g.length>1?g[1]-g[0]:0,T=t[0].ts,y=this._projectionInside(f,w),b=y?y[1].ts:null,E=b!=null?Math.max(t[t.length-1].ts,b):t[t.length-1].ts,x=E-T||1,P=D=>Ye+(D-T)/x*s,j=D=>gt+(1-(D-f)/(w-f||1))*c,z=t.map(D=>`${M(P(D.ts))},${M(j(D.val))}`).join(" "),C=`M${M(P(t[0].ts))},${o} `+t.map(D=>`L${M(P(D.ts))},${M(j(D.val))}`).join(" ")+` L${M(P(t[t.length-1].ts))},${o} Z`,$="",L=t.filter(D=>D.min!=null&&D.max!=null);if(L.length>=2){let D=L.map(oe=>`${M(P(oe.ts))},${M(j(oe.max))}`),le=[...L].reverse().map(oe=>`${M(P(oe.ts))},${M(j(oe.min))}`);$=`M${D[0]} `+D.slice(1).map(oe=>`L${oe}`).join(" ")+` L${le.join(" L")} Z`}let I=[];if(this.thresholdBelow!=null){let D=j(this.thresholdBelow);I.push({y:D,h:Math.max(0,o-D),lineY:D,label:`\u25BC ${ut(this.thresholdBelow,n)}`,labelY:Math.min(o-4,D+13)})}if(this.thresholdAbove!=null){let D=j(this.thresholdAbove);I.push({y:gt,h:Math.max(0,D-gt),lineY:D,label:`\u25B2 ${ut(this.thresholdAbove,n)}`,labelY:Math.max(gt+11,D-5)})}let W=t[t.length-1],se=(this.events||[]).filter(D=>D.ts>=T&&D.ts<=E),Ae=gi(T,E,Math.max(2,Math.min(5,Math.floor(s/110)+1))),te=this._hover;return l`
       <div class="svg-holder">
         <svg
           class="chart-svg"
-          viewBox="0 0 ${e} ${bn}"
+          viewBox="0 0 ${e} ${vn}"
           width=${e}
-          height=${bn}
+          height=${vn}
           role="img"
-          aria-label=${a("chart_sparkline",r)}
-          @pointermove=${M=>this._onPointer(M,t,y,P,e)}
-          @pointerdown=${M=>this._onPointer(M,t,y,P,e)}
+          aria-label=${a("chart_sparkline",n)}
+          @pointermove=${D=>this._onPointer(D,t,P,j,e)}
+          @pointerdown=${D=>this._onPointer(D,t,P,j,e)}
           @pointerleave=${()=>this._hover=null}
         >
           <defs>
             <clipPath id="plot"><rect x="${Ye}" y="${gt}" width="${s}" height="${c}" /></clipPath>
-            ${L.length?ie`<clipPath id="danger">${L.map(M=>ie`<rect x="${Ye}" y="${D(M.y)}" width="${s}" height="${D(M.h)}" />`)}</clipPath>`:u}
+            ${I.length?Z`<clipPath id="danger">${I.map(D=>Z`<rect x="${Ye}" y="${M(D.y)}" width="${s}" height="${M(D.h)}" />`)}</clipPath>`:u}
             <!-- Diagonal hatch so the danger zone reads without relying on the
                  red tint alone (dark-theme contrast + colour-blind support). -->
             <pattern id="dangerHatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
@@ -6367,63 +6367,63 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
             </pattern>
           </defs>
 
-          ${g.map(M=>{let te=P(M);return te<gt-1||te>o+1?u:ie`
-              <line x1="${Ye}" y1="${D(te)}" x2="${e-mt}" y2="${D(te)}"
+          ${g.map(D=>{let le=j(D);return le<gt-1||le>o+1?u:Z`
+              <line x1="${Ye}" y1="${M(le)}" x2="${e-mt}" y2="${M(le)}"
                 stroke="var(--divider-color)" stroke-width="1" opacity="0.6" />
-              <text x="${Ye-7}" y="${D(te+3.5)}" text-anchor="end" class="tick-label">${co(M,w,r)}</text>`})}
+              <text x="${Ye-7}" y="${M(le+3.5)}" text-anchor="end" class="tick-label">${ho(D,k,n)}</text>`})}
 
-          ${L.map(M=>ie`<rect x="${Ye}" y="${D(M.y)}" width="${s}" height="${D(M.h)}"
+          ${I.map(D=>Z`<rect x="${Ye}" y="${M(D.y)}" width="${s}" height="${M(D.h)}"
               fill="url(#dangerHatch)" />`)}
 
-          ${C?ie`<path d="${C}" fill="var(--primary-color)" opacity="0.08" clip-path="url(#plot)" />`:u}
-          <path d="${A}" fill="var(--primary-color)" opacity="0.10" clip-path="url(#plot)" />
-          <polyline points="${E}" fill="none" stroke="var(--primary-color)" stroke-width="2"
+          ${$?Z`<path d="${$}" fill="var(--primary-color)" opacity="0.08" clip-path="url(#plot)" />`:u}
+          <path d="${C}" fill="var(--primary-color)" opacity="0.10" clip-path="url(#plot)" />
+          <polyline points="${z}" fill="none" stroke="var(--primary-color)" stroke-width="2"
             stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot)" />
-          ${L.length?ie`<polyline points="${E}" fill="none" stroke="var(--error-color, #f44336)" stroke-width="2"
+          ${I.length?Z`<polyline points="${z}" fill="none" stroke="var(--error-color, #f44336)" stroke-width="2"
                 stroke-linejoin="round" stroke-linecap="round" clip-path="url(#danger)" />`:u}
 
-          ${L.map(M=>ie`
-              <line x1="${Ye}" y1="${D(M.lineY)}" x2="${e-mt}" y2="${D(M.lineY)}"
+          ${I.map(D=>Z`
+              <line x1="${Ye}" y1="${M(D.lineY)}" x2="${e-mt}" y2="${M(D.lineY)}"
                 stroke="var(--error-color, #f44336)" stroke-width="1.5" stroke-dasharray="6,4" />
-              <text x="${e-mt-4}" y="${D(M.labelY)}" text-anchor="end" class="zone-label">${M.label}</text>`)}
+              <text x="${e-mt-4}" y="${M(D.labelY)}" text-anchor="end" class="zone-label">${D.label}</text>`)}
 
-          ${this.targetValue!=null?ie`<line x1="${Ye}" y1="${D(P(this.targetValue))}" x2="${e-mt}" y2="${D(P(this.targetValue))}"
+          ${this.targetValue!=null?Z`<line x1="${Ye}" y1="${M(j(this.targetValue))}" x2="${e-mt}" y2="${M(j(this.targetValue))}"
                 stroke="var(--error-color, #f44336)" stroke-width="1.5" stroke-dasharray="6,4" />
-              <text x="${e-mt-4}" y="${D(P(this.targetValue)-5)}" text-anchor="end" class="zone-label">${this.targetMark} ${ut(this.targetValue,r)} ${this.unit}</text>`:u}
+              <text x="${e-mt-4}" y="${M(j(this.targetValue)-5)}" text-anchor="end" class="zone-label">${this.targetMark} ${ut(this.targetValue,n)} ${this.unit}</text>`:u}
 
-          ${this.projection&&this.projection.length===2?ie`<line x1="${D(y(this.projection[0].ts))}" y1="${D(P(this.projection[0].val))}"
-                x2="${D(Math.min(y(this.projection[1].ts),e-mt))}" y2="${D(P(Math.max(f,Math.min(k,this.projection[1].val))))}"
+          ${y?Z`<line x1="${M(P(y[0].ts))}" y1="${M(j(y[0].val))}"
+                x2="${M(Math.min(P(y[1].ts),e-mt))}" y2="${M(j(y[1].val))}"
                 stroke="var(--warning-color, #ff9800)" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8" />`:u}
 
-          ${ee.map((M,te)=>{let be=y(M),qe=te===0?"start":te===ee.length-1?"end":"middle",le=hi(M,r,T,b);return te>0&&le===hi(ee[te-1],r,T,b)?u:ie`<text x="${D(be)}" y="${bn-5}" text-anchor="${qe}" class="tick-label">${le}</text>`})}
+          ${Ae.map((D,le)=>{let oe=P(D),de=le===0?"start":le===Ae.length-1?"end":"middle",A=hi(D,n,T,E);return le>0&&A===hi(Ae[le-1],n,T,E)?u:Z`<text x="${M(oe)}" y="${vn-5}" text-anchor="${de}" class="tick-label">${A}</text>`})}
 
           <line x1="${Ye}" y1="${o}" x2="${e-mt}" y2="${o}" stroke="var(--divider-color)" stroke-width="1" />
 
-          ${W.map(M=>{let te=y(M.ts),be=M.type==="completed"?"var(--success-color, #4caf50)":M.type==="skipped"?"var(--warning-color, #ff9800)":"var(--info-color, #2196f3)";return ie`
-              <line x1="${D(te)}" y1="${gt}" x2="${D(te)}" y2="${o}" stroke="${be}" stroke-width="1" opacity="0.14" />
-              <rect x="${D(te-1.5)}" y="${o+3}" width="3" height="${Vl-6}" rx="1.5" fill="${be}">
-                <title>${Ft(M.ts,r)}</title>
+          ${se.map(D=>{let le=P(D.ts),oe=D.type==="completed"?"var(--success-color, #4caf50)":D.type==="skipped"?"var(--warning-color, #ff9800)":"var(--info-color, #2196f3)";return Z`
+              <line x1="${M(le)}" y1="${gt}" x2="${M(le)}" y2="${o}" stroke="${oe}" stroke-width="1" opacity="0.14" />
+              <rect x="${M(le-1.5)}" y="${o+3}" width="3" height="${Ql-6}" rx="1.5" fill="${oe}">
+                <title>${Ft(D.ts,n)}</title>
               </rect>`})}
 
-          ${se?ie`
-                <line x1="${D(se.x)}" y1="${gt}" x2="${D(se.x)}" y2="${o}"
+          ${te?Z`
+                <line x1="${M(te.x)}" y1="${gt}" x2="${M(te.x)}" y2="${o}"
                   stroke="var(--secondary-text-color)" stroke-width="1" stroke-dasharray="3,3" opacity="0.7" />
-                <circle cx="${D(se.x)}" cy="${D(se.y)}" r="4.5" fill="var(--primary-color)"
-                  stroke="var(--card-background-color, #fff)" stroke-width="2" />`:ie`<circle cx="${D(y(N.ts))}" cy="${D(P(N.val))}" r="4" fill="var(--primary-color)"
+                <circle cx="${M(te.x)}" cy="${M(te.y)}" r="4.5" fill="var(--primary-color)"
+                  stroke="var(--card-background-color, #fff)" stroke-width="2" />`:Z`<circle cx="${M(P(W.ts))}" cy="${M(j(W.val))}" r="4" fill="var(--primary-color)"
                 stroke="var(--card-background-color, #fff)" stroke-width="1.5" />`}
         </svg>
-        ${se?l`<div
+        ${te?l`<div
               class="hover-chip"
-              style="left:${Math.min(Math.max(se.x,70),e-70)}px"
+              style="left:${Math.min(Math.max(te.x,70),e-70)}px"
             >
-              <div class="hover-date">${Ft(se.p.ts,r)}</div>
+              <div class="hover-date">${Ft(te.p.ts,n)}</div>
               <div class="hover-val">
-                ${he(se.p.val,this.unit,r)}
-                ${se.p.min!=null&&se.p.max!=null?l`<span class="hover-range">(${ut(se.p.min,r)}–${ut(se.p.max,r)})</span>`:u}
+                ${me(te.p.val,this.unit,n)}
+                ${te.p.min!=null&&te.p.max!=null?l`<span class="hover-range">(${ut(te.p.min,n)}–${ut(te.p.max,n)})</span>`:u}
               </div>
             </div>`:u}
       </div>
-    `}_onPointer(e,t,r,s,o){let d=e.currentTarget.getBoundingClientRect(),p=(e.clientX-d.left)/d.width*o;if(p<Ye-8||p>o-mt+8){this._hover=null;return}let h=t[0],m=1/0;for(let g of t){let f=Math.abs(r(g.ts)-p);f<m&&(m=f,h=g)}this._hover={x:r(h.ts),y:s(h.val),p:h}}};oe.styles=U`
+    `}_onPointer(e,t,n,s,o){let d=e.currentTarget.getBoundingClientRect(),p=(e.clientX-d.left)/d.width*o;if(p<Ye-8||p>o-mt+8){this._hover=null;return}let h=t[0],m=1/0;for(let g of t){let f=Math.abs(n(g.ts)-p);f<m&&(m=f,h=g)}this._hover={x:n(h.ts),y:s(h.val),p:h}}};ne.styles=U`
     :host { display: block; width: 100%; }
     .chart-wrap { position: relative; }
     .range-chips { display: flex; gap: 4px; justify-content: flex-end; margin-bottom: 2px; }
@@ -6458,24 +6458,24 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
     .hover-date { font-size: 10.5px; color: var(--secondary-text-color); }
     .hover-val { font-size: 12.5px; font-weight: 600; color: var(--primary-text-color); }
     .hover-range { font-weight: 400; color: var(--secondary-text-color); font-size: 11px; }
-  `,_([S({attribute:!1})],oe.prototype,"points",2),_([S({attribute:!1})],oe.prototype,"events",2),_([S()],oe.prototype,"unit",2),_([S()],oe.prototype,"lang",2),_([S({attribute:!1})],oe.prototype,"thresholdAbove",2),_([S({attribute:!1})],oe.prototype,"thresholdBelow",2),_([S({attribute:!1})],oe.prototype,"targetValue",2),_([S()],oe.prototype,"targetMark",2),_([S({type:Boolean})],oe.prototype,"forceZero",2),_([S({type:Boolean})],oe.prototype,"integerTicks",2),_([S({attribute:!1})],oe.prototype,"dataStart",2),_([S({attribute:!1})],oe.prototype,"projection",2),_([S({attribute:!1})],oe.prototype,"rangeDays",2),_([S({type:Boolean})],oe.prototype,"showRange",2),_([S({type:Boolean})],oe.prototype,"busy",2),_([S({type:Boolean})],oe.prototype,"hideOutliers",2),_([S({type:Boolean})],oe.prototype,"showOutlierToggle",2),_([v()],oe.prototype,"_width",2),_([v()],oe.prototype,"_hover",2);customElements.get("maintenance-trigger-chart")||customElements.define("maintenance-trigger-chart",oe);function vn(i){let n=i?.history||[];return`${i?.trigger_active?1:0}|${n.length}|${n[n.length-1]?.timestamp??""}`}function np(i){let n=(i??"").trim().toLowerCase();return n==="on"||n==="open"||n==="true"?1:n==="off"||n==="closed"||n==="false"?0:null}function Kl(i){let n=Ir(i);if(!n.length)return null;let e=new Set(n.map(r=>np(r))),[t]=e;return e.size===1&&t!==null?t:void 0}function sp(i,n,e){if(i.length<2)return null;let t=e.now??Date.now(),r=Math.max(0,n.trigger_for_minutes??0)*6e4,s=Kl(n.trigger_from_state),o=Kl(n.trigger_to_state);if(s===void 0||o===void 0)return null;let c=[...i].sort((b,j)=>b.ts-j.ts),d=[];for(let b of c){let j=d[d.length-1];(!j||j.level!==b.val)&&d.push({start:b.ts,level:b.val})}let p=b=>(b+1<d.length?d[b+1].start:t)-d[b].start>=r,h=(b,j,y)=>{let P=b[b.length-1];P&&P.val!==y&&b.push({ts:j,val:P.val}),b.push({ts:j,val:y})};if((n.trigger_target_changes??1)===1&&o!==null){let b=[];d.forEach((y,P)=>h(b,y.start,y.level===o&&p(P)?1:0));let j=b[b.length-1]?.val??0;return b.push({ts:t,val:j}),{points:b,mode:"alarm"}}let g=e.since??d[0].start,f=0,k=[];for(let b=1;b<d.length;b++){let j=d[b-1],y=d[b];s!==null&&j.level!==s||o!==null&&y.level!==o||!p(b)||y.start<g||(f+=1,k.push(y.start))}let w=Math.max(0,(e.current??f)-f),T=[{ts:Math.max(g,d[0].start),val:w}],x=w;for(let b of k)x+=1,h(T,b,x);return T.push({ts:t,val:x}),{points:T,mode:"count"}}function ap(i){if(i.length<4)return i;let n=i.map(p=>p.val).sort((p,h)=>p-h),e=p=>{let h=(n.length-1)*p,m=Math.floor(h),g=Math.ceil(h);return n[m]+(n[g]-n[m])*(h-m)},t=e(.25),r=e(.75),s=r-t;if(s===0)return i;let o=t-1.5*s,c=r+1.5*s,d=i.filter(p=>p.val>=o&&p.val<=c);return d.length>=2?d:i}function Gl(i,n){return i.trigger_config?up(i,n):u}function op(i,n){i.preventDefault(),history.pushState(null,"",`/history?entity_id=${n.map(encodeURIComponent).join(",")}`),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}}))}var yn=88,yi=28,lp=48;function cp(i,n,e=null){if(!i||i.length<2)return u;let t=e!==null&&Number.isFinite(e)&&i[i.length-1].ts<Date.now()?[...i,{ts:Date.now(),val:e}]:i,r=Math.max(1,Math.ceil(t.length/lp)),s=[];for(let y=0;y<t.length;y+=r)s.push(t[y]);s[s.length-1]!==t[t.length-1]&&s.push(t[t.length-1]);let o=(n.type||"threshold")==="threshold"?[n.trigger_above,n.trigger_below].filter(y=>typeof y=="number"):[],c=s.map(y=>y.val),d=Math.min(...c),p=Math.max(...c),h=p-d||Math.abs(p)||1,m=o.filter(y=>y>=d-2*h&&y<=p+2*h);for(let y of m)d=Math.min(d,y),p=Math.max(p,y);let g=p-d||1,f=s[0].ts,k=s[s.length-1].ts,w=y=>k===f?0:(y-f)/(k-f)*(yn-2)+1,T=y=>yi-2-(y-d)/g*(yi-4),x=s.map((y,P)=>`${P?"L":"M"}${D(w(y.ts))},${D(T(y.val))}`).join(" "),b=s[s.length-1].val,j=n.trigger_above!=null&&b>n.trigger_above||n.trigger_below!=null&&b<n.trigger_below;return l`<svg class="sensor-trend ${j?"past":""}" viewBox="0 0 ${yn} ${yi}" width=${yn} height=${yi}
+  `,_([S({attribute:!1})],ne.prototype,"points",2),_([S({attribute:!1})],ne.prototype,"events",2),_([S()],ne.prototype,"unit",2),_([S()],ne.prototype,"lang",2),_([S({attribute:!1})],ne.prototype,"thresholdAbove",2),_([S({attribute:!1})],ne.prototype,"thresholdBelow",2),_([S({attribute:!1})],ne.prototype,"targetValue",2),_([S()],ne.prototype,"targetMark",2),_([S({type:Boolean})],ne.prototype,"forceZero",2),_([S({type:Boolean})],ne.prototype,"integerTicks",2),_([S({attribute:!1})],ne.prototype,"dataStart",2),_([S({attribute:!1})],ne.prototype,"projection",2),_([S({attribute:!1})],ne.prototype,"rangeDays",2),_([S({type:Boolean})],ne.prototype,"showRange",2),_([S({type:Boolean})],ne.prototype,"busy",2),_([S({type:Boolean})],ne.prototype,"noData",2),_([S({type:Boolean})],ne.prototype,"hideOutliers",2),_([S({type:Boolean})],ne.prototype,"showOutlierToggle",2),_([v()],ne.prototype,"_width",2),_([v()],ne.prototype,"_hover",2);customElements.get("maintenance-trigger-chart")||customElements.define("maintenance-trigger-chart",ne);function yn(i){let r=i?.history||[];return`${i?.trigger_active?1:0}|${r.length}|${r[r.length-1]?.timestamp??""}`}function Jl(i){let r=(i??"").trim().toLowerCase();return r==="on"||r==="open"||r==="true"?1:r==="off"||r==="closed"||r==="false"?0:null}function dp(i){return i===void 0||i==="unavailable"||i==="unknown"?!0:Jl(i)!==null||i.trim()!==""&&Number.isFinite(Number(i))}function Zl(i){let r=Hr(i);if(!r.length)return null;let e=new Set(r.map(n=>Jl(n))),[t]=e;return e.size===1&&t!==null?t:void 0}function pp(i,r,e){if(i.length<2)return null;let t=e.now??Date.now(),n=Math.max(0,r.trigger_for_minutes??0)*6e4,s=Zl(r.trigger_from_state),o=Zl(r.trigger_to_state);if(s===void 0||o===void 0)return null;let c=[...i].sort((b,E)=>b.ts-E.ts),d=[];for(let b of c){let E=d[d.length-1];(!E||E.level!==b.val)&&d.push({start:b.ts,level:b.val})}let p=b=>(b+1<d.length?d[b+1].start:t)-d[b].start>=n,h=(b,E,x)=>{let P=b[b.length-1];P&&P.val!==x&&b.push({ts:E,val:P.val}),b.push({ts:E,val:x})};if((r.trigger_target_changes??1)===1&&o!==null){let b=[];d.forEach((x,P)=>h(b,x.start,x.level===o&&p(P)?1:0));let E=b[b.length-1]?.val??0;return b.push({ts:t,val:E}),{points:b,mode:"alarm"}}let g=e.since??d[0].start,f=0,w=[];for(let b=1;b<d.length;b++){let E=d[b-1],x=d[b];s!==null&&E.level!==s||o!==null&&x.level!==o||!p(b)||x.start<g||(f+=1,w.push(x.start))}let k=Math.max(0,(e.current??f)-f),T=[{ts:Math.max(g,d[0].start),val:k}],y=k;for(let b of w)y+=1,h(T,b,y);return T.push({ts:t,val:y}),{points:T,mode:"count"}}function up(i){if(i.length<4)return i;let r=i.map(p=>p.val).sort((p,h)=>p-h),e=p=>{let h=(r.length-1)*p,m=Math.floor(h),g=Math.ceil(h);return r[m]+(r[g]-r[m])*(h-m)},t=e(.25),n=e(.75),s=n-t;if(s===0)return i;let o=t-1.5*s,c=n+1.5*s,d=i.filter(p=>p.val>=o&&p.val<=c);return d.length>=2?d:i}function ec(i,r){return i.trigger_config?bp(i,r):u}function hp(i,r){i.preventDefault(),history.pushState(null,"",`/history?entity_id=${r.map(encodeURIComponent).join(",")}`),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}}))}var xn=88,yi=28,mp=48;function gp(i,r,e=null){if(!i||i.length<2)return u;let t=e!==null&&Number.isFinite(e)&&i[i.length-1].ts<Date.now()?[...i,{ts:Date.now(),val:e}]:i,n=Math.max(1,Math.ceil(t.length/mp)),s=[];for(let x=0;x<t.length;x+=n)s.push(t[x]);s[s.length-1]!==t[t.length-1]&&s.push(t[t.length-1]);let o=(r.type||"threshold")==="threshold"?[r.trigger_above,r.trigger_below].filter(x=>typeof x=="number"):[],c=s.map(x=>x.val),d=Math.min(...c),p=Math.max(...c),h=p-d||Math.abs(p)||1,m=o.filter(x=>x>=d-2*h&&x<=p+2*h);for(let x of m)d=Math.min(d,x),p=Math.max(p,x);let g=p-d||1,f=s[0].ts,w=s[s.length-1].ts,k=x=>w===f?0:(x-f)/(w-f)*(xn-2)+1,T=x=>yi-2-(x-d)/g*(yi-4),y=s.map((x,P)=>`${P?"L":"M"}${M(k(x.ts))},${M(T(x.val))}`).join(" "),b=s[s.length-1].val,E=r.trigger_above!=null&&b>r.trigger_above||r.trigger_below!=null&&b<r.trigger_below;return l`<svg class="sensor-trend ${E?"past":""}" viewBox="0 0 ${xn} ${yi}" width=${xn} height=${yi}
     preserveAspectRatio="none" aria-hidden="true">
-    ${m.map(y=>ie`<line class="sensor-trend-limit" x1="0" x2=${yn} y1=${D(T(y))} y2=${D(T(y))}></line>`)}
-    <path class="sensor-trend-area" d=${`${x} L${D(w(k))},${yi} L${D(w(f))},${yi} Z`}></path>
-    <path class="sensor-trend-line" d=${x}></path>
-  </svg>`}function gs(i){return i.type!=="state_change"&&i.type!=="runtime"&&!os(i)}function dp(i,n,e){let t=n.lang,r=n.hass,s=r?.states?.[i.entityId],o=(e.trigger_entity_infos||[]).find(g=>g.entity_id===i.entityId)??(e.trigger_entity_info?.entity_id===i.entityId?e.trigger_entity_info:void 0),c=s?.attributes?.unit_of_measurement??o?.unit_of_measurement??"",d=s?.attributes?.friendly_name||o?.friendly_name||i.entityId,p=r,h="\u2014";s&&(i.cond.attribute?h=p?.formatEntityAttributeValue?.(s,i.cond.attribute)??String(s.attributes?.[i.cond.attribute]??"\u2014"):h=p?.formatEntityState?.(s)??Xt(s.state,c,t));let m=g=>la(g,i.entityId);return l`
+    ${m.map(x=>Z`<line class="sensor-trend-limit" x1="0" x2=${xn} y1=${M(T(x))} y2=${M(T(x))}></line>`)}
+    <path class="sensor-trend-area" d=${`${y} L${M(k(w))},${yi} L${M(k(f))},${yi} Z`}></path>
+    <path class="sensor-trend-line" d=${y}></path>
+  </svg>`}function _s(i){return!i.attribute&&i.type!=="state_change"&&i.type!=="runtime"&&!ls(i)}function _p(i,r,e){let t=r.lang,n=r.hass,s=n?.states?.[i.entityId],o=(e.trigger_entity_infos||[]).find(g=>g.entity_id===i.entityId)??(e.trigger_entity_info?.entity_id===i.entityId?e.trigger_entity_info:void 0),c=s?.attributes?.unit_of_measurement??o?.unit_of_measurement??"",d=s?.attributes?.friendly_name||o?.friendly_name||i.entityId,p=n,h="\u2014";s&&(i.cond.attribute?h=p?.formatEntityAttributeValue?.(s,i.cond.attribute)??String(s.attributes?.[i.cond.attribute]??"\u2014"):h=p?.formatEntityState?.(s)??Xt(s.state,c,t));let m=g=>da(g,i.entityId);return l`
     <div class="sensor-row" role="button" tabindex="0" data-entity=${i.entityId} title=${d}
       @click=${m}
       @keydown=${We(m)}>
-      ${s&&customElements.get("state-badge")?l`<state-badge class="sensor-badge" .hass=${r} .stateObj=${s} stateColor></state-badge>`:l`<ha-icon class="sensor-badge" icon=${s?.attributes?.icon||"mdi:eye"}></ha-icon>`}
+      ${s&&customElements.get("state-badge")?l`<state-badge class="sensor-badge" .hass=${n} .stateObj=${s} stateColor></state-badge>`:l`<ha-icon class="sensor-badge" icon=${s?.attributes?.icon||"mdi:eye"}></ha-icon>`}
       <div class="sensor-info">
         <div class="sensor-name">${d}</div>
-        <div class="sensor-cond">${Li(i.cond,c,t,g=>$t(r,i.entityId,g,i.cond.attribute))}</div>
+        <div class="sensor-cond">${Fi(i.cond,c,t,g=>$t(n,i.entityId,g,i.cond.attribute))}</div>
       </div>
-      ${gs(i.cond)?cp(n.detailStatsData.get(i.entityId),i.cond,s?parseFloat(String(i.cond.attribute?s.attributes?.[i.cond.attribute]:s.state)):null):u}
+      ${_s(i.cond)?gp(r.detailStatsData.get(i.entityId),i.cond,s?parseFloat(String(s.state)):null):u}
       <div class="sensor-state">${h}</div>
     </div>
-  `}function pp(i,n){let e=i.trigger_config,t=n.lang,r=i.trigger_problem||"",s=i.trigger_current_value,o=s===1?"trigger_template_true":s===0?"trigger_template_false":"trigger_template_unknown";return l`
+  `}function fp(i,r){let e=i.trigger_config,t=r.lang,n=i.trigger_problem||"",s=i.trigger_current_value,o=s===1?"trigger_template_true":s===0?"trigger_template_false":"trigger_template_unknown";return l`
     <div class="trigger-card sensor-rule template-rule">
       <div class="sensor-rule-head">
         <div class="sensor-rule-title">
@@ -6487,9 +6487,9 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
         </span>
       </div>
       <pre class="template-rule-text">${e.value_template??""}</pre>
-      ${r?l`<div class="template-rule-problem">${a("trigger_template_problem",t).split("{problem}").join(r)}</div>`:l`<div class="template-rule-verdict">${a(o,t)}</div>`}
+      ${n?l`<div class="template-rule-problem">${a("trigger_template_problem",t).split("{problem}").join(n)}</div>`:l`<div class="template-rule-verdict">${a(o,t)}</div>`}
     </div>
-  `}function up(i,n){let e=i.trigger_config;if(e.type==="template")return pp(i,n);let t=n.lang,r=ai(e),s=[...new Set(r.map(m=>m.entityId))],o=wt(n.hass,i),c=hp(i,o,n),d=e.type==="compound"?(e.conditions||[]).length:s.length,p=e.type==="compound"?Ht(e)==="AND":e.entity_logic==="all",h=d>1?a(p?"beta_rules_all_of":"beta_rules_any_of",t).split("{n}").join(String(d)):"";return l`
+  `}function bp(i,r){let e=i.trigger_config;if(e.type==="template")return fp(i,r);let t=r.lang,n=ai(e),s=[...new Set(n.map(m=>m.entityId))],o=wt(r.hass,i),c=vp(i,o,r),d=e.type==="compound"?(e.conditions||[]).length:s.length,p=e.type==="compound"?Ht(e)==="AND":e.entity_logic==="all",h=d>1?a(p?"beta_rules_all_of":"beta_rules_any_of",t).split("{n}").join(String(d)):"";return l`
     <div class="trigger-card sensor-rule">
       <div class="sensor-rule-head">
         <div class="sensor-rule-title">
@@ -6500,31 +6500,31 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
           ${i.trigger_active?a("triggered",t):a("ok",t)}
         </span>
       </div>
-      <div class="sensor-rows">${r.map(m=>dp(m,n,i))}</div>
-      ${c?mp(c,t):u}
-      ${vp(i,o,n)}
+      <div class="sensor-rows">${n.map(m=>_p(m,r,i))}</div>
+      ${c?yp(c,t):u}
+      ${Sp(i,o,r)}
       ${s.length?l`<div class="sensor-rule-foot">
             <a class="sensor-rule-more" href=${`/history?entity_id=${s.map(encodeURIComponent).join(",")}`}
-              @click=${m=>op(m,s)}>${a("beta_show_history",t)}</a>
+              @click=${m=>hp(m,s)}>${a("beta_show_history",t)}</a>
           </div>`:u}
     </div>
-  `}function hp(i,n,e){let t=i.trigger_config,r=i.trigger_current_value;if(!t||r==null)return null;switch(t.type||"threshold"){case"counter":{let s=t.trigger_target_value;if(s==null||s<=0)return null;if(!t.trigger_delta_mode)return{progress:Math.max(0,r),target:s,unit:n,meter:null};let o=Yl(i,Ql(i,e));return{progress:Math.max(0,r-(o?.value??r)),target:s,unit:n,meter:r}}case"state_change":{let s=t.trigger_target_changes;return s==null||s<=0||dn(t)?null:{progress:Math.max(0,r),target:s,unit:"",meter:null}}case"runtime":{let s=t.trigger_runtime_hours;return s==null||s<=0?null:{progress:Math.max(0,r),target:s,unit:"h",meter:null}}case"idle":{let s=t.trigger_idle_days;return s==null||s<=0?null:{progress:Math.max(0,r),target:s,unit:"",meter:null,text:hs(r,s,e.lang),caption:""}}}return null}function Yl(i,n){if(i.trigger_baseline_value!=null)return{value:i.trigger_baseline_value,ts:wn(i)};if(!n.length)return null;let e=wn(i);if(e==null)return{value:n[0].val,ts:null};let t=n[0],r=Math.abs(n[0].ts-e);for(let s of n){let o=Math.abs(s.ts-e);o<r&&(t=s,r=o)}return{value:t.val,ts:e}}function wn(i){let n=[...i.history].filter(e=>e.type==="completed"||e.type==="reset").sort((e,t)=>ae(t.timestamp)-ae(e.timestamp))[0];return n?ae(n.timestamp):null}function mp(i,n){let e=Math.min(999,Math.round(i.progress/i.target*100)),t=e>=100?"over":e>=75?"near":"ok";return l`
+  `}function vp(i,r,e){let t=i.trigger_config,n=i.trigger_current_value;if(!t||n==null)return null;switch(t.type||"threshold"){case"counter":{let s=t.trigger_target_value;if(s==null||s<=0)return null;if(!t.trigger_delta_mode)return{progress:Math.max(0,n),target:s,unit:r,meter:null};let o=tc(i,ic(i,e));return{progress:Math.max(0,n-(o?.value??n)),target:s,unit:r,meter:n}}case"state_change":{let s=t.trigger_target_changes;return s==null||s<=0||pn(t)?null:{progress:Math.max(0,n),target:s,unit:"",meter:null}}case"runtime":{let s=t.trigger_runtime_hours;return s==null||s<=0?null:{progress:Math.max(0,n),target:s,unit:"h",meter:null}}case"idle":{let s=t.trigger_idle_days;return s==null||s<=0?null:{progress:Math.max(0,n),target:s,unit:"",meter:null,text:ms(n,s,e.lang),caption:""}}}return null}function tc(i,r){if(i.trigger_baseline_value!=null)return{value:i.trigger_baseline_value,ts:kn(i)};if(!r.length)return null;let e=kn(i);if(e==null)return{value:r[0].val,ts:null};let t=r[0],n=Math.abs(r[0].ts-e);for(let s of r){let o=Math.abs(s.ts-e);o<n&&(t=s,n=o)}return{value:t.val,ts:e}}function kn(i){let r=[...i.history].filter(e=>e.type==="completed"||e.type==="reset").sort((e,t)=>ae(t.timestamp)-ae(e.timestamp))[0];return r?ae(r.timestamp):null}function yp(i,r){let e=Math.min(999,Math.round(i.progress/i.target*100)),t=e>=100?"over":e>=75?"near":"ok";return l`
     <div class="counter-progress">
       <div class="counter-progress-nums">
-        <span class="counter-progress-main">${i.text?.progress??he(i.progress,"",n)}<span class="counter-progress-target"> / ${i.text?.target??he(i.target,i.unit,n)}</span></span>
+        <span class="counter-progress-main">${i.text?.progress??me(i.progress,"",r)}<span class="counter-progress-target"> / ${i.text?.target??me(i.target,i.unit,r)}</span></span>
         <span class="counter-progress-pct ${t}">${e} %</span>
       </div>
       <div class="counter-progress-bar" role="progressbar" aria-valuenow=${e} aria-valuemin="0" aria-valuemax="100">
         <div class="counter-progress-fill ${t}" style="width:${Math.min(100,e)}%"></div>
       </div>
       ${i.caption===""?u:l`<div class="counter-progress-caption">
-        ${i.caption??a("chart_since_service",n)}${i.meter!=null?l` · ${a("current",n)}: ${he(i.meter,i.unit,n)}`:u}
+        ${i.caption??a("chart_since_service",r)}${i.meter!=null?l` · ${a("current",r)}: ${me(i.meter,i.unit,r)}`:u}
       </div>`}
     </div>
-  `}function xn(i,n,e){return!!n&&!!e.fromHistory?.(n,e.isCounterEntity(i))}function Ql(i,n){let e=i.trigger_config;if(!e)return[];let t=e.type||"threshold",r=Xe(e)||"",s=t==="runtime"?[]:n.detailStatsData.get(r)||[],o=n.isCounterEntity(e),c=[];if(s.length>=2)for(let p of s){let h={ts:p.ts,val:p.val};!o&&p.min!=null&&p.max!=null&&(h.min=p.min,h.max=p.max),c.push(h)}else for(let p of i.history)p.trigger_value!=null&&c.push({ts:ae(p.timestamp),val:p.trigger_value});let d=xn(e,r,n)&&s.length>=2;return i.trigger_current_value!=null&&!d&&!(Ii(e)&&s.length>=2)&&c.push({ts:Date.now(),val:i.trigger_current_value}),c.sort((p,h)=>p.ts-h.ts),c}function gp(i,n,e){let t=i.history||[],r=t[t.length-1];return l`<maintenance-state-timeline
+  `}function wn(i,r,e){return!!r&&!!e.fromHistory?.(r,e.isCounterEntity(i))}function ic(i,r){let e=i.trigger_config;if(!e)return[];let t=e.type||"threshold",n=Xe(e)||"",s=t==="runtime"?[]:r.detailStatsData.get(n)||[],o=r.isCounterEntity(e),c=[];if(s.length>=2)for(let p of s){let h={ts:p.ts,val:p.val};!o&&p.min!=null&&p.max!=null&&(h.min=p.min,h.max=p.max),c.push(h)}else for(let p of i.history)p.trigger_value!=null&&c.push({ts:ae(p.timestamp),val:p.trigger_value});let d=wn(e,n,r)&&s.length>=2;return i.trigger_current_value!=null&&!d&&!(Hi(e)&&s.length>=2)&&c.push({ts:Date.now(),val:i.trigger_current_value}),c.sort((p,h)=>p.ts-h.ts),c}function xp(i,r,e){let t=i.history||[],n=t[t.length-1];return l`<maintenance-state-timeline
     .hass=${e.hass}
     .entityIds=${zt(i.trigger_config)}
-    .rule=${n}
+    .rule=${r}
     .logic=${i.trigger_config?.entity_logic==="all"?"all":"any"}
     .resultEntity=${i.sensor_entity_id??""}
     .history=${t}
@@ -6532,141 +6532,142 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
     .lang=${e.lang}
     .entryId=${e.entryId??""}
     .taskId=${i.id}
-    .revision=${_s(i)}
+    .revision=${fs(i)}
     @range-change=${s=>e.setRangeDays(s.detail.days)}
-  ></maintenance-state-timeline>`}var _s=vn;function _p(i,n){let e=zt(i),t=e.length?n.hass?.states?.[e[0]]?.attributes?.unit_of_measurement??"":"",r=e.map(o=>He(n.hass,o)).join(", "),s=Li(i,t,n.lang,e.length?o=>$t(n.hass,e[0],o,i.attribute):void 0);return{label:r?`${r}: ${s}`:s,entityIds:e,logic:i.entity_logic==="all"?"all":"any",rule:Ml(i),counts:Dl(i)}}function fp(i,n,e){return l`<maintenance-state-timeline
+  ></maintenance-state-timeline>`}var fs=yn;function wp(i,r){let e=zt(i),t=e.length?r.hass?.states?.[e[0]]?.attributes?.unit_of_measurement??"":"",n=e.map(o=>ze(r.hass,o)).join(", "),s=Fi(i,t,r.lang,e.length?o=>$t(r.hass,e[0],o,i.attribute):void 0);return{label:n?`${n}: ${s}`:s,entityIds:e,logic:i.entity_logic==="all"?"all":"any",rule:zl(i),counts:Ll(i)}}function kp(i,r,e){return l`<maintenance-state-timeline
     .hass=${e.hass}
-    .conditions=${(n.conditions||[]).map(t=>_p(t,e))}
-    .compoundLogic=${Ht(n)}
+    .conditions=${(r.conditions||[]).map(t=>wp(t,e))}
+    .compoundLogic=${Ht(r)}
     .resultEntity=${i.sensor_entity_id??""}
     .history=${i.history||[]}
     .rangeDays=${e.rangeDays}
     .lang=${e.lang}
     .entryId=${e.entryId??""}
     .taskId=${i.id}
-    .revision=${_s(i)}
+    .revision=${fs(i)}
     @range-change=${t=>e.setRangeDays(t.detail.days)}
-  ></maintenance-state-timeline>`}function bp(i,n,e,t){return l`<maintenance-runtime-bars
+  ></maintenance-state-timeline>`}function $p(i,r,e,t){return l`<maintenance-runtime-bars
     .hass=${t.hass}
     .entityId=${e}
-    .onStates=${Array.isArray(n.trigger_on_states)?n.trigger_on_states:null}
-    .capSeconds=${typeof n.trigger_runtime_max_session_seconds=="number"?n.trigger_runtime_max_session_seconds:null}
+    .onStates=${Array.isArray(r.trigger_on_states)?r.trigger_on_states:null}
+    .capSeconds=${typeof r.trigger_runtime_max_session_seconds=="number"?r.trigger_runtime_max_session_seconds:null}
     .rangeDays=${t.rangeDays}
     .lang=${t.lang}
     .history=${i.history||[]}
     .current=${typeof i.trigger_current_value=="number"?i.trigger_current_value:null}
-    .target=${typeof n.trigger_runtime_hours=="number"?n.trigger_runtime_hours:null}
-    .revision=${_s(i)}
-    @range-change=${r=>t.setRangeDays(r.detail.days)}
-  ></maintenance-runtime-bars>`}function fs(i){return i?!!dn(i)||i.type==="compound"||i.type==="runtime"&&!i.attribute:!1}function vp(i,n,e){let t=i.trigger_config;if(!t)return u;let r=t.type||"threshold",s=Xe(t)||"";if(r==="due_date")return u;if(r==="compound"&&e.hass)return fp(i,t,e);let o=e.hass?dn(t):null;if(o)return gp(i,o,e);if(r==="runtime"&&e.hass&&!t.attribute&&s)return bp(i,t,s,e);let c=Ql(i,e),d=null;r==="state_change"&&xn(t,s,e)&&(d=sp(c,t,{since:wn(i),current:i.trigger_current_value??null}),d&&(c=d.points)),r==="runtime"&&t.trigger_runtime_hours&&i.trigger_current_value!=null&&(c=[{ts:wn(i)??c[0]?.ts??Date.now()-864e5,val:0},{ts:Date.now(),val:Math.max(0,i.trigger_current_value)}]),e.hideOutliers&&(c=ap(c));let p=c.length<2&&!!s&&e.hasStatsService&&!e.detailStatsData.has(s);if(c.length<2&&!p)return u;let h=!!s&&e.detailStatsData.has(s)&&(e.detailStatsData.get(s)?.length??0)<2;if(r==="state_change"&&h&&!xn(t,s,e))return u;let m=Date.now()-e.rangeDays*864e5,g=Pr(c,e.rangeDays,Date.now()),f=s?e.statisticsBegin?.get(Je(s,e.isCounterEntity(t))):void 0,k=g!==null&&f!=null?Math.min(g,f):g,w=c.filter(A=>A.ts>=m);w.length>=2&&(c=w);let T=null,x="\u25C6",b=!1;if(r==="threshold"&&t.trigger_above==null&&t.trigger_below==null&&(t.trigger_equals!=null||t.trigger_not_equals!=null))T=t.trigger_equals??t.trigger_not_equals??null,x=t.trigger_equals!=null?"=":"\u2260";else if(r==="counter"&&t.trigger_target_value!=null&&c.length){if(t.trigger_delta_mode){let A=Yl(i,c);if(A){if(A.ts!=null){let C=c.filter($=>$.ts>=A.ts);C.length>=2&&(c=C)}c=c.map(C=>({...C,val:Math.max(0,C.val-A.value)}))}}T=t.trigger_target_value,b=!0}else r==="state_change"&&t.trigger_target_changes&&d?.mode!=="alarm"?(T=t.trigger_target_changes,b=!0):r==="runtime"&&t.trigger_runtime_hours&&(T=t.trigger_runtime_hours,b=!0);let j=null,y=i.degradation_rate,P=y!=null&&(t.trigger_below!=null&&t.trigger_above==null&&y>0||t.trigger_above!=null&&t.trigger_below==null&&y<0);if(T==null&&y!=null&&!P&&(i.degradation_trend!=="stable"||i.days_until_threshold!=null)&&i.degradation_trend!=="insufficient_data"&&c.length>=2){let A=c[c.length-1];j=[A,{ts:A.ts+30*864e5,val:A.val+y*30}]}let E=i.history.filter(A=>["completed","skipped","reset"].includes(A.type)).map(A=>({ts:ae(A.timestamp),type:A.type}));return l`
+    .target=${typeof r.trigger_runtime_hours=="number"?r.trigger_runtime_hours:null}
+    .revision=${fs(i)}
+    @range-change=${n=>t.setRangeDays(n.detail.days)}
+  ></maintenance-runtime-bars>`}function bs(i){return i?!!pn(i)||i.type==="compound"||i.type==="runtime"&&!i.attribute:!1}function Sp(i,r,e){let t=i.trigger_config;if(!t)return u;let n=t.type||"threshold",s=Ai(t)||"";if(n==="due_date")return u;if(n==="compound"&&e.hass)return kp(i,t,e);let o=e.hass?pn(t):null;if(o)return xp(i,o,e);if(n==="runtime"&&e.hass&&!t.attribute&&s)return $p(i,t,s,e);let c=Xe(t)||"",d=ic(i,e),p=null;n==="state_change"&&wn(t,c,e)&&(p=pp(d,t,{since:kn(i),current:i.trigger_current_value??null}),p&&(d=p.points)),n==="runtime"&&t.trigger_runtime_hours&&i.trigger_current_value!=null&&(d=[{ts:kn(i)??d[0]?.ts??Date.now()-864e5,val:0},{ts:Date.now(),val:Math.max(0,i.trigger_current_value)}]),e.hideOutliers&&(d=up(d));let h=d.length<2&&!!c&&e.hasStatsService&&!e.detailStatsData.has(c),m=!!c&&e.detailStatsData.has(c)&&(e.detailStatsData.get(c)?.length??0)<2;n==="state_change"&&(m||!c)&&!wn(t,c,e)&&(d=[]);let g=d.length<2&&!h;if(g&&!(m&&dp(e.hass?.states?.[c]?.state)))return u;let f=Date.now()-e.rangeDays*864e5,w=Mr(d,e.rangeDays,Date.now()),k=c?e.statisticsBegin?.get(Je(c,e.isCounterEntity(t))):void 0,T=w!==null&&k!=null?Math.min(w,k):w,y=d.filter($=>$.ts>=f);y.length>=2&&(d=y);let b=null,E="\u25C6",x=!1;if(n==="threshold"&&t.trigger_above==null&&t.trigger_below==null&&(t.trigger_equals!=null||t.trigger_not_equals!=null))b=t.trigger_equals??t.trigger_not_equals??null,E=t.trigger_equals!=null?"=":"\u2260";else if(n==="counter"&&t.trigger_target_value!=null&&d.length){if(t.trigger_delta_mode){let $=tc(i,d);if($){if($.ts!=null){let L=d.filter(I=>I.ts>=$.ts);L.length>=2&&(d=L)}d=d.map(L=>({...L,val:Math.max(0,L.val-$.value)}))}}b=t.trigger_target_value,x=!0}else n==="state_change"&&t.trigger_target_changes&&p?.mode!=="alarm"?(b=t.trigger_target_changes,x=!0):n==="runtime"&&t.trigger_runtime_hours&&(b=t.trigger_runtime_hours,x=!0);let P=null,j=i.degradation_rate,z=j!=null&&(t.trigger_below!=null&&t.trigger_above==null&&j>0||t.trigger_above!=null&&t.trigger_below==null&&j<0);if(b==null&&j!=null&&!z&&(i.degradation_trend!=="stable"||i.days_until_threshold!=null)&&i.degradation_trend!=="insufficient_data"&&d.length>=2){let $=d[d.length-1];P=[$,{ts:$.ts+30*864e5,val:$.val+j*30}]}let C=i.history.filter($=>["completed","skipped","reset"].includes($.type)).map($=>({ts:ae($.timestamp),type:$.type}));return l`
     <maintenance-trigger-chart
-      .points=${p?[]:c}
-      .events=${E}
-      .unit=${n}
+      .points=${h?[]:d}
+      .noData=${g}
+      .events=${C}
+      .unit=${r}
       .lang=${e.lang}
-      .thresholdAbove=${r==="threshold"?t.trigger_above??null:null}
-      .thresholdBelow=${r==="threshold"?t.trigger_below??null:null}
-      .targetValue=${T}
-      .targetMark=${x}
-      .forceZero=${b}
-      .dataStart=${k}
-      .integerTicks=${r==="state_change"}
-      .projection=${j}
+      .thresholdAbove=${n==="threshold"?t.trigger_above??null:null}
+      .thresholdBelow=${n==="threshold"?t.trigger_below??null:null}
+      .targetValue=${b}
+      .targetMark=${E}
+      .forceZero=${x}
+      .dataStart=${g?null:T}
+      .integerTicks=${n==="state_change"}
+      .projection=${P}
       .rangeDays=${e.rangeDays}
       .hideOutliers=${e.hideOutliers}
-      .busy=${p}
-      @range-change=${A=>e.setRangeDays(A.detail.days)}
-      @outlier-toggle=${A=>e.setHideOutliers(A.detail.hide)}
+      .busy=${h}
+      @range-change=${$=>e.setRangeDays($.detail.days)}
+      @outlier-toggle=${$=>e.setHideOutliers($.detail.hide)}
     ></maintenance-trigger-chart>
-    ${p?u:xn(t,s,e)&&!h?l`<div class="chart-note">
+    ${h||g?u:wn(t,c,e)&&!m?l`<div class="chart-note">
           <ha-icon icon="mdi:information-outline"></ha-icon>
-          ${a(d?.mode==="alarm"?"chart_history_alarm":d?.mode==="count"?"chart_history_count":"chart_history_fallback",e.lang)}
-        </div>`:h?l`<div class="chart-note">
+          ${a(p?.mode==="alarm"?"chart_history_alarm":p?.mode==="count"?"chart_history_count":"chart_history_fallback",e.lang)}
+        </div>`:m||t.attribute&&n!=="runtime"?l`<div class="chart-note">
           <ha-icon icon="mdi:information-outline"></ha-icon>
           ${a("chart_no_stats",e.lang)}
         </div>`:u}
-  `}var yp=200,Gi=10,xp=22;function Xl(i,n,e,t,r){let s=i.history.filter(d=>d.type==="completed"&&(ct(d)!=null||d.duration!=null));if(s.length<2)return u;let o=s.some(d=>(ct(d)??0)!==0),c=s.some(d=>(d.duration??0)>0);return!o&&!c?u:l`
+  `}var Tp=200,Yi=10,jp=22;function rc(i,r,e,t,n){let s=i.history.filter(d=>d.type==="completed"&&(ct(d)!=null||d.duration!=null));if(s.length<2)return u;let o=s.some(d=>(ct(d)??0)!==0),c=s.some(d=>(d.duration??0)>0);return!o&&!c?u:l`
     <div class="cost-duration-card">
       <div class="card-header">
-        <h3>${a("cost_duration_chart",n)}</h3>
+        <h3>${a("cost_duration_chart",r)}</h3>
         <div class="toggle-buttons">
           ${o?l`<button
             class="toggle-btn ${e==="cost"?"active":""}"
             @click=${()=>t("cost")}>
-            ${a("cost",n)}
+            ${a("cost",r)}
           </button>`:u}
           ${o&&c?l`<button
             class="toggle-btn ${e==="both"?"active":""}"
             @click=${()=>t("both")}>
-            ${a("both",n)}
+            ${a("both",r)}
           </button>`:u}
           ${c?l`<button
             class="toggle-btn ${e==="duration"?"active":""}"
             @click=${()=>t("duration")}>
-            ${a("duration",n)}
+            ${a("duration",r)}
           </button>`:u}
         </div>
       </div>
-      ${wp(i,n,e,r)}
+      ${Ep(i,r,e,n)}
     </div>
-  `}function wp(i,n,e,t){let r=i.history.filter(I=>I.type==="completed"&&(ct(I)!=null||I.duration!=null)).map(I=>({ts:ae(I.timestamp),cost:ct(I)??0,duration:I.duration??0})).sort((I,H)=>I.ts-H.ts);if(r.length<2)return u;let s=r.some(I=>I.cost!==0),o=r.some(I=>I.cost<0),c=r.some(I=>I.duration>0);if(!s&&!c)return u;let d=e!=="duration"&&s,p=e!=="cost"&&c,h=d||!p&&s,m=p||!d&&c,g=640,f=yp,k=h?44:12,w=m?44:12,T=g-k-w,x=f-xp,b=x-Gi,j=r[0].ts,y=r[r.length-1].ts,P=(y-j||864e5)*.05,E=j-P,A=y+P,C=po(j,y),$=I=>k+(I-E)/(A-E)*T,L=Math.min(0,...r.map(I=>I.cost)),N=Math.max(0,...r.map(I=>I.cost)),W=Lt(L,N>L?N:L+1,3),ee=Lt(0,Math.max(...r.map(I=>I.duration))||1,3),se=W.niceMax-W.niceMin||1,M=I=>Gi+(1-(I-W.niceMin)/se)*b,te=I=>Gi+(1-I/(ee.niceMax||1))*b,be=r.length>1?Math.min(...r.slice(1).map((I,H)=>$(I.ts)-$(r[H].ts))):T,qe=Math.max(6,Math.min(22,be*.55)),le=gi(j,y,Math.max(2,Math.min(4,r.length)));return l`
+  `}function Ep(i,r,e,t){let n=i.history.filter(A=>A.type==="completed"&&(ct(A)!=null||A.duration!=null)).map(A=>({ts:ae(A.timestamp),cost:ct(A)??0,duration:A.duration??0})).sort((A,H)=>A.ts-H.ts);if(n.length<2)return u;let s=n.some(A=>A.cost!==0),o=n.some(A=>A.cost<0),c=n.some(A=>A.duration>0);if(!s&&!c)return u;let d=e!=="duration"&&s,p=e!=="cost"&&c,h=d||!p&&s,m=p||!d&&c,g=640,f=Tp,w=h?44:12,k=m?44:12,T=g-w-k,y=f-jp,b=y-Yi,E=n[0].ts,x=n[n.length-1].ts,P=(x-E||864e5)*.05,j=E-P,z=x+P,C=mo(E,x),$=A=>w+(A-j)/(z-j)*T,L=Math.min(0,...n.map(A=>A.cost)),I=Math.max(0,...n.map(A=>A.cost)),W=Lt(L,I>L?I:L+1,3),se=Lt(0,Math.max(...n.map(A=>A.duration))||1,3),Ae=W.niceMax-W.niceMin||1,te=A=>Yi+(1-(A-W.niceMin)/Ae)*b,D=A=>Yi+(1-A/(se.niceMax||1))*b,le=n.length>1?Math.min(...n.slice(1).map((A,H)=>$(A.ts)-$(n[H].ts))):T,oe=Math.max(6,Math.min(22,le*.55)),de=gi(E,x,Math.max(2,Math.min(4,n.length)));return l`
     <div class="sparkline-container">
-      <svg class="history-chart" viewBox="0 0 ${g} ${f}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${a("chart_history",n)}">
-        ${h?W.ticks.map(I=>{let H=M(I);return H<Gi-1||H>x+1?u:ie`
-            <line x1="${k}" y1="${D(H)}" x2="${g-w}" y2="${D(H)}" stroke="var(--divider-color)" stroke-width="1" opacity="0.55" />
-            <text x="${k-6}" y="${D(H+3.5)}" text-anchor="end" fill="var(--primary-color)" font-size="10.5">${ut(I,n)}${t}</text>`}):u}
-        ${m?ee.ticks.map(I=>{let H=te(I);return H<Gi-1||H>x+1?u:ie`<text x="${g-w+6}" y="${D(H+3.5)}" text-anchor="start" fill="var(--accent-color, #ff9800)" font-size="10.5">${ut(I,n)}m</text>`}):u}
+      <svg class="history-chart" viewBox="0 0 ${g} ${f}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${a("chart_history",r)}">
+        ${h?W.ticks.map(A=>{let H=te(A);return H<Yi-1||H>y+1?u:Z`
+            <line x1="${w}" y1="${M(H)}" x2="${g-k}" y2="${M(H)}" stroke="var(--divider-color)" stroke-width="1" opacity="0.55" />
+            <text x="${w-6}" y="${M(H+3.5)}" text-anchor="end" fill="var(--primary-color)" font-size="10.5">${ut(A,r)}${t}</text>`}):u}
+        ${m?se.ticks.map(A=>{let H=D(A);return H<Yi-1||H>y+1?u:Z`<text x="${g-k+6}" y="${M(H+3.5)}" text-anchor="start" fill="var(--accent-color, #ff9800)" font-size="10.5">${ut(A,r)}m</text>`}):u}
 
-        ${h&&W.niceMin<0?ie`
-          <line class="cost-zero" x1="${k}" y1="${D(M(0))}" x2="${g-w}" y2="${D(M(0))}" stroke="var(--secondary-text-color)" stroke-width="1" opacity="0.7" />
+        ${h&&W.niceMin<0?Z`
+          <line class="cost-zero" x1="${w}" y1="${M(te(0))}" x2="${g-k}" y2="${M(te(0))}" stroke="var(--secondary-text-color)" stroke-width="1" opacity="0.7" />
         `:u}
-        ${h?r.filter(I=>I.cost!==0).map(I=>{let H=M(Math.max(I.cost,0)),ve=I.cost<0;return ie`
-          <rect class="${ve?"credit-bar":"cost-bar"}" x="${D($(I.ts)-qe/2)}" y="${D(H)}" width="${D(qe)}" height="${D(M(Math.min(I.cost,0))-H)}"
+        ${h?n.filter(A=>A.cost!==0).map(A=>{let H=te(Math.max(A.cost,0)),ve=A.cost<0;return Z`
+          <rect class="${ve?"credit-bar":"cost-bar"}" x="${M($(A.ts)-oe/2)}" y="${M(H)}" width="${M(oe)}" height="${M(te(Math.min(A.cost,0))-H)}"
             fill="${ve?"var(--success-color, #4caf50)":"var(--primary-color)"}" opacity="0.6" rx="2">
-            <title>${Rr(I.ts,n,!0)}: ${ve?`${a("cost_kind_credit",n)} `:""}${Z(Math.abs(I.cost),t,n)}${I.duration?` \xB7 ${I.duration}m`:""}</title>
+            <title>${Pr(A.ts,r,!0)}: ${ve?`${a("cost_kind_credit",r)} `:""}${J(Math.abs(A.cost),t,r)}${A.duration?` \xB7 ${A.duration}m`:""}</title>
           </rect>`}):u}
-        ${m?ie`
-          <polyline points="${r.map(I=>`${D($(I.ts))},${D(te(I.duration))}`).join(" ")}"
+        ${m?Z`
+          <polyline points="${n.map(A=>`${M($(A.ts))},${M(D(A.duration))}`).join(" ")}"
             fill="none" stroke="var(--accent-color, #ff9800)" stroke-width="2" stroke-linejoin="round" />
-          ${r.map(I=>ie`
-            <circle cx="${D($(I.ts))}" cy="${D(te(I.duration))}" r="3.5" fill="var(--accent-color, #ff9800)">
-              <title>${Rr(I.ts,n,!0)}: ${I.duration}m${I.cost?` \xB7 ${Z(I.cost,t,n)}`:""}</title>
+          ${n.map(A=>Z`
+            <circle cx="${M($(A.ts))}" cy="${M(D(A.duration))}" r="3.5" fill="var(--accent-color, #ff9800)">
+              <title>${Pr(A.ts,r,!0)}: ${A.duration}m${A.cost?` \xB7 ${J(A.cost,t,r)}`:""}</title>
             </circle>
           `)}
         `:u}
 
-        <line x1="${k}" y1="${x}" x2="${g-w}" y2="${x}" stroke="var(--divider-color)" stroke-width="1" />
-        ${le.map((I,H)=>{let ve=H===0?"start":H===le.length-1?"end":"middle";return ie`<text x="${D($(I))}" y="${f-6}" text-anchor="${ve}" fill="var(--secondary-text-color)" font-size="10">${Rr(I,n,C)}</text>`})}
+        <line x1="${w}" y1="${y}" x2="${g-k}" y2="${y}" stroke="var(--divider-color)" stroke-width="1" />
+        ${de.map((A,H)=>{let ve=H===0?"start":H===de.length-1?"end":"middle";return Z`<text x="${M($(A))}" y="${f-6}" text-anchor="${ve}" fill="var(--secondary-text-color)" font-size="10">${Pr(A,r,C)}</text>`})}
       </svg>
     </div>
     <div class="chart-legend">
-      ${h?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--primary-color);opacity:0.6"></span>${a("cost",n)}</span>`:u}
-      ${h&&o?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--success-color, #4caf50);opacity:0.6"></span>${a("cost_kind_credit",n)}</span>`:u}
-      ${m?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--accent-color, #ff9800)"></span>${a("duration",n)}</span>`:u}
+      ${h?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--primary-color);opacity:0.6"></span>${a("cost",r)}</span>`:u}
+      ${h&&o?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--success-color, #4caf50);opacity:0.6"></span>${a("cost_kind_credit",r)}</span>`:u}
+      ${m?l`<span class="legend-item"><span class="legend-swatch" style="background:var(--accent-color, #ff9800)"></span>${a("duration",r)}</span>`:u}
     </div>
-  `}var kp={ok:"mdi:check-circle-outline",due_soon:"mdi:calendar-clock",overdue:"mdi:calendar-alert",triggered:"mdi:alert-circle-outline",paused:"mdi:pause-circle-outline",archived:"mdi:archive-outline"},ic={completed:"mdi:check-circle",skipped:"mdi:debug-step-over",missed:"mdi:calendar-remove",reset:"mdi:restore",triggered:"mdi:alert-circle-outline",trigger_removed:"mdi:link-off",trigger_replaced:"mdi:swap-horizontal",updated:"mdi:file-replace-outline"},rc=new Set(["completed","skipped","reset"]),$p=new Set(Js),nc="Sensor trigger activated",Sp={counted:"beta_trace_dw_counted",waiting:"beta_trace_dw_waiting",left_early:"beta_trace_dw_left_early",not_due:"beta_trace_dw_not_due",inert:"beta_trace_dw_inert",recent:"beta_trace_dw_recent"},Tp={done:"beta_trace_cleared_done",status_left:"beta_trace_cleared_status",inert:"beta_trace_cleared_inert",reassigned:"beta_trace_cleared_reassigned"};function q(i){return typeof i=="string"?i:i==null?"":String(i)}function Ne(i,n){return Object.entries(n).reduce((e,[t,r])=>e.split(`{${t}}`).join(r),i)}function kn(i,n){return i?a(i,n):"\u2014"}function $n(i){return i.replace(/\s*[(（][^)）]*[)）]\s*$/,"").trim()}function jp(i,n,e={}){let t=n,r=s=>s&&e.entityName?e.entityName(s):s;switch(i.kind){case"status":{let s=q(i.from),o=q(i.to);return{at:i.at,icon:kp[o]??"mdi:information-outline",text:`${kn(s,t)} \u2192 ${kn(o,t)}`,tone:"status",details:[],group:`status:${s}>${o}`,watch:s==="triggered"||o==="triggered"?"rule":void 0}}case"reminder":{if(i.reminder==="lead"){let o=Number(i.days);return{at:i.at,icon:"mdi:bell-outline",text:Ne(a("beta_trace_reminder_lead",t),{interval:Number.isFinite(o)?Ue(o,"day",t):"\u2014"}),tone:"info",details:[],group:`reminder:lead:${q(i.days)}`}}let s=i.reminder==="bundle";return{at:i.at,icon:"mdi:bell-ring-outline",text:Ne(a("beta_trace_reminder",t),{status:kn(q(i.status),t)}),tone:"info",details:s?[{label:a("beta_trace_message",t),value:a("beta_trace_bundle",t)}]:[],group:`reminder:${q(i.reminder)}:${q(i.status)}`}}case"reminder_cleared":return{at:i.at,icon:"mdi:bell-off-outline",text:a(Tp[q(i.reason)]??"beta_trace_cleared_done",t),tone:"info",details:[],group:`cleared:${q(i.reason)}`};case"snoozed":{let s=Number(i.hours);return{at:i.at,icon:"mdi:alarm-snooze",text:Ne(a("beta_trace_snoozed",t),{time:ce(q(i.until),t)}),tone:"info",details:Number.isFinite(s)&&s>0?[{label:a("duration",t),value:Ue(s,"hour",t)}]:[],group:`snoozed:${q(i.until)}`}}case"done_when":{let s=q(i.result),o=Number(i.minutes),c=r(q(i.entity))||"\u2014",d=(q(i.state)&&e.entityStateWords?e.entityStateWords(q(i.entity),q(i.state)):q(i.state))||"\u2014",p=[{label:$n(a("complete_when",t)),value:`${c} \u2192 ${d}`}];return s==="not_due"&&q(i.status)&&p.push({label:a("report_col_status",t),value:kn(q(i.status),t)}),{at:i.at,icon:s==="counted"?"mdi:check-circle-outline":s==="waiting"?"mdi:timer-sand":"mdi:cancel",text:Ne(a(Sp[s]??"beta_trace_dw_not_due",t),{entity:c,state:d,duration:Number.isFinite(o)&&o>0?Ue(o,"minute",t):"\u2014"}),tone:s==="counted"?"done":s==="waiting"?"info":"skipped",details:p,group:`done_when:${s}:${c}:${d}`,watch:"done_when"}}case"edited":{let s=Array.isArray(i.fields)?i.fields.map(q).filter(Boolean):[],o={};if(Et(i.changes))for(let[d,p]of Object.entries(i.changes))Array.isArray(p)&&p.length===2&&(o[d]=[p[0],p[1]]);let c=Ne(a("beta_trace_edited",t),{fields:Op(s,t,o)||"\u2014"});return{at:i.at,icon:"mdi:pencil-outline",text:c,tone:"info",details:[],group:`edited:${i.at}`,changes:o}}case"trigger_cleared":{let s=q(i.installed),o=q(i.state)&&e.stateWords?e.stateWords(q(i.entity),q(i.state)):q(i.state),c=typeof i.value=="number"&&Number.isFinite(i.value)?i.value:null,d=s?Ne(a("beta_trace_trigger_cleared_update",t),{installed:s}):o?Ne(a("beta_trace_trigger_cleared_state",t),{state:o}):c!==null?Ne(a("beta_trace_trigger_cleared_value",t),{value:Xt(Y(c,t,{maximumFractionDigits:3}),e.triggerUnit,t)}):a("beta_trace_trigger_cleared",t),p=q(i.entity)?[{label:a("beta_sensor_rule",t),value:r(q(i.entity))}]:[];return{at:i.at,icon:"mdi:alert-circle-check-outline",text:d,tone:"status",details:p,group:`trigger_cleared:${q(i.entity)}:${o||s}`,watch:"rule"}}default:return{at:i.at,icon:"mdi:information-outline",text:i.kind,tone:"info",details:[],group:`kind:${i.kind}`}}}var sc={name:"task_name",type:"maintenance_type",enabled:"task_enabled",schedule:"schedule_type",schedule_type:"schedule_type",interval_days:"interval",interval_unit:"interval",interval_anchor:"interval_anchor",due_date:"due_date",due_override:"postponed",last_performed:"last_performed",warning_days:"warning_days",earliest_completion_days:"earliest_completion_days",schedule_time:"schedule_time_toggle",trigger_config:"beta_sensor_rule",weekday_assignees:"rotation_by_weekday",complete_when:"complete_when",notes:"notes_label",documentation_url:"documentation_url_label",custom_icon:"custom_icon_optional",priority:"priority",labels:"labels",checklist:"checklist",phases:"phases_section",phase_sequence:"phases_section",reading_unit:"reading_unit_label",readings:"readings_section",responsible_user_id:"responsible_user",assignee_pool:"task_shared_with",rotation_strategy:"rotation_strategy",nfc_tag_id:"nfc_tag_id",require_tag_scan:"require_tag_scan",ask_result:"ask_result_label",on_fail:"on_fail_label",allow_skip:"disallow_skip",notify_enabled:"no_notifications",required_completion_fields:"require_on_completion",entity_slug:"entity_id",on_complete_action:"on_complete_action_title",quick_complete_defaults:"qr_action_quick_complete",consumes_parts:"consumes_parts_label",notify_icon:"notify_icon",notification_texts:"notify_texts",mirror_todo_entities:"task_mirror_todo",mirror_todo_use_default:"task_mirror_todo",adaptive_config:"adaptive_enabled"};function Ep(i){if(!i)return"task_section_schedule";let[n,e]=i;return!Et(n)||!Et(e)||n.kind!==e.kind?"schedule_type":n.kind==="interval"?"interval":"task_section_schedule"}function Op(i,n,e){let t=[],r=!1;for(let s of i){let o=s==="schedule"?Ep(e?.schedule):sc[s];if(!o){r=!0;continue}let c=$n(a(o,n));c&&!t.includes(c)&&t.push(c)}return r&&t.push(a("beta_trace_edited_other",n)),t.join(", ")}function Et(i){return!!i&&typeof i=="object"&&!Array.isArray(i)}var Zl=/^[a-z_]+\.[a-z0-9_]+$/;function Jl(i,n){return i.length>n?`${i.slice(0,n-1)}\u2026`:i}function Cp(i,n){let e=n.lang,t;if(i.type==="compound"){let r=String((i.conditions||[]).length),s=Ht(i)==="AND";t=a(s?"beta_rules_all_of":"beta_rules_any_of",e).split("{n}").join(r)}else{let r=zt(i),s=r.map(n.entityName).join(", "),o=Li(i,n.unit,e,n.stateWords&&r.length?c=>n.stateWords(r[0],c,i.attribute):void 0);t=s?`${s}: ${o}`:o}return i.trigger_hold_until_done?`${t} \xB7 ${a("trigger_end_hold",e)}`:i.auto_complete_on_recovery?`${t} \xB7 ${a("trigger_end_done",e)}`:t}function Rp(i,n){let t=[xt({schedule:i,due_date:typeof i.due_date=="string"?i.due_date:void 0},n)];if(i.anchor==="planned"&&t.push(a("anchor_planned",n)),Array.isArray(i.season_months)&&i.season_months.length){let r=[...i.season_months].filter(s=>typeof s=="number").sort((s,o)=>s-o);t.push(`${$n(a("season_window_label",n))}: ${r.map(s=>ur(s-1,n,"short")).join(", ")}`)}return Et(i.ends)&&(typeof i.ends.count=="number"&&t.push(`${a("series_end_count_label",n)}: ${Y(i.ends.count,n)}`),typeof i.ends.until=="string"&&t.push(`${a("series_end_until_label",n)}: ${F(i.ends.until,n)}`)),t.join(" \xB7 ")}function ec(i,n,e){let t=e.lang;if(n==null||n===""||Array.isArray(n)&&!n.length)return"\u2014";switch(i){case"schedule":return Et(n)?Rp(n,t):"\u2014";case"trigger_config":return Et(n)?Cp(n,e):"\u2014";case"notification_texts":return Et(n)&&bo(n).map(r=>a(r,t)).join(", ")||"\u2014";case"complete_when":{if(!Et(n)||typeof n.entity_id!="string")return"\u2014";let r=q(n.to_state),s=`${e.entityName(n.entity_id)} \u2192 ${r&&e.stateWords?.(n.entity_id,r)||r||"\u2014"}`,o=Number(n.for_minutes);return Number.isFinite(o)&&o>0&&(s+=` ${a("complete_when_badge_for",t).replace("{minutes}",String(o))}`),n.any_time===!0&&(s+=`, ${a("complete_when_badge_any_time",t)}`),s}case"allow_skip":case"notify_enabled":return typeof n=="boolean"?n?"\u2717":"\u2713":q(n);case"rotation_strategy":return a(`rotation_${q(n)}`,t);case"required_completion_fields":return Array.isArray(n)?n.map(r=>a(xo[q(r)]??q(r),t)).join(", "):"\u2014";case"interval_days":case"warning_days":case"earliest_completion_days":return typeof n=="number"?Ue(n,"day",t):q(n);case"responsible_user_id":return typeof n=="string"?e.userName(n)??n:"\u2014";case"assignee_pool":return Array.isArray(n)?n.map(r=>typeof r=="string"?e.userName(r)??r:q(r)).join(", "):"\u2014";case"due_date":case"due_override":case"last_performed":return typeof n=="string"?F(n,t):"\u2014";case"priority":return a(`priority_${q(n)}`,t);case"type":return a(q(n),t)}return typeof n=="boolean"?n?"\u2713":"\u2717":typeof n=="number"?Y(n,t):typeof n=="string"?Zl.test(n)?e.entityName(n):Jl(n,60):Array.isArray(n)&&n.every(r=>r===null||typeof r!="object")?Jl(n.map(r=>typeof r=="string"&&Zl.test(r)?e.entityName(r):q(r)).join(", "),80):"\u2026"}function ac(i,n){if(!i)return[];let e=[];for(let[t,[r,s]]of Object.entries(i)){let o=sc[t];o&&e.push({label:$n(a(o,n.lang)),value:`${ec(t,r,n)} \u2192 ${ec(t,s,n)}`})}return e}function oc(i,n,e=20){let t=[];for(let[r,s]of Object.entries(i??{}))for(let o of s??[]){let c=o.lu??o.lc,d=typeof c=="number"?c*1e3:Date.parse(o.last_updated??o.last_changed??""),p=o.s??o.state;Number.isFinite(d)&&typeof p=="string"&&t.push({at:d,entityId:r,state:p})}return t.sort((r,s)=>Math.abs(r.at-n)-Math.abs(s.at-n)).slice(0,e).sort((r,s)=>r.at-s.at)}function lc(i,n,e){let t=Qa({by:i.completed_by,via:i.completed_via,stoodInFor:i.stood_in_for},n,e);return t?{label:a("completed_by",e),value:t}:null}function Pp(i,n){let e=n,t=[],r=i.checklist_state&&typeof i.checklist_state=="object"?Object.values(i.checklist_state):[];r.length&&t.push({label:a("checklist",e),value:`${r.filter(Boolean).length}/${r.length}`}),i.feedback&&t.push({label:a("was_maintenance_needed",e),value:a(`feedback_${i.feedback}`,e)});let s=Ia(i.result);return s&&t.push({label:a("result_label",e),value:a(si[s],e)}),t}function Mp(i,n,e={}){let t=q(i.type),r=q(i.notes).trim(),o=t==="triggered"&&r===nc?"":Hi(r,n),c=o.length>80?`${o.slice(0,79)}\u2026`:o,d=c?`${a(t,n)} \xB7 ${c}`:a(t,n),p=t==="triggered"?$o(i,n,{unit:e.triggerUnit,stateRule:e.stateRule,entityName:e.entityName,stateWords:e.stateWords,sensors:e.sensors}):"";return{at:q(i.timestamp),icon:ic[t]??"mdi:history",text:p?`${d} \xB7 ${p}`:d,tone:rc.has(t)?"done":t==="triggered"?"status":"info",details:Pp(i,n),group:t==="triggered"||t==="missed"?`history:${t}:${r}`:`history:${t}:${q(i.timestamp)}`,foldText:d,history:i,watch:t==="triggered"?"rule":void 0}}function cc(i){return q(i.type)==="triggered"&&q(i.notes).trim()===nc?{...i,notes:null}:i}function Se(i){let n=Date.parse(i);return Number.isFinite(n)?n:0}var Dp=new Set(["status","reminder_cleared"]),bs=6e4,vs="self_ended",Ap=new Set(["ok","due_soon"]);function Ip(i){let n=[];for(let t of i){let r=n[n.length-1];if(r&&r.group===t.group){r.repeats||(r.repeats=[{...r}]),r.repeats.push(t);continue}n.push(t)}let e=null;for(let t of n)t.gapMs=e===null?null:Se(t.at)-Se(e),e=t.repeats?t.repeats[t.repeats.length-1].at:t.at;return n}function dc(i,n,e,t={}){let r=[],s=0;for(let g of i)!g||typeof g.at!="string"||typeof g.kind!="string"||r.push({item:jp(g,e,t),ends:!1,kind:g.kind,order:s++,type:""});for(let g of n){if(!g||typeof g.timestamp!="string")continue;let f=q(g.type);r.push({item:Mp(g,e,t),ends:rc.has(f),kind:`history:${f}`,order:s++,type:f})}r.sort((g,f)=>Se(g.item.at)-Se(f.item.at)||g.order-f.order);let o=null;for(let g of r)g.kind==="status"&&(o&&o.details.push({label:a("duration",e),value:Pe(Se(g.item.at)-Se(o.at),e)}),o=g.item);let c=[],d=[],p,h=-1/0,m=-1/0;for(let g of r){let f=Se(g.item.at),k=!1,w=p;if(g.kind==="trigger_cleared"&&(m=f),g.kind==="status"){let x=g.item.group,b=x.slice(7,x.indexOf(">")),j=x.slice(x.indexOf(">")+1);k=b==="triggered"&&Ap.has(j)&&(f-m<=bs||f-h>bs),w=p,$p.has(j)?p??=g.item.at:p=void 0}g.kind.startsWith("history:")&&(h=f);let T=c[c.length-1];if(!d.length&&T&&Dp.has(g.kind)&&Se(g.item.at)-Se(T.end)<=bs){T.items.push(g.item);continue}d.push(g.item),(g.ends||k)&&(c.push({start:d[0].at,end:g.item.at,closed:!0,items:d,endType:g.ends?g.type:vs,since:T?.end,dueAt:g.ends?p:w}),d=[])}d.length&&c.push({start:d[0].at,end:d[d.length-1].at,closed:!1,items:d,since:c[c.length-1]?.end,dueAt:p});for(let g of c)g.items=Ip(g.items);return c}function Hp(i){return i.items.flatMap(n=>n.repeats??[n]).filter(n=>n.group.startsWith("status:"))}function tc(i,n){return i.items.flatMap(e=>e.repeats??[e]).filter(e=>e.group.startsWith(n)).length}function pc(i,n,e=Date.now()){let t=n,r=Hp(i),s=m=>m.slice(m.indexOf(">")+1),o=i.dueAt,c=[];if(i.closed){if(i.endType===vs&&o&&c.push(Ne(a("beta_trace_triggered_for",t),{span:Pe(Se(i.end)-Se(o),t)})),i.endType==="completed"){let m=o?Se(i.end)-Se(o):0;o&&m>=6e4?c.push(Ne(a("beta_trace_after_due",t),{span:Pe(m,t)})):r.some(g=>s(g.group)==="due_soon")&&c.push(a("beta_trace_before_due",t))}i.since&&c.push(Ne(a("beta_trace_cycle_length",t),{span:Pe(Se(i.end)-Se(i.since),t)}))}else o&&c.push(Ne(a("beta_trace_due_for",t),{span:Pe(e-Se(o),t)}));let d=tc(i,"reminder:");d&&c.push(G("beta_trace_reminders","beta_trace_reminders_one",d,t));let p=tc(i,"snoozed:");if(p&&c.push(G("beta_trace_snoozes","beta_trace_snoozes_one",p,t)),!i.closed)return{text:a("beta_trace_running",t),icon:"mdi:progress-clock",tone:"info",facts:c};if(i.endType===vs)return{text:`${a("beta_trace_cycle_self_ended",t)} \xB7 ${ce(i.end,t)}`,icon:"mdi:alert-circle-check-outline",tone:"status",facts:c};let h=i.endType??"completed";return{text:`${a(h,t)} \xB7 ${ce(i.end,t)}`,icon:ic[h]??"mdi:check-circle",tone:"done",facts:c}}var zp="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z",Lp="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z",Fp="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z",Np=60*6e4,qp=15*6e4,Bp=6e4,Te=class extends V{constructor(){super(...arguments);this.entryId="";this.taskId="";this.task=null;this.currencySymbol="\u20AC";this.taskRef=null;this.userName=()=>null;this._cycles=null;this._index=-1;this._sel=-1;this._failed=!1;this._raw=null;this._activity=new Map;this._loadedFor="";this._loadedRevision=""}updated(){let e=`${this.entryId}/${this.taskId}`;if(!this.hass||!this.entryId||!this.taskId)return;let t=vn(this.task);e!==this._loadedFor?(this._loadedFor=e,this._loadedRevision=t,this._load()):t!==this._loadedRevision&&(this._loadedRevision=t,this._load(!0))}async _load(e=!1){let t=this._loadedFor,r=this._cycles?.length??0;e||(this._cycles=null,this._failed=!1,this._index=-1,this._sel=-1,this._raw=null,this._activity=new Map);try{let s=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/trace",entry_id:this.entryId,task_id:this.taskId});if(t!==this._loadedFor)return;this._raw=s??{},this._cycles=dc(s?.events??[],s?.history??[],K(this.hass),{triggerUnit:wt(this.hass,this.task)||void 0,stateRule:Ai(this.task),entityName:o=>He(this.hass,o),stateWords:yo(this.hass,this.task?.trigger_config),entityStateWords:(o,c)=>$t(this.hass,o,c),sensors:zt(this.task?.trigger_config).length}),this._failed=!1,e&&this._index<0&&this._cycles.length!==r&&(this._sel=-1)}catch{if(t!==this._loadedFor||e)return;this._failed=!0,this._cycles=[]}}_current(){let e=this._cycles??[];if(!e.length)return{cycle:null,index:-1};let t=this._index<0||this._index>=e.length?e.length-1:this._index;return{cycle:e[t],index:t}}_step(e){let{index:t}=this._current(),r=t+e;this._cycles&&r>=0&&r<this._cycles.length&&(this._index=r,this._sel=-1)}render(){let e=K(this.hass);if(this._cycles===null)return l`<div class="trace-note">…</div>`;let{cycle:t,index:r}=this._current(),s=this._cycles.length,o=t?`${ce(t.start,e)} \u2013 ${t.closed?ce(t.end,e):a("beta_trace_current",e)}`:a("beta_trace_current",e);return l`
+  `}var Op={ok:"mdi:check-circle-outline",due_soon:"mdi:calendar-clock",overdue:"mdi:calendar-alert",triggered:"mdi:alert-circle-outline",paused:"mdi:pause-circle-outline",archived:"mdi:archive-outline"},lc={completed:"mdi:check-circle",skipped:"mdi:debug-step-over",missed:"mdi:calendar-remove",reset:"mdi:restore",triggered:"mdi:alert-circle-outline",trigger_removed:"mdi:link-off",trigger_replaced:"mdi:swap-horizontal",updated:"mdi:file-replace-outline"},cc=new Set(["completed","skipped","reset"]),Cp=new Set(ta),dc="Sensor trigger activated",Rp={counted:"beta_trace_dw_counted",waiting:"beta_trace_dw_waiting",left_early:"beta_trace_dw_left_early",not_due:"beta_trace_dw_not_due",inert:"beta_trace_dw_inert",recent:"beta_trace_dw_recent"},Pp={done:"beta_trace_cleared_done",status_left:"beta_trace_cleared_status",inert:"beta_trace_cleared_inert",reassigned:"beta_trace_cleared_reassigned"};function q(i){return typeof i=="string"?i:i==null?"":String(i)}function qe(i,r){return Object.entries(r).reduce((e,[t,n])=>e.split(`{${t}}`).join(n),i)}function $n(i,r){return i?a(i,r):"\u2014"}function Sn(i){return i.replace(/\s*[(（][^)）]*[)）]\s*$/,"").trim()}function Mp(i,r,e={}){let t=r,n=s=>s&&e.entityName?e.entityName(s):s;switch(i.kind){case"status":{let s=q(i.from),o=q(i.to);return{at:i.at,icon:Op[o]??"mdi:information-outline",text:`${$n(s,t)} \u2192 ${$n(o,t)}`,tone:"status",details:[],group:`status:${s}>${o}`,watch:s==="triggered"||o==="triggered"?"rule":void 0}}case"reminder":{if(i.reminder==="lead"){let o=Number(i.days);return{at:i.at,icon:"mdi:bell-outline",text:qe(a("beta_trace_reminder_lead",t),{interval:Number.isFinite(o)?Ue(o,"day",t):"\u2014"}),tone:"info",details:[],group:`reminder:lead:${q(i.days)}`}}let s=i.reminder==="bundle";return{at:i.at,icon:"mdi:bell-ring-outline",text:qe(a("beta_trace_reminder",t),{status:$n(q(i.status),t)}),tone:"info",details:s?[{label:a("beta_trace_message",t),value:a("beta_trace_bundle",t)}]:[],group:`reminder:${q(i.reminder)}:${q(i.status)}`}}case"reminder_cleared":return{at:i.at,icon:"mdi:bell-off-outline",text:a(Pp[q(i.reason)]??"beta_trace_cleared_done",t),tone:"info",details:[],group:`cleared:${q(i.reason)}`};case"snoozed":{let s=Number(i.hours);return{at:i.at,icon:"mdi:alarm-snooze",text:qe(a("beta_trace_snoozed",t),{time:ce(q(i.until),t)}),tone:"info",details:Number.isFinite(s)&&s>0?[{label:a("duration",t),value:Ue(s,"hour",t)}]:[],group:`snoozed:${q(i.until)}`}}case"done_when":{let s=q(i.result),o=Number(i.minutes),c=n(q(i.entity))||"\u2014",d=(q(i.state)&&e.entityStateWords?e.entityStateWords(q(i.entity),q(i.state)):q(i.state))||"\u2014",p=[{label:Sn(a("complete_when",t)),value:`${c} \u2192 ${d}`}];return s==="not_due"&&q(i.status)&&p.push({label:a("report_col_status",t),value:$n(q(i.status),t)}),{at:i.at,icon:s==="counted"?"mdi:check-circle-outline":s==="waiting"?"mdi:timer-sand":"mdi:cancel",text:qe(a(Rp[s]??"beta_trace_dw_not_due",t),{entity:c,state:d,duration:Number.isFinite(o)&&o>0?Ue(o,"minute",t):"\u2014"}),tone:s==="counted"?"done":s==="waiting"?"info":"skipped",details:p,group:`done_when:${s}:${c}:${d}`,watch:"done_when"}}case"edited":{let s=Array.isArray(i.fields)?i.fields.map(q).filter(Boolean):[],o={};if(Et(i.changes))for(let[d,p]of Object.entries(i.changes))Array.isArray(p)&&p.length===2&&(o[d]=[p[0],p[1]]);let c=qe(a("beta_trace_edited",t),{fields:Ap(s,t,o)||"\u2014"});return{at:i.at,icon:"mdi:pencil-outline",text:c,tone:"info",details:[],group:`edited:${i.at}`,changes:o}}case"trigger_cleared":{let s=q(i.installed),o=q(i.state)&&e.stateWords?e.stateWords(q(i.entity),q(i.state)):q(i.state),c=typeof i.value=="number"&&Number.isFinite(i.value)?i.value:null,d=s?qe(a("beta_trace_trigger_cleared_update",t),{installed:s}):o?qe(a("beta_trace_trigger_cleared_state",t),{state:o}):c!==null?qe(a("beta_trace_trigger_cleared_value",t),{value:Xt(Y(c,t,{maximumFractionDigits:3}),e.triggerUnit,t)}):a("beta_trace_trigger_cleared",t),p=q(i.entity)?[{label:a("beta_sensor_rule",t),value:n(q(i.entity))}]:[];return{at:i.at,icon:"mdi:alert-circle-check-outline",text:d,tone:"status",details:p,group:`trigger_cleared:${q(i.entity)}:${o||s}`,watch:"rule"}}default:return{at:i.at,icon:"mdi:information-outline",text:i.kind,tone:"info",details:[],group:`kind:${i.kind}`}}}var pc={name:"task_name",type:"maintenance_type",enabled:"task_enabled",schedule:"schedule_type",schedule_type:"schedule_type",interval_days:"interval",interval_unit:"interval",interval_anchor:"interval_anchor",due_date:"due_date",due_override:"postponed",last_performed:"last_performed",warning_days:"warning_days",earliest_completion_days:"earliest_completion_days",schedule_time:"schedule_time_toggle",trigger_config:"beta_sensor_rule",weekday_assignees:"rotation_by_weekday",complete_when:"complete_when",notes:"notes_label",documentation_url:"documentation_url_label",custom_icon:"custom_icon_optional",priority:"priority",labels:"labels",checklist:"checklist",phases:"phases_section",phase_sequence:"phases_section",reading_unit:"reading_unit_label",readings:"readings_section",responsible_user_id:"responsible_user",assignee_pool:"task_shared_with",rotation_strategy:"rotation_strategy",nfc_tag_id:"nfc_tag_id",require_tag_scan:"require_tag_scan",ask_result:"ask_result_label",on_fail:"on_fail_label",allow_skip:"disallow_skip",notify_enabled:"no_notifications",required_completion_fields:"require_on_completion",entity_slug:"entity_id",on_complete_action:"on_complete_action_title",quick_complete_defaults:"qr_action_quick_complete",consumes_parts:"consumes_parts_label",notify_icon:"notify_icon",notification_texts:"notify_texts",mirror_todo_entities:"task_mirror_todo",mirror_todo_use_default:"task_mirror_todo",adaptive_config:"adaptive_enabled"};function Dp(i){if(!i)return"task_section_schedule";let[r,e]=i;return!Et(r)||!Et(e)||r.kind!==e.kind?"schedule_type":r.kind==="interval"?"interval":"task_section_schedule"}function Ap(i,r,e){let t=[],n=!1;for(let s of i){let o=s==="schedule"?Dp(e?.schedule):pc[s];if(!o){n=!0;continue}let c=Sn(a(o,r));c&&!t.includes(c)&&t.push(c)}return n&&t.push(a("beta_trace_edited_other",r)),t.join(", ")}function Et(i){return!!i&&typeof i=="object"&&!Array.isArray(i)}var nc=/^[a-z_]+\.[a-z0-9_]+$/;function sc(i,r){return i.length>r?`${i.slice(0,r-1)}\u2026`:i}function Ip(i,r){let e=r.lang,t;if(i.type==="compound"){let n=String((i.conditions||[]).length),s=Ht(i)==="AND";t=a(s?"beta_rules_all_of":"beta_rules_any_of",e).split("{n}").join(n)}else{let n=zt(i),s=n.map(r.entityName).join(", "),o=Fi(i,r.unit,e,r.stateWords&&n.length?c=>r.stateWords(n[0],c,i.attribute):void 0);t=s?`${s}: ${o}`:o}return i.trigger_hold_until_done?`${t} \xB7 ${a("trigger_end_hold",e)}`:i.auto_complete_on_recovery?`${t} \xB7 ${a("trigger_end_done",e)}`:t}function Hp(i,r){let t=[xt({schedule:i,due_date:typeof i.due_date=="string"?i.due_date:void 0},r)];if(i.anchor==="planned"&&t.push(a("anchor_planned",r)),Array.isArray(i.season_months)&&i.season_months.length){let n=[...i.season_months].filter(s=>typeof s=="number").sort((s,o)=>s-o);t.push(`${Sn(a("season_window_label",r))}: ${n.map(s=>hr(s-1,r,"short")).join(", ")}`)}return Et(i.ends)&&(typeof i.ends.count=="number"&&t.push(`${a("series_end_count_label",r)}: ${Y(i.ends.count,r)}`),typeof i.ends.until=="string"&&t.push(`${a("series_end_until_label",r)}: ${N(i.ends.until,r)}`)),t.join(" \xB7 ")}function ac(i,r,e){let t=e.lang;if(r==null||r===""||Array.isArray(r)&&!r.length)return"\u2014";switch(i){case"schedule":return Et(r)?Hp(r,t):"\u2014";case"trigger_config":return Et(r)?Ip(r,e):"\u2014";case"notification_texts":return Et(r)&&wo(r).map(n=>a(n,t)).join(", ")||"\u2014";case"complete_when":{if(!Et(r)||typeof r.entity_id!="string")return"\u2014";let n=q(r.to_state),s=`${e.entityName(r.entity_id)} \u2192 ${n&&e.stateWords?.(r.entity_id,n)||n||"\u2014"}`,o=Number(r.for_minutes);return Number.isFinite(o)&&o>0&&(s+=` ${a("complete_when_badge_for",t).replace("{minutes}",String(o))}`),r.any_time===!0&&(s+=`, ${a("complete_when_badge_any_time",t)}`),s}case"allow_skip":case"notify_enabled":return typeof r=="boolean"?r?"\u2717":"\u2713":q(r);case"rotation_strategy":return a(`rotation_${q(r)}`,t);case"required_completion_fields":return Array.isArray(r)?r.map(n=>a(So[q(n)]??q(n),t)).join(", "):"\u2014";case"interval_days":case"warning_days":case"earliest_completion_days":return typeof r=="number"?Ue(r,"day",t):q(r);case"responsible_user_id":return typeof r=="string"?e.userName(r)??r:"\u2014";case"assignee_pool":return Array.isArray(r)?r.map(n=>typeof n=="string"?e.userName(n)??n:q(n)).join(", "):"\u2014";case"due_date":case"due_override":case"last_performed":return typeof r=="string"?N(r,t):"\u2014";case"priority":return a(`priority_${q(r)}`,t);case"type":return a(q(r),t)}return typeof r=="boolean"?r?"\u2713":"\u2717":typeof r=="number"?Y(r,t):typeof r=="string"?nc.test(r)?e.entityName(r):sc(r,60):Array.isArray(r)&&r.every(n=>n===null||typeof n!="object")?sc(r.map(n=>typeof n=="string"&&nc.test(n)?e.entityName(n):q(n)).join(", "),80):"\u2026"}function uc(i,r){if(!i)return[];let e=[];for(let[t,[n,s]]of Object.entries(i)){let o=pc[t];o&&e.push({label:Sn(a(o,r.lang)),value:`${ac(t,n,r)} \u2192 ${ac(t,s,r)}`})}return e}function hc(i,r,e=20){let t=[];for(let[n,s]of Object.entries(i??{}))for(let o of s??[]){let c=o.lu??o.lc,d=typeof c=="number"?c*1e3:Date.parse(o.last_updated??o.last_changed??""),p=o.s??o.state;Number.isFinite(d)&&typeof p=="string"&&t.push({at:d,entityId:n,state:p})}return t.sort((n,s)=>Math.abs(n.at-r)-Math.abs(s.at-r)).slice(0,e).sort((n,s)=>n.at-s.at)}function mc(i,r,e){let t=Ja({by:i.completed_by,via:i.completed_via,stoodInFor:i.stood_in_for},r,e);return t?{label:a("completed_by",e),value:t}:null}function zp(i,r){let e=r,t=[],n=i.checklist_state&&typeof i.checklist_state=="object"?Object.values(i.checklist_state):[];n.length&&t.push({label:a("checklist",e),value:`${n.filter(Boolean).length}/${n.length}`}),i.feedback&&t.push({label:a("was_maintenance_needed",e),value:a(`feedback_${i.feedback}`,e)});let s=za(i.result);return s&&t.push({label:a("result_label",e),value:a(si[s],e)}),t}function Lp(i,r,e={}){let t=q(i.type),n=q(i.notes).trim(),o=t==="triggered"&&n===dc?"":zi(n,r),c=o.length>80?`${o.slice(0,79)}\u2026`:o,d=c?`${a(t,r)} \xB7 ${c}`:a(t,r),p=t==="triggered"?Eo(i,r,{unit:e.triggerUnit,stateRule:e.stateRule,entityName:e.entityName,stateWords:e.stateWords,sensors:e.sensors}):"";return{at:q(i.timestamp),icon:lc[t]??"mdi:history",text:p?`${d} \xB7 ${p}`:d,tone:cc.has(t)?"done":t==="triggered"?"status":"info",details:zp(i,r),group:t==="triggered"||t==="missed"?`history:${t}:${n}`:`history:${t}:${q(i.timestamp)}`,foldText:d,history:i,watch:t==="triggered"?"rule":void 0}}function gc(i){return q(i.type)==="triggered"&&q(i.notes).trim()===dc?{...i,notes:null}:i}function Se(i){let r=Date.parse(i);return Number.isFinite(r)?r:0}var Fp=new Set(["status","reminder_cleared"]),vs=6e4,ys="self_ended",Np=new Set(["ok","due_soon"]);function qp(i){let r=[];for(let t of i){let n=r[r.length-1];if(n&&n.group===t.group){n.repeats||(n.repeats=[{...n}]),n.repeats.push(t);continue}r.push(t)}let e=null;for(let t of r)t.gapMs=e===null?null:Se(t.at)-Se(e),e=t.repeats?t.repeats[t.repeats.length-1].at:t.at;return r}function _c(i,r,e,t={}){let n=[],s=0;for(let g of i)!g||typeof g.at!="string"||typeof g.kind!="string"||n.push({item:Mp(g,e,t),ends:!1,kind:g.kind,order:s++,type:""});for(let g of r){if(!g||typeof g.timestamp!="string")continue;let f=q(g.type);n.push({item:Lp(g,e,t),ends:cc.has(f),kind:`history:${f}`,order:s++,type:f})}n.sort((g,f)=>Se(g.item.at)-Se(f.item.at)||g.order-f.order);let o=null;for(let g of n)g.kind==="status"&&(o&&o.details.push({label:a("duration",e),value:Pe(Se(g.item.at)-Se(o.at),e)}),o=g.item);let c=[],d=[],p,h=-1/0,m=-1/0;for(let g of n){let f=Se(g.item.at),w=!1,k=p;if(g.kind==="trigger_cleared"&&(m=f),g.kind==="status"){let y=g.item.group,b=y.slice(7,y.indexOf(">")),E=y.slice(y.indexOf(">")+1);w=b==="triggered"&&Np.has(E)&&(f-m<=vs||f-h>vs),k=p,Cp.has(E)?p??=g.item.at:p=void 0}g.kind.startsWith("history:")&&(h=f);let T=c[c.length-1];if(!d.length&&T&&Fp.has(g.kind)&&Se(g.item.at)-Se(T.end)<=vs){T.items.push(g.item);continue}d.push(g.item),(g.ends||w)&&(c.push({start:d[0].at,end:g.item.at,closed:!0,items:d,endType:g.ends?g.type:ys,since:T?.end,dueAt:g.ends?p:k}),d=[])}d.length&&c.push({start:d[0].at,end:d[d.length-1].at,closed:!1,items:d,since:c[c.length-1]?.end,dueAt:p});for(let g of c)g.items=qp(g.items);return c}function Bp(i){return i.items.flatMap(r=>r.repeats??[r]).filter(r=>r.group.startsWith("status:"))}function oc(i,r){return i.items.flatMap(e=>e.repeats??[e]).filter(e=>e.group.startsWith(r)).length}function fc(i,r,e=Date.now()){let t=r,n=Bp(i),s=m=>m.slice(m.indexOf(">")+1),o=i.dueAt,c=[];if(i.closed){if(i.endType===ys&&o&&c.push(qe(a("beta_trace_triggered_for",t),{span:Pe(Se(i.end)-Se(o),t)})),i.endType==="completed"){let m=o?Se(i.end)-Se(o):0;o&&m>=6e4?c.push(qe(a("beta_trace_after_due",t),{span:Pe(m,t)})):n.some(g=>s(g.group)==="due_soon")&&c.push(a("beta_trace_before_due",t))}i.since&&c.push(qe(a("beta_trace_cycle_length",t),{span:Pe(Se(i.end)-Se(i.since),t)}))}else o&&c.push(qe(a("beta_trace_due_for",t),{span:Pe(e-Se(o),t)}));let d=oc(i,"reminder:");d&&c.push(K("beta_trace_reminders","beta_trace_reminders_one",d,t));let p=oc(i,"snoozed:");if(p&&c.push(K("beta_trace_snoozes","beta_trace_snoozes_one",p,t)),!i.closed)return{text:a("beta_trace_running",t),icon:"mdi:progress-clock",tone:"info",facts:c};if(i.endType===ys)return{text:`${a("beta_trace_cycle_self_ended",t)} \xB7 ${ce(i.end,t)}`,icon:"mdi:alert-circle-check-outline",tone:"status",facts:c};let h=i.endType??"completed";return{text:`${a(h,t)} \xB7 ${ce(i.end,t)}`,icon:lc[h]??"mdi:check-circle",tone:"done",facts:c}}var Up="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z",Vp="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z",Wp="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z",Kp=60*6e4,Gp=15*6e4,Yp=6e4,Te=class extends V{constructor(){super(...arguments);this.entryId="";this.taskId="";this.task=null;this.currencySymbol="\u20AC";this.taskRef=null;this.userName=()=>null;this._cycles=null;this._index=-1;this._sel=-1;this._failed=!1;this._raw=null;this._activity=new Map;this._loadedFor="";this._loadedRevision=""}updated(){let e=`${this.entryId}/${this.taskId}`;if(!this.hass||!this.entryId||!this.taskId)return;let t=yn(this.task);e!==this._loadedFor?(this._loadedFor=e,this._loadedRevision=t,this._load()):t!==this._loadedRevision&&(this._loadedRevision=t,this._load(!0))}async _load(e=!1){let t=this._loadedFor,n=this._cycles?.length??0;e||(this._cycles=null,this._failed=!1,this._index=-1,this._sel=-1,this._raw=null,this._activity=new Map);try{let s=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/trace",entry_id:this.entryId,task_id:this.taskId});if(t!==this._loadedFor)return;this._raw=s??{},this._cycles=_c(s?.events??[],s?.history??[],G(this.hass),{triggerUnit:wt(this.hass,this.task)||void 0,stateRule:Ii(this.task),entityName:o=>ze(this.hass,o),stateWords:$o(this.hass,this.task?.trigger_config),entityStateWords:(o,c)=>$t(this.hass,o,c),sensors:zt(this.task?.trigger_config).length}),this._failed=!1,e&&this._index<0&&this._cycles.length!==n&&(this._sel=-1)}catch{if(t!==this._loadedFor||e)return;this._failed=!0,this._cycles=[]}}_current(){let e=this._cycles??[];if(!e.length)return{cycle:null,index:-1};let t=this._index<0||this._index>=e.length?e.length-1:this._index;return{cycle:e[t],index:t}}_step(e){let{index:t}=this._current(),n=t+e;this._cycles&&n>=0&&n<this._cycles.length&&(this._index=n,this._sel=-1)}render(){let e=G(this.hass);if(this._cycles===null)return l`<div class="trace-note">…</div>`;let{cycle:t,index:n}=this._current(),s=this._cycles.length,o=t?`${ce(t.start,e)} \u2013 ${t.closed?ce(t.end,e):a("beta_trace_current",e)}`:a("beta_trace_current",e);return l`
       ${this._failed?l`<div class="trace-note">${a("beta_trace_load_failed",e)}</div>`:u}
       <div class="trace-cycles">
-        <ha-icon-button class="trace-older" .path=${zp} .label=${a("beta_trace_older",e)} .disabled=${r<=0}
+        <ha-icon-button class="trace-older" .path=${Up} .label=${a("beta_trace_older",e)} .disabled=${n<=0}
           @click=${()=>this._step(-1)}></ha-icon-button>
         <span class="trace-cycle-label">${o}</span>
-        <ha-icon-button class="trace-newer" .path=${Lp} .label=${a("beta_trace_newer",e)} .disabled=${r<0||r>=s-1}
+        <ha-icon-button class="trace-newer" .path=${Vp} .label=${a("beta_trace_newer",e)} .disabled=${n<0||n>=s-1}
           @click=${()=>this._step(1)}></ha-icon-button>
-        <ha-icon-button class="trace-download" .path=${Fp} .label=${a("beta_trace_download",e)} .disabled=${!this._raw}
+        <ha-icon-button class="trace-download" .path=${Wp} .label=${a("beta_trace_download",e)} .disabled=${!this._raw}
           @click=${()=>this._download()}></ha-icon-button>
       </div>
       ${!t||!t.items.length?l`<div class="trace-note">${a("beta_trace_empty",e)}</div>`:l`
           ${this._renderResult(t,e)}
           <ol class="trace-steps" aria-label=${a("beta_trace",e)}>
-            ${t.items.map((c,d)=>this._renderStep(c,d,t.items[d+1],`${r}:${d}`,e))}
+            ${t.items.map((c,d)=>this._renderStep(c,d,t.items[d+1],`${n}:${d}`,e))}
           </ol>`}
-    `}_renderResult(e,t){let r=pc(e,t);return l`
-      <div class="trace-result ${r.tone}">
-        <ha-icon icon=${r.icon}></ha-icon>
-        <span class="trace-result-text">${r.text}</span>
-        ${r.facts.map(s=>l`<span class="trace-fact">${s}</span>`)}
-      </div>`}_renderStep(e,t,r,s,o){let c=this._sel===t,d=e.repeats?.length??0,p=d?e.repeats[d-1]:e,h=e.gapMs!=null&&e.gapMs>=Bp?a("beta_trace_later",o).replace("{span}",Pe(e.gapMs,o)):"";return l`
-      <li class="trace-item ${e.tone} ${r?.tone==="skipped"?"next-skipped":""}">
+    `}_renderResult(e,t){let n=fc(e,t);return l`
+      <div class="trace-result ${n.tone}">
+        <ha-icon icon=${n.icon}></ha-icon>
+        <span class="trace-result-text">${n.text}</span>
+        ${n.facts.map(s=>l`<span class="trace-fact">${s}</span>`)}
+      </div>`}_renderStep(e,t,n,s,o){let c=this._sel===t,d=e.repeats?.length??0,p=d?e.repeats[d-1]:e,h=e.gapMs!=null&&e.gapMs>=Yp?a("beta_trace_later",o).replace("{span}",Pe(e.gapMs,o)):"";return l`
+      <li class="trace-item ${e.tone} ${n?.tone==="skipped"?"next-skipped":""}">
         <button type="button" class="trace-step ${e.tone} ${c?"selected":""}" aria-expanded=${c?"true":"false"}
           @click=${()=>this._toggle(e,t,s)}>
           <span class="trace-node ${e.tone}"><ha-icon icon=${e.icon}></ha-icon></span>
@@ -6680,21 +6681,21 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
           <ha-icon class="trace-chevron" icon=${c?"mdi:chevron-up":"mdi:chevron-down"}></ha-icon>
         </button>
         ${c?this._renderDetails(e,s,o):u}
-      </li>`}_toggle(e,t,r){if(this._sel===t){this._sel=-1;return}this._sel=t;let s=this._watched(e);s.length&&!this._activity.has(r)&&this._loadActivity(r,e,s)}_watched(e){let t=this.task;return e.watch==="rule"&&t?.trigger_config?[...new Set(ai(t.trigger_config).map(r=>r.entityId))]:e.watch==="done_when"&&t?.complete_when?.entity_id?[t.complete_when.entity_id]:[]}async _loadActivity(e,t,r){let s=this._loadedFor;this._activity=new Map(this._activity).set(e,"loading");let o=Date.parse((t.repeats?t.repeats[t.repeats.length-1]:t).at),c;try{let d=await this.hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:new Date(o-Np).toISOString(),end_time:new Date(o+qp).toISOString(),entity_ids:r,minimal_response:!0,no_attributes:!0,significant_changes_only:!1});c=oc(d,o)}catch{c="failed"}s===this._loadedFor&&(this._activity=new Map(this._activity).set(e,c))}_download(){if(!this._raw)return;let{history:e,...t}=this.task??{},r=(this.task?.name||this.taskId).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"task",s={exported_at:new Date().toISOString(),entry_id:this.entryId,task_id:this.taskId,task:t,...this._raw};Jt(JSON.stringify(s,null,2),`trace-${r}-${ge()}.json`,"application/json")}_changeContext(e){return{lang:e,entityName:t=>He(this.hass,t),userName:this.userName,unit:wt(this.hass,this.task)||void 0}}_renderActivity(e,t){let r=this._activity.get(e);return r===void 0?u:l`
+      </li>`}_toggle(e,t,n){if(this._sel===t){this._sel=-1;return}this._sel=t;let s=this._watched(e);s.length&&!this._activity.has(n)&&this._loadActivity(n,e,s)}_watched(e){let t=this.task;return e.watch==="rule"&&t?.trigger_config?[...new Set(ai(t.trigger_config).map(n=>n.entityId))]:e.watch==="done_when"&&t?.complete_when?.entity_id?[t.complete_when.entity_id]:[]}async _loadActivity(e,t,n){let s=this._loadedFor;this._activity=new Map(this._activity).set(e,"loading");let o=Date.parse((t.repeats?t.repeats[t.repeats.length-1]:t).at),c;try{let d=await this.hass.connection.sendMessagePromise({type:"history/history_during_period",start_time:new Date(o-Kp).toISOString(),end_time:new Date(o+Gp).toISOString(),entity_ids:n,minimal_response:!0,no_attributes:!0,significant_changes_only:!1});c=hc(d,o)}catch{c="failed"}s===this._loadedFor&&(this._activity=new Map(this._activity).set(e,c))}_download(){if(!this._raw)return;let{history:e,...t}=this.task??{},n=(this.task?.name||this.taskId).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"task",s={exported_at:new Date().toISOString(),entry_id:this.entryId,task_id:this.taskId,task:t,...this._raw};Jt(JSON.stringify(s,null,2),`trace-${n}-${_e()}.json`,"application/json")}_changeContext(e){return{lang:e,entityName:t=>ze(this.hass,t),userName:this.userName,unit:wt(this.hass,this.task)||void 0}}_renderActivity(e,t){let n=this._activity.get(e);return n===void 0?u:l`
       <div class="trace-activity">
         <div class="trace-activity-title">${a("beta_trace_activity",t)}</div>
-        ${r==="loading"?l`<div class="trace-activity-none">…</div>`:r==="failed"||!r.length?l`<div class="trace-activity-none">${a("beta_trace_activity_none",t)}</div>`:l`<ol class="trace-repeats">
-                ${r.map(s=>l`<li><span class="trace-time">${ce(new Date(s.at).toISOString(),t,!0)}</span><span>${He(this.hass,s.entityId)}: ${this._stateText(s,t)}</span></li>`)}
+        ${n==="loading"?l`<div class="trace-activity-none">…</div>`:n==="failed"||!n.length?l`<div class="trace-activity-none">${a("beta_trace_activity_none",t)}</div>`:l`<ol class="trace-repeats">
+                ${n.map(s=>l`<li><span class="trace-time">${ce(new Date(s.at).toISOString(),t,!0)}</span><span>${ze(this.hass,s.entityId)}: ${this._stateText(s,t)}</span></li>`)}
               </ol>`}
-      </div>`}_stateText(e,t){let r=Number(e.state);if(e.state===""||!Number.isFinite(r))return $t(this.hass,e.entityId,e.state);let s=this.hass?.states?.[e.entityId]?.attributes?.unit_of_measurement;return Xt(Y(r,t,{maximumFractionDigits:3}),typeof s=="string"?s:"",t)}_renderDetails(e,t,r){let s=[{label:a("history_edit_timestamp",r),value:ce(e.at,r,!0)}];if(!e.repeats){s.push(...e.details,...ac(e.changes,this._changeContext(r)));let o=e.history?lc(e.history,this.userName,r):null;o&&s.push(o)}return l`
-      <div class="trace-details" role="region" aria-label=${a("task_section_details",r)}>
+      </div>`}_stateText(e,t){let n=Number(e.state);if(e.state===""||!Number.isFinite(n))return $t(this.hass,e.entityId,e.state);let s=this.hass?.states?.[e.entityId]?.attributes?.unit_of_measurement;return Xt(Y(n,t,{maximumFractionDigits:3}),typeof s=="string"?s:"",t)}_renderDetails(e,t,n){let s=[{label:a("history_edit_timestamp",n),value:ce(e.at,n,!0)}];if(!e.repeats){s.push(...e.details,...uc(e.changes,this._changeContext(n)));let o=e.history?mc(e.history,this.userName,n):null;o&&s.push(o)}return l`
+      <div class="trace-details" role="region" aria-label=${a("task_section_details",n)}>
         <dl class="trace-facts">
           ${s.map(o=>l`<dt>${o.label}</dt><dd>${o.value}</dd>`)}
         </dl>
         ${e.repeats?l`<ol class="trace-repeats">
-              ${e.repeats.map(o=>l`<li><span class="trace-time">${ce(o.at,r,!0)}</span><span>${o.text}</span></li>`)}
-            </ol>`:e.history?Hr(cc(e.history),{lang:r,hass:this.hass,currencySymbol:this.currencySymbol,taskRef:this.taskRef,triggerUnit:wt(this.hass,this.task)||null,stateRule:Ai(this.task),task:this.task?{trigger_config:this.task.trigger_config,history:this._raw?.history??this.task.history}:null},{compact:!0,showEdit:!1,showHead:!1}):u}
-        ${this._renderActivity(t,r)}
+              ${e.repeats.map(o=>l`<li><span class="trace-time">${ce(o.at,n,!0)}</span><span>${o.text}</span></li>`)}
+            </ol>`:e.history?zr(gc(e.history),{lang:n,hass:this.hass,currencySymbol:this.currencySymbol,taskRef:this.taskRef,triggerUnit:wt(this.hass,this.task)||null,stateRule:Ii(this.task),task:this.task?{trigger_config:this.task.trigger_config,history:this._raw?.history??this.task.history}:null},{compact:!0,showEdit:!1,showHead:!1}):u}
+        ${this._renderActivity(t,n)}
       </div>`}};Te.styles=[Zt,U`
     :host {
       display: block;
@@ -6928,74 +6929,74 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       color: var(--secondary-text-color);
       margin-top: 4px;
     }
-  `],_([S({attribute:!1})],Te.prototype,"hass",2),_([S({attribute:!1})],Te.prototype,"entryId",2),_([S({attribute:!1})],Te.prototype,"taskId",2),_([S({attribute:!1})],Te.prototype,"task",2),_([S({attribute:!1})],Te.prototype,"currencySymbol",2),_([S({attribute:!1})],Te.prototype,"taskRef",2),_([S({attribute:!1})],Te.prototype,"userName",2),_([v()],Te.prototype,"_cycles",2),_([v()],Te.prototype,"_index",2),_([v()],Te.prototype,"_sel",2),_([v()],Te.prototype,"_failed",2),_([v()],Te.prototype,"_activity",2);customElements.get("maintenance-task-trace")||customElements.define("maintenance-task-trace",Te);function Sn(i,n,e,t=u){let r=i.filter(s=>!!s);return _r("ha-tab-group")?l`
+  `],_([S({attribute:!1})],Te.prototype,"hass",2),_([S({attribute:!1})],Te.prototype,"entryId",2),_([S({attribute:!1})],Te.prototype,"taskId",2),_([S({attribute:!1})],Te.prototype,"task",2),_([S({attribute:!1})],Te.prototype,"currencySymbol",2),_([S({attribute:!1})],Te.prototype,"taskRef",2),_([S({attribute:!1})],Te.prototype,"userName",2),_([v()],Te.prototype,"_cycles",2),_([v()],Te.prototype,"_index",2),_([v()],Te.prototype,"_sel",2),_([v()],Te.prototype,"_failed",2),_([v()],Te.prototype,"_activity",2);customElements.get("maintenance-task-trace")||customElements.define("maintenance-task-trace",Te);function Tn(i,r,e,t=u){let n=i.filter(s=>!!s);return fr("ha-tab-group")?l`
       <div class="tab-bar ha-tabs">
-        <ha-tab-group without-scroll-controls .active=${n} @wa-tab-show=${s=>{let o=r.find(c=>c.key===s.detail?.name)?.key;o&&o!==n&&e(o)}}>
-          ${r.map(s=>l`<ha-tab-group-tab slot="nav" panel=${s.key} class=${s.cls??u} .active=${s.key===n}>${s.label}</ha-tab-group-tab>`)}
+        <ha-tab-group without-scroll-controls .active=${r} @wa-tab-show=${s=>{let o=n.find(c=>c.key===s.detail?.name)?.key;o&&o!==r&&e(o)}}>
+          ${n.map(s=>l`<ha-tab-group-tab slot="nav" panel=${s.key} class=${s.cls??u} .active=${s.key===r}>${s.label}</ha-tab-group-tab>`)}
         </ha-tab-group>
         ${t}
       </div>`:l`
     <div class="tab-bar">
-      ${r.map(s=>l`
-        <div class="tab${s.cls?" "+s.cls:""} ${s.key===n?"active":""}" @click=${()=>e(s.key)}>
+      ${n.map(s=>l`
+        <div class="tab${s.cls?" "+s.cls:""} ${s.key===r?"active":""}" @click=${()=>e(s.key)}>
           ${s.label}
         </div>`)}
       ${t}
-    </div>`}function ys(i,n,e){let t=Ve(i);if(t.length===0)return u;let r=t.map(o=>e?.(o)??null);if(r.every(o=>o!==null))return l`<span class="user-badge">${Na(r)}${r.map(o=>o.name).join(", ")}</span>`;let s=t.map(o=>n(o)).filter(Boolean).join(", ");return s?l`
+    </div>`}function xs(i,r,e){let t=Ve(i);if(t.length===0)return u;let n=t.map(o=>e?.(o)??null);if(n.every(o=>o!==null))return l`<span class="user-badge">${Ua(n)}${n.map(o=>o.name).join(", ")}</span>`;let s=t.map(o=>r(o)).filter(Boolean).join(", ");return s?l`
     <span class="user-badge">
       <ha-icon icon="mdi:account"></ha-icon>
       ${s}
     </span>
-  `:u}function Up(i,n,e,t=i.to_state){let r=a("complete_when_badge",e).split("{entity}").join(n).split("{state}").join(t);return i.for_minutes&&(r+=` ${a("complete_when_badge_for",e).replace("{minutes}",String(i.for_minutes))}`),i.any_time&&(r+=`, ${a("complete_when_badge_any_time",e)}`),r}var uc="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";function hc(i,n,e){let t=!n.isOperator,r=!Be(i);return[t&&{label:a("edit",e),action:()=>n.openEdit(i)},r&&dt(i)&&{label:a("complete_with_details",e),cls:"complete-details",action:()=>n.openComplete(i,{details:!0})},{label:a("qr_code",e),action:()=>n.openQr(i.name)},{label:a("worksheet",e),action:()=>n.printWorksheet()},n.features.adaptive&&i.adaptive_config?.enabled&&{label:a("reanalyze",e),cls:"reanalyze",action:()=>n.reanalyze()},t&&{label:a("duplicate",e),action:()=>n.duplicateTask()},t&&{label:a("move_task",e),action:()=>n.moveTask()},r&&{label:a("reset",e),action:()=>n.promptReset()},r&&{label:`${a("postpone",e)}\u2026`,action:()=>n.promptPostpone()},r&&{label:a("snooze",e),action:()=>n.snoozeTask()},t&&!i.archived&&{label:i.paused?a("resume_task",e):`${a("pause_task",e)}\u2026`,action:()=>n.togglePause(!!i.paused)},t&&{label:i.archived?a("unarchive",e):a("archive",e),action:()=>n.toggleArchive(!!i.archived)},t&&"divider",t&&{label:a("delete",e),danger:!0,action:()=>n.deleteTask()}]}function Vp(i,n){let e=n.lang,t=n.isOperator,r=n.buyPart?.on_order??null;return l`
+  `:u}function Qp(i,r,e,t=i.to_state){let n=a("complete_when_badge",e).split("{entity}").join(r).split("{state}").join(t);return i.for_minutes&&(n+=` ${a("complete_when_badge_for",e).replace("{minutes}",String(i.for_minutes))}`),i.any_time&&(n+=`, ${a("complete_when_badge_any_time",e)}`),n}var bc="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";function vc(i,r,e){let t=!r.isOperator,n=!Be(i);return[t&&{label:a("edit",e),action:()=>r.openEdit(i)},n&&dt(i)&&{label:a("complete_with_details",e),cls:"complete-details",action:()=>r.openComplete(i,{details:!0})},{label:a("qr_code",e),action:()=>r.openQr(i.name)},{label:a("worksheet",e),action:()=>r.printWorksheet()},r.features.adaptive&&i.adaptive_config?.enabled&&{label:a("reanalyze",e),cls:"reanalyze",action:()=>r.reanalyze()},t&&{label:a("duplicate",e),action:()=>r.duplicateTask()},t&&{label:a("move_task",e),action:()=>r.moveTask()},n&&{label:a("reset",e),action:()=>r.promptReset()},n&&{label:`${a("postpone",e)}\u2026`,action:()=>r.promptPostpone()},n&&{label:a("snooze",e),action:()=>r.snoozeTask()},t&&!i.archived&&{label:i.paused?a("resume_task",e):`${a("pause_task",e)}\u2026`,action:()=>r.togglePause(!!i.paused)},t&&{label:i.archived?a("unarchive",e):a("archive",e),action:()=>r.toggleArchive(!!i.archived)},t&&"divider",t&&{label:a("delete",e),danger:!0,action:()=>r.deleteTask()}]}function Xp(i,r){let e=r.lang,t=r.isOperator,n=r.buyPart?.on_order??null;return l`
     <div class="task-header">
       <div class="task-header-title">
-        <span class="task-name-breadcrumb" @click=${()=>n.showTaskView()}>${pt(i.name,i.next_event_titles,ni(i,e))}</span>
-        ${Rt(n.taskRef??null,a("ref_number",e))}
-        <span class="object-name-breadcrumb" @click=${()=>n.showObject()}>${n.objectName}</span>
-        ${zr(i,e,"chip")}
+        <span class="task-name-breadcrumb" @click=${()=>r.showTaskView()}>${pt(i.name,i.next_event_titles,ni(i,e))}</span>
+        ${Rt(r.taskRef??null,a("ref_number",e))}
+        <span class="object-name-breadcrumb" @click=${()=>r.showObject()}>${r.objectName}</span>
+        ${Lr(i,e,"chip")}
         ${i.paused&&i.paused_until?l`<span class="postponed-badge paused-until" title="${a("task_paused",e)}">
-          <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${a("paused_until_label",e)} ${F(i.paused_until,e)}
+          <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${a("paused_until_label",e)} ${N(i.paused_until,e)}
         </span>`:u}
-        ${i.paused&&n.waitsFor?l`<span class="postponed-badge paused-until paused-for" title="${a("task_paused",e)}">
-          <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${a("paused_for_label",e).split("{task}").join(n.waitsFor)}
+        ${i.paused&&r.waitsFor?l`<span class="postponed-badge paused-until paused-for" title="${a("task_paused",e)}">
+          <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${a("paused_for_label",e).split("{task}").join(r.waitsFor)}
         </span>`:u}
-        ${r?l`<span class="postponed-badge on-order" title="${a("part_order_hint",e)}">
-          <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${It(r,e)}
+        ${n?l`<span class="postponed-badge on-order" title="${a("part_order_hint",e)}">
+          <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${It(n,e)}
         </span>`:u}
-        ${i.due_override&&i.due_override!==r?.expected?l`<span class="postponed-badge" title="${a("postponed_to",e)}">
-          <ha-icon icon="mdi:calendar-arrow-right"></ha-icon>${F(i.due_override,e)}
+        ${i.due_override&&!r.broughtForward&&i.due_override!==n?.expected?l`<span class="postponed-badge" title="${a("postponed_to",e)}">
+          <ha-icon icon="mdi:calendar-arrow-right"></ha-icon>${N(i.due_override,e)}
         </span>`:u}
-        ${ys(i,n.getUserName,n.getPerson)}
+        ${xs(i,r.getUserName,r.getPerson)}
         ${i.notify_enabled===!1?l`<span class="nfc-badge muted-badge" title="${a("no_notifications",e)}"><ha-icon icon="mdi:bell-off-outline"></ha-icon></span>`:u}
-        ${iu(i,n,e)}
-        ${i.complete_when?.entity_id?l`<span class="nfc-badge complete-when-badge" title="${Up(i.complete_when,He(n.hass,i.complete_when.entity_id),e,$t(n.hass,i.complete_when.entity_id,i.complete_when.to_state))}"><ha-icon icon="mdi:check-circle-outline"></ha-icon></span>`:u}
+        ${lu(i,r,e)}
+        ${i.complete_when?.entity_id?l`<span class="nfc-badge complete-when-badge" title="${Qp(i.complete_when,ze(r.hass,i.complete_when.entity_id),e,$t(r.hass,i.complete_when.entity_id,i.complete_when.to_state))}"><ha-icon icon="mdi:check-circle-outline"></ha-icon></span>`:u}
         ${dt(i)?l`<span class="nfc-badge quick-complete-badge" title="${a("quick_complete_help",e)}"><ha-icon icon="mdi:flash-outline"></ha-icon> ${a("quick_complete_label",e)}</span>`:u}
         ${i.nfc_tag_id?l`<span class="nfc-badge" title="${a("nfc_tag_id",e)}: ${i.nfc_tag_id}"><ha-icon icon="mdi:nfc-variant"></ha-icon> NFC</span>`:t?u:l`<span class="nfc-badge unlinked" title="${a("nfc_link_hint",e)}"
-              @click=${()=>n.openEdit(i)}>
+              @click=${()=>r.openEdit(i)}>
               <ha-icon icon="mdi:nfc-variant"></ha-icon>
             </span>`}
       </div>
       <div class="task-header-actions">
-        ${Be(i)?u:l`<ha-button appearance="accent" variant="success" @click=${()=>n.openComplete(i)}>${a("complete",e)}</ha-button>
-            ${i.allow_skip!==!1?l`<ha-button appearance="outlined" variant="warning" .disabled=${n.actionLoading} @click=${()=>n.promptSkip()}>${a("skip",e)}</ha-button>`:u}
-            ${n.buyPart&&!t?l`<ha-button appearance="outlined" variant="neutral" class="part-order ${r?"cancel":"record"}" .disabled=${n.actionLoading}
-                  title=${r?It(r,e):a("part_order_hint",e)} @click=${()=>n.partOrder?.()}>${r?a("part_order_cancel",e):a("part_order_btn",e)}</ha-button>`:u}`}
+        ${Be(i)?u:l`<ha-button appearance="accent" variant="success" @click=${()=>r.openComplete(i)}>${a("complete",e)}</ha-button>
+            ${i.allow_skip!==!1?l`<ha-button appearance="outlined" variant="warning" .disabled=${r.actionLoading} @click=${()=>r.promptSkip()}>${a("skip",e)}</ha-button>`:u}
+            ${r.buyPart&&!t?l`<ha-button appearance="outlined" variant="neutral" class="part-order ${n?"cancel":"record"}" .disabled=${r.actionLoading}
+                  title=${n?It(n,e):a("part_order_hint",e)} @click=${()=>r.partOrder?.()}>${n?a("part_order_cancel",e):a("part_order_btn",e)}</ha-button>`:u}`}
         <div class="more-menu-wrapper">
-          ${je()?ke(l`<ha-icon-button slot="trigger" .disabled=${n.actionLoading} .label=${a("more_actions",e)} .path=${uc}></ha-icon-button>`,hc(i,n,e)):l`<ha-icon-button .disabled=${n.actionLoading} .label=${a("more_actions",e)} .path=${uc} @click=${()=>n.toggleMoreMenu()}></ha-icon-button>
-              ${n.moreMenuOpen?ht(hc(i,n,e),()=>n.closeMoreMenu()):u}`}
+          ${je()?ke(l`<ha-icon-button slot="trigger" .disabled=${r.actionLoading} .label=${a("more_actions",e)} .path=${bc}></ha-icon-button>`,vc(i,r,e)):l`<ha-icon-button .disabled=${r.actionLoading} .label=${a("more_actions",e)} .path=${bc} @click=${()=>r.toggleMoreMenu()}></ha-icon-button>
+              ${r.moreMenuOpen?ht(vc(i,r,e),()=>r.closeMoreMenu()):u}`}
         </div>
       </div>
     </div>
-  `}function Wp(i){let n=i.lang;return Sn([{key:"overview",label:a("overview",n)},{key:"history",label:a("history",n)},{key:"trace",label:a("beta_trace",n),cls:"trace-tab"}],i.activeTab,e=>i.setActiveTab(e))}function mc(i,n,e,t){let r=t.collapsedSections.has(i);return l`
-    <div class="collapsible ${r?"collapsed":""}">
+  `}function Zp(i){let r=i.lang;return Tn([{key:"overview",label:a("overview",r)},{key:"history",label:a("history",r)},{key:"trace",label:a("beta_trace",r),cls:"trace-tab"}],i.activeTab,e=>i.setActiveTab(e))}function yc(i,r,e,t){let n=t.collapsedSections.has(i);return l`
+    <div class="collapsible ${n?"collapsed":""}">
       <button class="collapsible-head" @click=${()=>t.toggleSection(i)}
-        aria-expanded=${r?"false":"true"}>
-        <ha-icon icon="${r?"mdi:chevron-right":"mdi:chevron-down"}"></ha-icon>
-        <span>${a(n,t.lang)}</span>
+        aria-expanded=${n?"false":"true"}>
+        <ha-icon icon="${n?"mdi:chevron-right":"mdi:chevron-down"}"></ha-icon>
+        <span>${a(r,t.lang)}</span>
       </button>
-      ${r?u:l`<div class="collapsible-body">${e}</div>`}
+      ${n?u:l`<div class="collapsible-body">${e}</div>`}
     </div>
-  `}function Kp(i,n){if(!Pa(i))return u;let e=n.lang,t=i.phase_sequence,r=Ra(i.phase_cursor,t.length),s=new Map;for(let o=i.history.length-1;o>=0;o--){let c=i.history[o];c.phase_id&&c.type==="completed"&&!s.has(c.phase_id)&&s.set(c.phase_id,c.timestamp)}return l`
+  `}function Jp(i,r){if(!Da(i))return u;let e=r.lang,t=i.phase_sequence,n=Ma(i.phase_cursor,t.length),s=new Map;for(let o=i.history.length-1;o>=0;o--){let c=i.history[o];c.phase_id&&c.type==="completed"&&!s.has(c.phase_id)&&s.set(c.phase_id,c.timestamp)}return l`
     <div class="phases-card">
       <div class="phases-card-header">
         <ha-icon icon="mdi:rotate-right"></ha-icon>
@@ -7003,16 +7004,16 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       </div>
       <div class="phases-strip">
         ${t.map((o,c)=>{let d=i.phases?.[o]?.name||o,p=s.get(o);return l`
-            <div class="phase-step ${c===r?"current":""}"
-              title=${c===r?a("phase_current",e):a("phase_set",e)}
-              @click=${()=>{c!==r&&n.setPhaseCursor(c)}}>
+            <div class="phase-step ${c===n?"current":""}"
+              title=${c===n?a("phase_current",e):a("phase_set",e)}
+              @click=${()=>{c!==n&&r.setPhaseCursor(c)}}>
               <span class="phase-step-name">${c+1}. ${d}</span>
-              ${p?l`<span class="phase-step-last">${F(p,e)}</span>`:u}
+              ${p?l`<span class="phase-step-last">${N(p,e)}</span>`:u}
             </div>
           `})}
       </div>
     </div>
-  `}function Gp(i,n){if(!n.features.checklists)return u;let e=Sr(i)?.checklist??(i.checklist||[]);if(e.length===0)return u;let t=n.lang,r=i.checklist_progress||{},s=e.filter(o=>r[o]).length;return l`
+  `}function eu(i,r){if(!r.features.checklists)return u;let e=Tr(i)?.checklist??(i.checklist||[]);if(e.length===0)return u;let t=r.lang,n=i.checklist_progress||{},s=e.filter(o=>n[o]).length;return l`
     <div class="checklist-preview-card">
       <div class="checklist-preview-header">
         <ha-icon icon="mdi:format-list-checks"></ha-icon>
@@ -7020,13 +7021,13 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       </div>
       <ol class="checklist-preview-list">
         ${e.map(o=>l`
-          <li class=${r[o]?"checked":""}>
-            ${X({checked:!!r[o],onChange:c=>n.setChecklistItem(o,c.target.checked)},l`<span>${o}</span>`)}
+          <li class=${n[o]?"checked":""}>
+            ${X({checked:!!n[o],onChange:c=>r.setChecklistItem(o,c.target.checked)},l`<span>${o}</span>`)}
           </li>
         `)}
       </ol>
     </div>
-  `}function Yp(i,n){let e=de(i.documentation_url)?i.documentation_url:null,t=de(n.objectDocUrl)?n.objectDocUrl:null,r=t?null:(n.objectManualDocs||[])[0];if(!i.notes&&!e&&!t&&!r)return u;let s=n.lang;return l`
+  `}function tu(i,r){let e=pe(i.documentation_url)?i.documentation_url:null,t=pe(r.objectDocUrl)?r.objectDocUrl:null,n=t?null:(r.objectManualDocs||[])[0];if(!i.notes&&!e&&!t&&!n)return u;let s=r.lang;return l`
     <div class="task-meta-card">
       ${i.notes?l`
         <div class="task-meta-row">
@@ -7043,23 +7044,23 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       ${t?l`
         <div class="task-meta-row task-meta-link">
           <ha-icon icon="mdi:book-open-variant"></ha-icon>
-          <a href="${t}" target="_blank" rel="noopener noreferrer">${a("documentation_url_label",s)} (${n.objectName})</a>
+          <a href="${t}" target="_blank" rel="noopener noreferrer">${a("documentation_url_label",s)} (${r.objectName})</a>
         </div>
-      `:r?l`
+      `:n?l`
         <div class="task-meta-row task-meta-link">
           <ha-icon icon="mdi:book-open-variant"></ha-icon>
-          <a href="#" title=${r.title}
-            @click=${o=>{o.preventDefault(),n.openManualDoc(r)}}
-            >${a("documentation_url_label",s)} (${n.objectName})</a>
+          <a href="#" title=${n.title}
+            @click=${o=>{o.preventDefault(),r.openManualDoc(n)}}
+            >${a("documentation_url_label",s)} (${r.objectName})</a>
         </div>
       `:u}
     </div>
-  `}function Qp(i,n){let e=n.lang,t=i.average_cost!==void 0?i.average_cost:i.times_performed>0?i.total_cost/i.times_performed:null,r=i.trigger_config,s=i.next_due==null&&r?.type==="due_date"&&i.trigger_current_value!=null,o=s?lt(Date.now()+i.trigger_current_value*864e5+6e4,or()):i.next_due,c=s?us(i.trigger_current_value):i.days_until_due,d=s?r?.trigger_days_before??0:i.warning_days,p=Ri(i,e),h=c!=null?c<0?"overdue":c<=d?"warning":"":"",m=o==null&&(i.days_until_threshold??0)>0?Fo(i.days_until_threshold):null;return l`
+  `}function iu(i,r){let e=r.lang,t=i.average_cost!==void 0?i.average_cost:i.times_performed>0?i.total_cost/i.times_performed:null,n=i.trigger_config,s=i.next_due==null&&n?.type==="due_date"&&i.trigger_current_value!=null,o=s?lt(Date.now()+i.trigger_current_value*864e5+6e4,lr()):i.next_due,c=s?hs(i.trigger_current_value):i.days_until_due,d=s?n?.trigger_days_before??0:i.warning_days,p=Ri(i,e),h=c!=null?c<0?"overdue":c<=d?"warning":"":"",m=o==null&&(i.days_until_threshold??0)>0?Uo(i.days_until_threshold):null;return l`
     <div class="kpi-bar">
       <div class="kpi-card">
         <div class="kpi-label">${a("next_due",e)}</div>
-        <div class="kpi-value">${o?F(o,e):m!==null&&i.threshold_prediction_date?F(i.threshold_prediction_date,e):"\u2014"}</div>
-        ${s?l`<div class="kpi-subtext">${a("kpi_reported_by_sensor",e)}</div>`:m!==null&&i.threshold_prediction_date?l`<div class="kpi-subtext kpi-capital">${a("cal_predicted",e)}</div>`:n.features.schedule_time&&i.schedule_time?l`<div class="kpi-subtext">${a("at_time",e)} ${i.schedule_time}</div>`:u}
+        <div class="kpi-value">${o?N(o,e):m!==null&&i.threshold_prediction_date?N(i.threshold_prediction_date,e):"\u2014"}</div>
+        ${s?l`<div class="kpi-subtext">${a("kpi_reported_by_sensor",e)}</div>`:m!==null&&i.threshold_prediction_date?l`<div class="kpi-subtext kpi-capital">${a("cal_predicted",e)}</div>`:r.features.schedule_time&&i.schedule_time?l`<div class="kpi-subtext">${a("at_time",e)} ${i.schedule_time}</div>`:u}
       </div>
       <div class="kpi-card ${h}">
         <div class="kpi-label">${a("days_until_due",e)}</div>
@@ -7069,122 +7070,122 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       <div class="kpi-card">
         <div class="kpi-label">${p.label}</div>
         <div class="kpi-value">${p.value}</div>
-        ${n.features.adaptive&&i.suggested_interval&&i.suggested_interval!==i.interval_days?l`
+        ${r.features.adaptive&&i.suggested_interval&&i.suggested_interval!==i.interval_days?l`
           <div class="kpi-subtext">${a("recommended",e)}: ${i.suggested_interval}${i.interval_analysis?.confidence_interval_low!=null?` (${i.interval_analysis.confidence_interval_low}\u2013${i.interval_analysis.confidence_interval_high})`:""}</div>
         `:u}
       </div>
       <div class="kpi-card">
         <div class="kpi-label">${a("warning",e)}</div>
-        <div class="kpi-value">${pr(i.warning_days,e)}</div>
+        <div class="kpi-value">${ur(i.warning_days,e)}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">${a("last_performed",e)}</div>
-        <div class="kpi-value">${i.last_performed?F(i.last_performed,e):"\u2014"}</div>
+        <div class="kpi-value">${i.last_performed?N(i.last_performed,e):"\u2014"}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">${a("avg_cost",e)}</div>
-        <div class="kpi-value">${t!=null?Z(t,n.currencySymbol,e):"\u2014"}</div>
+        <div class="kpi-value">${t!=null?J(t,r.currencySymbol,e):"\u2014"}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">${a("avg_duration",e)}</div>
         <div class="kpi-value">${i.average_duration?Ci(Math.round(i.average_duration),e):"\u2014"}</div>
       </div>
     </div>
-  `}function Xp(i,n){let e=n.lang;if(!n.features.adaptive||!i.suggested_interval||i.suggested_interval===i.interval_days)return u;if(n.suggestionDismissed)return u;let t=i.suggested_interval;return l`
+  `}function ru(i,r){let e=r.lang;if(!r.features.adaptive||!i.suggested_interval||i.suggested_interval===i.interval_days)return u;if(r.suggestionDismissed)return u;let t=i.suggested_interval;return l`
     <div class="recommendation-card">
       <h4>${a("suggested_interval",e)}</h4>
-      ${qo(i.interval_days,t,i.interval_confidence||"medium",e)}
+      ${Wo(i.interval_days,t,i.interval_confidence||"medium",e)}
       <div class="recommendation-actions">
-        ${n.isOperator?u:l`<ha-button appearance="filled" class="apply-suggestion"
-              @click=${()=>n.applySuggestion(t)}>
+        ${r.isOperator?u:l`<ha-button appearance="filled" class="apply-suggestion"
+              @click=${()=>r.applySuggestion(t)}>
               ${a("apply_suggestion",e)}
             </ha-button>`}
         <ha-button appearance="plain"
-          @click=${()=>n.reanalyze()}>
+          @click=${()=>r.reanalyze()}>
           ${a("reanalyze",e)}
         </ha-button>
         <ha-button appearance="plain"
-          @click=${()=>n.dismissSuggestion()}>
+          @click=${()=>r.dismissSuggestion()}>
           ${a("dismiss_suggestion",e)}
         </ha-button>
       </div>
     </div>
-  `}function Zp(i,n){let e=n.lang,t=So(i.history).slice(0,3);return t.length===0?u:l`
+  `}function nu(i,r){let e=r.lang,t=Oo(i.history).slice(0,3);return t.length===0?u:l`
     <div class="recent-activities">
       <h3>${a("recent_activities",e)}</h3>
-      ${t.map(r=>Hr(r,n.history,{compact:!0,showEdit:!1}))}
+      ${t.map(n=>zr(n,r.history,{compact:!0,showEdit:!1}))}
       <div class="activity-show-all">
-        <ha-button appearance="plain" @click=${()=>n.setActiveTab("history")}>${a("show_all",e)} →</ha-button>
+        <ha-button appearance="plain" @click=${()=>r.setActiveTab("history")}>${a("show_all",e)} →</ha-button>
       </div>
     </div>
-  `}function Jp(i,n){let e=n.lang,t=n.features.adaptive&&i.suggested_interval&&i.suggested_interval!==i.interval_days,r=n.features.seasonal&&i.seasonal_factor&&i.seasonal_factor!==1,s=t||r,o=n.features.adaptive&&i.interval_analysis?.weibull_beta!=null&&i.interval_analysis?.weibull_eta!=null,c=n.features.seasonal&&(i.seasonal_factors?.length===12||i.interval_analysis?.seasonal_factors?.length===12);return l`
+  `}function su(i,r){let e=r.lang,t=r.features.adaptive&&i.suggested_interval&&i.suggested_interval!==i.interval_days,n=r.features.seasonal&&i.seasonal_factor&&i.seasonal_factor!==1,s=t||n,o=r.features.adaptive&&i.interval_analysis?.weibull_beta!=null&&i.interval_analysis?.weibull_eta!=null,c=r.features.seasonal&&(i.seasonal_factors?.length===12||i.interval_analysis?.seasonal_factors?.length===12);return l`
     <div class="tab-content overview-tab">
-      ${i.battery_fleet_task?l`<maintenance-battery-fleet-section .hass=${n.hass}></maintenance-battery-fleet-section>`:u}
-      ${Qp(i,n)}
-      ${vo(i.upcoming_turns,n.lang,n.getPerson,n.getUserName)}
-      ${Yp(i,n)}
+      ${i.battery_fleet_task?l`<maintenance-battery-fleet-section .hass=${r.hass}></maintenance-battery-fleet-section>`:u}
+      ${iu(i,r)}
+      ${ko(i.upcoming_turns,r.lang,r.getPerson,r.getUserName)}
+      ${tu(i,r)}
       ${i.battery_fleet_task?u:l`
-            ${Ul(i,n.lang)}
-            ${Gl(i,n.sparkline)}
-            ${No(i,e,n.features)}
+            ${Yl(i,r.lang)}
+            ${ec(i,r.sparkline)}
+            ${Vo(i,e,r.features)}
           `}
       <div class="two-column-layout ${s?"":"single-column"}">
         ${s?l`
           <div class="left-column">
-            ${Xp(i,n)}
-            ${Bo(i,e,n.features)}
+            ${ru(i,r)}
+            ${Ko(i,e,r.features)}
           </div>
         `:u}
         <div class="right-column">
-          ${Xl(i,e,n.costDurationToggle,d=>n.setCostDurationToggle(d),n.currencySymbol)}
+          ${rc(i,e,r.costDurationToggle,d=>r.setCostDurationToggle(d),r.currencySymbol)}
         </div>
       </div>
-      ${o?mc("weibull","weibull_reliability_curve",Lo(i,e),n):u}
-      ${c?mc("seasonal","seasonal_chart_title",l`
-            ${Uo(i,e)}
-            <div class="seasonal-actions">
-              <ha-button appearance="plain" @click=${()=>n.openSeasonalOverrides(i)}>
+      ${o?yc("weibull","weibull_reliability_curve",Bo(i,e),r):u}
+      ${c?yc("seasonal","seasonal_chart_title",l`
+            ${Go(i,e)}
+            ${r.isOperator?u:l`<div class="seasonal-actions">
+              <ha-button appearance="plain" @click=${()=>r.openSeasonalOverrides(i)}>
                 ${a("edit_seasonal_overrides",e)}
               </ha-button>
-            </div>
-          `,n):u}
-      ${Kp(i,n)}
-      ${Gp(i,n)}
-      ${Zp(i,n)}
+            </div>`}
+          `,r):u}
+      ${Jp(i,r)}
+      ${eu(i,r)}
+      ${nu(i,r)}
     </div>
-  `}function eu(i,n){return l`
+  `}function au(i,r){return l`
     <div class="tab-content history-tab">
       ${Be(i)?u:l`<div class="history-add-past">
-        <ha-button appearance="plain" class="history-add-past-btn" @click=${()=>n.openComplete(i,{details:!0})}>
+        <ha-button appearance="plain" class="history-add-past-btn" @click=${()=>r.openComplete(i,{details:!0})}>
           <ha-icon icon="mdi:calendar-plus"></ha-icon>
-          ${a("history_add_past",n.lang)}
+          ${a("history_add_past",r.lang)}
         </ha-button>
       </div>`}
-      ${To(i,n.history)}
-      ${jo(i,n.history)}
+      ${Co(i,r.history)}
+      ${Ro(i,r.history)}
     </div>
-  `}function tu(i,n){switch(n.activeTab){case"overview":return Jp(i,n);case"history":return eu(i,n);case"trace":return l`<div class="tab-content trace-tab-content">
-          <maintenance-task-trace .hass=${n.hass} .entryId=${n.entryId} .taskId=${n.taskId} .task=${i}
-            .currencySymbol=${n.currencySymbol} .taskRef=${n.taskRef??null} .userName=${n.getUserName}></maintenance-task-trace>
-        </div>`;default:return u}}function iu(i,n,e){let t=i.mirror_todo_entities??[],r=fo(i,n.mirrorTodoDefault,n.objectMirrorLists,n.todoPersonLists);if(!r.length)return u;let s=r.map(c=>He(n.hass,c)).join(", "),o=t.length?`${a("task_mirror_todo",e)}: ${s}`:a("task_mirror_todo_default",e).replace("{lists}",s);return l`<span class="nfc-badge mirror-badge ${t.length?"":"inherited"}" title=${o}><ha-icon icon="mdi:clipboard-list-outline"></ha-icon></span>`}function gc(i,n){return l`
+  `}function ou(i,r){switch(r.activeTab){case"overview":return su(i,r);case"history":return au(i,r);case"trace":return l`<div class="tab-content trace-tab-content">
+          <maintenance-task-trace .hass=${r.hass} .entryId=${r.entryId} .taskId=${r.taskId} .task=${i}
+            .currencySymbol=${r.currencySymbol} .taskRef=${r.taskRef??null} .userName=${r.getUserName}></maintenance-task-trace>
+        </div>`;default:return u}}function lu(i,r,e){let t=i.mirror_todo_entities??[],n=xo(i,r.mirrorTodoDefault,r.objectMirrorLists,r.todoPersonLists);if(!n.length)return u;let s=n.map(c=>ze(r.hass,c)).join(", "),o=t.length?`${a("task_mirror_todo",e)}: ${s}`:a("task_mirror_todo_default",e).replace("{lists}",s);return l`<span class="nfc-badge mirror-badge ${t.length?"":"inherited"}" title=${o}><ha-icon icon="mdi:clipboard-list-outline"></ha-icon></span>`}function xc(i,r){return l`
     <div class="detail-section">
-      ${Vp(i,n)}
-      ${Wp(n)}
-      ${tu(i,n)}
+      ${Xp(i,r)}
+      ${Zp(r)}
+      ${ou(i,r)}
       <maintenance-task-documents
-        .hass=${n.hass}
-        .entryId=${n.entryId}
-        .taskId=${n.taskId}
-        .canWrite=${!n.isOperator}
+        .hass=${r.hass}
+        .entryId=${r.entryId}
+        .taskId=${r.taskId}
+        .canWrite=${!r.isOperator}
       ></maintenance-task-documents>
     </div>
-  `}var Yi=class extends V{createRenderRoot(){return this}render(){return!this.task||!this.ctx?u:l`${gc(this.task,this.ctx)}`}};_([S({attribute:!1})],Yi.prototype,"task",2),_([S({attribute:!1})],Yi.prototype,"ctx",2);customElements.get("maintenance-task-detail-view")||customElements.define("maintenance-task-detail-view",Yi);var ru=6e4,Ut=i=>`${i.entry_id}|${i.part_id}`;function nu(i,n,e){return i.filter(t=>(n.length===0||n.includes(t.entry_id)||!!t.object_name&&n.includes(t.object_name))&&(!e||t.low))}var De=class extends V{constructor(){super(...arguments);this.objects=[];this.lowOnly=!1;this.find=!0;this.rows=void 0;this.linked=!1;this._own=null;this._query="";this._settings=no;this.form=null;this._loading=!1;this._loadAgain=!1;this._loadedAt=0}get _hosted(){return this.rows!==void 0}connectedCallback(){super.connectedCallback(),this.hass&&!this._loading&&this._load()}updated(e){super.updated(e),vt(this,e),e.has("form")&&this.form&&this.shadowRoot?.querySelector(".form")?.scrollIntoView({block:"nearest"}),!(!e.has("hass")||!this.hass||this._loading)&&(this._loadedAt===0||Date.now()-this._loadedAt>ru)&&this._load()}async _load(){if(this.hass?.connection){if(this._loading){this._loadAgain=!0;return}this._loading=!0;try{let[e,t]=await Promise.all([this._hosted?Promise.resolve(null):this.hass.connection.sendMessagePromise({type:"maintenance_supporter/parts/overview"}),ui(this.hass)]);this._hosted||(this._own=e?.parts??[]),this._settings=t}catch{!this._hosted&&this._own===null&&(this._own=[])}finally{this._loading=!1,this._loadedAt=Date.now()}this._loadAgain&&(this._loadAgain=!1,this._load())}}_shown(){if(this._hosted)return this.rows?{rows:this.rows,code:null}:null;if(this._own===null)return null;let e=nu(this._own,this.objects,this.lowOnly);return Yr(e,this._query,t=>[t.name,t.object_name,t.mpn,t.vendor,t.storage_location])}_setForm(e){let t=this.form;this.form=e,this.dispatchEvent(new CustomEvent("part-form-changed",{detail:e,bubbles:!0,composed:!0})),!(e||!t||t.kind==="uncounted")&&this.updateComplete.then(()=>{[...this.shadowRoot?.querySelectorAll(".row")??[]].find(s=>s.dataset.part===t.key)?.querySelector(t.kind==="buy"?".actions ms-part-purchase":".actions ms-part-use")?.focus()})}_onFind(){let e=this._shown();if(!e?.code||e.rows.length!==1)return;let t=e.rows[0];this._setForm({key:Ut(t),kind:typeof t.stock=="number"?"buy":"uncounted"})}_onQuery(e){this._query=e,this.form?.kind==="uncounted"&&this._setForm(null)}_closeForm(e,t){this.form?.key===e&&this.form.kind===t&&this._setForm(null)}_booked(e,t,r){this._closeForm(t,r),e&&qi(this._query)&&(this._query="",this.updateComplete.then(()=>this.shadowRoot?.querySelector(".find-input")?.focus())),this.dispatchEvent(new CustomEvent("parts-changed",{detail:{bought:e},bubbles:!0,composed:!0})),this._hosted||this._load()}_renderForm(e,t,r){let s={id:e.part_id,unit:e.unit??void 0,package_size:e.package_size??void 0};return Tt(`${Ut(e)}|${t}`,t==="buy"?l`<ms-part-purchase
+  `}var Qi=class extends V{createRenderRoot(){return this}render(){return!this.task||!this.ctx?u:l`${xc(this.task,this.ctx)}`}};_([S({attribute:!1})],Qi.prototype,"task",2),_([S({attribute:!1})],Qi.prototype,"ctx",2);customElements.get("maintenance-task-detail-view")||customElements.define("maintenance-task-detail-view",Qi);var cu=6e4,Ut=i=>`${i.entry_id}|${i.part_id}`;function du(i,r,e){return i.filter(t=>(r.length===0||r.includes(t.entry_id)||!!t.object_name&&r.includes(t.object_name))&&(!e||t.low))}var De=class extends V{constructor(){super(...arguments);this.objects=[];this.lowOnly=!1;this.find=!0;this.rows=void 0;this.linked=!1;this._own=null;this._query="";this._settings=oo;this.form=null;this._loading=!1;this._loadAgain=!1;this._loadedAt=0}get _hosted(){return this.rows!==void 0}connectedCallback(){super.connectedCallback(),this.hass&&!this._loading&&this._load()}updated(e){super.updated(e),vt(this,e),e.has("form")&&this.form&&this.shadowRoot?.querySelector(".form")?.scrollIntoView({block:"nearest"}),!(!e.has("hass")||!this.hass||this._loading)&&(this._loadedAt===0||Date.now()-this._loadedAt>cu)&&this._load()}async _load(){if(this.hass?.connection){if(this._loading){this._loadAgain=!0;return}this._loading=!0;try{let[e,t]=await Promise.all([this._hosted?Promise.resolve(null):this.hass.connection.sendMessagePromise({type:"maintenance_supporter/parts/overview"}),ui(this.hass)]);this._hosted||(this._own=e?.parts??[]),this._settings=t}catch{!this._hosted&&this._own===null&&(this._own=[])}finally{this._loading=!1,this._loadedAt=Date.now()}this._loadAgain&&(this._loadAgain=!1,this._load())}}_shown(){if(this._hosted)return this.rows?{rows:this.rows,code:null}:null;if(this._own===null)return null;let e=du(this._own,this.objects,this.lowOnly);return Qr(e,this._query,t=>[t.name,t.object_name,t.mpn,t.vendor,t.storage_location])}_setForm(e){let t=this.form;this.form=e,this.dispatchEvent(new CustomEvent("part-form-changed",{detail:e,bubbles:!0,composed:!0})),!(e||!t||t.kind==="uncounted")&&this.updateComplete.then(()=>{[...this.shadowRoot?.querySelectorAll(".row")??[]].find(s=>s.dataset.part===t.key)?.querySelector(t.kind==="buy"?".actions ms-part-purchase":".actions ms-part-use")?.focus()})}_onFind(){let e=this._shown();if(!e?.code||e.rows.length!==1)return;let t=e.rows[0];this._setForm({key:Ut(t),kind:typeof t.stock=="number"?"buy":"uncounted"})}_onQuery(e){this._query=e,this.form?.kind==="uncounted"&&this._setForm(null)}_closeForm(e,t){this.form?.key===e&&this.form.kind===t&&this._setForm(null)}_booked(e,t,n){this._closeForm(t,n),e&&Bi(this._query)&&(this._query="",this.updateComplete.then(()=>this.shadowRoot?.querySelector(".find-input")?.focus())),this.dispatchEvent(new CustomEvent("parts-changed",{detail:{bought:e},bubbles:!0,composed:!0})),this._hosted||this._load()}_renderForm(e,t,n){let s={id:e.part_id,unit:e.unit??void 0,package_size:e.package_size??void 0};return Tt(`${Ut(e)}|${t}`,t==="buy"?l`<ms-part-purchase
             form-only
             .hass=${this.hass}
             .entryId=${e.entry_id}
             .sparePart=${{...s,cost:e.cost??void 0,restock_quantity:e.on_order?.quantity??e.restock_quantity??void 0,shelf_life_days:e.shelf_life_days??void 0,reuse:e.reuse??void 0}}
             .currencySymbol=${Qt(this._settings.budget)}
-            ?onUse=${r==="use"}
+            ?onUse=${n==="use"}
             @part-bought=${()=>this._booked(!0,Ut(e),t)}
             @part-form-close=${()=>this._closeForm(Ut(e),t)}
           ></ms-part-purchase>`:l`<ms-part-use
@@ -7192,10 +7193,10 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
             .hass=${this.hass}
             .entryId=${e.entry_id}
             .sparePart=${s}
-            ?notBooked=${r==="use"}
+            ?notBooked=${n==="use"}
             @part-used=${()=>this._booked(!1,Ut(e),t)}
             @part-form-close=${()=>this._closeForm(Ut(e),t)}
-          ></ms-part-use>`)}_renderFormLine(e,t,r,s,o){return t?t!=="uncounted"?l`<div class="form">${this._renderForm(e,t,s)}</div>`:r?u:l`<div class="form not-counted" role="status">${a("parts_code_not_counted",o)}</div>`:u}_renderRow(e,t,r){let s=Ut(e),o=typeof e.stock=="number",c=ri(e,this._settings.partsCostMode,!!e.fleet),d=this.form?.key===s?this.form.kind:null,p=[e.object_name,e.storage_location].filter(Boolean).join(" \xB7 "),h={id:e.part_id,unit:e.unit??void 0,package_size:e.package_size??void 0},m=o?li(e.batches,e.unit,r):u;return l`
+          ></ms-part-use>`)}_renderFormLine(e,t,n,s,o){return t?t!=="uncounted"?l`<div class="form">${this._renderForm(e,t,s)}</div>`:n?u:l`<div class="form not-counted" role="status">${a("parts_code_not_counted",o)}</div>`:u}_renderRow(e,t,n){let s=Ut(e),o=typeof e.stock=="number",c=ri(e,this._settings.partsCostMode,!!e.fleet),d=this.form?.key===s?this.form.kind:null,p=[e.object_name,e.storage_location].filter(Boolean).join(" \xB7 "),h={id:e.part_id,unit:e.unit??void 0,package_size:e.package_size??void 0},m=o?li(e.batches,e.unit,n):u;return l`
       <div class="row ${e.low?"low":""} ${d?"open":""}" data-part=${s}>
         <div class="main">
           ${this.linked?l`<button type="button" class="name link"
@@ -7203,17 +7204,17 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
               >${e.name}</button>`:l`<span class="name">${e.name}</span>`}
           ${p||m!==u?l`<span class="meta">${p?l`<span class="sub">${p}</span>`:u}${m}</span>`:u}
         </div>
-        <div class="stock" title=${e.low&&e.reorder_threshold!=null?`${a("part_reorder_threshold",r)}: ${e.reorder_threshold}`:""}>
+        <div class="stock" title=${e.low&&e.reorder_threshold!=null?`${a("part_reorder_threshold",n)}: ${e.reorder_threshold}`:""}>
           ${e.low?l`<ha-icon class="low-icon" icon="mdi:cart-arrow-down"></ha-icon>`:u}
-          ${o?we(e.stock,e.unit??void 0,r):"\u2014"}
+          ${o?we(e.stock,e.unit??void 0,n):"\u2014"}
         </div>
         ${t&&o?l`<div class="actions"
               @part-form-open=${g=>{this._setForm(d===g.detail.kind?null:{key:s,kind:g.detail.kind})}}>
               ${e.stock>0?l`<ms-part-use ?current=${d==="use"} .hass=${this.hass} .entryId=${e.entry_id} .sparePart=${h}></ms-part-use>`:u}
               <ms-part-purchase ?current=${d==="buy"} .hass=${this.hass} .entryId=${e.entry_id} .sparePart=${h}></ms-part-purchase>
             </div>`:u}
-        ${this._renderFormLine(e,t?d:null,o,c,r)}
-      </div>`}render(){if(!this.hass)return u;let e=K(this.hass),t=kt(this.hass.user,this._settings.access),r=this._shown();return l`
+        ${this._renderFormLine(e,t?d:null,o,c,n)}
+      </div>`}render(){if(!this.hass)return u;let e=G(this.hass),t=kt(this.hass.user,this._settings.access),n=this._shown();return l`
       ${this.find&&!this._hosted?l`<label class="find">
             <ha-icon icon="mdi:barcode-scan"></ha-icon>
             <input
@@ -7228,7 +7229,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
               @keydown=${s=>{s.key==="Enter"&&(s.preventDefault(),this._onFind())}}
             />
           </label>`:u}
-      ${r===null?l`<div class="empty">…</div>`:r.rows.length===0?this._hosted?u:l`<div class="empty">${r.code?a("parts_code_unknown",e).replace("{code}",r.code):this._query.trim()?a("parts_find_none",e):a("parts_card_empty",e)}</div>`:l`<div class="rows">${r.rows.map(s=>this._renderRow(s,t,e))}</div>`}
+      ${n===null?l`<div class="empty">…</div>`:n.rows.length===0?this._hosted?u:l`<div class="empty">${n.code?a("parts_code_unknown",e).replace("{code}",n.code):this._query.trim()?a("parts_find_none",e):a("parts_card_empty",e)}</div>`:l`<div class="rows">${n.rows.map(s=>this._renderRow(s,t,e))}</div>`}
     `}};De.styles=[ci,U`
     :host {
       display: block;
@@ -7412,13 +7413,13 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
         }
       }
     }
-  `],_([S({attribute:!1})],De.prototype,"hass",2),_([S({attribute:!1})],De.prototype,"objects",2),_([S({type:Boolean})],De.prototype,"lowOnly",2),_([S({type:Boolean})],De.prototype,"find",2),_([S({attribute:!1})],De.prototype,"rows",2),_([S({type:Boolean})],De.prototype,"linked",2),_([v()],De.prototype,"_own",2),_([v()],De.prototype,"_query",2),_([v()],De.prototype,"_settings",2),_([S({attribute:!1})],De.prototype,"form",2);customElements.get("maintenance-parts-list")||customElements.define("maintenance-parts-list",De);function _c(i){let n=i._lang;return i._ensureAreaUi(),l`
+  `],_([S({attribute:!1})],De.prototype,"hass",2),_([S({attribute:!1})],De.prototype,"objects",2),_([S({type:Boolean})],De.prototype,"lowOnly",2),_([S({type:Boolean})],De.prototype,"find",2),_([S({attribute:!1})],De.prototype,"rows",2),_([S({type:Boolean})],De.prototype,"linked",2),_([v()],De.prototype,"_own",2),_([v()],De.prototype,"_query",2),_([v()],De.prototype,"_settings",2),_([S({attribute:!1})],De.prototype,"form",2);customElements.get("maintenance-parts-list")||customElements.define("maintenance-parts-list",De);function wc(i){let r=i._lang;return i._ensureAreaUi(),l`
     <div class="sibling-views">
       <button class="sibling-view-chip" @click=${()=>i._showAllObjects()}>
-        <ha-icon icon="mdi:devices"></ha-icon> ${a("all_objects",n)}
+        <ha-icon icon="mdi:devices"></ha-icon> ${a("all_objects",r)}
       </button>
       <button class="sibling-view-chip" @click=${()=>i._showAllParts()}>
-        <ha-icon icon="mdi:package-variant-closed"></ha-icon> ${a("all_parts",n)}
+        <ha-icon icon="mdi:package-variant-closed"></ha-icon> ${a("all_parts",r)}
       </button>
     </div>
     <maintenance-areas-view
@@ -7429,7 +7430,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       @open-area=${e=>i._showArea(e.detail.areaKey)}
       @archived-toggle=${()=>{i._showArchived=!i._showArchived}}
     ></maintenance-areas-view>
-  `}function fc(i){if(!i._selectedAreaId)return u;let n=i._lang;return i._ensureAreaUi(),l`
+  `}function kc(i){if(!i._selectedAreaId)return u;let r=i._lang;return i._ensureAreaUi(),l`
     <maintenance-area-view
       .hass=${i.hass}
       .areaKey=${i._selectedAreaId}
@@ -7440,37 +7441,37 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       @open-object=${e=>i._showObject(e.detail.entryId)}
       @open-task=${e=>i._showTask(e.detail.entryId,e.detail.taskId)}
     ></maintenance-area-view>
-  `}var su=Symbol("controller state changed");function Ot(i,n,e,t){for(let r of t){let s=i[r];Object.defineProperty(i,r,{configurable:!0,enumerable:!0,get:()=>s,set:o=>{Object.is(o,s)||(s=o,n.requestUpdate(`${e}.${r}`,su))}})}}var Tn=class{constructor(n){this.host=n;this.mode=!1;this.selected=new Set;this.objMode=!1;this.objSelected=new Set;this.menuOpen=!1;Ot(this,n,"bulk",["mode","selected","objMode","objSelected","menuOpen"])}key(n){return`${n.entry_id}:${n.task_id}`}toggleMode(){this.mode=!this.mode,this.menuOpen=!1,this.mode||(this.selected=new Set)}toggleRow(n){let e=this.key(n),t=new Set(this.selected);t.has(e)?t.delete(e):t.add(e),this.selected=t}selectAll(n){let e=n.map(r=>this.key(r)),t=e.every(r=>this.selected.has(r));this.selected=t?new Set:new Set(e)}async _runItems(n,e,t,r,s){if(n.length===0)return;this.host._actionLoading=!0;let{done:o,failed:c}=await ma(this.host,n,e);this.host._actionLoading=!1,r(),await this.host._loadData();let d=br(t(o.length),c,this.host._lang);s&&o.length>0?this.host._showUndoToast(d,()=>s(o)):this.host._showToast(d)}_run(n,e,t,r){return this._runItems(n.filter(s=>this.selected.has(this.key(s))),e,t,()=>{this.selected=new Set,this.mode=!1},r)}async move(n){let e=this.host._objects.filter(o=>!o.object.archived_at).sort((o,c)=>(o.object.name||"").localeCompare(c.object.name||""));if(!e.length||this.selected.size===0)return;let r=await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("move_task_title",this.host._lang),message:a("bulk_move_message",this.host._lang),confirmText:a("move_task_title",this.host._lang),inputLabel:a("move_task_target",this.host._lang),inputValue:e[0].entry_id,options:e.map(o=>({value:o.entry_id,label:o.object.name||o.entry_id}))});if(!r?.confirmed||!r.value)return;let s=r.value;await this._run(n.filter(o=>o.entry_id!==s),o=>({type:"maintenance_supporter/task/move",entry_id:o.entry_id,task_id:o.task_id,target_entry_id:s}),o=>G("bulk_moved","bulk_moved_one",o,this.host._lang))}toggleObjMode(){this.objMode=!this.objMode,this.objMode||(this.objSelected=new Set)}toggleObj(n){let e=new Set(this.objSelected);e.has(n)?e.delete(n):e.add(n),this.objSelected=e}objSelectAll(n){let e=n.map(r=>r.entry_id),t=e.length>0&&e.every(r=>this.objSelected.has(r));this.objSelected=t?new Set:new Set(e)}_runObj(n,e,t,r={}){return this._runItems([...this.objSelected],s=>({type:n,entry_id:s,...r}),e,()=>{this.objSelected=new Set,this.objMode=!1},t?s=>{t(s)}:void 0)}async objDelete(){let n=this.objSelected.size;n===0||!await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:a("delete",this.host._lang),message:G("bulk_delete_objects_confirm","bulk_delete_objects_confirm_one",n,this.host._lang),confirmText:a("delete",this.host._lang),danger:!0})||await this._runObj("maintenance_supporter/object/delete",r=>G("bulk_objects_deleted","bulk_objects_deleted_one",r,this.host._lang))}async objArea(){let n=[...this.objSelected];if(n.length===0)return;let e=Object.values(this.host.hass?.areas||{}).sort((o,c)=>o.name.localeCompare(c.name)),r=await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("area",this.host._lang),message:a("bulk_n_selected",this.host._lang).replace("{n}",String(n.length)),confirmText:a("save",this.host._lang),inputLabel:a("area",this.host._lang),inputValue:"",options:[{value:"",label:a("no_area",this.host._lang)},...e.map(o=>({value:o.area_id,label:o.name}))]});if(!r?.confirmed)return;let s=new Map(n.map(o=>[o,this.host._getObject(o)?.object.area_id??null]));this._runObj("maintenance_supporter/object/update",o=>G("bulk_objects_area","bulk_objects_area_one",o,this.host._lang),async o=>{for(let c of o)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/object/update",entry_id:c,area_id:s.get(c)??null})}catch{}await this.host._loadData()},{area_id:r.value||null})}objArchive(){this._runObj("maintenance_supporter/object/archive",n=>G("bulk_objects_archived","bulk_objects_archived_one",n,this.host._lang),async n=>{for(let e of n)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/object/unarchive",entry_id:e,undo:!0})}catch{}await this.host._loadData()})}renderObjBar(n,e){let t=this.objSelected.size,r=n.length>0&&n.every(s=>this.objSelected.has(s.entry_id));return l`
+  `}var pu=Symbol("controller state changed");function Ot(i,r,e,t){for(let n of t){let s=i[n];Object.defineProperty(i,n,{configurable:!0,enumerable:!0,get:()=>s,set:o=>{Object.is(o,s)||(s=o,r.requestUpdate(`${e}.${n}`,pu))}})}}var jn=class{constructor(r){this.host=r;this.mode=!1;this.selected=new Set;this.objMode=!1;this.objSelected=new Set;this.menuOpen=!1;Ot(this,r,"bulk",["mode","selected","objMode","objSelected","menuOpen"])}key(r){return`${r.entry_id}:${r.task_id}`}_ticked(r){return r.filter(e=>this.selected.has(this.key(e)))}_tickedObjs(r){return r.map(e=>e.entry_id).filter(e=>this.objSelected.has(e))}toggleMode(){this.mode=!this.mode,this.menuOpen=!1,this.mode||(this.selected=new Set)}toggleRow(r){let e=this.key(r),t=new Set(this.selected);t.has(e)?t.delete(e):t.add(e),this.selected=t}selectAll(r){let e=r.map(n=>this.key(n)),t=e.every(n=>this.selected.has(n));this.selected=t?new Set:new Set(e)}async _runItems(r,e,t,n,s){if(r.length===0)return;this.host._actionLoading=!0;let{done:o,failed:c}=await _a(this.host,r,e);this.host._actionLoading=!1,n(),await this.host._loadData();let d=vr(t(o.length),c,this.host._lang);s&&o.length>0?this.host._showUndoToast(d,()=>s(o)):this.host._showToast(d)}_run(r,e,t,n){return this._runItems(this._ticked(r),e,t,()=>{this.selected=new Set,this.mode=!1},n)}async move(r){let e=this.host._objects.filter(o=>!o.object.archived_at).sort((o,c)=>(o.object.name||"").localeCompare(c.object.name||""));if(!e.length||this._ticked(r).length===0)return;let n=await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("move_task_title",this.host._lang),message:a("bulk_move_message",this.host._lang),confirmText:a("move_task_title",this.host._lang),inputLabel:a("move_task_target",this.host._lang),inputValue:e[0].entry_id,options:e.map(o=>({value:o.entry_id,label:o.object.name||o.entry_id}))});if(!n?.confirmed||!n.value)return;let s=n.value;await this._run(r.filter(o=>o.entry_id!==s),o=>({type:"maintenance_supporter/task/move",entry_id:o.entry_id,task_id:o.task_id,target_entry_id:s}),o=>K("bulk_moved","bulk_moved_one",o,this.host._lang))}toggleObjMode(){this.objMode=!this.objMode,this.objMode||(this.objSelected=new Set)}toggleObj(r){let e=new Set(this.objSelected);e.has(r)?e.delete(r):e.add(r),this.objSelected=e}objSelectAll(r){let e=r.map(n=>n.entry_id),t=e.length>0&&e.every(n=>this.objSelected.has(n));this.objSelected=t?new Set:new Set(e)}_runObj(r,e,t,n,s={}){return this._runItems(r,o=>({type:e,entry_id:o,...s}),t,()=>{this.objSelected=new Set,this.objMode=!1},n?o=>{n(o)}:void 0)}async objDelete(r){let e=this._tickedObjs(r),t=e.length;t===0||!await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:a("delete",this.host._lang),message:K("bulk_delete_objects_confirm","bulk_delete_objects_confirm_one",t,this.host._lang),confirmText:a("delete",this.host._lang),danger:!0})||await this._runObj(e,"maintenance_supporter/object/delete",o=>K("bulk_objects_deleted","bulk_objects_deleted_one",o,this.host._lang))}async objArea(r){let e=this._tickedObjs(r);if(e.length===0)return;let t=Object.values(this.host.hass?.areas||{}).sort((c,d)=>c.name.localeCompare(d.name)),s=await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("area",this.host._lang),message:a("bulk_n_selected",this.host._lang).replace("{n}",String(e.length)),confirmText:a("save",this.host._lang),inputLabel:a("area",this.host._lang),inputValue:"",options:[{value:"",label:a("no_area",this.host._lang)},...t.map(c=>({value:c.area_id,label:c.name}))]});if(!s?.confirmed)return;let o=new Map(e.map(c=>[c,this.host._getObject(c)?.object.area_id??null]));this._runObj(e,"maintenance_supporter/object/update",c=>K("bulk_objects_area","bulk_objects_area_one",c,this.host._lang),async c=>{for(let d of c)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/object/update",entry_id:d,area_id:o.get(d)??null})}catch{}await this.host._loadData()},{area_id:s.value||null})}objArchive(r){this._runObj(this._tickedObjs(r),"maintenance_supporter/object/archive",e=>K("bulk_objects_archived","bulk_objects_archived_one",e,this.host._lang),async e=>{for(let t of e)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/object/unarchive",entry_id:t,undo:!0})}catch{}await this.host._loadData()})}renderObjBar(r,e){let t=this._tickedObjs(r).length,n=r.length>0&&r.every(s=>this.objSelected.has(s.entry_id));return l`
       <div class="bulk-bar obj-bulk-bar">
-        ${X({cls:"bulk-selectall",checked:r,onChange:()=>this.objSelectAll(n)},l`${a("bulk_select_all",e)}`)}
+        ${X({cls:"bulk-selectall",checked:n,onChange:()=>this.objSelectAll(r)},l`${a("bulk_select_all",e)}`)}
         <span class="bulk-count">${a("bulk_n_selected",e).replace("{n}",String(t))}</span>
         <span class="bulk-actions">
-          <ha-button appearance="plain" class="obj-bulk-area" .disabled=${t===0||this.host._actionLoading} @click=${()=>{this.objArea()}}>
+          <ha-button appearance="plain" class="obj-bulk-area" .disabled=${t===0||this.host._actionLoading} @click=${()=>{this.objArea(r)}}>
             <ha-icon icon="mdi:floor-plan"></ha-icon> ${a("area",e)}…
           </ha-button>
-          <ha-button appearance="plain" class="obj-bulk-archive" .disabled=${t===0||this.host._actionLoading} @click=${()=>this.objArchive()}>
+          <ha-button appearance="plain" class="obj-bulk-archive" .disabled=${t===0||this.host._actionLoading} @click=${()=>this.objArchive(r)}>
             <ha-icon icon="mdi:archive-outline"></ha-icon> ${a("archive",e)}
           </ha-button>
-          <ha-button appearance="filled" variant="danger" class="obj-bulk-delete" .disabled=${t===0||this.host._actionLoading} @click=${()=>this.objDelete()}>
+          <ha-button appearance="filled" variant="danger" class="obj-bulk-delete" .disabled=${t===0||this.host._actionLoading} @click=${()=>this.objDelete(r)}>
             <ha-icon icon="mdi:delete-outline"></ha-icon> ${a("delete",e)}
           </ha-button>
         </span>
       </div>
-    `}complete(n){let e=this.host._lang,t=n.filter(c=>this.selected.has(this.key(c))),r=t.filter(c=>et(c)).length,s=r?a("bulk_left_self",e).replace("{n}",String(r)):"";if(r&&r===t.length){this.host._showToast(s);return}let o=`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`;this._run(n.filter(c=>!et(c)),c=>({type:"maintenance_supporter/task/complete",entry_id:c.entry_id,task_id:c.task_id,batch:o}),c=>{let d=G("bulk_completed","bulk_completed_one",c,e);return s?`${d} \xB7 ${s}`:d},c=>{this._undoCompleted(c,o)})}async _undoCompleted(n,e){let t=this.host._lang,r=[],s=0,o=!1;this.host._actionLoading=!0;for(let d of[...n].reverse()){let p="",h=await B(this.host,{type:"maintenance_supporter/task/undo",entry_id:d.entry_id,task_id:d.task_id,batch:e},{onError:m=>{p=m}});h===void 0?r.push({item:d,message:p}):(s+=1,h?.action_ran&&(o=!0))}this.host._actionLoading=!1,await this.host._loadData();let c=a(o?"bulk_undone_action_ran":"bulk_undone",t).replace("{n}",String(s));this.host._showToast(br(c,r,t))}archive(n){this._run(n,e=>({type:"maintenance_supporter/task/archive",entry_id:e.entry_id,task_id:e.task_id}),e=>G("bulk_archived","bulk_archived_one",e,this.host._lang),async e=>{for(let t of e)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/unarchive",entry_id:t.entry_id,task_id:t.task_id,undo:!0})}catch{}await this.host._loadData()})}async edit(n,e){let t=e.filter(c=>this.selected.has(this.key(c)));if(t.length===0)return;let r=await this.host._ui("maintenance-bulk-edit-dialog"),s=this.host._userService?await this.host._userService.getUsers():[],o=await r?.open(n,t,s);o&&await this._sendUpdate(t.map(c=>({entry_id:c.entry_id,task_id:c.task_id})),o)}async _sendUpdate(n,e){let t=await B(this.host,{type:"maintenance_supporter/tasks/update_many",items:n,...e?{changes:e}:{}},{busy:c=>{this.host._actionLoading=c},onError:c=>this.host._showToast(c)});if(!t)return;let r=e===null;r||(this.selected=new Set,this.mode=!1),await this.host._loadData();let s=ga(t.failed,this.host._lang),o=br(G("bulk_updated","bulk_updated_one",t.updated.length,this.host._lang),s,this.host._lang);!r&&t.previous.length>0?this.host._showUndoToast(o,()=>{this._sendUpdate(t.previous,null)}):this.host._showToast(o)}async pause(n){let e=n.filter(s=>this.selected.has(this.key(s))&&s.status!=="paused");if(e.length===0)return;let r=await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("pause_task",this.host._lang),message:a("pause_task_prompt",this.host._lang),confirmText:a("pause_task",this.host._lang),inputLabel:a("pause_until_label",this.host._lang),inputType:"date"});r?.confirmed&&this._run(e,s=>({type:"maintenance_supporter/task/pause",entry_id:s.entry_id,task_id:s.task_id,...r.value?{until:r.value}:{}}),s=>G("bulk_paused","bulk_paused_one",s,this.host._lang),async s=>{for(let o of s)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/resume",entry_id:o.entry_id,task_id:o.task_id,undo:!0})}catch{}await this.host._loadData()})}resume(n){this._run(n.filter(e=>e.status==="paused"),e=>({type:"maintenance_supporter/task/resume",entry_id:e.entry_id,task_id:e.task_id}),e=>G("bulk_resumed","bulk_resumed_one",e,this.host._lang))}renderBar(n,e){let t=this.selected.size,r=n.length>0&&n.every(s=>this.selected.has(this.key(s)));return l`
+    `}complete(r){let e=this.host._lang,t=this._ticked(r),n=t.filter(c=>et(c)).length,s=n?a("bulk_left_self",e).replace("{n}",String(n)):"";if(n&&n===t.length){this.host._showToast(s);return}let o=`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`;this._run(r.filter(c=>!et(c)),c=>({type:"maintenance_supporter/task/complete",entry_id:c.entry_id,task_id:c.task_id,batch:o}),c=>{let d=K("bulk_completed","bulk_completed_one",c,e);return s?`${d} \xB7 ${s}`:d},c=>{this._undoCompleted(c,o)})}async _undoCompleted(r,e){let t=this.host._lang,n=[],s=0,o=!1;this.host._actionLoading=!0;for(let d of[...r].reverse()){let p="",h=await B(this.host,{type:"maintenance_supporter/task/undo",entry_id:d.entry_id,task_id:d.task_id,batch:e},{onError:m=>{p=m}});h===void 0?n.push({item:d,message:p}):(s+=1,h?.action_ran&&(o=!0))}this.host._actionLoading=!1,await this.host._loadData();let c=a(o?"bulk_undone_action_ran":"bulk_undone",t).replace("{n}",String(s));this.host._showToast(vr(c,n,t))}archive(r){this._run(r,e=>({type:"maintenance_supporter/task/archive",entry_id:e.entry_id,task_id:e.task_id}),e=>K("bulk_archived","bulk_archived_one",e,this.host._lang),async e=>{for(let t of e)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/unarchive",entry_id:t.entry_id,task_id:t.task_id,undo:!0})}catch{}await this.host._loadData()})}async edit(r,e){let t=this._ticked(e);if(t.length===0)return;let n=await this.host._ui("maintenance-bulk-edit-dialog"),s=this.host._userService?await this.host._userService.getUsers():[],o=await n?.open(r,t,s);o&&await this._sendUpdate(t.map(c=>({entry_id:c.entry_id,task_id:c.task_id})),o)}async _sendUpdate(r,e){let t=await B(this.host,{type:"maintenance_supporter/tasks/update_many",items:r,...e?{changes:e}:{}},{busy:c=>{this.host._actionLoading=c},onError:c=>this.host._showToast(c)});if(!t)return;let n=e===null;n||(this.selected=new Set,this.mode=!1),await this.host._loadData();let s=fa(t.failed,this.host._lang),o=vr(K("bulk_updated","bulk_updated_one",t.updated.length,this.host._lang),s,this.host._lang);!n&&t.previous.length>0?this.host._showUndoToast(o,()=>{this._sendUpdate(t.previous,null)}):this.host._showToast(o)}async pause(r){let e=this._ticked(r).filter(s=>s.status!=="paused");if(e.length===0)return;let n=await this.host.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("pause_task",this.host._lang),message:a("pause_task_prompt",this.host._lang),confirmText:a("pause_task",this.host._lang),inputLabel:a("pause_until_label",this.host._lang),inputType:"date"});n?.confirmed&&this._run(e,s=>({type:"maintenance_supporter/task/pause",entry_id:s.entry_id,task_id:s.task_id,...n.value?{until:n.value}:{}}),s=>K("bulk_paused","bulk_paused_one",s,this.host._lang),async s=>{for(let o of s)try{await this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/task/resume",entry_id:o.entry_id,task_id:o.task_id,undo:!0})}catch{}await this.host._loadData()})}resume(r){this._run(r.filter(e=>e.status==="paused"),e=>({type:"maintenance_supporter/task/resume",entry_id:e.entry_id,task_id:e.task_id}),e=>K("bulk_resumed","bulk_resumed_one",e,this.host._lang))}renderBar(r,e){let t=this._ticked(r).length,n=r.length>0&&r.every(s=>this.selected.has(this.key(s)));return l`
       <div class="bulk-bar">
-        ${X({cls:"bulk-selectall",checked:r,onChange:()=>this.selectAll(n)},l`${a("bulk_select_all",e)}`)}
+        ${X({cls:"bulk-selectall",checked:n,onChange:()=>this.selectAll(r)},l`${a("bulk_select_all",e)}`)}
         <span class="bulk-count">${a("bulk_n_selected",e).replace("{n}",String(t))}</span>
         <span class="bulk-actions">
           <ha-button appearance="filled" .disabled=${t===0||this.host._actionLoading}
-            @click=${()=>this.complete(n)}>
+            @click=${()=>this.complete(r)}>
             <ha-icon icon="mdi:check"></ha-icon> ${a("complete",e)}
           </ha-button>
           <ha-button appearance="plain" .disabled=${t===0||this.host._actionLoading}
-            @click=${()=>this.archive(n)}>
+            @click=${()=>this.archive(r)}>
             <ha-icon icon="mdi:archive-outline"></ha-icon> ${a("archive",e)}
           </ha-button>
           <span class="bulk-more-wrapper">
-            ${(()=>{let s=[{label:a("move_task",e),cls:"bulk-move",action:()=>{this.move(n)}},{label:`${a("bulk_assign",e)}\u2026`,cls:"bulk-assign",action:()=>{this.edit("assign",n)}},{label:`${a("labels",e)}\u2026`,cls:"bulk-labels",action:()=>{this.edit("labels",n)}},{label:`${a("edit",e)}\u2026`,cls:"bulk-edit",action:()=>{this.edit("edit",n)}},{label:`${a("pause_task",e)}\u2026`,cls:"bulk-pause",action:()=>{this.pause(n)}},{label:a("resume_task",e),cls:"bulk-resume",action:()=>this.resume(n)}],o=t===0||this.host._actionLoading;return je()?ke(l`<ha-button slot="trigger" appearance="plain" class="bulk-more" title=${a("more_actions",e)} aria-label=${a("more_actions",e)} .disabled=${o}>
+            ${(()=>{let s=[{label:a("move_task",e),cls:"bulk-move",action:()=>{this.move(r)}},{label:`${a("bulk_assign",e)}\u2026`,cls:"bulk-assign",action:()=>{this.edit("assign",r)}},{label:`${a("labels",e)}\u2026`,cls:"bulk-labels",action:()=>{this.edit("labels",r)}},{label:`${a("edit",e)}\u2026`,cls:"bulk-edit",action:()=>{this.edit("edit",r)}},{label:`${a("pause_task",e)}\u2026`,cls:"bulk-pause",action:()=>{this.pause(r)}},{label:a("resume_task",e),cls:"bulk-resume",action:()=>this.resume(r)}],o=t===0||this.host._actionLoading;return je()?ke(l`<ha-button slot="trigger" appearance="plain" class="bulk-more" title=${a("more_actions",e)} aria-label=${a("more_actions",e)} .disabled=${o}>
                     <ha-icon icon="mdi:dots-vertical"></ha-icon>
                   </ha-button>`,s):l`<ha-button appearance="plain" class="bulk-more" title=${a("more_actions",e)} aria-label=${a("more_actions",e)} .disabled=${o}
                     @click=${c=>{c.stopPropagation(),this.menuOpen=!this.menuOpen}}>
@@ -7480,18 +7481,18 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
           </span>
         </span>
       </div>
-    `}};var au=2,jn=i=>i.length>=au||i.length>0&&Ns(i),ou=250,Vt={objects:6,tasks:10,parts:6,documents:8,history:6},En=class{constructor(n){this.host=n;this.open=!1;this.query="";this.active=0;this.remote=null;this.timer=null;this._seq=0;this._onKeydown=n=>{if(n.key==="/"&&!n.ctrlKey&&!n.metaKey&&!n.altKey&&!this.open){if(Er(n))return;n.preventDefault(),this.show();return}if(!this.open)return;let e=this.results;if(n.key==="Escape")n.preventDefault(),this.close();else if(n.key==="ArrowDown")n.preventDefault(),this.active=Math.min(this.active+1,e.length-1);else if(n.key==="ArrowUp")n.preventDefault(),this.active=Math.max(this.active-1,0);else if(n.key==="Enter"){n.preventDefault();let t=e[this.active];t&&this._select(t)}};n.addController(this),Ot(this,n,"palette",["open","query","active","remote"])}hostConnected(){window.addEventListener("keydown",this._onKeydown)}hostDisconnected(){window.removeEventListener("keydown",this._onKeydown),this.timer&&(clearTimeout(this.timer),this.timer=null)}show(){this.query="",this.active=0,this.open=!0,this.remote=null,this.host.updateComplete.then(()=>{this.host.shadowRoot?.querySelector(".palette-input")?.focus()})}close(){this.open=!1,this.query="",this.remote=null,this.timer&&(clearTimeout(this.timer),this.timer=null)}_onInput(n){this.query=n,this.active=0,this.timer&&clearTimeout(this.timer);let e=n.trim();if(!jn(e)){this.remote=null;return}this.timer=setTimeout(()=>{this.timer=null;let t=++this._seq;this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/search",query:e,limit:Vt.documents}).then(r=>{t!==this._seq||!this.open||(this.remote={query:e,documents:r.documents||[],history:r.history||[]})}).catch(()=>{t!==this._seq||!this.open||(this.remote={query:e,documents:[],history:[]})})},ou)}get results(){let n=this.host._lang,e=this.query.trim();if(!jn(e)&&!nr(e))return[];let t=rr(e);if(!t.length)return[];let r=[],s=[],o=[],c=nr(e);if(c){for(let m of this.host._objects){let g=m.object;if(g.ref_no!==c.object)continue;let f=Ae(g),k=(w,T)=>w?[T,a("archived",n)].filter(Boolean).join(" \xB7 "):T;c.task==null&&r.push({kind:"object",entryId:m.entry_id,label:g.name||"",sub:k(g.archived,a("object",n)),score:1e3,icon:"mdi:package-variant-closed",ref:f});for(let w of m.tasks)c.task!=null&&w.ref_no!==c.task||s.push({kind:"task",entryId:m.entry_id,taskId:w.id,label:w.name||"",sub:k(w.archived||g.archived,g.name||""),score:c.task==null?900:1e3,icon:"mdi:clipboard-check-outline",ref:Fe(g,w)})}if(r.length||s.length){let m=this.remote&&this.remote.query===e?this.remote:null,g=[...r,...s.slice(0,Vt.tasks)];for(let f of m?.history.slice(0,1)??[])g.push({kind:"history",entryId:f.entry_id,taskId:f.task_id,label:f.task_name||"",sub:[f.object_name,f.timestamp?F(f.timestamp,n):""].filter(Boolean).join(" \xB7 "),snippet:f.snippet||"",score:f.score,icon:"mdi:note-text-outline",ref:f.ref??null});return g}}for(let m of this.host._objects){let g=m.object;if(g.archived)continue;let f=g.name||"",k=Gt(t,[{text:f,weight:3},{text:g.manufacturer,weight:2},{text:g.model,weight:2},{text:g.serial_number,weight:2},{text:g.notes,weight:1}]);if(k>0){let w=[g.manufacturer,g.model].filter(Boolean).join(" ");r.push({kind:"object",entryId:m.entry_id,label:f,sub:w||a("object",n),score:k,icon:"mdi:package-variant-closed",ref:Ae(g)})}for(let w of m.tasks){if(w.archived)continue;let T=(w.labels||[]).join(" "),x=Gt(t,[{text:w.name,weight:3},{text:f,weight:2},{text:T,weight:2},{text:w.notes,weight:1}]);if(x>0){let b=(w.labels||[]).length?`  #${(w.labels||[]).join(" #")}`:"";s.push({kind:"task",entryId:m.entry_id,taskId:w.id,label:w.name||"",sub:f+b,score:x,icon:"mdi:clipboard-check-outline",ref:Fe(g,w)})}}for(let w of m.parts||[]){let T=Gt(t,[{text:w.name,weight:3},{text:w.mpn,weight:2},{text:w.vendor,weight:1},{text:w.storage_location,weight:1},{text:w.notes,weight:1},{text:[w.gtin,...w.alt_gtins??[]].filter(Boolean).join(" "),weight:2}]);T>0&&o.push({kind:"part",entryId:m.entry_id,label:w.name||"",sub:[f,w.mpn].filter(Boolean).join(" \xB7 "),score:T,icon:"mdi:cog-outline"})}}let d=(m,g)=>g.score-m.score||m.label.localeCompare(g.label),p=[...r.sort(d).slice(0,Vt.objects),...s.sort(d).slice(0,Vt.tasks),...o.sort(d).slice(0,Vt.parts)],h=this.remote&&this.remote.query===e?this.remote:null;if(h){let m=h.documents.slice(0,Vt.documents);for(let g of[...m.filter(f=>f.match!=="content"),...m.filter(f=>f.match==="content")])p.push({kind:g.match==="content"?"content":"document",entryId:g.entry_id,docId:g.id,docKind:g.kind,url:g.url,page:g.page??null,label:_e(g),sub:g.object_name||"",snippet:g.snippet||"",score:g.score,icon:g.kind==="weblink"?"mdi:link-variant":"mdi:file-document-outline"});for(let g of h.history.slice(0,Vt.history))p.push({kind:"history",entryId:g.entry_id,taskId:g.task_id,label:g.task_name||"",ref:g.ref??null,sub:[g.object_name,g.timestamp?F(g.timestamp,n):""].filter(Boolean).join(" \xB7 "),snippet:g.snippet||"",score:g.score,icon:g.type==="skipped"?"mdi:skip-next-circle-outline":"mdi:note-text-outline"})}return p}_select(n){let e=this.query.trim();switch(this.close(),n.kind){case"task":n.taskId&&this.host._showTask(n.entryId,n.taskId);return;case"history":if(!n.taskId)return;this.host._showTask(n.entryId,n.taskId),this.host._activeTab="history",this.host._historySearch=e;return;case"document":case"content":n.docKind==="weblink"?de(n.url)&&window.open(n.url,"_blank","noopener"):n.docId&&Qe(this.host.hass,n.docId,n.page?`#page=${n.page}`:"").catch(()=>{}),this.host._showObject(n.entryId,"documents");return;case"part":this.host._showObject(n.entryId,"parts");return;default:this.host._showObject(n.entryId)}}render(){if(!this.open)return u;let n=this.host._lang,e=this.results,t=this.query.trim(),r={object:a("objects",n),task:a("tasks",n),part:a("search_group_parts",n),document:a("documents",n),content:a("search_group_content",n),history:a("search_group_history",n)},s=jn(t)&&(!this.remote||this.remote.query!==t),o=null;return l`
+    `}};var uu=2,En=i=>i.length>=uu||i.length>0&&Bs(i),hu=250,Vt={objects:6,tasks:10,parts:6,documents:8,history:6},On=class{constructor(r){this.host=r;this.open=!1;this.query="";this.active=0;this.remote=null;this.timer=null;this._seq=0;this._onKeydown=r=>{if(r.key==="/"&&!r.ctrlKey&&!r.metaKey&&!r.altKey&&!this.open){if(Or(r))return;r.preventDefault(),this.show();return}if(!this.open)return;let e=this.results;if(r.key==="Escape")r.preventDefault(),this.close();else if(r.key==="ArrowDown")r.preventDefault(),this.active=Math.min(this.active+1,e.length-1);else if(r.key==="ArrowUp")r.preventDefault(),this.active=Math.max(this.active-1,0);else if(r.key==="Enter"){r.preventDefault();let t=e[this.active];t&&this._select(t)}};r.addController(this),Ot(this,r,"palette",["open","query","active","remote"])}hostConnected(){window.addEventListener("keydown",this._onKeydown)}hostDisconnected(){window.removeEventListener("keydown",this._onKeydown),this.timer&&(clearTimeout(this.timer),this.timer=null)}show(){this.query="",this.active=0,this.open=!0,this.remote=null,this.host.updateComplete.then(()=>{this.host.shadowRoot?.querySelector(".palette-input")?.focus()})}close(){this.open=!1,this.query="",this.remote=null,this.timer&&(clearTimeout(this.timer),this.timer=null)}_onInput(r){this.query=r,this.active=0,this.timer&&clearTimeout(this.timer);let e=r.trim();if(!En(e)){this.remote=null;return}this.timer=setTimeout(()=>{this.timer=null;let t=++this._seq;this.host.hass.connection.sendMessagePromise({type:"maintenance_supporter/search",query:e,limit:Vt.documents}).then(n=>{t!==this._seq||!this.open||(this.remote={query:e,documents:n.documents||[],history:n.history||[]})}).catch(()=>{t!==this._seq||!this.open||(this.remote={query:e,documents:[],history:[]})})},hu)}get results(){let r=this.host._lang,e=this.query.trim();if(!En(e)&&!sr(e))return[];let t=nr(e);if(!t.length)return[];let n=[],s=[],o=[],c=sr(e);if(c){for(let m of this.host._objects){let g=m.object;if(g.ref_no!==c.object)continue;let f=Ie(g),w=(k,T)=>k?[T,a("archived",r)].filter(Boolean).join(" \xB7 "):T;c.task==null&&n.push({kind:"object",entryId:m.entry_id,label:g.name||"",sub:w(g.archived,a("object",r)),score:1e3,icon:"mdi:package-variant-closed",ref:f});for(let k of m.tasks)c.task!=null&&k.ref_no!==c.task||s.push({kind:"task",entryId:m.entry_id,taskId:k.id,label:k.name||"",sub:w(k.archived||g.archived,g.name||""),score:c.task==null?900:1e3,icon:"mdi:clipboard-check-outline",ref:Ne(g,k)})}if(n.length||s.length){let m=this.remote&&this.remote.query===e?this.remote:null,g=[...n,...s.slice(0,Vt.tasks)];for(let f of m?.history.slice(0,1)??[])g.push({kind:"history",entryId:f.entry_id,taskId:f.task_id,label:f.task_name||"",sub:[f.object_name,f.timestamp?N(f.timestamp,r):""].filter(Boolean).join(" \xB7 "),snippet:f.snippet||"",score:f.score,icon:"mdi:note-text-outline",ref:f.ref??null});return g}}for(let m of this.host._objects){let g=m.object;if(g.archived)continue;let f=g.name||"",w=Gt(t,[{text:f,weight:3},{text:g.manufacturer,weight:2},{text:g.model,weight:2},{text:g.serial_number,weight:2},{text:g.notes,weight:1}]);if(w>0){let k=[g.manufacturer,g.model].filter(Boolean).join(" ");n.push({kind:"object",entryId:m.entry_id,label:f,sub:k||a("object",r),score:w,icon:"mdi:package-variant-closed",ref:Ie(g)})}for(let k of m.tasks){if(k.archived)continue;let T=(k.labels||[]).join(" "),y=Gt(t,[{text:k.name,weight:3},{text:f,weight:2},{text:T,weight:2},{text:k.notes,weight:1}]);if(y>0){let b=(k.labels||[]).length?`  #${(k.labels||[]).join(" #")}`:"";s.push({kind:"task",entryId:m.entry_id,taskId:k.id,label:k.name||"",sub:f+b,score:y,icon:"mdi:clipboard-check-outline",ref:Ne(g,k)})}}for(let k of m.parts||[]){let T=Gt(t,[{text:k.name,weight:3},{text:k.mpn,weight:2},{text:k.vendor,weight:1},{text:k.storage_location,weight:1},{text:k.notes,weight:1},{text:[k.gtin,...k.alt_gtins??[]].filter(Boolean).join(" "),weight:2}]);T>0&&o.push({kind:"part",entryId:m.entry_id,label:k.name||"",sub:[f,k.mpn].filter(Boolean).join(" \xB7 "),score:T,icon:"mdi:cog-outline"})}}let d=(m,g)=>g.score-m.score||m.label.localeCompare(g.label),p=[...n.sort(d).slice(0,Vt.objects),...s.sort(d).slice(0,Vt.tasks),...o.sort(d).slice(0,Vt.parts)],h=this.remote&&this.remote.query===e?this.remote:null;if(h){let m=h.documents.slice(0,Vt.documents);for(let g of[...m.filter(f=>f.match!=="content"),...m.filter(f=>f.match==="content")])p.push({kind:g.match==="content"?"content":"document",entryId:g.entry_id,docId:g.id,docKind:g.kind,url:g.url,page:g.page??null,label:fe(g),sub:g.object_name||"",snippet:g.snippet||"",score:g.score,icon:g.kind==="weblink"?"mdi:link-variant":"mdi:file-document-outline"});for(let g of h.history.slice(0,Vt.history))p.push({kind:"history",entryId:g.entry_id,taskId:g.task_id,label:g.task_name||"",ref:g.ref??null,sub:[g.object_name,g.timestamp?N(g.timestamp,r):""].filter(Boolean).join(" \xB7 "),snippet:g.snippet||"",score:g.score,icon:g.type==="skipped"?"mdi:skip-next-circle-outline":"mdi:note-text-outline"})}return p}_select(r){let e=this.query.trim();switch(this.close(),r.kind){case"task":r.taskId&&this.host._showTask(r.entryId,r.taskId);return;case"history":if(!r.taskId)return;this.host._showTask(r.entryId,r.taskId),this.host._activeTab="history",this.host._historySearch=e;return;case"document":case"content":r.docKind==="weblink"?pe(r.url)&&window.open(r.url,"_blank","noopener"):r.docId&&Qe(this.host.hass,r.docId,r.page?`#page=${r.page}`:"").catch(()=>{}),this.host._showObject(r.entryId,"documents");return;case"part":this.host._showObject(r.entryId,"parts");return;default:this.host._showObject(r.entryId)}}render(){if(!this.open)return u;let r=this.host._lang,e=this.results,t=this.query.trim(),n={object:a("objects",r),task:a("tasks",r),part:a("search_group_parts",r),document:a("documents",r),content:a("search_group_content",r),history:a("search_group_history",r)},s=En(t)&&(!this.remote||this.remote.query!==t),o=null;return l`
       <div class="palette-backdrop top-layer" popover="manual" ${Dt} @click=${()=>this.close()}>
-        <div class="palette" role="dialog" aria-label=${a("search_open",n)} @click=${c=>c.stopPropagation()}>
+        <div class="palette" role="dialog" aria-label=${a("search_open",r)} @click=${c=>c.stopPropagation()}>
           <input
             class="palette-input"
             type="text"
-            placeholder="${a("palette_placeholder",n)}"
+            placeholder="${a("palette_placeholder",r)}"
             .value=${this.query}
             @input=${c=>this._onInput(c.target.value)}
           />
           <div class="palette-results">
-            ${!jn(t)&&!nr(t)?l`<div class="palette-empty">${a("search_empty_hint",n)}</div>`:e.length===0?l`<div class="palette-empty">${s?a("search_searching",n):a("palette_no_results",n)}</div>`:e.map((c,d)=>{let p=c.kind!==o?l`<div class="palette-group">${r[c.kind]}</div>`:u;return o=c.kind,l`
+            ${!En(t)&&!sr(t)?l`<div class="palette-empty">${a("search_empty_hint",r)}</div>`:e.length===0?l`<div class="palette-empty">${s?a("search_searching",r):a("palette_no_results",r)}</div>`:e.map((c,d)=>{let p=c.kind!==o?l`<div class="palette-group">${n[c.kind]}</div>`:u;return o=c.kind,l`
                       ${p}
                       <div class="palette-item ${d===this.active?"active":""} ${c.snippet?"has-snippet":""}"
                         @mouseenter=${()=>{this.active=d}}
@@ -7501,25 +7502,25 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
                           <div class="palette-line">
                             <span class="palette-label">${c.label}</span>
                             ${c.ref?l`<span class="ref-chip">#${c.ref}</span>`:u}
-                            ${c.page?l`<span class="palette-page">${a("search_page",n).replace("{page}",String(c.page))}</span>`:u}
+                            ${c.page?l`<span class="palette-page">${a("search_page",r).replace("{page}",String(c.page))}</span>`:u}
                             <span class="palette-sub">${c.sub}</span>
                           </div>
                           ${c.snippet?l`<div class="palette-snippet">${c.snippet}</div>`:u}
                         </div>
                       </div>
                     `})}
-            ${e.length>0&&s?l`<div class="palette-group palette-waiting">${a("search_searching",n)}</div>`:u}
+            ${e.length>0&&s?l`<div class="palette-group palette-waiting">${a("search_searching",r)}</div>`:u}
           </div>
-          <div class="palette-hint">${a("palette_hint",n)}</div>
+          <div class="palette-hint">${a("palette_hint",r)}</div>
         </div>
       </div>
-    `}};var xs=["today","dashboard","calendar","settings"];var Wt=["due_date","object","type","task_name","area","assigned_user","group"],Qi=["none","area","group","user","object"],On=Zs,Cn=["children","tasks","documents","parts","history"],xi=i=>`${i.entry_id}/${i.task_id}`,Xi=(i,n)=>`${a("documents",n)}: ${Y(i,n)}`,ws="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";var Rn=class{constructor(n){this.host=n;this.presetsApplied=!1;this.mountPath=null;this.handled=!1;this.reloadState=null;this.inPlace=!1;this.initialLoadDone=!1;n.addController(this)}hostConnected(){this.mountPath=window.location.pathname}hostDisconnected(){this.initialLoadDone=!1,this.handled=!1}restoreAfterReload(n){let e=this.reloadState;if(this.reloadState=null,!e?.msp_view||n||this.handled)return;if((e.msp_view==="object"||e.msp_view==="task")&&!this.host._getObject(e.msp_entry??"")||e.msp_view==="task"&&!this.host._getTask(e.msp_entry??"",e.msp_task??"")||e.msp_view==="area"&&!this.host._objects.some(r=>Zn(r.object)===e.msp_area)){history.replaceState({msp_view:"overview",msp_entry:null,msp_task:null},"");return}this.host._applyPanelState(e)}onLocationChanged(){if(!this.initialLoadDone||!window.location.search||this.host.embedded&&this.mountPath!==null&&window.location.pathname!==this.mountPath)return;if(!this.host.embedded){let e=`/${typeof this.host.panel?.url_path=="string"?this.host.panel.url_path:"maintenance-supporter"}`,t=window.location.pathname;if(t!==e&&!t.startsWith(`${e}/`))return}this.handled=!1,this.inPlace=!0;try{this.handle()}finally{this.inPlace=!1}history.state?.msp_view||history.replaceState({msp_view:this.host._view,msp_entry:this.host._selectedEntryId,msp_task:this.host._selectedTaskId,msp_area:this.host._selectedAreaId},"")}handle(){if(this.handled)return;let n=new URLSearchParams(window.location.search),e=n.get("ms_action"),t=()=>{let x=window.location.pathname+window.location.hash;history.replaceState(history.state,"",x)};if(e==="add_object"){this.handled=!0,t(),this.host._ui("maintenance-object-dialog").then(x=>x?.openCreate());return}let r=n.get("barcode")??n.get("code");if(r!==null&&!e&&!n.get("entry_id")){this.handled=!0,t(),this.host._partsQuery=r.slice(0,80),this.host._partsCodeTarget="",this.host._partsFindPending=!0,this.host._showAllParts();return}if(e==="open_vacation"||e==="open_budget"||e==="open_groups"||e==="open_settings"){if(this.handled=!0,t(),!this.host.hass?.user?.is_admin)return;this.host._overviewTab="settings",this.host._ensureLazyUi().then(()=>requestAnimationFrame(()=>{let x=this.host.shadowRoot?.querySelector("maintenance-settings-view"),b=e.replace("open_","");x?.scrollToSection?.(b)}));return}if(this.host.embedded&&!this.presetsApplied){this.presetsApplied=!0;let x=this.host.presets?.tab??"",b=(this.host.presets?.view??"").trim();if(!n.has("tab")&&xs.includes(x)&&(x!=="settings"||this.host.hass?.user?.is_admin)&&(this.host._overviewTab=x),!n.has("view")&&b){let j=b.toLowerCase(),y=this.host._savedViews.find(P=>P.id===b)??this.host._savedViews.find(P=>P.name.trim().toLowerCase()===j);y&&(this.host._overviewTab="dashboard",this.host._applyView(y.id))}}let s=n.get("tab"),o=n.get("view"),c=n.get("sort"),d=n.get("status");if(s!==null||o!==null||c!==null||d!==null){if(t(),this.host._view!=="overview"&&(this.host._view="overview",this.host._selectedEntryId=null,this.host._selectedTaskId=null,this.host._moreMenuOpen=!1,this.host._scrollContentToTop()),xs.includes(s??"")&&(s!=="settings"||this.host.hass?.user?.is_admin)&&this.host._setOverviewTab(s),o!==null){let x=o.trim().toLowerCase(),b=this.host._savedViews.find(j=>j.id===o)??this.host._savedViews.find(j=>j.name.trim().toLowerCase()===x);b&&(this.host._overviewTab!=="dashboard"&&this.host._setOverviewTab("dashboard"),this.host._applyView(b.id))}Wt.includes(c??"")&&(this.host._sortMode=c,this.host._activeViewId="",Q(z.taskSort,this.host._sortMode)),On.includes(d??"")&&(this.host._overviewTab!=="dashboard"&&this.host._setOverviewTab("dashboard"),this.host._filterByStatus(d))}let p=n.get("area");if(p&&!n.get("entry_id")){this.handled=!0,t(),this.host._objects.some(x=>Zn(x.object)===p)?this.host._showArea(p):this.host._showAllAreas();return}let h=n.get("entry_id");if(!h)return;this.handled=!0;let m=n.get("task_id"),g=n.get("action"),f=n.get("section"),k=Cn.includes(f??"")?f:null,w=window.location.pathname+window.location.hash;history.replaceState(history.state,"",w);let T=this.host._getObject(h);if(!T){this.host._showOverview();return}if(m){let x=T.tasks.find(b=>b.id===m);if(!x){this.host._showObject(h,k);return}this.host._showTask(h,m),g==="complete"?requestAnimationFrame(()=>{this.host._openCompleteDialog(h,m,x.name,this.host._features.checklists?x.checklist:void 0,this.host._features.adaptive&&!!x.adaptive_config?.enabled,{viaTagScan:!0})}):g==="skip"?requestAnimationFrame(()=>{x.allow_skip!==!1&&this.host._promptSkipTask(h,m)}):g==="quick_complete"&&requestAnimationFrame(()=>{this.host._handleQuickComplete(h,m,x)})}else this.host._showObject(h,k)}};var lu="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z";function ks(i,n){let e=i._lang;return l`<ha-icon-button
-    class=${n}
-    .path=${lu}
+    `}};var ws=["today","dashboard","calendar","settings"];var Wt=["due_date","object","type","task_name","area","assigned_user","group"],Xi=["none","area","group","user","object"],Cn=ea,Rn=["children","tasks","documents","parts","history"],xi=i=>`${i.entry_id}/${i.task_id}`,Zi=(i,r)=>`${a("documents",r)}: ${Y(i,r)}`,ks="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";var $s={msp_view:"overview",msp_entry:null,msp_task:null},Pn=class{constructor(r){this.host=r;this.presetsApplied=!1;this.mountPath=null;this.handled=!1;this.reloadState=null;this.inPlace=!1;this.initialLoadDone=!1;r.addController(this)}hostConnected(){this.mountPath=window.location.pathname}hostDisconnected(){this.initialLoadDone=!1,this.handled=!1}restoreAfterReload(r){let e=this.reloadState;if(this.reloadState=null,!(!e?.msp_view||r||this.handled)){if(this._gone(e)){history.replaceState($s,"");return}this.host._applyPanelState(e)}}_gone(r){return(r.msp_view==="object"||r.msp_view==="task")&&!this.host._getObject(r.msp_entry??"")||r.msp_view==="task"&&!this.host._getTask(r.msp_entry??"",r.msp_task??"")||r.msp_view==="area"&&!this.host._objects.some(e=>Jn(e.object)===r.msp_area)}stillThere(r){if(!this.initialLoadDone||!this._gone(r))return r;let e=r.msp_view==="task"&&this.host._getObject(r.msp_entry??"")?{msp_view:"object",msp_entry:r.msp_entry,msp_task:null}:$s;return history.replaceState(e,""),e}opened(r=!1){this.reloadState&&(this.reloadState=null,r&&history.replaceState($s,""))}onLocationChanged(){if(!this.initialLoadDone||!window.location.search||this.host.embedded&&this.mountPath!==null&&window.location.pathname!==this.mountPath)return;if(!this.host.embedded){let e=`/${typeof this.host.panel?.url_path=="string"?this.host.panel.url_path:"maintenance-supporter"}`,t=window.location.pathname;if(t!==e&&!t.startsWith(`${e}/`))return}this.handled=!1,this.inPlace=!0;try{this.handle()}finally{this.inPlace=!1}history.state?.msp_view||history.replaceState({msp_view:this.host._view,msp_entry:this.host._selectedEntryId,msp_task:this.host._selectedTaskId,msp_area:this.host._selectedAreaId},"")}handle(){if(this.handled)return;let r=new URLSearchParams(window.location.search),e=r.get("ms_action"),t=()=>{let y=window.location.pathname+window.location.hash;history.replaceState(history.state,"",y)};if(e==="add_object"){this.handled=!0,t(),this.host._ui("maintenance-object-dialog").then(y=>y?.openCreate());return}let n=r.get("barcode")??r.get("code");if(n!==null&&!e&&!r.get("entry_id")){this.handled=!0,t(),this.host._partsQuery=n.slice(0,80),this.host._partsCodeTarget="",this.host._partsFindPending=!0,this.host._showAllParts();return}if(e==="open_vacation"||e==="open_budget"||e==="open_groups"||e==="open_settings"){if(this.handled=!0,t(),!this.host.hass?.user?.is_admin)return;this.host._overviewTab="settings",this.host._ensureLazyUi().then(()=>requestAnimationFrame(()=>{let y=this.host.shadowRoot?.querySelector("maintenance-settings-view"),b=e.replace("open_","");y?.scrollToSection?.(b)}));return}if(this.host.embedded&&!this.presetsApplied){this.presetsApplied=!0;let y=this.host.presets?.tab??"",b=(this.host.presets?.view??"").trim();if(!r.has("tab")&&ws.includes(y)&&(y!=="settings"||this.host.hass?.user?.is_admin)&&(this.host._overviewTab=y),!r.has("view")&&b){let E=b.toLowerCase(),x=this.host._savedViews.find(P=>P.id===b)??this.host._savedViews.find(P=>P.name.trim().toLowerCase()===E);x&&(this.host._overviewTab="dashboard",this.host._applyView(x.id))}}let s=r.get("tab"),o=r.get("view"),c=r.get("sort"),d=r.get("status");if(s!==null||o!==null||c!==null||d!==null){if(t(),this.host._view!=="overview"&&(this.host._view="overview",this.host._selectedEntryId=null,this.host._selectedTaskId=null,this.host._moreMenuOpen=!1,this.host._scrollContentToTop()),ws.includes(s??"")&&(s!=="settings"||this.host.hass?.user?.is_admin)&&this.host._setOverviewTab(s),o!==null){let y=o.trim().toLowerCase(),b=this.host._savedViews.find(E=>E.id===o)??this.host._savedViews.find(E=>E.name.trim().toLowerCase()===y);b&&(this.host._overviewTab!=="dashboard"&&this.host._setOverviewTab("dashboard"),this.host._applyView(b.id))}Wt.includes(c??"")&&(this.host._sortMode=c,this.host._activeViewId="",Q(F.taskSort,this.host._sortMode)),Cn.includes(d??"")&&(this.host._overviewTab!=="dashboard"&&this.host._setOverviewTab("dashboard"),this.host._filterByStatus(d))}let p=r.get("area");if(p&&!r.get("entry_id")){this.handled=!0,t(),this.host._objects.some(y=>Jn(y.object)===p)?this.host._showArea(p):this.host._showAllAreas();return}let h=r.get("entry_id");if(!h)return;this.handled=!0;let m=r.get("task_id"),g=r.get("action"),f=r.get("section"),w=Rn.includes(f??"")?f:null,k=window.location.pathname+window.location.hash;history.replaceState(history.state,"",k);let T=this.host._getObject(h);if(!T){this.host._showOverview();return}if(m){let y=T.tasks.find(b=>b.id===m);if(!y){this.host._showObject(h,w);return}this.host._showTask(h,m),g==="complete"?requestAnimationFrame(()=>{this.host._openCompleteDialog(h,m,y.name,this.host._features.checklists?y.checklist:void 0,this.host._features.adaptive&&!!y.adaptive_config?.enabled,{viaTagScan:!0})}):g==="skip"?requestAnimationFrame(()=>{y.allow_skip!==!1&&this.host._promptSkipTask(h,m)}):g==="quick_complete"&&requestAnimationFrame(()=>{this.host._handleQuickComplete(h,m,y)})}else this.host._showObject(h,w)}};var mu="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z";function Ss(i,r){let e=i._lang;return l`<ha-icon-button
+    class=${r}
+    .path=${mu}
     .label=${a("search_open",e)}
     title=${a("search_open",e)}
     @click=${()=>i._palette.show()}
-  ></ha-icon-button>`}function bc(i){let n=[{label:a("maintenance",i._lang),action:()=>i._showOverview()}],e=(i._view==="object"||i._view==="task")&&i._selectedEntryId?Dr(i._objects,i._selectedEntryId):[];for(let t of e)n.push({label:t.object.name,action:()=>i._showObject(t.entry_id)});if(i._view==="object"&&i._selectedEntryId){let t=i._getObject(i._selectedEntryId);n.push({label:t?.object.name||"Object"})}if(i._view==="task"&&i._selectedEntryId&&i._selectedTaskId){let t=i._getObject(i._selectedEntryId);n.push({label:t?.object.name||"Object",action:()=>i._showObject(i._selectedEntryId)});let r=i._getTask(i._selectedEntryId,i._selectedTaskId);n.push({label:r?.name||"Task"})}return i._view==="all_objects"&&n.push({label:a("all_objects",i._lang)}),(i._view==="all_parts"||i._view==="all_areas")&&(n.push({label:a("all_objects",i._lang),action:()=>i._showAllObjects()}),n.push({label:a(i._view,i._lang)})),i._view==="area"&&i._selectedAreaId&&(n.push({label:a("all_objects",i._lang),action:()=>i._showAllObjects()}),n.push({label:a("all_areas",i._lang),action:()=>i._showAllAreas()}),n.push({label:Lr(i._selectedAreaId,i.hass?.areas,a("no_area",i._lang))})),l`
+  ></ha-icon-button>`}function $c(i){let r=[{label:a("maintenance",i._lang),action:()=>i._showOverview()}],e=(i._view==="object"||i._view==="task")&&i._selectedEntryId?Ar(i._objects,i._selectedEntryId):[];for(let t of e)r.push({label:t.object.name,action:()=>i._showObject(t.entry_id)});if(i._view==="object"&&i._selectedEntryId){let t=i._getObject(i._selectedEntryId);r.push({label:t?.object.name||"Object"})}if(i._view==="task"&&i._selectedEntryId&&i._selectedTaskId){let t=i._getObject(i._selectedEntryId);r.push({label:t?.object.name||"Object",action:()=>i._showObject(i._selectedEntryId)});let n=i._getTask(i._selectedEntryId,i._selectedTaskId);r.push({label:n?.name||"Task"})}return i._view==="all_objects"&&r.push({label:a("all_objects",i._lang)}),(i._view==="all_parts"||i._view==="all_areas")&&(r.push({label:a("all_objects",i._lang),action:()=>i._showAllObjects()}),r.push({label:a(i._view,i._lang)})),i._view==="area"&&i._selectedAreaId&&(r.push({label:a("all_objects",i._lang),action:()=>i._showAllObjects()}),r.push({label:a("all_areas",i._lang),action:()=>i._showAllAreas()}),r.push({label:Fr(i._selectedAreaId,i.hass?.areas,a("no_area",i._lang))})),l`
     <div class="header">
       ${i.narrow&&!i.embedded?l`<ha-menu-button .hass=${i.hass} .narrow=${i.narrow}></ha-menu-button>`:u}
       ${i._view!=="overview"?l`<ha-icon-button
@@ -7528,188 +7529,188 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
             @click=${()=>{i._view==="task"?i._showObject(i._selectedEntryId):i._view==="area"?i._showAllAreas():i._view==="all_parts"||i._view==="all_areas"?i._showAllObjects():i._view==="object"&&e.length?i._showObject(e[e.length-1].entry_id):i._showOverview(!0)}}
           ></ha-icon-button>`:u}
       <div class="breadcrumbs">
-        ${(i.narrow?n.slice(-1):n).map((t,r)=>l`
-            ${r>0?l`<span class="sep">/</span>`:u}
+        ${(i.narrow?r.slice(-1):r).map((t,n)=>l`
+            ${n>0?l`<span class="sep">/</span>`:u}
             ${t.action?l`<a @click=${t.action}>${t.label}</a>`:l`<span class="current">${t.label}</span>`}
           `)}
       </div>
-      ${ks(i,"header-search")}
+      ${Ss(i,"header-search")}
     </div>
-  `}var cu=60;function $s(i,n=ge()){if(!i)return{kind:"none",days:null,date:null};let e=cr(n,i);return Number.isFinite(e)?e<0?{kind:"expired",days:e,date:i}:e<=cu?{kind:"expiring",days:e,date:i}:{kind:"valid",days:e,date:i}:{kind:"none",days:null,date:null}}function vc(i,n,e,t,r){let s={none:a("groupby_none",r),area:a("sort_area",r),group:a("sort_group",r),user:a("sort_assigned_user",r),object:a("object",r)},o={due_date:a("sort_due_date",r),object:a("sort_object",r),type:a("sort_type",r),task_name:a("sort_task_name",r),area:a("sort_area",r),assigned_user:a("sort_assigned_user",r),group:a("sort_group",r)},c=(f,k,w)=>l`<button class="ms-chip" slot="trigger" type="button" title=${w??u} aria-label=${w??u}>
-    ${k?l`<ha-icon icon=${k}></ha-icon>`:u}${f?l`<span>${f}</span>`:u}<ha-icon class="ms-chip-caret" icon="mdi:menu-down"></ha-icon></button>`,d=Qi.filter(f=>f!=="group"||i._features.groups),p=Wt.filter(f=>f!=="group"||i._features.groups),h=i._groupByMode,m=h==="none"?a("group_by_label",r):`${a("group_by_label",r)} ${s[h]}`,g=a("beta_sort_by",r).replace("{sort}",o[i._sortMode]);return l`
+  `}var gu=60;function Ts(i,r=_e()){if(!i)return{kind:"none",days:null,date:null};let e=dr(r,i);return Number.isFinite(e)?e<0?{kind:"expired",days:e,date:i}:e<=gu?{kind:"expiring",days:e,date:i}:{kind:"valid",days:e,date:i}:{kind:"none",days:null,date:null}}function Sc(i,r,e,t,n){let s={none:a("groupby_none",n),area:a("sort_area",n),group:a("sort_group",n),user:a("sort_assigned_user",n),object:a("object",n)},o={due_date:a("sort_due_date",n),object:a("sort_object",n),type:a("sort_type",n),task_name:a("sort_task_name",n),area:a("sort_area",n),assigned_user:a("sort_assigned_user",n),group:a("sort_group",n)},c=(f,w,k)=>l`<button class="ms-chip" slot="trigger" type="button" title=${k??u} aria-label=${k??u}>
+    ${w?l`<ha-icon icon=${w}></ha-icon>`:u}${f?l`<span>${f}</span>`:u}<ha-icon class="ms-chip-caret" icon="mdi:menu-down"></ha-icon></button>`,d=Xi.filter(f=>f!=="group"||i._features.groups),p=Wt.filter(f=>f!=="group"||i._features.groups),h=i._groupByMode,m=h==="none"?a("group_by_label",n):`${a("group_by_label",n)} ${s[h]}`,g=a("beta_sort_by",n).replace("{sort}",o[i._sortMode]);return l`
     <div class="ms-toolbar">
       ${i._filterPaneOpen?u:l`
         <button class="ms-chip ${e?"active":""}" type="button" aria-expanded="false" @click=${()=>i._toggleFilterPane()}>
-          <ha-icon icon="mdi:filter-variant"></ha-icon><span>${a("beta_filters",r)}</span>
+          <ha-icon icon="mdi:filter-variant"></ha-icon><span>${a("beta_filters",n)}</span>
           ${e?l`<span class="ms-chip-badge">${e}</span>`:u}
         </button>`}
-      ${!t&&n>0?l`
-        <button class="ms-chip icon-only ${i._bulk.mode?"active":""}" type="button" title=${a("bulk_select",r)} aria-label=${a("bulk_select",r)}
+      ${!t&&r>0?l`
+        <button class="ms-chip icon-only ${i._bulk.mode?"active":""}" type="button" title=${a("bulk_select",n)} aria-label=${a("bulk_select",n)}
           aria-pressed=${i._bulk.mode?"true":"false"} @click=${()=>i._bulk.toggleMode()}>
           <ha-icon icon="mdi:order-bool-ascending-variant"></ha-icon>
         </button>`:u}
       <label class="ms-search">
         <ha-icon icon="mdi:magnify"></ha-icon>
-        <input type="search" .value=${i._listSearchDraft} placeholder=${G("beta_search_tasks","beta_search_tasks_one",n,r,"count")}
-          aria-label=${G("beta_search_tasks","beta_search_tasks_one",n,r,"count")}
+        <input type="search" .value=${i._listSearchDraft} placeholder=${K("beta_search_tasks","beta_search_tasks_one",r,n,"count")}
+          aria-label=${K("beta_search_tasks","beta_search_tasks_one",r,n,"count")}
           @input=${f=>i._onListSearchInput(f.target.value)} />
-        ${i._listSearch||i._listSearchDraft?l`<button class="ms-search-clear" type="button" aria-label=${a("clear",r)} title=${a("clear",r)}
+        ${i._listSearch||i._listSearchDraft?l`<button class="ms-search-clear" type="button" aria-label=${a("clear",n)} title=${a("clear",n)}
           @click=${()=>i._setListSearch("")}><ha-icon icon="mdi:close"></ha-icon></button>`:u}
       </label>
       ${je()?l`
           ${ke(i.narrow?c(h==="none"?"":s[h],"mdi:format-list-group",m):c(m),d.map(f=>({label:s[f],selected:f===h,action:()=>i._setGroupBy(f)})),{cls:"ms-chip-menu"})}
           ${ke(i.narrow?c(o[i._sortMode],"mdi:sort",g):c(g),p.map(f=>({label:o[f],selected:f===i._sortMode,action:()=>i._setSortMode(f)})),{cls:"ms-chip-menu"})}`:l`
-          ${Zi(a("group_by_label",r),h,f=>i._setGroupBy(f.target.value),l`
+          ${Ji(a("group_by_label",n),h,f=>i._setGroupBy(f.target.value),l`
             ${d.map(f=>l`<option value=${f} ?selected=${f===h}>${s[f]}</option>`)}`,"ms-toolbar-group")}
-          ${Zi(a("sort_label",r),i._sortMode,f=>i._setSortMode(f.target.value),l`
+          ${Ji(a("sort_label",n),i._sortMode,f=>i._setSortMode(f.target.value),l`
             ${p.map(f=>l`<option value=${f} ?selected=${f===i._sortMode}>${o[f]}</option>`)}`,"ms-toolbar-sort")}`}
     </div>
-  `}function yc(i,n,e,t,r){let s=(p,h,m)=>l`
+  `}function Tc(i,r,e,t,n){let s=(p,h,m)=>l`
     <button class="ms-pane-option ${h?"on":""}" type="button" role="menuitemcheckbox" aria-checked=${h?"true":"false"} @click=${m}>
       <span class="ms-pane-option-label">${p}</span>
       <ha-icon icon=${h?"mdi:checkbox-marked":"mdi:checkbox-blank-outline"}></ha-icon>
     </button>`,o=(p,h,m,g)=>l`
     <ha-expansion-panel class="ms-pane-section" .expanded=${m||i._paneSections.has(p)}
-      @expanded-changed=${f=>{if(f.target!==f.currentTarget)return;let k=new Set(i._paneSections);f.detail.expanded?k.add(p):k.delete(p),i._paneSections=k}}>
+      @expanded-changed=${f=>{if(f.target!==f.currentTarget)return;let w=new Set(i._paneSections);f.detail.expanded?w.add(p):w.delete(p),i._paneSections=w}}>
       <div slot="header" class="ms-pane-section-head">${h}${m?l`<span class="ms-chip-badge">1</span>`:u}</div>
       <div class="ms-pane-options">${g}</div>
     </ha-expansion-panel>`,c=p=>()=>{p(),i._activeViewId=""},d=!!(i._filterStatus||i._filterUser||i._filterLabel||i._filterPlace||i._filterPriority||i._activeViewId);return l`
-    <aside class="ms-filter-pane" aria-label=${a("beta_filters",r)}>
+    <aside class="ms-filter-pane" aria-label=${a("beta_filters",n)}>
       <div class="ms-pane-head">
         <button class="ms-chip active" type="button" aria-expanded="true" @click=${()=>i._toggleFilterPane()}>
-          <ha-icon icon="mdi:filter-variant"></ha-icon><span>${a("beta_filters",r)}</span>
+          <ha-icon icon="mdi:filter-variant"></ha-icon><span>${a("beta_filters",n)}</span>
         </button>
-        ${d?l`<ha-icon-button class="ms-pane-clear" .label=${a("beta_filters_clear",r)} title=${a("beta_filters_clear",r)}
+        ${d?l`<ha-icon-button class="ms-pane-clear" .label=${a("beta_filters_clear",n)} title=${a("beta_filters_clear",n)}
           .path=${"M14.76,20.83L17.6,18L14.76,15.17L16.17,13.76L19,16.57L21.83,13.76L23.24,15.17L20.41,18L23.24,20.83L21.83,22.24L19,19.4L16.17,22.24L14.76,20.83M12,12V19.88C12.04,20.18 11.94,20.5 11.71,20.71C11.32,21.1 10.69,21.1 10.3,20.71L8.29,18.7C8.06,18.47 7.96,18.16 8,17.87V12H7.97L2.21,4.62C1.87,4.19 1.95,3.56 2.38,3.22C2.57,3.08 2.78,3 3,3H17C17.22,3 17.43,3.08 17.62,3.22C18.05,3.56 18.13,4.19 17.79,4.62L12.03,12H12Z"}
           @click=${()=>i._clearFilters()}></ha-icon-button>`:u}
       </div>
-      ${i._savedViews.length||!t?o("views",a("views_label",r),!!i._activeViewId,l`
+      ${i._savedViews.length||!t?o("views",a("views_label",n),!!i._activeViewId,l`
         ${i._savedViews.map(p=>s(p.name,i._activeViewId===p.id,()=>i._applyView(i._activeViewId===p.id?"":p.id)))}
-        ${t?u:l`<button class="ms-pane-link" type="button" @click=${()=>i._openSavedViewsDialog()}>${a("views_manage",r)}</button>`}
+        ${t?u:l`<button class="ms-pane-link" type="button" @click=${()=>i._openSavedViewsDialog()}>${a("views_manage",n)}</button>`}
       `):u}
-      ${o("status",a("beta_filter_status",r),!!i._filterStatus,On.map(p=>s(a(p,r),i._filterStatus===p,c(()=>{i._filterStatus=i._filterStatus===p?"":p}))))}
-      ${o("user",a("user_label",r),!!i._filterUser,l`
-        ${s(a("my_tasks",r),i._filterUser==="current_user",c(()=>{i._filterUser=i._filterUser==="current_user"?null:"current_user"}))}
-        ${n.map(p=>s(p.name??p.id,i._filterUser===p.id,c(()=>{i._filterUser=i._filterUser===p.id?null:p.id})))}
+      ${o("status",a("beta_filter_status",n),!!i._filterStatus,Cn.map(p=>s(a(p,n),i._filterStatus===p,c(()=>{i._filterStatus=i._filterStatus===p?"":p}))))}
+      ${o("user",a("user_label",n),!!i._filterUser,l`
+        ${s(a("my_tasks",n),i._filterUser==="current_user",c(()=>{i._filterUser=i._filterUser==="current_user"?null:"current_user"}))}
+        ${r.map(p=>s(p.name??p.id,i._filterUser===p.id,c(()=>{i._filterUser=i._filterUser===p.id?null:p.id})))}
       `)}
-      ${i._allLabels.length?o("label",a("label_filter",r),!!i._filterLabel,i._allLabels.map(p=>s(p,i._filterLabel===p,c(()=>{i._filterLabel=i._filterLabel===p?null:p})))):u}
-      ${i._features.places&&i._allPlaces.length?o("place",a("filter_place",r),!!i._filterPlace,l`
-        ${s(a("place_home",r),i._filterPlace==="home",c(()=>{i._filterPlace=i._filterPlace==="home"?"":"home"}))}
+      ${i._allLabels.length?o("label",a("label_filter",n),!!i._filterLabel,i._allLabels.map(p=>s(p,i._filterLabel===p,c(()=>{i._filterLabel=i._filterLabel===p?null:p})))):u}
+      ${i._features.places&&i._allPlaces.length?o("place",a("filter_place",n),!!i._filterPlace,l`
+        ${s(a("place_home",n),i._filterPlace==="home",c(()=>{i._filterPlace=i._filterPlace==="home"?"":"home"}))}
         ${i._allPlaces.map(p=>s(p.name,i._filterPlace===p.id,c(()=>{i._filterPlace=i._filterPlace===p.id?"":p.id})))}
       `):u}
-      ${o("priority",a("priority",r),!!i._filterPriority,wo.map(p=>s(a(`priority_${p}`,r),i._filterPriority===p,c(()=>{i._filterPriority=i._filterPriority===p?"":p}))))}
-      ${e>0?o("archived",a("show_archived",r),i._showArchived,s(`${a("show_archived",r)} (${e})`,i._showArchived,c(()=>{i._showArchived=!i._showArchived}))):u}
+      ${o("priority",a("priority",n),!!i._filterPriority,To.map(p=>s(a(`priority_${p}`,n),i._filterPriority===p,c(()=>{i._filterPriority=i._filterPriority===p?"":p}))))}
+      ${e>0?o("archived",a("show_archived",n),i._showArchived,s(`${a("show_archived",n)} (${e})`,i._showArchived,c(()=>{i._showArchived=!i._showArchived}))):u}
     </aside>
-  `}function Zi(i,n,e,t,r=""){let s=ha({label:i,value:n,onChange:e},t),o=`filter-field${r?" "+r:""}`;return ua()?l`<div class=${o}>${s}</div>`:l`<label class=${o}><span class="filter-label">${i}</span>${s}</label>`}function kc(i,n,e){return i.kind==="expired"?a("warranty_expired",e):i.kind==="expiring"?a("warranty_expires_in",e).replace("{days}",String(i.days??0)):a("warranty_valid_until",e).replace("{date}",F(n,e))}function $c(i,n){let e=$s(i);return l`<p class="meta">${a("warranty",n)}:
-    <span class="warranty-chip warranty-${e.kind}">${kc(e,i,n)}</span></p>`}function Sc(i){let n=i._lang,e=i._isOperator,t=i._objectViewMode==="table"&&!i.narrow,r=i._objects.filter(p=>p.object.archived).length,s=i._objects.filter(p=>i._showArchived||!p.object.archived),o=p=>Ss(i,p,!i._bulk.objMode),c=o(s),d=()=>{let p=new Map;for(let h of s){let m=_i(h.object.area_id,i.hass?.areas,a("no_area",n));p.has(m)||p.set(m,[]),p.get(m).push(h)}return[...p.entries()].sort(([h],[m])=>h.localeCompare(m))};return l`
+  `}function Ji(i,r,e,t,n=""){let s=ga({label:i,value:r,onChange:e},t),o=`filter-field${n?" "+n:""}`;return ma()?l`<div class=${o}>${s}</div>`:l`<label class=${o}><span class="filter-label">${i}</span>${s}</label>`}function Oc(i,r,e){return i.kind==="expired"?a("warranty_expired",e):i.kind==="expiring"?i.days?K("warranty_expires_in","warranty_expires_in_one",i.days,e,"days"):a("warranty_expires_today",e):a("warranty_valid_until",e).replace("{date}",N(r,e))}function Cc(i,r){let e=Ts(i);return l`<p class="meta">${a("warranty",r)}:
+    <span class="warranty-chip warranty-${e.kind}">${Oc(e,i,r)}</span></p>`}function Rc(i){let r=i._lang,e=i._isOperator,t=i._objectViewMode==="table"&&!i.narrow,n=i._objects.filter(p=>p.object.archived).length,s=i._objects.filter(p=>i._showArchived||!p.object.archived),o=p=>js(i,p,!i._bulk.objMode),c=o(s),d=()=>{let p=new Map;for(let h of s){let m=_i(h.object.area_id,i.hass?.areas,a("no_area",r));p.has(m)||p.set(m,[]),p.get(m).push(h)}return[...p.entries()].sort(([h],[m])=>h.localeCompare(m))};return l`
     <div class="sibling-views">
       <button class="sibling-view-chip" @click=${()=>i._showAllParts()}>
-        <ha-icon icon="mdi:package-variant-closed"></ha-icon> ${a("all_parts",n)}
+        <ha-icon icon="mdi:package-variant-closed"></ha-icon> ${a("all_parts",r)}
       </button>
       <button class="sibling-view-chip" data-view="all_areas" @click=${()=>i._showAllAreas()}>
-        <ha-icon icon="mdi:floor-plan"></ha-icon> ${a("all_areas",n)}
+        <ha-icon icon="mdi:floor-plan"></ha-icon> ${a("all_areas",r)}
       </button>
     </div>
     <div class="filter-bar">
-      ${Zi(a("sort_label",n),i._objectSortMode,p=>{i._objectSortMode=p.target.value;try{Q(z.objectSort,i._objectSortMode)}catch{}Tc(i,null)},l`
-          <option value="alphabetical" ?selected=${i._objectSortMode==="alphabetical"}>${a("sort_alphabetical",n)}</option>
-          <option value="due_soonest" ?selected=${i._objectSortMode==="due_soonest"}>${a("sort_due_soonest",n)}</option>
-          <option value="task_count" ?selected=${i._objectSortMode==="task_count"}>${a("sort_task_count",n)}</option>
+      ${Ji(a("sort_label",r),i._objectSortMode,p=>{i._objectSortMode=p.target.value;try{Q(F.objectSort,i._objectSortMode)}catch{}Pc(i,null)},l`
+          <option value="alphabetical" ?selected=${i._objectSortMode==="alphabetical"}>${a("sort_alphabetical",r)}</option>
+          <option value="due_soonest" ?selected=${i._objectSortMode==="due_soonest"}>${a("sort_due_soonest",r)}</option>
+          <option value="task_count" ?selected=${i._objectSortMode==="task_count"}>${a("sort_task_count",r)}</option>
       `)}
       ${i.narrow?u:l`
-        <div class="view-toggle" role="group" aria-label="${a("view_mode_label",n)}">
+        <div class="view-toggle" role="group" aria-label="${a("view_mode_label",r)}">
           <button
             class="view-toggle-btn${t?"":" active"}"
-            title="${a("view_cards",n)}"
-            @click=${()=>xc(i,"cards")}
+            title="${a("view_cards",r)}"
+            @click=${()=>jc(i,"cards")}
           ><ha-icon icon="mdi:view-grid-outline"></ha-icon></button>
           <button
             class="view-toggle-btn${t?" active":""}"
-            title="${a("view_table",n)}"
-            @click=${()=>xc(i,"table")}
+            title="${a("view_table",r)}"
+            @click=${()=>jc(i,"table")}
           ><ha-icon icon="mdi:table"></ha-icon></button>
         </div>
       `}
       ${t?u:l`
-      ${Zi(a("group_by_label",n),i._groupByMode,p=>{i._groupByMode=p.target.value;try{Q(z.groupBy,i._groupByMode)}catch{}},l`
-          <option value="none" ?selected=${i._groupByMode==="none"}>${a("groupby_none",n)}</option>
-          <option value="area" ?selected=${i._groupByMode==="area"}>${a("groupby_area",n)}</option>
+      ${Ji(a("group_by_label",r),i._groupByMode,p=>{i._groupByMode=p.target.value;try{Q(F.groupBy,i._groupByMode)}catch{}},l`
+          <option value="none" ?selected=${i._groupByMode==="none"}>${a("groupby_none",r)}</option>
+          <option value="area" ?selected=${i._groupByMode==="area"}>${a("groupby_area",r)}</option>
       `)}
       `}
       ${e?u:l`
         <ha-button
           @click=${()=>i._ui("maintenance-object-dialog").then(p=>p?.openCreate())}
         >
-          ${a("new_object",n)}
+          ${a("new_object",r)}
         </ha-button>
       `}
-      <ha-button appearance="plain" @click=${()=>du(i)}>
-        <ha-icon icon="mdi:file-delimited-outline"></ha-icon> ${a("settings_export_csv",n)}
+      <ha-button appearance="plain" @click=${()=>_u(i)}>
+        <ha-icon icon="mdi:file-delimited-outline"></ha-icon> ${a("settings_export_csv",r)}
       </ha-button>
       ${e?u:l`
         <ha-button appearance="plain" class="bulk-toggle obj-bulk-toggle ${i._bulk.objMode?"active":""}" @click=${()=>i._bulk.toggleObjMode()}>
           <ha-icon icon="mdi:checkbox-multiple-marked-outline"></ha-icon>
-          ${i._bulk.objMode?a("cancel",n):a("bulk_select",n)}
+          ${i._bulk.objMode?a("cancel",r):a("bulk_select",r)}
         </ha-button>
       `}
-      ${r>0?l`
+      ${n>0?l`
         <ha-button
           class="archived-toggle ${i._showArchived?"active":""}"
           @click=${()=>{i._showArchived=!i._showArchived}}
         >
           <ha-icon icon="mdi:archive-outline"></ha-icon>
-          ${i._showArchived?a("hide_archived",n):`${a("show_archived",n)} (${r})`}
+          ${i._showArchived?a("hide_archived",r):`${a("show_archived",r)} (${n})`}
         </ha-button>
       `:u}
     </div>
-    ${i._bulk.objMode?i._bulk.renderObjBar(c.roots,n):u}
-    ${t?pu(i,c):i._groupByMode==="area"?l`
+    ${i._bulk.objMode?i._bulk.renderObjBar(s,r):u}
+    ${t?fu(i,c):i._groupByMode==="area"?l`
         ${d().map(([p,h])=>{let m=o(h);return l`
-          ${jr({cls:"group-section",open:!0,headerCls:"group-section-header",header:l`
+          ${Er({cls:"group-section",open:!0,headerCls:"group-section-header",header:l`
               <ha-icon icon="mdi:map-marker-outline"></ha-icon>
               <span>${p}</span>
               <span class="group-section-count">(${h.length})</span>`},l`
-            <div class="objects-grid">${m.roots.map(g=>Pn(i,g,m))}</div>
+            <div class="objects-grid">${m.roots.map(g=>Mn(i,g,m))}</div>
           `)}
         `})}
-      `:l`<div class="objects-grid">${c.roots.map(p=>Pn(i,p,c))}</div>`}
-  `}function Ss(i,n,e=!0){let t=e?mo(n):{roots:[...n],children:new Map},r=(c,d)=>c.object.name.localeCompare(d.object.name);if(i._objectSortMode==="alphabetical")return Ar(t,r),t;let s=new Map;for(let c of n){let d=Vn(t,c);if(i._objectSortMode==="task_count")s.set(c.entry_id,d.reduce((p,h)=>p+h.tasks.length,0));else{let p=1/0;for(let h of d)for(let m of h.tasks){let g=m.days_until_due;g!=null&&g<p&&(p=g)}s.set(c.entry_id,p)}}let o=c=>s.get(c.entry_id)??0;return Ar(t,i._objectSortMode==="task_count"?(c,d)=>o(d)-o(c)||r(c,d):(c,d)=>o(c)-o(d)||r(c,d)),t}function Pn(i,n,e){let t=i._lang,r=e.children.get(n.entry_id)??[],s=p=>p.tasks.some(h=>ji(h.status)),o=p=>Vn(e,p).some(s),c=o(n),d=i._bulk.objMode&&i._view==="all_objects";return l`
-    <div class="object-card${c?" object-card-overdue":""}${d?" selectable":""}${d&&i._bulk.objSelected.has(n.entry_id)?" bulk-selected":""}"
-      data-entry-id=${n.entry_id}
-      @click=${()=>d?i._bulk.toggleObj(n.entry_id):i._showObject(n.entry_id)}>
+      `:l`<div class="objects-grid">${c.roots.map(p=>Mn(i,p,c))}</div>`}
+  `}function js(i,r,e=!0){let t=e?bo(r):{roots:[...r],children:new Map},n=(c,d)=>c.object.name.localeCompare(d.object.name);if(i._objectSortMode==="alphabetical")return Ir(t,n),t;let s=new Map;for(let c of r){let d=Wn(t,c);if(i._objectSortMode==="task_count")s.set(c.entry_id,d.reduce((p,h)=>p+h.tasks.length,0));else{let p=1/0;for(let h of d)for(let m of h.tasks){let g=m.days_until_due;g!=null&&g<p&&(p=g)}s.set(c.entry_id,p)}}let o=c=>s.get(c.entry_id)??0;return Ir(t,i._objectSortMode==="task_count"?(c,d)=>o(d)-o(c)||n(c,d):(c,d)=>o(c)-o(d)||n(c,d)),t}function Mn(i,r,e){let t=i._lang,n=e.children.get(r.entry_id)??[],s=p=>p.tasks.some(h=>ji(h.status)),o=p=>Wn(e,p).some(s),c=o(r),d=i._bulk.objMode&&i._view==="all_objects";return l`
+    <div class="object-card${c?" object-card-overdue":""}${d?" selectable":""}${d&&i._bulk.objSelected.has(r.entry_id)?" bulk-selected":""}"
+      data-entry-id=${r.entry_id}
+      @click=${()=>d?i._bulk.toggleObj(r.entry_id):i._showObject(r.entry_id)}>
       ${d?l`<span class="obj-bulk-check bulk-check" @click=${p=>p.stopPropagation()}>
-            ${X({checked:i._bulk.objSelected.has(n.entry_id),title:n.object.name,onChange:()=>i._bulk.toggleObj(n.entry_id)},u)}
+            ${X({checked:i._bulk.objSelected.has(r.entry_id),title:r.object.name,onChange:()=>i._bulk.toggleObj(r.entry_id)},u)}
           </span>`:u}
       ${c?l`<span class="overdue-dot" title="${a("has_overdue",t)}"></span>`:u}
       <div class="object-card-header">
-        <span class="object-card-name">${i._objRef(n.object)}${n.object.name}</span>
-        ${n.object.paused?l`<span class="paused-badge" title="${a("object_paused_badge",t)}${n.object.paused_until?` \u2014 ${F(n.object.paused_until,t)}`:""}">
+        <span class="object-card-name">${i._objRef(r.object)}${r.object.name}</span>
+        ${r.object.paused?l`<span class="paused-badge" title="${a("object_paused_badge",t)}${r.object.paused_until?` \u2014 ${N(r.object.paused_until,t)}`:""}">
               <ha-icon icon="mdi:pause-circle-outline"></ha-icon>
             </span>`:u}
-        ${n.object.document_count?l`<span class="doc-badge" title="${Xi(n.object.document_count,t)}">
-              <ha-icon icon="mdi:paperclip"></ha-icon>${n.object.document_count}
+        ${r.object.document_count?l`<span class="doc-badge" title="${Zi(r.object.document_count,t)}">
+              <ha-icon icon="mdi:paperclip"></ha-icon>${r.object.document_count}
             </span>`:u}
-        <span class="object-card-count">${r.length&&!n.tasks.length?G("sub_objects_count","sub_objects_count_one",r.length,t):G("templates_task_count","templates_task_count_one",n.tasks.length,t)}</span>
+        <span class="object-card-count">${n.length&&!r.tasks.length?K("sub_objects_count","sub_objects_count_one",n.length,t):K("templates_task_count","templates_task_count_one",r.tasks.length,t)}</span>
       </div>
-      ${n.object.manufacturer||n.object.model?l`<div class="object-card-meta">${[n.object.manufacturer,n.object.model].filter(Boolean).join(" ")}</div>`:u}
-      ${r.length?l`<div class="object-card-children" aria-label=${a("sub_objects",t)}>
-            ${r.map(p=>{let h=e.children.get(p.entry_id)?.length??0;return l`<button class="object-child-chip${o(p)?" overdue":""}"
+      ${r.object.manufacturer||r.object.model?l`<div class="object-card-meta">${[r.object.manufacturer,r.object.model].filter(Boolean).join(" ")}</div>`:u}
+      ${n.length?l`<div class="object-card-children" aria-label=${a("sub_objects",t)}>
+            ${n.map(p=>{let h=e.children.get(p.entry_id)?.length??0;return l`<button class="object-child-chip${o(p)?" overdue":""}"
                 data-entry-id=${p.entry_id}
                 title=${o(p)?`${p.object.name}: ${a("has_overdue",t)}`:p.object.name}
                 @click=${m=>{m.stopPropagation(),i._showObject(p.entry_id)}}
                 ><span class="object-child-name">${p.object.name}</span>${h?l`<span class="object-child-count">${h}</span>`:u}</button>`})}
-          </div>`:n.tasks.length===0?l`<div class="object-card-empty">${a("no_tasks_yet",t)}</div>`:u}
+          </div>`:r.tasks.length===0?l`<div class="object-card-empty">${a("no_tasks_yet",t)}</div>`:u}
     </div>
-  `}function xc(i,n){i._objectViewMode=n;try{Q(z.objectView,n)}catch{}}async function du(i){let n=await B(i,{type:"maintenance_supporter/objects/csv"},{onError:t=>i._showToast(t)});if(!n)return;let e=ge();Jt(n.csv,`maintenance_objects_${e}.csv`,"text/csv;charset=utf-8")}function pu(i,n){let e=i._lang,t=i._objectsTableColumns,r=i._objTableSort;r&&Ar(n,uu(i,r.key,r.dir));let s=_o(n,c=>i._objTreeOpen.has(c)),o=n.children.size>0;return l`
+  `}function jc(i,r){i._objectViewMode=r;try{Q(F.objectView,r)}catch{}}async function _u(i){let r=await B(i,{type:"maintenance_supporter/objects/csv"},{onError:t=>i._showToast(t)});if(!r)return;let e=_e();Jt(r.csv,`maintenance_objects_${e}.csv`,"text/csv;charset=utf-8")}function fu(i,r){let e=i._lang,t=i._objectsTableColumns,n=i._objTableSort;n&&Ir(r,bu(i,n.key,n.dir));let s=yo(r,c=>i._objTreeOpen.has(c)),o=r.children.size>0;return l`
     <div class="objects-table-wrap">
       <table class="objects-table">
         <thead>
           <tr>
             ${i._bulk.objMode?l`<th class="oc-bulk"></th>`:u}
-            ${t.map(c=>{let d=ja.find(h=>h.key===c);if(!d||d.key==="actions")return l`<th class="oc-${c}"></th>`;let p=r?.key===c;return l`<th class="oc-${c}" aria-sort=${p?r.dir==="asc"?"ascending":"descending":"none"}>
-                <button class="area-sort ${p?"active":""}" title=${a("sort_label",e)} @click=${()=>Tc(i,c)}>
+            ${t.map(c=>{let d=Oa.find(h=>h.key===c);if(!d||d.key==="actions")return l`<th class="oc-${c}"></th>`;let p=n?.key===c;return l`<th class="oc-${c}" aria-sort=${p?n.dir==="asc"?"ascending":"descending":"none"}>
+                <button class="area-sort ${p?"active":""}" title=${a("sort_label",e)} @click=${()=>Pc(i,c)}>
                   ${a(d.labelKey,e)}
-                  ${p?l`<ha-icon icon=${r.dir==="asc"?"mdi:arrow-up":"mdi:arrow-down"}></ha-icon>`:u}
+                  ${p?l`<ha-icon icon=${n.dir==="asc"?"mdi:arrow-up":"mdi:arrow-down"}></ha-icon>`:u}
                 </button>
               </th>`})}
           </tr>
@@ -7721,29 +7722,29 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
               @click=${()=>i._bulk.objMode?i._bulk.toggleObj(c.entry_id):i._showObject(c.entry_id)}>
               ${i._bulk.objMode?l`<td class="oc-bulk" @click=${p=>p.stopPropagation()}>
                     ${X({checked:i._bulk.objSelected.has(c.entry_id),title:c.object.name,onChange:()=>i._bulk.toggleObj(c.entry_id)},u)}</td>`:u}
-              ${t.map(p=>p==="name"?jc(i,c,e,d,n.children.get(c.entry_id)?.length??0,o):mu(i,p,c,e))}
+              ${t.map(p=>p==="name"?Mc(i,c,e,d,r.children.get(c.entry_id)?.length??0,o):yu(i,p,c,e))}
             </tr>
           `)}
         </tbody>
       </table>
     </div>
-  `}function Tc(i,n){let e=i._objTableSort;i._objTableSort=n===null?null:e?.key===n?{key:n,dir:e.dir==="asc"?"desc":"asc"}:{key:n,dir:n==="task_count"?"desc":"asc"};let t=i._objTableSort;Q(z.objectTableSort,t?`${t.key}:${t.dir}`:"")}function wc(i,n,e){let t=e.object;switch(n){case"name":return t.name;case"ref_no":return Ae(t)||null;case"area_id":return t.area_id&&_i(t.area_id,i.hass?.areas,"")||null;case"documentation_url":return de(t.documentation_url)||(t.manual_docs||[]).length?1:null;case"notes":return Un(t.notes)||null;case"task_count":return e.tasks.length;default:{let r=t[n];return typeof r=="string"&&r.trim()?r:null}}}function uu(i,n,e){let t=e==="asc"?1:-1,r=(s,o)=>s.object.name.localeCompare(o.object.name,i._lang);return(s,o)=>{let c=wc(i,n,s),d=wc(i,n,o);return c===null||d===null?c===d?r(s,o):c===null?1:-1:(typeof c=="number"&&typeof d=="number"?c-d:String(c).localeCompare(String(d),i._lang,{numeric:!0,sensitivity:"base"}))*t||r(s,o)}}function jc(i,n,e,t=0,r=0,s=!1){let o=n.object,c=i._objTreeOpen.has(n.entry_id),d=c?a("sub_objects_hide",e):a("sub_objects_show",e);return l`<td class="oc-name" style=${t?`padding-left: ${12+t*22}px`:""}>
-    ${r?l`<button class="object-tree-toggle" type="button" aria-expanded=${c?"true":"false"}
+  `}function Pc(i,r){let e=i._objTableSort;i._objTableSort=r===null?null:e?.key===r?{key:r,dir:e.dir==="asc"?"desc":"asc"}:{key:r,dir:r==="task_count"?"desc":"asc"};let t=i._objTableSort;Q(F.objectTableSort,t?`${t.key}:${t.dir}`:"")}function Ec(i,r,e){let t=e.object;switch(r){case"name":return t.name;case"ref_no":return Ie(t)||null;case"area_id":return t.area_id&&_i(t.area_id,i.hass?.areas,"")||null;case"documentation_url":return pe(t.documentation_url)||(t.manual_docs||[]).length?1:null;case"notes":return Vn(t.notes)||null;case"task_count":return e.tasks.length;default:{let n=t[r];return typeof n=="string"&&n.trim()?n:null}}}function bu(i,r,e){let t=e==="asc"?1:-1,n=(s,o)=>s.object.name.localeCompare(o.object.name,i._lang);return(s,o)=>{let c=Ec(i,r,s),d=Ec(i,r,o);return c===null||d===null?c===d?n(s,o):c===null?1:-1:(typeof c=="number"&&typeof d=="number"?c-d:String(c).localeCompare(String(d),i._lang,{numeric:!0,sensitivity:"base"}))*t||n(s,o)}}function Mc(i,r,e,t=0,n=0,s=!1){let o=r.object,c=i._objTreeOpen.has(r.entry_id),d=c?a("sub_objects_hide",e):a("sub_objects_show",e);return l`<td class="oc-name" style=${t?`padding-left: ${12+t*22}px`:""}>
+    ${n?l`<button class="object-tree-toggle" type="button" aria-expanded=${c?"true":"false"}
           aria-label=${d} title=${d}
-          @click=${p=>{p.stopPropagation(),hu(i,n.entry_id)}}
+          @click=${p=>{p.stopPropagation(),vu(i,r.entry_id)}}
           ><ha-icon icon=${c?"mdi:chevron-down":"mdi:chevron-right"}></ha-icon></button>`:s?l`<span class="object-tree-spacer"></span>`:u}
     <span class="objects-table-name">${i._objRef(o)}${o.name}</span>
-    ${r&&!c?l`<span class="object-tree-count" title=${a("sub_objects",e)}>${r}</span>`:u}
-    ${o.document_count?l`<span class="doc-badge" title="${Xi(o.document_count,e)}">
+    ${n&&!c?l`<span class="object-tree-count" title=${a("sub_objects",e)}>${n}</span>`:u}
+    ${o.document_count?l`<span class="doc-badge" title="${Zi(o.document_count,e)}">
           <ha-icon icon="mdi:paperclip"></ha-icon>${o.document_count}
         </span>`:u}
-  </td>`}function hu(i,n){let e=new Set(i._objTreeOpen);e.has(n)?e.delete(n):e.add(n),i._objTreeOpen=e,Q(z.objectTreeOpen,JSON.stringify([...e]))}function mu(i,n,e,t){let r=e.object;switch(n){case"name":return jc(i,e,t);case"manufacturer":return l`<td class="oc-manufacturer">${r.manufacturer||"\u2014"}</td>`;case"model":return l`<td class="oc-model">${r.model||"\u2014"}</td>`;case"serial_number":return l`<td class="oc-serial_number">${r.serial_number||"\u2014"}</td>`;case"installation_date":return l`<td class="oc-installation_date">${r.installation_date?F(r.installation_date,t):"\u2014"}</td>`;case"warranty_expiry":return l`<td class="oc-warranty_expiry">${gu(r.warranty_expiry,t)}</td>`;case"area_id":{let s=_i(r.area_id,i.hass?.areas,"\u2014");return l`<td class="oc-area_id">${s}</td>`}case"documentation_url":{let s=(r.manual_docs||[])[0];return l`<td class="oc-documentation_url">${de(r.documentation_url)?l`<a href=${r.documentation_url} target="_blank" rel="noopener noreferrer"
+  </td>`}function vu(i,r){let e=new Set(i._objTreeOpen);e.has(r)?e.delete(r):e.add(r),i._objTreeOpen=e,Q(F.objectTreeOpen,JSON.stringify([...e]))}function yu(i,r,e,t){let n=e.object;switch(r){case"name":return Mc(i,e,t);case"manufacturer":return l`<td class="oc-manufacturer">${n.manufacturer||"\u2014"}</td>`;case"model":return l`<td class="oc-model">${n.model||"\u2014"}</td>`;case"serial_number":return l`<td class="oc-serial_number">${n.serial_number||"\u2014"}</td>`;case"installation_date":return l`<td class="oc-installation_date">${n.installation_date?N(n.installation_date,t):"\u2014"}</td>`;case"warranty_expiry":return l`<td class="oc-warranty_expiry">${xu(n.warranty_expiry,t)}</td>`;case"area_id":{let s=_i(n.area_id,i.hass?.areas,"\u2014");return l`<td class="oc-area_id">${s}</td>`}case"documentation_url":{let s=(n.manual_docs||[])[0];return l`<td class="oc-documentation_url">${pe(n.documentation_url)?l`<a href=${n.documentation_url} target="_blank" rel="noopener noreferrer"
               @click=${o=>o.stopPropagation()}><ha-icon icon="mdi:file-document-outline"></ha-icon></a>`:s?l`<a href="#" title=${s.title}
                 @click=${o=>{o.preventDefault(),o.stopPropagation(),i._openManualDoc(s)}}
-                ><ha-icon icon="mdi:file-document-outline"></ha-icon></a>`:"\u2014"}</td>`}case"notes":{let s=Un(r.notes);return l`<td class="oc-notes" title=${s}>${s||"\u2014"}</td>`}case"task_count":return l`<td class="oc-task_count">${e.tasks.length}</td>`;case"ref_no":return l`<td class="oc-ref_no">${Ae(r)?`#${Ae(r)}`:"\u2014"}</td>`;case"actions":return l`<td class="oc-actions">
+                ><ha-icon icon="mdi:file-document-outline"></ha-icon></a>`:"\u2014"}</td>`}case"notes":{let s=Vn(n.notes);return l`<td class="oc-notes" title=${s}>${s||"\u2014"}</td>`}case"task_count":return l`<td class="oc-task_count">${e.tasks.length}</td>`;case"ref_no":return l`<td class="oc-ref_no">${Ie(n)?`#${Ie(n)}`:"\u2014"}</td>`;case"actions":return l`<td class="oc-actions">
         <button type="button" class="row-icon-btn obj-table-qr" title="${a("qr_code",t)}" aria-label=${a("qr_code",t)}
-          @click=${s=>{s.stopPropagation(),i._openQrForObject(e.entry_id,r.name)}}><ha-svg-icon .path=${Mo}></ha-svg-icon></button>
-      </td>`;default:return l`<td></td>`}}function gu(i,n){let e=$s(i);return e.kind==="none"?l`<span class="warranty-none">—</span>`:l`<span class="warranty-chip warranty-${e.kind}">${kc(e,i,n)}</span>`}function Ec(i,n,e,t,r,s){let o=[[e.manufacturer,i.manufacturer],[e.model,i.model],[e.serial,i.serial_number],[e.installed,i.installation_date?t(i.installation_date):null],[e.warranty,i.warranty_expiry?t(i.warranty_expiry):null]].filter(([,p])=>!!p),c=n.map(p=>{let h=e.scheduleLabel(p);return`<tr>
+          @click=${s=>{s.stopPropagation(),i._openQrForObject(e.entry_id,n.name)}}><ha-svg-icon .path=${Ho}></ha-svg-icon></button>
+      </td>`;default:return l`<td></td>`}}function xu(i,r){let e=Ts(i);return e.kind==="none"?l`<span class="warranty-none">—</span>`:l`<span class="warranty-chip warranty-${e.kind}">${Oc(e,i,r)}</span>`}function Dc(i,r,e,t,n,s){let o=[[e.manufacturer,i.manufacturer],[e.model,i.model],[e.serial,i.serial_number],[e.installed,i.installation_date?t(i.installation_date):null],[e.warranty,i.warranty_expiry?t(i.warranty_expiry):null]].filter(([,p])=>!!p),c=r.map(p=>{let h=e.scheduleLabel(p);return`<tr>
       <td>${O(p.name)}</td>
       <td>${O(e.typeLabel(p.type))}</td>
       <td>${O(e.statusLabel(p.status))}</td>
@@ -7751,8 +7752,8 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       <td>${O(p.last_performed?t(p.last_performed):e.none)}</td>
       <td>${O(p.next_due?t(p.next_due):e.none)}</td>
       <td class="num">${p.times_performed??0}</td>
-      <td class="num">${O(r(p.total_cost??0))}</td>
-    </tr>`}).join(""),d=n.reduce((p,h)=>p+(h.total_cost??0),0);return`<!DOCTYPE html><html><head><meta charset="utf-8">
+      <td class="num">${O(n(p.total_cost??0))}</td>
+    </tr>`}).join(""),d=r.reduce((p,h)=>p+(h.total_cost??0),0);return`<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <title>${O(e.title)} \u2014 ${O(i.name)}</title>
 <style>
@@ -7783,7 +7784,7 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
   <h1>${O(i.name)}</h1>
   <p class="sub">${O(e.title)} \xB7 ${O(e.generated)}: ${O(t(s))}</p>
   ${o.length?`<div class="meta">${o.map(([p,h])=>`<div><div class="k">${O(p)}</div>${O(h)}</div>`).join("")}</div>`:""}
-  <h2>${O(e.tasksHeading)} (${n.length})</h2>
+  <h2>${O(e.tasksHeading)} (${r.length})</h2>
   <table>
     <thead><tr>
       <th>${O(e.colTask)}</th><th>${O(e.colType)}</th><th>${O(e.colStatus)}</th>
@@ -7791,11 +7792,11 @@ ${c.capped?`<p class="cap-note">${O(e.capNote)}</p>`:""}
       <th class="num">${O(e.colTimes)}</th><th class="num">${O(e.colCost)}</th>
     </tr></thead>
     <tbody>${c||`<tr><td colspan="8">${O(e.none)}</td></tr>`}</tbody>
-    <tfoot><tr><td colspan="7">${O(e.totalCost)}</td><td class="num">${O(r(d))}</td></tr></tfoot>
+    <tfoot><tr><td colspan="7">${O(e.totalCost)}</td><td class="num">${O(n(d))}</td></tr></tfoot>
   </table>
   ${i.notes?`<div class="notes"><strong>${O(e.notes)}:</strong>
 ${O(pi(i.notes))}</div>`:""}
-</body></html>`}function _u(i,n){let e=Date.parse(i);return Number.isNaN(e)?i.slice(0,10):n(lt(e,lr()))}function Oc(i,n,e,t,r,s,o,c,d,p=[],h=null){let m=[[e.object,O(n)],[e.type,O(e.typeLabel(i.type))],[e.interval,O(r(i))],[e.nextDue,i.next_due?O(t(i.next_due)):"\u2014"],[e.lastDone,i.last_performed?O(t(i.last_performed)):O(e.never)]];i.priority&&i.priority!=="normal"&&m.push([e.priority,O(e.priorityLabel(i.priority))]);let g=(i.checklist||[]).map(k=>`<li><span class="box"></span>${O(k)}</li>`).join(""),f=(k,w)=>k?`<figure class="qr"><img src="${k}" alt="" /><figcaption>${O(w)}</figcaption></figure>`:"";return`<!DOCTYPE html>
+</body></html>`}function wu(i,r){let e=Date.parse(i);return Number.isNaN(e)?i.slice(0,10):r(lt(e,cr()))}function Ac(i,r,e,t,n,s,o,c,d,p=[],h=null){let m=[[e.object,O(r)],[e.type,O(e.typeLabel(i.type))],[e.interval,O(n(i))],[e.nextDue,i.next_due?O(t(i.next_due)):"\u2014"],[e.lastDone,i.last_performed?O(t(i.last_performed)):O(e.never)]];i.priority&&i.priority!=="normal"&&m.push([e.priority,O(e.priorityLabel(i.priority))]);let g=(i.checklist||[]).map(w=>`<li><span class="box"></span>${O(w)}</li>`).join(""),f=(w,k)=>w?`<figure class="qr"><img src="${w}" alt="" /><figcaption>${O(k)}</figcaption></figure>`:"";return`<!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="color-scheme" content="light">
 <title>${O(i.name)} \u2014 ${O(e.title)}</title>
 <style>
@@ -7838,7 +7839,7 @@ ${O(pi(i.notes))}</div>`:""}
   <header>
     <div>
       <h1>${O(i.name)}${h?` <span class="ref">#${O(h)}</span>`:""}</h1>
-      <div class="obj">${O(n)}</div>
+      <div class="obj">${O(r)}</div>
     </div>
     <div class="qr-row">
       ${f(s,e.scanView)}
@@ -7846,14 +7847,15 @@ ${O(pi(i.notes))}</div>`:""}
     </div>
   </header>
   <table class="meta">
-    ${m.map(([k,w])=>`<tr><td>${O(k)}</td><td>${w}</td></tr>`).join("")}
+    ${m.map(([w,k])=>`<tr><td>${O(w)}</td><td>${k}</td></tr>`).join("")}
   </table>
   ${g?`<h2>${O(e.checklist)}</h2><ul class="check">${g}</ul>`:""}
-  ${p.length?`<h2>${O(e.parts)}</h2><ul class="check">${p.map(k=>`<li><span class="box"></span>${O(k)}</li>`).join("")}</ul>`:""}
+  ${p.length?`<h2>${O(e.parts)}</h2><ul class="check">${p.map(w=>`<li><span class="box"></span>${O(w)}</li>`).join("")}</ul>`:""}
   ${i.notes?`<h2>${O(e.notes)}</h2><div class="notes">${O(pi(i.notes))}</div>`:""}
   ${c?`<h2>${O(e.manualExcerpt)}</h2>
     <div class="excerpt">${O(c.title)} \u2014 ${O(e.pages)} ${c.startPage}\u2013${c.endPage}:
-      <a href="${O(c.url)}" target="_blank" rel="noopener">PDF</a>
+      <a href="${O(c.url)}" target="_blank" rel="noopener">PDF</a>${c.vendorBase?"":`
+      <p class="excerpt-apart">${O(e.excerptApart)}</p>`}
     </div>
     <div id="excerpt-pages" class="excerpt-pages"></div>
     ${c.vendorBase?`<script type="module">
@@ -7875,215 +7877,215 @@ ${O(pi(i.notes))}</div>`:""}
         }
       } catch (e) { console.warn("excerpt inline render failed", e); }
     <\/script>`:""}`:""}
-  <footer>${O(n)} \xB7 ${O(i.name)} \xB7 ${O(e.printedOn)} ${O(_u(d,t))}</footer>
-</body></html>`}function Cc(i,n){let e=i._getObject(n);if(!e)return;let t=i._lang,r={title:a("report_title",t),generated:a("report_generated",t),manufacturer:a("manufacturer",t),model:a("model",t),serial:a("serial_number_label",t),installed:a("installed",t),warranty:a("warranty",t),area:a("area",t),notes:a("report_notes",t),tasksHeading:a("tasks",t),colTask:a("task_name",t),colType:a("report_col_type",t),colStatus:a("report_col_status",t),colSchedule:a("report_col_schedule",t),colLastDone:a("last_performed",t),colNextDue:a("next_due",t),colCost:a("cost",t),colTimes:a("report_times_done",t),totalCost:a("report_total_cost",t),scheduleLabel:o=>xt(o,t),none:"\u2014",statusLabel:o=>a(o,t),typeLabel:o=>a(o,t)},s=Ec(e.object,e.tasks,r,o=>o?F(o,t):"",o=>Z(o,i._currencySymbol,t),new Date().toISOString());Mi(s,null,t,i.hass)}async function Rc(i,n,e){let t=i._getObject(n),r=t?.tasks.find(c=>c.id===e);if(!t||!r)return;let s=gr(),o=!1;i._actionLoading=!0;try{let c={type:"maintenance_supporter/qr/generate",entry_id:n,task_id:e,url_mode:"server"},[d,p]=await Promise.all([i.hass.connection.sendMessagePromise({...c,action:"view"}).catch(()=>null),i.hass.connection.sendMessagePromise({...c,action:"complete"}).catch(()=>null)]),h=null;try{let T=((await i.hass.connection.sendMessagePromise({type:"maintenance_supporter/documents/list",entry_id:n})).documents||[]).find(x=>x.kind==="file"&&x.mime==="application/pdf"&&(x.task_ids||[]).includes(e)&&x.task_pages?.[e]);if(T){let x=T.task_pages[e],b=4,j={path:await da(i.hass,`/api/maintenance_supporter/document/${T.id}/excerpt?start=${x}&count=${b}`,3600)};h={title:_e(T)||"Manual",startPage:x,endPage:x+b-1,url:new URL(j.path,window.location.origin).toString(),vendorBase:new URL("/maintenance_supporter_vendor",window.location.origin).toString()}}}catch{}let m=i._lang,g={title:a("worksheet",m),object:a("object",m),type:a("maintenance_type",m),interval:Ri(r,m).label,nextDue:a("next_due",m),lastDone:a("last_performed",m),priority:a("priority",m),checklist:a("checklist",m),notes:a("notes_label",m),scanView:a("worksheet_scan_view",m),scanComplete:a("worksheet_scan_complete",m),manualExcerpt:a("worksheet_manual_excerpt",m),pages:a("worksheet_pages",m),printedOn:a("worksheet_printed",m),never:a("worksheet_never",m),typeLabel:w=>a(w,m),statusLabel:w=>a(w,m),priorityLabel:w=>a(`priority_${w}`,m),parts:a("consumes_parts_label",m)},f=(r.consumes_parts||[]).map(w=>Aa(w,t.entry_id,i._objects,m)),k=Oc(r,t.object.name,g,w=>F(w,m),w=>Ri(w,m).value,d?.svg_data_uri||null,p?.svg_data_uri||null,h,new Date().toISOString(),f,Fe(t.object,r));Mi(k,s,m,i.hass),o=!0}finally{o||s?.close(),i._actionLoading=!1}}function fu(i){return{lang:i._lang,hass:i.hass,detailStatsData:i._detailStatsData,hasStatsService:!!i._statsService,fromHistory:(n,e)=>i._statsService?.detailFromHistory(n,e,i._chartRangeDays)??!1,statisticsBegin:i._statisticsBegin,isCounterEntity:Ze,rangeDays:i._chartRangeDays,setRangeDays:n=>i._setChartRange(n),hideOutliers:i._hideOutliers,setHideOutliers:n=>i._setHideOutliers(n),entryId:i._selectedEntryId??void 0}}function bu(i){let n=i._selectedEntryId&&i._selectedTaskId?i._getObject(i._selectedEntryId)?.tasks.find(s=>s.id===i._selectedTaskId):void 0,e=i._fullHistory,t=e&&e.entryId===i._selectedEntryId&&e.taskId===i._selectedTaskId&&e.entries.length>(n?.history||[]).length?e.entries:n?.history||[],r=t.filter(s=>s.reading_value!=null).sort((s,o)=>s.timestamp.localeCompare(o.timestamp));return{lang:i._lang,hass:i.hass,filter:i._historyFilter,search:i._historySearch,currencySymbol:i._currencySymbol,setFilter:s=>{i._historyFilter=s},setSearch:s=>{i._historySearch=s},openEdit:i._isOperator?void 0:s=>i._openHistoryEdit(s),readingUnit:n?.reading_unit??null,triggerUnit:wt(i.hass,n)||null,stateRule:Ai(n),task:n?{trigger_config:n.trigger_config,history:t}:null,taskRef:Fe(i._selectedEntryId?i._getObject(i._selectedEntryId)?.object:null,n),phaseNames:Object.fromEntries(Object.entries(n?.phases||{}).map(([s,o])=>[s,o.name])),readingDelta:s=>{let o=r.findIndex(c=>c.timestamp===s.timestamp);return o<=0?null:s.reading_value-r[o-1].reading_value},readingSlotDelta:(s,o)=>Da(t,s,o)}}function Ts(i,n=i._selectedEntryId,e=i._selectedTaskId){let t=i._getObject(n);return{lang:i._lang,hass:i.hass,entryId:n,taskId:e,objectName:t?.object.name||"",taskRef:Fe(t?.object,t?.tasks.find(r=>r.id===e)),objectDocUrl:t?.object?.documentation_url??null,objectManualDocs:t?.object?.manual_docs??[],openManualDoc:r=>i._openManualDoc(r),setChecklistItem:(r,s)=>i._setChecklistItem(n,e,r,s),setPhaseCursor:r=>{i._runAction({type:"maintenance_supporter/task/set_phase",entry_id:n,task_id:e,cursor:r})},isOperator:i._isOperator,buyPart:t?At([t],n,t.tasks.find(r=>r.id===e)):null,waitsFor:Ha(t?.tasks.find(r=>r.id===e),t?.tasks),partOrder:()=>{i._partOrderAction(n,e)},actionLoading:i._actionLoading,moreMenuOpen:i._moreMenuOpen,activeTab:i._activeTab,features:i._features,mirrorTodoDefault:i._mirrorTodoDefault,todoPersonLists:i._todoPersonLists,objectMirrorLists:t?.object.mirror_todo_entities??[],currencySymbol:i._currencySymbol,collapsedSections:i._collapsedSections,costDurationToggle:i._costDurationToggle,suggestionDismissed:i._dismissedSuggestions.has(`${n}_${e}`),sparkline:fu(i),history:bu(i),getUserName:r=>i._userService?.getUserName(r)??null,getPerson:r=>i._userService?.getPerson(r)??null,setActiveTab:r=>{i._activeTab=r},toggleSection:r=>i._toggleSection(r),setCostDurationToggle:r=>{i._costDurationToggle=r},showTaskView:()=>i._showFullTaskPage(n,e),showObject:()=>i._showObject(n),toggleMoreMenu:()=>i._toggleMoreMenu(),closeMoreMenu:()=>i._closeMoreMenu(),openEdit:r=>{i._ui("maintenance-task-dialog").then(s=>s?.openEdit(n,r))},openComplete:(r,s)=>i._openCompleteDialog(n,e,r.name,i._features.checklists?r.checklist:void 0,i._features.adaptive&&!!r.adaptive_config?.enabled,s),promptSkip:()=>i._promptSkipTask(n,e),toggleArchive:r=>i._toggleArchiveTask(n,e,r),togglePause:r=>i._togglePauseTask(n,e,r),openQr:r=>i._openQrForTask(n,e,t?.object.name||"",r),duplicateTask:()=>i._duplicateTask(n,e),moveTask:()=>i._moveTask(n,e),promptReset:()=>i._promptResetTask(n,e),promptPostpone:()=>i._promptPostponeTask(n,e),snoozeTask:()=>i._snoozeTask(n,e),printWorksheet:()=>Rc(i,n,e),deleteTask:()=>i._deleteTask(n,e),applySuggestion:r=>i._applySuggestion(n,e,r),reanalyze:()=>i._reanalyzeInterval(n,e),dismissSuggestion:()=>i._dismissSuggestion(n,e),openSeasonalOverrides:r=>i._openSeasonalOverrides(r)}}function wi(i){if(!i._selectedEntryId||!i._selectedTaskId)return u;let n=i._getTask(i._selectedEntryId,i._selectedTaskId);if(!n)return l`<p>Task not found.</p>`;let e=i._fullHistory,t=e&&e.entryId===i._selectedEntryId&&e.taskId===i._selectedTaskId&&e.entries.length>(n.history||[]).length?{...n,history:e.entries}:n;return l`<maintenance-task-detail-view
+  <footer>${O(r)} \xB7 ${O(i.name)} \xB7 ${O(e.printedOn)} ${O(wu(d,t))}</footer>
+</body></html>`}function Ic(i,r){let e=i._getObject(r);if(!e)return;let t=i._lang,n={title:a("report_title",t),generated:a("report_generated",t),manufacturer:a("manufacturer",t),model:a("model",t),serial:a("serial_number_label",t),installed:a("installed",t),warranty:a("warranty",t),area:a("area",t),notes:a("report_notes",t),tasksHeading:a("tasks",t),colTask:a("task_name",t),colType:a("report_col_type",t),colStatus:a("report_col_status",t),colSchedule:a("report_col_schedule",t),colLastDone:a("last_performed",t),colNextDue:a("next_due",t),colCost:a("cost",t),colTimes:a("report_times_done",t),totalCost:a("report_total_cost",t),scheduleLabel:o=>xt(o,t),none:"\u2014",statusLabel:o=>a(o,t),typeLabel:o=>a(o,t)},s=Dc(e.object,e.tasks,n,o=>o?N(o,t):"",o=>J(o,i._currencySymbol,t),new Date().toISOString());Mi(s,null,t,i.hass)}async function Hc(i,r,e){let t=i._getObject(r),n=t?.tasks.find(c=>c.id===e);if(!t||!n)return;let s=_r(),o=!1;i._actionLoading=!0;try{let c={type:"maintenance_supporter/qr/generate",entry_id:r,task_id:e,url_mode:"server"},[d,p]=await Promise.all([i.hass.connection.sendMessagePromise({...c,action:"view"}).catch(()=>null),i.hass.connection.sendMessagePromise({...c,action:"complete"}).catch(()=>null)]),h=null;try{let T=((await i.hass.connection.sendMessagePromise({type:"maintenance_supporter/documents/list",entry_id:r})).documents||[]).find(y=>y.kind==="file"&&y.mime==="application/pdf"&&(y.task_ids||[]).includes(e)&&y.task_pages?.[e]);if(T){let y=T.task_pages[e],b=4,E={path:await ua(i.hass,`/api/maintenance_supporter/document/${T.id}/excerpt?start=${y}&count=${b}`,3600)};h={title:fe(T)||"Manual",startPage:y,endPage:y+b-1,url:new URL(E.path,window.location.origin).toString(),vendorBase:new URL("/maintenance_supporter_vendor",window.location.origin).toString()}}}catch{}let m=i._lang,g={title:a("worksheet",m),object:a("object",m),type:a("maintenance_type",m),interval:Ri(n,m).label,nextDue:a("next_due",m),lastDone:a("last_performed",m),priority:a("priority",m),checklist:a("checklist",m),notes:a("notes_label",m),scanView:a("worksheet_scan_view",m),scanComplete:a("worksheet_scan_complete",m),manualExcerpt:a("worksheet_manual_excerpt",m),pages:a("worksheet_pages",m),excerptApart:a("worksheet_excerpt_apart",m),printedOn:a("worksheet_printed",m),never:a("worksheet_never",m),typeLabel:k=>a(k,m),statusLabel:k=>a(k,m),priorityLabel:k=>a(`priority_${k}`,m),parts:a("consumes_parts_label",m)},f=(n.consumes_parts||[]).map(k=>Ha(k,t.entry_id,i._objects,m)),w=k=>Ac(n,t.object.name,g,T=>N(T,m),T=>Ri(T,m).value,d?.svg_data_uri||null,p?.svg_data_uri||null,k,new Date().toISOString(),f,Ne(t.object,n));Mi(w(h),s,m,i.hass,()=>w(h&&{...h,vendorBase:void 0})),o=!0}finally{o||s?.close(),i._actionLoading=!1}}function ku(i){return{lang:i._lang,hass:i.hass,detailStatsData:i._detailStatsData,hasStatsService:!!i._statsService,fromHistory:(r,e)=>i._statsService?.detailFromHistory(r,e,i._chartRangeDays)??!1,statisticsBegin:i._statisticsBegin,isCounterEntity:Ze,rangeDays:i._chartRangeDays,setRangeDays:r=>i._setChartRange(r),hideOutliers:i._hideOutliers,setHideOutliers:r=>i._setHideOutliers(r),entryId:i._selectedEntryId??void 0}}function $u(i){let r=i._selectedEntryId&&i._selectedTaskId?i._getObject(i._selectedEntryId)?.tasks.find(s=>s.id===i._selectedTaskId):void 0,e=i._fullHistory,t=e&&e.entryId===i._selectedEntryId&&e.taskId===i._selectedTaskId&&e.entries.length>(r?.history||[]).length?e.entries:r?.history||[],n=t.filter(s=>s.reading_value!=null).sort((s,o)=>s.timestamp.localeCompare(o.timestamp));return{lang:i._lang,hass:i.hass,filter:i._historyFilter,search:i._historySearch,currencySymbol:i._currencySymbol,setFilter:s=>{i._historyFilter=s},setSearch:s=>{i._historySearch=s},openEdit:i._isOperator?void 0:s=>i._openHistoryEdit(s),readingUnit:r?.reading_unit??null,triggerUnit:wt(i.hass,r)||null,stateRule:Ii(r),task:r?{trigger_config:r.trigger_config,history:t}:null,taskRef:Ne(i._selectedEntryId?i._getObject(i._selectedEntryId)?.object:null,r),phaseNames:Object.fromEntries(Object.entries(r?.phases||{}).map(([s,o])=>[s,o.name])),readingDelta:s=>{let o=n.findIndex(c=>c.timestamp===s.timestamp);return o<=0?null:s.reading_value-n[o-1].reading_value},readingSlotDelta:(s,o)=>Ia(t,s,o)}}function Es(i,r=i._selectedEntryId,e=i._selectedTaskId){let t=i._getObject(r);return{lang:i._lang,hass:i.hass,entryId:r,taskId:e,objectName:t?.object.name||"",taskRef:Ne(t?.object,t?.tasks.find(n=>n.id===e)),objectDocUrl:t?.object?.documentation_url??null,objectManualDocs:t?.object?.manual_docs??[],openManualDoc:n=>i._openManualDoc(n),setChecklistItem:(n,s)=>i._setChecklistItem(r,e,n,s),setPhaseCursor:n=>{i._runAction({type:"maintenance_supporter/task/set_phase",entry_id:r,task_id:e,cursor:n})},isOperator:i._isOperator,buyPart:t?At([t],r,t.tasks.find(n=>n.id===e)):null,waitsFor:La(t?.tasks.find(n=>n.id===e),t?.tasks),broughtForward:Fa(e,t?.tasks),partOrder:()=>{i._partOrderAction(r,e)},actionLoading:i._actionLoading,moreMenuOpen:i._moreMenuOpen,activeTab:i._activeTab,features:i._features,mirrorTodoDefault:i._mirrorTodoDefault,todoPersonLists:i._todoPersonLists,objectMirrorLists:t?.object.mirror_todo_entities??[],currencySymbol:i._currencySymbol,collapsedSections:i._collapsedSections,costDurationToggle:i._costDurationToggle,suggestionDismissed:i._dismissedSuggestions.has(`${r}_${e}`),sparkline:ku(i),history:$u(i),getUserName:n=>i._userService?.getUserName(n)??null,getPerson:n=>i._userService?.getPerson(n)??null,setActiveTab:n=>{i._activeTab=n},toggleSection:n=>i._toggleSection(n),setCostDurationToggle:n=>{i._costDurationToggle=n},showTaskView:()=>i._showFullTaskPage(r,e),showObject:()=>i._showObject(r),toggleMoreMenu:()=>i._toggleMoreMenu(),closeMoreMenu:()=>i._closeMoreMenu(),openEdit:n=>{i._ui("maintenance-task-dialog").then(s=>s?.openEdit(r,n))},openComplete:(n,s)=>i._openCompleteDialog(r,e,n.name,i._features.checklists?n.checklist:void 0,i._features.adaptive&&!!n.adaptive_config?.enabled,s),promptSkip:()=>i._promptSkipTask(r,e),toggleArchive:n=>i._toggleArchiveTask(r,e,n),togglePause:n=>i._togglePauseTask(r,e,n),openQr:n=>i._openQrForTask(r,e,t?.object.name||"",n),duplicateTask:()=>i._duplicateTask(r,e),moveTask:()=>i._moveTask(r,e),promptReset:()=>i._promptResetTask(r,e),promptPostpone:()=>i._promptPostponeTask(r,e),snoozeTask:()=>i._snoozeTask(r,e),printWorksheet:()=>Hc(i,r,e),deleteTask:()=>i._deleteTask(r,e),applySuggestion:n=>i._applySuggestion(r,e,n),reanalyze:()=>i._reanalyzeInterval(r,e),dismissSuggestion:()=>i._dismissSuggestion(r,e),openSeasonalOverrides:n=>i._openSeasonalOverrides(n)}}function wi(i){if(!i._selectedEntryId||!i._selectedTaskId)return u;let r=i._getTask(i._selectedEntryId,i._selectedTaskId);if(!r)return l`<p>${a("ws_err_not_found",i._lang)}</p>`;let e=i._fullHistory,t=e&&e.entryId===i._selectedEntryId&&e.taskId===i._selectedTaskId&&e.entries.length>(r.history||[]).length?{...r,history:e.entries}:r;return l`<maintenance-task-detail-view
     .task=${t}
-    .ctx=${Ts(i)}
-  ></maintenance-task-detail-view>`}var Pc=(i,n,e)=>{let t=new Map;for(let r=n;r<=e;r++)t.set(i[r],r);return t},Mc=_t(class extends ft{constructor(i){if(super(i),i.type!==Ks.CHILD)throw Error("repeat() can only be used in text expressions")}dt(i,n,e){let t;e===void 0?e=n:n!==void 0&&(t=n);let r=[],s=[],o=0;for(let c of i)r[o]=t?t(c,o):o,s[o]=e(c,o),o++;return{values:s,keys:r}}render(i,n,e){return this.dt(i,n,e).values}update(i,[n,e,t]){let r=Ti(i),{values:s,keys:o}=this.dt(n,e,t);if(!Array.isArray(r))return this.ut=o,s;let c=this.ut??=[],d=[],p,h,m=0,g=r.length-1,f=0,k=s.length-1;for(;m<=g&&f<=k;)if(r[m]===null)m++;else if(r[g]===null)g--;else if(c[m]===o[f])d[f]=bt(r[m],s[f]),m++,f++;else if(c[g]===o[k])d[k]=bt(r[g],s[k]),g--,k--;else if(c[m]===o[k])d[k]=bt(r[m],s[k]),at(i,d[k+1],r[m]),m++,k--;else if(c[g]===o[f])d[f]=bt(r[g],s[f]),at(i,r[m],r[g]),g--,f++;else if(p===void 0&&(p=Pc(o,f,k),h=Pc(c,m,g)),p.has(c[m]))if(p.has(c[g])){let w=h.get(o[f]),T=w!==void 0?r[w]:null;if(T===null){let x=at(i,r[m]);bt(x,s[f]),d[f]=x}else d[f]=bt(T,s[f]),at(i,r[m],T),r[w]=null;f++}else sr(r[g]),g--;else sr(r[m]),m++;for(;f<=k;){let w=at(i,d[k+1]);bt(w,s[f]),d[f++]=w}for(;m<=g;){let w=r[m++];w!==null&&sr(w)}return this.ut=o,Pt(i,d),ki}});var vu={},Dc=_t(class extends ft{constructor(){super(...arguments),this.ot=vu}render(i,n){return n()}update(i,[n,e]){if(Array.isArray(n)){if(Array.isArray(this.ot)&&this.ot.length===n.length&&n.every((t,r)=>t===this.ot[r]))return ki}else if(this.ot===n)return ki;return this.ot=Array.isArray(n)?Array.from(n):n,this.render(n,e)}});function Ac(i,n,e){let t=0,r=n-1;for(;t<r;){let s=t+r+1>>1;e(s)<=i?t=s:r=s-1}return t}function js(i){if(i.total<=0)return{start:0,end:0,padTop:0,padBottom:0};let n=i.overscan??12,e=Math.max(1,i.step??6),t=Math.max(1,i.rowHeight??53),r=i.offsets,s=r?m=>r[m]:m=>m*t,o=i.scrollTop-i.listTop,c=Ac(o,i.total,s),d=Ac(o+i.viewportHeight,i.total,s),p=Math.max(0,c-n);p=Math.floor(p/e)*e;let h=Math.min(i.total,d+1+n);return h=Math.min(i.total,Math.ceil(h/e)*e),{start:p,end:h,padTop:s(p),padBottom:s(i.total)-s(h)}}function Ic(i){if(i.total<=0)return[0,0];let n=i.offsets[i.total],e=(i.overscan??12)*(n/i.total);if(i.listTop+n<i.scrollTop-e||i.listTop>i.scrollTop+i.viewportHeight+e)return[0,0];let t=js(i);return[t.start,t.end]}var Ji=class{constructor(){this._heights=new Map;this._sum=0;this._width=-1}setWidth(n){Math.abs(n-this._width)<1||(this._width=n,this._heights.clear(),this._sum=0)}record(n,e){if(!(e>0))return;let t=this._heights.get(n);t!==e&&(this._sum+=e-(t??0),this._heights.set(n,e))}get estimate(){return this._heights.size?this._sum/this._heights.size:53}offsets(n){let e=this.estimate,t=new Float64Array(n.length+1);for(let r=0;r<n.length;r++)t[r+1]=t[r]+(this._heights.get(n[r])??e);return t}};function Os(i,n){let e=i._bulk.mode?" bulk":"";if(i._virt.totalRows=n.length,n.length<120)return i._virt.renderedSig="",l`
+    .ctx=${Es(i)}
+  ></maintenance-task-detail-view>`}var zc=(i,r,e)=>{let t=new Map;for(let n=r;n<=e;n++)t.set(i[n],n);return t},Lc=_t(class extends ft{constructor(i){if(super(i),i.type!==Ys.CHILD)throw Error("repeat() can only be used in text expressions")}dt(i,r,e){let t;e===void 0?e=r:r!==void 0&&(t=r);let n=[],s=[],o=0;for(let c of i)n[o]=t?t(c,o):o,s[o]=e(c,o),o++;return{values:s,keys:n}}render(i,r,e){return this.dt(i,r,e).values}update(i,[r,e,t]){let n=Ti(i),{values:s,keys:o}=this.dt(r,e,t);if(!Array.isArray(n))return this.ut=o,s;let c=this.ut??=[],d=[],p,h,m=0,g=n.length-1,f=0,w=s.length-1;for(;m<=g&&f<=w;)if(n[m]===null)m++;else if(n[g]===null)g--;else if(c[m]===o[f])d[f]=bt(n[m],s[f]),m++,f++;else if(c[g]===o[w])d[w]=bt(n[g],s[w]),g--,w--;else if(c[m]===o[w])d[w]=bt(n[m],s[w]),at(i,d[w+1],n[m]),m++,w--;else if(c[g]===o[f])d[f]=bt(n[g],s[f]),at(i,n[m],n[g]),g--,f++;else if(p===void 0&&(p=zc(o,f,w),h=zc(c,m,g)),p.has(c[m]))if(p.has(c[g])){let k=h.get(o[f]),T=k!==void 0?n[k]:null;if(T===null){let y=at(i,n[m]);bt(y,s[f]),d[f]=y}else d[f]=bt(T,s[f]),at(i,n[m],T),n[k]=null;f++}else ar(n[g]),g--;else ar(n[m]),m++;for(;f<=w;){let k=at(i,d[w+1]);bt(k,s[f]),d[f++]=k}for(;m<=g;){let k=n[m++];k!==null&&ar(k)}return this.ut=o,Pt(i,d),ki}});var Su={},Fc=_t(class extends ft{constructor(){super(...arguments),this.ot=Su}render(i,r){return r()}update(i,[r,e]){if(Array.isArray(r)){if(Array.isArray(this.ot)&&this.ot.length===r.length&&r.every((t,n)=>t===this.ot[n]))return ki}else if(this.ot===r)return ki;return this.ot=Array.isArray(r)?Array.from(r):r,this.render(r,e)}});function Nc(i,r,e){let t=0,n=r-1;for(;t<n;){let s=t+n+1>>1;e(s)<=i?t=s:n=s-1}return t}function Os(i){if(i.total<=0)return{start:0,end:0,padTop:0,padBottom:0};let r=i.overscan??12,e=Math.max(1,i.step??6),t=Math.max(1,i.rowHeight??53),n=i.offsets,s=n?m=>n[m]:m=>m*t,o=i.scrollTop-i.listTop,c=Nc(o,i.total,s),d=Nc(o+i.viewportHeight,i.total,s),p=Math.max(0,c-r);p=Math.floor(p/e)*e;let h=Math.min(i.total,d+1+r);return h=Math.min(i.total,Math.ceil(h/e)*e),{start:p,end:h,padTop:s(p),padBottom:s(i.total)-s(h)}}function qc(i){if(i.total<=0)return[0,0];let r=i.offsets[i.total],e=(i.overscan??12)*(r/i.total);if(i.listTop+r<i.scrollTop-e||i.listTop>i.scrollTop+i.viewportHeight+e)return[0,0];let t=Os(i);return[t.start,t.end]}var er=class{constructor(){this._heights=new Map;this._sum=0;this._width=-1}setWidth(r){Math.abs(r-this._width)<1||(this._width=r,this._heights.clear(),this._sum=0)}record(r,e){if(!(e>0))return;let t=this._heights.get(r);t!==e&&(this._sum+=e-(t??0),this._heights.set(r,e))}get estimate(){return this._heights.size?this._sum/this._heights.size:53}offsets(r){let e=this.estimate,t=new Float64Array(r.length+1);for(let n=0;n<r.length;n++)t[n+1]=t[n]+(this._heights.get(r[n])??e);return t}};function Rs(i,r){let e=i._bulk.mode?" bulk":"";if(i._virt.totalRows=r.length,r.length<120)return i._virt.renderedSig="",l`
       <div class="task-table${e}">
-        ${Es(i)}
-        ${Mn(i,n)}
+        ${Cs(i)}
+        ${Dn(i,r)}
       </div>
-    `;let t=n.length,r=n.map(xi);(r.length!==i._virt.keys.length||r.some((h,m)=>h!==i._virt.keys[m]))&&(i._virt.passes=0),i._virt.keys=r;let s=i._virt.heights.offsets(r),o=Math.max(0,Math.min(i._virt.start,t)),c=i._virt.end>0?Math.min(i._virt.end,t):Math.min(t,40);c<o&&(o=0,c=Math.min(t,40)),i._virt.renderedStart=o,i._virt.renderedSig=`${i._rowsGeneration}:${o}:${c}:${t}`;let d=s[o],p=s[t]-s[c];return l`
+    `;let t=r.length,n=r.map(xi);(n.length!==i._virt.keys.length||n.some((h,m)=>h!==i._virt.keys[m]))&&(i._virt.passes=0),i._virt.keys=n;let s=i._virt.heights.offsets(n),o=Math.max(0,Math.min(i._virt.start,t)),c=i._virt.end>0?Math.min(i._virt.end,t):Math.min(t,40);c<o&&(o=0,c=Math.min(t,40)),i._virt.renderedStart=o,i._virt.renderedSig=`${i._rowsGeneration}:${o}:${c}:${t}`;let d=s[o],p=s[t]-s[c];return l`
     <div class="task-table${e} virtual">
-      ${Es(i)}
-      ${Lc(i,n)}
+      ${Cs(i)}
+      ${Vc(i,r)}
       ${d>0?l`<div class="virt-spacer" style="height:${d}px"></div>`:u}
-      ${Mn(i,n.slice(o,c))}
+      ${Dn(i,r.slice(o,c))}
       ${p>0?l`<div class="virt-spacer" style="height:${p}px"></div>`:u}
     </div>
-  `}function Es(i){if(i.narrow||i.tight)return u;let n=i._lang,e=(t,r,s)=>s?l`<button class="th ${r} sortable ${i._sortMode===s?"active":""}" type="button" role="columnheader"
+  `}function Cs(i){if(i.narrow||i.tight)return u;let r=i._lang,e=(t,n,s)=>s?l`<button class="th ${n} sortable ${i._sortMode===s?"active":""}" type="button" role="columnheader"
         aria-sort=${i._sortMode===s?"ascending":"none"} @click=${()=>i._setSortMode(s)}>
-        ${i._sortMode===s?l`<ha-icon icon="mdi:arrow-up"></ha-icon>`:u}<span>${t}</span></button>`:l`<span class="th ${r}" role="columnheader">${t}</span>`;return l`
+        ${i._sortMode===s?l`<ha-icon icon="mdi:arrow-up"></ha-icon>`:u}<span>${t}</span></button>`:l`<span class="th ${n}" role="columnheader">${t}</span>`;return l`
     <div class="task-head" role="row">
       ${i._bulk.mode?l`<span></span>`:u}
-      ${e(a("beta_filter_status",n),"th-status")}
-      ${e(a("object",n),"th-object","object")}
-      ${e(a("task_name",n),"th-task","task_name")}
+      ${e(a("beta_filter_status",r),"th-status")}
+      ${e(a("object",r),"th-object","object")}
+      ${e(a("task_name",r),"th-task","task_name")}
       <span class="th th-sub"></span>
-      ${e(a("sort_type",n),"th-type","type")}
-      ${e(a("sort_due_date",n),"th-due","due_date")}
+      ${e(a("sort_type",r),"th-type","type")}
+      ${e(a("sort_due_date",r),"th-due","due_date")}
       <span class="th th-actions"></span>
-    </div>`}function Lc(i,n){let e=i._lang,t=!i.narrow&&!i.tight,r="",s="",o=!1,c=!1,d=!1,p="",h=[],m=!1,g=!1,f=!1,k=!1,w=wu(i);for(let x of n){let b=zo(Ho(x),e);b.length>r.length&&(r=b);let j=Ei(x.type,e);if(j.length>s.length&&(s=j),x.enabled||(o=!0),x.nfc_tag_id&&(c=!0),(x.priority==="high"||x.priority==="low")&&(d=!0),t){x.object_name.length>p.length&&(p=x.object_name);let y=Ma(x.task_name,x.next_event_titles,x.trigger_detail).length;(h.length<3||y>h[h.length-1].len)&&(h.push({row:x,len:y}),h.sort((P,E)=>E.len-P.len),h.length>3&&h.pop())}Be(x)||(et(x)?f=!0:(m=!0,x.allow_skip&&(g=!0),w.has(xi(x))&&(k=!0)))}let T=()=>{};return l`
+    </div>`}function Vc(i,r){let e=i._lang,t=!i.narrow&&!i.tight,n="",s="",o=!1,c=!1,d=!1,p="",h=[],m=!1,g=!1,f=!1,w=!1,k=Eu(i);for(let y of r){let b=qo(No(y),e);b.length>n.length&&(n=b);let E=Ei(y.type,e);if(E.length>s.length&&(s=E),y.enabled||(o=!0),y.nfc_tag_id&&(c=!0),(y.priority==="high"||y.priority==="low")&&(d=!0),t){y.object_name.length>p.length&&(p=y.object_name);let x=Aa(y.task_name,y.next_event_titles,y.trigger_detail).length;(h.length<3||x>h[h.length-1].len)&&(h.push({row:y,len:x}),h.sort((P,j)=>j.len-P.len),h.length>3&&h.pop())}Be(y)||(et(y)?f=!0:(m=!0,y.allow_skip&&(g=!0),k.has(xi(y))&&(w=!0)))}let T=()=>{};return l`
     <div class="task-row virt-sizer" aria-hidden="true">
       ${i._bulk.mode?l`<span></span>`:u}
       <span class="cell-badges">
-        <span class="status-badge"><ha-svg-icon .path=${Ro}></ha-svg-icon><span class="status-label">${r}</span></span>
+        <span class="status-badge"><ha-svg-icon .path=${Ao}></ha-svg-icon><span class="status-label">${n}</span></span>
         ${o?l`<span class="badge-disabled">${a("disabled",e)}</span>`:u}
-        ${c?l`<span class="nfc-badge"><ha-svg-icon .path=${Qn}></ha-svg-icon></span>`:u}
-        ${d?l`<span class="priority-badge"><ha-svg-icon .path=${Kn}></ha-svg-icon></span>`:u}
+        ${c?l`<span class="nfc-badge"><ha-svg-icon .path=${Xn}></ha-svg-icon></span>`:u}
+        ${d?l`<span class="priority-badge"><ha-svg-icon .path=${Gn}></ha-svg-icon></span>`:u}
       </span>
       ${t?l`<span class="cell object-name">${p}</span>
-            <span class="cell task-name virt-names">${h.map(({row:x})=>l`<span>${i._listRef(x.entry_id,x.task_id)}${pt(x.task_name,x.next_event_titles,x.trigger_detail)}</span>`)}</span>`:l`<span></span><span></span>`}
+            <span class="cell task-name virt-names">${h.map(({row:y})=>l`<span>${i._listRef(y.entry_id,y.task_id)}${pt(y.task_name,y.next_event_titles,y.trigger_detail)}</span>`)}</span>`:l`<span></span><span></span>`}
       <span></span><span class="cell type">${s}</span><span></span>
       <span class="row-actions virt-actions">
-        ${m?Kt(i,e,T,T,g,!1,!1,!1,k?Fc(e,!1,"",!0,T):u):u}
+        ${m?Kt(i,e,T,T,g,!1,!1,!1,w?Wc(e,!1,"",!0,T):u):u}
         ${f?Kt(i,e,T,T,!1,!1,!0):u}
       </span>
     </div>
-  `}function Cs(i,n,e){let t=new Map,r=a("unassigned",e);for(let m of n){let g=[];if(i._groupByMode==="area")g=[_i(m.area_id,i.hass?.areas,a("no_area",e))];else if(i._groupByMode==="user"){let f=Ve(m).map(k=>i._userService?.getUserName(k)).filter(k=>!!k);g=f.length>0?[...new Set(f)]:[r]}else i._groupByMode==="group"?g=m.group_names.length>0?m.group_names:[r]:i._groupByMode==="object"&&(g=[m.object_name]);for(let f of g)t.has(f)||t.set(f,[]),t.get(f).push(m)}let s=[...t.entries()].sort(([m],[g])=>m===r&&g!==r?1:g===r&&m!==r?-1:m.localeCompare(g)),o=i._groupByMode==="area"?Yn:i._groupByMode==="group"?Gn:i._groupByMode==="object"?Po:Eo,d=s.reduce((m,[g,f])=>m+(i._collapsedGroups.has(g)?0:f.length),0)>=120;i._virt.groups=d?s.map(([m,g])=>({key:m,keys:i._collapsedGroups.has(m)?[]:g.map(xi)})):[];let p=i._virt.groups.map(m=>`${m.key}${m.keys.join("")}`).join("");p!==i._virt.groupSig&&(i._virt.passes=0),i._virt.groupSig=p;let h=40;return i._virt.groupDrawn=i._virt.groups.map(m=>{let g=m.keys.length,f=i._virt.groupWin.get(m.key);if(f){let w=Math.min(f[0],g);return[w,Math.max(w,Math.min(f[1],g))]}let k=Math.min(g,h);return h-=k,[0,k]}),i._virt.renderedSig=d?`${i._rowsGeneration}:g:${i._virt.groupDrawn.map(m=>m.join("-")).join(",")}`:"",l`
+  `}function Ps(i,r,e){let t=new Map,n=a("unassigned",e);for(let m of r){let g=[];if(i._groupByMode==="area")g=[_i(m.area_id,i.hass?.areas,a("no_area",e))];else if(i._groupByMode==="user"){let f=Ve(m).map(w=>i._userService?.getUserName(w)).filter(w=>!!w);g=f.length>0?[...new Set(f)]:[n]}else i._groupByMode==="group"?g=m.group_names.length>0?m.group_names:[n]:i._groupByMode==="object"&&(g=[m.object_name]);for(let f of g)t.has(f)||t.set(f,[]),t.get(f).push(m)}let s=[...t.entries()].sort(([m],[g])=>m===n&&g!==n?1:g===n&&m!==n?-1:m.localeCompare(g)),o=i._groupByMode==="area"?Qn:i._groupByMode==="group"?Yn:i._groupByMode==="object"?Io:Po,d=s.reduce((m,[g,f])=>m+(i._collapsedGroups.has(g)?0:f.length),0)>=120;i._virt.groups=d?s.map(([m,g])=>({key:m,keys:i._collapsedGroups.has(m)?[]:g.map(xi)})):[];let p=i._virt.groups.map(m=>`${m.key}${m.keys.join("")}`).join("");p!==i._virt.groupSig&&(i._virt.passes=0),i._virt.groupSig=p;let h=40;return i._virt.groupDrawn=i._virt.groups.map(m=>{let g=m.keys.length,f=i._virt.groupWin.get(m.key);if(f){let k=Math.min(f[0],g);return[k,Math.max(k,Math.min(f[1],g))]}let w=Math.min(g,h);return h-=w,[0,w]}),i._virt.renderedSig=d?`${i._rowsGeneration}:g:${i._virt.groupDrawn.map(m=>m.join("-")).join(",")}`:"",l`
     <div class="task-table grouped${i._bulk.mode?" bulk":""}${d?" virtual":""}${i._groupByMode==="object"?" no-object":""}">
-      ${Es(i)}
-      ${d?Lc(i,n):u}
-      ${s.map(([m,g],f)=>{let k=!i._collapsedGroups.has(m);return l`
-          <div class="group-section" ?open=${k}>
+      ${Cs(i)}
+      ${d?Vc(i,r):u}
+      ${s.map(([m,g],f)=>{let w=!i._collapsedGroups.has(m);return l`
+          <div class="group-section" ?open=${w}>
             <div
               class="group-section-header"
               role="button"
               tabindex="0"
-              aria-expanded=${k?"true":"false"}
-              @click=${()=>Hc(i,m)}
-              @keydown=${We(()=>Hc(i,m))}
+              aria-expanded=${w?"true":"false"}
+              @click=${()=>Bc(i,m)}
+              @keydown=${We(()=>Bc(i,m))}
             >
               <ha-svg-icon .path=${o}></ha-svg-icon>
               <span>${m}</span>
               <span class="group-section-count">(${g.length})</span>
             </div>
-            ${k?l`<div class="group-rows">${d?yu(i,i._virt.groups[f].keys,i._virt.groupDrawn[f],g):Mn(i,g)}</div>`:u}
+            ${w?l`<div class="group-rows">${d?Tu(i,i._virt.groups[f].keys,i._virt.groupDrawn[f],g):Dn(i,g)}</div>`:u}
           </div>
         `})}
     </div>
-  `}function yu(i,n,[e,t],r){let s=i._virt.groupHeights.offsets(n),o=s[e],c=s[n.length]-s[t];return l`
+  `}function Tu(i,r,[e,t],n){let s=i._virt.groupHeights.offsets(r),o=s[e],c=s[r.length]-s[t];return l`
     ${o>0?l`<div class="virt-spacer" style="height:${o}px"></div>`:u}
-    ${Mn(i,r.slice(e,t))}
+    ${Dn(i,n.slice(e,t))}
     ${c>0?l`<div class="virt-spacer" style="height:${c}px"></div>`:u}
-  `}function Hc(i,n){let e=new Set(i._collapsedGroups);e.has(n)?e.delete(n):e.add(n),i._collapsedGroups=e}function Mn(i,n){let e=i._splitActive(),t=[i._lang,Si(i._lang),i.hass?.locale,i._bulk.mode,i._bulk.selected,e&&i._selectedEntryId,e&&i._selectedTaskId,e,i._miniStatsData,i._actionLoading,i._rowActionStyle,i.narrow,i.tight];return Mc(n,xi,r=>Dc([r,...t],()=>xu(i,r)))}function xu(i,n){let e=i._lang,t=n.schedule_type==="time_based"||n.cycle_days?nn(n):0,r=t>0,s=0,o=ar.ok,c=!1;if(r&&n.days_until_due!==null){let f=sn(n.interval_days,n.days_until_due,n.interval_unit,t);s=f.pct,c=f.overflow,n.status==="overdue"?o=ar.overdue:n.status==="due_soon"&&(o=ar.due_soon)}let d=n.area_id?i.hass?.areas?.[n.area_id]?.name:null,p=i._peopleOf(n).filter(f=>f!==null),h=n.group_names.length>0||d||p.length>0,m=i._bulk.mode&&i._bulk.selected.has(i._bulk.key(n));return l`
-    <div @click=${()=>i._bulk.mode?i._bulk.toggleRow(n):i._showTask(n.entry_id,n.task_id)} class="task-row${n.enabled?"":" task-disabled"}${m?" bulk-selected":""}${i._splitActive()&&n.entry_id===i._selectedEntryId&&n.task_id===i._selectedTaskId?" selected":""}">
+  `}function Bc(i,r){let e=new Set(i._collapsedGroups);e.has(r)?e.delete(r):e.add(r),i._collapsedGroups=e}function Dn(i,r){let e=i._splitActive(),t=[i._lang,Si(i._lang),i.hass?.locale,i._bulk.mode,i._bulk.selected,e&&i._selectedEntryId,e&&i._selectedTaskId,e,i._miniStatsData,i._actionLoading,i._rowActionStyle,i.narrow,i.tight];return Lc(r,xi,n=>Fc([n,...t],()=>ju(i,n)))}function ju(i,r){let e=i._lang,t=r.schedule_type==="time_based"||r.cycle_days?sn(r):0,n=t>0,s=0,o=or.ok,c=!1;if(n&&r.days_until_due!==null){let f=an(r.interval_days,r.days_until_due,r.interval_unit,t);s=f.pct,c=f.overflow,r.status==="overdue"?o=or.overdue:r.status==="due_soon"&&(o=or.due_soon)}let d=r.area_id?i.hass?.areas?.[r.area_id]?.name:null,p=i._peopleOf(r).filter(f=>f!==null),h=r.group_names.length>0||d||p.length>0,m=i._bulk.mode&&i._bulk.selected.has(i._bulk.key(r));return l`
+    <div @click=${()=>i._bulk.mode?i._bulk.toggleRow(r):i._showTask(r.entry_id,r.task_id)} class="task-row${r.enabled?"":" task-disabled"}${m?" bulk-selected":""}${i._splitActive()&&r.entry_id===i._selectedEntryId&&r.task_id===i._selectedTaskId?" selected":""}">
       ${i._bulk.mode?l`
         <span class="cell bulk-check" @click=${f=>f.stopPropagation()}>
-          ${X({checked:m,title:n.task_name,onChange:()=>i._bulk.toggleRow(n)},u)}
+          ${X({checked:m,title:r.task_name,onChange:()=>i._bulk.toggleRow(r)},u)}
         </span>
       `:u}
       <span class="cell-badges">
-        ${i._statusBadge(n)}
-        ${n.enabled?u:l`<span class="badge-disabled">${a("disabled",e)}</span>`}
-        ${n.nfc_tag_id?l`<span class="nfc-badge" title="${a("nfc_linked",e)}"><ha-svg-icon .path=${Qn}></ha-svg-icon></span>`:u}
-        ${n.priority==="high"?l`<span class="priority-badge priority-high" title="${a("priority_high",e)}"><ha-svg-icon .path=${Kn}></ha-svg-icon></span>`:u}
-        ${n.priority==="low"?l`<span class="priority-badge priority-low" title="${a("priority_low",e)}"><ha-svg-icon .path=${Co}></ha-svg-icon></span>`:u}
+        ${i._statusBadge(r)}
+        ${r.enabled?u:l`<span class="badge-disabled">${a("disabled",e)}</span>`}
+        ${r.nfc_tag_id?l`<span class="nfc-badge" title="${a("nfc_linked",e)}"><ha-svg-icon .path=${Xn}></ha-svg-icon></span>`:u}
+        ${r.priority==="high"?l`<span class="priority-badge priority-high" title="${a("priority_high",e)}"><ha-svg-icon .path=${Gn}></ha-svg-icon></span>`:u}
+        ${r.priority==="low"?l`<span class="priority-badge priority-low" title="${a("priority_low",e)}"><ha-svg-icon .path=${Do}></ha-svg-icon></span>`:u}
       </span>
       <span class="row-head">
-        <span class="cell object-name" @click=${f=>{f.stopPropagation(),i._showObject(n.entry_id)}}>${n.object_name}</span>
-        <span class="cell task-name">${i._listRef(n.entry_id,n.task_id)}${pt(n.task_name,n.next_event_titles,n.trigger_detail)}</span>
+        <span class="cell object-name" @click=${f=>{i._bulk.mode||(f.stopPropagation(),i._showObject(r.entry_id))}}>${r.object_name}</span>
+        <span class="cell task-name">${i._listRef(r.entry_id,r.task_id)}${pt(r.task_name,r.next_event_titles,r.trigger_detail)}</span>
       </span>
       <span class="task-sub${h?"":" task-sub-empty"}">
-        ${n.group_names.length>0?l`
-          <span class="sub-chip" title="${a("groups",e)}: ${n.group_names.join(", ")}">
-            <ha-svg-icon .path=${Gn}></ha-svg-icon><span class="chip-text">${n.group_names.join(", ")}</span>
+        ${r.group_names.length>0?l`
+          <span class="sub-chip" title="${a("groups",e)}: ${r.group_names.join(", ")}">
+            <ha-svg-icon .path=${Yn}></ha-svg-icon><span class="chip-text">${r.group_names.join(", ")}</span>
           </span>`:u}
         ${d?l`
           <span class="sub-chip" title=${d}>
-            <ha-svg-icon .path=${Yn}></ha-svg-icon><span class="chip-text">${d}</span>
+            <ha-svg-icon .path=${Qn}></ha-svg-icon><span class="chip-text">${d}</span>
           </span>`:u}
-        ${Tr(p,"sub-chip")}
-        ${(n.labels||[]).map(f=>l`
+        ${jr(p,"sub-chip")}
+        ${(r.labels||[]).map(f=>l`
           <span class="sub-chip label-chip" title="${a("labels",e)}: ${f}">
-            <ha-svg-icon .path=${Do}></ha-svg-icon><span class="chip-text">${f}</span>
+            <ha-svg-icon .path=${zo}></ha-svg-icon><span class="chip-text">${f}</span>
           </span>`)}
       </span>
-      <span class="cell type">${Ei(n.type,e)}</span>
+      <span class="cell type">${Ei(r.type,e)}</span>
       <span class="due-cell">
-        ${fn(n.days_until_due,n.last_performed,e)}
-        ${r?l`<div class="days-bar"><div class="days-bar-fill${c?" overflow":""}" style="width:${s}%;background:${o}"></div></div>`:u}
-        ${n.trigger_config?gn(n,{trend:mn(n,i._miniStatsData),lang:e}):!r&&n.trigger_active?l`<span style="color:var(--maint-triggered-color);font-weight:600">⚡</span>`:u}
-        ${_n(n,i._miniStatsData,i._lang)}
+        ${bn(r.days_until_due,r.last_performed,e)}
+        ${n?l`<div class="days-bar"><div class="days-bar-fill${c?" overflow":""}" style="width:${s}%;background:${o}"></div></div>`:u}
+        ${r.trigger_config?_n(r,{trend:gn(r,i._miniStatsData),lang:e}):!n&&r.trigger_active?l`<span style="color:var(--maint-triggered-color);font-weight:600">⚡</span>`:u}
+        ${fn(r,i._miniStatsData,i._lang)}
       </span>
-      ${Kt(i,e,()=>Ps(i,n),()=>i._promptSkipTask(n.entry_id,n.task_id),n.allow_skip,Rs(i,n),et(n),Be(n),er(i,e,n.entry_id,i._getTask(n.entry_id,n.task_id)))}
+      ${Kt(i,e,()=>Ds(i,r),()=>i._promptSkipTask(r.entry_id,r.task_id),r.allow_skip,Ms(i,r),et(r),Be(r),tr(i,e,r.entry_id,i._getTask(r.entry_id,r.task_id)))}
     </div>
-  `}function Kt(i,n,e,t,r=!0,s=!1,o=!1,c=!1,d=u){if(c)return l`<span class="row-actions"></span>`;let p=m=>m.stopPropagation();if(o)return l`<span class="row-actions"><span class="self-completing" title=${a("completes_itself_help",n)}>${a("completes_itself",n)}</span></span>`;let h=s?a("qr_action_quick_complete",n):a("complete",n);return i._rowActionStyle!=="buttons"&&(i.narrow||i.tight)?l`
+  `}function Kt(i,r,e,t,n=!0,s=!1,o=!1,c=!1,d=u){if(c)return l`<span class="row-actions"></span>`;let p=m=>m.stopPropagation();if(o)return l`<span class="row-actions"><span class="self-completing" title=${a("completes_itself_help",r)}>${a("completes_itself",r)}</span></span>`;let h=s?a("qr_action_quick_complete",r):a("complete",r);return i._rowActionStyle!=="buttons"&&(i.narrow||i.tight)?l`
       <span class="row-actions as-buttons compact" @click=${p}>
         ${d}
         <ha-button size="small" appearance="accent" variant="success" title="${h}" aria-label="${h}" @click=${()=>e()}>
-          <ha-svg-icon .path=${s?Oo:Wn}></ha-svg-icon>
+          <ha-svg-icon .path=${s?Mo:Kn}></ha-svg-icon>
         </ha-button>
-        ${r?l`
-          <ha-button size="small" appearance="outlined" variant="warning" title="${a("skip",n)}" aria-label="${a("skip",n)}" ?disabled=${i._actionLoading} @click=${()=>t?.()}>
-            <ha-svg-icon .path=${Xn}></ha-svg-icon>
+        ${n?l`
+          <ha-button size="small" appearance="outlined" variant="warning" title="${a("skip",r)}" aria-label="${a("skip",r)}" ?disabled=${i._actionLoading} @click=${()=>t?.()}>
+            <ha-svg-icon .path=${Zn}></ha-svg-icon>
           </ha-button>`:u}
       </span>`:l`
     <span class="row-actions as-buttons" @click=${p}>
       ${d}
       <ha-button size="small" appearance="accent" variant="success" title="${h}" @click=${()=>e()}>
-        <ha-svg-icon slot="start" .path=${Wn}></ha-svg-icon>${a("complete",n)}
+        <ha-svg-icon slot="start" .path=${Kn}></ha-svg-icon>${a("complete",r)}
       </ha-button>
-      ${r?l`
-        <ha-button size="small" appearance="outlined" variant="warning" title="${a("skip",n)}" ?disabled=${i._actionLoading} @click=${()=>t?.()}>
-          <ha-svg-icon slot="start" .path=${Xn}></ha-svg-icon>${a("skip",n)}
+      ${n?l`
+        <ha-button size="small" appearance="outlined" variant="warning" title="${a("skip",r)}" ?disabled=${i._actionLoading} @click=${()=>t?.()}>
+          <ha-svg-icon slot="start" .path=${Zn}></ha-svg-icon>${a("skip",r)}
         </ha-button>`:u}
-    </span>`}function wu(i){let n=new Set;if(i._isOperator)return n;for(let e of i._objects)if(e.parts?.length)for(let t of e.tasks)At([e],e.entry_id,t)&&n.add(xi({entry_id:e.entry_id,task_id:t.id}));return n}function Fc(i,n,e,t,r){let s=n?a("part_order_cancel",i):a("part_order_btn",i),o=n?`${s} (${e})`:s;return l`
-    <ha-button size="small" appearance=${n?"filled":"outlined"} variant="neutral" class="row-order ${n?"on-order":""}"
-      title=${o} aria-label=${o} ?disabled=${t} @click=${()=>r()}>
-      <span class="order-face"><ha-svg-icon .path=${n?Ao:Io}></ha-svg-icon><span class="order-word">${s}</span></span>
-    </ha-button>`}function er(i,n,e,t){if(i._isOperator||!t)return u;let r=At(i._objects,e,t);if(!r)return u;let s=r.on_order??null;return Fc(n,!!s,s?It(s,n):"",i._actionLoading,()=>{i._partOrderAction(e,t.id,!0)})}function Rs(i,n){return dt(i._getTask(n.entry_id,n.task_id))}function Ps(i,n){let t=i._objects.find(r=>r.entry_id===n.entry_id)?.tasks.find(r=>r.id===n.task_id);i._openCompleteDialog(n.entry_id,n.task_id,n.task_name,i._features.checklists?t?.checklist:void 0,i._features.adaptive&&!!t?.adaptive_config?.enabled)}function Nc(i,n,e){let t=n?i._objects.find(r=>r.entry_id===n):void 0;return t?l`<p class="meta">${e}:
-    <a href="#" class="object-lineage-link" @click=${r=>{r.preventDefault(),i._showObject(t.entry_id)}}
-      >${t.object.name}</a></p>`:u}function qc(i,n,e){return ht(Ms(i,n,e),()=>i._closeSubObjMenu(),`sub-object-menu${i._subObjMenu==="head"?" sub-object-menu-head":""}`)}function Ms(i,n,e,t=""){let r=s=>t?`${t}: ${s}`:s;return[{label:r(a("new_object",e).replace(/^\+\s*/,"")),icon:"mdi:package-variant-closed-plus",cls:"sub-object-new",action:()=>i._addSubObject(n)},{label:r(a("templates_from",e)),icon:"mdi:view-grid-plus-outline",cls:"sub-object-template",action:()=>{i._gallery.show(n)}},i._moveHereChoices(n).length>0&&{label:r(a("sub_object_move_here",e)),icon:"mdi:folder-move-outline",cls:"sub-object-move",action:()=>{i._moveObjectHere(n)}}]}function Bc(i,n,e,t,r,s){let o=n.object,c=!t;return[{label:a("qr_code",r),action:()=>i._openQrForObject(n.entry_id,o.name)},{label:a("report_button",r),action:()=>Cc(i,n.entry_id)},c&&!o.battery_fleet&&{label:a("duplicate",r),action:()=>i._duplicateObject(n.entry_id)},...c&&e?s?Ms(i,n.entry_id,r,a("add_sub_object",r)):[{label:a("add_sub_object",r),cls:"add-sub-object-item",action:()=>i._toggleSubObjMenu("more")}]:[],c&&!o.archived&&{label:o.paused?a("resume_object",r):a("pause_object",r),action:()=>i._togglePauseObject(n.entry_id,!!o.paused)},c&&!o.archived&&!o.battery_fleet&&{label:`${a("replace_object",r)}\u2026`,action:()=>i._replaceObject(n.entry_id,o)},c&&{label:o.archived?a("unarchive_object",r):a("archive_object",r),action:()=>i._toggleArchiveObject(n.entry_id,!!o.archived)},c&&"divider",c&&{label:a("delete",r),danger:!0,action:()=>i._deleteObject(n.entry_id)}]}function Uc(i){if(!i._selectedEntryId)return u;let n=i._getObject(i._selectedEntryId);if(!n)return l`<p>Object not found.</p>`;i._objectWarmedUp=!0;let e=Ds(i,n);if(!i._objectSplitActive())return e;let t=i._selectedTaskId&&i._getTask(n.entry_id,i._selectedTaskId);return l`
+    </span>`}function Eu(i){let r=new Set;if(i._isOperator)return r;for(let e of i._objects)if(e.parts?.length)for(let t of e.tasks)At([e],e.entry_id,t)&&r.add(xi({entry_id:e.entry_id,task_id:t.id}));return r}function Wc(i,r,e,t,n){let s=r?a("part_order_cancel",i):a("part_order_btn",i),o=r?`${s} (${e})`:s;return l`
+    <ha-button size="small" appearance=${r?"filled":"outlined"} variant="neutral" class="row-order ${r?"on-order":""}"
+      title=${o} aria-label=${o} ?disabled=${t} @click=${()=>n()}>
+      <span class="order-face"><ha-svg-icon .path=${r?Lo:Fo}></ha-svg-icon><span class="order-word">${s}</span></span>
+    </ha-button>`}function tr(i,r,e,t){if(i._isOperator||!t)return u;let n=At(i._objects,e,t);if(!n)return u;let s=n.on_order??null;return Wc(r,!!s,s?It(s,r):"",i._actionLoading,()=>{i._partOrderAction(e,t.id,!0)})}function Ms(i,r){return dt(i._getTask(r.entry_id,r.task_id))}function Ds(i,r){let t=i._objects.find(n=>n.entry_id===r.entry_id)?.tasks.find(n=>n.id===r.task_id);i._openCompleteDialog(r.entry_id,r.task_id,r.task_name,i._features.checklists?t?.checklist:void 0,i._features.adaptive&&!!t?.adaptive_config?.enabled)}function Kc(i,r,e){let t=r?i._objects.find(n=>n.entry_id===r):void 0;return t?l`<p class="meta">${e}:
+    <a href="#" class="object-lineage-link" @click=${n=>{n.preventDefault(),i._showObject(t.entry_id)}}
+      >${t.object.name}</a></p>`:u}function Gc(i,r,e){return ht(As(i,r,e),()=>i._closeSubObjMenu(),`sub-object-menu${i._subObjMenu==="head"?" sub-object-menu-head":""}`)}function As(i,r,e,t=""){let n=s=>t?`${t}: ${s}`:s;return[{label:n(a("new_object",e).replace(/^\+\s*/,"")),icon:"mdi:package-variant-closed-plus",cls:"sub-object-new",action:()=>i._addSubObject(r)},{label:n(a("templates_from",e)),icon:"mdi:view-grid-plus-outline",cls:"sub-object-template",action:()=>{i._gallery.show(r)}},i._moveHereChoices(r).length>0&&{label:n(a("sub_object_move_here",e)),icon:"mdi:folder-move-outline",cls:"sub-object-move",action:()=>{i._moveObjectHere(r)}}]}function Yc(i,r,e,t,n,s){let o=r.object,c=!t;return[{label:a("qr_code",n),action:()=>i._openQrForObject(r.entry_id,o.name)},{label:a("report_button",n),action:()=>Ic(i,r.entry_id)},c&&!o.battery_fleet&&{label:a("duplicate",n),action:()=>i._duplicateObject(r.entry_id)},...c&&e?s?As(i,r.entry_id,n,a("add_sub_object",n)):[{label:a("add_sub_object",n),cls:"add-sub-object-item",action:()=>i._toggleSubObjMenu("more")}]:[],c&&!o.archived&&{label:o.paused?a("resume_object",n):a("pause_object",n),action:()=>i._togglePauseObject(r.entry_id,!!o.paused)},c&&!o.archived&&!o.battery_fleet&&{label:`${a("replace_object",n)}\u2026`,action:()=>i._replaceObject(r.entry_id,o)},c&&{label:o.archived?a("unarchive_object",n):a("archive_object",n),action:()=>i._toggleArchiveObject(r.entry_id,!!o.archived)},c&&"divider",c&&{label:a("delete",n),danger:!0,action:()=>i._deleteObject(r.entry_id)}]}function Qc(i){if(!i._selectedEntryId)return u;let r=i._getObject(i._selectedEntryId);if(!r)return l`<p>${a("ws_err_not_found",i._lang)}</p>`;i._objectWarmedUp=!0;let e=Is(i,r);if(!i._objectSplitActive())return e;let t=i._selectedTaskId&&i._getTask(r.entry_id,i._selectedTaskId);return l`
     <div class="split-layout object-split">
       <div class="split-list">${e}</div>
       <div class="split-pane">
         ${t?wi(i):l`<div class="split-pane-empty"><ha-icon icon="mdi:cursor-default-click-outline"></ha-icon><p>${a("split_select_hint",i._lang)}</p></div>`}
       </div>
     </div>
-  `}function Ds(i,n,e=!1){let t=n.object,r=e?"":n.entry_id,s=i._lang,o=i._isOperator,c=n.tasks.filter(E=>E.archived).length,d=n.tasks.filter(E=>i._showArchived||!E.archived),p=Ss(i,i._objects.filter(E=>E.entry_id===n.entry_id||i._showArchived||!E.object.archived)),h=p.children.get(n.entry_id)??[],m=!o&&Mr(n),g=l`
+  `}function Is(i,r,e=!1){let t=r.object,n=e?"":r.entry_id,s=i._lang,o=i._isOperator,c=r.tasks.filter(j=>j.archived).length,d=r.tasks.filter(j=>i._showArchived||!j.archived),p=js(i,i._objects.filter(j=>j.entry_id===r.entry_id||i._showArchived||!j.object.archived)),h=p.children.get(r.entry_id)??[],m=!o&&Dr(r),g=l`
       <div class="detail-header">
-        <h2>${t.name} ${Rt(Ae(t),a("ref_number",s))}</h2>
+        <h2>${t.name} ${Rt(Ie(t),a("ref_number",s))}</h2>
         <div class="action-buttons">
           ${o?u:l`
-            ${t.archived?u:l`<ha-button appearance="filled" class="object-add-task" @click=${()=>{i._ui("maintenance-task-dialog").then(E=>E?.openCreate(n.entry_id))}}>${a("add_task",s)}</ha-button>`}
-            <ha-button appearance="plain" @click=${()=>{i._ui("maintenance-object-dialog").then(E=>E?.openEdit(n.entry_id,t))}}>${a("edit",s)}</ha-button>
+            ${t.archived?u:l`<ha-button appearance="filled" class="object-add-task" @click=${()=>{i._ui("maintenance-task-dialog").then(j=>j?.openCreate(r.entry_id))}}>${a("add_task",s)}</ha-button>`}
+            <ha-button appearance="plain" @click=${()=>{i._ui("maintenance-object-dialog").then(j=>j?.openEdit(r.entry_id,t))}}>${a("edit",s)}</ha-button>
           `}
           <div class="more-menu-wrapper">
-            ${je()?ke(l`<ha-icon-button slot="trigger" .disabled=${i._actionLoading} .label=${a("more_actions",s)} .path=${ws}></ha-icon-button>`,Bc(i,n,m,o,s,!0)):l`<ha-icon-button .disabled=${i._actionLoading} .label=${a("more_actions",s)} .path=${ws} @click=${()=>i._toggleObjMenu()}></ha-icon-button>
-                ${i._objMenuOpen?ht(Bc(i,n,m,o,s,!1),()=>i._closeObjMenu()):u}
-                ${i._subObjMenu==="more"&&m?qc(i,n.entry_id,s):u}`}
+            ${je()?ke(l`<ha-icon-button slot="trigger" .disabled=${i._actionLoading} .label=${a("more_actions",s)} .path=${ks}></ha-icon-button>`,Yc(i,r,m,o,s,!0)):l`<ha-icon-button .disabled=${i._actionLoading} .label=${a("more_actions",s)} .path=${ks} @click=${()=>i._toggleObjMenu()}></ha-icon-button>
+                ${i._objMenuOpen?ht(Yc(i,r,m,o,s,!1),()=>i._closeObjMenu()):u}
+                ${i._subObjMenu==="more"&&m?Gc(i,r.entry_id,s):u}`}
           </div>
         </div>
       </div>
       ${t.archived?l`<p class="meta archived-meta"><ha-icon icon="mdi:archive-outline"></ha-icon> ${a("archived",s)}</p>`:u}
       ${t.paused?l`<p class="meta paused-meta">
             <ha-icon icon="mdi:pause-circle-outline"></ha-icon>
-            ${a("object_paused_badge",s)}${t.paused_until?l` — ${a("paused_until_label",s)} ${F(t.paused_until,s)}`:u}
+            ${a("object_paused_badge",s)}${t.paused_until?l` — ${a("paused_until_label",s)} ${N(t.paused_until,s)}`:u}
           </p>`:u}
   `,f=l`
       ${t.manufacturer||t.model?l`<p class="meta">${[t.manufacturer,t.model].filter(Boolean).join(" ")}</p>`:u}
       ${t.serial_number?l`<p class="meta">${a("serial_number_label",s)}: ${t.serial_number}</p>`:u}
-      ${Nc(i,t.predecessor_entry_id,a("object_replaces",s))}
-      ${Nc(i,t.replaced_by_entry_id,a("object_replaced_by",s))}
+      ${Kc(i,t.predecessor_entry_id,a("object_replaces",s))}
+      ${Kc(i,t.replaced_by_entry_id,a("object_replaced_by",s))}
       ${t.area_id?l`<p class="meta">${a("area",s)}:
-            <a href="#" class="object-area-link" @click=${E=>{E.preventDefault(),i._showArea(t.area_id)}}
-              >${Lr(t.area_id,i.hass?.areas,a("no_area",s))}</a></p>`:u}
+            <a href="#" class="object-area-link" @click=${j=>{j.preventDefault(),i._showArea(t.area_id)}}
+              >${Fr(t.area_id,i.hass?.areas,a("no_area",s))}</a></p>`:u}
       ${t.place?l`<p class="meta place-meta">
             <ha-icon icon="mdi:map-marker-outline"></ha-icon>
             ${a("filter_place",s)}: ${t.place_name||t.place}${t.remind_on_site?l` · ${a("remind_on_site",s)}`:u}
             ${t.place_missing?l`<span class="place-missing-badge">${a("place_missing",s)}</span>`:u}
           </p>`:u}
-      ${de(t.documentation_url)?l`<p class="meta">${a("documentation_url_label",s)}:
+      ${pe(t.documentation_url)?l`<p class="meta">${a("documentation_url_label",s)}:
             <a href=${t.documentation_url} target="_blank" rel="noopener noreferrer">${t.documentation_url}</a>
           </p>`:(t.manual_docs||[]).length?l`<p class="meta">${a("documentation_url_label",s)}:
-              ${t.manual_docs.slice(0,3).map((E,A)=>l`${A>0?" \xB7 ":""}<a href="#"
-                  @click=${C=>{C.preventDefault(),i._openManualDoc(E)}}>${E.title}</a>`)}${t.manual_docs.length>3?l` … +${t.manual_docs.length-3}`:u}
+              ${t.manual_docs.slice(0,3).map((j,z)=>l`${z>0?" \xB7 ":""}<a href="#"
+                  @click=${C=>{C.preventDefault(),i._openManualDoc(j)}}>${j.title}</a>`)}${t.manual_docs.length>3?l` … +${t.manual_docs.length-3}`:u}
             </p>`:u}
-      ${t.installation_date?l`<p class="meta">${a("installed",s)}: ${F(t.installation_date,s)}</p>`:u}
-      ${t.warranty_expiry?$c(t.warranty_expiry,s):u}
+      ${t.installation_date?l`<p class="meta">${a("installed",s)}: ${N(t.installation_date,s)}</p>`:u}
+      ${t.warranty_expiry?Cc(t.warranty_expiry,s):u}
       ${t.notes?l`<div class="object-notes">
             <div class="object-notes-label">${a("object_notes_label",s)}</div>
             <div class="object-notes-body">${di(t.notes)}</div>
           </div>`:u}
-  `,k=l`
-      ${h.length?tr(i,"children",a("sub_objects",s),h.length,()=>l`
+  `,w=l`
+      ${h.length?ir(i,"children",a("sub_objects",s),h.length,()=>l`
       <h3 class="sub-objects-head"><span>${a("sub_objects",s)} (${h.length})</span>${m?l`
         <span class="sub-object-add-wrap">
           ${je()?ke(l`<ha-button slot="trigger" appearance="plain" class="add-sub-object">
                   <ha-icon icon="mdi:plus"></ha-icon> ${a("add_sub_object",s)}
                   <ha-icon icon="mdi:menu-down"></ha-icon>
-                </ha-button>`,Ms(i,n.entry_id,s),{placement:"bottom-start"}):l`<ha-button appearance="plain" class="add-sub-object" @click=${()=>i._toggleSubObjMenu("head")}>
+                </ha-button>`,As(i,r.entry_id,s),{placement:"bottom-start"}):l`<ha-button appearance="plain" class="add-sub-object" @click=${()=>i._toggleSubObjMenu("head")}>
                 <ha-icon icon="mdi:plus"></ha-icon> ${a("add_sub_object",s)}
                 <ha-icon icon="mdi:menu-down"></ha-icon>
               </ha-button>
-              ${i._subObjMenu==="head"?qc(i,n.entry_id,s):u}`}
+              ${i._subObjMenu==="head"?Gc(i,r.entry_id,s):u}`}
         </span>`:u}</h3>
-      <div class="objects-grid sub-objects">${h.map(E=>Pn(i,E,p))}</div>
+      <div class="objects-grid sub-objects">${h.map(j=>Mn(i,j,p))}</div>
       `):u}
-  `,w=l`
-      ${tr(i,"tasks",a("tasks",s),d.length,()=>l`
+  `,k=l`
+      ${ir(i,"tasks",a("tasks",s),d.length,()=>l`
       <h3>${a("tasks",s)} (${d.length})${c>0?l`
         <ha-button
           class="archived-toggle ${i._showArchived?"active":""}"
@@ -8093,129 +8095,129 @@ ${O(pi(i.notes))}</div>`:""}
           <ha-icon icon="mdi:archive-outline"></ha-icon>
           ${i._showArchived?a("hide_archived",s):`${a("show_archived",s)} (${c})`}
         </ha-button>`:u}</h3>
-      ${n.tasks.length===0?l`<div class="empty-state-centered">
+      ${r.tasks.length===0?l`<div class="empty-state-centered">
             <p class="empty">${a("no_tasks_yet",s)}</p>
-            <ha-button appearance="filled" @click=${()=>{i._ui("maintenance-task-dialog").then(E=>E?.openCreate(n.entry_id))}}>${a("add_first_task",s)}</ha-button>
-          </div>`:l`<div class="task-table object-tasks">${[...d].sort((E,A)=>ot(E.status)-ot(A.status)||(E.days_until_due??99999)-(A.days_until_due??99999)).map(E=>l`
-            <div @click=${()=>i._showTask(n.entry_id,E.id)} class="task-row${E.enabled?"":" task-disabled"}${i._objectSplitActive()&&E.id===i._selectedTaskId?" selected":""}">
+            ${o||t.archived?u:l`<ha-button appearance="filled" class="add-first-task" @click=${()=>{i._ui("maintenance-task-dialog").then(j=>j?.openCreate(r.entry_id))}}>${a("add_first_task",s)}</ha-button>`}
+          </div>`:l`<div class="task-table object-tasks">${[...d].sort((j,z)=>ot(j.status)-ot(z.status)||(j.days_until_due??99999)-(z.days_until_due??99999)).map(j=>l`
+            <div @click=${()=>i._showTask(r.entry_id,j.id)} class="task-row${j.enabled?"":" task-disabled"}${i._objectSplitActive()&&j.id===i._selectedTaskId?" selected":""}">
               <span class="cell-badges">
-                ${i._statusBadge(E)}
-                ${E.enabled?u:l`<span class="badge-disabled">${a("disabled",s)}</span>`}
-                ${E.nfc_tag_id?l`<span class="nfc-badge" title="${a("nfc_linked",s)}"><ha-icon icon="mdi:nfc-variant"></ha-icon></span>`:u}
-                ${E.document_count?l`<span class="doc-badge" title="${Xi(E.document_count,s)}"><ha-icon icon="mdi:paperclip"></ha-icon>${E.document_count}</span>`:u}
+                ${i._statusBadge(j)}
+                ${j.enabled?u:l`<span class="badge-disabled">${a("disabled",s)}</span>`}
+                ${j.nfc_tag_id?l`<span class="nfc-badge" title="${a("nfc_linked",s)}"><ha-icon icon="mdi:nfc-variant"></ha-icon></span>`:u}
+                ${j.document_count?l`<span class="doc-badge" title="${Zi(j.document_count,s)}"><ha-icon icon="mdi:paperclip"></ha-icon>${j.document_count}</span>`:u}
               </span>
-              <span class="cell task-name">${i._listRef(n.entry_id,E.id)}${pt(E.name,E.next_event_titles,ni(E,i._lang))}</span>
-              <span class="task-sub${Ve(E).length?"":" task-sub-empty"}">${ys(E,A=>i._userService?.getUserName(A)??null,A=>i._userService?.getPerson(A)??null)}</span>
-              <span class="cell type">${Ei(E.type,s)}</span>
+              <span class="cell task-name">${i._listRef(r.entry_id,j.id)}${pt(j.name,j.next_event_titles,ni(j,i._lang))}</span>
+              <span class="task-sub${Ve(j).length?"":" task-sub-empty"}">${xs(j,z=>i._userService?.getUserName(z)??null,z=>i._userService?.getPerson(z)??null)}</span>
+              <span class="cell type">${Ei(j.type,s)}</span>
               <span class="due-cell">
-                ${fn(E.days_until_due,E.last_performed,s)}
-                ${E.trigger_config?gn(E,{trend:mn(E,i._miniStatsData),lang:s}):u}
-                ${_n(E,i._miniStatsData,i._lang)}
+                ${bn(j.days_until_due,j.last_performed,s)}
+                ${j.trigger_config?_n(j,{trend:gn(j,i._miniStatsData),lang:s}):u}
+                ${fn(j,i._miniStatsData,i._lang)}
               </span>
-              ${Kt(i,s,()=>i._openCompleteDialog(n.entry_id,E.id,E.name,i._features.checklists?E.checklist:void 0,i._features.adaptive&&!!E.adaptive_config?.enabled),()=>i._promptSkipTask(n.entry_id,E.id),E.allow_skip,dt(E),et(E),Be(E),er(i,s,n.entry_id,E))}
+              ${Kt(i,s,()=>i._openCompleteDialog(r.entry_id,j.id,j.name,i._features.checklists?j.checklist:void 0,i._features.adaptive&&!!j.adaptive_config?.enabled),()=>i._promptSkipTask(r.entry_id,j.id),j.allow_skip,dt(j),et(j),Be(j),tr(i,s,r.entry_id,j))}
             </div>
           `)}</div>`}
       `)}
   `,T=l`
-      ${tr(i,"documents",a("documents",s),typeof t.document_count=="number"?t.document_count:null,()=>l`
+      ${ir(i,"documents",a("documents",s),typeof t.document_count=="number"?t.document_count:null,()=>l`
       <maintenance-documents-section
         .hass=${i.hass}
-        .entryId=${r}
+        .entryId=${n}
         .canWrite=${!o}
       ></maintenance-documents-section>
       `)}
-  `,x=l`
-      ${(n.parts||[]).length||!o?tr(i,"parts",a("parts_section",s),(n.parts||[]).length,()=>l`
+  `,y=l`
+      ${(r.parts||[]).length||!o?ir(i,"parts",a("parts_section",s),(r.parts||[]).length,()=>l`
       <maintenance-parts-section
         .hass=${i.hass}
-        .entryId=${r}
-        .parts=${n.parts||[]}
+        .entryId=${n}
+        .parts=${r.parts||[]}
         .canWrite=${!o}
         .currencySymbol=${i._currencySymbol}
         .partsCostMode=${i._partsCostMode}
         .fleet=${!!t.battery_fleet}
-        .moveTargets=${i._objects.filter(E=>E.entry_id!==r&&!E.object.battery_fleet&&!E.object.archived_at).map(E=>({entry_id:E.entry_id,name:E.object.name})).sort((E,A)=>E.name.localeCompare(A.name))}
+        .moveTargets=${i._objects.filter(j=>j.entry_id!==n&&!j.object.battery_fleet&&!j.object.archived_at).map(j=>({entry_id:j.entry_id,name:j.object.name})).sort((j,z)=>j.name.localeCompare(z.name))}
         @parts-changed=${()=>i._loadData()}
       ></maintenance-parts-section>
       `):u}
   `,b=l`
-      ${n.tasks.some(Ya)?tr(i,"history",a("object_history_section",s),null,()=>l`
+      ${r.tasks.some(Za)?ir(i,"history",a("object_history_section",s),null,()=>l`
       <maintenance-object-history-section
         .hass=${i.hass}
-        .entryId=${r}
+        .entryId=${n}
         .object=${t}
-        .tasks=${n.tasks}
+        .tasks=${r.tasks}
         .currencySymbol=${i._currencySymbol}
-        .userName=${E=>i._userService?.getUserName(E)??null}
-        @open-task=${E=>i._showTask(n.entry_id,E.detail.taskId)}
+        .userName=${j=>i._userService?.getUserName(j)??null}
+        @open-task=${j=>i._showTask(r.entry_id,j.detail.taskId)}
       ></maintenance-object-history-section>
       `):u}
-  `,j=!!(t.manufacturer||t.model||t.serial_number||t.predecessor_entry_id||t.replaced_by_entry_id||t.area_id||t.place||de(t.documentation_url)||(t.manual_docs||[]).length||t.installation_date||t.warranty_expiry||t.notes),y=t.template_id&&!o?l`<maintenance-template-updates .hass=${i.hass} .entryId=${r}
-        @template-updates-applied=${()=>i._loadData()}></maintenance-template-updates>`:u,P=i.wide?l`${g}${y}
+  `,E=!!(t.manufacturer||t.model||t.serial_number||t.predecessor_entry_id||t.replaced_by_entry_id||t.area_id||t.place||pe(t.documentation_url)||(t.manual_docs||[]).length||t.installation_date||t.warranty_expiry||t.notes),x=t.template_id&&!o?l`<maintenance-template-updates .hass=${i.hass} .entryId=${n}
+        @template-updates-applied=${()=>i._loadData()}></maintenance-template-updates>`:u,P=i.wide?l`${g}${x}
         <div class="object-columns">
-          <div class="object-col">${k}${w}${b}</div>
-          <div class="object-col">${j?l`<div class="object-meta">${f}</div>`:u}${T}${x}</div>
-        </div>`:l`${g}${y}${f}${k}${w}${T}${x}${b}`;return l`<div class="detail-section">${P}</div>`}function tr(i,n,e,t,r){let s=i._lang,o=i._objectSectionOverride===n||!i._objectSectionsCollapsed.has(n),c=o?a("section_collapse",s):a("section_expand",s);return l`
-    <div class="obj-section ${n} ${o?"open":"collapsed"}" data-section=${n}>
+          <div class="object-col">${w}${k}${b}</div>
+          <div class="object-col">${E?l`<div class="object-meta">${f}</div>`:u}${T}${y}</div>
+        </div>`:l`${g}${x}${f}${w}${k}${T}${y}${b}`;return l`<div class="detail-section">${P}</div>`}function ir(i,r,e,t,n){let s=i._lang,o=i._objectSectionOverride===r||!i._objectSectionsCollapsed.has(r),c=o?a("section_collapse",s):a("section_expand",s);return l`
+    <div class="obj-section ${r} ${o?"open":"collapsed"}" data-section=${r}>
       <button class="obj-section-toggle" type="button"
         aria-expanded=${o?"true":"false"}
         aria-label=${c} title=${c}
-        @click=${()=>i._toggleObjectSection(n)}>
+        @click=${()=>i._toggleObjectSection(r)}>
         <ha-icon icon=${o?"mdi:chevron-up":"mdi:chevron-down"}></ha-icon>
       </button>
-      ${o?l`<div class="obj-section-body">${r()}</div>`:l`<h3 class="obj-section-title" @click=${()=>i._toggleObjectSection(n)}>
+      ${o?l`<div class="obj-section-body">${n()}</div>`:l`<h3 class="obj-section-title" @click=${()=>i._toggleObjectSection(r)}>
             ${e}${t!==null?l`<span class="obj-section-count">${t}</span>`:u}
           </h3>`}
     </div>
-  `}function Vc(i,n,e){let t=Math.min(100,Math.max(0,i/n*100)),r=e??80;return{pct:t,level:t>=100?"danger":t>=r?"warning":"ok"}}function Wc(i,n,e=!1){let t=s=>l`
+  `}function Xc(i,r,e){let t=Math.min(100,Math.max(0,i/r*100)),n=e??80;return{pct:t,level:t>=100?"danger":t>=n?"warning":"ok"}}function Zc(i,r,e=!1){let t=s=>l`
     <ha-button appearance=${e?"accent":"filled"} class="new-menu-button${e?" ms-fab":""}" size=${e?"large":u} slot=${s?"trigger":u}
       @click=${s?u:o=>{o.stopPropagation(),i._toggleNewMenu()}}>
-      <ha-icon icon="mdi:plus"></ha-icon> ${a("add",n)}
+      <ha-icon icon="mdi:plus"></ha-icon> ${a("add",r)}
       <ha-icon icon="mdi:menu-down"></ha-icon>
-    </ha-button>`,r=[{label:a("new_task",n),icon:"mdi:clipboard-plus-outline",action:()=>{i._ui("maintenance-task-dialog").then(s=>s?.openCreate("",i._objects,i._selectedEntryId))}},{label:a("new_object",n).replace(/^\+\s*/,""),icon:"mdi:package-variant-closed-plus",action:()=>{i._ui("maintenance-object-dialog").then(s=>s?.openCreate())}},{label:a("templates_from",n),icon:"mdi:view-grid-plus-outline",action:()=>{i._gallery.show()}},"divider",{label:a("adopt_problem_button",n),icon:"mdi:alert-circle-check-outline",action:()=>i._openAdoptProblemSensors()},{label:a("setups_button",n),icon:"mdi:auto-fix",action:()=>i._openSuggestedSetups()},i._batteryFleetSetupAvailable&&{label:a("battery_fleet_setup_button",n),icon:"mdi:battery-sync",action:()=>{i._setupBatteryFleet()}}];return l`
+    </ha-button>`,n=[fo(i._objects)&&{label:a("new_task",r),icon:"mdi:clipboard-plus-outline",action:()=>{i._ui("maintenance-task-dialog").then(s=>s?.openCreate("",i._objects,i._selectedEntryId))}},{label:a("new_object",r).replace(/^\+\s*/,""),icon:"mdi:package-variant-closed-plus",action:()=>{i._ui("maintenance-object-dialog").then(s=>s?.openCreate())}},{label:a("templates_from",r),icon:"mdi:view-grid-plus-outline",action:()=>{i._gallery.show()}},"divider",{label:a("adopt_problem_button",r),icon:"mdi:alert-circle-check-outline",action:()=>i._openAdoptProblemSensors()},{label:a("setups_button",r),icon:"mdi:auto-fix",action:()=>i._openSuggestedSetups()},i._batteryFleetSetupAvailable&&{label:a("battery_fleet_setup_button",r),icon:"mdi:battery-sync",action:()=>{i._setupBatteryFleet()}}];return l`
     <div class="new-menu-wrapper${e?" ms-fab-wrapper":""}">
-      ${je()?ke(t(!0),r,e?{placement:"top-end"}:{}):l`${t(!1)}${i._newMenuOpen?ht(r,()=>i._closeNewMenu(),"new-menu-popup"):u}`}
+      ${je()?ke(t(!0),n,e?{placement:"top-end"}:{}):l`${t(!1)}${i._newMenuOpen?ht(n,()=>i._closeNewMenu(),"new-menu-popup"):u}`}
     </div>
-  `}function Kc(){try{return new Set(JSON.parse(re(z.gettingStartedDismissed)||"[]"))}catch{return new Set}}function ku(i,n){let e=Kc();e.add(n);try{Q(z.gettingStartedDismissed,JSON.stringify([...e]))}catch{}i.requestUpdate()}function Gc(i,n){let e=Kc(),t=i._isYoungInstall(),r=[];return t&&i._gsSetupsCount>0&&!e.has("setups")&&r.push({id:"setups",icon:"mdi:auto-fix",text:G("gs_setups_chip","gs_setups_chip_one",i._gsSetupsCount,n),run:()=>i._openSuggestedSetups()}),t&&i._gsAdoptCount>0&&!e.has("adopt")&&r.push({id:"adopt",icon:"mdi:alert-circle-check-outline",text:G("gs_adopt_chip","gs_adopt_chip_one",i._gsAdoptCount,n),run:()=>i._openAdoptProblemSensors()}),i._resetOffersCount>0&&!e.has("resets")&&r.push({id:"resets",icon:"mdi:counter",text:G("gs_reset_chip","gs_reset_chip_one",i._resetOffersCount,n),run:()=>i._openSuggestedSetups()}),i._batteryFleetSetupAvailable&&!e.has("fleet")&&r.push({id:"fleet",icon:"mdi:battery-sync",text:a("gs_fleet_chip",n),run:()=>i._setupBatteryFleet()}),r.length===0?u:l`
+  `}function Jc(){try{return new Set(JSON.parse(ie(F.gettingStartedDismissed)||"[]"))}catch{return new Set}}function Ou(i,r){let e=Jc();e.add(r);try{Q(F.gettingStartedDismissed,JSON.stringify([...e]))}catch{}i.requestUpdate()}function ed(i,r){let e=Jc(),t=i._isYoungInstall(),n=[];return t&&i._gsSetupsCount>0&&!e.has("setups")&&n.push({id:"setups",icon:"mdi:auto-fix",text:K("gs_setups_chip","gs_setups_chip_one",i._gsSetupsCount,r),run:()=>i._openSuggestedSetups()}),t&&i._gsAdoptCount>0&&!e.has("adopt")&&n.push({id:"adopt",icon:"mdi:alert-circle-check-outline",text:K("gs_adopt_chip","gs_adopt_chip_one",i._gsAdoptCount,r),run:()=>i._openAdoptProblemSensors()}),i._resetOffersCount>0&&!e.has("resets")&&n.push({id:"resets",icon:"mdi:counter",text:K("gs_reset_chip","gs_reset_chip_one",i._resetOffersCount,r),run:()=>i._openSuggestedSetups()}),i._batteryFleetSetupAvailable&&!e.has("fleet")&&n.push({id:"fleet",icon:"mdi:battery-sync",text:a("gs_fleet_chip",r),run:()=>i._setupBatteryFleet()}),n.length===0?u:l`
     <div class="gs-chips-wrap">
-      <div class="gs-chips-label">${a("gs_label",n)}</div>
+      <div class="gs-chips-label">${a("gs_label",r)}</div>
       <div class="gs-chips">
-        ${r.map(s=>l`
+        ${n.map(s=>l`
           <div class="gs-chip" @click=${()=>s.run()}>
             <ha-icon icon="${s.icon}"></ha-icon>
             <span>${s.text}</span>
-            <span class="gs-chip-x" title="${a("dismiss",n)}"
-              @click=${o=>{o.stopPropagation(),ku(i,s.id)}}>
+            <span class="gs-chip-x" title="${a("dismiss",r)}"
+              @click=${o=>{o.stopPropagation(),Ou(i,s.id)}}>
               <ha-icon icon="mdi:close"></ha-icon>
             </span>
           </div>
         `)}
       </div>
     </div>
-  `}function Yc(i){if(!i._features.groups)return u;let n=Object.entries(i._groups),e=i._lang;return l`
+  `}function td(i){if(!i._features.groups)return u;let r=Object.entries(i._groups),e=i._lang;return l`
     <div class="groups-section">
       <div class="groups-header">
         <h3>${a("groups",e)}</h3>
-        <ha-button appearance="plain" @click=${()=>$u(i)}>
+        <ha-button appearance="plain" @click=${()=>Cu(i)}>
           ${a("new_group",e)}
         </ha-button>
       </div>
-      ${n.length===0?l`<div class="hint">${a("no_groups",e)}</div>`:l`
+      ${r.length===0?l`<div class="hint">${a("no_groups",e)}</div>`:l`
           <div class="groups-grid">
-            ${n.map(([t,r])=>{let s=r.task_refs.map(o=>i._getTask(o.entry_id,o.task_id)?.name).filter(Boolean);return l`
+            ${r.map(([t,n])=>{let s=n.task_refs.map(o=>i._getTask(o.entry_id,o.task_id)?.name).filter(Boolean);return l`
                 <div class="group-card">
                   <div class="group-card-head">
-                    <div class="group-card-name">${r.name}</div>
+                    <div class="group-card-name">${n.name}</div>
                     <div class="group-card-actions">
-                      <ha-icon-button title="${a("edit",e)}" @click=${()=>Su(i,t)}>
+                      <ha-icon-button title="${a("edit",e)}" @click=${()=>Ru(i,t)}>
                         <ha-svg-icon path="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25z"></ha-svg-icon>
                       </ha-icon-button>
-                      <ha-icon-button title="${a("delete",e)}" @click=${()=>Tu(i,t,r.name)}>
+                      <ha-icon-button title="${a("delete",e)}" @click=${()=>Pu(i,t,n.name)}>
                         <ha-svg-icon path="M19 4h-3.5l-1-1h-5l-1 1H5v2h14M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12z"></ha-svg-icon>
                       </ha-icon-button>
                     </div>
                   </div>
-                  ${r.description?l`<div class="group-card-desc">${r.description}</div>`:u}
+                  ${n.description?l`<div class="group-card-desc">${n.description}</div>`:u}
                   <div class="group-card-tasks">
                     ${s.length>0?s.map(o=>l`<span class="group-task-chip">${o}</span>`):l`<span style="font-size:12px;color:var(--secondary-text-color)">${a("no_tasks_short",e)}</span>`}
                   </div>
@@ -8224,44 +8226,44 @@ ${O(pi(i.notes))}</div>`:""}
           </div>
         `}
     </div>
-  `}function $u(i){i.shadowRoot.querySelector("maintenance-group-dialog")?.openCreate()}function Su(i,n){let e=i._groups[n];e&&i.shadowRoot.querySelector("maintenance-group-dialog")?.openEdit(n,e)}async function Tu(i,n,e){await i.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:a("delete_group",i._lang),message:a("delete_group_confirm",i._lang).replace("{name}",e),confirmText:a("delete",i._lang),danger:!0})&&await i._runAction({type:"maintenance_supporter/group/delete",group_id:n})}function Qc(i){let n=i._lang,e=!!i.hass?.user?.is_admin,t=i._stats;return!e&&i._overviewTab==="settings"&&(i._overviewTab="dashboard"),l`
+  `}function Cu(i){i.shadowRoot.querySelector("maintenance-group-dialog")?.openCreate()}function Ru(i,r){let e=i._groups[r];e&&i.shadowRoot.querySelector("maintenance-group-dialog")?.openEdit(r,e)}async function Pu(i,r,e){await i.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:a("delete_group",i._lang),message:a("delete_group_confirm",i._lang).replace("{name}",e),confirmText:a("delete",i._lang),danger:!0})&&await i._runAction({type:"maintenance_supporter/group/delete",group_id:r})}function id(i){let r=i._lang,e=!!i.hass?.user?.is_admin,t=i._stats;return!e&&i._overviewTab==="settings"&&(i._overviewTab="dashboard"),l`
     ${t?l`
           <div class="stats-bar">
             <div class="stat-item clickable"
                  @click=${()=>i._showAllObjects()}
-                 title=${a("show_all_objects",n)}>
+                 title=${a("show_all_objects",r)}>
               <span class="stat-value">${t.total_objects}</span>
-              <span class="stat-label">${a("objects",n)}</span>
+              <span class="stat-label">${a("objects",r)}</span>
             </div>
             <div class="stat-item clickable"
                  @click=${()=>i._filterByStatus("")}
-                 title=${a("show_all_tasks",n)}>
+                 title=${a("show_all_tasks",r)}>
               <span class="stat-value">${t.total_tasks}</span>
-              <span class="stat-label">${a("tasks",n)}</span>
+              <span class="stat-label">${a("tasks",r)}</span>
             </div>
             <div class="stat-item clickable ${i._filterStatus==="overdue"&&i._overviewTab==="dashboard"?"active":""}"
                  @click=${()=>i._filterByStatus("overdue")}
-                 title=${a("filter_to_overdue",n)}>
+                 title=${a("filter_to_overdue",r)}>
               <span class="stat-value" style="color: var(--error-color)">${t.overdue}</span>
-              <span class="stat-label">${a("overdue",n)}</span>
+              <span class="stat-label">${a("overdue",r)}</span>
             </div>
             <div class="stat-item clickable ${i._filterStatus==="due_soon"&&i._overviewTab==="dashboard"?"active":""}"
                  @click=${()=>i._filterByStatus("due_soon")}
-                 title=${a("filter_to_due_soon",n)}>
+                 title=${a("filter_to_due_soon",r)}>
               <span class="stat-value" style="color: var(--warning-color)">${t.due_soon}</span>
-              <span class="stat-label">${a("due_soon",n)}</span>
+              <span class="stat-label">${a("due_soon",r)}</span>
             </div>
             <div class="stat-item clickable ${i._filterStatus==="triggered"&&i._overviewTab==="dashboard"?"active":""}"
                  @click=${()=>i._filterByStatus("triggered")}
-                 title=${a("filter_to_triggered",n)}>
+                 title=${a("filter_to_triggered",r)}>
               <span class="stat-value" style="color: #ff5722">${t.triggered}</span>
-              <span class="stat-label">${a("triggered",n)}</span>
+              <span class="stat-label">${a("triggered",r)}</span>
             </div>
-            ${i._features.budget?Ou(i):u}
+            ${i._features.budget?Au(i):u}
           </div>
         `:u}
-    ${Sn([{key:"today",label:a("tab_today",n)},{key:"dashboard",label:a("dashboard",n)},{key:"calendar",label:a("tab_calendar",n)},e&&{key:"settings",label:a("settings",n)}],i._overviewTab,r=>i._setOverviewTab(r),i.narrow?u:ks(i,"tab-search"))}
-    ${Fr(i._overviewTab==="today"?ju(i):i._overviewTab==="dashboard"?Eu(i):Tt(i._viewEntry,i._overviewTab==="calendar"?l`
+    ${Tn([{key:"today",label:a("tab_today",r)},{key:"dashboard",label:a("dashboard",r)},{key:"calendar",label:a("tab_calendar",r)},e&&{key:"settings",label:a("settings",r)}],i._overviewTab,n=>i._setOverviewTab(n),i.narrow?u:Ss(i,"tab-search"))}
+    ${Nr(i._overviewTab==="today"?Mu(i):i._overviewTab==="dashboard"?Du(i):Tt(i._viewEntry,i._overviewTab==="calendar"?l`
           <div @ll-custom=${i._onCalendarLlCustom} @maintenance-supporter-open-task=${i._onCalendarOpenTask}>
             <maintenance-supporter-calendar-card
               .hass=${i.hass}
@@ -8275,22 +8277,22 @@ ${O(pi(i.notes))}</div>`:""}
           .budget=${i._budget}
           @settings-changed=${i._onSettingsChanged}
         ></maintenance-settings-view>`))}
-  `}function ju(i){let n=i._lang,e=i._rowsFiltered(!1),t=p=>`${p.entry_id}:${p.task_id}`,r=e.filter(p=>p.status==="overdue"),s=e.filter(p=>p.status==="triggered"),o=new Set([...r,...s].map(t)),c=e.filter(p=>!o.has(t(p))&&p.days_until_due===0);c.forEach(p=>o.add(t(p)));let d=e.filter(p=>!o.has(t(p))&&p.days_until_due!=null&&p.days_until_due>0&&p.days_until_due<=7);return r.length+s.length+c.length+d.length===0?l`
+  `}function Mu(i){let r=i._lang,e=i._rowsFiltered(!1),t=p=>`${p.entry_id}:${p.task_id}`,n=e.filter(p=>p.status==="overdue"),s=e.filter(p=>p.status==="triggered"),o=new Set([...n,...s].map(t)),c=e.filter(p=>!o.has(t(p))&&p.days_until_due===0);c.forEach(p=>o.add(t(p)));let d=e.filter(p=>!o.has(t(p))&&p.days_until_due!=null&&p.days_until_due>0&&p.days_until_due<=7);return n.length+s.length+c.length+d.length===0?l`
       <div class="today-empty">
         <ha-icon icon="mdi:check-circle-outline"></ha-icon>
-        <p>${a("today_all_caught_up",n)}</p>
+        <p>${a("today_all_caught_up",r)}</p>
       </div>
     `:l`
     <div class="today-view">
-      ${Dn(i,"today_overdue",r,"overdue")}
-      ${Dn(i,"triggered",s,"triggered")}
-      ${Dn(i,"today_due_today",c,"due_soon")}
-      ${Dn(i,"today_this_week",d,"")}
+      ${An(i,"today_overdue",n,"overdue")}
+      ${An(i,"triggered",s,"triggered")}
+      ${An(i,"today_due_today",c,"due_soon")}
+      ${An(i,"today_this_week",d,"")}
     </div>
-  `}function Dn(i,n,e,t){if(e.length===0)return u;let r=i._lang,s=o=>i._filterUser?[]:i._peopleOf(o);return l`
+  `}function An(i,r,e,t){if(e.length===0)return u;let n=i._lang,s=o=>i._filterUser?[]:i._peopleOf(o);return l`
     <div class="today-section">
       <div class="today-section-header ${t}">
-        <span>${a(n,r)}</span><span class="today-badge">${e.length}</span>
+        <span>${a(r,n)}</span><span class="today-badge">${e.length}</span>
       </div>
       ${e.map(o=>l`
         <div class="today-row" @click=${()=>i._showTask(o.entry_id,o.task_id)}>
@@ -8298,30 +8300,30 @@ ${O(pi(i.notes))}</div>`:""}
           <div class="today-main">
             <div class="today-task">${i._listRef(o.entry_id,o.task_id)}${pt(o.task_name,o.next_event_titles,o.trigger_detail)}</div>
             <div class="today-object">
-              <span class="today-object-text">${o.object_name} · ${o.days_until_due==null?ms(o.last_performed,r)??"\u2014":yt(o.days_until_due,r)}</span>
-              ${Tr(s(o),"today-person")}
+              <span class="today-object-text">${o.object_name} · ${o.days_until_due==null?gs(o.last_performed,n)??"\u2014":yt(o.days_until_due,n)}</span>
+              ${jr(s(o),"today-person")}
             </div>
           </div>
-          ${Kt(i,r,()=>Ps(i,o),void 0,!1,Rs(i,o),et(o),Be(o),er(i,r,o.entry_id,i._getTask(o.entry_id,o.task_id)))}
+          ${Kt(i,n,()=>Ds(i,o),void 0,!1,Ms(i,o),et(o),Be(o),tr(i,n,o.entry_id,i._getTask(o.entry_id,o.task_id)))}
         </div>
       `)}
     </div>
-  `}function Eu(i){let n=i._stats,e=i._taskRows,t=i._lang,r=i._isOperator,s=i._objects.reduce((T,x)=>T+x.tasks.filter(b=>b.archived).length,0),o=new Set;for(let T of i._objects)for(let x of T.tasks)for(let b of Ve(x))o.add(b);i._filterUser&&i._filterUser!=="current_user"&&o.add(i._filterUser);let c=[...o].map(T=>({id:T,name:i._userService?.getUserName(T)??null})).filter(T=>T.name!==null||T.id===i._filterUser).sort((T,x)=>(T.name??"").localeCompare(x.name??"")),d=(i._filterStatus?1:0)+(i._filterUser?1:0)+(i._filterLabel?1:0)+(i._filterPlace?1:0)+(i._filterPriority?1:0)+(i._activeViewId?1:0),p=!!(i._selectedEntryId&&i._selectedTaskId&&i._getTask(i._selectedEntryId,i._selectedTaskId)),h=i._splitActive()&&!(i._filterPaneOpen&&!i.wide&&!p),m=r?u:Gc(i,t),g=e.length===0&&(d>0||i._listSearch.trim()!=="")&&i._objects.some(T=>T.tasks.length>0),f=l`
-    ${r?u:Wc(i,t,!i.embedded)}
+  `}function Du(i){let r=i._stats,e=i._taskRows,t=i._lang,n=i._isOperator,s=i._objects.reduce((T,y)=>T+y.tasks.filter(b=>b.archived).length,0),o=new Set;for(let T of i._objects)for(let y of T.tasks)for(let b of Ve(y))o.add(b);i._filterUser&&i._filterUser!=="current_user"&&o.add(i._filterUser);let c=[...o].map(T=>({id:T,name:i._userService?.getUserName(T)??null})).filter(T=>T.name!==null||T.id===i._filterUser).sort((T,y)=>(T.name??"").localeCompare(y.name??"")),d=(i._filterStatus?1:0)+(i._filterUser?1:0)+(i._filterLabel?1:0)+(i._filterPlace?1:0)+(i._filterPriority?1:0)+(i._activeViewId?1:0),p=!!(i._selectedEntryId&&i._selectedTaskId&&i._getTask(i._selectedEntryId,i._selectedTaskId)),h=i._splitActive()&&!(i._filterPaneOpen&&!i.wide&&!p),m=n?u:ed(i,t),g=e.length===0&&(d>0||i._listSearch.trim()!=="")&&i._objects.some(T=>T.tasks.length>0),f=l`
+    ${n?u:Zc(i,t,!i.embedded)}
 
-    ${i._features.groups&&!r?Yc(i):u}
-    ${r?u:l`<maintenance-storage-section-card
+    ${i._features.groups&&!n?td(i):u}
+    ${n?u:l`<maintenance-storage-section-card
           .hass=${i.hass}
           .objects=${i._objects}
-          @open-object=${T=>{let x=T.detail?.entry_id;x&&i._showObject(x)}}
+          @open-object=${T=>{let y=T.detail?.entry_id;y&&i._showObject(y)}}
         ></maintenance-storage-section-card>`}
-    ${!r&&!i.embedded?l`<div class="ms-fab-space"></div>`:u}
-  `,k=h&&e.length>0,w=l`
+    ${!n&&!i.embedded?l`<div class="ms-fab-space"></div>`:u}
+  `,w=h&&e.length>0,k=l`
     ${e.length===0?l`
           <div class="empty-state">
             <ha-svg-icon path="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"></ha-svg-icon>
             <p>${a(g?"palette_no_results":"no_tasks",t)}</p>
-            ${!r&&i._objects.length===0?l`
+            ${!n&&i._objects.length===0?l`
               <p class="empty-onboard-hint">${a("onboard_hint",t)}</p>
               <div class="empty-onboard-actions">
                 <ha-button appearance="filled" @click=${()=>i._gallery.show()}>
@@ -8338,46 +8340,46 @@ ${O(pi(i.notes))}</div>`:""}
           ${h?l`
                 <div class="split-layout">
                   <div class="split-list">
-                    ${i._groupByMode==="none"?Os(i,e):Cs(i,e,t)}
+                    ${i._groupByMode==="none"?Rs(i,e):Ps(i,e,t)}
                     ${f}
                   </div>
                   <div class="split-pane">
                     ${i._selectedEntryId&&i._selectedTaskId&&i._getTask(i._selectedEntryId,i._selectedTaskId)?wi(i):l`<div class="split-pane-empty"><ha-icon icon="mdi:cursor-default-click-outline"></ha-icon><p>${a("split_select_hint",t)}</p></div>`}
                   </div>
                 </div>
-              `:i._groupByMode==="none"?Os(i,e):Cs(i,e,t)}
+              `:i._groupByMode==="none"?Rs(i,e):Ps(i,e,t)}
         `}
   `;return l`
     <div class="ms-list-layout ${i._filterPaneOpen?"with-pane":""}">
-      ${i._filterPaneOpen?yc(i,c,s,r,t):u}
+      ${i._filterPaneOpen?Tc(i,c,s,n,t):u}
       <div class="ms-list-main">
-        ${vc(i,i._rowsFiltered(!0,!1).length,d,r,t)}
-        ${m}${w}
+        ${Sc(i,i._rowsFiltered(!0,!1).length,d,n,t)}
+        ${m}${k}
       </div>
     </div>
-    ${k?u:f}
-  `}function Ou(i){let n=i._budget;if(!n)return u;let e=i._lang,t=i._currencySymbol,r=(s,o,c)=>{if(c!==null){let{pct:d,level:p}=Vc(o,c,n.alert_threshold_pct),h={danger:"var(--error-color, #f44336)",warning:"var(--warning-color, #ff9800)",ok:"var(--success-color, #4caf50)"}[p];return l`
-        <div class="stat-item budget-tile" title="${s}: ${Z(o,t,e)} / ${Z(c,t,e)}">
-          <span class="stat-value budget-tile-value">${Z(o,t,e)}</span>
-          <span class="budget-tile-max">/ ${Z(c,t,e)}</span>
+    ${w?u:f}
+  `}function Au(i){let r=i._budget;if(!r)return u;let e=i._lang,t=i._currencySymbol,n=(s,o,c)=>{if(c!==null){let{pct:d,level:p}=Xc(o,c,r.alert_threshold_pct),h={danger:"var(--error-color, #f44336)",warning:"var(--warning-color, #ff9800)",ok:"var(--success-color, #4caf50)"}[p];return l`
+        <div class="stat-item budget-tile" title="${s}: ${J(o,t,e)} / ${J(c,t,e)}">
+          <span class="stat-value budget-tile-value">${J(o,t,e)}</span>
+          <span class="budget-tile-max">/ ${J(c,t,e)}</span>
           <div class="budget-tile-bar"><div style="width:${d}%; background:${h}"></div></div>
           <span class="stat-label">${s}</span>
         </div>
       `}return l`
-      <div class="stat-item budget-tile" title="${s}: ${Z(o,t,e)}">
-        <span class="stat-value budget-tile-value">${Z(o,t,e)}</span>
+      <div class="stat-item budget-tile" title="${s}: ${J(o,t,e)}">
+        <span class="stat-value budget-tile-value">${J(o,t,e)}</span>
         <span class="stat-label">${s}</span>
       </div>
     `};return l`
-    ${r(a("budget_monthly",e),n.monthly_spent||0,n.monthly_budget>0?n.monthly_budget:null)}
-    ${r(a("budget_yearly",e),n.yearly_spent||0,n.yearly_budget>0?n.yearly_budget:null)}
-  `}function Xc(i){let n=i._lang,e=i._allParts,t=e?td(i,e):null,r=t?t.rows:null,s=i.narrow||i.tight;return l`
+    ${n(a("budget_monthly",e),r.monthly_spent||0,r.monthly_budget>0?r.monthly_budget:null)}
+    ${n(a("budget_yearly",e),r.yearly_spent||0,r.yearly_budget>0?r.yearly_budget:null)}
+  `}function rd(i){let r=i._lang,e=i._allParts,t=e?od(i,e):null,n=t?t.rows:null,s=i.narrow||i.tight;return l`
     <div class="sibling-views">
       <button class="sibling-view-chip" @click=${()=>i._showAllObjects()}>
-        <ha-icon icon="mdi:devices"></ha-icon> ${a("all_objects",n)}
+        <ha-icon icon="mdi:devices"></ha-icon> ${a("all_objects",r)}
       </button>
       <button class="sibling-view-chip" data-view="all_areas" @click=${()=>i._showAllAreas()}>
-        <ha-icon icon="mdi:floor-plan"></ha-icon> ${a("all_areas",n)}
+        <ha-icon icon="mdi:floor-plan"></ha-icon> ${a("all_areas",r)}
       </button>
     </div>
     <div class="filter-bar parts-filter-bar">
@@ -8388,36 +8390,36 @@ ${O(pi(i.notes))}</div>`:""}
           class="search-input parts-find-input"
           enterkeyhint="search"
           autocomplete="off"
-          aria-label=${a("parts_find_placeholder",n)}
-          placeholder=${a("parts_find_placeholder",n)}
+          aria-label=${a("parts_find_placeholder",r)}
+          placeholder=${a("parts_find_placeholder",r)}
           .value=${i._partsQuery}
           @input=${o=>{i._partsQuery=o.target.value,i._partsCodeTarget="",i._partsForm=null}}
-          @keydown=${o=>{o.key==="Enter"&&(o.preventDefault(),Hs(i))}}
+          @keydown=${o=>{o.key==="Enter"&&(o.preventDefault(),Ls(i))}}
         />
       </label>
-      <ha-button appearance="plain" @click=${()=>Hu(i)}>
-        <ha-icon icon="mdi:file-delimited-outline"></ha-icon> ${a("settings_export_csv",n)}
+      <ha-button appearance="plain" @click=${()=>Bu(i)}>
+        <ha-icon icon="mdi:file-delimited-outline"></ha-icon> ${a("settings_export_csv",r)}
       </ha-button>
     </div>
-    ${Au(i,t,n)}
-    ${r===null||e===null?l`<div class="empty-state">…</div>`:e.length===0?l`<div class="empty-state">${a("parts_section",n)}: 0</div>`:r.length===0?t?.code?u:l`<div class="empty-state">${a("parts_find_none",n)}</div>`:s?l`<maintenance-parts-list
+    ${Nu(i,t,r)}
+    ${n===null||e===null?l`<div class="empty-state">…</div>`:e.length===0?l`<div class="empty-state">${a("parts_section",r)}: 0</div>`:n.length===0?t?.code?u:l`<div class="empty-state">${a("parts_find_none",r)}</div>`:s?l`<maintenance-parts-list
           class="all-parts-list"
           linked
           .hass=${i.hass}
-          .rows=${r}
+          .rows=${n}
           .form=${i._isOperator?null:i._partsForm}
           @part-form-changed=${o=>i._partsForm=o.detail}
           @part-open=${o=>i._showObject(o.detail.entryId)}
-          @parts-changed=${o=>Is(i,o.detail.bought)}
-        ></maintenance-parts-list>`:Cu(i,r,n)}
-  `}function Cu(i,n,e){let t=i._currencySymbol,r=!i._isOperator;return l`
+          @parts-changed=${o=>zs(i,o.detail.bought)}
+        ></maintenance-parts-list>`:Iu(i,n,r)}
+  `}function Iu(i,r,e){let t=i._currencySymbol,n=!i._isOperator;return l`
     <div class="objects-table-wrap">
       <table class="objects-table all-parts-table">
         <thead>
           <tr>
             <th>${a("part_name",e)}</th>
             <th>${a("part_stock",e)}</th>
-            ${r?l`<th class="ap-actions" aria-label=${a("actions",e)}></th>`:u}
+            ${n?l`<th class="ap-actions" aria-label=${a("actions",e)}></th>`:u}
             <th>${a("part_reorder_threshold",e)}</th>
             <th>${a("part_cost",e)}</th>
             <th>${a("part_storage_location",e)}</th>
@@ -8425,7 +8427,7 @@ ${O(pi(i.notes))}</div>`:""}
           </tr>
         </thead>
         <tbody>
-          ${n.map(s=>{let o=`${s.entry_id}|${s.part_id}`,c=r&&i._partsForm?.key===o?i._partsForm.kind:null,d=s.stock!==null?li(s.batches,s.unit,e):u;return l`
+          ${r.map(s=>{let o=`${s.entry_id}|${s.part_id}`,c=n&&i._partsForm?.key===o?i._partsForm.kind:null,d=s.stock!==null?li(s.batches,s.unit,e):u;return l`
               <tr class="objects-table-row ${c?"ap-open":""}" data-part=${o} @click=${()=>i._showObject(s.entry_id)}>
                 <td class="ap-name">
                   <span class="objects-table-name">${i._objRef(i._getObject(s.entry_id)?.object)}${s.name}</span>
@@ -8434,13 +8436,13 @@ ${O(pi(i.notes))}</div>`:""}
                   ${s.object_name||d!==u?l`<span class="ap-meta">${s.object_name?l`<span class="ap-object">${s.object_name}</span>`:u}${d}</span>`:u}
                 </td>
                 <td class="all-parts-stock">${s.stock!==null?we(s.stock,s.unit,e):"\u2014"}</td>
-                ${r?l`<td class="ap-actions"
+                ${n?l`<td class="ap-actions"
                       @click=${p=>p.stopPropagation()}
-                      @part-form-open=${p=>Ru(i,o,p.detail.kind)}>
-                      <span class="ap-actions-inner">${Pu(i,s,c==="use")}${Mu(i,s,c==="buy")}</span>
+                      @part-form-open=${p=>Hu(i,o,p.detail.kind)}>
+                      <span class="ap-actions-inner">${zu(i,s,c==="use")}${Lu(i,s,c==="buy")}</span>
                     </td>`:u}
                 <td>${s.reorder_threshold??"\u2014"}</td>
-                <td>${s.cost!=null?s.package_size?`${Z(s.cost,t,e)} / ${we(s.package_size,s.unit??void 0,e)}`:Z(s.cost,t,e):"\u2014"}</td>
+                <td>${s.cost!=null?s.package_size?`${J(s.cost,t,e)} / ${we(s.package_size,s.unit??void 0,e)}`:J(s.cost,t,e):"\u2014"}</td>
                 <td class="ap-storage">${s.storage_location||"\u2014"}</td>
                 <td class="ap-used">
                   ${s.consumers.length===0?"\u2014":s.consumers.map(p=>l`
@@ -8452,7 +8454,7 @@ ${O(pi(i.notes))}</div>`:""}
                 </td>
               </tr>
               ${c?c!=="uncounted"?l`<tr class="ap-form-row" data-form-for=${o}>
-                    <td colspan="7">${Du(i,s,c)}</td>
+                    <td colspan="7">${Fu(i,s,c)}</td>
                   </tr>`:typeof s.stock=="number"?u:l`<tr class="ap-form-row ap-not-counted" data-note-for=${o}>
                     <td colspan="7"><span role="status" style="font-size:13px;color:var(--secondary-text-color)">${a("parts_code_not_counted",e)}</span></td>
                   </tr>`:u}
@@ -8460,38 +8462,38 @@ ${O(pi(i.notes))}</div>`:""}
         </tbody>
       </table>
     </div>
-  `}function Ru(i,n,e){let t=i._partsForm?.key===n&&i._partsForm.kind===e;i._partsForm=t?null:{key:n,kind:e},t||Zc(i)}function As(i,n,e=!0){let t=i._partsForm;!t||t.key!==n.key||t.kind!==n.kind||(i._partsForm=null,e&&i.updateComplete.then(()=>{[...i.shadowRoot?.querySelectorAll(".all-parts-table tr[data-part]")??[]].find(s=>s.dataset.part===t.key)?.querySelector(t.kind==="buy"?"td.ap-actions ms-part-purchase":"td.ap-actions ms-part-use")?.focus()}))}function Zc(i){i.updateComplete.then(()=>i.shadowRoot?.querySelector(".ap-form-row")?.scrollIntoView({block:"nearest"}))}function Pu(i,n,e){return typeof n.stock=="number"&&n.stock>0?l`<ms-part-use
+  `}function Hu(i,r,e){let t=i._partsForm?.key===r&&i._partsForm.kind===e;i._partsForm=t?null:{key:r,kind:e},t||nd(i)}function Hs(i,r,e=!0){let t=i._partsForm;!t||t.key!==r.key||t.kind!==r.kind||(i._partsForm=null,e&&i.updateComplete.then(()=>{[...i.shadowRoot?.querySelectorAll(".all-parts-table tr[data-part]")??[]].find(s=>s.dataset.part===t.key)?.querySelector(t.kind==="buy"?"td.ap-actions ms-part-purchase":"td.ap-actions ms-part-use")?.focus()}))}function nd(i){i.updateComplete.then(()=>i.shadowRoot?.querySelector(".ap-form-row")?.scrollIntoView({block:"nearest"}))}function zu(i,r,e){return typeof r.stock=="number"&&r.stock>0?l`<ms-part-use
     ?current=${e}
     .hass=${i.hass}
-    .entryId=${n.entry_id}
-    .sparePart=${Jc(n)}
-  ></ms-part-use>`:u}function Mu(i,n,e){return typeof n.stock!="number"?u:l`<ms-part-purchase
+    .entryId=${r.entry_id}
+    .sparePart=${sd(r)}
+  ></ms-part-use>`:u}function Lu(i,r,e){return typeof r.stock!="number"?u:l`<ms-part-purchase
     ?current=${e}
     .hass=${i.hass}
-    .entryId=${n.entry_id}
-    .sparePart=${ed(n)}
-  ></ms-part-purchase>`}function Jc(i){return{id:i.part_id,unit:i.unit??void 0,package_size:i.package_size??void 0,stock:i.stock??void 0}}function ed(i){return{id:i.part_id,unit:i.unit??void 0,package_size:i.package_size??void 0,cost:i.cost??void 0,restock_quantity:i.on_order?.quantity??i.restock_quantity??void 0,shelf_life_days:i.shelf_life_days??void 0,reuse:i.reuse??void 0}}function Du(i,n,e){let t=!!i._getObject(n.entry_id)?.object.battery_fleet,r=ri(n,i._partsCostMode,t)==="use",s={key:`${n.entry_id}|${n.part_id}`,kind:e};return Tt(`${n.entry_id}|${n.part_id}|${e}`,e==="buy"?l`<ms-part-purchase
+    .entryId=${r.entry_id}
+    .sparePart=${ad(r)}
+  ></ms-part-purchase>`}function sd(i){return{id:i.part_id,unit:i.unit??void 0,package_size:i.package_size??void 0,stock:i.stock??void 0}}function ad(i){return{id:i.part_id,unit:i.unit??void 0,package_size:i.package_size??void 0,cost:i.cost??void 0,restock_quantity:i.on_order?.quantity??i.restock_quantity??void 0,shelf_life_days:i.shelf_life_days??void 0,reuse:i.reuse??void 0}}function Fu(i,r,e){let t=!!i._getObject(r.entry_id)?.object.battery_fleet,n=ri(r,i._partsCostMode,t)==="use",s={key:`${r.entry_id}|${r.part_id}`,kind:e};return Tt(`${r.entry_id}|${r.part_id}|${e}`,e==="buy"?l`<ms-part-purchase
           form-only
           .hass=${i.hass}
-          .entryId=${n.entry_id}
-          .sparePart=${ed(n)}
+          .entryId=${r.entry_id}
+          .sparePart=${ad(r)}
           .currencySymbol=${i._currencySymbol}
-          ?onUse=${r}
-          @part-bought=${()=>Is(i,!0,s)}
-          @part-form-close=${()=>As(i,s)}
+          ?onUse=${n}
+          @part-bought=${()=>zs(i,!0,s)}
+          @part-form-close=${()=>Hs(i,s)}
         ></ms-part-purchase>`:l`<ms-part-use
           form-only
           .hass=${i.hass}
-          .entryId=${n.entry_id}
-          .sparePart=${Jc(n)}
-          ?notBooked=${r}
-          @part-used=${()=>Is(i,!1,s)}
-          @part-form-close=${()=>As(i,s)}
-        ></ms-part-use>`)}function td(i,n){return Yr(n,i._partsQuery,e=>[e.name,e.object_name,e.mpn,e.vendor,e.storage_location])}async function Hs(i){let n=i._allParts;if(!n||i._isOperator)return;let e=td(i,n);if(!e.code||e.rows.length!==1)return;let t=e.rows[0];i._partsForm={key:`${t.entry_id}|${t.part_id}`,kind:typeof t.stock=="number"?"buy":"uncounted"},Zc(i)}function Is(i,n,e=null){let t=n&&!!qi(i._partsQuery);e&&As(i,e,!t),t&&(i._partsQuery="",i.updateComplete.then(()=>i.shadowRoot?.querySelector(".parts-find-input")?.focus())),i._loadAllParts(),i._loadData()}function Au(i,n,e){if(!n?.code||n.rows.length>0)return u;let t=i._allParts??[],r=n.code;return l`
+          .entryId=${r.entry_id}
+          .sparePart=${sd(r)}
+          ?notBooked=${n}
+          @part-used=${()=>zs(i,!1,s)}
+          @part-form-close=${()=>Hs(i,s)}
+        ></ms-part-use>`)}function od(i,r){return Qr(r,i._partsQuery,e=>[e.name,e.object_name,e.mpn,e.vendor,e.storage_location])}async function Ls(i){let r=i._allParts;if(!r||i._isOperator)return;let e=od(i,r);if(!e.code||e.rows.length!==1)return;let t=e.rows[0];i._partsForm={key:`${t.entry_id}|${t.part_id}`,kind:typeof t.stock=="number"?"buy":"uncounted"},nd(i)}function zs(i,r,e=null){let t=r&&!!Bi(i._partsQuery);e&&Hs(i,e,!t),t&&(i._partsQuery="",i.updateComplete.then(()=>i.shadowRoot?.querySelector(".parts-find-input")?.focus())),i._loadAllParts(),i._loadData()}function Nu(i,r,e){if(!r?.code||r.rows.length>0)return u;let t=i._allParts??[],n=r.code;return l`
     <div class="parts-code-unknown" role="status">
       <ha-icon icon="mdi:barcode-off"></ha-icon>
       <div class="parts-code-unknown-body">
-        <span class="parts-code-unknown-text">${a("parts_code_unknown",e).replace("{code}",r)}</span>
+        <span class="parts-code-unknown-text">${a("parts_code_unknown",e).replace("{code}",n)}</span>
         ${i._isOperator||t.length===0?u:l`
           <div class="parts-code-add-row">
             <select class="parts-code-target" aria-label=${a("parts_code_choose",e)}
@@ -8500,76 +8502,76 @@ ${O(pi(i.notes))}</div>`:""}
               ${t.map(s=>{let o=`${s.entry_id}|${s.part_id}`;return l`<option value=${o} ?selected=${i._partsCodeTarget===o}>${s.name}${s.object_name?` \xB7 ${s.object_name}`:""}</option>`})}
             </select>
             <ha-button appearance="filled" class="parts-code-add" .disabled=${!i._partsCodeTarget}
-              @click=${()=>{Iu(i,r)}}>${a("parts_code_add",e)}</ha-button>
+              @click=${()=>{qu(i,n)}}>${a("parts_code_add",e)}</ha-button>
           </div>`}
       </div>
-    </div>`}async function Iu(i,n){let e=(i._allParts??[]).find(r=>`${r.entry_id}|${r.part_id}`===i._partsCodeTarget);!e||await B(i,{type:"maintenance_supporter/part/update",entry_id:e.entry_id,part_id:e.part_id,name:e.name,alt_gtins:[...e.alt_gtins??[],n]},{lang:i._lang,onError:r=>i._showToast(r)})===void 0||(i._partsCodeTarget="",i._partsFindPending=!0,await i._loadAllParts(),i._loadData())}function Hu(i){let n=i._allParts||[],e=o=>{let c=o==null?"":String(o);return/[",\n;]/.test(c)?`"${c.replace(/"/g,'""')}"`:c},r=[["name","object","stock","unit","reorder_threshold","unit_cost","storage_location","vendor","used_by"].join(",")];for(let o of n)r.push([e(o.name),e(o.object_name),e(o.stock),e(o.unit),e(o.reorder_threshold),e(o.cost),e(o.storage_location),e(o.vendor),e(o.consumers.map(c=>`${c.object_name??""}/${c.task_name??c.task_id}\xD7${c.quantity}`).join(" | "))].join(","));let s=ge();Jt(r.join(`
-`),`maintenance_parts_${s}.csv`,"text/csv;charset=utf-8")}var An=class{constructor(n){this.host=n;this._onKeydown=n=>{n.key!=="Escape"||n.defaultPrevented||n.isComposing||this.host._palette.open||this.host._moreMenuOpen||Er(n)||_a()||this.host._closeDockedTask()&&n.preventDefault()};n.addController(this)}hostConnected(){window.addEventListener("keydown",this._onKeydown)}hostDisconnected(){window.removeEventListener("keydown",this._onKeydown)}};var In={mode:"top",marginTop:0,lastScrollTop:0};function id(i,n){return i==="top"?8:n.viewH-n.paneH-8}function rd(i){let n=i.scrollTop+8-i.layoutTop,e=Math.max(0,i.listH-i.paneH);return{mode:"top",marginTop:n>e?Math.max(0,n):0,lastScrollTop:i.scrollTop}}function nd(i,n){let e=n.scrollTop,t=n.scrollTop>i.lastScrollTop?"down":n.scrollTop<i.lastScrollTop?"up":"none",r=Math.max(0,n.listH-n.paneH),s=n.paneH+16<=n.viewH||n.listH<=n.paneH,{mode:o,marginTop:c}=i;if(s&&(o="top"),o==="top"&&c>0&&t==="up")c=Math.max(0,Math.min(c,n.scrollTop+8-n.layoutTop)),c<=r&&(c=0);else if(!s&&t==="down"&&o==="top"){let d=n.renderedTop-n.layoutTop;d<=r&&(o="bottom",c=Math.max(0,d))}else!s&&t==="up"&&o==="bottom"&&(c=Math.min(Math.max(0,n.renderedTop-n.layoutTop),r),n.scrollTop+8<=n.layoutTop+c&&(o="top",c=0));return{mode:o,marginTop:c,lastScrollTop:e}}var Hn=class{constructor(n){this.host=n;this._state=In;this._selectPending=!1;this._raf=0;this._attached=!1;this._observer=null;this._onScroll=()=>{this._raf||(this._raf=requestAnimationFrame(()=>{this._raf=0,this._update()}))};n.addController(this)}hostDisconnected(){this.detach()}sync(n){let e=this.host.shadowRoot?.querySelector(".split-pane");if(!e||!n){this._attached&&this.detach();return}this._attached||(n.addEventListener("scroll",this._onScroll,{passive:!0}),window.addEventListener("resize",this._onScroll),typeof ResizeObserver<"u"&&(this._observer=new ResizeObserver(this._onScroll)),this._attached=!0),this._observer?.observe(e),this._update()}detach(){this.host.shadowRoot?.querySelector(".content")?.removeEventListener("scroll",this._onScroll),window.removeEventListener("resize",this._onScroll),this._observer?.disconnect(),this._observer=null,this._raf&&cancelAnimationFrame(this._raf),this._raf=0,this._attached=!1,this._state=In,this._selectPending=!1}_update(){let n=this.host.shadowRoot,e=n?.querySelector(".content"),t=n?.querySelector(".split-pane"),r=n?.querySelector(".split-layout"),s=n?.querySelector(".split-list");if(!e||!t||!r||!s)return;let o=e.getBoundingClientRect().top-e.scrollTop,c={scrollTop:e.scrollTop,viewH:e.clientHeight,paneH:t.offsetHeight,listH:s.offsetHeight,layoutTop:r.getBoundingClientRect().top-o,renderedTop:t.getBoundingClientRect().top-o};this._selectPending&&c.scrollTop===this._state.lastScrollTop?this._state=rd(c):(this._selectPending=!1,this._state=nd(this._state,c));let d=this._state,p=document.documentElement.clientWidth-s.getBoundingClientRect().right;s.style.setProperty("--ms-fab-right",`${Math.max(0,Math.round(p))}px`),t.style.top=`${id(d.mode,c)}px`,t.style.marginTop=d.marginTop>0?`${d.marginTop}px`:""}reset(){let n=this.host.shadowRoot?.querySelector(".content");this._state={...In,lastScrollTop:n?.scrollTop??0},this._selectPending=!0}};var zn=class{constructor(n){this.host=n;this.open=!1;this.templates=[];this.homeProfile=null;this.categories={};this.busy=!1;this.parentId=null;this.preview=null;this.picked=new Set;Ot(this,n,"gallery",["open","templates","homeProfile","categories","busy","parentId","preview","picked"])}async show(n=null){this.parentId=n,this.open=!0,this.preview=null;let e=await B(this.host,{type:"maintenance_supporter/templates",language:this.host._lang},{onError:t=>this.host._showToast(t)});e!==void 0&&(this.categories=e?.categories||{},this.templates=(e?.templates||[]).filter(t=>!t.disabled),this.homeProfile=e?.profile??null)}async create(n,e){let t=await B(this.host,{type:"maintenance_supporter/object/from_template",language:this.host._lang,template_id:n,...this.parentId?{parent_entry_id:this.parentId}:{},...e?{task_names:e}:{}},{busy:r=>{this.busy=r},reload:async()=>{this.open=!1,this.preview=null,await this.host._loadData()},successToast:a("template_created",this.host._lang),onSuccess:r=>this.host._showToast(r),onError:r=>this.host._showToast(r)});t?.entry_id&&this.host._showObject(t.entry_id)}_categoryName(n){let e=this.categories[n];return e&&(e[`name_${this.host._lang}`]||e.name_en)||n}_renderCard(n,e=!1){let t=this.host._lang,r=this.homeProfile?.country??null;return l`
-      <button class="template-card ${n.dwelling_mismatch?"not-typical":""}" .disabled=${this.busy}
-        title=${n.dwelling_mismatch?a("templates_not_typical",t):""}
-        @click=${()=>this._openPreview(n)}>
-        <span class="template-card-name">${n.name}</span>
-        <span class="template-card-count">${G("templates_task_count","templates_task_count_one",n.tasks.length,t)}</span>
-        ${e&&n.reasons?.length?l`<span class="template-card-reasons">
-              ${n.reasons.map(s=>l`<span class="template-card-reason">${Go(s,t,r)}</span>`)}
+    </div>`}async function qu(i,r){let e=(i._allParts??[]).find(n=>`${n.entry_id}|${n.part_id}`===i._partsCodeTarget);!e||await B(i,{type:"maintenance_supporter/part/update",entry_id:e.entry_id,part_id:e.part_id,name:e.name,alt_gtins:[...e.alt_gtins??[],r]},{lang:i._lang,onError:n=>i._showToast(n)})===void 0||(i._partsCodeTarget="",i._partsFindPending=!0,await i._loadAllParts(),i._loadData())}function Bu(i){let r=i._allParts||[],e=o=>{let c=o==null?"":String(o);return/[",\n;]/.test(c)?`"${c.replace(/"/g,'""')}"`:c},n=[["name","object","stock","unit","reorder_threshold","unit_cost","storage_location","vendor","used_by"].join(",")];for(let o of r)n.push([e(o.name),e(o.object_name),e(o.stock),e(o.unit),e(o.reorder_threshold),e(o.cost),e(o.storage_location),e(o.vendor),e(o.consumers.map(c=>`${c.object_name??""}/${c.task_name??c.task_id}\xD7${c.quantity}`).join(" | "))].join(","));let s=_e();Jt(n.join(`
+`),`maintenance_parts_${s}.csv`,"text/csv;charset=utf-8")}var In=class{constructor(r){this.host=r;this._onKeydown=r=>{r.key!=="Escape"||r.defaultPrevented||r.isComposing||this.host._palette.open||this.host._moreMenuOpen||Or(r)||ba()||this.host._closeDockedTask()&&r.preventDefault()};r.addController(this)}hostConnected(){window.addEventListener("keydown",this._onKeydown)}hostDisconnected(){window.removeEventListener("keydown",this._onKeydown)}};var Hn={mode:"top",marginTop:0,lastScrollTop:0};function ld(i,r){return i==="top"?8:r.viewH-r.paneH-8}function cd(i){let r=i.scrollTop+8-i.layoutTop,e=Math.max(0,i.listH-i.paneH);return{mode:"top",marginTop:r>e?Math.max(0,r):0,lastScrollTop:i.scrollTop}}function dd(i,r){let e=r.scrollTop,t=r.scrollTop>i.lastScrollTop?"down":r.scrollTop<i.lastScrollTop?"up":"none",n=Math.max(0,r.listH-r.paneH),s=r.paneH+16<=r.viewH||r.listH<=r.paneH,{mode:o,marginTop:c}=i;if(s&&(o="top"),o==="top"&&c>0&&t==="up")c=Math.max(0,Math.min(c,r.scrollTop+8-r.layoutTop)),c<=n&&(c=0);else if(!s&&t==="down"&&o==="top"){let d=r.renderedTop-r.layoutTop;d<=n&&(o="bottom",c=Math.max(0,d))}else!s&&t==="up"&&o==="bottom"&&(c=Math.min(Math.max(0,r.renderedTop-r.layoutTop),n),r.scrollTop+8<=r.layoutTop+c&&(o="top",c=0));return{mode:o,marginTop:c,lastScrollTop:e}}var zn=class{constructor(r){this.host=r;this._state=Hn;this._selectPending=!1;this._raf=0;this._attached=!1;this._observer=null;this._onScroll=()=>{this._raf||(this._raf=requestAnimationFrame(()=>{this._raf=0,this._update()}))};r.addController(this)}hostDisconnected(){this.detach()}sync(r){let e=this.host.shadowRoot?.querySelector(".split-pane");if(!e||!r){this._attached&&this.detach();return}this._attached||(r.addEventListener("scroll",this._onScroll,{passive:!0}),window.addEventListener("resize",this._onScroll),typeof ResizeObserver<"u"&&(this._observer=new ResizeObserver(this._onScroll)),this._attached=!0),this._observer?.observe(e),this._update()}detach(){this.host.shadowRoot?.querySelector(".content")?.removeEventListener("scroll",this._onScroll),window.removeEventListener("resize",this._onScroll),this._observer?.disconnect(),this._observer=null,this._raf&&cancelAnimationFrame(this._raf),this._raf=0,this._attached=!1,this._state=Hn,this._selectPending=!1}_update(){let r=this.host.shadowRoot,e=r?.querySelector(".content"),t=r?.querySelector(".split-pane"),n=r?.querySelector(".split-layout"),s=r?.querySelector(".split-list");if(!e||!t||!n||!s)return;let o=e.getBoundingClientRect().top-e.scrollTop,c={scrollTop:e.scrollTop,viewH:e.clientHeight,paneH:t.offsetHeight,listH:s.offsetHeight,layoutTop:n.getBoundingClientRect().top-o,renderedTop:t.getBoundingClientRect().top-o};this._selectPending&&c.scrollTop===this._state.lastScrollTop?this._state=cd(c):(this._selectPending=!1,this._state=dd(this._state,c));let d=this._state,p=document.documentElement.clientWidth-s.getBoundingClientRect().right;s.style.setProperty("--ms-fab-right",`${Math.max(0,Math.round(p))}px`),t.style.top=`${ld(d.mode,c)}px`,t.style.marginTop=d.marginTop>0?`${d.marginTop}px`:""}reset(){let r=this.host.shadowRoot?.querySelector(".content");this._state={...Hn,lastScrollTop:r?.scrollTop??0},this._selectPending=!0}};var Ln=class{constructor(r){this.host=r;this.open=!1;this.templates=[];this.homeProfile=null;this.categories={};this.busy=!1;this.parentId=null;this.preview=null;this.picked=new Set;Ot(this,r,"gallery",["open","templates","homeProfile","categories","busy","parentId","preview","picked"])}async show(r=null){this.parentId=r,this.open=!0,this.preview=null;let e=await B(this.host,{type:"maintenance_supporter/templates",language:this.host._lang},{onError:t=>this.host._showToast(t)});e!==void 0&&(this.categories=e?.categories||{},this.templates=(e?.templates||[]).filter(t=>!t.disabled),this.homeProfile=e?.profile??null)}async create(r,e){let t=await B(this.host,{type:"maintenance_supporter/object/from_template",language:this.host._lang,template_id:r,...this.parentId?{parent_entry_id:this.parentId}:{},...e?{task_names:e}:{}},{busy:n=>{this.busy=n},reload:async()=>{this.open=!1,this.preview=null,await this.host._loadData()},successToast:a("template_created",this.host._lang),onSuccess:n=>this.host._showToast(n),onError:n=>this.host._showToast(n)});t?.entry_id&&this.host._showObject(t.entry_id)}_categoryName(r){let e=this.categories[r];return e&&(e[`name_${this.host._lang}`]||e.name_en)||r}_renderCard(r,e=!1){let t=this.host._lang,n=this.homeProfile?.country??null;return l`
+      <button class="template-card ${r.dwelling_mismatch?"not-typical":""}" .disabled=${this.busy}
+        title=${r.dwelling_mismatch?a("templates_not_typical",t):""}
+        @click=${()=>this._openPreview(r)}>
+        <span class="template-card-name">${r.name}</span>
+        <span class="template-card-count">${K("templates_task_count","templates_task_count_one",r.tasks.length,t)}</span>
+        ${e&&r.reasons?.length?l`<span class="template-card-reasons">
+              ${r.reasons.map(s=>l`<span class="template-card-reason">${Zo(s,t,n)}</span>`)}
             </span>`:u}
-        ${n.set_up?l`<span class="template-card-setup"><ha-icon icon="mdi:check-circle-outline"></ha-icon>${a("templates_set_up",t)}</span>`:u}
+        ${r.set_up?l`<span class="template-card-setup"><ha-icon icon="mdi:check-circle-outline"></ha-icon>${a("templates_set_up",t)}</span>`:u}
       </button>
-    `}_openPreview(n){this.preview=n,this.picked=new Set(n.tasks.map((e,t)=>t))}_toggleTask(n,e){let t=new Set(this.picked);e?t.add(n):t.delete(n),this.picked=t}_renderPreview(n){let e=this.host._lang,t=n.tasks,r=this.picked,s=t.filter((d,p)=>r.has(p)).length,o=d=>d.interval_days&&d.interval_days>0?a("beta_rules_every",e).replace("{interval}",Ue(d.interval_days,"day",e)):a(d.schedule_type||"manual",e),c=()=>{this.open=!1,this.preview=null};return l`
+    `}_openPreview(r){this.preview=r,this.picked=new Set(r.tasks.map((e,t)=>t))}_toggleTask(r,e){let t=new Set(this.picked);e?t.add(r):t.delete(r),this.picked=t}_renderPreview(r){let e=this.host._lang,t=r.tasks,n=this.picked,s=t.filter((d,p)=>n.has(p)).length,o=d=>d.interval_days&&d.interval_days>0?a("beta_rules_every",e).replace("{interval}",Ue(d.interval_days,"day",e)):a(d.schedule_type||"manual",e),c=()=>{this.open=!1,this.preview=null};return l`
       <div class="palette-backdrop top-layer" popover="manual" ${Dt} @click=${c}>
         <div class="template-gallery template-preview" @click=${d=>d.stopPropagation()}>
           <div class="template-gallery-head">
             <ha-icon-button class="template-preview-back" .label=${a("back",e)} .path=${"M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"}
               @click=${()=>{this.preview=null}}></ha-icon-button>
-            <span class="template-preview-name">${n.name}</span>
+            <span class="template-preview-name">${r.name}</span>
             <ha-icon-button .label=${a("close",e)} .path=${"M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"}
               @click=${c}></ha-icon-button>
           </div>
           <div class="template-gallery-body">
             <div class="template-cat-head">${a("beta_template_pick",e)}</div>
             ${t.map((d,p)=>l`
-              ${X({cls:"template-preview-task",checked:r.has(p),onChange:h=>this._toggleTask(p,h.target.checked)},l`<span class="template-preview-text">
+              ${X({cls:"template-preview-task",checked:n.has(p),onChange:h=>this._toggleTask(p,h.target.checked)},l`<span class="template-preview-text">
                   <span class="template-preview-task-name">${d.name}</span>
                   <span class="template-preview-rule">${o(d)}</span>
                 </span>`)}`)}
             ${s===0?l`<div class="template-cat-hint template-preview-none">${a("beta_template_none",e)}</div>`:u}
             <div class="template-preview-actions">
               <ha-button class="template-preview-create" .disabled=${s===0||this.busy}
-                @click=${()=>this.create(n.id,t.filter((d,p)=>r.has(p)).map(d=>d.name))}>
-                ${G("beta_template_create","beta_template_create_one",s,e)}
+                @click=${()=>this.create(r.id,t.filter((d,p)=>n.has(p)).map(d=>d.name))}>
+                ${K("beta_template_create","beta_template_create_one",s,e)}
               </ha-button>
             </div>
           </div>
         </div>
       </div>
-    `}render(){if(!this.open)return u;if(this.preview)return this._renderPreview(this.preview);let n=this.host._lang,e=new Map;for(let s of this.templates)e.has(s.category)||e.set(s.category,[]),e.get(s.category).push(s);for(let s of e.values())s.sort((o,c)=>+!!o.dwelling_mismatch-+!!c.dwelling_mismatch);let t=this.templates.filter(s=>s.recommended&&!s.set_up),r=this.parentId?this.host._objects.find(s=>s.entry_id===this.parentId):void 0;return l`
+    `}render(){if(!this.open)return u;if(this.preview)return this._renderPreview(this.preview);let r=this.host._lang,e=new Map;for(let s of this.templates)e.has(s.category)||e.set(s.category,[]),e.get(s.category).push(s);for(let s of e.values())s.sort((o,c)=>+!!o.dwelling_mismatch-+!!c.dwelling_mismatch);let t=this.templates.filter(s=>s.recommended&&!s.set_up),n=this.parentId?this.host._objects.find(s=>s.entry_id===this.parentId):void 0;return l`
       <div class="palette-backdrop top-layer" popover="manual" ${Dt} @click=${()=>{this.open=!1}}>
         <div class="template-gallery" @click=${s=>s.stopPropagation()}>
           <div class="template-gallery-head">
-            <span>${a("templates_title",n)}</span>
+            <span>${a("templates_title",r)}</span>
             <ha-icon-button .path=${"M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"}
               @click=${()=>{this.open=!1}}></ha-icon-button>
           </div>
           <div class="template-gallery-body">
-            ${r?l`
+            ${n?l`
               <div class="template-parent-hint">
                 <ha-icon icon="mdi:file-tree-outline"></ha-icon>
-                <span>${a("templates_inside",n).replace("{name}",r.object.name)}</span>
+                <span>${a("templates_inside",r).replace("{name}",n.object.name)}</span>
               </div>`:u}
             <div class="template-legal">
               <ha-icon icon="mdi:scale-balance"></ha-icon>
-              <span>${a("templates_legal_hint",n)}</span>
+              <span>${a("templates_legal_hint",r)}</span>
             </div>
             ${t.length>0?l`
                   <div class="template-cat recommended">
                     <div class="template-cat-head">
                       <ha-icon icon="mdi:home-heart"></ha-icon>
-                      ${a("templates_recommended_title",n)}
+                      ${a("templates_recommended_title",r)}
                     </div>
-                    <div class="template-cat-hint">${a("templates_recommended_hint",n)}</div>
+                    <div class="template-cat-hint">${a("templates_recommended_hint",r)}</div>
                     <div class="template-grid">${t.map(s=>this._renderCard(s,!0))}</div>
                   </div>`:u}
-            ${this.templates.length===0?l`<div class="palette-empty">${a("loading",n)}…</div>`:[...e.entries()].map(([s,o])=>l`
+            ${this.templates.length===0?l`<div class="palette-empty">${a("loading",r)}…</div>`:[...e.entries()].map(([s,o])=>l`
                   <div class="template-cat">
                     <div class="template-cat-head">
                       <ha-icon icon="${this.categories[s]?.icon||"mdi:folder-outline"}"></ha-icon>
@@ -8581,7 +8583,7 @@ ${O(pi(i.notes))}</div>`:""}
           </div>
         </div>
       </div>
-    `}};var Ln=class{constructor(n){this.host=n;this.start=0;this.end=0;this.heights=new Ji;this.keys=[];this.renderedStart=0;this.passes=0;this.totalRows=0;this._scrollAttached=!1;this.raf=0;this.groups=[];this.groupDrawn=[];this.groupWin=new Map;this.groupHeights=new Ji;this.groupSig="";this.contentScrollTop=0;this.renderedSig="";this._measuredSig="";this.onScroll=n=>{n?.currentTarget instanceof HTMLElement&&(this.contentScrollTop=n.currentTarget.scrollTop),this.passes=0,this.schedule()};n.addController(this),Ot(this,n,"virt",["start","end","groupWin"])}hostConnected(){window.addEventListener("resize",this.onScroll,{passive:!0})}hostDisconnected(){window.removeEventListener("resize",this.onScroll),this.host.shadowRoot?.querySelector(".content")?.removeEventListener("scroll",this.onScroll),this._scrollAttached=!1,this.raf&&cancelAnimationFrame(this.raf),this.raf=0}attach(n){n&&!this._scrollAttached&&(n.addEventListener("scroll",this.onScroll,{passive:!0}),this._scrollAttached=!0)}measureAfterDraw(n){(!n||this.renderedSig!==this._measuredSig)&&(this._measuredSig=this.renderedSig,this.schedule())}schedule(){this.raf||(this.raf=requestAnimationFrame(()=>{this.raf=0,this.updateWindow()}))}updateWindow(){let n=this.host.shadowRoot?.querySelector(".content"),e=this.host.shadowRoot?.querySelector(".task-table.virtual");if(!n||!e)return;if(e.classList.contains("grouped")){this._updateGroupedWindow(n,e);return}this.heights.setWidth(e.clientWidth),e.querySelectorAll(".task-row:not(.virt-sizer)").forEach((c,d)=>{let p=this.keys[this.renderedStart+d];p!==void 0&&this.heights.record(p,c.offsetHeight)});let s=(e.querySelector(".virt-sizer")??e).getBoundingClientRect().top-n.getBoundingClientRect().top+n.scrollTop,o=js({scrollTop:n.scrollTop,viewportHeight:n.clientHeight,listTop:s,offsets:this.heights.offsets(this.keys),total:this.totalRows});o.start===this.start&&o.end===this.end||this.passes>=8||(this.passes++,this.start=o.start,this.end=o.end)}_updateGroupedWindow(n,e){let t=this.groups,r=e.querySelectorAll(":scope > .group-section"),s=t.map((h,m)=>r[m]?.querySelector(":scope > .group-rows")??null),o=this.groupHeights;o.setWidth(e.clientWidth),s.forEach((h,m)=>{let g=this.groupDrawn[m]?.[0]??0;h?.querySelectorAll(":scope > .task-row").forEach((f,k)=>{let w=t[m].keys[g+k];w!==void 0&&o.record(w,f.offsetHeight)})});let c=n.getBoundingClientRect().top-n.scrollTop,d=new Map;s.forEach((h,m)=>{let g=t[m];!h||g.keys.length===0||d.set(g.key,Ic({scrollTop:n.scrollTop,viewportHeight:n.clientHeight,listTop:h.getBoundingClientRect().top-c,offsets:o.offsets(g.keys),total:g.keys.length}))});let p=this.groupWin;d.size===p.size&&[...d].every(([h,m])=>p.get(h)?.[0]===m[0]&&p.get(h)?.[1]===m[1])||this.passes>=8||(this.passes++,this.groupWin=d)}};var zu=150,R=class extends V{constructor(){super(...arguments);this.narrow=!1;this.tight=!1;this.split=!1;this.wide=!1;this._tightObserver=null;this.panel={};this.embedded=!1;this.presets={};this._objects=[];this._stats=null;this._view="overview";this._allParts=null;this._partsQuery="";this._partsCodeTarget="";this._partsForm=null;this._partsFindPending=!1;this._selectedEntryId=null;this._selectedTaskId=null;this._selectedAreaId=null;this._filterStatus="";this._filterUser=null;this._filterLabel=null;this._filterPlace="";this._filterPriority="";this._savedViews=[];this._activeViewId="";this._unsub=null;this._chartRangeDays=(()=>{try{let e=parseInt(re(z.chartRange)||"",10);return[7,30,90,365].includes(e)?e:30}catch{return 30}})();this._hideOutliers=(()=>{try{return re(z.chartHideOutliers)==="1"}catch{return!1}})();this._historyFilter=null;this._budget=null;this._groups={};this._detailStatsData=new Map;this._statisticsBegin=new Map;this._miniStatsData=new Map;this._features={adaptive:!1,seasonal:!1,environmental:!1,budget:!1,groups:!1,checklists:!1,schedule_time:!1,completion_actions:!1,places:!1};this._adminPanelUserIds=[];this._operatorWriteEnabled=!1;this._defaultWarningDays=7;this._mirrorTodoDefault=[];this._todoPersonLists={};this._rowActionStyle=so();this._lookKnown=!1;this._refsInLists=!1;this._partsCostMode="purchase";this._actionLoading=!1;this._moreMenuOpen=!1;this._objMenuOpen=!1;this._subObjMenu=null;this._listSearch="";this._listSearchDraft="";this._listSearchTimer=0;this._filterPaneOpen=re(z.filterPane)==="1";this._paneSections=new Set(["status"]);this._newMenuOpen=!1;this._gsSetupsCount=0;this._gsAdoptCount=0;this._gsLoaded=!1;this._resetOffersLoaded=!1;this._resetOffersCount=0;this._batteryFleetSetupAvailable=!1;this._staleBundle=!1;this._mixedVersions=!1;this._restartPendingVersion=null;this._staleChecked=!1;this._onReconnect=()=>{this._checkServerVersion(),this._reloadIfIncomplete()};this._loadIncomplete=!1;this._dismissedSuggestions=new Set;this._overviewTab=(()=>{try{let e=re(z.overviewTab);return e==="today"||e==="calendar"?e:"dashboard"}catch{return"dashboard"}})();this._activeTab="overview";this._costDurationToggle="both";this._historySearch="";this._sortMode="due_date";this._objectSortMode="alphabetical";this._objTableSort=null;this._groupByMode="none";this._objectViewMode="cards";this._objectsTableColumns=Oa;this._showArchived=!1;this._listScroll=new Map;this._restoreListScroll=!1;this._viewEntry=0;this._collapsedGroups=new Set;this._collapsedSections=(()=>{try{return new Set(JSON.parse(re(z.collapsedSections)||"[]"))}catch{return new Set}})();this._objectSectionsCollapsed=(()=>{try{let e=JSON.parse(re(z.objectSections)||"[]");return new Set((Array.isArray(e)?e:[]).filter(t=>Cn.includes(t)))}catch{return new Set}})();this._objectSectionOverride=null;this._objTreeOpen=(()=>{try{let e=JSON.parse(re(z.objectTreeOpen)||"[]");return new Set((Array.isArray(e)?e:[]).filter(t=>typeof t=="string"))}catch{return new Set}})();this._statsService=null;this._userService=null;this._usersVersion=0;this._rowsMemo=new Map;this._rowsMemoInputs=[];this._rowsGeneration=0;this._statesGate=new Yt(this);this._dataLoaded=!1;this._lastConnection=null;this._palette=new En(this);this._gallery=new zn(this);this._bulk=new Tn(this);this._virt=new Ln(this);this._sticky=new Hn(this);this._dock=new An(this);this._links=new Rn(this);this._popstateHandler=e=>this._onPopState(e);this._locationChangedHandler=()=>this._links.onLocationChanged();this._lazyUi=null;this._warmedUp=!1;this._objectWarmedUp=!1;this._warmPending=!1;this._loadSeq=0;this._loadApplied=0;this._detailStatsSeq=new Map;this._kpiRefreshInFlight=!1;this._kpiRefreshPending=!1;this._areaUi=null;this._onObjectReplaced=async e=>{this._showToast([a("object_replaced",this._lang),this._deviceSwapText(e.detail.device_swap)].filter(Boolean).join(" \xB7 "));try{await this._loadData()}catch{}e.detail.entry_id&&this._showObject(e.detail.entry_id)};this._onObjectSaved=async e=>{let t=this._deviceSwapText(e.detail?.device_swap);t&&this._showToast(t),await this._onDialogEvent(),this._offerCreated(e.detail?.created)};this._onTaskSaved=async e=>{await this._onDialogEvent(),this._offerCreated(e.detail?.created)};this._checklistPending=new Map;this._checklistChain=Promise.resolve();this._onDialogEvent=async()=>{try{await this._loadData()}catch{}};this._onTaskCompleted=async e=>{await this._onDialogEvent();let t=e.detail;t?.undo&&this._offerUndo(t.entryId,t.taskId,a("task_completed_named",this._lang).replace("{task}",t.taskName))};this._onCalendarOpenTask=e=>{let t=e.detail;t?.entry_id&&t.task_id&&(e.preventDefault(),e.stopPropagation(),this._showTask(t.entry_id,t.task_id))};this._onCalendarLlCustom=e=>{let t=e.detail;t?.type==="maintenance-supporter:open-task"&&t.entry_id&&t.task_id&&(e.stopPropagation(),this._showTask(t.entry_id,t.task_id))};this._popupClosers=new Map;this._fullHistory=null;this._onHistoryEntrySaved=async()=>{await this._loadData()}}get _currencySymbol(){return Qt(this._budget)}_reloadIfIncomplete(){!this._loadIncomplete||!this.hass||(this._loadData(),this._userService?.getUsers(!0).then(()=>{this._usersVersion++,this.requestUpdate()}))}get _lang(){return K(this.hass)}get _isOperator(){return!kt(this.hass?.user,{operatorWriteEnabled:this._operatorWriteEnabled,operatorIds:this._adminPanelUserIds})}_ensureLazyUi(){return this._lazyUi||(this._lazyUi=Promise.all([import("/maintenance_supporter_panelfiles/panel-chunks/object-dialog-MJFGM7UU.js"),import("/maintenance_supporter_panelfiles/panel-chunks/task-dialog-VWUPGLQY.js"),import("/maintenance_supporter_panelfiles/panel-chunks/complete-dialog-FAB4SB5Y.js"),import("/maintenance_supporter_panelfiles/panel-chunks/qr-dialog-DARYWSKG.js"),import("/maintenance_supporter_panelfiles/panel-chunks/adopt-problem-sensors-dialog-UH4XG6FH.js"),import("/maintenance_supporter_panelfiles/panel-chunks/suggested-setups-dialog-UY4P3O4H.js"),import("/maintenance_supporter_panelfiles/panel-chunks/settings-view-NVTBIBAT.js"),import("/maintenance_supporter_panelfiles/panel-chunks/bulk-edit-dialog-BG5DYBHO.js")]).then(()=>this.updateComplete)),this._lazyUi}_scheduleWarmUp(){if(this._warmedUp&&this._objectWarmedUp||this._warmPending)return;this._warmPending=!0;let e=()=>{if(this._warmPending=!1,this._warmedUp){this._warmUpObjectPage();return}this._warmUpTaskPage(),this._warmedUp&&this._scheduleWarmUp()},t=window.requestIdleCallback;t?t(e,{timeout:5e3}):window.setTimeout(e,1500)}_warmUpTaskPage(){let e=this.shadowRoot;if(this._warmedUp||!e||!this.isConnected)return;let t=this._objects.find(c=>c.tasks.length>0);if(!t||(this._warmedUp=!0,e.querySelector("maintenance-task-detail-view")))return;let r=t.tasks[0],s=document.createElement("maintenance-task-detail-view");s.task=r,s.ctx={...Ts(this,t.entry_id,r.id),entryId:""};let o=document.createElement("div");o.hidden=!0,o.attachShadow({mode:"open"}).append(s),e.prepend(o),s.updateComplete.then(()=>requestAnimationFrame(()=>o.remove()))}_warmUpObjectPage(){let e=this.shadowRoot;if(this._objectWarmedUp||!e||!this.isConnected)return;let t=c=>+(c.tasks.length>0)+ +((c.parts||[]).length>0)+Number(c.tasks.some(d=>(d.history||[]).length>0)),r=this._objects.reduce((c,d)=>!c||t(d)>t(c)?d:c,void 0);if(!r)return;this._objectWarmedUp=!0;let s=document.createElement("div");s.hidden=!0;let o=s.attachShadow({mode:"open"});e.prepend(s),$i(Ds(this,r,!0),o,{host:this}),requestAnimationFrame(()=>{$i(u,o),s.remove()})}async _ui(e){return await this._ensureLazyUi(),this.shadowRoot?.querySelector(e)??null}connectedCallback(){super.connectedCallback();let e=window.requestIdleCallback,t=()=>{this._ensureLazyUi().then(()=>this._scheduleWarmUp())};e?e(t,{timeout:3e3}):window.setTimeout(t,1500),window.addEventListener("popstate",this._popstateHandler),window.addEventListener("location-changed",this._locationChangedHandler),typeof ResizeObserver<"u"&&(this._tightObserver=new ResizeObserver(r=>{let s=r[0]?.contentRect.width??0;s>0&&(this.tight=s<1e3),s>0&&(this.split=s>=1500),s>0&&(this.wide=s>=2200)}),this._tightObserver.observe(this));try{let r=re(z.taskSort);r&&Wt.includes(r)&&(this._sortMode=r);let s=re(z.objectSort);s&&["alphabetical","due_soonest","task_count"].includes(s)&&(this._objectSortMode=s);let[o,c]=(re(z.objectTableSort)??"").split(":");Ea.includes(o)&&o!=="actions"&&(c==="asc"||c==="desc")&&(this._objTableSort={key:o,dir:c});let d=re(z.groupBy);d&&Qi.includes(d)&&(this._groupByMode=d);let p=re(z.objectView);(p==="cards"||p==="table")&&(this._objectViewMode=p)}catch{}if(this._objects.length===0){let r=Xo();if(r){this._objects=r.objects,r.stats&&(this._stats=r.stats);let s=r.extras;s&&(s.features&&typeof s.features=="object"&&(this._features={...this._features,...s.features}),s.budget&&typeof s.budget=="object"&&(this._budget=s.budget,Mt(this._budget)),typeof s.refsInLists=="boolean"&&(this._refsInLists=s.refsInLists),this._lookKnown=!0)}}}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("popstate",this._popstateHandler),window.removeEventListener("location-changed",this._locationChangedHandler);for(let e of[...this._popupClosers.keys()])this._dropPopupCloser(e);this._tightObserver?.disconnect(),this._tightObserver=null,this._unsub&&(this._unsub(),this._unsub=null),this._dataLoaded=!1,this._watchConnection(null),clearTimeout(this._listSearchTimer),this._statsService?.clearCache(),this._statsService=null}shouldUpdate(e){return!this._statesGate.hold(e)}willUpdate(e){if(super.willUpdate(e),this._statesGate.release(e),e.has("_groupByMode")&&this._collapsedGroups.size>0&&(this._collapsedGroups=new Set),e.has("_groupByMode")&&(this._virt.groupWin=new Map),e.has("_view")){this._viewEntry++;let t=e.get("_view");(t==="overview"||t==="all_objects")&&this._listScroll.set(t,this._virt.contentScrollTop)}}updated(e){if(super.updated(e),vt(this,e),e.has("hass")&&this.hass){if(this._dataLoaded){if(this.hass.connection!==this._lastConnection){if(this._watchConnection(this.hass.connection),this._unsub){try{this._unsub()}catch{}this._unsub=null}this._subscribe(),this._loadData()}}else{this._dataLoaded=!0,this._watchConnection(this.hass.connection);let r=history.state;!this.embedded&&r?.msp_view&&r.msp_view!=="overview"?this._links.reloadState=r:history.replaceState({msp_view:"overview",msp_entry:null,msp_task:null},""),this._loadData(),this._subscribe()}this._statsService?this._statsService.updateHass(this.hass):(this._statsService=new Vr(this.hass),this._fetchMiniStatsForOverview()),this._userService?this._userService.updateHass(this.hass):(this._userService=new qa(this.hass),this._userService.getUsers().then(()=>{this._usersVersion++,this.requestUpdate()}))}let t=this.shadowRoot?.querySelector(".content");if(this._virt.attach(t),e.has("_view")&&this._restoreListScroll){this._restoreListScroll=!1;let r=this._listScroll.get(this._view)??0;requestAnimationFrame(()=>{let s=this.shadowRoot?.querySelector(".content");s&&(s.scrollTop=r)})}this._virt.measureAfterDraw(e.size===1&&e.has("hass")),this._sticky.sync(t),e.has("_objects")&&this._lazyUi&&!(this._warmedUp&&this._objectWarmedUp)&&this._scheduleWarmUp()}_watchConnection(e){this._lastConnection?.removeEventListener?.("ready",this._onReconnect),this._lastConnection=e,e?.addEventListener?.("ready",this._onReconnect)}_checkServerVersion(){this.hass.connection.sendMessagePromise({type:"maintenance_supporter/version"}).then(e=>{this._restartPendingVersion=Us(e),this._staleBundle=!this._restartPendingVersion&&Bs(e?.version),this._mixedVersions=!this._restartPendingVersion&&!this._staleBundle&&Vs()}).catch(()=>{})}async _loadData(){let e=++this._loadSeq,[t,r,s,o,c,d]=await Promise.all([this.hass.connection.sendMessagePromise({type:"maintenance_supporter/objects",compact:!0}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/budget_status"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/groups"}).catch(()=>null),oo(this.hass).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/views/list"}).catch(()=>null)]);if(e<this._loadApplied)return;this._loadApplied=e,this._loadIncomplete=!t||!o||!c||!d,d&&(this._savedViews=d.views||[]);let p=c?ro(c):null;if(p&&(this._lookKnown=!0),t&&(this._objects=tt(t.objects),es(this._objects,r??this._stats??null,this._lookKnown?{features:p?.features??this._features,budget:s??this._budget,refsInLists:p?.refsInLists??this._refsInLists}:void 0),this._maybeLoadGettingStarted()),this._detailOpen()&&this._fetchFullHistory(this._selectedEntryId,this._selectedTaskId),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/battery_fleet/status"}).then(m=>{this._batteryFleetSetupAvailable=!!m.available&&!m.configured}).catch(()=>{this._batteryFleetSetupAvailable=!1}),this._staleChecked||(this._staleChecked=!this._loadIncomplete,this._checkServerVersion()),r&&(this._stats=r),s&&(this._budget=s,Mt(this._budget)),o&&(this._groups=o.groups||{}),p){let m=p;this._features=m.features,this._adminPanelUserIds=[...m.access.operatorIds],this._operatorWriteEnabled=m.access.operatorWriteEnabled,this._defaultWarningDays=m.defaultWarningDays,this._mirrorTodoDefault=m.mirrorTodoDefault,this._todoPersonLists=m.todoPersonLists,this._rowActionStyle=m.rowActionStyle,ao(m.rowActionStyle),this._refsInLists=m.refsInLists,this._objectsTableColumns=Ca(m.objectsTableColumns),this._partsCostMode=m.partsCostMode}if(this._fetchMiniStatsForOverview(),!t&&!this._links.initialLoadDone)return;this._links.initialLoadDone=!0;let h=!!window.location.search;this._links.handle(),this._links.restoreAfterReload(h)}async _fetchDetailStats(e,t){if(!this._statsService)return;let r=(this._detailStatsSeq.get(e)??0)+1;this._detailStatsSeq.set(e,r);let s=await this._statsService.getDetailStats(e,t,this._chartRangeDays);if(this._detailStatsSeq.get(e)!==r)return;let o=new Map(this._detailStatsData);o.set(e,s),this._detailStatsData=o,this._askStatisticsBegin(e,t,s)}async _askStatisticsBegin(e,t,r){let s=this._statsService;if(!s||this._chartRangeDays>=Ur||Pr(r,this._chartRangeDays,Date.now())===null)return;let o=await s.getStatisticsBegin(e,t),c=Je(e,t);if(this._statisticsBegin.has(c)&&this._statisticsBegin.get(c)===o)return;let d=new Map(this._statisticsBegin);d.set(c,o),this._statisticsBegin=d}_fetchRuleStats(e){let t=e?.trigger_config;if(!t)return;let r=fs(t)?void 0:Xe(t);r&&this._fetchDetailStats(r,Ze(t));for(let s of ai(t))s.entityId!==r&&gs(s.cond)&&this._fetchDetailStats(s.entityId,Ze(s.cond))}_setChartRange(e){if(e===this._chartRangeDays)return;this._chartRangeDays=e;try{Q(z.chartRange,String(e))}catch{}let t=this._selectedEntryId&&this._selectedTaskId?this._getTask(this._selectedEntryId,this._selectedTaskId):null,r=fs(t?.trigger_config)?void 0:Xe(t?.trigger_config);if(r){let s=new Map(this._detailStatsData);s.delete(r),this._detailStatsData=s,this._fetchDetailStats(r,Ze(t.trigger_config))}}_setHideOutliers(e){if(e!==this._hideOutliers){this._hideOutliers=e;try{Q(z.chartHideOutliers,e?"1":"0")}catch{}}}async _fetchMiniStatsForOverview(){if(!this._statsService)return;let e=[];for(let r of this._objects)for(let s of r.tasks){let o=s.battery_fleet_task?void 0:Xe(s.trigger_config);o&&e.push({entityId:o,isCounter:Ze(s.trigger_config)})}if(e.length===0)return;let t=await this._statsService.getBatchMiniStats(e);this._miniStatsData=new Map([...this._miniStatsData,...t])}_subscribe(){let e=Nr(this.hass.connection,t=>{let r=t;r.objects&&this._reloadIfIncomplete();let s=Yo(this._objects,r);s!==null&&(this._objects=s,t.objects&&es(s,this._stats??null,this._lookKnown?{features:this._features,budget:this._budget,refsInLists:this._refsInLists}:void 0),this._refreshKpis(),this._detailOpen()&&(r.objects||(r.delta||[]).some(o=>o.entry_id===this._selectedEntryId))&&this._fetchFullHistory(this._selectedEntryId,this._selectedTaskId))},{type:"maintenance_supporter/subscribe",deltas:!0,compact:!0});this._unsub=()=>e.close()}async _refreshKpis(){if(this._kpiRefreshInFlight){this._kpiRefreshPending=!0;return}this._kpiRefreshInFlight=!0;try{do{this._kpiRefreshPending=!1;let[e,t]=await Promise.all([this.hass.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/budget_status"}).catch(()=>null)]);if(!this.isConnected)return;e&&(this._stats=e),t&&(this._budget=t,Mt(this._budget))}while(this._kpiRefreshPending)}finally{this._kpiRefreshInFlight=!1}}get _taskRows(){return this._rowsFiltered(!0)}_rowsFiltered(e,t=e){let r=[this._objects,this._groups,this._listSearch,this._showArchived,this._filterStatus,this._filterUser,this._filterLabel,this._filterPlace,this._filterPriority,this._sortMode,this.hass?.areas,this.hass?.user?.id,this._usersVersion];(r.length!==this._rowsMemoInputs.length||r.some((x,b)=>x!==this._rowsMemoInputs[b]))&&(this._rowsMemo=new Map,this._rowsMemoInputs=r,this._rowsGeneration++);let s=`${e}|${t}`,o=this._rowsMemo.get(s);if(o)return o;let c=[],d=t?this._listSearch.trim():"";for(let x of this._objects)for(let b of x.tasks){if(d&&!qs([b.name,x.object.name,...b.labels||[],x.object.area_id?this.hass?.areas?.[x.object.area_id]?.name:""].join(" "),d)||!this._showArchived&&b.archived||e&&this._filterStatus&&b.status!==this._filterStatus)continue;if(this._filterUser){let y=this._filterUser==="current_user"?this._userService?.getCurrentUserId():this._filterUser;if(!Di(b,y))continue}if(this._filterLabel&&!(b.labels||[]).includes(this._filterLabel)||this._filterPlace&&(x.object.place||"home")!==this._filterPlace||this._filterPriority&&(b.priority||"normal")!==this._filterPriority)continue;let j=[];for(let y of Object.values(this._groups))y.task_refs?.some(P=>P.entry_id===x.entry_id&&P.task_id===b.id)&&j.push(y.name);c.push({entry_id:x.entry_id,task_id:b.id,object_name:x.object.name,allow_skip:b.allow_skip!==!1,notify_enabled:b.notify_enabled!==!1,task_name:b.name,type:b.type,schedule_type:b.schedule_type,status:b.status,days_until_due:b.days_until_due??null,next_due:b.next_due??null,last_performed:b.last_performed??null,next_event_titles:b.next_event_titles??[],trigger_active:b.trigger_active,trigger_detail:ni(b,this._lang),trigger_current_value:b.trigger_current_value??null,trigger_current_delta:b.trigger_current_delta??null,trigger_config:b.trigger_config??null,trigger_entity_info:b.trigger_entity_info??null,battery_fleet_task:b.battery_fleet_task===!0,times_performed:b.times_performed,total_cost:b.total_cost,interval_days:b.interval_days??null,interval_unit:b.interval_unit??null,interval_anchor:b.interval_anchor??null,cycle_days:b.cycle_days??null,is_done:b.is_done??!1,archived:b.archived??!1,history:b.history||[],enabled:b.enabled,nfc_tag_id:b.nfc_tag_id??null,priority:b.priority??"normal",labels:b.labels??[],area_id:x.object.area_id??null,responsible_user_id:b.responsible_user_id??null,assignee_pool:b.assignee_pool??null,group_names:j})}let p=(x,b)=>ot(x.status)-ot(b.status),h=(x,b)=>(x.days_until_due??99999)-(b.days_until_due??99999),m=(x,b)=>p(x,b)||h(x,b),g=x=>x.area_id&&this.hass?.areas?.[x.area_id]?.name||"",f=x=>Ve(x).map(b=>this._userService?.getUserName(b)||"").filter(Boolean),k=x=>f(x).sort((b,j)=>b.localeCompare(j)).join(", "),w=x=>x.group_names[0]||"",T={due_date:m,object:(x,b)=>x.object_name.localeCompare(b.object_name)||m(x,b),type:(x,b)=>x.type.localeCompare(b.type)||m(x,b),task_name:(x,b)=>x.task_name.localeCompare(b.task_name),area:(x,b)=>{let j=g(x),y=g(b);return!j&&y?1:j&&!y?-1:j.localeCompare(y)||m(x,b)},assigned_user:(x,b)=>{let j=k(x),y=k(b);return!j&&y?1:j&&!y?-1:j.localeCompare(y)||m(x,b)},group:(x,b)=>{let j=w(x),y=w(b);return!j&&y?1:j&&!y?-1:j.localeCompare(y)||m(x,b)}};return c.sort(T[this._sortMode]),this._rowsMemo.set(s,c),c}_getObject(e){return this._objects.find(t=>t.entry_id===e)}_getTask(e,t){return this._getObject(e)?.tasks.find(s=>s.id===t)}_listRef(e,t){if(!this._refsInLists)return u;let r=this._getObject(e);return Rt(Fe(r?.object,r?.tasks.find(s=>s.id===t)))}_objRef(e){return this._refsInLists?Rt(Ae(e)):u}_pushPanelState(e,t,r,s){let o={msp_view:e,msp_entry:t||null,msp_task:r||null,msp_area:s||null};this._links.inPlace?history.replaceState(o,""):history.pushState(o,"")}_onPopState(e){let t=e.state;t?.msp_view&&(this._showsPanelState(t)||this._applyPanelState(t))}_showsPanelState(e){return e.msp_view!==this._view?!1:this._view==="overview"&&!e.msp_entry&&!e.msp_task?!0:(e.msp_entry||null)===this._selectedEntryId&&(e.msp_task||null)===this._selectedTaskId&&(e.msp_area||null)===this._selectedAreaId}_applyPanelState(e){(e.msp_view??"overview")!==this._view&&(this._restoreListScroll=!0),this._view=e.msp_view??"overview",this._selectedEntryId=e.msp_entry||null,this._selectedTaskId=e.msp_task||null,this._selectedAreaId=e.msp_area||null,this._moreMenuOpen=!1,this._objectSectionOverride=null,e.msp_view==="all_parts"&&this._loadAllParts(),(e.msp_view==="task"||e.msp_view==="object")&&e.msp_entry&&e.msp_task&&(this._historyFilter=null,this._fetchFullHistory(e.msp_entry,e.msp_task),this._fetchRuleStats(this._getTask(e.msp_entry,e.msp_task)))}_showOverview(e=!1){this._pushPanelState("overview"),e&&this._view!=="overview"&&(this._restoreListScroll=!0),this._view="overview",this._selectedEntryId=null,this._selectedTaskId=null,this._moreMenuOpen=!1,e||this._scrollContentToTop()}_showAllObjects(){this._pushPanelState("all_objects"),this._view="all_objects",this._bulk.objMode=!1,this._bulk.objSelected=new Set,this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_showAllParts(){this._pushPanelState("all_parts"),this._view="all_parts",this._selectedEntryId=null,this._selectedTaskId=null,this._partsForm=null,this._scrollContentToTop(),this._loadAllParts(),!this.narrow&&window.matchMedia?.("(pointer: fine)").matches&&this.updateComplete.then(()=>this.shadowRoot?.querySelector(".parts-find-input")?.focus({preventScroll:!0}))}async _loadAllParts(){try{let e=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/parts/overview"});this._allParts=e.parts||[]}catch{this._allParts=[]}this._partsFindPending&&(this._partsFindPending=!1,await this.updateComplete,Hs(this))}_showAllAreas(){this._pushPanelState("all_areas"),this._view="all_areas",this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_showArea(e){this._pushPanelState("area",null,null,e),this._view="area",this._selectedAreaId=e,this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_ensureAreaUi(){this._areaUi??=Promise.all([import("/maintenance_supporter_panelfiles/panel-chunks/areas-view-6GPIDOFD.js"),import("/maintenance_supporter_panelfiles/panel-chunks/area-view-BSY3Z47Z.js")]).catch(()=>{this._areaUi=null})}_filterByStatus(e){this._filterStatus=e,this._activeViewId="",this._overviewTab!=="dashboard"&&(this._overviewTab="dashboard"),this._scrollContentToTop()}get _allLabels(){let e=new Set;for(let t of this._objects)for(let r of t.tasks)for(let s of r.labels||[])e.add(s);return[...e].sort((t,r)=>t.localeCompare(r))}get _allPlaces(){let e=new Map;for(let t of this._objects){let r=t.object;r.place&&!e.has(r.place)&&e.set(r.place,r.place_name||r.place)}return[...e].map(([t,r])=>({id:t,name:r})).sort((t,r)=>t.name.localeCompare(r.name))}get _currentFilters(){return{status:this._filterStatus,user_id:this._filterUser,label:this._filterLabel,priority:this._filterPriority,place:this._filterPlace,archived:this._showArchived,sort_mode:this._sortMode,group_by:this._groupByMode}}_applyView(e){if(this._activeViewId=e,!e)return;let t=this._savedViews.find(s=>s.id===e);if(!t)return;let r=t.filters;this._filterStatus=r.status||"",this._filterUser=r.user_id||null,this._filterLabel=r.label||null,this._filterPriority=r.priority||"",this._filterPlace=r.place||"",this._showArchived=!!r.archived,Wt.includes(r.sort_mode)&&(this._sortMode=r.sort_mode),Qi.includes(r.group_by)&&(this._groupByMode=r.group_by);try{Q(z.taskSort,this._sortMode),Q(z.groupBy,this._groupByMode)}catch{}this._overviewTab!=="dashboard"&&(this._overviewTab="dashboard")}_openSavedViewsDialog(){this.shadowRoot.querySelector("maintenance-saved-views-dialog")?.open(this._currentFilters,this._savedViews)}_onSavedViewsChanged(e){this._savedViews=e.detail.views||[],this._activeViewId&&!this._savedViews.some(t=>t.id===this._activeViewId)&&(this._activeViewId="")}_scrollContentToTop(){requestAnimationFrame(()=>{let e=this.shadowRoot?.querySelector(".content");e&&(e.scrollTop=0)})}_addSubObject(e){this._ui("maintenance-object-dialog").then(t=>t?.openCreate(e))}_moveHereChoices(e){let t=this._objects,r=new Set(Dr(t,e).map(s=>s.entry_id));return t.filter(s=>s.entry_id!==e&&!r.has(s.entry_id)&&s.object.parent_entry_id!==e&&Mr(s)).map(s=>({value:s.entry_id,label:go(t,s)})).sort((s,o)=>s.label.localeCompare(o.label))}async _moveObjectHere(e){let t=this._moveHereChoices(e);if(!t.length)return;let r=this._lang,s=this._objects.find(d=>d.entry_id===e)?.object.name??"",c=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("sub_object_move_here",r),message:a("sub_object_move_message",r).replace("{name}",s),confirmText:a("sub_object_move_confirm",r),inputLabel:a("object",r),inputValue:t[0].value,options:t});!c?.confirmed||!c.value||await this._runAction({type:"maintenance_supporter/object/update",entry_id:c.value,parent_entry_id:e},{successToast:a("sub_object_moved",r).replace("{name}",s)})}_toggleSubObjMenu(e){this._subObjMenu&&this._subObjMenu!==e&&(this._subObjMenu=null),this._togglePopup("sub-object",()=>this._subObjMenu!==null,t=>{this._subObjMenu=t?e:null})}_closeSubObjMenu(){this._subObjMenu=null}_showObject(e,t=null){this._pushPanelState("object",e),this._view="object",this._selectedEntryId=e,this._selectedTaskId=null,this._objectSectionOverride=t,t?this._scrollToObjectSection(t):this._scrollContentToTop()}_scrollToObjectSection(e){this.updateComplete.then(()=>requestAnimationFrame(()=>{let t=this.shadowRoot?.querySelector(`.obj-section[data-section="${e}"]`);t?t.scrollIntoView({block:"start",behavior:"smooth"}):this._scrollContentToTop()}))}_toggleObjectSection(e){let t=new Set(this._objectSectionsCollapsed);this._objectSectionOverride===e||!t.has(e)?t.add(e):t.delete(e),this._objectSectionOverride===e&&(this._objectSectionOverride=null),this._objectSectionsCollapsed=t,Q(z.objectSections,JSON.stringify([...t]))}_splitActive(){return this.split&&!this.narrow&&!this.tight&&this._view==="overview"&&this._overviewTab==="dashboard"&&!this._bulk.mode}_detailOpen(){return(this._view==="task"||this._splitActive()||this._objectSplitActive())&&!!this._selectedEntryId&&!!this._selectedTaskId}_objectSplitActive(){return this.split&&!this.narrow&&!this.tight&&this._view==="object"&&!this._bulk.objMode}_showFullTaskPage(e,t){this._view!=="task"&&(this._pushPanelState("task",e,t),this._view="task",this._selectedEntryId=e,this._selectedTaskId=t,this._scrollContentToTop())}_showTask(e,t){let r=this._objectSplitActive()&&e===this._selectedEntryId;if(r&&history.replaceState({...history.state,msp_task:t},""),this._splitActive()||r){this._selectedEntryId=e,this._selectedTaskId=t,this._activeTab="overview",this._historyFilter=null,this._historySearch="",this._sticky.reset(),this._fetchFullHistory(e,t),this._fetchRuleStats(this._getTask(e,t));return}this._pushPanelState("task",e,t),this._view="task",this._selectedEntryId=e,this._selectedTaskId=t,this._activeTab="overview",this._historyFilter=null,this._historySearch="",this._scrollContentToTop(),this._fetchFullHistory(e,t),this._fetchRuleStats(this._getTask(e,t))}_closeDockedTask(){let e=this._objectSplitActive();return!this._selectedTaskId||!(e||this._splitActive())?!1:(e?history.replaceState({...history.state,msp_task:null},""):this._selectedEntryId=null,this._selectedTaskId=null,this._moreMenuOpen=!1,!0)}_showToast(e){Pi(this,e)}_showActionToast(e,t,r){this._showUndoToast(e,r,t)}_showUndoToast(e,t,r=""){Pi(this,e,{text:r||a("undo",this._lang),action:t})}_openAdoptProblemSensors(){this._ui("maintenance-adopt-problem-sensors-dialog").then(e=>e?.open())}async _onProblemSensorsAdopted(e){let t=e.detail?.tasks_created??0,r=e.detail?.created??[];await this._loadData();let s=G("adopt_problem_done","adopt_problem_done_one",t,this._lang,"tasks");r.length>0?this._showActionToast(s,a("adopt_problem_configure",this._lang),()=>{let o=r.flatMap(c=>{let d=this._objects.find(p=>p.entry_id===c.entry_id)?.tasks.find(p=>p.id===c.task_id);return d?[{entryId:c.entry_id,task:d}]:[]});o.length>0&&this._ui("maintenance-task-dialog").then(c=>c?.openEditSeries(o))}):this._showToast(s)}async _setupBatteryFleet(){let e=await B(this,{type:"maintenance_supporter/battery_fleet/setup",language:K(this.hass)},{reload:async()=>{this._batteryFleetSetupAvailable=!1,await this._loadData()},onError:s=>this._showToast(s)});if(e===void 0)return;let t=this._objects.find(s=>s.entry_id===e?.entry_id),r=t?.tasks.find(s=>s.id===e?.task_id)||t?.tasks[0];t&&r&&this._showTask(t.entry_id,r.id),this._showToast(a("battery_fleet_setup_done",this._lang))}_openSuggestedSetups(){this._ui("maintenance-suggested-setups-dialog").then(e=>e?.open())}_onResetsWired(e){let t=e.detail?.wired??0;this._showToast(G("reset_offers_done","reset_offers_done_one",t,this._lang,"count")),this._resetOffersLoaded=!1,this._resetOffersCount=0,this._maybeLoadResetOffers(),this._loadData()}_onSetupsAdopted(e){let t=e.detail?.tasks_created??0;this._showToast(G("setups_done","setups_done_one",t,this._lang,"tasks")),this._loadData()}async _runAction(e,t){let r=await B(this,e,{busy:s=>{this._actionLoading=s},reload:()=>this._loadData(),successToast:t?.successToast,onSuccess:s=>this._showToast(s),onError:s=>this._showToast(s)});return r===void 0?null:r??{}}async _deleteObject(e){if(!await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:a("delete",this._lang),message:await Vo(this.hass,e,this._getObject(e)?.object.name??"",this._lang),confirmText:a("delete",this._lang),danger:!0}))return;await this._runAction({type:"maintenance_supporter/object/delete",entry_id:e})&&this._showOverview()}async _duplicateObject(e){let t=await this._runAction({type:"maintenance_supporter/object/duplicate",entry_id:e},{successToast:a("object_duplicated",this._lang)});t?.entry_id&&this._showObject(t.entry_id)}async _deleteTask(e,t){let r=this.shadowRoot.querySelector("maintenance-confirm-dialog"),s=await pa(r,this._getTask(e,t),this._lang);if(!s)return;await this._runAction({type:"maintenance_supporter/task/delete",entry_id:e,task_id:t,...s})&&!this._closeDockedTask()&&this._showObject(e)}async _duplicateTask(e,t){this._moreMenuOpen=!1;let r=await this._runAction({type:"maintenance_supporter/task/duplicate",entry_id:e,task_id:t},{successToast:a("task_duplicated",this._lang)});r?.task_id&&this._showTask(e,r.task_id)}async _moveTask(e,t){this._moreMenuOpen=!1;let r=this._objects.filter(d=>d.entry_id!==e&&!d.object.archived_at).sort((d,p)=>(d.object.name||"").localeCompare(p.object.name||""));if(!r.length)return;let o=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("move_task_title",this._lang),message:a("move_task_message",this._lang),confirmText:a("move_task_title",this._lang),inputLabel:a("move_task_target",this._lang),inputValue:r[0].entry_id,options:r.map(d=>({value:d.entry_id,label:d.object.name||d.entry_id}))});if(!o?.confirmed||!o.value)return;let c=await this._runAction({type:"maintenance_supporter/task/move",entry_id:e,task_id:t,target_entry_id:o.value},{successToast:a("task_moved",this._lang)});c?.entry_id&&c.task_id&&this._showTask(c.entry_id,c.task_id)}async _toggleArchiveTask(e,t,r,s=!1){await this._runAction({type:r?"maintenance_supporter/task/unarchive":"maintenance_supporter/task/archive",entry_id:e,task_id:t,...s?{undo:!0}:{}})&&!r&&this._showUndoToast(a("task_archived",this._lang),()=>this._toggleArchiveTask(e,t,!0,!0))}async _togglePauseTask(e,t,r,s=!1){if(!r){let c=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("pause_task",this._lang),message:a("pause_task_prompt",this._lang),confirmText:a("pause_task",this._lang),inputLabel:a("pause_until_label",this._lang),inputType:"date"});if(!c?.confirmed)return;let d={type:"maintenance_supporter/task/pause",entry_id:e,task_id:t};c.value&&(d.until=c.value),await this._runAction(d)&&this._showUndoToast(a("task_paused",this._lang),()=>this._togglePauseTask(e,t,!0,!0));return}await this._runAction({type:"maintenance_supporter/task/resume",entry_id:e,task_id:t,...s?{undo:!0}:{}},{successToast:a("task_resumed",this._lang)})}async _toggleArchiveObject(e,t,r=!1){await this._runAction({type:t?"maintenance_supporter/object/unarchive":"maintenance_supporter/object/archive",entry_id:e,...r?{undo:!0}:{}})&&!t&&this._showUndoToast(a("object_archived",this._lang),()=>this._toggleArchiveObject(e,!0,!0))}async _togglePauseObject(e,t,r=!1){if(!t){let o=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("pause_object",this._lang),message:a("pause_until_prompt",this._lang),confirmText:a("pause_object",this._lang),inputLabel:a("pause_until_label",this._lang),inputType:"date"});if(!o?.confirmed)return;let c={type:"maintenance_supporter/object/pause",entry_id:e};o.value&&(c.until=o.value),await this._runAction(c)&&this._showUndoToast(a("object_paused",this._lang),()=>this._togglePauseObject(e,!0,!0));return}await this._runAction({type:"maintenance_supporter/object/resume",entry_id:e,...r?{undo:!0}:{}},{successToast:a("object_resumed",this._lang)})}_replaceObject(e,t){this._ui("maintenance-object-dialog").then(r=>r?.openReplace(e,t))}_offerCreated(e){e&&this._showActionToast(a("created_named",this._lang).split("{name}").join(e.name),a("doc_open",this._lang),()=>{e.taskId?this._showTask(e.entryId,e.taskId):this._showObject(e.entryId)})}_deviceSwapText(e){if(!e||!e.moved&&!e.unmatched.length)return"";let t=[];return e.moved&&t.push(G("device_swap_moved","device_swap_moved_one",e.moved,this._lang,"count")),e.unmatched.length&&t.push(G("device_swap_unmatched","device_swap_unmatched_one",e.unmatched.length,this._lang,"count")),t.join(" ")}async _skipTask(e,t,r){let s={type:"maintenance_supporter/task/skip",entry_id:e,task_id:t};r&&(s.reason=r),await this._runAction(s)}async _resetTask(e,t,r){let s={type:"maintenance_supporter/task/reset",entry_id:e,task_id:t};r&&(s.date=r),await this._runAction(s)}async _applySuggestion(e,t,r){await this._runAction({type:"maintenance_supporter/task/apply_suggestion",entry_id:e,task_id:t,interval:r})}_openSeasonalOverrides(e){let t=this.shadowRoot.querySelector("maintenance-seasonal-overrides-dialog");if(!t||!this._selectedEntryId)return;let r=e.adaptive_config?.seasonal_overrides;t.open(this._selectedEntryId,e.id,r)}async _reanalyzeInterval(e,t){let r=await this._runAction({type:"maintenance_supporter/task/analyze_interval",entry_id:e,task_id:t});r&&(r.recommended_interval?this._showToast(`${a("reanalyze_result",this._lang)}: ${pr(r.recommended_interval,this._lang)} (${a(`confidence_${r.confidence}`,this._lang)}, ${r.data_points} ${a("data_points",this._lang)})`):this._showToast(a("reanalyze_insufficient_data",this._lang)))}async _promptSkipTask(e,t){let r=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!r)return;let s=await r.prompt({title:a("skip",this._lang),message:a("skip_reason_prompt",this._lang),confirmText:a("skip",this._lang),inputLabel:a("reason_optional",this._lang),inputType:"text"});s.confirmed&&this._skipTask(e,t,s.value||void 0)}async _partOrderAction(e,t,r=!1){let s=At(this._objects,e,this._getTask(e,t));if(!s||!this.hass||this._isOperator)return;(s.on_order?await $a(this.hass,e,s,{lang:this._lang,ask:r,busy:c=>{this._actionLoading=c},onError:c=>this._showToast(c)}):await ka(this.hass,e,s,this._lang))&&await this._loadData()}async _promptResetTask(e,t){let r=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!r)return;let s=await r.prompt({title:a("reset",this._lang),message:a("reset_date_prompt",this._lang),confirmText:a("reset",this._lang),inputLabel:a("reset_date_optional",this._lang),inputType:"date"});s.confirmed&&this._resetTask(e,t,s.value||void 0)}async _postponeTask(e,t,r){let s=null;return await B(this,{type:"maintenance_supporter/task/postpone",entry_id:e,task_id:t,until:r},{busy:o=>{this._actionLoading=o},reload:()=>this._loadData(),successToast:a("postponed",this._lang),onSuccess:o=>this._showToast(o),onError:o=>{s=o}}),s}async _promptPostponeTask(e,t){let r=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!r)return;let s=a("postpone_date_label",this._lang);await r.prompt({title:a("postpone",this._lang),message:a("postpone_date_prompt",this._lang),confirmText:a("postpone",this._lang),inputLabel:s,inputType:"date",submit:o=>o?this._postponeTask(e,t,o):Promise.resolve(a("err_required",this._lang).replace("{field}",s))})}async _snoozeTask(e,t){let r=await this._runAction({type:"maintenance_supporter/task/snooze",entry_id:e,task_id:t});r&&this._showToast(ko(r,this._lang))}_dismissSuggestion(e,t){e&&t&&this._dismissedSuggestions.add(`${e}_${t}`),this.requestUpdate()}async _handleQuickComplete(e,t,r,s="qr"){let o=await Ta(this.hass,e,t,this._lang,s);if(o.result==="dialog"){this._openCompleteDialog(e,t,r.name,this._features.checklists?r.checklist:void 0,this._features.adaptive&&!!r.adaptive_config?.enabled,{viaTagScan:s==="qr",details:!0});return}if(o.result==="failed"||o.result==="already"){this._showToast(o.message);return}o.undo?this._offerUndo(e,t,a("quick_complete_success",this._lang)):this._showToast(a("quick_complete_success",this._lang));try{await this._loadData()}catch{}}_openManualDoc(e){if(e.kind!=="file"){de(e.url)&&window.open(e.url,"_blank","noopener");return}Qe(this.hass,e.id).catch(()=>{})}_setChecklistItem(e,t,r,s){let o=`${e}/${t}`;this._checklistPending.set(o,{...this._checklistPending.get(o)??{},[r]:s});let c=this._checklistChain.then(async()=>{let d=this._getObject(e)?.tasks.find(f=>f.id===t);if(!d)return;let p=this._checklistPending.get(o)??{},h={},m=Sr(d)?.checklist??(d.checklist||[]);for(let f of m)h[f]=f in p?p[f]:d.checklist_progress?.[f]??!1;await this._runAction({type:"maintenance_supporter/task/checklist_progress",entry_id:e,task_id:t,checklist_state:h});let g=this._checklistPending.get(o);if(g){for(let[f,k]of Object.entries(h))f in g&&g[f]===k&&delete g[f];Object.keys(g).length===0&&this._checklistPending.delete(o)}});return this._checklistChain=c.catch(()=>{}),c}_openCompleteDialog(e,t,r,s,o,c){let d=this._getTask(e,t);if(!c?.details&&!c?.viaTagScan&&d&&dt(d)){this._handleQuickComplete(e,t,d,"panel");return}this._ui("maintenance-complete-dialog").then(p=>p&&this._fillAndOpenCompleteDialog(p,e,t,r,s,o,c))}_fillAndOpenCompleteDialog(e,t,r,s,o,c,d){Fa(e,La({entryId:t,taskId:r,taskName:s,task:this._getTask(t,r),objects:this._objects,lang:this._lang,checklist:o,features:this._features,adaptiveEnabled:c,currencySymbol:this._currencySymbol,viaTagScan:d?.viaTagScan,partsCostMode:this._partsCostMode}),this._lang)}_openQrForObject(e,t){this._ui("maintenance-qr-dialog").then(r=>r?.openForObject(e,t))}_openQrForTask(e,t,r,s){this._ui("maintenance-qr-dialog").then(o=>o?.openForTask(e,t,r,s))}_offerUndo(e,t,r){this._showUndoToast(r,()=>{this._undoCompletion(e,t)})}async _undoCompletion(e,t){let r=await Sa(this.hass,e,t,this._lang);this._showToast(r.message),r.ok&&await this._onDialogEvent()}render(){return l`
+    `}};var Fn=class{constructor(r){this.host=r;this.start=0;this.end=0;this.heights=new er;this.keys=[];this.renderedStart=0;this.passes=0;this.totalRows=0;this._scrollAttached=!1;this.raf=0;this.groups=[];this.groupDrawn=[];this.groupWin=new Map;this.groupHeights=new er;this.groupSig="";this.contentScrollTop=0;this.renderedSig="";this._measuredSig="";this.onScroll=r=>{r?.currentTarget instanceof HTMLElement&&(this.contentScrollTop=r.currentTarget.scrollTop),this.passes=0,this.schedule()};r.addController(this),Ot(this,r,"virt",["start","end","groupWin"])}hostConnected(){window.addEventListener("resize",this.onScroll,{passive:!0})}hostDisconnected(){window.removeEventListener("resize",this.onScroll),this.host.shadowRoot?.querySelector(".content")?.removeEventListener("scroll",this.onScroll),this._scrollAttached=!1,this.raf&&cancelAnimationFrame(this.raf),this.raf=0}attach(r){r&&!this._scrollAttached&&(r.addEventListener("scroll",this.onScroll,{passive:!0}),this._scrollAttached=!0)}measureAfterDraw(r){(!r||this.renderedSig!==this._measuredSig)&&(this._measuredSig=this.renderedSig,this.schedule())}schedule(){this.raf||(this.raf=requestAnimationFrame(()=>{this.raf=0,this.updateWindow()}))}updateWindow(){let r=this.host.shadowRoot?.querySelector(".content"),e=this.host.shadowRoot?.querySelector(".task-table.virtual");if(!r||!e)return;if(e.classList.contains("grouped")){this._updateGroupedWindow(r,e);return}this.heights.setWidth(e.clientWidth),e.querySelectorAll(".task-row:not(.virt-sizer)").forEach((c,d)=>{let p=this.keys[this.renderedStart+d];p!==void 0&&this.heights.record(p,c.offsetHeight)});let s=(e.querySelector(".virt-sizer")??e).getBoundingClientRect().top-r.getBoundingClientRect().top+r.scrollTop,o=Os({scrollTop:r.scrollTop,viewportHeight:r.clientHeight,listTop:s,offsets:this.heights.offsets(this.keys),total:this.totalRows});o.start===this.start&&o.end===this.end||this.passes>=8||(this.passes++,this.start=o.start,this.end=o.end)}_updateGroupedWindow(r,e){let t=this.groups,n=e.querySelectorAll(":scope > .group-section"),s=t.map((h,m)=>n[m]?.querySelector(":scope > .group-rows")??null),o=this.groupHeights;o.setWidth(e.clientWidth),s.forEach((h,m)=>{let g=this.groupDrawn[m]?.[0]??0;h?.querySelectorAll(":scope > .task-row").forEach((f,w)=>{let k=t[m].keys[g+w];k!==void 0&&o.record(k,f.offsetHeight)})});let c=r.getBoundingClientRect().top-r.scrollTop,d=new Map;s.forEach((h,m)=>{let g=t[m];!h||g.keys.length===0||d.set(g.key,qc({scrollTop:r.scrollTop,viewportHeight:r.clientHeight,listTop:h.getBoundingClientRect().top-c,offsets:o.offsets(g.keys),total:g.keys.length}))});let p=this.groupWin;d.size===p.size&&[...d].every(([h,m])=>p.get(h)?.[0]===m[0]&&p.get(h)?.[1]===m[1])||this.passes>=8||(this.passes++,this.groupWin=d)}};var Uu=150,R=class extends V{constructor(){super(...arguments);this.narrow=!1;this.tight=!1;this.split=!1;this.wide=!1;this._tightObserver=null;this.panel={};this.embedded=!1;this.presets={};this._objects=[];this._stats=null;this._view="overview";this._allParts=null;this._partsQuery="";this._partsCodeTarget="";this._partsForm=null;this._partsFindPending=!1;this._selectedEntryId=null;this._selectedTaskId=null;this._selectedAreaId=null;this._filterStatus="";this._filterUser=null;this._filterLabel=null;this._filterPlace="";this._filterPriority="";this._savedViews=[];this._activeViewId="";this._unsub=null;this._chartRangeDays=(()=>{try{let e=parseInt(ie(F.chartRange)||"",10);return[7,30,90,365].includes(e)?e:30}catch{return 30}})();this._hideOutliers=(()=>{try{return ie(F.chartHideOutliers)==="1"}catch{return!1}})();this._historyFilter=null;this._budget=null;this._groups={};this._detailStatsData=new Map;this._statisticsBegin=new Map;this._miniStatsData=new Map;this._features={adaptive:!1,seasonal:!1,environmental:!1,budget:!1,groups:!1,checklists:!1,schedule_time:!1,completion_actions:!1,places:!1};this._adminPanelUserIds=[];this._operatorWriteEnabled=!1;this._defaultWarningDays=7;this._mirrorTodoDefault=[];this._todoPersonLists={};this._rowActionStyle=lo();this._lookKnown=!1;this._refsInLists=!1;this._partsCostMode="purchase";this._actionLoading=!1;this._moreMenuOpen=!1;this._objMenuOpen=!1;this._subObjMenu=null;this._listSearch="";this._listSearchDraft="";this._listSearchTimer=0;this._filterPaneOpen=ie(F.filterPane)==="1";this._paneSections=new Set(["status"]);this._newMenuOpen=!1;this._gsSetupsCount=0;this._gsAdoptCount=0;this._gsLoaded=!1;this._resetOffersLoaded=!1;this._resetOffersCount=0;this._batteryFleetSetupAvailable=!1;this._staleBundle=!1;this._mixedVersions=!1;this._restartPendingVersion=null;this._staleChecked=!1;this._onReconnect=()=>{this._checkServerVersion(),this._reloadIfIncomplete()};this._loadIncomplete=!1;this._dismissedSuggestions=new Set;this._overviewTab=(()=>{try{let e=ie(F.overviewTab);return e==="today"||e==="calendar"?e:"dashboard"}catch{return"dashboard"}})();this._activeTab="overview";this._costDurationToggle="both";this._historySearch="";this._sortMode="due_date";this._objectSortMode="alphabetical";this._objTableSort=null;this._groupByMode="none";this._objectViewMode="cards";this._objectsTableColumns=Ra;this._showArchived=!1;this._listScroll=new Map;this._restoreListScroll=!1;this._viewEntry=0;this._collapsedGroups=new Set;this._collapsedSections=(()=>{try{return new Set(JSON.parse(ie(F.collapsedSections)||"[]"))}catch{return new Set}})();this._objectSectionsCollapsed=(()=>{try{let e=JSON.parse(ie(F.objectSections)||"[]");return new Set((Array.isArray(e)?e:[]).filter(t=>Rn.includes(t)))}catch{return new Set}})();this._objectSectionOverride=null;this._objTreeOpen=(()=>{try{let e=JSON.parse(ie(F.objectTreeOpen)||"[]");return new Set((Array.isArray(e)?e:[]).filter(t=>typeof t=="string"))}catch{return new Set}})();this._statsService=null;this._userService=null;this._usersVersion=0;this._rowsMemo=new Map;this._rowsMemoInputs=[];this._rowsGeneration=0;this._statesGate=new Yt(this);this._dataLoaded=!1;this._lastConnection=null;this._palette=new On(this);this._gallery=new Ln(this);this._bulk=new jn(this);this._virt=new Fn(this);this._sticky=new zn(this);this._dock=new In(this);this._links=new Pn(this);this._popstateHandler=e=>this._onPopState(e);this._locationChangedHandler=()=>this._links.onLocationChanged();this._lazyUi=null;this._warmedUp=!1;this._objectWarmedUp=!1;this._warmPending=!1;this._loadSeq=0;this._loadApplied=0;this._detailStatsSeq=new Map;this._kpiRefreshInFlight=!1;this._kpiRefreshPending=!1;this._areaUi=null;this._onObjectReplaced=async e=>{this._showToast([a("object_replaced",this._lang),this._deviceSwapText(e.detail.device_swap)].filter(Boolean).join(" \xB7 "));try{await this._loadData()}catch{}e.detail.entry_id&&this._showObject(e.detail.entry_id)};this._onObjectSaved=async e=>{let t=this._deviceSwapText(e.detail?.device_swap);t&&this._showToast(t),await this._onDialogEvent(),this._offerCreated(e.detail?.created)};this._onTaskSaved=async e=>{await this._onDialogEvent(),this._offerCreated(e.detail?.created)};this._checklistPending=new Map;this._checklistChain=Promise.resolve();this._onDialogEvent=async()=>{try{await this._loadData()}catch{}};this._onTaskCompleted=async e=>{await this._onDialogEvent();let t=e.detail;t?.undo&&this._offerUndo(t.entryId,t.taskId,a("task_completed_named",this._lang).replace("{task}",t.taskName))};this._onCalendarOpenTask=e=>{let t=e.detail;t?.entry_id&&t.task_id&&(e.preventDefault(),e.stopPropagation(),this._showTask(t.entry_id,t.task_id))};this._onCalendarLlCustom=e=>{let t=e.detail;t?.type==="maintenance-supporter:open-task"&&t.entry_id&&t.task_id&&(e.stopPropagation(),this._showTask(t.entry_id,t.task_id))};this._popupClosers=new Map;this._fullHistory=null;this._onHistoryEntrySaved=async()=>{await this._loadData()}}get _currencySymbol(){return Qt(this._budget)}_reloadIfIncomplete(){!this._loadIncomplete||!this.hass||(this._loadData(),this._userService?.getUsers(!0).then(()=>{this._usersVersion++,this.requestUpdate()}))}get _lang(){return G(this.hass)}get _isOperator(){return!kt(this.hass?.user,{operatorWriteEnabled:this._operatorWriteEnabled,operatorIds:this._adminPanelUserIds})}_ensureLazyUi(){return this._lazyUi||(this._lazyUi=Promise.all([import("/maintenance_supporter_panelfiles/panel-chunks/object-dialog-RW6LWV53.js"),import("/maintenance_supporter_panelfiles/panel-chunks/task-dialog-BR4ULIYB.js"),import("/maintenance_supporter_panelfiles/panel-chunks/complete-dialog-JSB6H5BY.js"),import("/maintenance_supporter_panelfiles/panel-chunks/qr-dialog-3GDQVXXU.js"),import("/maintenance_supporter_panelfiles/panel-chunks/adopt-problem-sensors-dialog-7WH2NW7J.js"),import("/maintenance_supporter_panelfiles/panel-chunks/suggested-setups-dialog-6SJI5OPL.js"),import("/maintenance_supporter_panelfiles/panel-chunks/settings-view-73R5UIB6.js"),import("/maintenance_supporter_panelfiles/panel-chunks/bulk-edit-dialog-EYALZIEK.js")]).then(()=>this.updateComplete)),this._lazyUi}_scheduleWarmUp(){if(this._warmedUp&&this._objectWarmedUp||this._warmPending)return;this._warmPending=!0;let e=()=>{if(this._warmPending=!1,this._warmedUp){this._warmUpObjectPage();return}this._warmUpTaskPage(),this._warmedUp&&this._scheduleWarmUp()},t=window.requestIdleCallback;t?t(e,{timeout:5e3}):window.setTimeout(e,1500)}_warmUpTaskPage(){let e=this.shadowRoot;if(this._warmedUp||!e||!this.isConnected)return;let t=this._objects.find(c=>c.tasks.length>0);if(!t||(this._warmedUp=!0,e.querySelector("maintenance-task-detail-view")))return;let n=t.tasks[0],s=document.createElement("maintenance-task-detail-view");s.task=n,s.ctx={...Es(this,t.entry_id,n.id),entryId:""};let o=document.createElement("div");o.hidden=!0,o.attachShadow({mode:"open"}).append(s),e.prepend(o),s.updateComplete.then(()=>requestAnimationFrame(()=>o.remove()))}_warmUpObjectPage(){let e=this.shadowRoot;if(this._objectWarmedUp||!e||!this.isConnected)return;let t=c=>+(c.tasks.length>0)+ +((c.parts||[]).length>0)+Number(c.tasks.some(d=>(d.history||[]).length>0)),n=this._objects.reduce((c,d)=>!c||t(d)>t(c)?d:c,void 0);if(!n)return;this._objectWarmedUp=!0;let s=document.createElement("div");s.hidden=!0;let o=s.attachShadow({mode:"open"});e.prepend(s),$i(Is(this,n,!0),o,{host:this}),requestAnimationFrame(()=>{$i(u,o),s.remove()})}async _ui(e){return await this._ensureLazyUi(),this.shadowRoot?.querySelector(e)??null}connectedCallback(){super.connectedCallback();let e=window.requestIdleCallback,t=()=>{this._ensureLazyUi().then(()=>this._scheduleWarmUp())};e?e(t,{timeout:3e3}):window.setTimeout(t,1500),window.addEventListener("popstate",this._popstateHandler),window.addEventListener("location-changed",this._locationChangedHandler),typeof ResizeObserver<"u"&&(this._tightObserver=new ResizeObserver(n=>{let s=n[0]?.contentRect.width??0;s>0&&(this.tight=s<1e3),s>0&&(this.split=s>=1500),s>0&&(this.wide=s>=2200)}),this._tightObserver.observe(this));try{let n=ie(F.taskSort);n&&Wt.includes(n)&&(this._sortMode=n);let s=ie(F.objectSort);s&&["alphabetical","due_soonest","task_count"].includes(s)&&(this._objectSortMode=s);let[o,c]=(ie(F.objectTableSort)??"").split(":");Ca.includes(o)&&o!=="actions"&&(c==="asc"||c==="desc")&&(this._objTableSort={key:o,dir:c});let d=ie(F.groupBy);d&&Xi.includes(d)&&(this._groupByMode=d);let p=ie(F.objectView);(p==="cards"||p==="table")&&(this._objectViewMode=p)}catch{}if(this._objects.length===0){let n=tl();if(n){this._objects=n.objects,n.stats&&(this._stats=n.stats);let s=n.extras;s&&(s.features&&typeof s.features=="object"&&(this._features={...this._features,...s.features}),s.budget&&typeof s.budget=="object"&&(this._budget=s.budget,Mt(this._budget)),typeof s.refsInLists=="boolean"&&(this._refsInLists=s.refsInLists),this._lookKnown=!0)}}}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("popstate",this._popstateHandler),window.removeEventListener("location-changed",this._locationChangedHandler);for(let e of[...this._popupClosers.keys()])this._dropPopupCloser(e);this._tightObserver?.disconnect(),this._tightObserver=null,this._unsub&&(this._unsub(),this._unsub=null),this._dataLoaded=!1,this._staleChecked=!1,this._watchConnection(null),clearTimeout(this._listSearchTimer),this._statsService?.clearCache(),this._statsService=null,this._detailStatsData=new Map}shouldUpdate(e){return!this._statesGate.hold(e)}willUpdate(e){if(super.willUpdate(e),this._statesGate.release(e),e.has("_groupByMode")&&this._collapsedGroups.size>0&&(this._collapsedGroups=new Set),e.has("_groupByMode")&&(this._virt.groupWin=new Map),e.has("_view")){this._viewEntry++;let t=e.get("_view");(t==="overview"||t==="all_objects")&&this._listScroll.set(t,this._virt.contentScrollTop)}}updated(e){if(super.updated(e),vt(this,e),e.has("hass")&&this.hass){if(this._dataLoaded){if(this.hass.connection!==this._lastConnection){if(this._watchConnection(this.hass.connection),this._unsub){try{this._unsub()}catch{}this._unsub=null}this._subscribe(),this._loadData()}}else{this._dataLoaded=!0,this._watchConnection(this.hass.connection);let n=history.state;!this.embedded&&n?.msp_view&&n.msp_view!=="overview"?this._links.reloadState=n:history.replaceState({msp_view:"overview",msp_entry:null,msp_task:null},""),this._loadData(),this._subscribe()}this._statsService?this._statsService.updateHass(this.hass):(this._statsService=new Wr(this.hass),this._fetchMiniStatsForOverview()),this._userService?this._userService.updateHass(this.hass):(this._userService=new Va(this.hass),this._userService.getUsers().then(()=>{this._usersVersion++,this.requestUpdate()}))}let t=this.shadowRoot?.querySelector(".content");if(this._virt.attach(t),e.has("_view")&&this._restoreListScroll){this._restoreListScroll=!1;let n=this._listScroll.get(this._view)??0;requestAnimationFrame(()=>{let s=this.shadowRoot?.querySelector(".content");s&&(s.scrollTop=n)})}this._virt.measureAfterDraw(e.size===1&&e.has("hass")),this._sticky.sync(t),e.has("_objects")&&this._lazyUi&&!(this._warmedUp&&this._objectWarmedUp)&&this._scheduleWarmUp()}_watchConnection(e){this._lastConnection?.removeEventListener?.("ready",this._onReconnect),this._lastConnection=e,e?.addEventListener?.("ready",this._onReconnect)}_checkServerVersion(){this.hass.connection.sendMessagePromise({type:"maintenance_supporter/version"}).then(e=>{this._restartPendingVersion=Ws(e),this._staleBundle=!this._restartPendingVersion&&Vs(e?.version),this._mixedVersions=!this._restartPendingVersion&&!this._staleBundle&&Ks()}).catch(()=>{})}async _loadData(){let e=++this._loadSeq,[t,n,s,o,c,d]=await Promise.all([this.hass.connection.sendMessagePromise({type:"maintenance_supporter/objects",compact:!0}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/budget_status"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/groups"}).catch(()=>null),po(this.hass).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/views/list"}).catch(()=>null)]);if(e<this._loadApplied)return;this._loadApplied=e,this._loadIncomplete=!t||!o||!c||!d,d&&(this._savedViews=d.views||[]);let p=c?ao(c):null;if(p&&(this._lookKnown=!0),t&&(this._objects=tt(t.objects),ts(this._objects,n??this._stats??null,this._lookKnown?{features:p?.features??this._features,budget:s??this._budget,refsInLists:p?.refsInLists??this._refsInLists}:void 0),this._maybeLoadGettingStarted()),this._detailOpen()&&(this._fetchFullHistory(this._selectedEntryId,this._selectedTaskId),this._detailStatsData.size||this._fetchRuleStats(this._getTask(this._selectedEntryId,this._selectedTaskId))),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/battery_fleet/status"}).then(m=>{this._batteryFleetSetupAvailable=!!m.available&&!m.configured}).catch(()=>{this._batteryFleetSetupAvailable=!1}),this._staleChecked||(this._staleChecked=!this._loadIncomplete,this._checkServerVersion()),n&&(this._stats=n),s&&(this._budget=s,Mt(this._budget)),o&&(this._groups=o.groups||{}),p){let m=p;this._features=m.features,this._adminPanelUserIds=[...m.access.operatorIds],this._operatorWriteEnabled=m.access.operatorWriteEnabled,this._defaultWarningDays=m.defaultWarningDays,this._mirrorTodoDefault=m.mirrorTodoDefault,this._todoPersonLists=m.todoPersonLists,this._rowActionStyle=m.rowActionStyle,co(m.rowActionStyle),this._refsInLists=m.refsInLists,this._objectsTableColumns=Pa(m.objectsTableColumns),this._partsCostMode=m.partsCostMode}if(this._fetchMiniStatsForOverview(),!t&&!this._links.initialLoadDone)return;this._links.initialLoadDone=!0;let h=!!window.location.search;this._links.handle(),this._links.restoreAfterReload(h)}async _fetchDetailStats(e,t){let n=this._statsService;if(!n)return;let s=(this._detailStatsSeq.get(e)??0)+1;this._detailStatsSeq.set(e,s);let o=await n.getDetailStats(e,t,this._chartRangeDays);if(this._detailStatsSeq.get(e)!==s||this._statsService!==n)return;let c=new Map(this._detailStatsData);c.set(e,o),this._detailStatsData=c,this._askStatisticsBegin(e,t,o)}async _askStatisticsBegin(e,t,n){let s=this._statsService;if(!s||this._chartRangeDays>=Vr||Mr(n,this._chartRangeDays,Date.now())===null)return;let o=await s.getStatisticsBegin(e,t),c=Je(e,t);if(this._statisticsBegin.has(c)&&this._statisticsBegin.get(c)===o)return;let d=new Map(this._statisticsBegin);d.set(c,o),this._statisticsBegin=d}_fetchRuleStats(e){let t=e?.trigger_config;if(!t)return;let n=bs(t)?void 0:Xe(t);n&&this._fetchDetailStats(n,Ze(t));for(let s of ai(t))s.entityId!==n&&_s(s.cond)&&this._fetchDetailStats(s.entityId,Ze(s.cond))}_setChartRange(e){if(e===this._chartRangeDays)return;this._chartRangeDays=e;try{Q(F.chartRange,String(e))}catch{}let t=this._selectedEntryId&&this._selectedTaskId?this._getTask(this._selectedEntryId,this._selectedTaskId):null,n=bs(t?.trigger_config)?void 0:Xe(t?.trigger_config);if(n){let s=new Map(this._detailStatsData);s.delete(n),this._detailStatsData=s,this._fetchDetailStats(n,Ze(t.trigger_config))}}_setHideOutliers(e){if(e!==this._hideOutliers){this._hideOutliers=e;try{Q(F.chartHideOutliers,e?"1":"0")}catch{}}}async _fetchMiniStatsForOverview(){if(!this._statsService)return;let e=[];for(let n of this._objects)for(let s of n.tasks){let o=s.battery_fleet_task?void 0:Xe(s.trigger_config);o&&e.push({entityId:o,isCounter:Ze(s.trigger_config)})}if(e.length===0)return;let t=await this._statsService.getBatchMiniStats(e);this._miniStatsData=new Map([...this._miniStatsData,...t])}_subscribe(){let e=qr(this.hass.connection,t=>{let n=t;n.objects&&this._reloadIfIncomplete();let s=Jo(this._objects,n);s!==null&&(this._objects=s,t.objects&&ts(s,this._stats??null,this._lookKnown?{features:this._features,budget:this._budget,refsInLists:this._refsInLists}:void 0),this._refreshKpis(),this._detailOpen()&&(n.objects||(n.delta||[]).some(o=>o.entry_id===this._selectedEntryId))&&this._fetchFullHistory(this._selectedEntryId,this._selectedTaskId))},{type:"maintenance_supporter/subscribe",deltas:!0,compact:!0});this._unsub=()=>e.close()}async _refreshKpis(){if(this._kpiRefreshInFlight){this._kpiRefreshPending=!0;return}this._kpiRefreshInFlight=!0;try{do{this._kpiRefreshPending=!1;let[e,t]=await Promise.all([this.hass.connection.sendMessagePromise({type:"maintenance_supporter/statistics"}).catch(()=>null),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/budget_status"}).catch(()=>null)]);if(!this.isConnected)return;e&&(this._stats=e),t&&(this._budget=t,Mt(this._budget))}while(this._kpiRefreshPending)}finally{this._kpiRefreshInFlight=!1}}get _taskRows(){return this._rowsFiltered(!0)}_rowsFiltered(e,t=e){let n=[this._objects,this._groups,this._listSearch,this._showArchived,this._filterStatus,this._filterUser,this._filterLabel,this._filterPlace,this._filterPriority,this._sortMode,this.hass?.areas,this.hass?.user?.id,this._usersVersion];(n.length!==this._rowsMemoInputs.length||n.some((y,b)=>y!==this._rowsMemoInputs[b]))&&(this._rowsMemo=new Map,this._rowsMemoInputs=n,this._rowsGeneration++);let s=`${e}|${t}`,o=this._rowsMemo.get(s);if(o)return o;let c=[],d=t?this._listSearch.trim():"";for(let y of this._objects)for(let b of y.tasks){if(d&&!Us([b.name,y.object.name,...b.labels||[],y.object.area_id?this.hass?.areas?.[y.object.area_id]?.name:""].join(" "),d)||!this._showArchived&&b.archived||e&&this._filterStatus&&b.status!==this._filterStatus)continue;if(this._filterUser){let x=this._filterUser==="current_user"?this._userService?.getCurrentUserId():this._filterUser;if(!Di(b,x))continue}if(this._filterLabel&&!(b.labels||[]).includes(this._filterLabel)||this._filterPlace&&(y.object.place||"home")!==this._filterPlace||this._filterPriority&&(b.priority||"normal")!==this._filterPriority)continue;let E=[];for(let x of Object.values(this._groups))x.task_refs?.some(P=>P.entry_id===y.entry_id&&P.task_id===b.id)&&E.push(x.name);c.push({entry_id:y.entry_id,task_id:b.id,object_name:y.object.name,allow_skip:b.allow_skip!==!1,notify_enabled:b.notify_enabled!==!1,task_name:b.name,type:b.type,schedule_type:b.schedule_type,status:b.status,days_until_due:b.days_until_due??null,next_due:b.next_due??null,last_performed:b.last_performed??null,next_event_titles:b.next_event_titles??[],trigger_active:b.trigger_active,trigger_detail:ni(b,this._lang),trigger_current_value:b.trigger_current_value??null,trigger_current_delta:b.trigger_current_delta??null,trigger_config:b.trigger_config??null,trigger_entity_info:b.trigger_entity_info??null,battery_fleet_task:b.battery_fleet_task===!0,times_performed:b.times_performed,total_cost:b.total_cost,interval_days:b.interval_days??null,interval_unit:b.interval_unit??null,interval_anchor:b.interval_anchor??null,cycle_days:b.cycle_days??null,is_done:b.is_done??!1,archived:b.archived??!1,history:b.history||[],enabled:b.enabled,nfc_tag_id:b.nfc_tag_id??null,priority:b.priority??"normal",labels:b.labels??[],area_id:y.object.area_id??null,responsible_user_id:b.responsible_user_id??null,assignee_pool:b.assignee_pool??null,group_names:E})}let p=(y,b)=>ot(y.status)-ot(b.status),h=(y,b)=>(y.days_until_due??99999)-(b.days_until_due??99999),m=(y,b)=>p(y,b)||h(y,b),g=y=>y.area_id&&this.hass?.areas?.[y.area_id]?.name||"",f=y=>Ve(y).map(b=>this._userService?.getUserName(b)||"").filter(Boolean),w=y=>f(y).sort((b,E)=>b.localeCompare(E)).join(", "),k=y=>y.group_names[0]||"",T={due_date:m,object:(y,b)=>y.object_name.localeCompare(b.object_name)||m(y,b),type:(y,b)=>y.type.localeCompare(b.type)||m(y,b),task_name:(y,b)=>y.task_name.localeCompare(b.task_name),area:(y,b)=>{let E=g(y),x=g(b);return!E&&x?1:E&&!x?-1:E.localeCompare(x)||m(y,b)},assigned_user:(y,b)=>{let E=w(y),x=w(b);return!E&&x?1:E&&!x?-1:E.localeCompare(x)||m(y,b)},group:(y,b)=>{let E=k(y),x=k(b);return!E&&x?1:E&&!x?-1:E.localeCompare(x)||m(y,b)}};return c.sort(T[this._sortMode]),this._rowsMemo.set(s,c),c}_getObject(e){return this._objects.find(t=>t.entry_id===e)}_getTask(e,t){return this._getObject(e)?.tasks.find(s=>s.id===t)}_listRef(e,t){if(!this._refsInLists)return u;let n=this._getObject(e);return Rt(Ne(n?.object,n?.tasks.find(s=>s.id===t)))}_objRef(e){return this._refsInLists?Rt(Ie(e)):u}_pushPanelState(e,t,n,s){this._links.opened();let o={msp_view:e,msp_entry:t||null,msp_task:n||null,msp_area:s||null};this._links.inPlace?history.replaceState(o,""):history.pushState(o,"")}_onPopState(e){let t=e.state;if(!t?.msp_view)return;this._links.reloadState&&(this._links.reloadState=t);let n=this._links.stillThere(t);this._showsPanelState(n)||this._applyPanelState(n)}_showsPanelState(e){return e.msp_view!==this._view?!1:this._view==="overview"&&!e.msp_entry&&!e.msp_task?!0:(e.msp_entry||null)===this._selectedEntryId&&(e.msp_task||null)===this._selectedTaskId&&(e.msp_area||null)===this._selectedAreaId}_applyPanelState(e){(e.msp_view??"overview")!==this._view&&(this._restoreListScroll=!0),this._view=e.msp_view??"overview",this._selectedEntryId=e.msp_entry||null,this._selectedTaskId=e.msp_task||null,this._selectedAreaId=e.msp_area||null,this._moreMenuOpen=!1,this._objectSectionOverride=null,e.msp_view==="all_parts"&&this._loadAllParts(),(e.msp_view==="task"||e.msp_view==="object")&&e.msp_entry&&e.msp_task&&(this._historyFilter=null,this._fetchFullHistory(e.msp_entry,e.msp_task),this._fetchRuleStats(this._getTask(e.msp_entry,e.msp_task)))}_showOverview(e=!1){this._pushPanelState("overview"),e&&this._view!=="overview"&&(this._restoreListScroll=!0),this._view="overview",this._selectedEntryId=null,this._selectedTaskId=null,this._moreMenuOpen=!1,e||this._scrollContentToTop()}_showAllObjects(){this._pushPanelState("all_objects"),this._view="all_objects",this._bulk.objMode=!1,this._bulk.objSelected=new Set,this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_showAllParts(){this._pushPanelState("all_parts"),this._view="all_parts",this._selectedEntryId=null,this._selectedTaskId=null,this._partsForm=null,this._scrollContentToTop(),this._loadAllParts(),!this.narrow&&window.matchMedia?.("(pointer: fine)").matches&&this.updateComplete.then(()=>this.shadowRoot?.querySelector(".parts-find-input")?.focus({preventScroll:!0}))}async _loadAllParts(){try{let e=await this.hass.connection.sendMessagePromise({type:"maintenance_supporter/parts/overview"});this._allParts=e.parts||[]}catch{this._allParts=[]}this._partsFindPending&&(this._partsFindPending=!1,await this.updateComplete,Ls(this))}_showAllAreas(){this._pushPanelState("all_areas"),this._view="all_areas",this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_showArea(e){this._pushPanelState("area",null,null,e),this._view="area",this._selectedAreaId=e,this._selectedEntryId=null,this._selectedTaskId=null,this._scrollContentToTop()}_ensureAreaUi(){this._areaUi??=Promise.all([import("/maintenance_supporter_panelfiles/panel-chunks/areas-view-RZOFNX4E.js"),import("/maintenance_supporter_panelfiles/panel-chunks/area-view-SFCAAQQN.js")]).catch(()=>{this._areaUi=null})}_filterByStatus(e){this._filterStatus=e,this._activeViewId="",this._overviewTab!=="dashboard"&&(this._overviewTab="dashboard"),this._scrollContentToTop()}get _allLabels(){let e=new Set;for(let t of this._objects)for(let n of t.tasks)for(let s of n.labels||[])e.add(s);return[...e].sort((t,n)=>t.localeCompare(n))}get _allPlaces(){let e=new Map;for(let t of this._objects){let n=t.object;n.place&&!e.has(n.place)&&e.set(n.place,n.place_name||n.place)}return[...e].map(([t,n])=>({id:t,name:n})).sort((t,n)=>t.name.localeCompare(n.name))}get _currentFilters(){return{status:this._filterStatus,user_id:this._filterUser,label:this._filterLabel,priority:this._filterPriority,place:this._filterPlace,archived:this._showArchived,sort_mode:this._sortMode,group_by:this._groupByMode}}_applyView(e){if(this._activeViewId=e,!e)return;let t=this._savedViews.find(s=>s.id===e);if(!t)return;let n=t.filters;this._filterStatus=n.status||"",this._filterUser=n.user_id||null,this._filterLabel=n.label||null,this._filterPriority=n.priority||"",this._filterPlace=n.place||"",this._showArchived=!!n.archived,Wt.includes(n.sort_mode)&&(this._sortMode=n.sort_mode),Xi.includes(n.group_by)&&(this._groupByMode=n.group_by);try{Q(F.taskSort,this._sortMode),Q(F.groupBy,this._groupByMode)}catch{}this._overviewTab!=="dashboard"&&(this._overviewTab="dashboard")}_openSavedViewsDialog(){this.shadowRoot.querySelector("maintenance-saved-views-dialog")?.open(this._currentFilters,this._savedViews)}_onSavedViewsChanged(e){this._savedViews=e.detail.views||[],this._activeViewId&&!this._savedViews.some(t=>t.id===this._activeViewId)&&(this._activeViewId="")}_scrollContentToTop(){requestAnimationFrame(()=>{let e=this.shadowRoot?.querySelector(".content");e&&(e.scrollTop=0)})}_addSubObject(e){this._ui("maintenance-object-dialog").then(t=>t?.openCreate(e))}_moveHereChoices(e){let t=this._objects,n=new Set(Ar(t,e).map(s=>s.entry_id));return t.filter(s=>s.entry_id!==e&&!n.has(s.entry_id)&&s.object.parent_entry_id!==e&&Dr(s)).map(s=>({value:s.entry_id,label:vo(t,s)})).sort((s,o)=>s.label.localeCompare(o.label))}async _moveObjectHere(e){let t=this._moveHereChoices(e);if(!t.length)return;let n=this._lang,s=this._objects.find(d=>d.entry_id===e)?.object.name??"",c=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("sub_object_move_here",n),message:a("sub_object_move_message",n).replace("{name}",s),confirmText:a("sub_object_move_confirm",n),inputLabel:a("object",n),inputValue:t[0].value,options:t});!c?.confirmed||!c.value||await this._runAction({type:"maintenance_supporter/object/update",entry_id:c.value,parent_entry_id:e},{successToast:a("sub_object_moved",n).replace("{name}",s)})}_toggleSubObjMenu(e){this._subObjMenu&&this._subObjMenu!==e&&(this._subObjMenu=null),this._togglePopup("sub-object",()=>this._subObjMenu!==null,t=>{this._subObjMenu=t?e:null})}_closeSubObjMenu(){this._subObjMenu=null}_showObject(e,t=null){this._pushPanelState("object",e),this._view="object",this._selectedEntryId=e,this._selectedTaskId=null,this._objectSectionOverride=t,t?this._scrollToObjectSection(t):this._scrollContentToTop()}_scrollToObjectSection(e){this.updateComplete.then(()=>requestAnimationFrame(()=>{let t=this.shadowRoot?.querySelector(`.obj-section[data-section="${e}"]`);t?t.scrollIntoView({block:"start",behavior:"smooth"}):this._scrollContentToTop()}))}_toggleObjectSection(e){let t=new Set(this._objectSectionsCollapsed);this._objectSectionOverride===e||!t.has(e)?t.add(e):t.delete(e),this._objectSectionOverride===e&&(this._objectSectionOverride=null),this._objectSectionsCollapsed=t,Q(F.objectSections,JSON.stringify([...t]))}_splitActive(){return this.split&&!this.narrow&&!this.tight&&this._view==="overview"&&this._overviewTab==="dashboard"&&!this._bulk.mode}_detailOpen(){return(this._view==="task"||this._splitActive()||this._objectSplitActive())&&!!this._selectedEntryId&&!!this._selectedTaskId}_objectSplitActive(){return this.split&&!this.narrow&&!this.tight&&this._view==="object"&&!this._bulk.objMode}_showFullTaskPage(e,t){this._view!=="task"&&(this._pushPanelState("task",e,t),this._view="task",this._selectedEntryId=e,this._selectedTaskId=t,this._scrollContentToTop())}_showTask(e,t){let n=this._objectSplitActive()&&e===this._selectedEntryId;if(n&&history.replaceState({...history.state,msp_task:t},""),this._splitActive()||n){this._links.opened(!0),this._selectedEntryId=e,this._selectedTaskId=t,this._activeTab="overview",this._historyFilter=null,this._historySearch="",this._sticky.reset(),this._fetchFullHistory(e,t),this._fetchRuleStats(this._getTask(e,t));return}this._pushPanelState("task",e,t),this._view="task",this._selectedEntryId=e,this._selectedTaskId=t,this._activeTab="overview",this._historyFilter=null,this._historySearch="",this._scrollContentToTop(),this._fetchFullHistory(e,t),this._fetchRuleStats(this._getTask(e,t))}_closeDockedTask(){let e=this._objectSplitActive();return!this._selectedTaskId||!(e||this._splitActive())?!1:(e?history.replaceState({...history.state,msp_task:null},""):this._selectedEntryId=null,this._selectedTaskId=null,this._moreMenuOpen=!1,!0)}_showToast(e){Pi(this,e)}_showActionToast(e,t,n){this._showUndoToast(e,n,t)}_showUndoToast(e,t,n=""){Pi(this,e,{text:n||a("undo",this._lang),action:t})}_openAdoptProblemSensors(){this._ui("maintenance-adopt-problem-sensors-dialog").then(e=>e?.open())}async _onProblemSensorsAdopted(e){let t=e.detail?.tasks_created??0,n=e.detail?.created??[];await this._loadData();let s=K("adopt_problem_done","adopt_problem_done_one",t,this._lang,"tasks");n.length>0?this._showActionToast(s,a("adopt_problem_configure",this._lang),()=>{let o=n.flatMap(c=>{let d=this._objects.find(p=>p.entry_id===c.entry_id)?.tasks.find(p=>p.id===c.task_id);return d?[{entryId:c.entry_id,task:d}]:[]});o.length>0&&this._ui("maintenance-task-dialog").then(c=>c?.openEditSeries(o))}):this._showToast(s)}async _setupBatteryFleet(){let e=await B(this,{type:"maintenance_supporter/battery_fleet/setup",language:G(this.hass)},{reload:async()=>{this._batteryFleetSetupAvailable=!1,await this._loadData()},onError:s=>this._showToast(s)});if(e===void 0)return;let t=this._objects.find(s=>s.entry_id===e?.entry_id),n=t?.tasks.find(s=>s.id===e?.task_id)||t?.tasks[0];t&&n&&this._showTask(t.entry_id,n.id),this._showToast(a("battery_fleet_setup_done",this._lang))}_openSuggestedSetups(){this._ui("maintenance-suggested-setups-dialog").then(e=>e?.open())}_onResetsWired(e){let t=e.detail?.wired??0;this._showToast(K("reset_offers_done","reset_offers_done_one",t,this._lang,"count")),this._resetOffersLoaded=!1,this._resetOffersCount=0,this._maybeLoadResetOffers(),this._loadData()}_onSetupsAdopted(e){let t=e.detail?.tasks_created??0;this._showToast(K("setups_done","setups_done_one",t,this._lang,"tasks")),this._loadData()}async _runAction(e,t){let n=await B(this,e,{busy:s=>{this._actionLoading=s},reload:()=>this._loadData(),successToast:t?.successToast,onSuccess:s=>this._showToast(s),onError:s=>this._showToast(s)});return n===void 0?null:n??{}}async _deleteObject(e){if(!await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.confirm({title:a("delete",this._lang),message:await Yo(this.hass,e,this._getObject(e)?.object.name??"",this._lang),confirmText:a("delete",this._lang),danger:!0}))return;await this._runAction({type:"maintenance_supporter/object/delete",entry_id:e})&&this._showOverview()}async _duplicateObject(e){let t=await this._runAction({type:"maintenance_supporter/object/duplicate",entry_id:e},{successToast:a("object_duplicated",this._lang)});t?.entry_id&&this._showObject(t.entry_id)}async _deleteTask(e,t){let n=this.shadowRoot.querySelector("maintenance-confirm-dialog"),s=await ha(n,this._getTask(e,t),this._lang);if(!s)return;await this._runAction({type:"maintenance_supporter/task/delete",entry_id:e,task_id:t,...s})&&!this._closeDockedTask()&&this._showObject(e)}async _duplicateTask(e,t){this._moreMenuOpen=!1;let n=await this._runAction({type:"maintenance_supporter/task/duplicate",entry_id:e,task_id:t},{successToast:a("task_duplicated",this._lang)});n?.task_id&&this._showTask(e,n.task_id)}async _moveTask(e,t){this._moreMenuOpen=!1;let n=this._objects.filter(d=>d.entry_id!==e&&!d.object.archived_at).sort((d,p)=>(d.object.name||"").localeCompare(p.object.name||""));if(!n.length)return;let o=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("move_task_title",this._lang),message:a("move_task_message",this._lang),confirmText:a("move_task_title",this._lang),inputLabel:a("move_task_target",this._lang),inputValue:n[0].entry_id,options:n.map(d=>({value:d.entry_id,label:d.object.name||d.entry_id}))});if(!o?.confirmed||!o.value)return;let c=await this._runAction({type:"maintenance_supporter/task/move",entry_id:e,task_id:t,target_entry_id:o.value},{successToast:a("task_moved",this._lang)});c?.entry_id&&c.task_id&&this._showTask(c.entry_id,c.task_id)}async _toggleArchiveTask(e,t,n,s=!1){await this._runAction({type:n?"maintenance_supporter/task/unarchive":"maintenance_supporter/task/archive",entry_id:e,task_id:t,...s?{undo:!0}:{}})&&!n&&this._showUndoToast(a("task_archived",this._lang),()=>this._toggleArchiveTask(e,t,!0,!0))}async _togglePauseTask(e,t,n,s=!1){if(!n){let c=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("pause_task",this._lang),message:a("pause_task_prompt",this._lang),confirmText:a("pause_task",this._lang),inputLabel:a("pause_until_label",this._lang),inputType:"date"});if(!c?.confirmed)return;let d={type:"maintenance_supporter/task/pause",entry_id:e,task_id:t};c.value&&(d.until=c.value),await this._runAction(d)&&this._showUndoToast(a("task_paused",this._lang),()=>this._togglePauseTask(e,t,!0,!0));return}await this._runAction({type:"maintenance_supporter/task/resume",entry_id:e,task_id:t,...s?{undo:!0}:{}},{successToast:a("task_resumed",this._lang)})}async _toggleArchiveObject(e,t,n=!1){await this._runAction({type:t?"maintenance_supporter/object/unarchive":"maintenance_supporter/object/archive",entry_id:e,...n?{undo:!0}:{}})&&!t&&this._showUndoToast(a("object_archived",this._lang),()=>this._toggleArchiveObject(e,!0,!0))}async _togglePauseObject(e,t,n=!1){if(!t){let o=await this.shadowRoot.querySelector("maintenance-confirm-dialog")?.prompt({title:a("pause_object",this._lang),message:a("pause_until_prompt",this._lang),confirmText:a("pause_object",this._lang),inputLabel:a("pause_until_label",this._lang),inputType:"date"});if(!o?.confirmed)return;let c={type:"maintenance_supporter/object/pause",entry_id:e};o.value&&(c.until=o.value),await this._runAction(c)&&this._showUndoToast(a("object_paused",this._lang),()=>this._togglePauseObject(e,!0,!0));return}await this._runAction({type:"maintenance_supporter/object/resume",entry_id:e,...n?{undo:!0}:{}},{successToast:a("object_resumed",this._lang)})}_replaceObject(e,t){this._ui("maintenance-object-dialog").then(n=>n?.openReplace(e,t))}_offerCreated(e){e&&this._showActionToast(a("created_named",this._lang).split("{name}").join(e.name),a("doc_open",this._lang),()=>{e.taskId?this._showTask(e.entryId,e.taskId):this._showObject(e.entryId)})}_deviceSwapText(e){if(!e||!e.moved&&!e.unmatched.length)return"";let t=[];return e.moved&&t.push(K("device_swap_moved","device_swap_moved_one",e.moved,this._lang,"count")),e.unmatched.length&&t.push(K("device_swap_unmatched","device_swap_unmatched_one",e.unmatched.length,this._lang,"count")),t.join(" ")}async _skipTask(e,t,n){let s={type:"maintenance_supporter/task/skip",entry_id:e,task_id:t};n&&(s.reason=n),await this._runAction(s)}async _resetTask(e,t,n){let s={type:"maintenance_supporter/task/reset",entry_id:e,task_id:t};n&&(s.date=n),await this._runAction(s)}async _applySuggestion(e,t,n){await this._runAction({type:"maintenance_supporter/task/apply_suggestion",entry_id:e,task_id:t,interval:n})}_openSeasonalOverrides(e){let t=this.shadowRoot.querySelector("maintenance-seasonal-overrides-dialog");if(!t||!this._selectedEntryId)return;let n=e.adaptive_config?.seasonal_overrides;t.open(this._selectedEntryId,e.id,n)}async _reanalyzeInterval(e,t){let n=await this._runAction({type:"maintenance_supporter/task/analyze_interval",entry_id:e,task_id:t});n&&(n.recommended_interval?this._showToast(`${a("reanalyze_result",this._lang)}: ${ur(n.recommended_interval,this._lang)} (${a(`confidence_${n.confidence}`,this._lang)}, ${n.data_points} ${a("data_points",this._lang)})`):this._showToast(a("reanalyze_insufficient_data",this._lang)))}async _promptSkipTask(e,t){let n=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!n)return;let s=await n.prompt({title:a("skip",this._lang),message:a("skip_reason_prompt",this._lang),confirmText:a("skip",this._lang),inputLabel:a("reason_optional",this._lang),inputType:"text"});s.confirmed&&this._skipTask(e,t,s.value||void 0)}async _partOrderAction(e,t,n=!1){let s=At(this._objects,e,this._getTask(e,t));if(!s||!this.hass||this._isOperator)return;(s.on_order?await Ta(this.hass,e,s,{lang:this._lang,ask:n,busy:c=>{this._actionLoading=c},onError:c=>this._showToast(c)}):await Sa(this.hass,e,s,this._lang))&&await this._loadData()}async _promptResetTask(e,t){let n=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!n)return;let s=await n.prompt({title:a("reset",this._lang),message:a("reset_date_prompt",this._lang),confirmText:a("reset",this._lang),inputLabel:a("reset_date_optional",this._lang),inputType:"date"});s.confirmed&&this._resetTask(e,t,s.value||void 0)}async _postponeTask(e,t,n){let s=null;return await B(this,{type:"maintenance_supporter/task/postpone",entry_id:e,task_id:t,until:n},{busy:o=>{this._actionLoading=o},reload:()=>this._loadData(),successToast:a("postponed",this._lang),onSuccess:o=>this._showToast(o),onError:o=>{s=o}}),s}async _promptPostponeTask(e,t){let n=this.shadowRoot.querySelector("maintenance-confirm-dialog");if(!n)return;let s=a("postpone_date_label",this._lang);await n.prompt({title:a("postpone",this._lang),message:a("postpone_date_prompt",this._lang),confirmText:a("postpone",this._lang),inputLabel:s,inputType:"date",submit:o=>o?this._postponeTask(e,t,o):Promise.resolve(a("err_required",this._lang).replace("{field}",s))})}async _snoozeTask(e,t){let n=await this._runAction({type:"maintenance_supporter/task/snooze",entry_id:e,task_id:t});n&&this._showToast(jo(n,this._lang))}_dismissSuggestion(e,t){e&&t&&this._dismissedSuggestions.add(`${e}_${t}`),this.requestUpdate()}async _handleQuickComplete(e,t,n,s="qr"){let o=await Ea(this.hass,e,t,this._lang,s);if(o.result==="dialog"){this._openCompleteDialog(e,t,n.name,this._features.checklists?n.checklist:void 0,this._features.adaptive&&!!n.adaptive_config?.enabled,{viaTagScan:s==="qr",details:!0});return}if(o.result==="failed"||o.result==="already"){this._showToast(o.message);return}o.undo?this._offerUndo(e,t,a("quick_complete_success",this._lang)):this._showToast(a("quick_complete_success",this._lang));try{await this._loadData()}catch{}}_openManualDoc(e){if(e.kind!=="file"){pe(e.url)&&window.open(e.url,"_blank","noopener");return}Qe(this.hass,e.id).catch(()=>{})}_setChecklistItem(e,t,n,s){let o=`${e}/${t}`;this._checklistPending.set(o,{...this._checklistPending.get(o)??{},[n]:s});let c=this._checklistChain.then(async()=>{let d=this._getObject(e)?.tasks.find(w=>w.id===t);if(!d)return!1;let p=this._checklistPending.get(o)??{},h={},m=Tr(d)?.checklist??(d.checklist||[]);for(let w of m)h[w]=w in p?p[w]:d.checklist_progress?.[w]??!1;let g=await this._runAction({type:"maintenance_supporter/task/checklist_progress",entry_id:e,task_id:t,checklist_state:h}),f=this._checklistPending.get(o);if(f){for(let[w,k]of Object.entries(h))w in f&&f[w]===k&&delete f[w];Object.keys(f).length===0&&this._checklistPending.delete(o)}return g!==null&&h[n]===s});return this._checklistChain=c.catch(()=>{}),c}_openCompleteDialog(e,t,n,s,o,c){let d=this._getTask(e,t);if(!c?.details&&!c?.viaTagScan&&d&&dt(d)){this._handleQuickComplete(e,t,d,"panel");return}this._ui("maintenance-complete-dialog").then(p=>p&&this._fillAndOpenCompleteDialog(p,e,t,n,s,o,c))}_fillAndOpenCompleteDialog(e,t,n,s,o,c,d){Ba(e,qa({entryId:t,taskId:n,taskName:s,task:this._getTask(t,n),objects:this._objects,lang:this._lang,checklist:o,features:this._features,adaptiveEnabled:c,currencySymbol:this._currencySymbol,viaTagScan:d?.viaTagScan,partsCostMode:this._partsCostMode}),this._lang)}_openQrForObject(e,t){this._ui("maintenance-qr-dialog").then(n=>n?.openForObject(e,t))}_openQrForTask(e,t,n,s){this._ui("maintenance-qr-dialog").then(o=>o?.openForTask(e,t,n,s))}_offerUndo(e,t,n){this._showUndoToast(n,()=>{this._undoCompletion(e,t)})}async _undoCompletion(e,t){let n=await ja(this.hass,e,t,this._lang);this._showToast(n.message),n.ok&&await this._onDialogEvent()}render(){return l`
       <div class="panel">
         ${this._restartPendingVersion?l`
               <div class="update-banner restart-pending-banner" role="status">
@@ -8607,8 +8609,8 @@ ${O(pi(i.notes))}</div>`:""}
                 </ha-button>
               </div>
             `:u}
-        ${this.narrow||this._view!=="overview"?bc(this):u}
-        <div class="content">${Fr(this._renderView())}</div>
+        ${this.narrow||this._view!=="overview"?$c(this):u}
+        <div class="content">${Nr(this._renderView())}</div>
       </div>
       <maintenance-object-dialog
         .hass=${this.hass}
@@ -8671,7 +8673,7 @@ ${O(pi(i.notes))}</div>`:""}
       ></maintenance-saved-views-dialog>
       ${this._palette.render()}
       ${this._gallery.render()}
-    `}_renderView(){return this._view==="overview"?Qc(this):this._view==="all_objects"?Sc(this):[this._view==="all_parts"?Xc(this):this._view==="all_areas"?_c(this):this._view==="area"?fc(this):this._view==="object"?Uc(this):wi(this)]}_statusBadge(e){return zr(e,this._lang)}_setOverviewTab(e){this._overviewTab=e;try{Q(z.overviewTab,e)}catch{}this._scrollContentToTop()}_peopleOf(e){return Ve(e).map(t=>this._userService?.getPerson(t)??null)}_toggleFilterPane(){this._filterPaneOpen=!this._filterPaneOpen,Q(z.filterPane,this._filterPaneOpen?"1":"")}_setGroupBy(e){this._groupByMode=e,this._activeViewId="",Q(z.groupBy,e)}_setSortMode(e){this._sortMode=e,this._activeViewId="",Q(z.taskSort,e)}_onListSearchInput(e){this._listSearchDraft=e,clearTimeout(this._listSearchTimer),this._listSearchTimer=window.setTimeout(()=>this._setListSearch(this._listSearchDraft),zu)}_setListSearch(e){clearTimeout(this._listSearchTimer),this._listSearchDraft=e,this._listSearch=e}_clearFilters(){this._filterStatus="",this._filterUser=null,this._filterLabel=null,this._filterPlace="",this._filterPriority="",this._activeViewId=""}async _onSettingsChanged(){await this._loadData()}_togglePopup(e,t,r){let s=!t();r(s),this._dropPopupCloser(e),s&&setTimeout(()=>{if(!t())return;let o=()=>{r(!1),this._dropPopupCloser(e)};this._popupClosers.set(e,o),document.addEventListener("click",o)},0)}_dropPopupCloser(e){let t=this._popupClosers.get(e);t&&document.removeEventListener("click",t),this._popupClosers.delete(e)}_toggleNewMenu(){this._togglePopup("new",()=>this._newMenuOpen,e=>{this._newMenuOpen=e})}_closeNewMenu(){this._newMenuOpen=!1}_isYoungInstall(){let e=this._objects.filter(r=>!r.object?.battery_fleet),t=e.reduce((r,s)=>r+s.tasks.length,0);return e.length<3&&t<8}_maybeLoadResetOffers(){this._resetOffersLoaded||(this._resetOffersLoaded=!0,this.hass.connection.sendMessagePromise({type:"maintenance_supporter/integration_setups/reset_offers"}).then(e=>{this._resetOffersCount=(e.offers||[]).length}).catch(()=>{this._resetOffersCount=0}))}_maybeLoadGettingStarted(){this._maybeLoadResetOffers(),!(this._gsLoaded||!this._isYoungInstall())&&(this._gsLoaded=!0,this.hass.connection.sendMessagePromise({type:"maintenance_supporter/integration_setups/discover"}).then(e=>{this._gsSetupsCount=(e.setups||[]).length}).catch(()=>{this._gsSetupsCount=0}),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/problem_sensors/discover"}).then(e=>{this._gsAdoptCount=(e.sensors||[]).length}).catch(()=>{this._gsAdoptCount=0}))}_toggleObjMenu(){this._togglePopup("object",()=>this._objMenuOpen,e=>{this._objMenuOpen=e})}_closeObjMenu(){this._objMenuOpen=!1}_toggleMoreMenu(){this._togglePopup("more",()=>this._moreMenuOpen,e=>{this._moreMenuOpen=e})}_closeMoreMenu(){this._moreMenuOpen=!1}_toggleSection(e){let t=new Set(this._collapsedSections);t.has(e)?t.delete(e):t.add(e),this._collapsedSections=t;try{Q(z.collapsedSections,JSON.stringify([...t]))}catch{}}async _fetchFullHistory(e,t){let r;try{r=await Cr(this.hass,e,t)}catch{r=null}this._selectedEntryId===e&&this._selectedTaskId===t&&(this._fullHistory=r?{entryId:e,taskId:t,entries:r}:null)}_openHistoryEdit(e){if(!this._selectedEntryId||!this._selectedTaskId)return;let t=this._getTask(this._selectedEntryId,this._selectedTaskId),r=uo(this._selectedEntryId,this._selectedTaskId,e,t);this.shadowRoot?.querySelector("maintenance-history-edit-dialog")?.openEdit(r)}};R.styles=[Zt,vr,Jo,ci],_([S({attribute:!1})],R.prototype,"hass",2),_([S({type:Boolean,reflect:!0})],R.prototype,"narrow",2),_([S({type:Boolean,reflect:!0})],R.prototype,"tight",2),_([S({type:Boolean,reflect:!0})],R.prototype,"split",2),_([S({type:Boolean,reflect:!0})],R.prototype,"wide",2),_([S({attribute:!1})],R.prototype,"panel",2),_([S({type:Boolean,reflect:!0})],R.prototype,"embedded",2),_([S({attribute:!1})],R.prototype,"presets",2),_([v()],R.prototype,"_objects",2),_([v()],R.prototype,"_stats",2),_([v()],R.prototype,"_view",2),_([v()],R.prototype,"_allParts",2),_([v()],R.prototype,"_partsQuery",2),_([v()],R.prototype,"_partsCodeTarget",2),_([v()],R.prototype,"_partsForm",2),_([v()],R.prototype,"_selectedEntryId",2),_([v()],R.prototype,"_selectedTaskId",2),_([v()],R.prototype,"_selectedAreaId",2),_([v()],R.prototype,"_filterStatus",2),_([v()],R.prototype,"_filterUser",2),_([v()],R.prototype,"_filterLabel",2),_([v()],R.prototype,"_filterPlace",2),_([v()],R.prototype,"_filterPriority",2),_([v()],R.prototype,"_savedViews",2),_([v()],R.prototype,"_activeViewId",2),_([v()],R.prototype,"_unsub",2),_([v()],R.prototype,"_chartRangeDays",2),_([v()],R.prototype,"_hideOutliers",2),_([v()],R.prototype,"_historyFilter",2),_([v()],R.prototype,"_budget",2),_([v()],R.prototype,"_groups",2),_([v()],R.prototype,"_detailStatsData",2),_([v()],R.prototype,"_statisticsBegin",2),_([v()],R.prototype,"_miniStatsData",2),_([v()],R.prototype,"_features",2),_([v()],R.prototype,"_adminPanelUserIds",2),_([v()],R.prototype,"_operatorWriteEnabled",2),_([v()],R.prototype,"_defaultWarningDays",2),_([v()],R.prototype,"_mirrorTodoDefault",2),_([v()],R.prototype,"_todoPersonLists",2),_([v()],R.prototype,"_rowActionStyle",2),_([v()],R.prototype,"_refsInLists",2),_([v()],R.prototype,"_partsCostMode",2),_([v()],R.prototype,"_actionLoading",2),_([v()],R.prototype,"_moreMenuOpen",2),_([v()],R.prototype,"_objMenuOpen",2),_([v()],R.prototype,"_subObjMenu",2),_([v()],R.prototype,"_listSearch",2),_([v()],R.prototype,"_filterPaneOpen",2),_([v()],R.prototype,"_paneSections",2),_([v()],R.prototype,"_newMenuOpen",2),_([v()],R.prototype,"_gsSetupsCount",2),_([v()],R.prototype,"_gsAdoptCount",2),_([v()],R.prototype,"_resetOffersCount",2),_([v()],R.prototype,"_batteryFleetSetupAvailable",2),_([v()],R.prototype,"_staleBundle",2),_([v()],R.prototype,"_mixedVersions",2),_([v()],R.prototype,"_restartPendingVersion",2),_([v()],R.prototype,"_overviewTab",2),_([v()],R.prototype,"_activeTab",2),_([v()],R.prototype,"_costDurationToggle",2),_([v()],R.prototype,"_historySearch",2),_([v()],R.prototype,"_sortMode",2),_([v()],R.prototype,"_objectSortMode",2),_([v()],R.prototype,"_objTableSort",2),_([v()],R.prototype,"_groupByMode",2),_([v()],R.prototype,"_objectViewMode",2),_([v()],R.prototype,"_objectsTableColumns",2),_([v()],R.prototype,"_showArchived",2),_([v()],R.prototype,"_collapsedGroups",2),_([v()],R.prototype,"_collapsedSections",2),_([v()],R.prototype,"_objectSectionsCollapsed",2),_([v()],R.prototype,"_objectSectionOverride",2),_([v()],R.prototype,"_objTreeOpen",2),_([v()],R.prototype,"_fullHistory",2),R=_([Ws("maintenance-supporter-panel")],R);export{R as MaintenanceSupporterPanel};
+    `}_renderView(){return this._view==="overview"?id(this):this._view==="all_objects"?Rc(this):[this._view==="all_parts"?rd(this):this._view==="all_areas"?wc(this):this._view==="area"?kc(this):this._view==="object"?Qc(this):wi(this)]}_statusBadge(e){return Lr(e,this._lang)}_setOverviewTab(e){this._overviewTab=e;try{Q(F.overviewTab,e)}catch{}this._scrollContentToTop()}_peopleOf(e){return Ve(e).map(t=>this._userService?.getPerson(t)??null)}_toggleFilterPane(){this._filterPaneOpen=!this._filterPaneOpen,Q(F.filterPane,this._filterPaneOpen?"1":"")}_setGroupBy(e){this._groupByMode=e,this._activeViewId="",Q(F.groupBy,e)}_setSortMode(e){this._sortMode=e,this._activeViewId="",Q(F.taskSort,e)}_onListSearchInput(e){this._listSearchDraft=e,clearTimeout(this._listSearchTimer),this._listSearchTimer=window.setTimeout(()=>this._setListSearch(this._listSearchDraft),Uu)}_setListSearch(e){clearTimeout(this._listSearchTimer),this._listSearchDraft=e,this._listSearch=e}_clearFilters(){this._filterStatus="",this._filterUser=null,this._filterLabel=null,this._filterPlace="",this._filterPriority="",this._activeViewId=""}async _onSettingsChanged(){await this._loadData()}_togglePopup(e,t,n){let s=!t();n(s),this._dropPopupCloser(e),s&&setTimeout(()=>{if(!t())return;let o=()=>{n(!1),this._dropPopupCloser(e)};this._popupClosers.set(e,o),document.addEventListener("click",o)},0)}_dropPopupCloser(e){let t=this._popupClosers.get(e);t&&document.removeEventListener("click",t),this._popupClosers.delete(e)}_toggleNewMenu(){this._togglePopup("new",()=>this._newMenuOpen,e=>{this._newMenuOpen=e})}_closeNewMenu(){this._newMenuOpen=!1}_isYoungInstall(){let e=this._objects.filter(n=>!n.object?.battery_fleet),t=e.reduce((n,s)=>n+s.tasks.length,0);return e.length<3&&t<8}_maybeLoadResetOffers(){this._resetOffersLoaded||(this._resetOffersLoaded=!0,this.hass.connection.sendMessagePromise({type:"maintenance_supporter/integration_setups/reset_offers"}).then(e=>{this._resetOffersCount=(e.offers||[]).length}).catch(()=>{this._resetOffersCount=0}))}_maybeLoadGettingStarted(){this._maybeLoadResetOffers(),!(this._gsLoaded||!this._isYoungInstall())&&(this._gsLoaded=!0,this.hass.connection.sendMessagePromise({type:"maintenance_supporter/integration_setups/discover"}).then(e=>{this._gsSetupsCount=(e.setups||[]).length}).catch(()=>{this._gsSetupsCount=0}),this.hass.connection.sendMessagePromise({type:"maintenance_supporter/problem_sensors/discover"}).then(e=>{this._gsAdoptCount=(e.sensors||[]).length}).catch(()=>{this._gsAdoptCount=0}))}_toggleObjMenu(){this._togglePopup("object",()=>this._objMenuOpen,e=>{this._objMenuOpen=e})}_closeObjMenu(){this._objMenuOpen=!1}_toggleMoreMenu(){this._togglePopup("more",()=>this._moreMenuOpen,e=>{this._moreMenuOpen=e})}_closeMoreMenu(){this._moreMenuOpen=!1}_toggleSection(e){let t=new Set(this._collapsedSections);t.has(e)?t.delete(e):t.add(e),this._collapsedSections=t;try{Q(F.collapsedSections,JSON.stringify([...t]))}catch{}}async _fetchFullHistory(e,t){let n;try{n=await Rr(this.hass,e,t)}catch{n=null}this._selectedEntryId===e&&this._selectedTaskId===t&&(this._fullHistory=n?{entryId:e,taskId:t,entries:n}:null)}_openHistoryEdit(e){if(!this._selectedEntryId||!this._selectedTaskId)return;let t=this._getTask(this._selectedEntryId,this._selectedTaskId),n=go(this._selectedEntryId,this._selectedTaskId,e,t);this.shadowRoot?.querySelector("maintenance-history-edit-dialog")?.openEdit(n)}};R.styles=[Zt,yr,rl,ci],_([S({attribute:!1})],R.prototype,"hass",2),_([S({type:Boolean,reflect:!0})],R.prototype,"narrow",2),_([S({type:Boolean,reflect:!0})],R.prototype,"tight",2),_([S({type:Boolean,reflect:!0})],R.prototype,"split",2),_([S({type:Boolean,reflect:!0})],R.prototype,"wide",2),_([S({attribute:!1})],R.prototype,"panel",2),_([S({type:Boolean,reflect:!0})],R.prototype,"embedded",2),_([S({attribute:!1})],R.prototype,"presets",2),_([v()],R.prototype,"_objects",2),_([v()],R.prototype,"_stats",2),_([v()],R.prototype,"_view",2),_([v()],R.prototype,"_allParts",2),_([v()],R.prototype,"_partsQuery",2),_([v()],R.prototype,"_partsCodeTarget",2),_([v()],R.prototype,"_partsForm",2),_([v()],R.prototype,"_selectedEntryId",2),_([v()],R.prototype,"_selectedTaskId",2),_([v()],R.prototype,"_selectedAreaId",2),_([v()],R.prototype,"_filterStatus",2),_([v()],R.prototype,"_filterUser",2),_([v()],R.prototype,"_filterLabel",2),_([v()],R.prototype,"_filterPlace",2),_([v()],R.prototype,"_filterPriority",2),_([v()],R.prototype,"_savedViews",2),_([v()],R.prototype,"_activeViewId",2),_([v()],R.prototype,"_unsub",2),_([v()],R.prototype,"_chartRangeDays",2),_([v()],R.prototype,"_hideOutliers",2),_([v()],R.prototype,"_historyFilter",2),_([v()],R.prototype,"_budget",2),_([v()],R.prototype,"_groups",2),_([v()],R.prototype,"_detailStatsData",2),_([v()],R.prototype,"_statisticsBegin",2),_([v()],R.prototype,"_miniStatsData",2),_([v()],R.prototype,"_features",2),_([v()],R.prototype,"_adminPanelUserIds",2),_([v()],R.prototype,"_operatorWriteEnabled",2),_([v()],R.prototype,"_defaultWarningDays",2),_([v()],R.prototype,"_mirrorTodoDefault",2),_([v()],R.prototype,"_todoPersonLists",2),_([v()],R.prototype,"_rowActionStyle",2),_([v()],R.prototype,"_refsInLists",2),_([v()],R.prototype,"_partsCostMode",2),_([v()],R.prototype,"_actionLoading",2),_([v()],R.prototype,"_moreMenuOpen",2),_([v()],R.prototype,"_objMenuOpen",2),_([v()],R.prototype,"_subObjMenu",2),_([v()],R.prototype,"_listSearch",2),_([v()],R.prototype,"_filterPaneOpen",2),_([v()],R.prototype,"_paneSections",2),_([v()],R.prototype,"_newMenuOpen",2),_([v()],R.prototype,"_gsSetupsCount",2),_([v()],R.prototype,"_gsAdoptCount",2),_([v()],R.prototype,"_resetOffersCount",2),_([v()],R.prototype,"_batteryFleetSetupAvailable",2),_([v()],R.prototype,"_staleBundle",2),_([v()],R.prototype,"_mixedVersions",2),_([v()],R.prototype,"_restartPendingVersion",2),_([v()],R.prototype,"_overviewTab",2),_([v()],R.prototype,"_activeTab",2),_([v()],R.prototype,"_costDurationToggle",2),_([v()],R.prototype,"_historySearch",2),_([v()],R.prototype,"_sortMode",2),_([v()],R.prototype,"_objectSortMode",2),_([v()],R.prototype,"_objTableSort",2),_([v()],R.prototype,"_groupByMode",2),_([v()],R.prototype,"_objectViewMode",2),_([v()],R.prototype,"_objectsTableColumns",2),_([v()],R.prototype,"_showArchived",2),_([v()],R.prototype,"_collapsedGroups",2),_([v()],R.prototype,"_collapsedSections",2),_([v()],R.prototype,"_objectSectionsCollapsed",2),_([v()],R.prototype,"_objectSectionOverride",2),_([v()],R.prototype,"_objTreeOpen",2),_([v()],R.prototype,"_fullHistory",2),R=_([Gs("maintenance-supporter-panel")],R);export{R as MaintenanceSupporterPanel};
 /*! Bundled license information:
 
 lit-html/directives/cache.js:

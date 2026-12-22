@@ -9,6 +9,7 @@
  *  can be tried on a plain object with just those members. */
 
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
+import type { TaskSchedule } from "../types";
 
 /** The members of the dialog a module reads, sets or calls. */
 export type HostOf<K extends keyof MaintenanceTaskDialog> = Pick<MaintenanceTaskDialog, K>;
@@ -20,7 +21,11 @@ export interface TemplateTaskChoice {
   type: string;
   schedule_type: string;
   interval_days: number | null;
+  /** The fixed date or the season creating it in this home gives it (null:
+   *  the plain interval). An older server sends neither. */
+  schedule?: TaskSchedule | null;
   warning_days: number | null;
+  notes?: string | null;
 }
 
 /** What the dialog reads of an object: its name, its spare parts and

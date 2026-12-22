@@ -12,7 +12,23 @@ the helpers below."""
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+from ..const import UNAVAILABLE_STATES
+
+if TYPE_CHECKING:
+    from homeassistant.core import State
+
+
+def watched_text(state: State, attribute: str | None) -> str:
+    """What a state rule compares: the entity's state, or the attribute the
+    rule names. An entity without a state has no attribute to read either; an
+    attribute that is not there reads as an empty text, which no rule names.
+    The rule read the state whatever it named (bug audit 2026-12-22, T3)."""
+    if not attribute or state.state in UNAVAILABLE_STATES:
+        return state.state
+    value = state.attributes.get(attribute)
+    return "" if value is None else str(value)
 
 
 def norm_state(value: str | None) -> str | None:

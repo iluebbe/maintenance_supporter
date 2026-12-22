@@ -2,7 +2,7 @@
 
 import { LitElement, html, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import type { CreatedRef, HomeAssistant, MaintenanceTask, NotificationTextKind, NotificationTexts, ReadingSlot, TaskPartLink, TriggerType, HAUser } from "../types";
+import type { CreatedRef, HomeAssistant, MaintenanceTask, NotificationTextKind, NotificationTexts, ReadingSlot, TaskPartLink, TaskSchedule, TriggerType, HAUser } from "../types";
 import { formStyles, nativeFieldStyles, t, langOf } from "../styles";
 import { UserService } from "../user-service";
 import { runWs } from "../helpers/ws-run";
@@ -16,10 +16,11 @@ import { rulesStyles } from "./task-rules-styles";
 import "./ms-date-field";
 import { focusInvalidDate } from "../helpers/date-fields";
 import "./ms-cost-input";
-import { notice } from "../helpers/notice";
+import { notice, revealNotice } from "../helpers/notice";
+import { haToast } from "../helpers/toast";
 import type { PartsOwner, TemplateTaskChoice } from "../task-dialog/host";
 import { siblingTasks, type SiblingTask } from "../helpers/result-check";
-import { MAINTENANCE_TYPE_KEYS } from "../task-dialog/vocab";
+import { CALENDAR_KINDS, MAINTENANCE_TYPE_KEYS } from "../task-dialog/vocab";
 import {
   ADAPTIVE_DEFAULTS,
   ADAPTIVE_UNSET,
@@ -31,6 +32,8 @@ import {
   environmentalChanged,
   isIncomplete,
   keptDueDate,
+  keptSchedule,
+  loadSchedule,
   loadTask,
   ownRuleFields,
   resetFormFields,
@@ -137,6 +140,9 @@ export class MaintenanceTaskDialog extends LitElement {
    *  date stays with it (review 2026-12-06, H8): shown in the schedule
    *  section, sent back on save, gone once it is removed there. */
   @state() _keepsDate = false;
+  /** The weekday, monthly or calendar schedule a sensor-based task was
+   *  loaded with: sent back as it came (null: none, or replaced). */
+  @state() _keptSchedule: TaskSchedule | null = null;
   @state() _warningDays = "7";
   @state() _earliestCompletionDays = "";
   @state() _intervalAnchor: "completion" | "planned" = "completion";
@@ -391,6 +397,21 @@ export class MaintenanceTaskDialog extends LitElement {
 
   private _userService: UserService | null = null;
 
+  /** Raised by every open and close: the answer to a save of an earlier
+   *  session does not touch the form that is open now. */
+  private _session = 0;
+
+  /** A form is opened, or the open one closed. */
+  private _begin(): void {
+    this._session++;
+    this._loading = false;
+    this._error = "";
+    this._templateError = "";
+    this._warning = "";
+    // The object may have been linked to a device since it was looked at.
+    this._objectDevice = null;
+  }
+
   get _lang(): string {
     return langOf(this.hass);
   }
@@ -405,9 +426,7 @@ export class MaintenanceTaskDialog extends LitElement {
     this._entryId = entryId;
     this._taskId = null;
     this._isFleetTask = false;
-    this._error = "";
-    this._templateError = "";
-    this._warning = "";
+    this._begin();
     // If no entryId is preset but caller passed objects, expose them as a dropdown.
     // Sort alphabetically by name so the user doesn't have to scan for a target
     // object in creation order (#40). The proposed object, else the first
@@ -473,9 +492,7 @@ export class MaintenanceTaskDialog extends LitElement {
   private async _edit(entryId: string, task: MaintenanceTask): Promise<void> {
     this._entryId = entryId;
     this._taskId = task.id;
-    this._error = "";
-    this._templateError = "";
-    this._warning = "";
+    this._begin();
     this._betaStep = "form";
     this._ruleSel = null;
     this._addTab = "type";
@@ -767,6 +784,7 @@ export class MaintenanceTaskDialog extends LitElement {
 
   private async _save(): Promise<void> {
     if (this._loading) return;  // synchronous re-entry guard (double-click)
+    this._error = "";
     // A date typed wrong stays in its field, in red: the task is not saved
     // with the date that stood there before.
     if (focusInvalidDate(this.shadowRoot)) {
@@ -788,9 +806,18 @@ export class MaintenanceTaskDialog extends LitElement {
       return;
     }
     this._loading = true;
-    this._error = "";
     this._templateError = "";
-    const isNew = !this._taskId;
+    // What is saved, taken before the answer: closed and opened for another
+    // task meanwhile, the form is that one's. The answer closed it and the
+    // settings below were read from it.
+    const session = this._session;
+    const mine = () => session === this._session;
+    const { _taskId: taskId, _entryId: entryId } = this;
+    const name = this._name.trim();
+    const environmental = this._scheduleType === "sensor_based" && environmentalChanged(this)
+      ? { message: environmentalMessage(this, ""), entity: this._environmentalEntity, attribute: this._environmentalAttribute }
+      : null;
+    const adaptive = adaptiveChanged(this) ? { message: adaptiveMessage(this, ""), snapshot: adaptiveSnapshotOf(this) } : null;
     let next: number | undefined;
     try {
       // helpers/ws-run runWs: a refusal (or a payload that failed to build)
@@ -798,42 +825,45 @@ export class MaintenanceTaskDialog extends LitElement {
       const result = await runWs<{ task_id?: string }>(
         this,
         () => this.hass.connection.sendMessagePromise<{ task_id?: string }>(this._savePayload()),
-        { fallbackKey: "save_error", onError: (m, e) => this._showSaveError(m, e) },
+        { fallbackKey: "save_error", onError: (m, e) => {
+          if (mine()) this._showSaveError(m, e);
+          else haToast(this, `${name}: ${m}`);
+        } },
       );
       if (result === undefined) return;
-      const savedTaskId = this._taskId || result?.task_id;
+      const savedTaskId = taskId || result?.task_id;
 
-      // Environmental entity lives in adaptive_config (Store-managed),
-      // so it has a dedicated endpoint. Only call it when something
-      // actually changed, and only for sensor_based tasks.
-      const envChanged = environmentalChanged(this);
       // A rejected sub-save is non-fatal (the task itself is saved) but not
       // silent any more: it becomes a warning line and the dialog stays
       // open so the user sees it (DRY round 2026-09 — both catches swallowed).
-      this._warning = "";
+      if (mine()) this._warning = "";
       const subSaveFailed = (detail: string) => {
-        this._warning = t("subsave_warning", this._lang).replace("{detail}", detail);
+        const warning = t("subsave_warning", this._lang).replace("{detail}", detail);
+        if (mine()) this._warning = warning;
+        else haToast(this, `${name}: ${warning}`);
       };
-      if (
-        savedTaskId
-        && this._scheduleType === "sensor_based"
-        && envChanged
-      ) {
-        const ok = await runWs(this, environmentalMessage(this, savedTaskId), { onError: subSaveFailed });
-        if (ok !== undefined) {
-          this._environmentalInitial = this._environmentalEntity;
-          this._environmentalAttributeInitial = this._environmentalAttribute;
+      // Environmental entity lives in adaptive_config (Store-managed),
+      // so it has a dedicated endpoint. Only call it when something
+      // actually changed, and only for sensor_based tasks.
+      if (savedTaskId && environmental) {
+        const ok = await runWs(this, { ...environmental.message, task_id: savedTaskId }, { onError: subSaveFailed });
+        if (ok !== undefined && mine()) {
+          this._environmentalInitial = environmental.entity;
+          this._environmentalAttributeInitial = environmental.attribute;
         }
       }
 
       // Adaptive tuning is Store-managed like the environmental binding —
       // dedicated endpoint, only called when something actually changed.
-      if (savedTaskId && adaptiveChanged(this)) {
-        const ok = await runWs(this, adaptiveMessage(this, savedTaskId), { onError: subSaveFailed });
-        if (ok !== undefined) this._adaptiveInitial = adaptiveSnapshotOf(this);
+      if (savedTaskId && adaptive) {
+        const ok = await runWs(this, { ...adaptive.message, task_id: savedTaskId }, { onError: subSaveFailed });
+        if (ok !== undefined && mine()) this._adaptiveInitial = adaptive.snapshot;
       }
 
-      if (this._warning) {
+      const current = mine();
+      if (!current) {
+        // Another form, or none: it is left as it is.
+      } else if (this._warning) {
         // Keep the dialog open on the (now existing) task so a retry is an
         // update, never a second create; the panel still refreshes.
         if (savedTaskId) this._taskId = savedTaskId;
@@ -845,12 +875,12 @@ export class MaintenanceTaskDialog extends LitElement {
       }
       // A new task, once the dialog is out of the way: the panel offers to
       // open it.
-      const created: CreatedRef | undefined = isNew && !this._open && savedTaskId && this._entryId
-        ? { entryId: this._entryId, taskId: savedTaskId, name: this._name.trim() }
+      const created: CreatedRef | undefined = !taskId && !(current && this._open) && savedTaskId && entryId
+        ? { entryId, taskId: savedTaskId, name }
         : undefined;
       this.dispatchEvent(new CustomEvent("task-saved", { detail: { created } }));
     } finally {
-      this._loading = false;
+      if (mine()) this._loading = false;
     }
     if (next !== undefined) await this._editSeriesItem(next);
   }
@@ -873,9 +903,9 @@ export class MaintenanceTaskDialog extends LitElement {
   }
 
   private _close(): void {
+    this._begin();
     this._open = false;
     this._series = [];
-    this._warning = "";
     if (this._pickerProbeTimer !== undefined) {
       clearTimeout(this._pickerProbeTimer);
       this._pickerProbeTimer = undefined;
@@ -932,7 +962,7 @@ export class MaintenanceTaskDialog extends LitElement {
 
   private static readonly _PREVIEW_RELEVANT = new Set([
     "_open", "_scheduleType", "_intervalDays", "_intervalUnit", "_intervalAnchor",
-    "_dueDate", "_keepsDate", "_weekdays", "_nth", "_nthWeekday", "_domDay", "_domLastDay",
+    "_dueDate", "_keepsDate", "_keptSchedule", "_weekdays", "_nth", "_nthWeekday", "_domDay", "_domLastDay",
     "_domBusiness", "_calOffset", "_calMonths", "_calendarEntity", "_seasonMonths", "_endsMode", "_endsCount",
     "_endsUntil", "_lastPerformed",
   ]);
@@ -958,6 +988,10 @@ export class MaintenanceTaskDialog extends LitElement {
   protected updated(changed: Map<PropertyKey, unknown>): void {
     super.updated?.(changed);
     this._scheduleEntityPickerProbe();
+    // A wrong date has the focus and its own line at its field.
+    if ((changed.has("_error") && this._error && this._error !== t("date_type_invalid", this._lang)) || (changed.has("_warning") && this._warning)) {
+      revealNotice(this.shadowRoot);
+    }
     for (const key of changed.keys()) {
       if (MaintenanceTaskDialog._PREVIEW_RELEVANT.has(String(key))) {
         this._schedulePreviewRefresh();
@@ -1099,7 +1133,8 @@ export class MaintenanceTaskDialog extends LitElement {
   }
 
   /** Remove a rule: the sensor rule leaves the interval as the schedule (or
-   *  none), and a one-time task that had a sensor rule its date: it is a
+   *  none), a weekday or monthly schedule kept beside it as the schedule,
+   *  and a one-time task that had a sensor rule its date: it is a
    *  plain one-time task then (it became a manual one and lost the date;
    *  review 2026-12-06, H8, follow-up F1). The schedule of a sensor-based
    *  task is its safety interval, any other schedule leaves the task
@@ -1107,12 +1142,16 @@ export class MaintenanceTaskDialog extends LitElement {
   _removeRule(id: RuleRowId): void {
     if (id === "trigger") {
       this._resetTriggerFields();
-      this._scheduleType = keptDueDate(this) ? "one_time" : parseInt(this._intervalDays, 10) > 0 ? "time_based" : "manual";
+      this._scheduleType = keptDueDate(this) ? "one_time"
+        : parseInt(this._intervalDays, 10) > 0 ? "time_based"
+        : keptSchedule(this)?.kind ?? "manual";
       this._keepsDate = false;
+      this._keptSchedule = null;
     } else if (id === "schedule") {
       if (this._scheduleType === "sensor_based") {
         this._intervalDays = "";
         this._keepsDate = false;
+        this._keptSchedule = null;
       } else {
         this._scheduleType = "manual";
       }
@@ -1147,7 +1186,10 @@ export class MaintenanceTaskDialog extends LitElement {
    *  to take the date's place), any other schedule goes. */
   private _setSensorRule(type: TriggerType, entityId = ""): void {
     if (this._scheduleType !== "time_based" && this._scheduleType !== "sensor_based") this._intervalDays = "";
-    if (this._scheduleType !== "sensor_based") this._keepsDate = this._scheduleType === "one_time" && !!this._dueDate;
+    if (this._scheduleType !== "sensor_based") {
+      this._keepsDate = this._scheduleType === "one_time" && !!this._dueDate;
+      this._keptSchedule = null;
+    }
     this._scheduleType = "sensor_based";
     this._resetTriggerFields();
     this._triggerType = type;
@@ -1270,16 +1312,23 @@ export class MaintenanceTaskDialog extends LitElement {
   _applyTemplateTask(tt: TemplateTaskChoice): void {
     this._name = tt.name;
     this._type = MAINTENANCE_TYPE_KEYS.includes(tt.type) ? tt.type : "custom";
-    const days = tt.interval_days && tt.interval_days > 0 ? String(tt.interval_days) : "";
+    // The fixed date or the season, as the gallery creates the task here.
+    const sched = tt.schedule ?? null;
+    loadSchedule(this, sched);
+    this._notes = tt.notes || "";
+    const every = sched?.kind === "interval" ? sched.every : tt.interval_days;
+    const days = every && every > 0 ? String(every) : "";
     if (tt.schedule_type === "sensor_based") {
       this._scheduleType = "sensor_based";
       this._intervalDays = days;
+    } else if (sched && CALENDAR_KINDS.includes(sched.kind)) {
+      this._scheduleType = sched.kind;
     } else if (tt.schedule_type === "manual" || !days) {
       this._scheduleType = "manual";
     } else {
       this._scheduleType = "time_based";
       this._intervalDays = days;
-      this._intervalUnit = "days";
+      this._intervalUnit = (sched?.kind === "interval" && sched.unit) || "days";
     }
     if (tt.warning_days !== null && tt.warning_days !== undefined) this._warningDays = String(tt.warning_days);
     this._betaStep = "form";

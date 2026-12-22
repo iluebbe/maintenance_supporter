@@ -27,6 +27,7 @@ export interface TriggerTypeFields {
   toState: string;
   targetChanges: string;
   runtimeHours: string;
+  /** One state per line, like From and To: a state can hold a comma. */
   onStates: string;
   daysBefore: string;
   /** D#275: quiet for this many days; no change (default) or unavailable. */
@@ -63,7 +64,7 @@ export function typeFieldsFromConfig(c: TriggerConfig): TriggerTypeFields {
     toState: statesField(c.trigger_to_state),
     targetChanges: c.trigger_target_changes?.toString() ?? "",
     runtimeHours: c.trigger_runtime_hours?.toString() ?? "",
-    onStates: (c.trigger_on_states || []).join(", "),
+    onStates: statesField(c.trigger_on_states),
     daysBefore: c.trigger_days_before?.toString() ?? "0",
     idleDays: c.trigger_idle_days?.toString() ?? "7",
     idleMode: c.trigger_idle_mode === "unavailable" ? "unavailable" : "no_change",
@@ -101,7 +102,7 @@ export function applyTypeFields(c: TriggerConfig, d: TriggerTypeFields): void {
     if (!isNaN(forMinutes)) c.trigger_for_minutes = forMinutes;
   } else if (d.type === "runtime") {
     const h = parseFloat(d.runtimeHours); if (!isNaN(h)) c.trigger_runtime_hours = h;
-    const on = (d.onStates || "").split(",").map((s) => s.trim()).filter(Boolean);
+    const on = fieldStates(d.onStates);
     if (on.length > 0) c.trigger_on_states = on;
   } else if (d.type === "due_date") {
     const days = parseInt(d.daysBefore, 10);

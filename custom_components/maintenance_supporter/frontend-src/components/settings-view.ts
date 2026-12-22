@@ -979,6 +979,8 @@ export class MaintenanceSettingsView extends LitElement implements SettingsViewH
       (busy) => { this._importLoading = busy; },
     );
     if (!result) return;
+    // The text was changed while the check ran: its answer is about the old one.
+    if (dryRun && this._importCsv.trim() !== content) return;
     const count = result.created ?? 0;
     if (dryRun) {
       // An answer that does not say it was a dry run was an import: said

@@ -399,6 +399,13 @@ class MaintenanceSensor(MaintenanceEntity, SensorEntity):
             if callable(settle):
                 settle()
 
+    def end_by_trigger(self) -> bool:
+        """Have a template trigger that still holds the task render again,
+        right after the refresh that found it false (the coordinator asks);
+        False when none does."""
+        looks = [getattr(trigger, "look_if_holding", None) for trigger in self._triggers]
+        return any([look() for look in looks if callable(look)])
+
     async def _async_setup_triggers(self) -> None:
         """The task's triggers from its rule, unless the task is inert."""
         # Use merged data (static config + Store runtime) so that persisted

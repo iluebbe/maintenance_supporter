@@ -24,9 +24,10 @@ import { compoundLogic, entityName, primaryTriggerEntity, triggerEntityIds, trig
 import { applyTypeFields, emptyTypeFields, typeFieldsFromConfig } from "../helpers/trigger-fields";
 import type { TriggerTypeFields } from "../helpers/trigger-fields";
 import { formatNumber, t } from "../styles";
-import type { AdaptiveConfig, MaintenanceTask, TriggerConfig } from "../types";
+import type { AdaptiveConfig, MaintenanceTask, TaskSchedule, TriggerConfig } from "../types";
+import { actionDataError } from "./completion-actions";
 import type { HostOf } from "./host";
-import { CONSUMES_QTY_RANGE } from "./vocab";
+import { CALENDAR_KINDS, CONSUMES_QTY_RANGE } from "./vocab";
 
 /** The form: every field a task is loaded into, the empty form resets and
  *  the save reads, with the settings and lists they depend on. The dialog
@@ -45,7 +46,7 @@ export type TaskForm = HostOf<
   | "_enabled" | "_endsCount" | "_endsMode" | "_endsUntil" | "_entityDomain" | "_entryId"
   | "_environmentalAttribute" | "_environmentalAttributeInitial" | "_environmentalEntity"
   | "_environmentalInitial" | "_foreignOwners" | "_hadCalMonths" | "hass" | "_holdUntilDone"
-  | "_intervalAnchor" | "_intervalDays" | "_intervalUnit" | "_isFleetTask" | "_keepsDate" | "_labels"
+  | "_intervalAnchor" | "_intervalDays" | "_intervalUnit" | "_isFleetTask" | "_keepsDate" | "_keptSchedule" | "_labels"
   | "_lang" | "_lastPerformed" | "_liveBaselineValue" | "_loadedLastPerformed" | "_loadedResponsibleUserId"
   | "mirrorTodoDefault" | "_mirrorTodoEntities" | "_mirrorTodoMode" | "_name" | "_nfcTagId" | "_notes"
   | "_notifyEnabled" | "_notifyIcon" | "_notifyTexts" | "_notifyTextsOpen" | "_nth" | "_nthWeekday"
@@ -143,25 +144,10 @@ export function draftToCondition(d: CompoundConditionDraft): TriggerConfig | nul
 
 // ── Loading a task, the empty form ────────────────────────────────────
 
-/** Load a task into the form fields (the dialog's edit and copy). Every
- *  field is set, in the order the dialog always set them; a task without
- *  a sensor rule gets the empty rule. */
-export function loadTask(form: TaskForm, task: MaintenanceTask): void {
-  form._openedRule = openedRule(task.trigger_config, task.trigger_active === true);
-  form._isFleetTask = task.battery_fleet_task === true;
-  form._name = task.name;
-  form._type = task.type;
-  form._scheduleType = task.schedule_type;
-  // Preserve null (= no safety interval set) instead of forcing "30".
-  // Bug #42: the old `?.toString() || "30"` fallback reverted a cleared
-  // safety_interval back to 30 on next edit, silently overwriting the
-  // user's intent the moment they touched any other field and saved.
-  form._intervalDays = task.interval_days != null ? String(task.interval_days) : "";
-  form._intervalUnit = task.interval_unit || "days";
-  form._dueDate = task.due_date || "";
-  form._keepsDate = task.schedule_type === "sensor_based" && !!task.due_date;
-  // Calendar kinds read the nested schedule (the only place they live).
-  const sched = task.schedule;
+/** A nested schedule into the form: a loaded task's, or the one a template's
+ *  task is created with. The calendar kinds live nowhere else; season and
+ *  series end belong to an interval too. */
+export function loadSchedule(form: TaskForm, sched: TaskSchedule | null | undefined): void {
   form._weekdays = sched?.kind === "weekdays" ? [...(sched.weekdays ?? [])] : [];
   form._nth = sched?.kind === "nth_weekday" ? String(sched.nth ?? 1) : "1";
   form._nthWeekday = sched?.kind === "nth_weekday" ? String(sched.weekday ?? 5) : "5";
@@ -184,6 +170,29 @@ export function loadTask(form: TaskForm, task: MaintenanceTask): void {
   } else {
     form._endsMode = "never"; form._endsCount = ""; form._endsUntil = "";
   }
+}
+
+/** Load a task into the form fields (the dialog's edit and copy). Every
+ *  field is set, in the order the dialog always set them; a task without
+ *  a sensor rule gets the empty rule. */
+export function loadTask(form: TaskForm, task: MaintenanceTask): void {
+  form._openedRule = openedRule(task.trigger_config, task.trigger_active === true);
+  form._isFleetTask = task.battery_fleet_task === true;
+  form._name = task.name;
+  form._type = task.type;
+  form._scheduleType = task.schedule_type;
+  // Preserve null (= no safety interval set) instead of forcing "30".
+  // Bug #42: the old `?.toString() || "30"` fallback reverted a cleared
+  // safety_interval back to 30 on next edit, silently overwriting the
+  // user's intent the moment they touched any other field and saved.
+  form._intervalDays = task.interval_days != null ? String(task.interval_days) : "";
+  form._intervalUnit = task.interval_unit || "days";
+  form._dueDate = task.due_date || "";
+  form._keepsDate = task.schedule_type === "sensor_based" && !!task.due_date;
+  loadSchedule(form, task.schedule);
+  form._keptSchedule = task.schedule_type === "sensor_based" && CALENDAR_KINDS.includes(task.schedule?.kind ?? "")
+    ? (task.schedule as TaskSchedule)
+    : null;
   form._warningDays = task.warning_days.toString();
   form._earliestCompletionDays =
     task.earliest_completion_days != null ? String(task.earliest_completion_days) : "";
@@ -354,6 +363,7 @@ export function resetFormFields(form: TaskForm): void {
   form._intervalUnit = "days";
   form._dueDate = "";
   form._keepsDate = false;
+  form._keptSchedule = null;
   form._warningDays = String(form.defaultWarningDays);
   form._earliestCompletionDays = "";
   form._intervalAnchor = "completion";
@@ -564,6 +574,13 @@ export function showsKeptDate(form: HostOf<"_intervalDays" | "_keepsDate" | "_sc
   return form._keepsDate && form._scheduleType === "sensor_based" && !(parseInt(form._intervalDays, 10) > 0);
 }
 
+/** The weekday, monthly or calendar schedule a sensor-based task had when it
+ *  was loaded. The form shows it but has no fields for it beside a rule; a
+ *  safety interval takes its place, like a kept date's. */
+export function keptSchedule(form: HostOf<"_intervalDays" | "_keptSchedule" | "_scheduleType">): TaskSchedule | null {
+  return form._scheduleType === "sensor_based" && !(parseInt(form._intervalDays, 10) > 0) ? form._keptSchedule : null;
+}
+
 /** The rule being edited, as far as what ends it goes. */
 export function endShape(form: HostOf<"_triggerFromState" | "_triggerTargetChanges" | "_triggerToState" | "_triggerType">) {
   return {
@@ -661,6 +678,7 @@ export function ruleDraftOf(form: TaskForm): RuleDraft {
     enabled: form._enabled,
     typeLabel: t(form._type, form._lang),
     scheduleType: form._scheduleType,
+    keptKind: keptSchedule(form)?.kind ?? "",
     intervalDays: form._intervalDays,
     intervalUnit: form._intervalUnit,
     intervalAnchor: form._intervalAnchor,
@@ -708,7 +726,8 @@ export function ruleDraftOf(form: TaskForm): RuleDraft {
 
 /** What stops a save of a complete form, as the sentence for the error
  *  line (null: nothing does): adaptive limits the wrong way round,
- *  threshold limits that overlap, a calendar schedule without its calendar.
+ *  threshold limits that overlap, completion data that is no JSON object, a
+ *  calendar schedule without its calendar.
  *  The typed part quantities and the hold of "done when" are judged after
  *  these (applyConsumesQtyText, completeWhenHoldError). */
 export function saveBlocker(form: TaskForm): string | null {
@@ -721,6 +740,10 @@ export function saveBlocker(form: TaskForm): string | null {
   }
   if (form._triggerType === "threshold" && thresholdLimitsOverlap(form)) {
     return t("trigger_hint_overlap", form._lang);
+  }
+  if (form.completionActionsEnabled || form._actionPresent) {
+    const dataError = actionDataError(form);
+    if (dataError !== null) return dataError;
   }
   if (form._scheduleType === "calendar" && !form._calendarEntity.trim().startsWith("calendar.")) {
     // #187: the backend would store entity_id null (a task without dates).

@@ -19,7 +19,8 @@ import { descendantIds, nests, objectPath } from "../helpers/object-tree";
 import "./ms-textfield";
 import "./ms-date-field";
 import { focusInvalidDate } from "../helpers/date-fields";
-import { notice } from "../helpers/notice";
+import { notice, revealNotice } from "../helpers/notice";
+import { haToast } from "../helpers/toast";
 import { mirrorTargets, ownTodoLists } from "../helpers/mirror-lists";
 import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
 
@@ -59,12 +60,41 @@ export class MaintenanceObjectDialog extends LitElement {
   @state() private _oldDeviceId = "";
   @state() private _replaceDevice: ReplaceDevice = "keep";
 
+  /** Raised by every open and close: the answer to a save of an earlier
+   *  session does not touch the form that is open now. */
+  private _session = 0;
+
+  private _begin(): void {
+    this._session++;
+    this._loading = false;
+    this._error = "";
+  }
+
+  /** The busy flag and the error line of the session that sends. Closed or
+   *  opened anew meanwhile, its refusal is a toast that names the object. */
+  private _sending(name: string) {
+    const session = this._session;
+    const mine = () => session === this._session;
+    return {
+      mine,
+      feedback: {
+        busy: (b: boolean) => { if (mine()) this._loading = b; },
+        fallbackKey: "save_error",
+        onError: (m: string) => {
+          if (mine()) this._error = m;
+          else haToast(this, `${name}: ${m}`);
+        },
+      },
+    };
+  }
+
   private get _lang(): string {
     return langOf(this.hass);
   }
 
   /** `parentEntryId` (#225): a new object inside that one. */
   public openCreate(parentEntryId = ""): void {
+    this._begin();
     this._entryId = null;
     this._name = "";
     this._manufacturer = "";
@@ -81,7 +111,6 @@ export class MaintenanceObjectDialog extends LitElement {
     this._remindOnSite = false;
     this._mirrorTodo = [];
     this._replacing = false;
-    this._error = "";
     this._open = true;
   }
 
@@ -90,17 +119,18 @@ export class MaintenanceObjectDialog extends LitElement {
    *  for the new unit's device — keeping the old link silently made the
    *  successor watch the retired machine's sensors. */
   public openReplace(entryId: string, obj: MaintenanceObject): void {
+    this._begin();
     this._entryId = entryId;
     this._replacing = true;
     this._name = obj.name || "";
     this._oldDeviceId = obj.ha_device_id || "";
     this._haDeviceId = "";
     this._replaceDevice = "keep";
-    this._error = "";
     this._open = true;
   }
 
   public openEdit(entryId: string, obj: MaintenanceObject): void {
+    this._begin();
     this._entryId = entryId;
     this._name = obj.name || "";
     this._manufacturer = obj.manufacturer || "";
@@ -117,7 +147,6 @@ export class MaintenanceObjectDialog extends LitElement {
     this._remindOnSite = !!obj.remind_on_site;
     this._mirrorTodo = [...(obj.mirror_todo_entities ?? [])];
     this._replacing = false;
-    this._error = "";
     this._open = true;
   }
 
@@ -135,13 +164,11 @@ export class MaintenanceObjectDialog extends LitElement {
     } else if (this._haDeviceId) {
       msg.ha_device_id = this._haDeviceId;
     }
-    const res = await runWs<{ entry_id?: string; device_swap?: DeviceSwap }>(this, msg, {
-      busy: (b) => { this._loading = b; },
-      fallbackKey: "save_error",
-      onError: (m) => { this._error = m; },
-    });
+    this._error = "";
+    const { mine, feedback } = this._sending(this._name.trim());
+    const res = await runWs<{ entry_id?: string; device_swap?: DeviceSwap }>(this, msg, feedback);
     if (res === undefined) return;
-    this._open = false;
+    if (mine()) this._open = false;
     this.dispatchEvent(new CustomEvent("object-replaced", {
       detail: { entry_id: res?.entry_id, device_swap: res?.device_swap },
     }));
@@ -257,13 +284,13 @@ export class MaintenanceObjectDialog extends LitElement {
   private async _save(): Promise<void> {
     if (this._loading) return;  // synchronous re-entry guard (double-click)
     if (!this._name.trim()) return;
+    this._error = "";
     // A date typed wrong stays in its field, in red: the object is not saved
     // with the date that stood there before.
     if (focusInvalidDate(this.shadowRoot)) {
       this._error = t("date_type_invalid", this._lang);
       return;
     }
-    this._error = "";
     // One field set for create and update (the two payloads were copies).
     const fields = {
       name: this._name,
@@ -281,18 +308,20 @@ export class MaintenanceObjectDialog extends LitElement {
       ...(this.placesEnabled ? { place: this._place || null, remind_on_site: !!this._place && this._remindOnSite } : {}),
       mirror_todo_entities: this._mirrorTodo,
     };
+    const isNew = !this._entryId;
+    const { mine, feedback } = this._sending(fields.name.trim());
     const res = await runWs<{ device_swap?: DeviceSwap; entry_id?: string }>(
       this,
       this._entryId
         ? { type: "maintenance_supporter/object/update", entry_id: this._entryId, ...fields }
         : { type: "maintenance_supporter/object/create", ...fields },
-      { busy: (b) => { this._loading = b; }, fallbackKey: "save_error", onError: (m) => { this._error = m; } },
+      feedback,
     );
     if (res === undefined) return;
-    this._open = false;
+    if (mine()) this._open = false;
     // A changed device moved the tasks' sensor links along — the panel says
     // how many, and which could not be placed.
-    const created: CreatedRef | undefined = !this._entryId && res?.entry_id ? { entryId: res.entry_id, name: fields.name.trim() } : undefined;
+    const created: CreatedRef | undefined = isNew && res?.entry_id ? { entryId: res.entry_id, name: fields.name.trim() } : undefined;
     this.dispatchEvent(new CustomEvent("object-saved", { detail: { device_swap: res?.device_swap, created } }));
   }
 
@@ -313,7 +342,13 @@ export class MaintenanceObjectDialog extends LitElement {
   }
 
   private _close(): void {
+    this._begin();
     this._open = false;
+  }
+
+  protected updated(changed: Map<PropertyKey, unknown>): void {
+    // A wrong date has the focus and its own line at its field.
+    if (changed.has("_error") && this._error && this._error !== t("date_type_invalid", this._lang)) revealNotice(this.shadowRoot);
   }
 
   render() {

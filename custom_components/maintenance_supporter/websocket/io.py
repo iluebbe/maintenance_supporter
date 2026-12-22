@@ -351,6 +351,8 @@ async def ws_get_templates(
     from ..templates import (
         TEMPLATE_CATEGORIES,
         TEMPLATES,
+        TaskTemplate,
+        build_template_task,
         get_disabled_template_ids,
         localize_template_text,
         recommend_template,
@@ -363,6 +365,28 @@ async def ws_get_templates(
     in_use = templates_in_use(hass)
     lang = request_language(hass, msg.get("language"))
 
+    def task_choice(tt: TaskTemplate) -> dict[str, Any]:
+        # The task as creating from the template builds it: "from a template"
+        # in the task dialog made "every 365 days" of the 1st of September,
+        # and dropped the season and the note, because the answer lacked them.
+        built = build_template_task(
+            tt,
+            lang,
+            hemisphere=profile.hemisphere,
+            has_winter=profile.has_winter,
+            country=profile.country,
+            region=profile.region,
+        )
+        return {
+            "name": built["name"],
+            "type": tt.type,
+            "schedule_type": tt.schedule_type,
+            "interval_days": task_interval(tt, profile.country, profile.region),
+            "schedule": built.get("schedule"),
+            "warning_days": tt.warning_days,
+            "notes": built.get("notes"),
+        }
+
     result = {
         "categories": {cat_id: {k: v for k, v in cat.items()} for cat_id, cat in TEMPLATE_CATEGORIES.items()},
         "profile": profile.as_dict(lang),
@@ -374,13 +398,7 @@ async def ws_get_templates(
                 "disabled": t.id in disabled,
                 **recommend_template(t, profile, set_up=t.id in in_use),
                 "tasks": [
-                    {
-                        "name": localize_template_text(tt.name, lang),
-                        "type": tt.type,
-                        "schedule_type": tt.schedule_type,
-                        "interval_days": task_interval(tt, profile.country, profile.region),
-                        "warning_days": tt.warning_days,
-                    }
+                    task_choice(tt)
                     # What creating it here makes: winter-only tasks left
                     # out without a cold season, the country's cycle.
                     for tt in template_tasks(t, has_winter=profile.has_winter, country=profile.country, region=profile.region)

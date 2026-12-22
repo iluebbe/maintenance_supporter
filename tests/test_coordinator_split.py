@@ -8,6 +8,8 @@ shared base and three parts, each in its own module:
 - ``coordinator_refresh.py``: ``RefreshMixin``, the refresh and status engine,
 - ``coordinator_lifecycle.py``: ``LifecycleMixin``, complete / skip / reset /
   postpone / undo,
+- ``coordinator_follow_up.py``: ``FollowUpMixin``, what follows a failed result
+  (the base of the lifecycle part),
 - ``coordinator_triggers.py``: ``TriggerBridgeMixin``, the bridge to the
   trigger entities.
 
@@ -26,12 +28,14 @@ import pytest
 from custom_components.maintenance_supporter import (
     coordinator,
     coordinator_base,
+    coordinator_follow_up,
     coordinator_lifecycle,
     coordinator_refresh,
     coordinator_triggers,
 )
 from custom_components.maintenance_supporter.coordinator import MaintenanceCoordinator
 from custom_components.maintenance_supporter.coordinator_base import CoordinatorBase
+from custom_components.maintenance_supporter.coordinator_follow_up import FollowUpMixin
 from custom_components.maintenance_supporter.coordinator_lifecycle import LifecycleMixin
 from custom_components.maintenance_supporter.coordinator_refresh import RefreshMixin
 from custom_components.maintenance_supporter.coordinator_triggers import TriggerBridgeMixin
@@ -43,11 +47,10 @@ PARTS: dict[str, tuple[str, int]] = {
     "coordinator": ("MaintenanceCoordinator", 250),
     "coordinator_base": ("CoordinatorBase", 400),
     "coordinator_refresh": ("RefreshMixin", 1100),
-    # 2.129 (D#321): what follows a failed result is lifecycle work. It makes a
-    # sibling task due through the coordinator's own persist path and pauses
-    # and resumes tasks, so it lives here (about 105 lines); the rules it
-    # follows are in helpers/result_check.
-    "coordinator_lifecycle": ("LifecycleMixin", 1280),
+    "coordinator_lifecycle": ("LifecycleMixin", 1190),
+    # 2.129 (D#321): what follows a failed result; its rules are in
+    # helpers/result_check.
+    "coordinator_follow_up": ("FollowUpMixin", 160),
     "coordinator_triggers": ("TriggerBridgeMixin", 280),
 }
 
@@ -57,7 +60,8 @@ SIBLING_IMPORTS: dict[str, set[str]] = {
     "coordinator": {"coordinator_base", "coordinator_refresh", "coordinator_lifecycle", "coordinator_triggers"},
     "coordinator_base": set(),
     "coordinator_refresh": {"coordinator_base", "coordinator_triggers"},
-    "coordinator_lifecycle": {"coordinator_base"},
+    "coordinator_lifecycle": {"coordinator_base", "coordinator_follow_up"},
+    "coordinator_follow_up": {"coordinator_base"},
     "coordinator_triggers": {"coordinator_base"},
 }
 
@@ -170,14 +174,15 @@ def _definitions(module: str) -> tuple[list[str], list[str]]:
 
 def test_the_coordinator_is_assembled_from_the_three_parts() -> None:
     assert MaintenanceCoordinator.__bases__ == (RefreshMixin, LifecycleMixin, TriggerBridgeMixin)
-    assert MaintenanceCoordinator.__mro__[:5] == (
+    assert MaintenanceCoordinator.__mro__[:6] == (
         MaintenanceCoordinator,
         RefreshMixin,
         LifecycleMixin,
-        TriggerBridgeMixin,
+        TriggerBridgeMixin,  # the refresh part's base too, so before the lifecycle's
+        FollowUpMixin,
         CoordinatorBase,
     )
-    for part, module in ((RefreshMixin, "refresh"), (LifecycleMixin, "lifecycle"), (TriggerBridgeMixin, "triggers"), (CoordinatorBase, "base")):
+    for part, module in ((RefreshMixin, "refresh"), (LifecycleMixin, "lifecycle"), (FollowUpMixin, "follow_up"), (TriggerBridgeMixin, "triggers"), (CoordinatorBase, "base")):
         assert issubclass(part, CoordinatorBase)
         assert part.__module__ == f"custom_components.maintenance_supporter.coordinator_{module}"
     # The parts hold the behaviour; the assembled class adds the two entity
@@ -240,5 +245,5 @@ def test_the_parts_log_under_the_coordinator_s_name() -> None:
     """One logger, named as before the split: a logger level set for
     ``custom_components.maintenance_supporter.coordinator`` keeps working."""
     assert coordinator._LOGGER.name == "custom_components.maintenance_supporter.coordinator"
-    for part in (coordinator_base, coordinator_refresh, coordinator_lifecycle, coordinator_triggers):
+    for part in (coordinator_base, coordinator_refresh, coordinator_lifecycle, coordinator_follow_up, coordinator_triggers):
         assert part._LOGGER is coordinator._LOGGER, part.__name__

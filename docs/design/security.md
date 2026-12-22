@@ -34,7 +34,7 @@ and without delegation, a plain user and no user).
 | Document upload | Write tier. Everyone else may send one thing: a completion photo (an image by its first bytes, tagged `photo` and nothing else), because completing is open to them |
 | Document, excerpt | A signed-in user or a signed address |
 | Documents archive (ZIP) | Admins |
-| Print page | A signed address, for the user who left the page, for five minutes; anything else is a 404 that does not say why |
+| Print page | A signed address: whoever has it reads the page, for five minutes; anything else is a 404 that does not say why |
 | App pairing | No sign-in: the pairing code is the credential (made by a signed-in user, two minutes, single use). A refused exchange counts as a failed login, so Home Assistant's IP ban applies to guessing |
 
 ## Uploads
@@ -84,8 +84,11 @@ until somebody decides.
 
 - **Notification texts and extra data** are templates the admin writes in the
   settings (admin tier).
-- **Completion actions** call a service a writer picked. They run with the
-  integration's rights, which is why setting them needs the write tier.
+- **Completion actions** call a service a writer picked. They run as
+  the user who configured them, with that person's rights in Home Assistant;
+  setting them needs the write tier.
+- **Template rules** (a sensor rule of type template) are run by Home
+  Assistant's template engine: only administrators can set one.
 
 ## Not covered here
 

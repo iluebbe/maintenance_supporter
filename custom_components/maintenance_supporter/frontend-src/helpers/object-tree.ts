@@ -36,6 +36,12 @@ export function nests(o: Obj): boolean {
   return !o.object.archived && !o.object.battery_fleet;
 }
 
+/** Is there an object a new task can go into? An archived one takes none,
+ *  and without any the task dialog has nothing to save into. */
+export function hasObjectForTask(objs: ReadonlyArray<{ object: { archived?: boolean; archived_at?: string | null } }> | null | undefined): boolean {
+  return (objs ?? []).some((o) => !o.object.archived && !o.object.archived_at);
+}
+
 /** The tree of `objs`: a parent counts only when it is in `objs` too. */
 export function buildObjectTree(objs: readonly Obj[]): ObjectTree {
   const byId = new Map(objs.map((o) => [o.entry_id, o] as const));

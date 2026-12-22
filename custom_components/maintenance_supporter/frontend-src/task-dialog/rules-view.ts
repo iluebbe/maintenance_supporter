@@ -10,7 +10,7 @@ import { entityName } from "../helpers/trigger-entities";
 import { t } from "../styles";
 import { renderCompletionSection } from "./completion-section";
 import type { CompletionHost } from "./completion-section";
-import { keptDueDate, ruleDraftOf } from "./form-state";
+import { keptDueDate, keptSchedule, ruleDraftOf } from "./form-state";
 import type { TaskForm } from "./form-state";
 import type { HostOf } from "./host";
 import { renderIdentity } from "./identity-section";
@@ -209,7 +209,7 @@ export function renderAddPicker(host: RulesHost, L: string) {
 export function choiceNote(host: RulesHost, c: RuleChoice, L: string): string {
   if (c.effect === "replace") return t("beta_rules_replaces", L);
   if (c.effect === "combine") return t("beta_rules_combines", L);
-  // Beside a date the task kept, the safety interval takes the date's place.
-  if (c.effect === "safety") return t(keptDueDate(host) ? "beta_rules_replaces" : "beta_rules_adds_safety", L);
+  // Beside a date or a schedule the task kept, the safety interval takes its place.
+  if (c.effect === "safety") return t(keptDueDate(host) || keptSchedule(host) ? "beta_rules_replaces" : "beta_rules_adds_safety", L);
   return "";
 }

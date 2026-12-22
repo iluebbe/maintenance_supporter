@@ -281,8 +281,15 @@ it("shows the predicted replacement date where a forecast exists (#114)", async 
     const camRow = [...roster(el)!.querySelectorAll(".bf-row")].find((r) => /Yard Cam/.test(r.textContent || ""))!;
     expect(camRow.querySelector(".bf-spark-line"), "the level line").to.not.equal(null);
     expect(camRow.querySelector(".bf-spark-proj"), "trend rows project to the threshold").to.not.equal(null);
+    // An HTML element inside the svg is there and draws nothing (audit 2026-12-22).
+    expect(camRow.querySelector(".bf-spark-proj")!.namespaceURI).to.equal("http://www.w3.org/2000/svg");
     const vacuumRow = [...roster(el)!.querySelectorAll(".bf-row")].find((r) => /Robot Vacuum/.test(r.textContent || ""))!;
     expect(vacuumRow.querySelector(".bf-spark-proj"), "no trend, no projection").to.equal(null);
+  });
+
+  it("one battery is counted as one", async () => {
+    const { el } = await mount(overview({ total: 1, all: [{ ...HEALTHY, status: "ok" }] }));
+    expect(el.shadowRoot!.querySelector(".bf-total")!.textContent).to.equal("1 battery tracked");
   });
 
   it("renders rows unchanged when a battery has no history", async () => {

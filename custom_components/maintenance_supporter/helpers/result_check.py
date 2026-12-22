@@ -144,12 +144,17 @@ def follow_up_day(last_performed: object, today: date) -> date:
     return today + timedelta(days=1) if isinstance(last_performed, str) and last_performed[:10] >= today.isoformat() else today
 
 
-def waiting_for(tasks: Mapping[str, Mapping[str, Any]], task_id: str) -> list[str]:
-    """The tasks paused until *task_id* is done."""
+def waiting_for(tasks: Mapping[str, Mapping[str, Any]], task_id: str, *, done: str | None = None) -> list[str]:
+    """The tasks paused until *task_id* is done; with ``done`` (the day it
+    was, ``YYYY-MM-DD``) those whose test had failed by then: a job done
+    before the failure is no answer to it."""
     return [
         tid
         for tid, task in tasks.items()
-        if isinstance(task, Mapping) and task.get("paused_at") is not None and task.get(PAUSED_FOR_KEY) == task_id
+        if isinstance(task, Mapping)
+        and task.get("paused_at") is not None
+        and task.get(PAUSED_FOR_KEY) == task_id
+        and (done is None or str(task["paused_at"])[:10] <= done)
     ]
 
 

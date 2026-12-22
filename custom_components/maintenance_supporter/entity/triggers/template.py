@@ -191,6 +191,14 @@ class TemplateTrigger(BaseTrigger):
             return
         self._apply(render_verdict(self.hass, self._text))
 
+    def look_if_holding(self) -> bool:
+        """Render once more as soon as the running refresh lets go; False
+        when this rule does not hold the task (nothing to end)."""
+        if self._tracker is None or not self._triggered:
+            return False
+        self.hass.loop.call_soon(self.evaluate_live)
+        return True
+
     # ── completion and teardown ──────────────────────────────────────────────
 
     def reset(self) -> None:

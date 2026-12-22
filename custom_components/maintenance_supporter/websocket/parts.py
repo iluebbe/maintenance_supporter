@@ -27,6 +27,7 @@ from ..const import (
 )
 from ..helpers.aggregate import get_object_entries, get_store, is_object_entry, object_name, part_stock_unique_id
 from ..helpers.entry_tasks import write_tasks
+from ..helpers.i18n import normalize_language
 from ..helpers.numbers import not_bool_number, strict_float
 from ..helpers.parts import (
     MAX_PART_COST,
@@ -38,10 +39,12 @@ from ..helpers.parts import (
     iter_part_links,
     map_part_links,
     normalize_part,
+    renamed_reminder,
     valid_expiry,
 )
 from ..helpers.permissions import require_write
 from ..helpers.shared_parts import PartMoveError, async_move_part, live_parts
+from ..helpers.task_apply import async_apply_task_edits
 from ..helpers.ws_errors import send_exception_error, send_translated_error
 from ..parts_runtime import (
     SIGNAL_PARTS_UPDATED,
@@ -54,6 +57,7 @@ from ..parts_runtime import (
     async_part_use,
     async_set_part_restoring,
     async_untrack_part_stock,
+    open_buy_task_id,
     schedule_buy_task_reconcile,
 )
 from . import ID_FIELD, _get_runtime_data, _load_object_entry, _parse_iso_date
@@ -179,6 +183,17 @@ async def ws_update_part(
         return
     parts[part["id"]] = part
     _persist_parts(hass, entry, parts)
+
+    # The open reminder says the part's name (#323).
+    reminder = open_buy_task_id(entry, part["id"])
+    if reminder is not None:
+        task = dict(entry.data[CONF_TASKS][reminder])
+        name = renamed_reminder(
+            str(task.get("name") or ""), str(existing.get("name") or ""), str(part["name"]), normalize_language(hass)
+        )
+        if name is not None:
+            write_tasks(hass, entry, {reminder: {**task, "name": name}})
+            await async_apply_task_edits(hass, entry, {reminder: {"name"}})
 
     # #208: the waiting pile goes with the part's reuse — set when given, and
     # gone when the part is no longer reusable. Booked together with the

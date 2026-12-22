@@ -9,7 +9,7 @@ import { selectField, selectIsHa } from "../helpers/select-field";
 import { TRIGGER_DAYS_BEFORE_RANGE, TRIGGER_FOR_MINUTES_RANGE, TRIGGER_TARGET_CHANGES_RANGE } from "../helpers/setting-ranges";
 import { ENVIRONMENTAL_PICKER_DOMAINS, TRIGGER_PICKER_DOMAINS } from "../helpers/trigger-domains";
 import { fieldStates } from "../helpers/state-list";
-import { sensorStartingDue } from "../helpers/state-rule-start";
+import { sensorStartingDue, watchedValue } from "../helpers/state-rule-start";
 import { stateInWords } from "../helpers/state-text";
 import { entityName } from "../helpers/trigger-entities";
 import { countText, ellipsize, formatDate, formatHold, formatNumber, formatOrList, t, withUnit } from "../styles";
@@ -481,7 +481,8 @@ export function renderTriggerLiveHint(host: TriggerHost) {
     const hours = parseFloat(host._triggerRuntimeHours);
     if (isNaN(hours)) return nothing;
     parts.push(t("trigger_hint_runtime", L).replace("{hours}", fmt(hours)));
-    parts.push(t("trigger_hint_state_now", L).replace("{value}", stateInWords(host.hass, entityId, String(st.state))));
+    // The runtime counts the attribute's values where one is picked.
+    parts.push(t("trigger_hint_state_now", L).replace("{value}", currentInWords(host, entityId)));
   } else if (host._triggerType === "state_change") {
     // In the words Home Assistant shows, like the rule's row and the line
     // that says the rule starts due: this one said "on" right under "reads
@@ -497,7 +498,7 @@ export function renderTriggerLiveHint(host: TriggerHost) {
         : t("trigger_hint_state_change", L)
       ).replace("{count}", String(n)),
     );
-    if (raw != null) parts.push(t("trigger_hint_state_now", L).replace("{value}", words(String(raw))));
+    parts.push(t("trigger_hint_state_now", L).replace("{value}", currentInWords(host, entityId)));
   } else if (host._triggerType === "due_date") {
     const days = parseInt(host._triggerDaysBefore, 10) || 0;
     parts.push(
@@ -513,26 +514,40 @@ export function renderTriggerLiveHint(host: TriggerHost) {
   return html`<div class="trigger-live-hint">${parts.join(" ")}</div>${overlap}`;
 }
 
-/** #255: a long hold typed in minutes, said in hours or days ("21600" is
- *  15 days); nothing for a short one, which reads fine as minutes. */
+/** What the rule reads from the entity now, in Home Assistant's words: its
+ *  attribute where the rule names one. An entity that is unavailable or
+ *  unknown says so, and so does an attribute it does not have. */
+function currentInWords(host: TriggerHost, entityId: string): string {
+  const st = host.hass.states[entityId];
+  const attribute = host._triggerAttribute || null;
+  const value = watchedValue(st, attribute);
+  if (value !== null) return stateInWords(host.hass, entityId, value, attribute);
+  return stateInWords(host.hass, entityId, st && watchedValue(st) === null ? st.state : "unknown");
+}
+
 /** #325: a rule "changes to X" on a sensor that reads X already is
  *  triggered when it is saved (after its hold time, when one is set). Said
  *  before the save, in the words Home Assistant shows for the state. */
 function startsDueHint(host: TriggerHost, L: string) {
+  // With both required, the rule alone does not make the task due.
+  if (host._triggerCombinator === "all" && parseInt(host._intervalDays, 10) > 0) return nothing;
+  const attribute = host._triggerAttribute;
   const entityIds = host._triggerEntityIds.length ? host._triggerEntityIds : host._triggerEntityId ? [host._triggerEntityId] : [];
   const entityId = sensorStartingDue(
     host.hass?.states,
-    { entityIds, from: host._triggerFromState, to: host._triggerToState, changes: host._triggerTargetChanges },
+    { entityIds, from: host._triggerFromState, to: host._triggerToState, changes: host._triggerTargetChanges, attribute, entityLogic: host._triggerEntityLogic },
     host._taskId ? host._openedRule : null,
   );
   if (!entityId) return nothing;
   const held = parseInt(host._triggerForMinutes, 10) > 0;
   const text = t(held ? "state_rule_starts_due_hold" : "state_rule_starts_due", L)
     .replace("{name}", entityName(host.hass, entityId))
-    .replace("{state}", stateInWords(host.hass, entityId, host.hass?.states?.[entityId]?.state ?? ""));
+    .replace("{state}", stateInWords(host.hass, entityId, watchedValue(host.hass?.states?.[entityId], attribute) ?? "", attribute));
   return html`<div class="trigger-live-hint starts-due" role="status">${text}</div>`;
 }
 
+/** #255: a long hold typed in minutes, said in hours or days ("21600" is
+ *  15 days); nothing for a short one, which reads fine as minutes. */
 export function holdReadable(host: TriggerHost, L: string) {
   const minutes = parseInt(host._triggerForMinutes, 10);
   if (!Number.isFinite(minutes) || minutes < 120) return nothing;

@@ -35,6 +35,9 @@ interface HAHistoryRow {
   last_changed?: string | number;
 }
 
+/** The states drawn as 0 and 1. */
+const LEVELS = new Map([["on", 1], ["open", 1], ["true", 1], ["off", 0], ["closed", 0], ["false", 0]]);
+
 export class StatisticsService {
   private _hass: HomeAssistant;
   private _cache = new Map<string, EntityStatisticsCache>();
@@ -279,8 +282,10 @@ export class StatisticsService {
       let rows = result?.[entityId] || [];
       // A chatty numeric entity can return thousands of rows — stride-sample
       // BEFORE the step expansion (the expansion preserves the edges that
-      // survive sampling).
-      if (rows.length > 1000) {
+      // survive sampling). Not on/off states: they alternate, so every
+      // second row is all "on" (a flat line), and a rule that counts changes
+      // needs each of them.
+      if (rows.length > 1000 && !rows.some((row) => LEVELS.has(row.s ?? row.state ?? ""))) {
         const stride = Math.ceil(rows.length / 500);
         rows = rows.filter((_, i) => i % stride === 0 || i === rows.length - 1);
       }
@@ -290,13 +295,8 @@ export class StatisticsService {
       for (const row of rows) {
         const state = row.s ?? row.state;
         if (state == null || state === "unknown" || state === "unavailable") continue;
-        let val: number;
-        if (state === "on" || state === "open" || state === "true") val = 1;
-        else if (state === "off" || state === "closed" || state === "false") val = 0;
-        else {
-          val = parseFloat(state);
-          if (!Number.isFinite(val)) continue;
-        }
+        const val = LEVELS.get(state) ?? parseFloat(state);
+        if (!Number.isFinite(val)) continue;
         const raw = row.lu ?? row.last_updated ?? row.last_changed;
         const ts = typeof raw === "number" ? raw * 1000 : raw != null ? Date.parse(raw) : NaN;
         if (!Number.isFinite(ts)) continue;

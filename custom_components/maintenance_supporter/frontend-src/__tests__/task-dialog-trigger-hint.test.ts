@@ -30,7 +30,7 @@ async function mountCreate(states: Record<string, unknown>, language = "en"): Pr
 }
 
 const hint = (el: MaintenanceTaskDialog): string | null =>
-  el.shadowRoot!.querySelector(".trigger-live-hint")?.textContent?.trim() ?? null;
+  el.shadowRoot!.querySelector(".trigger-live-hint:not(.starts-due)")?.textContent?.trim() ?? null;
 
 describe("task-dialog live trigger hint", () => {
   it("delta counter: shows current reading, computed due point, and restart semantics", async () => {
@@ -279,7 +279,7 @@ describe("task-dialog live trigger hint: states in Home Assistant's words", () =
     expect(text).to.not.match(/“[^”]*\b(on|off)\b[^”]*”/);
   });
 
-  it("a rule on an attribute names the attribute's value, and nothing when the entity has none", async () => {
+  it("a rule on an attribute names the attribute's value, and unknown when the entity has none", async () => {
     const text = await stateRule("eco", { "climate.hall": { state: "heat", attributes: { preset_mode: "eco" } } }, "preset_mode");
     expect(text).to.include("change(s) to “Eco”");
     expect(text).to.include("Current state: Eco.");
@@ -287,7 +287,8 @@ describe("task-dialog live trigger hint: states in Home Assistant's words", () =
 
     const without = await stateRule("eco", { "climate.hall": { state: "heat", attributes: {} } }, "preset_mode");
     expect(without).to.include("change(s) to “Eco”");
-    expect(without).to.not.include("Current state");
+    expect(without).to.include("Current state: unknown.");
+    expect(without).to.not.include("heat");
   });
 
   it("a state that Home Assistant has no words for stays as it is stored", async () => {

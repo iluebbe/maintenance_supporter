@@ -5,6 +5,7 @@ import { html, nothing } from "lit";
 import { t, countText } from "../styles";
 import { LS_KEYS, lsGet, lsSet } from "../helpers/storage-keys";
 import { menuIsHa, renderHaMenu, renderPopupMenu, type MenuEntry } from "../helpers/menu";
+import { hasObjectForTask } from "../helpers/object-tree";
 import type { MaintenanceObjectDialog } from "../components/object-dialog";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
@@ -28,7 +29,7 @@ export function renderNewMenu(host: CreateMenuHost, L: string, fab = false) {
       <ha-icon icon="mdi:menu-down"></ha-icon>
     </ha-button>`;
   const entries: MenuEntry[] = [
-    { label: t("new_task", L), icon: "mdi:clipboard-plus-outline", action: () => void host._ui<MaintenanceTaskDialog>("maintenance-task-dialog").then((d) => d?.openCreate("", host._objects, host._selectedEntryId)) },
+    hasObjectForTask(host._objects) && { label: t("new_task", L), icon: "mdi:clipboard-plus-outline", action: () => void host._ui<MaintenanceTaskDialog>("maintenance-task-dialog").then((d) => d?.openCreate("", host._objects, host._selectedEntryId)) },
     { label: t("new_object", L).replace(/^\+\s*/, ""), icon: "mdi:package-variant-closed-plus", action: () => void host._ui<MaintenanceObjectDialog>("maintenance-object-dialog").then((d) => d?.openCreate()) },
     { label: t("templates_from", L), icon: "mdi:view-grid-plus-outline", action: () => void host._gallery.show() },
     "divider",

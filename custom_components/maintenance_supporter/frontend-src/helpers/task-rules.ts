@@ -31,6 +31,9 @@ export interface RuleDraft {
   enabled: boolean;
   typeLabel: string;
   scheduleType: string;
+  /** The kind of the weekday, monthly or calendar schedule a sensor-based
+   *  task keeps beside its rule ("" = none); its fields are the ones below. */
+  keptKind?: string;
   intervalDays: string;
   intervalUnit: string;
   intervalAnchor: string;
@@ -171,6 +174,7 @@ export function scheduleSentence(d: RuleDraft, lang: string): string {
       const span = every();
       // A one-time task with a sensor rule: its date is its schedule.
       if (!span && d.dueDate) return fill(t("beta_rules_once_on", L), { date: formatDate(d.dueDate, L) });
+      if (!span && d.keptKind) return scheduleSentence({ ...d, scheduleType: d.keptKind }, L);
       if (!span) return t("beta_rules_sensor_only", L);
       return fill(t(d.triggerCombinator === "all" ? "beta_rules_safety_all" : "beta_rules_safety_any", L), { interval: span });
     }
@@ -312,13 +316,14 @@ export function buildRuleRows(d: RuleDraft, ctx: RuleContext): RuleRow[] {
     removable: false,
   });
   const sensor = d.scheduleType === "sensor_based";
+  const ownKind = d.dueDate ? "one_time" : d.keptKind;
   rows.push({
     id: "schedule",
-    icon: scheduleIcon(sensor && d.dueDate && !(parseInt(d.intervalDays, 10) > 0) ? "one_time" : d.scheduleType),
+    icon: scheduleIcon(sensor && ownKind && !(parseInt(d.intervalDays, 10) > 0) ? ownKind : d.scheduleType),
     text: scheduleSentence(d, L),
     chips: [],
     badges: scheduleBadges(d, L),
-    removable: sensor ? parseInt(d.intervalDays, 10) > 0 || !!d.dueDate : d.scheduleType !== "manual",
+    removable: sensor ? parseInt(d.intervalDays, 10) > 0 || !!ownKind : d.scheduleType !== "manual",
   });
   if (sensor) {
     const compound = d.trigger.type === "compound";

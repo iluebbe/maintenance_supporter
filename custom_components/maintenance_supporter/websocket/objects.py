@@ -51,6 +51,7 @@ from ..helpers.permissions import require_write
 from ..helpers.result_check import remap_references
 from ..helpers.sanitize import strip_object_reference, strip_task_runtime_state
 from ..helpers.shared_parts import async_relink_history, borrowed_part_ids, pool_handover, relink_borrowers
+from ..helpers.state_rule_start import seed_state_rule_start
 from ..helpers.task_origin import ORIGIN_KEY, task_origin
 from ..helpers.template_usage import OBJECT_TEMPLATE_ID
 from ..helpers.url_safety import is_safe_url
@@ -484,7 +485,19 @@ async def ws_duplicate_object(
     if result["type"] != "create_entry":
         connection.send_error(msg["id"], "duplicate_failed", result.get("reason", "unknown"))
         return
-    connection.send_result(msg["id"], {"entry_id": result["result"].entry_id})
+    # #325: a rule on a sensor that reads its To-state starts due, as in a
+    # copied task. The setup has looked at the sensors already, hence the
+    # reload (bug audit 2026-12-22, T5).
+    copy_id = result["result"].entry_id
+    copy_store = get_store(hass, copy_id)
+    if copy_store is not None:
+        seeded = [
+            tid for tid, task in new_tasks.items() if seed_state_rule_start(hass, copy_store, tid, task.get("trigger_config"))
+        ]
+        if seeded:
+            await copy_store.async_save()
+            await hass.config_entries.async_reload(copy_id)
+    connection.send_result(msg["id"], {"entry_id": copy_id})
 
 
 @websocket_api.websocket_command(
@@ -695,7 +708,7 @@ async def ws_unarchive_object(
             # Fresh cycle for recurring tasks (D2); last_performed is dynamic →
             # Store when present, else the static dict (legacy). Shared core so
             # this path can't drift from resume/task-unarchive.
-            if not msg.get("undo") and wants_fresh_cycle(td):
+            if not msg.get("undo") and wants_fresh_cycle(td, tid, entry.data[CONF_TASKS]):
                 reanchor_recurring_task(tid, store=store, today_iso=today_iso, task_data=td)
         new_tasks[tid] = td
 

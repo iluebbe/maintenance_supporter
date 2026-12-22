@@ -12,3 +12,9 @@ export function notice(kind: "error" | "warning", content: unknown): TemplateRes
   }
   return html`<div class=${kind === "warning" ? "error warning" : "error"}>${content}</div>`;
 }
+
+/** Bring the message at the top of a dialog into view. On a phone Save is a
+ *  screen below it, and a refused save changed nothing the user could see. */
+export function revealNotice(root: ParentNode | null | undefined): void {
+  root?.querySelector(".content > .notice, .content > .error")?.scrollIntoView?.({ block: "nearest" });
+}

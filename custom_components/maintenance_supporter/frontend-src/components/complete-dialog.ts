@@ -4,7 +4,7 @@ import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import type { HAUser, HomeAssistant, ReadingSlot, TaskPartLink } from "../types";
 import { lastReadingBefore, type ReadingHistoryEntry } from "../helpers/reading-slots";
-import { t, langOf, nativeFieldStyles, formatCost, formatNumber, formatQty, haTimeZoneHint } from "../styles";
+import { t, langOf, nativeFieldStyles, formatCost, formatNumber, formatQty, haTimeZoneHint, parseNumber } from "../styles";
 import { runWs } from "../helpers/ws-run";
 import { alreadyRecordedMessage } from "../helpers/undo-completion";
 import { haNowMinute, haToday, stampMs } from "../helpers/ha-time";
@@ -21,7 +21,7 @@ import "./ms-cost-input";
 import "./ms-photo-picker";
 import { photoPickerStyles } from "./ms-photo-picker";
 import type { QuickCompleteValues } from "../helpers/quick-complete";
-import { notice } from "../helpers/notice";
+import { notice, revealNotice } from "../helpers/notice";
 import { checkField } from "../helpers/check-field";
 import { awayOf, defaultDoneBy, doneByChoices, keepsTurnFor, type RotatingTask } from "../helpers/stand-in";
 import { expiryFromShelfLife } from "../helpers/part-expiry";
@@ -118,6 +118,7 @@ export class MaintenanceCompleteDialog extends LitElement {
   @property({ type: Boolean }) public askResult = false;
   /** D#321: what a failed result does, in the tasks' names (null: nothing). */
   @property({ attribute: false }) public failedOutcome: FailedOutcome | null = null;
+  @property({ attribute: false }) public lastPerformed: string | null = null;
   @state() private _open = false;
   @state() private _notes = "";
   @state() private _cost = "";
@@ -387,8 +388,14 @@ export class MaintenanceCompleteDialog extends LitElement {
       for (const slot of this.readings) {
         const raw = (this._readingValues[slot.id] ?? "").trim();
         if (raw === "") continue;
-        const num = parseFloat(raw.replace(",", "."));
-        if (!isNaN(num)) values[slot.id] = num;
+        const num = parseNumber(raw, this.lang);
+        if (num === null) {
+          // Left out without a word before: the meter was typed and is not
+          // in the history.
+          this._error = t("err_invalid_value", this.lang).replace("{field}", () => slot.name);
+          return;
+        }
+        values[slot.id] = num;
       }
       if (Object.keys(values).length > 0) data.reading_values = values;
     } else if (this._readingValue !== "") {
@@ -511,8 +518,8 @@ export class MaintenanceCompleteDialog extends LitElement {
     const last = lastReadingBefore(this.readingHistory, slot.id, isNaN(at) ? undefined : at);
     const unit = slot.unit || this.readingUnit;
     const raw = (this._readingValues[slot.id] ?? "").trim();
-    const num = raw === "" ? NaN : parseFloat(raw.replace(",", "."));
-    const below = last !== undefined && !isNaN(num) && num < last.value;
+    const num = raw === "" ? null : parseNumber(raw, L);
+    const below = last !== undefined && num !== null && num < last.value;
     const lastText = last !== undefined ? formatNumber(last.value, L, { maximumFractionDigits: 3 }) : "";
     return html`
       <label class="field reading-field">
@@ -525,6 +532,12 @@ export class MaintenanceCompleteDialog extends LitElement {
           }} />
         ${below ? html`<span class="reading-warn">${t("reading_below_last", L).replace("{value}", lastText)}</span>` : nothing}
       </label>`;
+  }
+
+  protected updated(changed: Map<PropertyKey, unknown>): void {
+    super.updated(changed);
+    // A wrong date has the focus and its own line at its field.
+    if (changed.has("_error") && this._error && this._error !== t("date_type_invalid", this.lang)) revealNotice(this.shadowRoot);
   }
 
   /** Required details the user has not supplied yet (drives Save + markers). */
@@ -552,6 +565,9 @@ export class MaintenanceCompleteDialog extends LitElement {
   /** D#321: passed or failed, asked first: it is what the completion is about. */
   private _renderResult(L: string) {
     if (!this.askResult) return nothing;
+    // Entered for a day before the last completion, a result changes nothing
+    // now: the server only records it.
+    const past = !!this._completedAt && !!this.lastPerformed && this._completedAt.slice(0, 10) < this.lastPerformed.slice(0, 10);
     return html`
       <div class="feedback-section result-section">
         <span class="feedback-label" id="result-question">${t("result_question", L)}<span class="req-mark" aria-hidden="true">*</span></span>
@@ -565,7 +581,7 @@ export class MaintenanceCompleteDialog extends LitElement {
             ><ha-icon .icon=${RESULT_ICONS[result]}></ha-icon>${t(RESULT_LABELS[result], L)}</button>
           `)}
         </div>
-        ${this.failedOutcome ? html`<div class="result-note">${failedOutcomeText(this.failedOutcome, L)}</div>` : nothing}
+        ${this.failedOutcome && !past ? html`<div class="result-note">${failedOutcomeText(this.failedOutcome, L)}</div>` : nothing}
       </div>
     `;
   }

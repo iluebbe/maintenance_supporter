@@ -401,6 +401,27 @@ async def async_restore(hass: HomeAssistant, record: UndoRecord) -> None:
         if await async_delete_task(hass, entry, before.task_id):
             hass.config_entries.async_schedule_reload(entry.entry_id)
 
+    # The order a completed buy reminder closed (#261): the reminder is
+    # open again and waits for the delivery, so the part is on order again
+    # and off the shopping list (audit 2026-11-14, L9-3). Before the stock: its
+    # booking re-plans the reminders, and with the order still missing it
+    # removed the one just reopened, with its notes and its person (bug
+    # audit 2026-12-22, C3).
+    for (entry_id, part_id), order in before.orders.items():
+        if record.after.orders.get((entry_id, part_id)) == order:
+            continue
+        part_entry = hass.config_entries.async_get_entry(entry_id)
+        if part_entry is None:
+            continue
+        # Mid-reload too, like the stock above (P10-5).
+        part_store = store_or_cached(hass, part_entry)
+        if part_store is None:
+            continue
+        part_store.set_part_order(part_id, order)
+        await part_store.async_save()
+        schedule_buy_task_reconcile(hass, part_entry)
+        schedule_resync(hass)
+
     # Stock and waiting pile (#208) go back in ONE booking through the one
     # stock writer: what is owned moves once, so the low / restocked edge
     # fires at most once and the buy tasks are re-planned once.
@@ -427,24 +448,6 @@ async def async_restore(hass: HomeAssistant, record: UndoRecord) -> None:
             if part_store is not None:
                 part_store.set_part_batches(part_id, before.batches.get(key) or [])
                 await part_store.async_save()
-
-    # The order a completed buy reminder closed (#261): the reminder is
-    # open again and waits for the delivery, so the part is on order again
-    # and off the shopping list (audit 2026-11-14, L9-3).
-    for (entry_id, part_id), order in before.orders.items():
-        if record.after.orders.get((entry_id, part_id)) == order:
-            continue
-        part_entry = hass.config_entries.async_get_entry(entry_id)
-        if part_entry is None:
-            continue
-        # Mid-reload too, like the stock above (P10-5).
-        part_store = store_or_cached(hass, part_entry)
-        if part_store is None:
-            continue
-        part_store.set_part_order(part_id, order)
-        await part_store.async_save()
-        schedule_buy_task_reconcile(hass, part_entry)
-        schedule_resync(hass)
 
     # The price a buy reminder's purchase set (#104 "when used").
     for (entry_id, part_id), cost in before.part_costs.items():

@@ -53,7 +53,7 @@ from .const import (
     MaintenanceTypeEnum,
     ScheduleType,
 )
-from .helpers.aggregate import check_nfc_tag_duplicate, merged_tasks, store_of
+from .helpers.aggregate import check_nfc_tag_duplicate, get_runtime_data, merged_tasks, store_of
 from .helpers.dates import normalize_hhmm
 from .helpers.global_options import get_default_warning_days, is_schedule_time_enabled
 from .helpers.notify_icons import is_valid_icon
@@ -371,6 +371,10 @@ class TaskCrudMixin:
                             clear_modifiers=submitted_lp != lp_store.get_last_performed(self._selected_task_id),
                         )
                         lp_store.async_delay_save()
+                        # D#321: done on that day for the tasks waiting for it.
+                        runtime = get_runtime_data(self.hass, self.config_entry.entry_id)
+                        if runtime is not None and runtime.coordinator is not None:
+                            self.hass.async_create_task(runtime.coordinator.async_done_day_moved(self._selected_task_id))
 
                 return self._show_task_action_menu()
 

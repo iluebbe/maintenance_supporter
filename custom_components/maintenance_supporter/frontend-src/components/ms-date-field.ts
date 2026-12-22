@@ -258,6 +258,9 @@ export class MsDateField extends LitElement {
       this._commitTyped();
     } else if (e.key === "Escape") {
       e.preventDefault();
+      // It gives up the entry, not the dialog around it: Home Assistant's
+      // dialog closes on an Escape that reaches the document.
+      e.stopPropagation();
       this._typing = false;
       this._typedInvalid = false;
     }

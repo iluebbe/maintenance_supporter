@@ -49,6 +49,57 @@ All notable changes to Maintenance Supporter are documented in this file.
 - **Suggested setups: Moonraker on a translated system** (#328). Since Moonraker 1.16 its sensors have translated
   names, so on a Spanish, French or Dutch system *Replace Nozzle* was no longer suggested for a printer set up
   on that version. It is found by its key now. Tasks that were already set up kept working.
+- **A task that waits for a follow-up always starts again.** (New with the result question, so only testers saw
+  it.) Resetting the follow-up task, correcting its date or pausing and resuming it could leave the waiting tasks
+  paused for years; a follow-up that failed itself let them go too early; a failure entered later ignored a
+  replacement made in between; and one that also waits for its sensor kept the others waiting while it was not due.
+- **Editing a sensor rule keeps what belongs to it.** Saving a task with a sensor rule and a schedule in the task
+  dialog dropped the schedule's weekdays, season and end. Adding, removing or reordering conditions lost the
+  progress of a counter or a runtime rule, or gave it to another condition. And a rule moved to another sensor no
+  longer stays due because the old sensor was.
+- **A state rule on an attribute reads the attribute.** It compared the entity's state, so "`hvac_action` becomes
+  `heating`" never came.
+- **A state rule starts due** also after its sensor was replaced in a repair and in a duplicated object, when the
+  sensor already reads the state.
+- **A template rule that ended by the clock** (`now()`) between two looks is recorded as done, where the task is set to.
+- **Spare parts:** an order placed after the buy reminder was done gets its *Receive* reminder while the stock is
+  low. A renamed part renames its open reminder. Taking back "it arrived" by voice brings back the same reminder. By
+  voice, the shopping list leaves out what is on order.
+- **The next reminder after a tap** goes to the person whose day it is when a task rotates by weekday, not to everybody
+  in the rotation.
+- **The task dialog.** Escape while typing a date gives up the date, not the whole dialog. A task made *From a
+  template* keeps the template's fixed date, season and note. A slow save no longer closes the dialog opened
+  after it, and its refusal is said in a message. A refused save scrolls to its reason. Data of a completion
+  action that is not a JSON object is refused instead of dropped. *By device* finds a device linked meanwhile. The
+  states a runtime rule counts can hold a comma. "Triggered as soon as you save" stands only where it is so.
+- **History and readings.** Correcting a cost of 12.05 in the history could make it 127; an emptied amount of a part
+  kept the old one without a word. Named readings are read the way numbers are shown ("12.400,2" in German;
+  it was stored as 12.4), and a text that is no number is refused.
+- **Reset and Pause** no longer go ahead with a half-typed date (which meant today, or no end).
+- **The complete dialog says when nothing follows "Failed"**, because the follow-up task cannot become due, and a task
+  a failed result made due is no longer marked *Postponed*.
+- **Sensor charts.** The dashed projection crosses the limit on the right day, and the battery list draws its own again.
+  A rule on an attribute is drawn from the values the task noted, not from the entity's state. A range without
+  data says so and keeps its buttons. A switch with thousands of changes is no longer a flat line.
+- **Notes.** A link into an app always belongs to the note on screen; it could open the one shown before. In one-line notes
+  a date or an ordinal at the start stays ("15. Dezember"), and printed addresses keep their underscores.
+- **Lists.** While selecting, a click on the object's name ticks the row. Bulk actions count and change only what the list
+  shows.
+- **Finding the way.** Back to a deleted task shows its object. What was opened while the panel reloads stays open. After an
+  update of Home Assistant in a hidden tab the panel notices that it is out of date.
+- **Settings.** A switch, a checklist step or a budget the server refused goes back. *Notify anyway* in the vacation preview
+  can be taken back. *Check first* does not answer for a text changed since.
+- **Buttons** nobody could use are gone: *New task* without an object, *Add first task* and *Edit seasonal factors* for
+  people who may only read.
+- **A work sheet opened through a link** (the iOS and macOS apps) says that the manual's pages are printed from the PDF.
+- **The card** takes one person in `filter_users` without a list.
+- **The diagnostics download** leaves out what groups are described as and whose tasks a saved view shows.
+- "Skipped before vacation" is translated, a warranty ends *today* or *in 1 day*, and *1 battery* is singular.
+
+### 📚 Documentation
+
+- The security page says as whom a completion action runs, that template rules are for administrators, and that a print
+  link works for whoever has it, for five minutes.
 
 ## [2.128.0] - 2026-12-20
 

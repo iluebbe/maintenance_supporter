@@ -15,6 +15,15 @@
     ["```\ncode\n```", "code"],
     ["part_number_12 and 2 * 3 * 4", "part_number_12 and 2 * 3 * 4"],
     ["mqtt_user wrote snake_case", "mqtt_user wrote snake_case"],
-    ["5 * a lot", "5 * a lot"]
+    ["5 * a lot", "5 * a lot"],
+    ["15. Dezember: Öl nachgefüllt", "15. Dezember: Öl nachgefüllt"],
+    ["2) attempt worked", "2) attempt worked"],
+    ["Kosten 12. Januar\n3. Rate", "Kosten 12. Januar 3. Rate"],
+    ["- oil\n- 15. Dezember\n2. Versuch", "oil, 15. Dezember 2. Versuch"],
+    ["1. first\n\n2. second\ndone", "first second done"],
+    ["3. Rate\nbezahlt\n4. Rate", "3. Rate bezahlt 4. Rate"],
+    ["https://drive.example/file/1a__Qx7__f/view", "https://drive.example/file/1a__Qx7__f/view"],
+    ["**See** https://x.example/_media_/a*b*.pdf, _now_", "See https://x.example/_media_/a*b*.pdf, now"],
+    ["**https://x.example/__s__/p** and *<https://y.example/_a_>*", "https://x.example/__s__/p and https://y.example/_a_"]
   ]
 }

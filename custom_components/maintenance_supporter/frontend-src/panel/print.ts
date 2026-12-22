@@ -126,6 +126,7 @@ export async function printTaskWorksheet(host: PrintHost, entryId: string, taskI
       scanComplete: t("worksheet_scan_complete", L),
       manualExcerpt: t("worksheet_manual_excerpt", L),
       pages: t("worksheet_pages", L),
+      excerptApart: t("worksheet_excerpt_apart", L),
       printedOn: t("worksheet_printed", L),
       never: t("worksheet_never", L),
       typeLabel: (ty: string) => t(ty, L),
@@ -140,18 +141,20 @@ export async function printTaskWorksheet(host: PrintHost, entryId: string, taskI
     const partsLines = (task.consumes_parts || []).map((link) =>
       describePartLink(link, obj.entry_id, host._objects, L),
     );
-    const html = buildTaskWorksheetHtml(
+    const sheet = (pages: WorksheetExcerpt | null) => buildTaskWorksheetHtml(
       task, obj.object.name, labels,
       (iso) => formatDate(iso, L),
       (tk) => scheduleFact(tk, L).value,
       qrView?.svg_data_uri || null,
       qrComplete?.svg_data_uri || null,
-      excerpt,
+      pages,
       new Date().toISOString(),
       partsLines,
       taskRef(obj.object, task),
     );
-    openHtmlInNewTab(html, tab, L, host.hass);
+    // Without a tab the sheet comes back from the server, where it may run no
+    // script: the manual's pages were missing there without a word.
+    openHtmlInNewTab(sheet(excerpt), tab, L, host.hass, () => sheet(excerpt && { ...excerpt, vendorBase: undefined }));
     shown = true;
   } finally {
     if (!shown) tab?.close();

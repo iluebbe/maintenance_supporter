@@ -200,7 +200,7 @@ async def ws_unarchive_task(
     # write can't be reverted by a stale whole-map write (the migration-race
     # class, bug audit 2026-07-11).
     store = get_store(hass, entry.entry_id)
-    recurring = not msg.get("undo") and wants_fresh_cycle(td)
+    recurring = not msg.get("undo") and wants_fresh_cycle(td, task_id, entry.data[CONF_TASKS])
     legacy_anchor = False
     if recurring:
         today_iso = dt_util.now().date().isoformat()

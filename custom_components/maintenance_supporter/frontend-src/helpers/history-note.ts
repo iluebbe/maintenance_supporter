@@ -25,6 +25,7 @@ const EXACT: Record<string, string> = {
   "Completed from a mirrored to-do list": "hist_note_todo_mirror",
   "Skipped from notification": "hist_note_skipped_notification",
   "Skipped from dashboard button": "hist_note_skipped_button",
+  "Skipped before vacation": "hist_note_skipped_vacation",
   "Sensor trigger activated": "hist_note_sensor_triggered",
   "Initial value set during task creation": "hist_note_initial",
 };

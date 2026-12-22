@@ -247,6 +247,9 @@ describe("task-detail renderer", () => {
     const badge = postponed.querySelector(".postponed-badge");
     expect(badge, "postponed badge").to.exist;
     expect(badge!.textContent).to.match(/2026|20/);
+    // A failed result brought it forward (bug audit 2026-12-22, R4).
+    const forward = mount(task({ due_override: "2026-06-20" }), ctx({ broughtForward: true }));
+    expect(forward.querySelectorAll(".postponed-badge").length).to.equal(0);
   });
 
   it("tab bar switches via setActiveTab; history tab renders the timeline", () => {
@@ -308,6 +311,13 @@ describe("task-detail renderer", () => {
       .find((a) => a.textContent?.includes("Pool Pump")) as HTMLElement | undefined;
     expect(link, "manual row rendered").to.exist;
     expect(link!.getAttribute("href")).to.equal("https://vendor.example/manual");
+  });
+
+  it("offers the seasonal factors for editing only to who may write (audit 2026-12-22)", () => {
+    const features = { ...ctx().features, seasonal: true };
+    const seasonal = task({ seasonal_factors: Array(12).fill(1.1) } as Partial<MaintenanceTask>);
+    const offered = (isOperator: boolean) => !!mount(seasonal, ctx({ features, isOperator })).querySelector(".seasonal-actions");
+    expect([offered(false), offered(true)]).to.deep.equal([true, false]);
   });
 
   it("checklist ticks render from progress and fire setChecklistItem (#73)", () => {

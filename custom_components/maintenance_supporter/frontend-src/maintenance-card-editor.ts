@@ -28,7 +28,8 @@ export class MaintenanceSupporterCardEditor extends LitElement {
   }
 
   setConfig(config: CardConfig): void {
-    this._config = { ...config };
+    // As the card reads it: one person written as a text is a list of one.
+    this._config = config.filter_users ? { ...config, filter_users: ([] as string[]).concat(config.filter_users) } : { ...config };
   }
 
   updated(changedProps: Map<string, unknown>): void {

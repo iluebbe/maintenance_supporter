@@ -15,6 +15,37 @@ export type CompletionActionsHost = HostOf<
   | "_actionTargetEntity" | "_actionTargetInitial" | "_actionTargetStored" | "_actionTestError"
   | "_actionTesting" | "_actionTestResult" | "completionActionsEnabled" | "hass" | "_lang" | "_testAction"
 >;
+type ActionDataHost = HostOf<"_actionData" | "_actionDataJsonFallback" | "_actionService" | "hass" | "_lang">;
+
+/** The data typed as JSON: null when it is not an object. */
+function typedActionData(text: string): Record<string, unknown> | null {
+  try {
+    const parsed: unknown = JSON.parse(text);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed as Record<string, unknown> : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The JSON text belongs to a service without described fields; one with
+ *  fields has its form, and a text left over from the service before (or
+ *  from one that was cleared) does not count. */
+function shownActionJson(host: ActionDataHost): string {
+  return serviceSchema(host) || !host._actionService.trim() ? "" : host._actionDataJsonFallback.trim();
+}
+
+/** Why the action's data cannot be saved (it was dropped without a word). */
+export function actionDataError(host: ActionDataHost): string | null {
+  const text = shownActionJson(host);
+  if (!text || typedActionData(text)) return null;
+  return t("err_invalid_value", host._lang).replace("{field}", () => t("on_complete_action_data", host._lang));
+}
+
+/** The data the action is saved with: the typed JSON, else the fields. */
+export function buildActionData(host: ActionDataHost): Record<string, unknown> {
+  const text = shownActionJson(host);
+  return (text ? typedActionData(text) : null) ?? { ...host._actionData };
+}
 
 // v1.3.0: fire the configured action immediately so the user can verify
 // it works before saving the task. Doesn't persist anything.
@@ -80,6 +111,9 @@ export function checkCompletionAction(host: CompletionActionsHost): { error: str
     }
   }
 
+  const dataError = actionDataError(host);
+  if (dataError !== null) return { error: dataError, showMs: 8000 };
+
   // All checks passed — configuration is valid. The action will fire
   // when the task is marked complete (not now).
   return { error: null, showMs: 5000 };
@@ -89,7 +123,7 @@ export function checkCompletionAction(host: CompletionActionsHost): { error: str
 // `fields` map into the schema shape ha-form expects. Returns null when
 // the service is unknown or has no fields metadata — caller falls back
 // to a free-form JSON textfield.
-export function serviceSchema(host: CompletionActionsHost): Array<{
+export function serviceSchema(host: HostOf<"_actionService" | "hass">): Array<{
   name: string;
   required: boolean;
   selector: Record<string, unknown>;

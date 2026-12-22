@@ -3,10 +3,10 @@
  *  fetches the live aggregate over Battery Notes and offers the mark-replaced
  *  action — the fleet's one surface, instead of 30-70 per-battery tasks. */
 
-import { css, html, LitElement, nothing } from "lit";
+import { css, html, LitElement, nothing, svg } from "lit";
 import { property, state } from "lit/decorators.js";
 
-import { t, ensureLocale, langOf, formatDate, formatNumber, syncLocaleFromHass } from "../styles";
+import { t, countText, ensureLocale, langOf, formatDate, formatNumber, syncLocaleFromHass } from "../styles";
 import { reuseWaitingText } from "../helpers/part-reuse";
 import { LS_KEYS, lsGet, lsSet } from "../helpers/storage-keys";
 import { runWs } from "../helpers/ws-run";
@@ -440,7 +440,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
       <line class="bf-spark-th" x1="0" y1=${yTh} x2=${W} y2=${yTh}></line>
       <polyline class="bf-spark-line" points=${line}></polyline>
       ${projEnd !== null
-        ? html`<line
+        ? svg`<line
             class="bf-spark-proj"
             x1=${px(x(tLast))}
             y1=${px(y(vLast))}
@@ -805,7 +805,7 @@ export class MaintenanceBatteryFleetSection extends LitElement {
             `
           : nothing}
         ${this._renderExcluded(ov, L)}
-        <div class="bf-total">${t("battery_fleet_total", L).replace("{n}", String(ov.total))}</div>
+        <div class="bf-total">${countText("battery_fleet_total", "battery_fleet_total_one", ov.total, L)}</div>
       </div>
     `;
   }

@@ -43,6 +43,15 @@ export function primaryTriggerEntity(tc: TriggerConfig | null | undefined): stri
   return triggerEntityIds(tc)[0];
 }
 
+/** The sensor whose recorded series tells of the rule, or undefined. The
+ *  recorder's statistics and states are the entity's STATE: a rule on an
+ *  attribute (a thermostat's current_temperature) drew "off" and "heat" as a
+ *  line at 0 under its limit of 25 (bug audit 2026-12-22). It is drawn from
+ *  the values the task noted itself. */
+export function seriesEntity(tc: TriggerConfig | null | undefined): string | undefined {
+  return tc?.attribute ? undefined : primaryTriggerEntity(tc);
+}
+
 /** The unit of the sensor a single-source trigger watches: its state's,
  *  else the one the backend reported. The sensor rule's chart, the history
  *  and the trace show a firing's value with it. */

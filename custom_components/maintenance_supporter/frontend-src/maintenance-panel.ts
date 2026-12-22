@@ -104,7 +104,7 @@ import { expiryChipStyles } from "./helpers/part-expiry";
 import { ancestorsOf, nests, objectPath } from "./helpers/object-tree";
 import { renderStatusBadge, type StatusLike } from "./renderers/status";
 import { haToast } from "./helpers/toast";
-import { isCounterTrigger, miniSeriesKey, primaryTriggerEntity } from "./helpers/trigger-entities";
+import { isCounterTrigger, miniSeriesKey, seriesEntity } from "./helpers/trigger-entities";
 import { fetchTaskHistory } from "./helpers/task-history-fetch";
 import { buildHistoryEntryDraft } from "./helpers/history-draft";
 import { runWs } from "./helpers/ws-run";
@@ -616,6 +616,9 @@ export class MaintenanceSupporterPanel extends LitElement {
       this._unsub = null;
     }
     this._dataLoaded = false;
+    // Out of a hidden tab and back in, Home Assistant may have been updated
+    // and restarted: nobody listened meanwhile, so the version is asked anew.
+    this._staleChecked = false;
     this._watchConnection(null);
     // Pending timers must not fire into a detached element (bug audit
     // 2026-09-12). The controllers end theirs, and the listeners they set
@@ -623,6 +626,9 @@ export class MaintenanceSupporterPanel extends LitElement {
     clearTimeout(this._listSearchTimer);
     this._statsService?.clearCache();
     this._statsService = null;
+    // The service knows which series are the recorder's states; a new one
+    // knows nothing of these.
+    this._detailStatsData = new Map();
   }
 
   /** Home Assistant hands the panel a new `hass` on every state change in
@@ -799,6 +805,8 @@ export class MaintenanceSupporterPanel extends LitElement {
     // history edit) — the truncated list payload can't tell, so refetch.
     if (this._detailOpen()) {
       this._fetchFullHistory(this._selectedEntryId!, this._selectedTaskId!);
+      // Put back into the page, a docked task has lost its series.
+      if (!this._detailStatsData.size) this._fetchRuleStats(this._getTask(this._selectedEntryId!, this._selectedTaskId!));
     }
     // Battery Fleet availability (batteries present + not yet set up).
     // The slim status check, NOT the overview: the full overview runs the
@@ -861,11 +869,12 @@ export class MaintenanceSupporterPanel extends LitElement {
   private _detailStatsSeq = new Map<string, number>();
 
   private async _fetchDetailStats(entityId: string, isCounter: boolean): Promise<void> {
-    if (!this._statsService) return;
+    const service = this._statsService;
+    if (!service) return;
     const seq = (this._detailStatsSeq.get(entityId) ?? 0) + 1;
     this._detailStatsSeq.set(entityId, seq);
-    const points = await this._statsService.getDetailStats(entityId, isCounter, this._chartRangeDays);
-    if (this._detailStatsSeq.get(entityId) !== seq) return;
+    const points = await service.getDetailStats(entityId, isCounter, this._chartRangeDays);
+    if (this._detailStatsSeq.get(entityId) !== seq || this._statsService !== service) return;
     const updated = new Map(this._detailStatsData);
     updated.set(entityId, points);
     this._detailStatsData = updated;
@@ -896,7 +905,7 @@ export class MaintenanceSupporterPanel extends LitElement {
     if (!tc) return;
     // The state timeline and the runtime bars load their sensors themselves;
     // a row of a state, code or runtime rule draws no trend (hasTrend).
-    const entityId = drawsItself(tc) ? undefined : primaryTriggerEntity(tc);
+    const entityId = drawsItself(tc) ? undefined : seriesEntity(tc);
     if (entityId) this._fetchDetailStats(entityId, isCounterTrigger(tc));
     for (const s of ruleSensors(tc)) {
       if (s.entityId !== entityId && hasTrend(s.cond)) void this._fetchDetailStats(s.entityId, isCounterTrigger(s.cond));
@@ -913,7 +922,7 @@ export class MaintenanceSupporterPanel extends LitElement {
       ? this._getTask(this._selectedEntryId, this._selectedTaskId)
       : null;
     // The state timeline and the runtime bars load their own range.
-    const entityId = drawsItself(task?.trigger_config) ? undefined : primaryTriggerEntity(task?.trigger_config);
+    const entityId = drawsItself(task?.trigger_config) ? undefined : seriesEntity(task?.trigger_config);
     if (entityId) {
       // Drop the stale-range series so the chart shows its loading state.
       const updated = new Map(this._detailStatsData);
@@ -938,7 +947,7 @@ export class MaintenanceSupporterPanel extends LitElement {
     for (const obj of this._objects) {
       for (const task of obj.tasks) {
         // The battery fleet's row shows "N to replace", not a sparkline.
-        const entityId = task.battery_fleet_task ? undefined : primaryTriggerEntity(task.trigger_config);
+        const entityId = task.battery_fleet_task ? undefined : seriesEntity(task.trigger_config);
         if (!entityId) continue;
         entities.push({ entityId, isCounter: isCounterTrigger(task.trigger_config) });
       }
@@ -1195,6 +1204,7 @@ export class MaintenanceSupporterPanel extends LitElement {
    *  pushed — that one is taken over instead (see the deep-link
    *  controller's onLocationChanged). */
   private _pushPanelState(view: View, entryId?: string | null, taskId?: string | null, areaId?: string | null): void {
+    this._links.opened();
     const state = { msp_view: view, msp_entry: entryId || null, msp_task: taskId || null, msp_area: areaId || null };
     if (this._links.inPlace) history.replaceState(state, "");
     else history.pushState(state, "");
@@ -1202,11 +1212,15 @@ export class MaintenanceSupporterPanel extends LitElement {
 
   /** Handle browser back/forward button. */
   private _onPopState(e: PopStateEvent): void {
-    const s = e.state as PanelState | null;
-    if (!s?.msp_view) {
+    const entry = e.state as PanelState | null;
+    if (!entry?.msp_view) {
       // No panel state → we're leaving the panel, let HA handle it
       return;
     }
+    // Back in the middle of a reload: the load ends on the entry stepped to.
+    if (this._links.reloadState) this._links.reloadState = entry;
+    // Back onto a task deleted since read "Task not found." and nothing else.
+    const s = this._links.stillThere(entry);
     // A dialog of Home Assistant's own (the date picker opened from the
     // complete dialog, an entity's more-info) puts an entry on the history
     // and steps back off it when it closes. That lands on the entry of the
@@ -1580,6 +1594,7 @@ export class MaintenanceSupporterPanel extends LitElement {
     const objectDock = this._objectSplitActive() && entryId === this._selectedEntryId;
     if (objectDock) history.replaceState({ ...(history.state as PanelState | null), msp_task: taskId }, "");
     if (this._splitActive() || objectDock) {
+      this._links.opened(true);
       this._selectedEntryId = entryId;
       this._selectedTaskId = taskId;
       this._activeTab = "overview";
@@ -2163,13 +2178,13 @@ export class MaintenanceSupporterPanel extends LitElement {
 
   /** #73: persist one checklist tick. Sends the FULL current state (the
    *  server replaces, not merges — idempotent) and reloads so the progress
-   *  header and any other open surface agree. */
-  _setChecklistItem(entryId: string, taskId: string, item: string, done: boolean): Promise<void> {
+   *  header and any other open surface agree. False: the server refused. */
+  _setChecklistItem(entryId: string, taskId: string, item: string, done: boolean): Promise<boolean> {
     const key = `${entryId}/${taskId}`;
     this._checklistPending.set(key, { ...(this._checklistPending.get(key) ?? {}), [item]: done });
     const run = this._checklistChain.then(async () => {
       const task = this._getObject(entryId)?.tasks.find((x) => x.id === taskId);
-      if (!task) return;
+      if (!task) return false;
       const pending = this._checklistPending.get(key) ?? {};
       const state: Record<string, boolean> = {};
       // #139: a phased task ticks the checklist of the phase currently due.
@@ -2177,7 +2192,7 @@ export class MaintenanceSupporterPanel extends LitElement {
       for (const step of steps) {
         state[step] = step in pending ? pending[step] : (task.checklist_progress?.[step] ?? false);
       }
-      await this._runAction({
+      const res = await this._runAction({
         type: "maintenance_supporter/task/checklist_progress",
         entry_id: entryId, task_id: taskId, checklist_state: state,
       });
@@ -2190,6 +2205,8 @@ export class MaintenanceSupporterPanel extends LitElement {
         }
         if (Object.keys(now).length === 0) this._checklistPending.delete(key);
       }
+      // A tick that went down with an earlier refused send is refused too.
+      return res !== null && state[item] === done;
     });
     this._checklistChain = run.catch(() => undefined);
     return run;

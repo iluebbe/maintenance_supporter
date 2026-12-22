@@ -195,12 +195,12 @@ describe("task-dialog entity pickers (#129)", () => {
     expect(stateForms[1].data.s).to.deep.equal(["off"]);
   });
 
-  it("runtime on-states round-trips the comma string through a multiple state selector", async () => {
+  it("runtime on-states round-trips one state per line through a multiple state selector", async () => {
     const el = await mountSensorBased();
     (el as any)._triggerEntityId = "vacuum.robo";
     (el as any)._triggerEntityIds = ["vacuum.robo"];
     (el as any)._triggerType = "runtime";
-    (el as any)._triggerOnStates = "cleaning, returning";
+    (el as any)._triggerOnStates = "cleaning\nreturning";
     await el.updateComplete;
     const form = [...el.shadowRoot!.querySelectorAll<HaFormLike>("ha-form.state-picker-form")][0];
     expect(form, "on-states selector rendered").to.exist;
@@ -209,7 +209,7 @@ describe("task-dialog entity pickers (#129)", () => {
     expect(form.data.s).to.deep.equal(["cleaning", "returning"]);
     emitValue(form, { s: ["cleaning", "docked"] });
     await el.updateComplete;
-    expect((el as any)._triggerOnStates).to.equal("cleaning, docked");
+    expect((el as any)._triggerOnStates).to.equal("cleaning\ndocked");
   });
 
   it("without an entity the state fields stay plain textfields", async () => {

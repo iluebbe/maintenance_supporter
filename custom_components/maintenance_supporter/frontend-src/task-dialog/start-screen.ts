@@ -3,7 +3,7 @@
 
 import { html, nothing } from "lit";
 import { selectField, selectIsHa } from "../helpers/select-field";
-import { formatNumber, t } from "../styles";
+import { formatNumber, formatRecurrence, t } from "../styles";
 import type { HostOf } from "./host";
 
 /** What this module reads and sets of the dialog. */
@@ -85,7 +85,9 @@ export function renderTemplatePick(host: StartScreenHost, L: string) {
           <ha-icon icon=${tt.schedule_type === "sensor_based" ? "mdi:gauge" : "mdi:calendar-sync"}></ha-icon>
           <span class="chooser-text">
             <span class="chooser-title">${tt.name}</span>
-            <span class="chooser-desc">${tt.template}${tt.interval_days ? html` · ${formatNumber(tt.interval_days, L)} ${t("unit_days", L)}` : nothing}</span>
+            <span class="chooser-desc">${tt.template}${tt.schedule
+              ? html` · ${formatRecurrence({ schedule: tt.schedule }, L)}`
+              : tt.interval_days ? html` · ${formatNumber(tt.interval_days, L)} ${t("unit_days", L)}` : nothing}</span>
           </span>
         </button>`) : html`<div class="chooser-empty">—</div>`}
     </div>`;

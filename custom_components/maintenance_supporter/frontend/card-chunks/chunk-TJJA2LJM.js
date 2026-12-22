@@ -1,4 +1,0 @@
-/*! maintenance_supporter frontend 2.128.0 */
-import{c as $}from"/maintenance_supporter_cardfiles/card-chunks/chunk-LWFOJHU3.js";import{e as a,h as l}from"/maintenance_supporter_cardfiles/card-chunks/chunk-VP75U2J7.js";function b(e,t){let c=t===l,n=c?e.title??l:l;if($("ha-checkbox")){let i=a`<ha-checkbox class=${c?`bare-box ${e.inputCls??""}`:e.inputCls??l} value=${e.value??l} title=${e.title??l} aria-label=${n}
-      .checked=${e.checked} .disabled=${!!e.disabled} @change=${e.onChange}>${t}</ha-checkbox>`;return e.cls?a`<span class=${e.cls}>${i}</span>`:i}let s=a`<input type="checkbox" class=${e.inputCls??l} value=${e.value??l} title=${e.title??l} aria-label=${n}
-    .checked=${e.checked} ?disabled=${!!e.disabled} @change=${e.onChange} />`;return c?e.cls?a`<span class=${e.cls}>${s}</span>`:s:e.boxAfter?a`<label class=${e.cls??l}>${t}${s}</label>`:a`<label class=${e.cls??l}>${s}${t}</label>`}export{b as a};

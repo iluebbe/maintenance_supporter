@@ -1064,6 +1064,17 @@ def reminder_step(task_name: str, part_name: str) -> str | None:
     return None
 
 
+def renamed_reminder(task_name: str, old_part: str, new_part: str, lang: str) -> str | None:
+    """An open reminder's name after its part was renamed, or None for a name
+    of the user's own. Left with the old one it was no longer known as ours,
+    and said *Receive* after the order was cancelled (bug audit 2026-12-22,
+    C4)."""
+    step = reminder_step(task_name, old_part)
+    if step is None or old_part == new_part:
+        return None
+    return receive_task_name(new_part, lang) if step == "receive" else buy_task_name(new_part, lang)
+
+
 def _say_next_step(task: dict[str, Any], part: Mapping[str, Any], on_order: bool, lang: str) -> None:
     """Name an open reminder after its part's next step (#323): *Receive ...*
     while the part is on order, *Buy ...* again when the order fell through.
@@ -1208,6 +1219,15 @@ def reconcile_buy_tasks(
             removed.append(tid)
             del result[tid]
         existing_by_part.pop(part_id, None)
+
+    # An order after the reminder was done (one pack bought, more ordered): the
+    # done one occupied the low episode, so nothing waited for the delivery
+    # (bug audit 2026-12-22, C1). It keeps its history, the order gets its own.
+    for part_id in on_order:
+        done_tid = existing_by_part.get(part_id)
+        if done_tid is not None and is_task_done(result[done_tid]):
+            result[done_tid].pop(PART_REF_FIELD, None)
+            del existing_by_part[part_id]
 
     for part_id in sorted(desired):
         if part_id in existing_by_part:

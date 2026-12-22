@@ -127,6 +127,25 @@ describe("notes: app links through the sanitiser", () => {
   });
 });
 
+describe("notes: two notes that differ only in an address", () => {
+  it("are two contents, so the element is drawn again for the second", async () => {
+    // Lit hands a property on only when its value changed; HA's element
+    // draws only for a new content.
+    const host = await fixture<HTMLElement>(html`<div></div>`);
+    const { render } = await import("lit");
+    const href = () => host.querySelector("ha-markdown")!.shadowRoot!.querySelector("a")!.getAttribute("href");
+    for (const file of ["Feb", "Mar"]) {
+      render(renderNotesMarkdown(`[Invoice](obsidian://open?file=${encodeURIComponent(file)})`), host);
+      await new Promise((r) => setTimeout(r, 80));
+      expect(href()).to.equal(`obsidian://open?file=${encodeURIComponent(file)}`);
+    }
+    const one = protectAppLinks("[Invoice](<obsidian://a (1)>)").content;
+    expect(one).to.not.equal(protectAppLinks("[Invoice](<obsidian://a (2)>)").content);
+    expect(one, "no bracket that would end the link").to.match(/^\[Invoice\]\([^()\s]+\)$/);
+    expect(() => protectAppLinks("[x](obsidian://a\ud83d)"), "half an emoji").to.not.throw();
+  });
+});
+
 describe("documents: an app web link", () => {
   async function mount(url: string) {
     const { hass } = createMockHass({

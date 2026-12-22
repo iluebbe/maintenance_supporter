@@ -21,7 +21,7 @@ import type { TimelineCondition } from "../components/state-timeline";
 import { t, fireMoreInfo, withUnit } from "../styles";
 import { beginsInside, fmtNum, fmtVal, px } from "./chart-utils";
 import { stampMs } from "../helpers/ha-time";
-import { compoundLogic, entityName, isIdleRule, miniSeriesKey, primaryTriggerEntity, ruleSensors, triggerEntityIds, triggerUnit, type RuleSensor } from "../helpers/trigger-entities";
+import { compoundLogic, entityName, isIdleRule, miniSeriesKey, primaryTriggerEntity, ruleSensors, seriesEntity, triggerEntityIds, triggerUnit, type RuleSensor } from "../helpers/trigger-entities";
 import { conditionText } from "../helpers/task-rules";
 import { stateInWords } from "../helpers/state-text";
 import { idleDaysText } from "./progress";
@@ -71,6 +71,13 @@ export function binaryLevel(state: string | null | undefined): 0 | 1 | null {
   if (s === "on" || s === "open" || s === "true") return 1;
   if (s === "off" || s === "closed" || s === "false") return 0;
   return null;
+}
+
+/** Whether a sensor in this state can have a line: a number, on/off, or not
+ *  known right now. */
+function drawableState(state: string | undefined): boolean {
+  if (state === undefined || state === "unavailable" || state === "unknown") return true;
+  return binaryLevel(state) !== null || (state.trim() !== "" && Number.isFinite(Number(state)));
 }
 
 /** One side of a state rule as a 0/1 level: null for any state, undefined
@@ -251,10 +258,11 @@ export function renderSensorTrend(stats: StatisticsPoint[] | undefined, cond: Tr
 /** Whether a sensor row draws the small trend: a state rule watches states
  *  ("Up to date", "Update available"), a threshold on a code ("= 3") a code
  *  and a runtime rule on/off, not readings; their line over days was flat
- *  with a stroke at its end, and the chart below says the same clearly. The
- *  panel loads no series for such rows. */
+ *  with a stroke at its end, and the chart below says the same clearly. An
+ *  attribute has no series (`seriesEntity`). The panel loads none for such
+ *  rows. */
 export function hasTrend(cond: TriggerConfig): boolean {
-  return cond.type !== "state_change" && cond.type !== "runtime" && !isDiscreteThreshold(cond);
+  return !cond.attribute && cond.type !== "state_change" && cond.type !== "runtime" && !isDiscreteThreshold(cond);
 }
 
 /** A sensor as Home Assistant's entities card shows one: its state badge,
@@ -294,7 +302,7 @@ function renderSensorRow(s: RuleSensor, ctx: SparklineContext, task: Maintenance
         <div class="sensor-cond">${conditionText(s.cond, unit, L, (st) => stateInWords(hass, s.entityId, st, s.cond.attribute))}</div>
       </div>
       ${hasTrend(s.cond)
-        ? renderSensorTrend(ctx.detailStatsData.get(s.entityId), s.cond, so ? parseFloat(String(s.cond.attribute ? so.attributes?.[s.cond.attribute] : so.state)) : null)
+        ? renderSensorTrend(ctx.detailStatsData.get(s.entityId), s.cond, so ? parseFloat(String(so.state)) : null)
         : nothing}
       <div class="sensor-state">${state}</div>
     </div>
@@ -488,7 +496,7 @@ function rawStatsPoints(task: MaintenanceTask, ctx: SparklineContext): ChartPoin
   const tc = task.trigger_config;
   if (!tc) return [];
   const triggerType = tc.type || "threshold";
-  const entityId = primaryTriggerEntity(tc) || "";
+  const entityId = seriesEntity(tc) || "";
   // Runtime accumulates hours DERIVED from the entity's on/off time — the
   // entity's own long-term statistics (an on/off ratio, or an unrelated raw
   // sensor value) are NOT that accumulation. Plot only the recorded per-cycle
@@ -629,11 +637,13 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
   // Runtime: the hours per day, not a straight line from 0 to now.
   if (triggerType === "runtime" && ctx.hass && !tc.attribute && entityId) return renderRuntimeBars(task, tc, entityId, ctx);
 
+  // From here on: the sensor whose series is drawn.
+  const seriesId = seriesEntity(tc) || "";
   let points = rawStatsPoints(task, ctx);
   // #141 round 2: a state_change trigger on recorder history draws the
   // trigger's view (alert held / change count), not the raw entity state.
   let stateView: StateChangeView | null = null;
-  if (triggerType === "state_change" && seriesFromHistory(tc, entityId, ctx)) {
+  if (triggerType === "state_change" && seriesFromHistory(tc, seriesId, ctx)) {
     stateView = stateChangeView(points, tc, { since: lastServiceTs(task), current: task.trigger_current_value ?? null });
     if (stateView) points = stateView.points;
   }
@@ -654,18 +664,22 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
   if (ctx.hideOutliers) points = filterOutliers(points);
 
   // Still waiting for the first stats fetch → placeholder with the range chips.
-  const loading = points.length < 2 && !!entityId && ctx.hasStatsService && !ctx.detailStatsData.has(entityId);
-  if (points.length < 2 && !loading) return nothing;
+  const loading = points.length < 2 && !!seriesId && ctx.hasStatsService && !ctx.detailStatsData.has(seriesId);
 
   // Entities without long-term statistics (input_booleans, sensors without a
   // state_class) silently fall back to the sparse maintenance-event values —
   // say so instead of letting the thin chart look broken.
   const statsFetchedEmpty =
-    !!entityId && ctx.detailStatsData.has(entityId) && (ctx.detailStatsData.get(entityId)?.length ?? 0) < 2;
+    !!seriesId && ctx.detailStatsData.has(seriesId) && (ctx.detailStatsData.get(seriesId)?.length ?? 0) < 2;
   // No line for a state change that has neither statistics nor recorder
   // history: the values noted at completions are not the sensor (a straight
   // 1 → 0 across a year); "Show more" opens HA's own history of it instead.
-  if (triggerType === "state_change" && statsFetchedEmpty && !seriesFromHistory(tc, entityId, ctx)) return nothing;
+  if (triggerType === "state_change" && (statsFetchedEmpty || !seriesId) && !seriesFromHistory(tc, seriesId, ctx)) points = [];
+  // The chips are part of the chart: without it there was no way back from a
+  // range that holds nothing, and the range is kept for every task. A sensor
+  // whose state is a text has no line in any range.
+  const noData = points.length < 2 && !loading;
+  if (noData && !(statsFetchedEmpty && drawableState(ctx.hass?.states?.[seriesId]?.state))) return nothing;
 
   // The history fallback can span years; honor the selected window when enough
   // points remain (never crop below a drawable series).
@@ -676,7 +690,7 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
   // statistics ended in summer draws the recorder's last days at 30 days and
   // half a year of statistics at one year.
   const seriesStart = beginsInside(points, ctx.rangeDays, Date.now());
-  const olderStats = entityId ? ctx.statisticsBegin?.get(miniSeriesKey(entityId, ctx.isCounterEntity(tc))) : undefined;
+  const olderStats = seriesId ? ctx.statisticsBegin?.get(miniSeriesKey(seriesId, ctx.isCounterEntity(tc))) : undefined;
   const dataStart = seriesStart !== null && olderStats != null ? Math.min(seriesStart, olderStats) : seriesStart;
   const inRange = points.filter((p) => p.ts >= cutoff);
   if (inRange.length >= 2) points = inRange;
@@ -749,6 +763,7 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
   return html`
     <maintenance-trigger-chart
       .points=${loading ? [] : points}
+      .noData=${noData}
       .events=${events}
       .unit=${unit}
       .lang=${ctx.lang}
@@ -757,7 +772,7 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
       .targetValue=${targetValue}
       .targetMark=${targetMark}
       .forceZero=${forceZero}
-      .dataStart=${dataStart}
+      .dataStart=${noData ? null : dataStart}
       .integerTicks=${triggerType === "state_change"}
       .projection=${projection}
       .rangeDays=${ctx.rangeDays}
@@ -767,16 +782,16 @@ function renderChart(task: MaintenanceTask, unit: string, ctx: SparklineContext)
       @outlier-toggle=${(e: CustomEvent<{ hide: boolean }>) => ctx.setHideOutliers(e.detail.hide)}
     ></maintenance-trigger-chart>
     ${(() => {
-      if (loading) return nothing;
+      if (loading || noData) return nothing;
       // #141: the series came from recorder state history (binary sensors
       // never have long-term statistics) — say so, incl. the shorter window.
-      if (seriesFromHistory(tc, entityId, ctx) && !statsFetchedEmpty) {
+      if (seriesFromHistory(tc, seriesId, ctx) && !statsFetchedEmpty) {
         return html`<div class="chart-note">
           <ha-icon icon="mdi:information-outline"></ha-icon>
           ${t(stateView?.mode === "alarm" ? "chart_history_alarm" : stateView?.mode === "count" ? "chart_history_count" : "chart_history_fallback", ctx.lang)}
         </div>`;
       }
-      if (statsFetchedEmpty) {
+      if (statsFetchedEmpty || (tc.attribute && triggerType !== "runtime")) {
         return html`<div class="chart-note">
           <ha-icon icon="mdi:information-outline"></ha-icon>
           ${t("chart_no_stats", ctx.lang)}

@@ -12,7 +12,8 @@ import { cleanWeekdays } from "../helpers/rotation-turns";
 import { EWA_ALPHA_RANGE, SCHEDULE_OFFSET_MAX_DAYS } from "../helpers/setting-ranges";
 import { applyTypeFields } from "../helpers/trigger-fields";
 import type { TaskPartLink, TriggerConfig } from "../types";
-import { draftToCondition, endsByItself, keptDueDate, mirrorChoiceOf, ownRuleFields, typeFieldsOf } from "./form-state";
+import { buildActionData } from "./completion-actions";
+import { draftToCondition, endsByItself, keptDueDate, keptSchedule, mirrorChoiceOf, ownRuleFields, typeFieldsOf } from "./form-state";
 import type { TaskForm } from "./form-state";
 import type { HostOf } from "./host";
 import { CALENDAR_KINDS, SCHEDULE_TIME_KINDS } from "./vocab";
@@ -70,13 +71,19 @@ export function buildSavePayload(form: TaskForm): Record<string, unknown> {
       // flat interval fields; the backend carries them onto the interval it
       // derives from the flat fields (they can't be expressed flatly).
       // Always send an authoritative nested schedule for interval tasks so
-      // an edit that clears season/ends actually clears them.
-      if (form._scheduleType === "time_based") {
-        data.schedule = { kind: "interval", ...recurrenceExtras(form) };
+      // an edit that clears season/ends actually clears them. Beside a
+      // sensor rule too: the server dropped them from a message without.
+      data.schedule = { kind: "interval", ...recurrenceExtras(form) };
+    } else {
+      if (form._taskId) {
+        data.interval_days = null;
+        data.interval_anchor = "completion";
       }
-    } else if (form._taskId) {
-      data.interval_days = null;
-      data.interval_anchor = "completion";
+      // The weekday or monthly schedule beside a sensor rule goes back as it
+      // was loaded: the form has no fields for it, and it was gone after any
+      // save.
+      const kept = keptSchedule(form);
+      if (kept) data.schedule = { ...kept };
     }
   }
 
@@ -358,6 +365,8 @@ export function previewScheduleDict(form: TaskForm): Record<string, unknown> | n
   }
   const every = parseInt(form._intervalDays, 10);
   if (keptDueDate(form)) return { kind: "one_time", due_date: keptDueDate(form) };
+  const kept = keptSchedule(form);
+  if (kept) return { ...kept };
   if (form._scheduleType === "manual" || !every || every <= 0) return null;
   return {
     kind: "interval",
@@ -366,21 +375,6 @@ export function previewScheduleDict(form: TaskForm): Record<string, unknown> | n
     anchor: form._intervalAnchor,
     ...recurrenceExtras(form),
   };
-}
-
-// v1.3.1: derive the data dict from either the schema-driven _actionData
-// (preferred) or the JSON fallback textfield. Returns {} on any parse
-// problem so the caller still gets a usable empty object.
-export function buildActionData(form: HostOf<"_actionData" | "_actionDataJsonFallback">): Record<string, unknown> {
-  if (form._actionDataJsonFallback.trim()) {
-    try {
-      const parsed = JSON.parse(form._actionDataJsonFallback);
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-        return parsed as Record<string, unknown>;
-      }
-    } catch { /* fallthrough to ha-form data */ }
-  }
-  return { ...form._actionData };
 }
 
 /** Environmental entity lives in adaptive_config (Store-managed), so it has

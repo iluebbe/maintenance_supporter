@@ -5,6 +5,7 @@
 
 import { html, nothing } from "lit";
 import { taskRef } from "../helpers/reference";
+import { t } from "../styles";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { SparklineContext } from "../renderers/sparkline";
 import type { HistoryContext } from "../renderers/history";
@@ -12,7 +13,7 @@ import type { TaskDetailContext } from "../renderers/task-detail";
 import { isCounterTrigger, isStateRule, triggerUnit } from "../helpers/trigger-entities";
 import { readingSlotDelta } from "../helpers/reading-slots";
 import { buyTaskPart } from "../helpers/part-order";
-import { waitsForName } from "../helpers/result-check";
+import { broughtForward, waitsForName } from "../helpers/result-check";
 import { type PrintHost, printTaskWorksheet } from "./print";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
 
@@ -125,6 +126,7 @@ export function taskDetailCtx(host: TaskDetailHost, entryId = host._selectedEntr
     isOperator: host._isOperator,
     buyPart: obj ? buyTaskPart([obj], entryId, obj.tasks.find((tk) => tk.id === taskId)) : null,
     waitsFor: waitsForName(obj?.tasks.find((tk) => tk.id === taskId), obj?.tasks),
+    broughtForward: broughtForward(taskId, obj?.tasks),
     partOrder: () => { void host._partOrderAction(entryId, taskId); },
     actionLoading: host._actionLoading,
     moreMenuOpen: host._moreMenuOpen,
@@ -171,7 +173,7 @@ export function taskDetailCtx(host: TaskDetailHost, entryId = host._selectedEntr
 export function renderTaskDetail(host: TaskDetailHost) {
   if (!host._selectedEntryId || !host._selectedTaskId) return nothing;
   const task = host._getTask(host._selectedEntryId, host._selectedTaskId);
-  if (!task) return html`<p>Task not found.</p>`;
+  if (!task) return html`<p>${t("ws_err_not_found", host._lang)}</p>`;
   const fh = host._fullHistory;
   const detailTask =
     fh && fh.entryId === host._selectedEntryId && fh.taskId === host._selectedTaskId && fh.entries.length > (task.history || []).length

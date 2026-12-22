@@ -244,7 +244,10 @@ export function renderCalOffsetField(host: ScheduleHost) {
  *  calendar) kinds, where both apply. */
 export function renderRecurrenceExtras(host: ScheduleHost) {
   const L = host._lang;
-  const recurring = host._scheduleType === "time_based" || CALENDAR_KINDS.includes(host._scheduleType);
+  // The safety interval of a sensor rule keeps them too: saved, but not shown,
+  // nobody could take them off.
+  const recurring = host._scheduleType === "time_based" || CALENDAR_KINDS.includes(host._scheduleType)
+    || (host._scheduleType === "sensor_based" && parseInt(host._intervalDays, 10) > 0);
   if (!recurring) return nothing;
   const months = monthNames(L);
   return html`

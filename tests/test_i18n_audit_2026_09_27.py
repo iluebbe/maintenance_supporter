@@ -88,6 +88,8 @@ def test_every_backend_history_note_is_translated_by_the_frontend() -> None:
         ("coordinator_lifecycle.py", r'notes="(Sensor trigger activated)"'),
         ("coordinator_lifecycle.py", r'notes = "(Auto-completed: sensor recovered)"'),
         ("websocket/tasks_crud.py", r'"notes": "(Initial value set during task creation)"'),
+        # sent by the panel itself, stored like the others
+        ("frontend-src/components/settings-view.ts", r'reason: "(Skipped before vacation)"'),
     ):
         found = re.findall(pattern, (COMPONENT / rel).read_text(encoding="utf-8"))
         assert found, (rel, pattern)

@@ -98,18 +98,20 @@ export function renderStatesField(host: FieldsHost, args: {
   `;
 }
 
-/** Multi-state variant for runtime ON-states — keeps the internal
- *  comma-string representation so the save path stays unchanged. */
+/** The states a runtime rule counts: the fields of From and To, but as many
+ *  states as the rule names (the server has no limit for them). */
 export function renderOnStatesField(host: FieldsHost, args: { value: string; entityId: string; onInput: (v: string) => void }) {
   const L = host._lang;
   if (host._entityPickerFallback || !args.entityId) {
     return html`
-      <ms-textfield
-        label="${t("runtime_on_states", L)}"
-        placeholder="on"
-        .value=${args.value}
-        @input=${(e: Event) => args.onInput((e.target as HTMLInputElement).value)}
-      ></ms-textfield>
+      <ms-state-chips
+        class="state-chips on-states"
+        .label=${t("runtime_on_states", L)}
+        .lang=${L}
+        .max=${Infinity}
+        .values=${fieldStates(args.value)}
+        @states-changed=${(e: CustomEvent<{ value: string[] }>) => args.onInput(statesField(e.detail.value))}
+      ></ms-state-chips>
     `;
   }
   return html`
@@ -117,10 +119,10 @@ export function renderOnStatesField(host: FieldsHost, args: { value: string; ent
       class="state-picker-form"
       .hass=${host.hass}
       .schema=${[{ name: "s", selector: { state: { entity_id: args.entityId, multiple: true } } }]}
-      .data=${{ s: (args.value || "").split(",").map((x) => x.trim()).filter(Boolean) }}
+      .data=${{ s: fieldStates(args.value) }}
       .computeLabel=${() => t("runtime_on_states", L)}
       @value-changed=${(e: CustomEvent) =>
-        args.onInput((((e.detail.value as { s?: string[] }).s) || []).join(", "))}
+        args.onInput(statesField((e.detail.value as { s?: StatesValue }).s))}
     ></ha-form>
   `;
 }

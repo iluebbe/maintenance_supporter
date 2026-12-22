@@ -1,2 +1,0 @@
-/*! maintenance_supporter frontend 2.128.0 */
-import{q as n}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-KK277SW7.js";async function d(o,t,a,s){let e=n("delete_object_confirm",s).replace("{name}",()=>a);if(!t)return e;try{let r=(await o.connection.sendMessagePromise({type:"maintenance_supporter/object/delete_preview",entry_id:t}))?.parts_handover;if(!r||!r.parts?.length)return e;let i=n("delete_object_parts_move",s).replace("{parts}",r.parts.join(", ")).replace("{object}",r.new_owner);return`${e} ${i}`}catch{return e}}export{d as a};

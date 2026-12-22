@@ -16,7 +16,7 @@ from homeassistant.util import dt as dt_util
 
 from ...const import CONF_TRIGGER_HOLD_UNTIL_DONE, HISTORY_DETAIL_CHARS, UNAVAILABLE_STATES
 from ...helpers.managed_timer import ManagedTimer
-from ...helpers.state_match import between_selected, norm_state, state_set
+from ...helpers.state_match import between_selected, norm_state, state_set, watched_text
 
 if TYPE_CHECKING:
     from .base_trigger import TriggerHost
@@ -161,7 +161,7 @@ class StateChangeTrigger(BaseTrigger):
             self._unsub_listener = async_track_state_change_event(self.hass, [self.entity_id], self._handle_state_transition)
             return
 
-        self._settle_on(state.state)
+        self._settle_on(watched_text(state, self.attribute))
 
         # Register state change listener (override base: we handle events differently)
         self._unsub_listener = async_track_state_change_event(self.hass, [self.entity_id], self._handle_state_transition)
@@ -345,7 +345,7 @@ class StateChangeTrigger(BaseTrigger):
             return
         # Safety net: only commit while the state still holds.
         live = self.hass.states.get(self.entity_id)
-        if live is None or not self._still_holds(pending, live.state):
+        if live is None or not self._still_holds(pending, watched_text(live, self.attribute)):
             self._persist_runtime_soon()
             return
         _LOGGER.debug(
@@ -411,7 +411,7 @@ class StateChangeTrigger(BaseTrigger):
             # Entity removed from state machine
             return
 
-        new_val = new_state.state
+        new_val = watched_text(new_state, self.attribute)
 
         # Entity appeared for the first time (old_state=None)
         if old_state is None:
@@ -435,7 +435,7 @@ class StateChangeTrigger(BaseTrigger):
                 self._settle_on(new_val)
             return
 
-        old_val = old_state.state
+        old_val = watched_text(old_state, self.attribute)
 
         # Handle unavailable/unknown with log-once pattern
         if new_val in UNAVAILABLE_STATES:

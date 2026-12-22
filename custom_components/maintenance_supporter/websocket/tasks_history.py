@@ -263,6 +263,7 @@ async def ws_update_history_entry(
         mark_link_bases(hass, entry, cast("HistoryEntry", patched), previous=old_used)
 
     before = list(history)
+    done_before = store.get_last_performed(task_id)
     history[target_index] = patched
     store.set_history(task_id, history)
 
@@ -281,6 +282,8 @@ async def ws_update_history_entry(
 
     # Save + budget cache + immediate refresh so the UI reflects the change.
     await async_commit_store(rd, budget=True)
+    if rd.coordinator and store.get_last_performed(task_id) != done_before:
+        await rd.coordinator.async_done_day_moved(task_id)
 
     connection.send_result(
         msg["id"],
@@ -332,6 +335,7 @@ async def ws_delete_history_entry(
         return
     removed = history[index]
     remaining = history[:index] + history[index + 1 :]
+    done_before = store.get_last_performed(task_id)
     store.set_history(task_id, remaining)
     # Nothing left to anchor the cycle on → the task reads as never performed
     # until its next completion (the static config's own last_performed, if
@@ -347,6 +351,8 @@ async def ws_delete_history_entry(
     if parts_touched:
         await async_commit_parts_edit(hass, parts_touched)
     await async_commit_store(rd, budget=True)
+    if rd.coordinator and store.get_last_performed(task_id) != done_before:
+        await rd.coordinator.async_done_day_moved(task_id)
     connection.send_result(msg["id"], {"success": True, "remaining": len(remaining), "parts_returned": bool(parts_touched)})
 
 

@@ -473,6 +473,41 @@ async def test_templates_ws_lists_what_creating_it_here_makes(hass: HomeAssistan
     assert mot["interval_days"] == 365
 
 
+async def test_templates_ws_carries_the_schedule_and_the_note(hass: HomeAssistant) -> None:
+    """D2 (bug audit 2026-12-22): the task dialog's "From a template" made
+    "every 365 days" of a fixed date and lost season and note: the answer
+    carried the plain interval only. It is what creating the template here
+    writes, months mirrored."""
+    hass.config.latitude, hass.config.longitude = -37.81, 144.96  # Melbourne: a winter, southern
+    g = make_global_entry(hass)
+    await setup_integration(hass, g)
+    conn = make_ws_connection()
+    await call_ws_handler(ws_get_templates, hass, conn, {"id": 1, "type": "maintenance_supporter/templates", "language": "de"})
+    lawn = next(t for t in assert_ws_success(conn)["templates"] if t["id"] == "garden_lawn")
+    conn = make_ws_connection()
+    await call_ws_handler(
+        ws_create_from_template,
+        hass,
+        conn,
+        {"id": 2, "type": "maintenance_supporter/object/from_template", "template_id": "garden_lawn", "language": "de"},
+    )
+    entry_id = assert_ws_success(conn)["entry_id"]
+    await hass.async_block_till_done()
+    created = {t["name"]: t for t in hass.config_entries.async_get_entry(entry_id).data[CONF_TASKS].values()}
+    assert {t["name"] for t in lawn["tasks"]} == set(created)
+    dated = 0
+    for task in lawn["tasks"]:
+        assert task["notes"] == created[task["name"]].get("notes"), task["name"]
+        if task["schedule"] is None:
+            assert task["interval_days"] == created[task["name"]]["schedule"].get("every"), task["name"]
+            continue
+        dated += 1
+        stored = created[task["name"]]["schedule"]
+        assert {k: stored[k] for k in task["schedule"]} == task["schedule"], task["name"]
+    assert dated >= 2
+    assert any(t["schedule"] == {"kind": "day_of_month", "day": 15, "months": [10]} for t in lawn["tasks"])
+
+
 async def test_from_template_writes_hemisphere_aware_schedules(hass: HomeAssistant) -> None:
     hass.config.latitude, hass.config.longitude = -37.81, 144.96  # Melbourne: a winter, southern
     g = make_global_entry(hass)

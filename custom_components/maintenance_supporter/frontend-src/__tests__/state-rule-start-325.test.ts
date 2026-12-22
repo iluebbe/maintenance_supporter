@@ -67,6 +67,7 @@ describe("D#325: when a state rule starts due", () => {
     expect(sensorStartingDue(STATES, draft(), opened({ to: ["empty"] }))).to.equal(RINSE);
     expect(sensorStartingDue(STATES, draft(), opened({ from: ["empty"] })), "the From-side was taken out").to.equal(RINSE);
     expect(sensorStartingDue(STATES, draft(), opened({ changes: 3 }))).to.equal(RINSE);
+    expect(sensorStartingDue(STATES, draft(), opened({ attribute: "level" })), "it read an attribute").to.equal(RINSE);
     expect(sensorStartingDue(STATES, draft(), opened({ to: ["empty"], triggered: true }))).to.equal(null);
   });
 

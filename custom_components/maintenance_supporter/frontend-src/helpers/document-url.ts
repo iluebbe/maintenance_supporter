@@ -80,13 +80,16 @@ export async function downloadSignedDocument(hass: HomeAssistant, docId: string,
  * blob address means nothing outside the page that made it. With `hass` the
  * page is left with the server and offered as a link (`offerPrintLink`);
  * without it, or when that fails, a toast says that the page needs a tab
- * (review 2026-12-06, L7f). */
-export function openHtmlInNewTab(html: string, tab: Window | null = null, lang?: string, hass?: HomeAssistant): boolean {
+ * (review 2026-12-06, L7f). `withoutScript`: the page for that way, where
+ * it differs (it runs no script there). */
+export function openHtmlInNewTab(
+  html: string, tab: Window | null = null, lang?: string, hass?: HomeAssistant, withoutScript?: () => string,
+): boolean {
   const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
   const shown = tab && !tab.closed ? tab : window.open(url, "_blank");
   if (!shown) {
     URL.revokeObjectURL(url);
-    if (hass) void offerPrintLink(hass, html, lang || langOf(hass));
+    if (hass) void offerPrintLink(hass, withoutScript?.() ?? html, lang || langOf(hass));
     else sayNoPrintTab(lang);
     return false;
   }

@@ -355,7 +355,7 @@ function renderOverviewRow(host: TaskTableHost, row: TaskRow) {
         ${row.priority === "low" ? html`<span class="priority-badge priority-low" title="${t("priority_low", L)}"><ha-svg-icon .path=${mdiChevronDoubleDown}></ha-svg-icon></span>` : nothing}
       </span>
       <span class="row-head">
-        <span class="cell object-name" @click=${(e: Event) => { e.stopPropagation(); host._showObject(row.entry_id); }}>${row.object_name}</span>
+        <span class="cell object-name" @click=${(e: Event) => { if (host._bulk.mode) return; e.stopPropagation(); host._showObject(row.entry_id); }}>${row.object_name}</span>
         <span class="cell task-name">${host._listRef(row.entry_id, row.task_id)}${renderTaskTitle(row.task_name, row.next_event_titles, row.trigger_detail)}</span>
       </span>
       <span class="task-sub${hasSub ? '' : ' task-sub-empty'}">

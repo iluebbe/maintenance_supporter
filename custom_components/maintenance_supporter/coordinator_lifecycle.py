@@ -33,32 +33,31 @@ from .const import (
     MAX_INTERVAL_DAYS,
     NOTIFIABLE_STATUSES,
     NOTIFICATION_MANAGER_KEY,
-    CompletionResult,
     HistoryEntryType,
     MaintenanceStatus,
 )
-from .coordinator_base import CoordinatorBase, _double_tap_age, _takes_day_suggestion
+from .coordinator_base import _double_tap_age, _takes_day_suggestion
+from .coordinator_follow_up import FollowUpMixin
 from .helpers.assignees import async_refresh_away_users, credited_user, keeps_turn_for, named_person
 from .helpers.completion_requirements import missing_completion_fields, quick_complete_values, unattended_missing_fields
 from .helpers.dates import is_past_dated, local_moment, stamp_instant
-from .helpers.entry_tasks import write_task, write_tasks
+from .helpers.entry_tasks import write_task
 from .helpers.history import completed_entries
 from .helpers.i18n import plain_number
 from .helpers.interval_analyzer import IntervalAnalyzer
 from .helpers.notification_manager import NotificationManager, SentMarks
 from .helpers.parts import MAX_PART_COST, PART_REF_FIELD, on_hand
 from .helpers.parts_cost import COST_BASIS_USE, annotate_completion, averaged_price, part_cost_mode, parts_cost_mode
-from .helpers.pause import resume_task_data
 from .helpers.phases import effective_field as _phase_effective
 from .helpers.phases import task_label
 from .helpers.reference_numbers import next_history_ref
-from .helpers.result_check import PAUSED_FOR_KEY, clean_result, follow_up_day, on_fail_of, waiting_for
+from .helpers.result_check import clean_result
 from .helpers.rotation_turns import BY_WEEKDAY
 from .helpers.schedule import FLAT_RECURRENCE_KEYS, KIND_INTERVAL, Schedule, read_legacy_fields
 from .helpers.task_trace import KIND_DONE_WHEN
 from .helpers.task_trace import record as record_trace
 from .models.maintenance_task import MaintenanceTask
-from .models.shapes import OnFail, ReadingValue, UsedPart
+from .models.shapes import ReadingValue, UsedPart
 from .parts_runtime import async_handle_completion_parts, ordered_packages, part_link_name
 
 # The coordinator's one logger, under the old module's name (see coordinator_base).
@@ -101,7 +100,7 @@ def _recorded_tap_age(task_data: Mapping[str, Any], entry_type: str, before: dat
     return age if 0 <= age < MANUAL_COMPLETION_DEDUP_SECONDS else None
 
 
-class LifecycleMixin(CoordinatorBase):
+class LifecycleMixin(FollowUpMixin):
     """Completion, skip, reset, postpone and undo of a task."""
 
     def _window_open(self, task_id: str, task: Mapping[str, Any]) -> bool:
@@ -737,86 +736,7 @@ class LifecycleMixin(CoordinatorBase):
         # this one to be done. The last step: it may ask for a reload of the
         # object, and nothing of this completion is left to run under it.
         if is_latest:
-            await self._async_apply_result_follow_ups(task_id, merged[task_id], answer)
-
-    async def _async_apply_result_follow_ups(self, task_id: str, completed: Mapping[str, Any], result: str | None) -> None:
-        """D#321, after a completion that closed the task's cycle
-        (helpers/result_check): a failed result makes the task's follow-up
-        task due and pauses the tasks that wait for it; the completion of a
-        task others waited for starts those again, each with a fresh cycle
-        from today (the rule of every resume). A skip does the second half
-        (``result`` None).
-
-        Best effort, like the parts: the completion is recorded, and what
-        goes wrong here is logged, not raised at whoever completed.
-        """
-        try:
-            today = dt_util.now().date()
-            reload = False
-            rule = on_fail_of(completed, own_id=task_id) if result == CompletionResult.FAILED else None
-            if rule is not None and await self._async_make_due(rule["due"], today):
-                reload = self._pause_for(task_id, rule)
-            # Read afresh, and written with nothing awaited in between. The
-            # tasks paused just now are not among them: they wait for the
-            # follow-up task, which is another one.
-            tasks = self.entry.data.get(CONF_TASKS) or {}
-            waiting = waiting_for(tasks, task_id)
-            if waiting:
-                write_tasks(
-                    self.hass,
-                    self.entry,
-                    {tid: resume_task_data(tid, dict(tasks[tid]), self._store, today.isoformat()) for tid in waiting},
-                )
-                await self._store.async_save()
-                reload = True
-            if reload:
-                # A paused sensor task has no triggers and a resumed one needs
-                # them: only a reload takes them down or wires them.
-                self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
-        except Exception:
-            _LOGGER.exception("What follows the completion of task %s failed", task_id)
-
-    async def _async_make_due(self, follow_id: str, today: date) -> bool:
-        """Make the task *follow_id* due at once (D#321). False when there is
-        nothing to make due: it is gone, retired, disabled, paused, or a
-        one-time task that is done.
-
-        A task that is due already keeps its date: one overdue since last
-        week is not "due today". The date is a postponement to today, so the
-        task's next completion returns it to its own rhythm.
-        """
-        data = self._get_merged_tasks_data().get(follow_id)
-        if data is None or self._is_inert(data):
-            return False
-        follow = MaintenanceTask.from_dict(data)
-        if follow.is_done:
-            return False
-        day = follow_up_day(follow.last_performed, today)
-        due = follow.next_due
-        if due is not None and due <= day:
-            return True
-        follow.due_override = day.isoformat()
-        # Only the date moves, as for a postponement: no reset signal.
-        await self._persist_and_signal_task_change(follow_id, follow, occurrence_done=False)
-        return True
-
-    def _pause_for(self, task_id: str, rule: OnFail) -> bool:
-        """Pause the tasks *rule* names until its follow-up task is done
-        (D#321); True when one was paused. Read and written in one go."""
-        tasks = self.entry.data.get(CONF_TASKS) or {}
-        wanted = [*rule.get("pause", []), *([task_id] if rule.get("pause_self") else [])]
-        now_iso = dt_util.now().isoformat()
-        paused: dict[str, dict[str, Any]] = {}
-        for tid in wanted:
-            stored = tasks.get(tid)
-            # One that is gone or retired has nothing to pause, and a pause
-            # somebody set stays theirs: it does not end with the follow-up.
-            if not isinstance(stored, Mapping) or stored.get("archived_at") is not None or stored.get("paused_at") is not None:
-                continue
-            paused[tid] = {**stored, "paused_at": now_iso, "paused_until": None, PAUSED_FOR_KEY: rule["due"]}
-        if paused:
-            write_tasks(self.hass, self.entry, paused)
-        return bool(paused)
+            await self._async_apply_result_follow_ups(task_id, merged[task_id], effective_ts, answer)
 
     async def async_auto_complete_on_recovery(
         self, task_id: str, trigger_value: float | None, *, change: dict[str, str] | None = None
@@ -974,6 +894,8 @@ class LifecycleMixin(CoordinatorBase):
                 reset_date=task.last_performed,
             ),
         )
+        # D#321: done on that day, for the tasks that wait for it.
+        await self.async_done_day_moved(task_id)
 
     async def async_postpone_task(self, task_id: str, until: date) -> None:
         """Postpone just the current occurrence to ``until`` (per-occurrence
@@ -1164,7 +1086,7 @@ class LifecycleMixin(CoordinatorBase):
         # D#321: the tasks that paused until this one is done start again. It
         # is off the list either way, and its next turn may be years away: a
         # smoke alarm's test must not stay silent that long.
-        await self._async_apply_result_follow_ups(task_id, merged[task_id], None)
+        await self._async_apply_result_follow_ups(task_id, merged[task_id], dt_util.now())
 
     def _record_purchase_price(self, task_data: Mapping[str, Any], cost: float, packages: float | None) -> None:
         """A buy reminder's paid cost goes into its part's price (per package

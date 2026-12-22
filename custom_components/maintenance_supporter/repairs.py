@@ -42,6 +42,7 @@ from .helpers.entity_rename import map_trigger_entity_ids
 from .helpers.entry_tasks import write_task
 from .helpers.global_options import entry_option
 from .helpers.issues import DEVICE_LINK_LOST_PREFIX, STALE_ACTION_PREFIX
+from .helpers.rule_edit import apply_rule_edit
 from .helpers.schedule import FLAT_RECURRENCE_KEYS, Schedule, read_legacy_fields
 from .helpers.task_fields import FLOW_CARRIED_TRIGGER_KEYS
 from .models.maintenance_task import MaintenanceTask
@@ -158,6 +159,7 @@ async def _persist_trigger_repair(
     epilogue of the replace and remove paths, which each carried a copy
     (DRY audit 2026-09-26 B).
     """
+    old_rule = (entry.data.get(CONF_TASKS, {}).get(task_id) or {}).get("trigger_config")
     write_task(hass, entry, task_id, task_dict)
     # An object that is not loaded (the repair is offered for a disabled one,
     # or one in setup retry) has a Store too: the inline legacy path wrote its
@@ -168,7 +170,11 @@ async def _persist_trigger_repair(
         task = MaintenanceTask.from_dict(store.merge_task_data(task_id, task_dict))
         task.add_history_entry(entry_type=entry_type, notes=notes)
         store.set_history(task_id, task.to_dict().get("history", []))
-        store.clear_trigger_runtime(task_id)
+        # As after an edit in the dialog: the sensor put in its place starts
+        # the rule due when it reads its To-state already, and the other
+        # conditions of an AND/OR rule keep what they counted (bug audit
+        # 2026-12-22, T5).
+        apply_rule_edit(hass, store, entry.entry_id, task_id, old_rule, task_dict.get("trigger_config"))
         await store.async_save()
     else:
         # Legacy: history via a full task round trip in ConfigEntry.

@@ -24,6 +24,8 @@ export type DeepLinkHost = Pick<
   | "_ui" | "_view"
 >;
 
+const OVERVIEW: PanelState = { msp_view: "overview", msp_entry: null, msp_task: null };
+
 export class DeepLinkController implements ReactiveController {
   /** Once per element instance — deliberately NOT reset on disconnect: HA
    *  re-attaches the card element on edit-mode toggles and view switches,
@@ -68,15 +70,39 @@ export class DeepLinkController implements ReactiveController {
     const s = this.reloadState;
     this.reloadState = null;
     if (!s?.msp_view || linked || this.handled) return;
-    const gone =
-      ((s.msp_view === "object" || s.msp_view === "task") && !this.host._getObject(s.msp_entry ?? "")) ||
-      (s.msp_view === "task" && !this.host._getTask(s.msp_entry ?? "", s.msp_task ?? "")) ||
-      (s.msp_view === "area" && !this.host._objects.some((o) => areaKeyOf(o.object) === s.msp_area));
-    if (gone) {
-      history.replaceState({ msp_view: "overview", msp_entry: null, msp_task: null }, "");
+    if (this._gone(s)) {
+      history.replaceState(OVERVIEW, "");
       return;
     }
     this.host._applyPanelState(s);
+  }
+
+  /** Whether what a history entry shows was deleted since. */
+  private _gone(s: PanelState): boolean {
+    return ((s.msp_view === "object" || s.msp_view === "task") && !this.host._getObject(s.msp_entry ?? "")) ||
+      (s.msp_view === "task" && !this.host._getTask(s.msp_entry ?? "", s.msp_task ?? "")) ||
+      (s.msp_view === "area" && !this.host._objects.some((o) => areaKeyOf(o.object) === s.msp_area));
+  }
+
+  /** The entry Back or Forward went to, or what takes its place when that was
+   *  deleted since: a task's object, else the overview. The entry is changed
+   *  with it. Before the objects are in, nothing is known to be gone. */
+  stillThere(s: PanelState): PanelState {
+    if (!this.initialLoadDone || !this._gone(s)) return s;
+    const next: PanelState = s.msp_view === "task" && this.host._getObject(s.msp_entry ?? "")
+      ? { msp_view: "object", msp_entry: s.msp_entry, msp_task: null }
+      : OVERVIEW;
+    history.replaceState(next, "");
+    return next;
+  }
+
+  /** Something was opened while the objects of a reload were still on their
+   *  way: it stays, and the page from before the reload does not come over
+   *  it. `docked`: beside the list, which has no entry of its own. */
+  opened(docked = false): void {
+    if (!this.reloadState) return;
+    this.reloadState = null;
+    if (docked) history.replaceState(OVERVIEW, "");
   }
 
   /** In-app navigation to the panel while it is already mounted (#160): HA's

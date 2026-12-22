@@ -40,6 +40,17 @@ export class BulkActionsController {
     return `${row.entry_id}:${row.task_id}`;
   }
 
+  /** The ticked ones of what the list shows. A tick outlives its row (a
+   *  search or a filter hides it, it was deleted elsewhere): what the bar
+   *  counts and its buttons change is only what is on screen. */
+  private _ticked(rows: TaskRow[]): TaskRow[] {
+    return rows.filter((r) => this.selected.has(this.key(r)));
+  }
+
+  private _tickedObjs(objs: MaintenanceObjectResponse[]): string[] {
+    return objs.map((o) => o.entry_id).filter((id) => this.objSelected.has(id));
+  }
+
   toggleMode(): void {
     this.mode = !this.mode;
     this.menuOpen = false;
@@ -91,7 +102,7 @@ export class BulkActionsController {
     undo?: (done: TaskRow[]) => void,
   ): Promise<void> {
     return this._runItems(
-      rows.filter((r) => this.selected.has(this.key(r))),
+      this._ticked(rows),
       build,
       doneMsg,
       () => {
@@ -108,7 +119,7 @@ export class BulkActionsController {
     const targets = this.host._objects
       .filter((o) => !o.object.archived_at)
       .sort((a, b) => (a.object.name || "").localeCompare(b.object.name || ""));
-    if (!targets.length || this.selected.size === 0) return;
+    if (!targets.length || this._ticked(rows).length === 0) return;
     const dlg = this.host.shadowRoot!.querySelector<MaintenanceConfirmDialog>("maintenance-confirm-dialog");
     const result = await dlg?.prompt({
       title: t("move_task_title", this.host._lang),
@@ -149,13 +160,14 @@ export class BulkActionsController {
   /** One WS call per selected object, sequentially (config entries are
    *  removed one at a time on the backend). */
   private _runObj(
+    ids: string[],
     type: string,
     doneMsg: (n: number) => string,
     undo?: (ids: string[]) => Promise<void>,
     extra: Record<string, unknown> = {},
   ): Promise<void> {
     return this._runItems(
-      [...this.objSelected],
+      ids,
       (id) => ({ type, entry_id: id, ...extra }),
       doneMsg,
       () => {
@@ -166,8 +178,9 @@ export class BulkActionsController {
     );
   }
 
-  async objDelete(): Promise<void> {
-    const n = this.objSelected.size;
+  async objDelete(objs: MaintenanceObjectResponse[]): Promise<void> {
+    const ids = this._tickedObjs(objs);
+    const n = ids.length;
     if (n === 0) return;
     const dlg = this.host.shadowRoot!.querySelector<MaintenanceConfirmDialog>("maintenance-confirm-dialog");
     const ok = await dlg?.confirm({
@@ -177,13 +190,13 @@ export class BulkActionsController {
       danger: true,
     });
     if (!ok) return;
-    await this._runObj("maintenance_supporter/object/delete", (k) => countText("bulk_objects_deleted", "bulk_objects_deleted_one", k, this.host._lang));
+    await this._runObj(ids, "maintenance_supporter/object/delete", (k) => countText("bulk_objects_deleted", "bulk_objects_deleted_one", k, this.host._lang));
   }
 
   /** D#199: one Home Assistant area for every selected object (after a big
    *  template import, the step that otherwise takes one dialog per object). */
-  async objArea(): Promise<void> {
-    const ids = [...this.objSelected];
+  async objArea(objs: MaintenanceObjectResponse[]): Promise<void> {
+    const ids = this._tickedObjs(objs);
     if (ids.length === 0) return;
     const areas = Object.values(this.host.hass?.areas || {}).sort((a, b) => a.name.localeCompare(b.name));
     const dlg = this.host.shadowRoot!.querySelector<MaintenanceConfirmDialog>("maintenance-confirm-dialog");
@@ -198,6 +211,7 @@ export class BulkActionsController {
     if (!result?.confirmed) return;
     const before = new Map(ids.map((id) => [id, this.host._getObject(id)?.object.area_id ?? null]));
     void this._runObj(
+      ids,
       "maintenance_supporter/object/update",
       (n) => countText("bulk_objects_area", "bulk_objects_area_one", n, this.host._lang),
       async (done) => {
@@ -214,8 +228,9 @@ export class BulkActionsController {
     );
   }
 
-  objArchive(): void {
+  objArchive(objs: MaintenanceObjectResponse[]): void {
     void this._runObj(
+      this._tickedObjs(objs),
       "maintenance_supporter/object/archive",
       (k) => countText("bulk_objects_archived", "bulk_objects_archived_one", k, this.host._lang),
       async (ids) => {
@@ -230,20 +245,20 @@ export class BulkActionsController {
   }
 
   renderObjBar(objs: MaintenanceObjectResponse[], L: string) {
-    const n = this.objSelected.size;
+    const n = this._tickedObjs(objs).length;
     const allSelected = objs.length > 0 && objs.every((o) => this.objSelected.has(o.entry_id));
     return html`
       <div class="bulk-bar obj-bulk-bar">
         ${checkField({ cls: "bulk-selectall", checked: allSelected, onChange: () => this.objSelectAll(objs) }, html`${t("bulk_select_all", L)}`)}
         <span class="bulk-count">${t("bulk_n_selected", L).replace("{n}", String(n))}</span>
         <span class="bulk-actions">
-          <ha-button appearance="plain" class="obj-bulk-area" .disabled=${n === 0 || this.host._actionLoading} @click=${() => void this.objArea()}>
+          <ha-button appearance="plain" class="obj-bulk-area" .disabled=${n === 0 || this.host._actionLoading} @click=${() => void this.objArea(objs)}>
             <ha-icon icon="mdi:floor-plan"></ha-icon> ${t("area", L)}…
           </ha-button>
-          <ha-button appearance="plain" class="obj-bulk-archive" .disabled=${n === 0 || this.host._actionLoading} @click=${() => this.objArchive()}>
+          <ha-button appearance="plain" class="obj-bulk-archive" .disabled=${n === 0 || this.host._actionLoading} @click=${() => this.objArchive(objs)}>
             <ha-icon icon="mdi:archive-outline"></ha-icon> ${t("archive", L)}
           </ha-button>
-          <ha-button appearance="filled" variant="danger" class="obj-bulk-delete" .disabled=${n === 0 || this.host._actionLoading} @click=${() => this.objDelete()}>
+          <ha-button appearance="filled" variant="danger" class="obj-bulk-delete" .disabled=${n === 0 || this.host._actionLoading} @click=${() => this.objDelete(objs)}>
             <ha-icon icon="mdi:delete-outline"></ha-icon> ${t("delete", L)}
           </ha-button>
         </span>
@@ -260,7 +275,7 @@ export class BulkActionsController {
    *  2026-12-13). It is left out now, and the toast says how many were. */
   complete(rows: TaskRow[]): void {
     const L = this.host._lang;
-    const ticked = rows.filter((r) => this.selected.has(this.key(r)));
+    const ticked = this._ticked(rows);
     const own = ticked.filter((r) => completesItself(r)).length;
     const left = own ? t("bulk_left_self", L).replace("{n}", String(own)) : "";
     if (own && own === ticked.length) {
@@ -333,7 +348,7 @@ export class BulkActionsController {
    *  task/update reloaded an object once per task) and answers with the
    *  replaced values, which become the undo. */
   async edit(mode: BulkMode, rows: TaskRow[]): Promise<void> {
-    const selected = rows.filter((r) => this.selected.has(this.key(r)));
+    const selected = this._ticked(rows);
     if (selected.length === 0) return;
     const dlg = await this.host._ui<MaintenanceBulkEditDialog>("maintenance-bulk-edit-dialog");
     const users = this.host._userService ? await this.host._userService.getUsers() : [];
@@ -372,7 +387,7 @@ export class BulkActionsController {
 
   /** Pause every selected task that runs (one date for all, optional). */
   async pause(rows: TaskRow[]): Promise<void> {
-    const running = rows.filter((r) => this.selected.has(this.key(r)) && r.status !== "paused");
+    const running = this._ticked(rows).filter((r) => r.status !== "paused");
     if (running.length === 0) return;
     const dlg = this.host.shadowRoot!.querySelector<MaintenanceConfirmDialog>("maintenance-confirm-dialog");
     const result = await dlg?.prompt({
@@ -413,7 +428,7 @@ export class BulkActionsController {
   }
 
   renderBar(rows: TaskRow[], L: string) {
-    const n = this.selected.size;
+    const n = this._ticked(rows).length;
     const allSelected = rows.length > 0 && rows.every((r) => this.selected.has(this.key(r)));
     return html`
       <div class="bulk-bar">

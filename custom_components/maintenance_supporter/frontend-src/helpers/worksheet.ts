@@ -33,6 +33,7 @@ export interface WorksheetLabels {
   scanComplete: string;   // "Scan to complete"
   manualExcerpt: string;  // "Manual excerpt"
   pages: string;          // "pages"
+  excerptApart: string;   // the pages are not on this sheet: print them from the PDF
   printedOn: string;      // "Printed"
   never: string;
   typeLabel: (t: string) => string;
@@ -47,7 +48,8 @@ export interface WorksheetExcerpt {
   endPage: number;
   url: string; // signed excerpt-endpoint URL (absolute)
   /** Absolute base URL of the vendored pdf.js assets; when set, the sheet
-   *  renders the excerpt pages inline (downscaled 2-up) via pdf.js. */
+   *  renders the excerpt pages inline (downscaled 2-up) via pdf.js. Left out
+   *  for a sheet that may run no script: it says to print the PDF as well. */
   vendorBase?: string;
 }
 
@@ -153,7 +155,8 @@ export function buildTaskWorksheetHtml(
   ${task.notes ? `<h2>${esc(L.notes)}</h2><div class="notes">${esc(notesPrintText(task.notes))}</div>` : ""}
   ${excerpt ? `<h2>${esc(L.manualExcerpt)}</h2>
     <div class="excerpt">${esc(excerpt.title)} — ${esc(L.pages)} ${excerpt.startPage}–${excerpt.endPage}:
-      <a href="${esc(excerpt.url)}" target="_blank" rel="noopener">PDF</a>
+      <a href="${esc(excerpt.url)}" target="_blank" rel="noopener">PDF</a>${excerpt.vendorBase ? "" : `
+      <p class="excerpt-apart">${esc(L.excerptApart)}</p>`}
     </div>
     <div id="excerpt-pages" class="excerpt-pages"></div>
     ${excerpt.vendorBase ? `<script type="module">

@@ -9,7 +9,7 @@
 
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import { t, langOf, formatNumber, haTimeZoneHint } from "../styles";
+import { t, langOf, formatNumber, haTimeZoneHint, numberText, parseNumber } from "../styles";
 import { checkField } from "../helpers/check-field";
 import type { HomeAssistant, ReadingSlot, ReadingValue } from "../types";
 import { runWs } from "../helpers/ws-run";
@@ -85,6 +85,13 @@ export class MaintenanceHistoryEditDialog extends LitElement {
   // 0/absent = not consumed). Key = `${entry_id}:${part_id}` (pool-safe).
   @state() private _partOptions: PartOption[] | null = null;
   @state() private _partQty: Record<string, number> = {};
+  // The amounts as typed, beside the numbers they stand for: a field that
+  // got its number back lost what was half typed ("12.0" on the way from
+  // 12.05 to 12.07 became "12", and the 7 made it 127). A part's amount is
+  // judged on save.
+  @state() private _costText = "";
+  @state() private _readingValueText = "";
+  @state() private _partQtyText: Record<string, string> = {};
   private _partQtyOriginal = "";
   /** Bumped by every openEdit() and close(): an async answer started under
    *  an older value belongs to a dialog session that is gone. The draft's
@@ -140,7 +147,10 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     this._open = true;
     this._partOptions = null;
     this._partQty = {};
+    this._partQtyText = {};
     this._partQtyOriginal = "";
+    this._costText = draft.cost != null ? String(draft.cost) : "";
+    this._readingValueText = draft.reading_value != null ? String(draft.reading_value) : "";
     this._photos.reset(draft.photo_doc_ids ?? []);
     this._photosOriginal = JSON.stringify(this._photos.ids);
     this._seedReadings(draft);
@@ -164,7 +174,7 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     }
     this._readingRows = rows;
     const text: Record<string, string> = {};
-    for (const v of draft.reading_values ?? []) text[v.id] = String(v.value);
+    for (const v of draft.reading_values ?? []) text[v.id] = numberText(v.value, this._lang);
     this._readingText = text;
     this._readingsOriginal = JSON.stringify(this._readingNumbers());
   }
@@ -175,10 +185,33 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     for (const row of this._readingRows) {
       const raw = (this._readingText[row.id] ?? "").trim();
       if (raw === "") continue;
-      const num = parseFloat(raw.replace(",", "."));
-      if (!isNaN(num)) out[row.id] = num;
+      const num = parseNumber(raw, this._lang);
+      if (num !== null) out[row.id] = num;
     }
     return out;
+  }
+
+  /** What a save cannot take: a reading that is no number, an amount of a
+   *  part that is empty or out of the server's range (it kept the old one
+   *  without a word). Null when all is well. */
+  private _typedError(): string | null {
+    const L = this._lang;
+    for (const row of this._readingRows) {
+      const raw = (this._readingText[row.id] ?? "").trim();
+      if (raw !== "" && parseNumber(raw, L) === null) {
+        return t("err_invalid_value", L).replace("{field}", () => row.name);
+      }
+    }
+    for (const [key, text] of Object.entries(this._partQtyText)) {
+      if (!(this._partQty[key] > 0)) continue; // unticked
+      const qty = parseFloat(text);
+      if (!(qty >= PART_QTY_RANGE[0] && qty <= PART_QTY_RANGE[1])) {
+        return t("settings_value_out_of_range", L)
+          .replace("{min}", formatNumber(PART_QTY_RANGE[0], L))
+          .replace("{max}", formatNumber(PART_QTY_RANGE[1], L));
+      }
+    }
+    return null;
   }
 
   /** The object's own parts + pooled parts this task draws on — from the
@@ -359,6 +392,11 @@ export class MaintenanceHistoryEditDialog extends LitElement {
     if (this._saving || this._photos.uploading) return;
     this._error = "";
     this._photos.clearError();
+    const typedError = this._typedError();
+    if (typedError !== null) {
+      this._error = typedError;
+      return;
+    }
     const draft = this._draft;
     const original = this._originalSnapshot;
     const patch: Record<string, unknown> = {
@@ -482,9 +520,10 @@ export class MaintenanceHistoryEditDialog extends LitElement {
         <div class="row">
           <div class="cost-field">
             <span>${t("cost", L)}</span>
-            <ms-cost-input .lang=${L} .value=${d.cost != null ? String(d.cost) : ""}
+            <ms-cost-input .lang=${L} .value=${this._costText}
               @value-changed=${(e: CustomEvent<{ value: string }>) => {
                 const v = e.detail.value;
+                this._costText = v;
                 this._set("cost", v ? Number(v) : null);
               }}></ms-cost-input>
           </div>
@@ -510,12 +549,16 @@ export class MaintenanceHistoryEditDialog extends LitElement {
                   ${checkField({ cls: "part-label", checked: qty > 0, onChange: (e: Event) => {
                     const on = (e.target as HTMLInputElement).checked;
                     this._partQty = { ...this._partQty, [key]: on ? 1 : 0 };
+                    const { [key]: _typed, ...others } = this._partQtyText;
+                    this._partQtyText = others;
                   } }, html`<span>${o.name}${o.foreign && o.object_name ? ` (${o.object_name})` : ""}</span>`)}
                   ${qty > 0 ? html`
                     <input class="part-qty" type="number" min=${PART_QTY_RANGE[0]} max=${PART_QTY_RANGE[1]} step="0.01"
-                      .value=${typed(String(qty))}
+                      .value=${typed(this._partQtyText[key] ?? String(qty))}
                       @input=${(e: Event) => {
-                        const v = parseFloat((e.target as HTMLInputElement).value);
+                        const text = (e.target as HTMLInputElement).value;
+                        this._partQtyText = { ...this._partQtyText, [key]: text };
+                        const v = parseFloat(text);
                         if (!isNaN(v) && v > 0) this._partQty = { ...this._partQty, [key]: v };
                       }} />
                   ` : nothing}
@@ -588,9 +631,10 @@ export class MaintenanceHistoryEditDialog extends LitElement {
       <label>
         <span>${t("reading_value_label", L)}${d.reading_unit ? ` (${d.reading_unit})` : ""}</span>
         <input type="number" step="any"
-          .value=${typed(d.reading_value != null ? String(d.reading_value) : "")}
+          .value=${typed(this._readingValueText)}
           @input=${(e: Event) => {
             const v = (e.target as HTMLInputElement).value;
+            this._readingValueText = v;
             const num = v === "" ? NaN : Number(v);
             this._set("reading_value", isNaN(num) ? null : num);
           }} />

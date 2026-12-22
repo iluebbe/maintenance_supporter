@@ -8,7 +8,8 @@
  *  before the save, with the same conditions:
  *
  *  - the rule fires on one change, names a To-side and no From-side;
- *  - a sensor of it reads one of the To-states now;
+ *  - a sensor of it reads one of the To-states now, or every sensor where
+ *    all of them must match (a rule on an attribute reads the attribute);
  *  - the rule is fresh: the task is new, the task had another kind of rule or
  *    other sensors, or what the rule waits for was changed while the task is
  *    not triggered. A rule that is only saved again starts nothing. */
@@ -24,6 +25,8 @@ export interface OpenedRule {
   from: string[];
   to: string[];
   changes: number;
+  /** The attribute it read instead of the state. */
+  attribute?: string;
   /** The task is triggered: its rule has counted. */
   triggered: boolean;
 }
@@ -36,9 +39,26 @@ export interface StateRuleDraft {
   to: string;
   /** The field for the number of changes ("" is one). */
   changes: string;
+  /** The attribute the rule reads instead of the state. */
+  attribute?: string;
+  /** Several sensors: one of them is enough, or all must match. */
+  entityLogic?: "any" | "all";
 }
 
 const UNUSABLE = new Set(["unavailable", "unknown"]);
+/** What a rule reads from an entity now, or null when that is nothing it can
+ *  match: the entity is unavailable, unknown or gone, or it has no such
+ *  attribute. An attribute's value counts as text (`true` is "true"). */
+export function watchedValue(
+  entity: { state: string; attributes?: Record<string, unknown> } | null | undefined,
+  attribute?: string | null,
+): string | null {
+  if (!entity || UNUSABLE.has(entity.state)) return null;
+  const value = attribute ? entity.attributes?.[attribute] : entity.state;
+  const text = value === null || value === undefined ? "" : String(value);
+  return text === "" || UNUSABLE.has(text) ? null : text;
+}
+
 const norm = (state: string): string => state.trim().toLowerCase();
 const key = (states: readonly string[]): string => states.map(norm).sort().join("\n");
 
@@ -50,6 +70,7 @@ export function openedRule(tc: TriggerConfig | null | undefined, triggered: bool
     from: stateList(tc.trigger_from_state),
     to: stateList(tc.trigger_to_state),
     changes: tc.trigger_target_changes || 1,
+    ...(tc.attribute ? { attribute: tc.attribute } : {}),
     triggered,
   };
 }
@@ -67,23 +88,25 @@ function isFresh(draft: StateRuleDraft, opened: OpenedRule | null): boolean {
   const sameWait =
     key(opened.from) === key(fieldStates(draft.from)) &&
     key(opened.to) === key(fieldStates(draft.to)) &&
-    opened.changes === changesOf(draft.changes);
+    opened.changes === changesOf(draft.changes) &&
+    (opened.attribute || "") === (draft.attribute || "");
   return !sameWait && !opened.triggered;
 }
 
 /** The sensor that makes the task due on save, or null. `opened` is the
  *  rule the task had (null for a new task or a copy). */
 export function sensorStartingDue(
-  states: Record<string, { state: string } | undefined> | null | undefined,
+  states: Record<string, { state: string; attributes?: Record<string, unknown> } | undefined> | null | undefined,
   draft: StateRuleDraft,
   opened: OpenedRule | null,
 ): string | null {
   const to = new Set(fieldStates(draft.to).map(norm));
   if (!to.size || fieldStates(draft.from).length || changesOf(draft.changes) !== 1) return null;
   if (!isFresh(draft, opened)) return null;
-  for (const entityId of draft.entityIds) {
-    const state = states?.[entityId]?.state;
-    if (typeof state === "string" && !UNUSABLE.has(state) && to.has(norm(state))) return entityId;
-  }
-  return null;
+  const matching = draft.entityIds.filter((entityId) => {
+    const value = watchedValue(states?.[entityId], draft.attribute);
+    return value !== null && to.has(norm(value));
+  });
+  if (draft.entityLogic === "all" && matching.length < draft.entityIds.length) return null;
+  return matching[0] ?? null;
 }

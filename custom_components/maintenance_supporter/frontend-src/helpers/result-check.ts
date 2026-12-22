@@ -72,31 +72,58 @@ export function onFailPayload(ask: boolean, draft: OnFailDraft): OnFail | null {
 }
 
 /** What a failed result does, in the tasks' names: the one that becomes
- *  due and the ones that pause (`self`: the task itself among them). */
+ *  due and the ones that pause (`self`: the task itself among them).
+ *  `nothing`: `due` cannot become due now, so nothing follows. */
 export interface FailedOutcome {
   due: string;
   paused: string[];
+  nothing?: true;
+}
+
+/** A sibling, as far as what a failed result does with it goes. */
+type FollowTask = Pick<MaintenanceTask, "id" | "name">
+  & Partial<Pick<MaintenanceTask,
+    "archived_at" | "enabled" | "is_done" | "paused_at" | "paused_for" | "interval_days" | "schedule" | "trigger_config" | "trigger_active" | "status">>;
+
+/** Does the server leave this task alone instead of making it due
+ *  (coordinator_lifecycle `_async_make_due`)? It is archived, switched off,
+ *  done for good or paused, or it needs its sensor and its interval both
+ *  and the sensor is quiet. One that waits for `failedId` itself is let go
+ *  first and does become due. */
+function cannotBecomeDue(task: FollowTask, failedId: string): boolean {
+  if (task.archived_at || task.enabled === false || task.is_done) return true;
+  if (task.paused_at && task.paused_for !== failedId) return true;
+  const needsBoth = task.trigger_config?.trigger_combinator === "all"
+    && ((task.interval_days ?? 0) > 0 || (task.schedule?.kind === "interval" && (task.schedule.every ?? 0) > 0));
+  // Due already, it keeps its date and the others still wait for it.
+  return needsBoth && !task.trigger_active && task.status !== "overdue" && task.status !== "triggered";
 }
 
 /** What a failed result of `task` does, or null: it does not ask, has no
- *  rule, or the task to make due is gone. A paused task that is gone is
- *  left out. */
+ *  rule, or the task to make due is gone. Left out of the paused ones: a
+ *  task that is gone, and one the server does not pause (archived, or
+ *  paused already for another reason). */
 export function failedOutcome(
   task: Pick<MaintenanceTask, "id" | "name" | "ask_result" | "on_fail"> | null | undefined,
-  tasks: ReadonlyArray<{ id: string; name: string }> | null | undefined,
+  tasks: ReadonlyArray<FollowTask> | null | undefined,
 ): FailedOutcome | null {
   const rule = asksResult(task) ? task!.on_fail : null;
   if (!rule || typeof rule.due !== "string") return null;
-  const nameOf = (id: string) => (tasks ?? []).find((other) => other.id === id)?.name ?? null;
-  const due = nameOf(rule.due);
-  if (!due) return null;
-  const paused = (rule.pause ?? []).map(nameOf).filter((name): name is string => !!name);
+  const byId = (id: string) => (tasks ?? []).find((other) => other.id === id);
+  const due = byId(rule.due);
+  if (!due?.name) return null;
+  if (cannotBecomeDue(due, task!.id)) return { due: due.name, paused: [], nothing: true };
+  const paused = (rule.pause ?? [])
+    .map(byId)
+    .filter((other): other is FollowTask => !!other?.name && !other.archived_at && (!other.paused_at || other.paused_for === task!.id))
+    .map((other) => other.name);
   if (rule.pause_self && task!.name) paused.push(task!.name);
-  return { due, paused };
+  return { due: due.name, paused };
 }
 
 /** What a failed result does, as the sentence under the question. */
 export function failedOutcomeText(outcome: FailedOutcome, lang: string): string {
+  if (outcome.nothing) return t("result_failed_note_nothing", lang).split("{task}").join(outcome.due);
   const key = outcome.paused.length ? "result_failed_note_pause" : "result_failed_note";
   return t(key, lang).split("{task}").join(outcome.due).split("{tasks}").join(outcome.paused.join(", "));
 }
@@ -109,6 +136,15 @@ export function waitsForName(
 ): string | null {
   if (!task?.paused_at || !task.paused_for) return null;
   return (tasks ?? []).find((other) => other.id === task.paused_for)?.name ?? null;
+}
+
+/** Is the task's moved date one a failed result gave it? Other tasks wait
+ *  for it then. The date was brought forward, so "Postponed" is wrong. */
+export function broughtForward(
+  taskId: string,
+  tasks: ReadonlyArray<Pick<MaintenanceTask, "paused_at" | "paused_for">> | null | undefined,
+): boolean {
+  return (tasks ?? []).some((other) => !!other.paused_at && other.paused_for === taskId);
 }
 
 /** The colour of an answer where the history draws its kinds in colour. */

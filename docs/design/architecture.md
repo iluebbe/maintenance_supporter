@@ -107,13 +107,14 @@ concurrency tests that run completions side by side with a slowed store.
 ### One class, four parts
 
 `MaintenanceCoordinator` is one class to everything that uses it, and it is
-put together from four modules, each with one job:
+put together from five modules, each with one job:
 
 | Module | Holds |
 |---|---|
 | `coordinator_base.py` | the state every part shares: the constructor with every attribute, reading a task merged from entry and store, writing its dynamic state back |
 | `coordinator_refresh.py` | the refresh: a result per task, the trigger fallback, repair issues, what a refresh notifies and dismisses, the budget check |
 | `coordinator_lifecycle.py` | what changes a task: complete, skip, reset, postpone, restore, and what a completion sets off |
+| `coordinator_follow_up.py` | what follows a failed result: the follow-up task made due, the tasks that wait for it |
 | `coordinator_triggers.py` | the bridge to the live triggers: runtime state, the cooldown after a completion, edges |
 | `coordinator.py` | the assembly, and the two registrations of the calendar and to-do entities |
 

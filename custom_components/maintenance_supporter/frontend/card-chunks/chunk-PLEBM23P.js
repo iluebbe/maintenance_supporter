@@ -1,0 +1,2 @@
+/*! maintenance_supporter frontend 2.128.0 */
+import{c as n}from"/maintenance_supporter_cardfiles/card-chunks/chunk-5LZFRIGM.js";import{e as r}from"/maintenance_supporter_cardfiles/card-chunks/chunk-KSMM33HP.js";function l(e,t){return n("ha-alert")?r`<ha-alert alert-type=${e} class="notice notice-${e}">${t}</ha-alert>`:r`<div class=${e==="warning"?"error warning":"error"}>${t}</div>`}function i(e){e?.querySelector(".content > .notice, .content > .error")?.scrollIntoView?.({block:"nearest"})}export{l as a,i as b};

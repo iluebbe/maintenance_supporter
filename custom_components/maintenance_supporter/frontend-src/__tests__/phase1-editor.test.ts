@@ -306,7 +306,7 @@ describe("task dialog: a sensor rule beside the date of a one-time task", () => 
     const msg = d.saves()[0];
     expect(msg.interval_days).to.equal(30);
     expect(msg.due_date).to.equal(null);
-    expect(msg.schedule, "no one-time schedule beside the interval").to.equal(undefined);
+    expect(msg.schedule, "no one-time schedule beside the interval").to.deep.equal({ kind: "interval" });
 
     // A sensor task without a date: the interval is added, One-time replaces.
     const plain = await editTask({ ...ONCE_WITH_RULE, due_date: null, schedule: { kind: "manual" } });

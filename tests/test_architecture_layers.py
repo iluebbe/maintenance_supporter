@@ -137,6 +137,7 @@ BELOW_SURFACES_MODULES = {
     "const",
     "coordinator",
     "coordinator_base",
+    "coordinator_follow_up",
     "coordinator_lifecycle",
     "coordinator_refresh",
     "coordinator_triggers",

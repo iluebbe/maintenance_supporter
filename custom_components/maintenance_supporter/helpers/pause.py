@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..const import CONF_OBJECT, CONF_TASKS
 from .dates import parse_iso_date
-from .result_check import PAUSED_FOR_KEY
+from .result_check import PAUSED_FOR_KEY, waiting_for
 from .schedule import is_recurring
 
 if TYPE_CHECKING:
@@ -45,14 +45,19 @@ def is_task_paused(task_data: Mapping[str, Any]) -> bool:
     return task_data.get("paused_at") is not None
 
 
-def wants_fresh_cycle(task_data: dict[str, Any]) -> bool:
+def wants_fresh_cycle(task_data: Mapping[str, Any], task_id: str, tasks: Mapping[str, Mapping[str, Any]]) -> bool:
     """Whether a task that comes back (its object resumed or unarchived, the
-    task itself unarchived) restarts a fresh cycle from today: a recurring
-    task not paused on its own (#193). A self-paused one keeps its dates
-    until the end of its own pause restarts it. The unarchive paths
+    task itself resumed or unarchived) restarts a fresh cycle from today: a
+    recurring task not paused on its own (#193). A self-paused one keeps its
+    dates until the end of its own pause restarts it. The unarchive paths
     re-anchored it anyway, and the still-paused task read "done today" (DRY
-    audit 2026-10-12). Archived state and Undo are the caller's."""
-    return not is_task_paused(task_data) and is_recurring(task_data)
+    audit 2026-10-12). Archived state and Undo are the caller's.
+
+    A task that others of the object's *tasks* wait for (D#321) comes back
+    due as it was: with a fresh cycle the replacement of a smoke alarm that
+    failed was years away, and its test paused until then (bug audit
+    2026-12-22, R2)."""
+    return not is_task_paused(task_data) and is_recurring(task_data) and not waiting_for(tasks, task_id)
 
 
 def pauses_with_object(task_data: Mapping[str, Any]) -> bool:
@@ -207,19 +212,23 @@ def build_resumed_entry_data(
     new_data[CONF_OBJECT] = obj
 
     new_tasks: dict[str, Any] = {}
-    for tid, td in dict(new_data.get(CONF_TASKS, {})).items():
+    all_tasks = dict(new_data.get(CONF_TASKS, {}))
+    for tid, td in all_tasks.items():
         td = dict(td)
         # A task paused on its own (#193) stays paused — resuming the object
         # does not end a pause somebody set for that one task.
-        if fresh_cycle and td.get("archived_at") is None and wants_fresh_cycle(td):
+        if fresh_cycle and td.get("archived_at") is None and wants_fresh_cycle(td, tid, all_tasks):
             reanchor_recurring_task(tid, store=store, today_iso=today_iso, task_data=td)
         new_tasks[tid] = td
     new_data[CONF_TASKS] = new_tasks
     return new_data
 
 
-def resume_task_data(task_id: str, task_data: dict[str, Any], store: MaintenanceStore | None, today_iso: str) -> dict[str, Any]:
-    """A paused task's dict with the pause cleared (#193).
+def resume_task_data(
+    task_id: str, tasks: Mapping[str, Mapping[str, Any]], store: MaintenanceStore | None, today_iso: str
+) -> dict[str, Any]:
+    """A paused task's dict (one of the object's *tasks*) with the pause
+    cleared (#193).
 
     The object resume's rule for one task: an active recurring task restarts
     a fresh cycle from today — the filter that went back into use counts its
@@ -227,10 +236,10 @@ def resume_task_data(task_id: str, task_data: dict[str, Any], store: Maintenance
     tasks keep their dates. Mutates the Store's anchor when there is one
     (the caller saves).
     """
-    td = dict(task_data)
+    td = dict(tasks[task_id])
     td.pop("paused_at", None)
     td.pop("paused_until", None)
     td.pop(PAUSED_FOR_KEY, None)
-    if td.get("archived_at") is None and wants_fresh_cycle(td):
+    if td.get("archived_at") is None and wants_fresh_cycle(td, task_id, tasks):
         reanchor_recurring_task(task_id, store=store, today_iso=today_iso, task_data=td)
     return td

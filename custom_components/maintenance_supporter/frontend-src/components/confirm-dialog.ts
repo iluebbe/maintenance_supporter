@@ -123,6 +123,14 @@ export class MaintenanceConfirmDialog extends LitElement {
   }
 
   private async _confirmAction(): Promise<void> {
+    // The browser's date field reports a half or impossible date as "",
+    // which means "today" to Reset and "no end" to Pause.
+    const field = this.shadowRoot?.querySelector<HTMLInputElement>("input.field-input");
+    if (field?.validity?.badInput) {
+      this._error = t("date_type_invalid", langOf(this.hass));
+      field.focus();
+      return;
+    }
     if (this._submit && this._promptResolve) {
       if (this._busy) return;
       const asked = this._promptResolve;

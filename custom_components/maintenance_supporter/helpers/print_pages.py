@@ -10,7 +10,8 @@ browser could use. The print buttons did nothing there (#299, review
 So the panel leaves such a page here and offers a link to it: a signed
 address under Home Assistant's own API, which the browser opens like any
 other. The page is kept in memory only, for :data:`PAGE_SECONDS`, and given
-back to nobody but the one who left it (``views.PrintPageView``, which also
+back only through an address signed for the one who left it, so to whoever
+holds that address (``views.PrintPageView``, which also
 takes every right from the page: it is text a signed-in user sent).
 
 A page is kept and sent packed (gzip). A sheet of QR codes is the large

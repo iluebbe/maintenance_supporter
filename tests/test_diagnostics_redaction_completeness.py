@@ -26,6 +26,8 @@ from custom_components.maintenance_supporter import const
 from custom_components.maintenance_supporter.const import CONF_OBJECT, CONF_TASKS, DOMAIN
 from custom_components.maintenance_supporter.diagnostics import REDACTED, TO_REDACT, async_get_config_entry_diagnostics
 from custom_components.maintenance_supporter.helpers.parts import clean_batches, normalize_part, portable_order
+from custom_components.maintenance_supporter.helpers.sanitize import sanitize_group
+from custom_components.maintenance_supporter.helpers.saved_views import sanitize_view
 from custom_components.maintenance_supporter.helpers.settings_registry import ALLOWED_SETTING_KEYS
 from custom_components.maintenance_supporter.models import shapes
 
@@ -95,6 +97,8 @@ SAFE = {
     "ref_numbers_in_lists", "reminder_lead_days", "row_action_style",
     "shopping_list_entity", "snooze_duration_hours", "warranty_reminder_days",
     "warranty_reminder_enabled", "weekly_digest_enabled",
+    # ── groups and saved views (a view's label like a task's labels) ─────
+    "task_refs", "task_id", "filters", "status", "label", "archived", "sort_mode", "group_by",
 }
 
 
@@ -119,8 +123,15 @@ def _part_fields() -> set[str]:
     return set(part) | set(order) | set(order["on_order"]) | {key for batch in batches for key in batch}
 
 
+def _group_and_view_fields() -> set[str]:
+    group = sanitize_group({"name": "Kitchen", "task_refs": [{"entry_id": "e1", "task_id": "t1"}]})
+    view = sanitize_view({"name": "Mine"})
+    assert group and view, "the sample group and view must be valid ones"
+    return set(group) | set(group["task_refs"][0]) | set(view) | set(view["filters"])
+
+
 def stored_fields() -> set[str]:
-    return _shape_fields() | _object_fields() | _part_fields() | set(ALLOWED_SETTING_KEYS)
+    return _shape_fields() | _object_fields() | _part_fields() | _group_and_view_fields() | set(ALLOWED_SETTING_KEYS)
 
 
 def test_every_stored_field_is_redacted_or_decided_safe() -> None:
@@ -201,3 +212,17 @@ async def test_a_download_carries_none_of_the_private_values(hass: HomeAssistant
     assert leaked == []
     assert download["data"][CONF_OBJECT]["name"] == REDACTED
     assert download["data"][CONF_TASKS]["t1"]["type"] == "cleaning", "what one debugs with stays"
+
+
+async def test_the_main_entry_names_nobody_in_its_groups_and_views(hass: HomeAssistant) -> None:
+    secret = "PRIVATE-9f3a"
+    group = sanitize_group({"name": secret, "description": f"Key at {secret}", "task_refs": [{"entry_id": "e1", "task_id": "t1"}]})
+    view = sanitize_view({"name": secret, "filters": {"user_id": secret, "status": "overdue"}})
+    entry = MockConfigEntry(domain=DOMAIN, title="Maintenance Supporter", unique_id=const.GLOBAL_UNIQUE_ID, options={const.CONF_GROUPS: {"g1": group}, const.CONF_SAVED_FILTER_VIEWS: [view]})
+    entry.add_to_hass(hass)
+
+    options = (await async_get_config_entry_diagnostics(hass, entry))["options"]
+
+    assert [text for text in _strings(options) if secret in text] == []
+    assert options[const.CONF_GROUPS]["g1"]["task_refs"] == [{"entry_id": "e1", "task_id": "t1"}]
+    assert options[const.CONF_SAVED_FILTER_VIEWS][0]["filters"]["status"] == "overdue"

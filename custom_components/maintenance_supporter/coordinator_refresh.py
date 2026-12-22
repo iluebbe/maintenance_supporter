@@ -180,7 +180,7 @@ class RefreshMixin(TriggerBridgeMixin):
         due = [tid for tid, td in tasks.items() if isinstance(td, dict) and pause_due_for_auto_resume(td, today)]
         if not due:
             return
-        write_tasks(self.hass, self.entry, {tid: resume_task_data(tid, tasks[tid], self._store, today.isoformat()) for tid in due})
+        write_tasks(self.hass, self.entry, {tid: resume_task_data(tid, tasks, self._store, today.isoformat()) for tid in due})
         await self._store.async_save()
         # A paused sensor task set up no triggers — only a reload wires them.
         self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
@@ -703,6 +703,15 @@ class RefreshMixin(TriggerBridgeMixin):
                 # range ends nothing here either, nor does it close the
                 # episode on record (a reload re-latches from it).
                 return
+            if task._trigger_active and not result.active and trigger_type == "template":
+                # The tracker renders a template about time (or about every
+                # state) once a minute, this sweep whenever it runs. Ended
+                # here, the trigger's own end was no longer the task's: no
+                # "record as done", no trace (bug audit 2026-12-22, T6). So
+                # the trigger is asked to look now, and ends it.
+                look = getattr(self._trigger_hosts.get(task_id), "end_by_trigger", None)
+                if callable(look) and look():
+                    return
             if task._trigger_active and not result.active:
                 # A recovery only this sweep saw still ends the episode, and
                 # announces nothing: no event, no "Trigger ended", no #53

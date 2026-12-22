@@ -35,7 +35,7 @@ from homeassistant.const import STATE_UNKNOWN
 
 from ..const import UNAVAILABLE_STATES, TriggerType
 from ..entity.triggers import normalize_entity_ids
-from .state_match import norm_state, state_set
+from .state_match import norm_state, state_set, watched_text
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -62,7 +62,8 @@ def _matching_now(hass: HomeAssistant, rule: Mapping[str, Any]) -> list[str]:
     matching: list[str] = []
     for entity_id in normalize_entity_ids(rule):
         state = hass.states.get(entity_id)
-        if state is not None and state.state not in UNAVAILABLE_STATES and norm_state(state.state) in to_states:
+        text = watched_text(state, rule.get("attribute")) if state is not None else STATE_UNKNOWN
+        if text not in UNAVAILABLE_STATES and norm_state(text) in to_states:
             matching.append(entity_id)
     return matching
 
@@ -98,9 +99,11 @@ def seed_state_rule_start(hass: HomeAssistant, store: Any, task_id: str, trigger
     return bool(start)
 
 
-def _waits_for(rule: Mapping[str, Any]) -> tuple[Any, Any, int]:
-    """What a state rule waits for: both sides and how many changes."""
+def _waits_for(rule: Mapping[str, Any]) -> tuple[Any, Any, Any, int]:
+    """What a state rule waits for: what it reads, both sides and how many
+    changes."""
     return (
+        rule.get("attribute") or None,
         state_set(rule.get("trigger_from_state")),
         state_set(rule.get("trigger_to_state")),
         int(rule.get("trigger_target_changes") or 1),

@@ -85,6 +85,9 @@ export interface CompleteDialogArgs {
    *  result does (the names of the task made due and of the paused ones). */
   ask_result?: boolean;
   failed_outcome?: FailedOutcome | null;
+  /** The day the task was last done: a completion dated before it is only
+   *  an entry in the history. */
+  last_performed?: string | null;
 }
 
 export interface BuildCompleteDialogArgsOptions {
@@ -194,6 +197,7 @@ export function buildCompleteDialogArgs(o: BuildCompleteDialogArgsOptions): Comp
     rotation: rotationOf(task),
     ask_result: asksResult(task),
     failed_outcome: failedOutcome(task, own?.tasks),
+    last_performed: task?.last_performed ?? null,
   };
 }
 
@@ -206,7 +210,7 @@ export type CompleteDialogTarget = Pick<
   | "phaseLabel" | "requireTagScan" | "restockDefault" | "restockUnitCost" | "restockPackage" | "restockShelfLife" | "restockDated"
   | "restockPackageSize" | "restockUnit"
   | "currencySymbol" | "consumesInfo" | "checklistPrefill" | "viaTagScan" | "partsCostMode" | "prefill" | "rotation"
-  | "askResult" | "failedOutcome" | "open"
+  | "askResult" | "failedOutcome" | "lastPerformed" | "open"
 >;
 
 /** Assign every field (always-assign — see module doc) and open the dialog. */
@@ -246,5 +250,6 @@ export function fillAndOpenCompleteDialog(
   dlg.rotation = args.rotation ?? null;
   dlg.askResult = !!args.ask_result;
   dlg.failedOutcome = args.failed_outcome ?? null;
+  dlg.lastPerformed = args.last_performed ?? null;
   dlg.open({ viaTagScan: !!args.via_tag_scan });
 }

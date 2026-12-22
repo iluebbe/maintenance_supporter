@@ -17,7 +17,7 @@ from ..helpers.aggregate import get_store
 from ..helpers.entry_tasks import write_task
 from ..helpers.global_options import global_option
 from ..helpers.pause import clear_cycle_modifiers, reanchor_recurring_task
-from ..helpers.result_check import PAUSED_FOR_KEY
+from ..helpers.result_check import PAUSED_FOR_KEY, waiting_for
 from ..helpers.schedule import is_recurring
 from .errors import DomainError, pause_until
 
@@ -88,7 +88,9 @@ async def async_resume_task(hass: HomeAssistant, entry: ConfigEntry, task_id: st
     # await), then the static dict from a FRESH read, so a writer landing
     # during the disk write cannot be reverted by a stale copy.
     store = get_store(hass, entry.entry_id)
-    recurring = not undo and task.get("archived_at") is None and is_recurring(task)
+    # A task others wait for comes back due (see pause.wants_fresh_cycle).
+    waited_for = bool(waiting_for(entry.data.get(CONF_TASKS, {}), task_id))
+    recurring = not undo and task.get("archived_at") is None and is_recurring(task) and not waited_for
     today_iso = dt_util.now().date().isoformat()
     if recurring and store is not None:
         reanchor_recurring_task(task_id, store=store, today_iso=today_iso)

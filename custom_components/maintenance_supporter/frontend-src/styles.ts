@@ -272,6 +272,49 @@ export function formatNumber(n: number, lang?: string, digits?: number | Intl.Nu
   }
 }
 
+/** The marks `formatNumber` writes numbers with. */
+function numberMarks(lang?: string): { group: string; decimal: string } {
+  if (DT_PREFS.number === "none") return { group: "", decimal: "." };
+  let parts: Intl.NumberFormatPart[];
+  try {
+    parts = numberFormat(numberLocale(lang), {}).formatToParts(1234567.8);
+  } catch {
+    parts = numberFormat(undefined, {}).formatToParts(1234567.8);
+  }
+  const mark = (type: "group" | "decimal") => parts.find((p) => p.type === type)?.value ?? "";
+  return { group: mark("group"), decimal: mark("decimal") || "." };
+}
+
+/** A number for a text field: all its digits, no groups, the decimal mark of
+ *  the profile. `parseNumber` reads it back as the same number. */
+export function numberText(n: number, lang?: string): string {
+  return String(n).replace(".", numberMarks(lang).decimal);
+}
+
+/** A number typed into a text field, or null when it is none. Read the way
+ *  `formatNumber` writes it: "12.400,2" is 12400.2 in a German profile. A
+ *  mark that cannot be a group separator is the decimal mark, so "12,5" and
+ *  "12.5" are 12.5 in every profile. */
+export function parseNumber(text: string, lang?: string): number | null {
+  const s = text.normalize("NFKC").replace(/[\s'\u2019]/g, "").replace(/^\u2212/, "-");
+  if (!/^[+-]?[\d.,]*\d[\d.,]*$/.test(s)) return null;
+  const last = Math.max(s.lastIndexOf("."), s.lastIndexOf(","));
+  let decimal = last >= 0 ? s[last] : "";
+  const other = decimal === "." ? "," : ".";
+  // Digits in threes (with commas also in twos before the last three, as in India).
+  const grouped = (part: string, mark: string) => new RegExp(`^[+-]?[1-9]\\d{0,2}(\\${mark}\\d{${mark === "," ? "2,3" : "3"}})*\\${mark}\\d{3}$`).test(part);
+  if (decimal && !s.includes(other)) {
+    const several = s.indexOf(decimal) !== last;
+    if (grouped(s, decimal) && (several || decimal === numberMarks(lang).group)) decimal = "";
+    else if (several) return null;
+  }
+  const [whole, fraction = ""] = decimal ? [s.slice(0, last), s.slice(last + 1)] : [s];
+  const mark = /[.,]/.exec(whole)?.[0];
+  if (mark && (mark === decimal || !grouped(whole, mark))) return null;
+  const n = parseFloat(`${whole.replace(/[.,]/g, "")}.${fraction}`);
+  return Number.isFinite(n) ? n : null;
+}
+
 /** A text cut to ``max`` characters with "…" at the end, whole when it fits:
  *  a preview in a choice or a summary line. The task dialog's attribute
  *  preview and the QR dialog's note each cut by hand (DRY audit 2026-10-30,

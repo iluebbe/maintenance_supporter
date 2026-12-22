@@ -58,7 +58,15 @@ from .entry_tasks import write_task, write_tasks
 from .global_options import get_default_warning_days
 from .i18n import normalize_language, request_language
 from .numbers import is_number
-from .parts import PART_REF_FIELD, iter_part_links, map_part_link_lists, map_used_parts, normalize_part
+from .parts import (
+    PART_REF_FIELD,
+    buy_task_part_id,
+    iter_part_links,
+    map_part_link_lists,
+    map_used_parts,
+    normalize_part,
+    renamed_reminder,
+)
 from .task_persist import async_persist_task
 from .trigger_fallback import threshold_limits_overlap
 
@@ -368,6 +376,14 @@ def retranslate_seeded_texts(hass: HomeAssistant, entry: ConfigEntry, lang: str)
             parts[part_id] = new_part
             data[CONF_PARTS] = parts
             changed = True
+            # Its reminder says the part's name (C4, as in ws_update_part).
+            for task_id, task in tasks.items():
+                if buy_task_part_id(task) != part_id:
+                    continue
+                name = renamed_reminder(str(task.get("name") or ""), str(part.get("name") or ""), str(new_part["name"]), lang)
+                if name is not None:
+                    tasks[task_id] = {**task, "name": name}
+                    data[CONF_TASKS] = tasks
 
     if changed:
         title = name_or_title(data.get(CONF_OBJECT), entry.title)

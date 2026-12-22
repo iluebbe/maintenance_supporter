@@ -48,6 +48,7 @@ from .helpers.notification_ids import action_cycle, parse_action_id
 from .helpers.notification_walk import async_walk_on
 from .helpers.object_ready import async_wait_object_ready
 from .helpers.pause import is_task_inert
+from .helpers.rotation_turns import with_current_assignee
 from .helpers.todo_mirror import schedule_rearm as _rearm_todo_mirror
 from .helpers.user_orphans import async_prune_task_user_orphans, async_sync_admin_panel_orphan_issues
 from .shopping_sync import SHOPPING_SYNC_KEY
@@ -82,6 +83,11 @@ async def _handle_notification_action(hass: HomeAssistant, event: Event) -> None
     # hands a rotation on to the next person.
     task_cfg = (config_entry.data.get(CONF_TASKS) or {}).get(task_id) or {} if config_entry is not None else {}
     reminded_user_ids = task_user_ids(task_cfg)
+    # The walk's people: under the by-weekday rotation the one whose day it
+    # was. The stored task names nobody then, so the whole rotation got the
+    # next reminder (bug audit 2026-12-22, C2).
+    live = runtime_data.coordinator.task_result(task_id)
+    walk_user_ids = task_user_ids(with_current_assignee(task_cfg, live.next_due)) if live is not None else reminded_user_ids
 
     # A reminder whose cycle was closed elsewhere (panel, voice, a tag,
     # another phone) is outdated: its Complete or Skip acted on the NEXT
@@ -120,7 +126,7 @@ async def _handle_notification_action(hass: HomeAssistant, event: Event) -> None
                 nm.snooze_task(entry_id, task_id)
             # Snooze: keep notification visible for later reminder; the
             # walk goes on to the next task.
-            await async_walk_on(hass, nm, audience=reminded_user_ids, after=(entry_id, task_id))
+            await async_walk_on(hass, nm, audience=walk_user_ids, after=(entry_id, task_id))
             return
     except ServiceValidationError as err:
         # The task demands details a notification button cannot capture.
@@ -149,7 +155,7 @@ async def _handle_notification_action(hass: HomeAssistant, event: Event) -> None
         await nm.async_dismiss_task_notification(task_id, user_ids=reminded_user_ids)
         nm.clear_task_state(entry_id, task_id)
     # The walk: the next most urgent task of the same people, at once.
-    await async_walk_on(hass, nm, audience=reminded_user_ids, after=(entry_id, task_id))
+    await async_walk_on(hass, nm, audience=walk_user_ids, after=(entry_id, task_id))
 
 
 async def _handle_tag_scanned(hass: HomeAssistant, event: Event) -> None:

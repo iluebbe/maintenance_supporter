@@ -42,8 +42,7 @@ from ..const import (
     MIRROR_TODO_ENTITY_PATTERN,
     HistoryEntryType,
 )
-from ..entity.triggers import trigger_runtime_stale
-from ..helpers.aggregate import check_nfc_tag_duplicate, get_store
+from ..helpers.aggregate import check_nfc_tag_duplicate, get_runtime_data, get_store
 from ..helpers.completion_requirements import sanitize_required_completion_fields
 from ..helpers.dates import INTERVAL_UNITS
 from ..helpers.entry_tasks import write_task
@@ -54,6 +53,7 @@ from ..helpers.permissions import require_write
 from ..helpers.phases import apply_phase_fields, clamp_phase_cursor
 from ..helpers.reading_slots import sanitize_reading_slots
 from ..helpers.result_check import cap_result_fields
+from ..helpers.rule_edit import apply_rule_edit
 from ..helpers.sanitize import (
     cap_action_field,
     cap_quick_complete_defaults_field,
@@ -79,7 +79,6 @@ from ..helpers.schedule import (
     nested_schedule_refusal,
 )
 from ..helpers.shared_parts import foreign_part_resolver
-from ..helpers.state_rule_start import reseed_edited_state_rule, seed_state_rule_start
 from ..helpers.task_apply import async_apply_task_edits, note_task_edit
 from ..helpers.task_fields import (
     EARLIEST_COMPLETION_RANGE,
@@ -868,11 +867,13 @@ async def ws_update_task(
     # no-Store fallback (bug audit 2026-09-12). A MOVED anchor starts a new
     # cycle, so a postpone (due_override) of the old one goes with it; the
     # dialog re-sends an unchanged date on every save, which must not.
+    done_day_moved = False
     if "last_performed" in msg:
         store_lp = get_store(hass, entry.entry_id)
         if store_lp is not None:
             new_anchor = msg["last_performed"] or None
-            store_lp.set_anchor(task_id, new_anchor, clear_modifiers=new_anchor != store_lp.get_last_performed(task_id))
+            done_day_moved = new_anchor != store_lp.get_last_performed(task_id)
+            store_lp.set_anchor(task_id, new_anchor, clear_modifiers=done_day_moved)
             await store_lp.async_save()
 
     # #150: allow_skip is stored only when False (absence = allowed) — the
@@ -984,6 +985,20 @@ async def ws_update_task(
         and msg.get("schedule_type") in (None, "sensor_based")
         and msg.get("interval_days") is None
     )
+    # What a sensor rule leaves standing beside it: the weekdays or the date
+    # of a task that had both a rule and a calendar schedule, and the season
+    # and the end of the series of an interval. The flat fields cannot say
+    # any of it, and a save without a change dropped it (bug audit
+    # 2026-12-22, T1 and D1).
+    keeps_beside_rule = (
+        not msg.get("schedule")
+        and msg.get("schedule_type") == "sensor_based"
+        and (
+            stored_schedule.kind == KIND_INTERVAL
+            if msg.get("interval_days") is not None
+            else bool(stored_task.get("trigger_config")) and stored_schedule.is_calendar_kind
+        )
+    )
     if msg.get("schedule"):
         incoming = _incoming_schedule(msg).to_dict()
         keep_month_filter(incoming, msg["schedule"], task.get("schedule"))
@@ -1001,7 +1016,10 @@ async def ws_update_task(
             for key in FLAT_RECURRENCE_KEYS:
                 task.pop(key, None)
     elif _flat_recurrence_edit and not keeps_interval:
-        if not keeps_one_time:
+        if keeps_beside_rule and msg.get("interval_days") is None:
+            for key in FLAT_RECURRENCE_KEYS:
+                task.pop(key, None)
+        elif not keeps_one_time and not keeps_beside_rule:
             task.pop("schedule", None)
     elif "schedule_type" in msg:
         # Calendar-kind schedule_type echo with no schedule → keep the nested
@@ -1045,14 +1063,8 @@ async def ws_update_task(
         # Compared normalized (trigger_runtime_stale): a task stored in the
         # legacy form lost its runtime on a target-only edit.
         store_tc = get_store(hass, entry.entry_id)
-        if store_tc is not None and trigger_runtime_stale(stored_task.get("trigger_config"), msg["trigger_config"]):
-            store_tc.clear_trigger_runtime(task_id)
-            # #325: the new rule starts due on a sensor that reads its
-            # To-state already.
-            seed_state_rule_start(hass, store_tc, task_id, msg["trigger_config"])
-            store_tc.async_delay_save()
-        elif store_tc is not None and reseed_edited_state_rule(
-            hass, store_tc, task_id, stored_task.get("trigger_config"), msg["trigger_config"]
+        if store_tc is not None and apply_rule_edit(
+            hass, store_tc, entry.entry_id, task_id, stored_task.get("trigger_config"), msg["trigger_config"]
         ):
             store_tc.async_delay_save()
 
@@ -1070,6 +1082,11 @@ async def ws_update_task(
     # setup wired; a new schedule or note is a refresh, a new sensor rule a
     # rebuild of the task's triggers (helpers/task_apply).
     await async_apply_task_edits(hass, entry, {task_id: edited})
+    # D#321: the job entered as done here is done for the tasks waiting for
+    # it. After the edits: they may have reloaded the object.
+    live = get_runtime_data(hass, entry.entry_id) if done_day_moved else None
+    if live is not None and live.coordinator is not None:
+        await live.coordinator.async_done_day_moved(task_id)
 
     result: dict[str, Any] = {"success": True}
     if tc_warnings:

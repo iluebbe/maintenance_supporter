@@ -385,7 +385,12 @@ class ShoppingListIntent(intent.IntentHandler):
         lang = intent_obj.language
         response = intent_obj.create_response()
         low = sorted(
-            (p for p in _part_snapshot(intent_obj.hass) if is_part_low(p, p["stock"], p.get("restoring"))),
+            # What is on order is bought, as on the shopping list (#261).
+            (
+                p
+                for p in _part_snapshot(intent_obj.hass)
+                if not p["on_order"] and is_part_low(p, p["stock"], p.get("restoring"))
+            ),
             key=lambda p: p["name"].casefold(),
         )
         if not low:
