@@ -104,6 +104,7 @@ from .helpers.object_ready import async_wait_object_ready
 from .helpers.parts import MAX_PART_COST, MAX_PART_STOCK, is_part_low
 from .helpers.permissions import service_tier
 from .helpers.reading_slots import resolve_reading_values_by_name
+from .helpers.result_check import COMPLETION_RESULTS
 from .helpers.task_fields import (
     INTERVAL_DAYS_RANGE,
     TASK_PRIORITIES,
@@ -149,6 +150,9 @@ SERVICE_COMPLETE_SCHEMA = vol.Schema(
         vol.Optional("via_tag_scan"): cv.boolean,
         # D#264: book the task's linked parts even for a backfilled date.
         vol.Optional("consume_parts"): cv.boolean,
+        # D#321: how it went. A failed one makes the task's follow-up task
+        # due and pauses the tasks that wait for it.
+        vol.Optional("result"): vol.In(COMPLETION_RESULTS),
     }
 )
 
@@ -642,6 +646,7 @@ async def _handle_complete(call: ServiceCall) -> None:
             # scan itself passes via_tag_scan to satisfy require_tag_scan.
             tag_verified=bool(call.data.get("via_tag_scan")),
             consume_linked_parts=bool(call.data.get("consume_parts")),
+            result=call.data.get("result"),
             # A person the call named is who did it, also when their account
             # is listed as a shared device (R10-4).
             completed_by_named=bool(call.data.get("completed_by")),

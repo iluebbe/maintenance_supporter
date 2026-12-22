@@ -31,6 +31,8 @@ export interface AreaRecordLabels {
   completedBy: string;
   capNote: string;
   none: string;
+  /** D#321: the words of a completion's result. */
+  results: Record<"passed" | "failed", string>;
 }
 
 export interface AreaRecordFormat {
@@ -108,7 +110,7 @@ export function buildAreaRecordHtml(
 
   const entryRows = done
     .map((e) => {
-      const notes = [notesPrintText(e.notes), e.completedBy ? `${labels.completedBy}: ${e.completedBy}` : null].filter(Boolean).join(" · ");
+      const notes = [e.result ? labels.results[e.result] : null, notesPrintText(e.notes), e.completedBy ? `${labels.completedBy}: ${e.completedBy}` : null].filter(Boolean).join(" · ");
       const task = e.phaseName ? `${e.taskName} · ${e.phaseName}` : e.taskName;
       return `<tr>
       <td class="nowrap">${esc(fmt.date(e.timestamp))}</td>

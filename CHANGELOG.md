@@ -4,6 +4,23 @@ All notable changes to Maintenance Supporter are documented in this file.
 
 ## [Unreleased]
 
+### ✨ New
+
+- **Passed or failed** (discussion #321, thanks DVDet). A test or an inspection is done either way, but
+  the two outcomes are not the same. A task can now ask: tick *Ask whether it passed or failed* under
+  *Completing it*, and the complete dialog starts with *Did it pass?*. The history shows the answer
+  beside the entry, and so do the object's and the area's history, the trace, the printed records, the
+  history CSV and the `task_completed` event (`result`).
+  A failed result can make **another task of the object due at once** and **pause tasks until that
+  task is done**. A smoke alarm that fails its test: *Replace the alarm* is due today, and the test and
+  *Vacuum the vents* wait, with *until “Replace the alarm” is done* on them. Completing or skipping the
+  replacement starts them again with a fresh cycle. A pause you set by hand is left alone, and Undo
+  takes all of it back. The failed test counts as done, so one device does not remind twice.
+  Where nobody can be asked (Quick complete, a notification's button, an NFC tag, a to-do list, voice)
+  the completion is recorded without a result and nothing follows. Automations pass `result` to the
+  `complete` action. The rule lives in the task dialog; a duplicated or replaced object and an imported
+  backup keep it pointed at their own tasks.
+
 ### 🐛 Fixed
 
 - **States in words in the task editor's hint, too.** Under a state rule the editor said "The task becomes

@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Başarılı",
+        "failed": "Başarısız"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Temizlik",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Parçaları tüket",
           "description": "Tamamlanma tarihi görevin son tamamlanmasından önce olsa bile, bu tamamlama için göreve bağlı parçaları düşer. Güncel bir tamamlama onları her durumda düşer, geriye dönük girilen yalnızca bu seçenekle. Parçalar bugünkü stoktan düşülür."
+        },
+        "result": {
+          "name": "Sonuç",
+          "description": "Bir testin veya denetimin nasıl geçtiği: başarılı veya başarısız. Geçmişte gösterilir. Başarısız bir sonuçta görevin takip görevinin zamanı hemen gelir ve onu beklemesi gereken görevler duraklatılır."
         }
       }
     },

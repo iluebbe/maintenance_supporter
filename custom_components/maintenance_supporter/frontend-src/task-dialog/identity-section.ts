@@ -14,7 +14,7 @@ import { MAINTENANCE_TYPE_KEYS } from "./vocab";
 export type IdentityHost = HostOf<
   | "_consumesParts" | "_consumesQtyText" | "_customIcon" | "_detailsOpen" | "_documentationUrl" | "_enabled"
   | "_entryId" | "hass" | "_labels" | "_loadForeignPools" | "_loadParts" | "_name" | "_notes"
-  | "_objectChoices" | "_priority" | "_taskId" | "_type"
+  | "_objectChoices" | "_onFailDue" | "_onFailPause" | "_priority" | "_taskId" | "_type"
 >;
 
 export function renderIdentity(host: IdentityHost, L: string) {
@@ -26,6 +26,9 @@ export function renderIdentity(host: IdentityHost, L: string) {
                 host._entryId = (e.target as HTMLSelectElement).value;
                 host._consumesParts = {};
                 host._consumesQtyText = {};
+                // D#321: the tasks a failed result named are the other object's.
+                host._onFailDue = "";
+                host._onFailPause = [];
                 host._loadParts();
                 // The new owner drops out of the shared-pool list and the old
                 // one joins it, so this has to be recomputed too (#111).

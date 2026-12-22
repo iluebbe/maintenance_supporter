@@ -292,6 +292,14 @@ def _kitchen_extras() -> dict[str, dict[str, Any]]:
         "disabled_task": task("disabled_task", "Paused routine", enabled=False),
         # #193: a task paused on its own, with a resume date.
         "held_task": task("held_task", "Filter on the shelf", paused_at="2026-09-01T08:00:00+00:00", paused_until=IN_A_YEAR),
+        # D#321: a test that asks for its result. A failed one makes the deep
+        # clean due and pauses the vents until that is done; the vents wait
+        # for it already. A move gives every task a new id, and the rule and
+        # the pause have to name the same tasks afterwards.
+        "alarm_task": task(
+            "alarm_task", "Test the alarm", ask_result=True, on_fail={"due": "manual_task", "pause": ["vents_task"], "pause_self": True}
+        ),
+        "vents_task": task("vents_task", "Vacuum the vents", paused_at="2026-09-02T08:00:00+00:00", paused_for="manual_task"),
     }
 
 
@@ -495,6 +503,11 @@ async def _snapshot(hass: HomeAssistant) -> tuple[dict[str, Any], set[str]]:
         if isinstance(value, dict):
             if key == "task_pages":
                 return {task_name.get(k, f"?{k}"): v for k, v in value.items()}
+            if key == "on_fail":  # D#321: the tasks a failed result names
+                named = {**value, "due": task_name.get(value.get("due"), f"?{value.get('due')}")}
+                if value.get("pause"):
+                    named["pause"] = sorted(task_name.get(x, f"?{x}") for x in value["pause"])
+                return named
             # Absent, None, empty and the model default mean the same thing
             # to every reader; only a difference in meaning counts.
             return {
@@ -520,7 +533,7 @@ async def _snapshot(hass: HomeAssistant) -> tuple[dict[str, Any], set[str]]:
             return entry_name.get(value, f"?{value}")
         if key == "object_id":
             return object_name.get(value, f"?{value}")
-        if key == "task_id":
+        if key in ("task_id", "paused_for"):  # paused_for (D#321): the task a pause waits for
             return task_name.get(value, f"?{value}")
         if key == "part_id":
             return part_name.get(value, f"?{value}")
@@ -708,6 +721,7 @@ def test_the_seed_carries_every_task_field_the_panel_can_write() -> None:
     writable = _ws_schema_keys(tasks_crud.ws_create_task) | _ws_schema_keys(tasks_crud.ws_update_task)
     seeded = set(FULL_TASK) | set(ONE_TIME_TASK) | set(CALENDAR_TASK) | {
         "trigger_config", "responsible_user_id", "assignee_pool", "rotation_strategy", "weekday_assignees", "name", "type", "enabled", "warning_days",
+        "on_fail",  # D#321: names other tasks, so the kitchen's alarm task carries it (_kitchen_extras)
     }
     aliases = {"task_type"}
     missing = sorted(writable - seeded - aliases)

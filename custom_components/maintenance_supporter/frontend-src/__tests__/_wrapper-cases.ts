@@ -45,6 +45,9 @@ export const WRAPPER_TASK_SAVE = [{
   nfc_tag_id: null,
   require_tag_scan: false,
   allow_skip: false,
+  // D#321: always sent; a task that does not ask has no rule.
+  ask_result: false,
+  on_fail: null,
   complete_when: { entity_id: "binary_sensor.door", to_state: "on", for_minutes: 2 },
   notify_enabled: true,
   reading_unit: null,

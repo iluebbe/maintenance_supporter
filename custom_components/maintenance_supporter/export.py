@@ -98,6 +98,8 @@ def _build_export_object(
             # #193: a paused task stays paused after a restore.
             "paused_at": tdata.get("paused_at"),
             "paused_until": tdata.get("paused_until"),
+            # D#321: the task it waits for (the import points it at the new id).
+            "paused_for": tdata.get("paused_for"),
             "schedule_type": sched["schedule_type"],
             "interval_days": sched["interval_days"],
             "interval_unit": sched["interval_unit"],
@@ -151,6 +153,9 @@ def _build_export_object(
             "ref_no": tdata.get("ref_no"),
             "on_complete_action": tdata.get("on_complete_action"),
             "quick_complete_defaults": tdata.get("quick_complete_defaults"),
+            # D#321: passed or failed on completion, and what follows a failed one.
+            "ask_result": tdata.get("ask_result"),
+            "on_fail": tdata.get("on_fail"),
             "assignee_pool": tdata.get("assignee_pool") or [],
             # v2.44: demanded completion details — the import has mirrored this
             # key from day one; the export builder lost it (found by the #130

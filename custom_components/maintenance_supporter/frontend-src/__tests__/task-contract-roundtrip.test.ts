@@ -35,6 +35,9 @@ const EDITABLE: Record<string, string> = {
   custom_icon: "custom_icon",
   nfc_tag_id: "nfc_tag_id",
   require_tag_scan: "require_tag_scan",
+  // D#321: the result question and what a failed result does.
+  ask_result: "ask_result",
+  on_fail: "on_fail",
   // #150: per-task skip lock — round-trips through the dialog checkbox.
   allow_skip: "allow_skip",
   // #173: per-task notification mute — same checkbox idiom.
@@ -105,6 +108,9 @@ const READONLY = new Set([
   "paused",
   "paused_at",
   "paused_until",
+  // D#321: the task a paused task waits for; a failed result sets it, the
+  // follow-up's completion or a Resume clears it.
+  "paused_for",
   "history",
   "battery_fleet_task",
   "part_ref",

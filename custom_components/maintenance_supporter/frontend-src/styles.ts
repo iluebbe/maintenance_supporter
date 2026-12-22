@@ -1176,6 +1176,21 @@ export const sharedStyles = css`
   .history-phase-badge:has(+ .history-auto-badge) {
     margin-right: 0;
   }
+  /* D#321 — passed or failed, beside the entry's kind. The icon carries the
+     colour and the shape; the word stays in the text colour. */
+  .history-result {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .history-result ha-icon { --mdc-icon-size: 15px; }
+  .history-result.passed ha-icon { color: var(--success-color, #4caf50); }
+  .history-result.failed ha-icon { color: var(--error-color, #f44336); }
   /* #161 — a completion can carry several photos; thumbnails wrap. */
   .history-photos {
     display: flex;

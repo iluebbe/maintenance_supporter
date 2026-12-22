@@ -17,6 +17,7 @@ from ..helpers.aggregate import get_store
 from ..helpers.entry_tasks import write_task
 from ..helpers.global_options import global_option
 from ..helpers.pause import clear_cycle_modifiers, reanchor_recurring_task
+from ..helpers.result_check import PAUSED_FOR_KEY
 from ..helpers.schedule import is_recurring
 from .errors import DomainError, pause_until
 
@@ -98,6 +99,8 @@ async def async_resume_task(hass: HomeAssistant, entry: ConfigEntry, task_id: st
     resumed = dict(fresh)
     resumed.pop("paused_at", None)
     resumed.pop("paused_until", None)
+    # D#321: resumed by hand, it no longer waits for another task.
+    resumed.pop(PAUSED_FOR_KEY, None)
     if recurring and store is None:
         reanchor_recurring_task(task_id, store=None, today_iso=today_iso, task_data=resumed)
     elif recurring:

@@ -64,6 +64,7 @@ UNSTORED_TASK_FIELDS: Mapping[str, Any] = MappingProxyType(
         "allow_skip": True,
         "notify_enabled": True,
         "require_tag_scan": False,
+        "ask_result": False,
     }
 )
 

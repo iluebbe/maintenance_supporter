@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "通過",
+        "failed": "未通過"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "清潔",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "消耗備件",
           "description": "即使完成時間早於該任務最近一次完成，也為本次完成記錄任務關聯的備件。目前的完成始終會記錄，補錄的完成只有開啟此項才會記錄。備件從今天的庫存中扣除。"
+        },
+        "result": {
+          "name": "結果",
+          "description": "測試或檢查的結果：通過或未通過。歷史記錄會顯示。未通過時，任務的後續任務立即到期，並暫停設定為等待它的任務。"
         }
       }
     },

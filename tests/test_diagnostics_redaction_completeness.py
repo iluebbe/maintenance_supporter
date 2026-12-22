@@ -32,16 +32,18 @@ from custom_components.maintenance_supporter.models import shapes
 # Decided to be safe, by where the field lives.
 SAFE = {
     # ── task ────────────────────────────────────────────────────────────
-    "adaptive_config", "allow_skip", "archived_at", "archived_reason", "battery_fleet_task",
+    "adaptive_config", "allow_skip", "archived_at", "archived_reason", "ask_result", "battery_fleet_task",
     "battery_installed_cells", "battery_low_latch", "battery_replacements", "checklist_progress",
     "complete_when", "consumes_parts", "created_at", "custom_icon", "due_date", "due_override",
     "earliest_completion_days", "enabled", "history", "id", "interval_anchor", "interval_days",
     "interval_unit", "labels", "last_performed", "last_planned_due", "mirror_todo_entities",
     "mirror_todo_use_default", "next_history_ref", "notify_enabled", "notify_icon", "object_id",
-    "on_complete_action", "origin", "part_ref", "paused_at", "paused_until", "phase_cursor",
+    "on_complete_action", "on_fail", "origin", "part_ref", "paused_at", "paused_for", "paused_until", "phase_cursor",
     "phase_sequence", "phases", "planned_day", "priority", "quick_complete_defaults", "reading_unit",
     "readings", "ref_no", "require_tag_scan", "required_completion_fields", "rotation_strategy",
     "schedule", "schedule_time", "schedule_type", "trigger_config", "type", "warning_days",
+    # ── what follows a failed result (D#321): task ids and a switch ──────
+    "due", "pause", "pause_self",
     # ── schedule ────────────────────────────────────────────────────────
     "anchor", "business", "day", "ends", "entity_id", "every", "kind", "months", "nth", "offset",
     "season_months", "unit", "weekday", "weekdays", "count", "until",
@@ -63,7 +65,7 @@ SAFE = {
     # ── history entry ───────────────────────────────────────────────────
     "auto", "checklist_state", "completed_via", "cost", "cost_basis", "duration", "feedback",
     "parts_cost", "phase_id", "photo_doc_id", "photo_doc_ids", "purchase", "reading_value",
-    "reading_values", "reset_date", "timestamp", "trigger_change", "trigger_value", "used_parts",
+    "reading_values", "reset_date", "result", "timestamp", "trigger_change", "trigger_value", "used_parts",
     "entry_id", "part_id", "quantity", "unit_cost", "value",
     # ── object ──────────────────────────────────────────────────────────
     "area_id", "installation_date", "object", "objects_table_columns", "place", "remind_on_site",

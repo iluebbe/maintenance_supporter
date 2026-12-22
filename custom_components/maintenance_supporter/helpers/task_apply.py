@@ -75,6 +75,9 @@ LIVE_FIELDS = frozenset(
         "required_completion_fields",
         "nfc_tag_id",
         "require_tag_scan",
+        # D#321: read when a completion is recorded.
+        "ask_result",
+        "on_fail",
         # Read when a completion consumes them (parts_runtime), never wired
         # by the setup. The dialog sends the list on every save, so a task
         # that never stored one reloaded its object on its first save.

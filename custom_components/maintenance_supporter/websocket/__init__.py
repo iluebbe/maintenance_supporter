@@ -47,6 +47,7 @@ from ..helpers.numbers import not_bool_float, strict_float
 from ..helpers.parts import MAX_CONSUME_QUANTITY, is_mailto_url, is_part_low, order_lines, resolve_shopping_url, short_for_tasks
 from ..helpers.phases import current_phase_summary
 from ..helpers.places import object_place, zone_name
+from ..helpers.result_check import asks_result
 from ..helpers.rotation_turns import TURNS_PER_PERSON, current_assignee, rotates_by_weekday, upcoming_turns
 from ..helpers.schedule import KIND_CALENDAR, Schedule, read_legacy_fields, upcoming_occurrences
 from ..helpers.task_fields import COMPACT_KEEPS_EMPTY
@@ -272,6 +273,8 @@ def _build_task_summary(
         "paused": task_data.get("paused_at") is not None,
         "paused_at": task_data.get("paused_at"),
         "paused_until": task_data.get("paused_until"),
+        # D#321: the task whose completion ends the pause (None = by hand or date).
+        "paused_for": task_data.get("paused_for"),
         # D#284: under the by-weekday rotation the due date's weekday decides.
         "responsible_user_id": current_assignee(task_data, ct.next_due) if rotates_by_weekday(task_data) else task_data.get("responsible_user_id"),
         "assignee_pool": task_data.get("assignee_pool", []),
@@ -334,6 +337,9 @@ def _build_task_summary(
         # local state for the action fields is empty (writes back null).
         "on_complete_action": task_data.get("on_complete_action"),
         "quick_complete_defaults": task_data.get("quick_complete_defaults"),
+        # D#321: the completion asks passed or failed; what follows a failed one.
+        "ask_result": asks_result(task_data),
+        "on_fail": task_data.get("on_fail"),
         # Per-occurrence postpone: the active override date (or null) so the
         # panel can badge "postponed to …" and offer to clear it.
         "due_override": task_data.get("due_override"),

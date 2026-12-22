@@ -67,6 +67,9 @@ export interface TaskDetailContext {
   /** #323: the part a buy reminder is for (null for any other task), and
    *  the action that records its order or takes it back. */
   buyPart?: MaintenancePart | null;
+  /** D#321: the name of the task this one is paused for (a failed result
+   *  paused it until that task is done); null otherwise. */
+  waitsFor?: string | null;
   partOrder?: () => void;
   actionLoading: boolean;
   moreMenuOpen: boolean;
@@ -200,6 +203,9 @@ function renderTaskHeader(task: MaintenanceTask, ctx: TaskDetailContext) {
         ${renderStatusBadge(task, L, "chip")}
         ${task.paused && task.paused_until ? html`<span class="postponed-badge paused-until" title="${t("task_paused", L)}">
           <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${t("paused_until_label", L)} ${formatDate(task.paused_until, L)}
+        </span>` : nothing}
+        ${task.paused && ctx.waitsFor ? html`<span class="postponed-badge paused-until paused-for" title="${t("task_paused", L)}">
+          <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${t("paused_for_label", L).split("{task}").join(ctx.waitsFor)}
         </span>` : nothing}
         ${order ? html`<span class="postponed-badge on-order" title="${t("part_order_hint", L)}">
           <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${orderText(order, L)}

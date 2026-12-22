@@ -42,6 +42,7 @@ from .global_options import (
 )
 from .issues import async_purge_task_issues
 from .parts import PART_REF_FIELD, map_part_links, map_used_parts
+from .result_check import detach, scrub_references
 from .sanitize import cap_task_fields, normalize_people, sanitize_assignee_pool
 from .schedule import (
     KIND_INTERVAL,
@@ -446,6 +447,8 @@ async def async_move_task(
     from .task_origin import mark_moved
 
     mark_moved(task_data, source.entry_id, target.entry_id)
+    # D#321: the tasks its rule names stay behind, and the one it waited for.
+    detach(task_data)
     # Its own object's parts are now a foreign pool: every link, the task's
     # and each phase's, names the source explicitly (map_part_links, the walker
     # of every other link rewrite — this one walked the phases by hand).
@@ -640,6 +643,9 @@ async def async_delete_task(
 
     stash_task_config_for_readopt(hass, new_tasks[task_id])
     removed_task = new_tasks.pop(task_id)
+    # D#321: a rule of another task that named this one goes with it, in the
+    # same write (helpers/result_check.without_references).
+    new_tasks.update(scrub_references(new_tasks, task_id))
     new_data[CONF_TASKS] = new_tasks
 
     # Remove from task_ids

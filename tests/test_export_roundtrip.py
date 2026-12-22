@@ -72,6 +72,9 @@ FULL_TASK = {
     "custom_icon": "mdi:test-tube",
     "nfc_tag_id": "nfc-123",
     "require_tag_scan": True,
+    # D#321: the result question round-trips (what follows a failed result
+    # names other tasks by id: see _TASK_EXPORT_EXEMPT).
+    "ask_result": True,
     "allow_skip": False,
     "notify_enabled": False,
     "notify_icon": "mdi:air-filter",
@@ -464,6 +467,11 @@ _TASK_EXPORT_EXEMPT = {
     # #193: a task's pause — lifecycle markers like archived_*, in the import
     # mirror (ISO-validated) and exercised by tests/test_task_pause.py:
     "paused_at", "paused_until",
+    # D#321: both name tasks of the object by id, and an import gives every
+    # task a fresh id: the rule and the pause are pointed at the copies
+    # (helpers/result_check.remap_references), so the values differ by design.
+    # The round trip is in tests/test_result_check_321.py.
+    "on_fail", "paused_for",
     "last_planned_due",  # planned-anchor bookkeeping, written by complete()
     "planned_day",  # the day a clamped planned anchor stands for, written by complete()/skip()
     "due_date",  # flat twin of the nested schedule, compared via read_legacy_fields
@@ -513,6 +521,7 @@ async def test_full_task_probe_covers_every_exported_field(
 _CSV_TASK_EXCLUDED = {
     "id", "created_at", "archived_at", "archived_reason",  # lifecycle/ids
     "paused_at", "paused_until",  # #193: a task's pause (JSON backup)
+    "ask_result", "on_fail", "paused_for",  # D#321: the result question, its rule and its pause (task ids; JSON backup)
     # (the nested "schedule" IS a column since bug audit 2026-09-27)
     "last_planned_due", "planned_day", "due_override",  # per-occurrence schedule state
     "adaptive_config", "checklist_progress", "history",  # structured state

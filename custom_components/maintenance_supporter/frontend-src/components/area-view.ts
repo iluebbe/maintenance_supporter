@@ -50,6 +50,7 @@ import { openHtmlInNewTab, preopenTab } from "../helpers/document-url";
 import "./ms-date-field";
 import type { HomeAssistant, MaintenanceObjectResponse } from "../types";
 import { completedByLabel } from "../helpers/object-history";
+import { RESULT_LABELS } from "../helpers/result-check";
 
 /** Rows of the merged history shown before "Show all". */
 const HISTORY_PAGE = 25;
@@ -204,6 +205,7 @@ export class MaintenanceAreaView extends LitElement {
       completedBy: t("completed_by", L),
       capNote: t("object_history_cap_note", L),
       none: "—",
+      results: { passed: t(RESULT_LABELS.passed, L), failed: t(RESULT_LABELS.failed, L) },
     };
     const completed = filtered.filter((e) => e.type === "completed");
     const printable = filtered.map((e) => ({
@@ -439,7 +441,8 @@ export class MaintenanceAreaView extends LitElement {
                 </thead>
                 <tbody>
                   ${shown.map((e) => {
-                    const notes = historyNoteLine(e.notes, L);
+                    // D#321: the result leads the notes, as on the printed record.
+                    const notes = [e.result ? t(RESULT_LABELS[e.result], L) : "", historyNoteLine(e.notes, L)].filter(Boolean).join(" · ");
                     return html`
                       <tr class="objects-table-row area-history-row" @click=${() => this._openTask(e.entryId, e.taskId)}>
                         <td title=${formatDateTime(e.timestamp, L)}>${formatDate(e.timestamp, L)}</td>

@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Bestått",
+        "failed": "Ikke bestått"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Rengjøring",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Forbruk deler",
           "description": "Bokfører delene som er knyttet til oppgaven for denne fullføringen, også når fullføringsdatoen ligger før oppgavens siste fullføring. En aktuell fullføring bokfører dem uansett, en etterregistrert bare med dette valget. Delene trekkes fra dagens lager."
+        },
+        "result": {
+          "name": "Resultat",
+          "description": "Hvordan det gikk, ved en test eller en inspeksjon: bestått eller ikke bestått. Historikken viser det. Et ikke bestått resultat gjør at oppgavens oppfølgingsoppgave forfaller, og setter oppgavene som skal vente på den, på pause."
         }
       }
     },

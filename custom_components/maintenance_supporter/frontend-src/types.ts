@@ -100,6 +100,15 @@ export interface NotificationText {
 /** #252: kind → its own texts; absent = the standard texts. */
 export type NotificationTexts = Partial<Record<NotificationTextKind, NotificationText>>;
 
+/** D#321: what follows a failed result (helpers/result-check). `due`: the
+ *  task of the same object that becomes due at once; `pause`: tasks that
+ *  pause until it is done, `pause_self` the task itself. */
+export interface OnFail {
+  due: string;
+  pause?: string[];
+  pause_self?: boolean;
+}
+
 /** D#229: one entity and the state that completes the task while it is due. */
 export interface CompleteWhen {
   entity_id: string;
@@ -194,6 +203,8 @@ export interface HistoryEntry {
   trigger_change?: { from?: string; to?: string; installed?: string; latest?: string; entity?: string; state?: string } | null;
   checklist_state?: Record<string, boolean> | null;
   feedback?: string | null;
+  /** D#321: how a test or an inspection went. */
+  result?: "passed" | "failed" | null;
   completed_by?: string | null;
   /** The account the completion was entered on when it counts for
    *  somebody else: a shared device (completed_by is whoever was on duty,
@@ -380,6 +391,8 @@ export interface MaintenanceTask {
   paused?: boolean;
   paused_at?: string | null;
   paused_until?: string | null;
+  /** D#321: the task whose completion ends this pause (a failed result set it). */
+  paused_for?: string | null;
   days_until_due?: number | null;
   next_due?: string | null;
   /** #189: titles of the calendar events behind next_due (calendar kind). */
@@ -435,6 +448,10 @@ export interface MaintenanceTask {
   nfc_tag_id?: string | null;
   /** Proof of presence: completion only via NFC/QR scan on the thing. */
   require_tag_scan?: boolean;
+  /** D#321: completing it asks whether it passed or failed. */
+  ask_result?: boolean;
+  /** D#321: what a failed result does (null: nothing). */
+  on_fail?: OnFail | null;
   /** Number of documents linked to this task (paperclip badge on the row). */
   document_count?: number;
   /** v2.20 (#83): display unit for `reading`-type tasks ("kWh", "m³", ...). */

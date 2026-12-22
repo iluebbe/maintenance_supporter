@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Godkänt",
+        "failed": "Underkänt"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Rengöring",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Förbruka delar",
           "description": "Bokför de delar som är kopplade till uppgiften för detta slutförande även när slutförandedatumet ligger före uppgiftens senaste slutförande. Ett aktuellt slutförande bokför dem ändå, ett efterregistrerat bara med detta val. Delarna dras från dagens lager."
+        },
+        "result": {
+          "name": "Resultat",
+          "description": "Hur det gick, vid ett test eller en inspektion: godkänt eller underkänt. Historiken visar det. Ett underkänt resultat gör att uppgiftens uppföljningsuppgift förfaller och pausar de uppgifter som ska vänta på den."
         }
       }
     },

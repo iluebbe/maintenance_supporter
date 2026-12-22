@@ -23,9 +23,11 @@ export interface TemplateTaskChoice {
   warning_days: number | null;
 }
 
-/** What the dialog reads of an object: its name and its spare parts. */
+/** What the dialog reads of an object: its name, its spare parts and
+ *  (D#321) its tasks, for what follows a failed result. */
 export interface PartsOwner {
   entry_id: string;
   object?: { name?: string; mirror_todo_entities?: string[] };
   parts?: Array<{ id: string; name: string; unit?: string }>;
+  tasks?: Array<{ id: string; name: string; archived_at?: string | null }>;
 }

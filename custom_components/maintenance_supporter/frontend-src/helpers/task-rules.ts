@@ -68,6 +68,8 @@ export interface RuleDraft {
   requiredCount: number;
   allowSkip: boolean;
   requireTagScan: boolean;
+  /** D#321: completing asks whether it passed or failed. */
+  askResult?: boolean;
   checklistCount: number;
   partsCount: number;
   responsibleUserId: string | null;
@@ -292,6 +294,7 @@ export function completionSentence(d: RuleDraft, ctx: RuleContext): { text: stri
   if (d.checklistCount > 0) badges.push(`${t("checklist", L)}: ${formatNumber(d.checklistCount, L)}`);
   if (d.partsCount > 0) badges.push(`${t("consumes_parts_label", L)}: ${formatNumber(d.partsCount, L)}`);
   if (d.requireTagScan) badges.push(t("require_tag_scan", L));
+  if (d.askResult) badges.push(t("ask_result_label", L));
   if (!d.allowSkip) badges.push(t("disallow_skip", L));
   return { text, chips, badges };
 }

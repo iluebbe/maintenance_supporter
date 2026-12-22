@@ -309,6 +309,7 @@ _HISTORY_COLUMNS = [
     "duration",
     "reading",
     "feedback",
+    "result",
     "notes",
 ]
 
@@ -405,6 +406,8 @@ def export_history_csv(
                         # named slots start with a name and keep it.
                         "reading": _csv_safe(_history_reading(row)) if row.get("reading_values") else _history_reading(row),
                         "feedback": _csv_safe(str(row.get("feedback") or "")),
+                        # D#321: passed / failed, where the task asked.
+                        "result": _csv_safe(str(row.get("result") or "")),
                         "notes": _csv_safe(str(row.get("notes") or "")),
                     }
                 )

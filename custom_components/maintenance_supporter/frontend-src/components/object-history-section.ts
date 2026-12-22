@@ -35,6 +35,7 @@ import { objectRef, taskRef } from "../helpers/reference";
 import { historyNoteLine, historyNoteText } from "../helpers/history-note";
 import { docDisplayName, isPhotoDocument } from "../helpers/document-categories";
 import { LS_KEYS, lsGet, lsSet } from "../helpers/storage-keys";
+import { RESULT_COLORS, RESULT_LABELS } from "../helpers/result-check";
 import "./ms-date-field";
 import type { HomeAssistant, MaintenanceObject, MaintenanceTask } from "../types";
 
@@ -249,6 +250,7 @@ export class MaintenanceObjectHistorySection extends LitElement {
       refNumber: t("ref_number", L),
       scanHint: t("report_scan_hint", L),
       page: (n) => t("search_page", L).replace("{page}", String(n)),
+      results: { passed: t(RESULT_LABELS.passed, L), failed: t(RESULT_LABELS.failed, L) },
     };
     const printable = filtered.map((e) => ({
       ...e,
@@ -377,6 +379,7 @@ export class MaintenanceObjectHistorySection extends LitElement {
                   <div class="row">
                     <span class="date" title=${formatDateTime(e.timestamp, L)}>${formatDate(e.timestamp, L)}</span>
                     <span class="type type-${e.type}" style="--type-color: ${historyTypeColor(e.type)}">${t(e.type, L)}</span>
+                    ${e.result ? html`<span class="type result-${e.result}" style="--type-color: ${RESULT_COLORS[e.result]}">${t(RESULT_LABELS[e.result], L)}</span>` : nothing}
                     <button class="task-link" @click=${() => this._openTask(e.taskId)}>${e.taskName}${e.phaseName ? ` · ${e.phaseName}` : ""}</button>
                     <span class="facts">
                       ${e.cost != null ? html`<span>${formatEntryCost(e.cost, this.currencySymbol, L)}</span>` : nothing}

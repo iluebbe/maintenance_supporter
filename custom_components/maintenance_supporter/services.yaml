@@ -70,6 +70,15 @@ complete:
       description: Book the parts linked to the task for this completion even when Completed at lies before the task's latest completion. A current completion books them anyway; a backfilled one only does with this switched on. The parts come off today's stock.
       selector:
         boolean:
+    result:
+      name: Result
+      description: "How it went, for a test or an inspection: passed or failed. The history shows it. A failed result makes the task's follow-up task due and pauses the tasks set to wait for it."
+      selector:
+        select:
+          options:
+            - passed
+            - failed
+          translation_key: completion_result
 
 reset:
   name: Reset Maintenance

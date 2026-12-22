@@ -18,6 +18,7 @@ import { focusInvalidDate } from "../helpers/date-fields";
 import "./ms-cost-input";
 import { notice } from "../helpers/notice";
 import type { PartsOwner, TemplateTaskChoice } from "../task-dialog/host";
+import { siblingTasks, type SiblingTask } from "../helpers/result-check";
 import { MAINTENANCE_TYPE_KEYS } from "../task-dialog/vocab";
 import {
   ADAPTIVE_DEFAULTS,
@@ -259,6 +260,14 @@ export class MaintenanceTaskDialog extends LitElement {
   @state() _nfcTagId = "";
   @state() _requireTagScan = false;
   @state() _allowSkip = true;
+  /** D#321: completing asks whether it passed or failed; a failed result
+   *  makes `_onFailDue` due and pauses `_onFailPause` (and the task itself). */
+  @state() _askResult = false;
+  @state() _onFailDue = "";
+  @state() _onFailPause: string[] = [];
+  @state() _onFailPauseSelf = false;
+  /** The object's other tasks, the choices of that rule. */
+  @state() _siblingTasks: SiblingTask[] = [];
   @state() _notifyEnabled = true;
   // v2.20 (#83): unit for `reading`-type tasks ("kWh", "m³", ...)
   @state() _readingUnit = "";
@@ -551,20 +560,24 @@ export class MaintenanceTaskDialog extends LitElement {
     const entryId = this._entryId;
     if (!entryId) return;
     const known = this._knownObjects(entryId)?.find((o) => o.entry_id === entryId);
+    // D#321: the tasks of the object picked before are no choice here.
+    this._siblingTasks = [];
     if (known) {
       this.parts = known.parts || [];
       this._partsLoadFailed = false;
       this._objectMirror = { entryId, lists: known.object?.mirror_todo_entities ?? [] };
+      this._siblingTasks = this._siblingsOf(known.tasks);
       return;
     }
     try {
       const result = (await this.hass.connection.sendMessagePromise({
         type: "maintenance_supporter/object",
         entry_id: entryId,
-      })) as { parts?: Array<{ id: string; name: string; unit?: string }>; object?: { mirror_todo_entities?: string[] } };
+      })) as { parts?: Array<{ id: string; name: string; unit?: string }>; object?: { mirror_todo_entities?: string[] }; tasks?: PartsOwner["tasks"] };
       if (entryId !== this._entryId) return;
       this.parts = result.parts || [];
       this._partsLoadFailed = false;
+      this._siblingTasks = this._siblingsOf(result.tasks);
       // #273: the object's to-do lists come with it.
       this._objectMirror = { entryId, lists: result.object?.mirror_todo_entities ?? [] };
     } catch {
@@ -574,6 +587,12 @@ export class MaintenanceTaskDialog extends LitElement {
       this.parts = [];
       this._partsLoadFailed = true;
     }
+  }
+
+  /** D#321: the object's other tasks; the ones the rule names stay, also
+   *  retired, so the form shows what is stored. */
+  private _siblingsOf(tasks: PartsOwner["tasks"]): SiblingTask[] {
+    return siblingTasks(tasks, this._taskId, [this._onFailDue, ...this._onFailPause]);
   }
 
   /** #111: the other objects' spare-part pools this task could draw on.
@@ -1284,6 +1303,11 @@ export class MaintenanceTaskDialog extends LitElement {
     this._isFleetTask = false;
     this._lastPerformed = "";
     this._nfcTagId = "";
+    // D#321: the question comes along, what follows a failed result names
+    // tasks around the copied one and does not.
+    this._onFailDue = "";
+    this._onFailPause = [];
+    this._onFailPauseSelf = false;
     this._consumesParts = {};
     this._sharedPoolsOpen = false;
     this._consumesQtyText = {};

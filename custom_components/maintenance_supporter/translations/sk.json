@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Vyhovelo",
+        "failed": "Nevyhovelo"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Čistenie",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Spotrebovať diely",
           "description": "Zaúčtovať diely priradené k úlohe pre toto dokončenie aj vtedy, keď je čas dokončenia pred posledným dokončením úlohy. Aktuálne dokončenie ich zaúčtuje vždy; spätne zaznamenané iba so zapnutou touto voľbou. Diely sa odpíšu z dnešného stavu skladu."
+        },
+        "result": {
+          "name": "Výsledok",
+          "description": "Ako to dopadlo, pri teste alebo kontrole: vyhovelo alebo nevyhovelo. Zobrazí sa v histórii. Nevyhovujúci výsledok nastaví nadväzujúcu úlohu ako splatnú a pozastaví úlohy, ktoré na ňu majú čakať."
         }
       }
     },

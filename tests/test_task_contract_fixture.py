@@ -87,6 +87,10 @@ _MAXIMAL_TASK = {
     "notify_icon": "mdi:air-filter",
     "nfc_tag_id": "contract-nfc-1",
     "require_tag_scan": True,
+    # D#321: the result question and what a failed result does (the task
+    # made due is the object's second task, see _build_contract_summary).
+    "ask_result": True,
+    "on_fail": {"due": "contract_follow_up", "pause_self": True},
     "reading_unit": "kWh",
     # #161 phase 2: reading slots.
     "readings": [{"id": "coldwatr", "name": "Water cold", "unit": "m³"}, {"id": "electric", "name": "Electricity", "unit": "kWh"}],
@@ -162,6 +166,21 @@ async def _build_contract_summary(hass: HomeAssistant) -> dict:
             },
         },
     )
+    entry = hass.config_entries.async_get_entry(entry_id)
+
+    # D#321: what follows a failed result names a task of the same object
+    # (task/update drops any other id), so the object has a second task.
+    follow_up = {
+        "id": "contract_follow_up",
+        "name": "Contract Follow-up",
+        "type": "replacement",
+        "enabled": True,
+        "schedule": {"kind": "manual"},
+        "warning_days": 7,
+        "created_at": "2026-01-01",
+        "object_id": entry.data["object"]["id"],
+    }
+    await async_persist_task(hass, entry, follow_up)
     entry = hass.config_entries.async_get_entry(entry_id)
 
     task = dict(_MAXIMAL_TASK)

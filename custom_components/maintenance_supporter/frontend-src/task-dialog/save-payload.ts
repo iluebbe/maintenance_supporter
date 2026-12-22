@@ -7,6 +7,7 @@
 import { parseDurationMinutes } from "../helpers/duration";
 import { cleanNotificationTexts } from "../helpers/notification-texts";
 import { cleanReadingSlots } from "../helpers/reading-slots";
+import { onFailPayload } from "../helpers/result-check";
 import { cleanWeekdays } from "../helpers/rotation-turns";
 import { EWA_ALPHA_RANGE, SCHEDULE_OFFSET_MAX_DAYS } from "../helpers/setting-ranges";
 import { applyTypeFields } from "../helpers/trigger-fields";
@@ -104,6 +105,10 @@ export function buildSavePayload(form: TaskForm): Record<string, unknown> {
   data.nfc_tag_id = form._nfcTagId || null;
   data.require_tag_scan = form._requireTagScan;
   data.allow_skip = form._allowSkip;
+  // D#321: always sent, null clears the rule (the server keeps only tasks
+  // of this object in it).
+  data.ask_result = form._askResult;
+  data.on_fail = onFailPayload(form._askResult, { due: form._onFailDue, pause: form._onFailPause, pauseSelf: form._onFailPauseSelf });
   // D#229: null clears the rule (an entity without a state is no rule).
   // D#240: the options only when set.
   const holdMinutes = parseInt(form._completeWhenFor, 10);

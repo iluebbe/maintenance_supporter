@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Réussi",
+        "failed": "Échoué"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Nettoyage",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Consommer les pièces",
           "description": "Décompte les pièces liées à la tâche pour cette réalisation, même si la date de réalisation précède la dernière réalisation de la tâche. Une réalisation actuelle les décompte de toute façon, une réalisation saisie après coup seulement avec cette option. Les pièces sont retirées du stock actuel."
+        },
+        "result": {
+          "name": "Résultat",
+          "description": "Comment cela s'est passé, pour un test ou une inspection : réussi ou échoué. L'historique l'affiche. Un résultat échoué rend due la tâche de suivi et met en pause les tâches qui doivent l'attendre."
         }
       }
     },

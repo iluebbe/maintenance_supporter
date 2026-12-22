@@ -77,6 +77,7 @@ CORE = {
     "helpers.qrcodegen",
     "helpers.reading_slots",
     "helpers.region",
+    "helpers.result_check",
     "helpers.rotation_turns",
     "helpers.rounding",
     "helpers.schedule",

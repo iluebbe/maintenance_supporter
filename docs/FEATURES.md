@@ -235,9 +235,16 @@ see *When spare parts count as spending* below). A buy reminder offers its
 price — packages × price per package — as a one-click cost. A task
 that **requires a tag scan** (2.67+) says so up front: the dialog carries
 the notice, and the server refuses the button — see *Proof of presence*
-below.
+below. A task that **asks for the result** (2.129+, discussion #321) starts
+with *Did it pass?* and completes once *Passed* or *Failed* is picked; under
+the two buttons it says what a failed result does. See *Passed or failed*
+under [Task Management](#task-management).
 
 ![Complete Dialog](images/complete-dialog.png)
+
+A test that asks for its result, with *Failed* chosen:
+
+![Complete dialog asking whether the test passed: Failed is chosen, and the line below says what follows](images/complete-dialog-result.png)
 
 A *Reading* task with **reading slots** (2.75+) gets one field per meter,
 each with the previous value as a hint:
@@ -291,7 +298,9 @@ behind its text.
 
 ### Task History
 Every completion with cost, duration, and notes — inline-editable, searchable,
-with completion photos when attached. Photos can be added to or removed
+with completion photos when attached. A completion that recorded a result
+shows *Passed* or *Failed* beside its kind (2.129+), and so do the object's
+and the area's history, the trace and the printed records. Photos can be added to or removed
 from an entry afterwards through the entry's edit dialog — the same picker
 as the complete dialog (camera, gallery, one-per-pick inside the Android app)
 (removing one keeps the file in the object's documents). The same dialog can **delete the
@@ -1305,6 +1314,13 @@ where doing it is all there is to record.
 - **Done when** (2.110+, D#229): the task dialog's *Completing it* section can name an entity and a state, for example the washer's door and *open*. While the task is due, that entity changing into the state completes the task by itself, recorded as an automatic completion with a note naming the entity, and the phone notifications go away as with any completion. Only a real change counts: a door sensor reconnecting after a restart completes nothing, and opening the door while the task is not due records nothing. Two options (2.113+, D#240): *Also when it is not due* makes every change complete the task and start the next cycle, so a weekly *Tidy up for the robot vacuum* reminds you only when the vacuum has not run for a week; *For at least (minutes)* wants the state to hold that long first, so a vacuum that starts and docks again at once is no run
 - **Proof of presence** (2.67+): a per-task *"Only complete by scanning the tag"* toggle turns the linked NFC tag (or the printed QR code) into the **only** way to mark the task done. Every remote surface — panel, dashboard card, to-do list, voice, notification buttons — is refused with a clear message ("walk over and scan the tag on the thing itself"); the complete dialog announces the restriction up front. Automatic trigger-recovery completions stay exempt, and automations can assert a physical scan via the `via_tag_scan` field on the `complete` service. Ideal when the point of the task is *being there* — checking the actual filter, standing at the actual machine
 - **Per-task skip lock** (#150, 2.71+): a *"Don't allow skipping"* toggle in the task dialog removes the Skip action from every surface — dashboard rows, object task table, task detail, quick-actions dialog — and the server refuses `task/skip` and the voice SkipTask intent with a clear message, so automations cannot skip past it either. For tasks that must never be waved off: safety checks, compliance inspections
+- **Passed or failed** (2.129+, discussion #321): for a test or an inspection the outcome matters, not only that it was done. Tick *Ask whether it passed or failed* in the task dialog's *Completing it* section and the complete dialog asks first; the history keeps the answer, and the `task_completed` event and the history CSV carry it as `result`. A failed result can do two more things, both optional. It can make **another task of the same object due at once**: the smoke alarm that fails its test needs *Replace the alarm* today (tomorrow if that task was already done today; a task that is due keeps its date). And it can **pause tasks until that task is done**: the test itself and any other you tick, because nobody tests or vacuums an alarm that is about to be replaced. A task paused this way says *until “Replace the alarm” is done* and starts again with a fresh cycle when that task is completed or skipped; a pause you set by hand is left alone, and **Undo** takes all of it back. The failed test still counts as done, so there are not two reminders for one device. Where nobody can be asked (Quick complete, a notification's button, an NFC tag, a to-do list, voice) the completion is recorded without a result and nothing follows; an automation passes `result: passed` or `failed` to the `complete` service. Deleting the task a rule names removes the rule, and tasks that waited for it stay paused until you resume them
+
+  ![The task editor's Completing it fields: the question, the task a failed result makes due and the tasks it pauses](images/task-dialog-result.png)
+
+  ![An object's tasks after a failed test: the replacement is due today, the test and the cleaning are paused](images/result-failed-tasks.png)
+
+  ![The task history with Failed and Passed beside the entries](images/history-result.png)
 - **Cycle phases** (2.65+, discussion #139): one task, one cadence, **different work each time** — e.g. a mower-blade task that runs *flip, flip, replace* on the same 30-day rhythm. Define up to 10 named phases in the task dialog, arrange them in a cycle of up to 12 steps (repeats welcome), and every completion performs the step currently due and advances to the next, wrapping around. A phase can override the task's **checklist**, **consumed parts**, and **required completion fields** for its step (set = override, unset = the task-level value applies), so "replace" can demand the new blades and a cost entry while "flip" stays lightweight. Every surface names the step that's due — task detail shows the full cycle strip with each phase's last completion, the complete dialog, dashboard card, calendar, notifications and task sensor all carry the current phase — and history entries record which phase they completed. Skips and resets leave the cycle position untouched (the same work stays due, only the clock restarts), and operators can re-point the cursor from the task detail (or via `task/set_phase`) after a mis-click or when adopting a machine mid-cycle. Phases are edited in the panel task dialog, and the Integration Options flow carries a minimal editor too (one line per cycle step, `Name: item; item` for a phase checklist) — per-phase parts and required-fields overrides stay panel-side
 
 ![A task's cycle strip: flip, flip, replace, with the step due next highlighted](images/task-phases.png)
@@ -1619,7 +1635,7 @@ activity timeline (logbook) — *"Change Oil (Family Car) was completed —
 - `maintenance_supporter_notification` (2.80+, #165) — fired for **every notification the integration sends** (status changes and repeats, lead-time reminders, bundles, the weekly digest, warranty reminders, budget alerts, the arrival message at a place, the Settings test). Payload: `kind` (`status` · `lead_time` · `bundle` · `digest` · `warranty` · `budget` · `completed` · `quiet_end` · `place_arrival` · `test`), `category` (e.g. `activity` for completion news), `status` (`due_soon` / `overdue` / `triggered` where it applies), `entry_id`, `task_id`, `task_name`, `object_name`, `object_ref`, `task_ref`, `priority`, `days_until_due`, `next_due`, `responsible_user_id`, `url` (deep link), `tasks` (bundle members, the tasks due at a place), `place` / `place_name` (the zone of an arrival message), `target` (the notify service/entity), `title`, `message`, `data` (the notify payload's data incl. the extra-data template). With the setting *Only fire the event* this event **is** the delivery — see [Configuration → Notification Settings](CONFIGURATION.md#notification-settings)
 - `maintenance_supporter_trigger_activated` — fired when a sensor trigger condition becomes true
 - `maintenance_supporter_trigger_deactivated` — fired when a sensor trigger condition clears
-- `maintenance_supporter_task_completed` — fired on every completion path (panel, complete-QR, quick-complete, mobile action). Payload: `entry_id`, `task_id`, `task_name`, `object_name`, `entity_id` (the task's status sensor, 2.75+ — also what makes the entry show up under that sensor in the HA logbook), `completed_at` (ISO timestamp of the history entry — for a backdated completion this is the chosen past moment, not the moment the event fired; #133), `backfill` (bool — `true` when the completion was recorded for a moment OLDER than the task's latest completion; such pure backfills do not run `on_complete_action`), `source` (the surface that completed it: `panel`, `qr`, `nfc`, `button`, `todo`, `todo_mirror`, `voice`, `notification_action`, `shopping_list`, `service`, `auto_recovery`, `auto_entity`), plus optional `notes`, `cost`, `duration`, `feedback`, `completed_by`, `reading_value` / `reading_values` (the recorded meter value(s), 2.75+)
+- `maintenance_supporter_task_completed` — fired on every completion path (panel, complete-QR, quick-complete, mobile action). Payload: `entry_id`, `task_id`, `task_name`, `object_name`, `entity_id` (the task's status sensor, 2.75+ — also what makes the entry show up under that sensor in the HA logbook), `completed_at` (ISO timestamp of the history entry — for a backdated completion this is the chosen past moment, not the moment the event fired; #133), `backfill` (bool — `true` when the completion was recorded for a moment OLDER than the task's latest completion; such pure backfills do not run `on_complete_action`), `source` (the surface that completed it: `panel`, `qr`, `nfc`, `button`, `todo`, `todo_mirror`, `voice`, `notification_action`, `shopping_list`, `service`, `auto_recovery`, `auto_entity`), plus optional `notes`, `cost`, `duration`, `feedback`, `completed_by`, `reading_value` / `reading_values` (the recorded meter value(s), 2.75+), and `result` (2.129+: `passed` or `failed` where the completion said so, else `null`)
 - `maintenance_supporter_task_skipped` — fired when a task is skipped. Payload includes the optional `reason`
 - `maintenance_supporter_task_reset` — fired when a task's `last_performed` is reset to a specific date. Payload includes that `date` (2.96+; also as `reset_date`, which older versions sent alone)
 - All three carry the same identification envelope (`entry_id`, `task_id`, `task_name`, `object_name`, `entity_id`)
@@ -1679,6 +1695,10 @@ that person: their own, and the ones shared with them that nobody is responsible
 for a completion backfilled with `completed_at`; a current completion books
 them anyway. `export_data` writes the history as a table with
 `format: history_csv` (2.121+, to `maintenance_history.csv`).
+`complete` takes `result: passed` or `failed` (2.129+) for a test or an
+inspection: the history shows it, and a failed result makes the task's
+follow-up task due and pauses the tasks set to wait for it (*Passed or
+failed* under [Task Management](#task-management)).
 `complete` also accepts `via_tag_scan: true` (2.67+) so an automation that
 reacts to a physical scan can complete a tag-gated task — see
 [Examples](EXAMPLES.md#complete-a-tag-gated-task-from-an-automation-267) —

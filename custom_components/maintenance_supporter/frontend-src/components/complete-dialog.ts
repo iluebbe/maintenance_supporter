@@ -30,6 +30,7 @@ import { UserService } from "../user-service";
 import { personStyles } from "../styles";
 import { typed } from "../helpers/typed-value";
 import { accessibleLabelProp, dialogTitleSlot, headerTitleProp } from "../helpers/dialog-title";
+import { COMPLETION_RESULTS, RESULT_ICONS, RESULT_LABELS, failedOutcomeText, type CompletionResult, type FailedOutcome } from "../helpers/result-check";
 
 /** The server's bounds (websocket USED_PARTS_FIELD quantity / task/complete
  *  restock_quantity) — validated on save with a message, never dropped.
@@ -112,6 +113,11 @@ export class MaintenanceCompleteDialog extends LitElement {
    *  required" note stays hidden — they just did. Set by open(); never
    *  survives into the next open. */
   @property({ type: Boolean }) public viaTagScan = false;
+  /** D#321: the task asks whether it passed or failed; the completion
+   *  waits for the answer. */
+  @property({ type: Boolean }) public askResult = false;
+  /** D#321: what a failed result does, in the tasks' names (null: nothing). */
+  @property({ attribute: false }) public failedOutcome: FailedOutcome | null = null;
   @state() private _open = false;
   @state() private _notes = "";
   @state() private _cost = "";
@@ -120,6 +126,9 @@ export class MaintenanceCompleteDialog extends LitElement {
   @state() private _error = "";
   @state() private _checklistState: Record<string, boolean> = {};
   @state() private _feedback: string = "needed";
+  /** D#321: the answer; none until one is picked (no answer is preset: a
+   *  preset "passed" would be confirmed unread). */
+  @state() private _result: CompletionResult | "" = "";
   /** #161: the photos attached so far (uploads of this session are dropped
    *  again on Cancel so an abandoned completion leaves no orphans). */
   private readonly _photos = new PhotoUploadController(this, {
@@ -211,6 +220,7 @@ export class MaintenanceCompleteDialog extends LitElement {
         .filter(([, done]) => done),
     );
     this._feedback = prefill?.feedback ?? "needed";
+    this._result = "";
     this._photos.reset();
     this._readingValue = "";
     this._readingValues = {};
@@ -318,6 +328,12 @@ export class MaintenanceCompleteDialog extends LitElement {
     // A date typed wrong says so under its field: the purchase is not booked
     // with the date that stood there before.
     if (focusInvalidDate(this.shadowRoot)) return;
+    // D#321: the server takes a completion without a result (a button, a
+    // tag and voice cannot answer); the dialog can, so it asks.
+    if (this._resultMissing) {
+      this._error = t("result_required", this.lang);
+      return;
+    }
     const data: Record<string, unknown> = {
       type: "maintenance_supporter/task/complete",
       entry_id: this.entryId,
@@ -341,6 +357,7 @@ export class MaintenanceCompleteDialog extends LitElement {
     if (this.adaptiveEnabled) {
       data.feedback = this._feedback;
     }
+    if (this.askResult && this._result) data.result = this._result;
     if (this._photos.photos.length > 0) {
       data.photo_doc_ids = this._photos.ids;
     }
@@ -527,6 +544,32 @@ export class MaintenanceCompleteDialog extends LitElement {
     return this.requiredFields.filter((f) => !filled[f]);
   }
 
+  /** D#321: the task asks for the result and none is picked yet. */
+  private get _resultMissing(): boolean {
+    return this.askResult && !this._result;
+  }
+
+  /** D#321: passed or failed, asked first: it is what the completion is about. */
+  private _renderResult(L: string) {
+    if (!this.askResult) return nothing;
+    return html`
+      <div class="feedback-section result-section">
+        <span class="feedback-label" id="result-question">${t("result_question", L)}<span class="req-mark" aria-hidden="true">*</span></span>
+        <div class="feedback-buttons" role="group" aria-labelledby="result-question">
+          ${COMPLETION_RESULTS.map((result) => html`
+            <button
+              type="button"
+              class="feedback-btn result-btn result-${result} ${this._result === result ? "selected" : ""}"
+              aria-pressed=${this._result === result ? "true" : "false"}
+              @click=${() => { this._result = result; this._error = ""; }}
+            ><ha-icon .icon=${RESULT_ICONS[result]}></ha-icon>${t(RESULT_LABELS[result], L)}</button>
+          `)}
+        </div>
+        ${this.failedOutcome ? html`<div class="result-note">${failedOutcomeText(this.failedOutcome, L)}</div>` : nothing}
+      </div>
+    `;
+  }
+
   /** Does the task demand this detail? Its label then drops "(optional)" —
    *  "Notes (optional) *" contradicted itself. */
   private _demands(field: string): boolean {
@@ -651,6 +694,7 @@ export class MaintenanceCompleteDialog extends LitElement {
         ${this.requireTagScan && !this.viaTagScan ? html`<div class="scan-required-note">${t("require_tag_scan_hint", L)}</div>` : nothing}
         <div class="content">
           ${error ? notice("error", error) : nothing}
+          ${this._renderResult(L)}
           ${this.checklist.length > 0 ? html`
             <div class="checklist-section">
               <label class="checklist-label">${t("checklist", L)}</label>
@@ -841,11 +885,13 @@ export class MaintenanceCompleteDialog extends LitElement {
             appearance="accent"
             variant="success"
             @click=${this._complete}
-            .disabled=${this._loading || this._photos.uploading || this._missingRequired.length > 0}
+            .disabled=${this._loading || this._photos.uploading || this._missingRequired.length > 0 || this._resultMissing}
             title=${this._photos.uploading
               ? t("uploading", L)
               : this._missingRequired.length
               ? this._missingRequired.map((f) => t("err_required", L).replace("{field}", t(REQUIRED_COMPLETION_LABELS[f] ?? f, L))).join(" · ")
+              : this._resultMissing
+              ? t("result_required", L)
               : ""}
           >
             ${this._loading ? t("completing", L) : t("complete", L)}
@@ -1156,6 +1202,40 @@ export class MaintenanceCompleteDialog extends LitElement {
       background: var(--primary-color);
       color: var(--text-primary-color, #fff);
       border-color: var(--primary-color);
+    }
+    /* D#321: passed or failed, the first thing the dialog asks. */
+    .result-section {
+      border-top: none;
+      padding-top: 0;
+    }
+    .result-section .feedback-label {
+      font-size: 14px;
+      color: var(--primary-text-color);
+    }
+    .result-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .result-btn ha-icon { --mdc-icon-size: 20px; }
+    .result-btn.result-passed ha-icon { color: var(--success-color, #4caf50); }
+    .result-btn.result-failed ha-icon { color: var(--error-color, #f44336); }
+    .result-btn.selected.result-passed {
+      background: var(--success-color, #4caf50);
+      border-color: var(--success-color, #4caf50);
+    }
+    .result-btn.selected.result-failed {
+      background: var(--error-color, #f44336);
+      border-color: var(--error-color, #f44336);
+    }
+    .result-btn.selected ha-icon { color: inherit; }
+    .result-note {
+      font-size: 12px;
+      color: var(--secondary-text-color);
     }
   `];
 }

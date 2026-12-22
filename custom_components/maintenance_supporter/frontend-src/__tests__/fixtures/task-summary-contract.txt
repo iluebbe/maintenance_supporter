@@ -4,6 +4,7 @@
   "archived": false,
   "archived_at": null,
   "archived_reason": null,
+  "ask_result": true,
   "assignee_pool": [
     "user-uuid-1",
     "user-uuid-2"
@@ -91,9 +92,14 @@
       "entity_id": "light.workshop"
     }
   },
+  "on_fail": {
+    "due": "contract_follow_up",
+    "pause_self": true
+  },
   "part_ref": null,
   "paused": false,
   "paused_at": null,
+  "paused_for": null,
   "paused_until": null,
   "phase_cursor": 0,
   "phase_sequence": [
@@ -143,7 +149,7 @@
       "unit": "kWh"
     }
   ],
-  "ref_no": 1,
+  "ref_no": 2,
   "require_tag_scan": true,
   "required_completion_fields": [
     "notes",

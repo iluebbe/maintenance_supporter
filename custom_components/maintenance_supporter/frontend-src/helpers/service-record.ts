@@ -48,6 +48,8 @@ export interface ServiceRecordLabels {
   scanHint: string;
   /** "Page {page}" for a document's page hint. */
   page: (n: number) => string;
+  /** D#321: the words of a completion's result. */
+  results: Record<"passed" | "failed", string>;
 }
 
 export type ServiceRecordLayout = "chronological" | "by_task";
@@ -77,7 +79,7 @@ export const DEFAULT_INCLUDE: ServiceRecordInclude = {
 /** Whether a completion has anything to print beyond its date and name. */
 export function hasDetails(e: ObjectHistoryEntry): boolean {
   return Boolean(
-    (e.notes && e.notes.trim()) || e.cost != null || e.duration != null || e.readings.length || e.parts.length || e.photoIds.length || e.checklist,
+    (e.notes && e.notes.trim()) || e.cost != null || e.duration != null || e.readings.length || e.parts.length || e.photoIds.length || e.checklist || e.result,
   );
 }
 
@@ -190,7 +192,8 @@ export function buildServiceRecordHtml(
   };
 
   const notesOf = (e: ObjectHistoryEntry): string =>
-    [inc.notes ? notesPrintText(e.notes) : null, inc.person && e.completedBy ? `${labels.completedBy}: ${e.completedBy}` : null]
+    // D#321: the result is what a record of a test is for, it is always printed.
+    [e.result ? labels.results[e.result] : null, inc.notes ? notesPrintText(e.notes) : null, inc.person && e.completedBy ? `${labels.completedBy}: ${e.completedBy}` : null]
       .filter(Boolean)
       .join(" · ");
 

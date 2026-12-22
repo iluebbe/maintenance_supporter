@@ -24,9 +24,10 @@ import type { PhasesHost } from "./phases-editor";
 
 /** What this module reads and sets of the dialog. */
 export type CompletionHost = HostOf<
-  | "_allowSkip" | "_availableTags" | "checklistsEnabled" | "_checklistText" | "_completeWhenAnyTime"
+  | "_allowSkip" | "_askResult" | "_availableTags" | "checklistsEnabled" | "_checklistText" | "_completeWhenAnyTime"
   | "_completeWhenEntity" | "_completeWhenFor" | "_completeWhenState" | "_entityPickerFallback"
-  | "_foreignOwners" | "hass" | "_isFleetTask" | "_loadTags" | "_nfcTagId" | "parts" | "_partsLoadFailed"
+  | "_foreignOwners" | "hass" | "_isFleetTask" | "_loadTags" | "_nfcTagId" | "_onFailDue" | "_onFailPause"
+  | "_onFailPauseSelf" | "parts" | "_partsLoadFailed" | "_siblingTasks"
   | "_patchReading" | "_qcCost" | "_qcDuration" | "_qcFeedback" | "_qcNotes" | "_qcValuesOpen" | "_quickOn"
   | "_readings" | "_readingsOpen" | "_readingUnit" | "_requiredCompletion" | "_requireTagScan" | "_sharedPoolsOpen"
   | "_toggleRequired" | "_type"
@@ -122,6 +123,7 @@ export function renderCompletionSection(host: CompletionHost, L: string) {
         ${host._requireTagScan ? html`<div class="field-help">${t("require_tag_scan_help", L)}</div>` : nothing}
         ${checkField({ cls: "req-option", checked: !host._allowSkip, onChange: (e: Event) => (host._allowSkip = !(e.target as HTMLInputElement).checked) }, html`<span>${t("disallow_skip", L)}</span>`)}
         ${!host._allowSkip ? html`<div class="field-help">${t("disallow_skip_help", L)}</div>` : nothing}
+        ${renderResultCheck(host, L)}
         ${renderQuickComplete(host, L)}
         ${renderCompleteWhen(host, L)}
         ${renderPhasesEditor(host, L)}
@@ -175,6 +177,49 @@ export function renderReadingsEditor(host: CompletionHost, L: string) {
           <ha-icon icon="mdi:plus"></ha-icon> ${t("reading_add", L)}
         </ha-button>` : nothing}
     </div>
+  `;
+}
+
+/** D#321: a test or an inspection asks whether it passed. A failed result
+ *  can make another task of the object due at once, and pause tasks (this
+ *  one too) until that task is done: the smoke alarm that fails its test
+ *  is replaced, and nobody tests or cleans it until then. */
+export function renderResultCheck(host: CompletionHost, L: string) {
+  const others = host._siblingTasks;
+  const due = others.some((o) => o.id === host._onFailDue) ? host._onFailDue : "";
+  const togglePause = (id: string, on: boolean) => {
+    host._onFailPause = on ? [...host._onFailPause.filter((x) => x !== id), id] : host._onFailPause.filter((x) => x !== id);
+  };
+  return html`
+    ${checkField({ cls: "req-option ask-result-switch", checked: host._askResult, onChange: (e: Event) => (host._askResult = (e.target as HTMLInputElement).checked) }, html`<span>${t("ask_result_label", L)}</span>`)}
+    ${host._askResult
+      ? html`
+          <div class="field-help">${t("ask_result_help", L)}</div>
+          ${others.length
+            ? html`
+                <div class="select-row on-fail-due">
+                  ${selectIsHa() ? nothing : html`<label>${t("on_fail_label", L)}</label>`}
+                  ${selectField({ label: t("on_fail_label", L), value: due, onChange: (e: Event) => (host._onFailDue = (e.target as HTMLSelectElement).value) }, html`
+                    <option value="" ?selected=${!due}>${t("on_fail_none", L)}</option>
+                    ${others.map((o) => html`<option value=${o.id} ?selected=${o.id === due}>${o.name}</option>`)}
+                  `)}
+                </div>
+                ${due
+                  ? html`
+                      <div class="field-label">${t("on_fail_pause_label", L)}</div>
+                      <div class="required-completion on-fail-pause">
+                        ${checkField({ cls: "req-option on-fail-pause-self", checked: host._onFailPauseSelf, onChange: (e: Event) => (host._onFailPauseSelf = (e.target as HTMLInputElement).checked) }, html`<span>${t("on_fail_pause_self", L)}</span>`)}
+                        ${others.filter((o) => o.id !== due).map((o) => html`
+                          ${checkField({ cls: "req-option", checked: host._onFailPause.includes(o.id), onChange: (e: Event) => togglePause(o.id, (e.target as HTMLInputElement).checked) }, html`<span>${o.name}</span>`)}
+                        `)}
+                      </div>
+                      <div class="field-help">${t("on_fail_help", L)}</div>
+                    `
+                  : nothing}
+              `
+            : html`<div class="field-help on-fail-no-tasks">${t("on_fail_no_tasks", L)}</div>`}
+        `
+      : nothing}
   `;
 }
 

@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Bestået",
+        "failed": "Ikke bestået"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Rengøring",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Forbrug dele",
           "description": "Bogfører de dele, der er knyttet til opgaven, for denne udførelse, også når udførelsesdatoen ligger før opgavens seneste udførelse. En aktuel udførelse bogfører dem altid, en efterregistreret kun med dette valg. Delene trækkes fra dagens lager."
+        },
+        "result": {
+          "name": "Resultat",
+          "description": "Hvordan det gik, ved en test eller et eftersyn: bestået eller ikke bestået. Historikken viser det. Et ikke bestået resultat gør opgavens opfølgende opgave forfalden og sætter de opgaver på pause, der skal vente på den."
         }
       }
     },

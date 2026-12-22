@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Pozytywny",
+        "failed": "Negatywny"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Czyszczenie",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Zużyj części",
           "description": "Księguje części powiązane z zadaniem dla tego wykonania także wtedy, gdy data wykonania jest wcześniejsza niż ostatnie wykonanie zadania. Bieżące wykonanie księguje je zawsze, wpisane wstecz tylko z tą opcją. Części schodzą z dzisiejszego stanu."
+        },
+        "result": {
+          "name": "Wynik",
+          "description": "Jak poszło, przy teście lub przeglądzie: wynik pozytywny lub negatywny. Historia to pokazuje. Wynik negatywny sprawia, że zadanie następcze jest od razu do wykonania, i wstrzymuje zadania, które mają na nie czekać."
         }
       }
     },

@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Superato",
+        "failed": "Non superato"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Pulizia",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Consuma i ricambi",
           "description": "Registra i ricambi collegati all'attività per questo completamento anche quando la data di completamento precede l'ultimo completamento dell'attività. Un completamento attuale li registra comunque, uno inserito a posteriori solo con questa opzione. I ricambi vengono scalati dalla scorta di oggi."
+        },
+        "result": {
+          "name": "Risultato",
+          "description": "Com'è andata, per un test o un'ispezione: superato o non superato. La cronologia lo mostra. Un risultato non superato fa scadere l'attività successiva e mette in pausa le attività che devono attenderla."
         }
       }
     },

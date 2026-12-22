@@ -68,6 +68,7 @@ from .completion_requirements import sanitize_required_completion_fields
 from .numbers import is_number, is_whole
 from .places import normalize_place
 from .reading_slots import sanitize_reading_slots
+from .result_check import PAUSED_FOR_KEY, cap_result_fields
 from .rotation_turns import BY_WEEKDAY, pool_of, sanitize_weekday_assignees
 from .task_fields import EARLIEST_COMPLETION_RANGE, TASK_PRIORITIES
 from .url_safety import is_safe_url
@@ -171,6 +172,7 @@ _FRESH_COPY_STRIP_KEYS = (
     # #193: a copy starts un-paused.
     "paused_at",
     "paused_until",
+    PAUSED_FOR_KEY,
     # #170: a copy is a new task — it gets its own reference number.
     "ref_no",
     # Dynamic state like the history (storage._DYNAMIC_TASK_FIELDS, pinned by
@@ -340,6 +342,10 @@ def cap_task_fields(task_data: dict[str, Any], *, keep_action_owner: bool = Fals
     # the user scans the "quick complete" QR code. Schema mirrors the
     # complete_maintenance kwargs.
     cap_quick_complete_defaults_field(task_data)
+
+    # D#321: the question, and what follows a failed result. The shape only:
+    # the callers that know the object's tasks check the ids themselves.
+    cap_result_fields(task_data)
 
     return task_data
 

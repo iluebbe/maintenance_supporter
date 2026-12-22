@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Superada",
+        "failed": "No superada"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Limpieza",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Consumir repuestos",
           "description": "Descuenta los repuestos vinculados a la tarea para esta realización aunque la fecha de realización sea anterior a la última realización de la tarea. Una realización actual los descuenta de todos modos; una registrada a posteriori solo con esta opción. Los repuestos se descuentan de las existencias de hoy."
+        },
+        "result": {
+          "name": "Resultado",
+          "description": "Cómo fue, en una prueba o una inspección: superada o no superada. El historial lo muestra. Un resultado no superado hace que venza la tarea de seguimiento y pausa las tareas que deben esperarla."
         }
       }
     },

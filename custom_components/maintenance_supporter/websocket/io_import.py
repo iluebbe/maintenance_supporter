@@ -97,6 +97,7 @@ from ..helpers.parts_cost import parts_value, refresh_parts_cost
 from ..helpers.pause import pause_end_day
 from ..helpers.phases import clamp_phase_cursor, sanitize_phase_defs, sanitize_phase_sequence
 from ..helpers.reading_slots import history_reading_values
+from ..helpers.result_check import PAUSED_FOR_KEY, clean_result, remap_references
 from ..helpers.sanitize import ACTION_OWNER_KEY, sanitize_group, sanitize_mirror_todo_entities, seed_rotation_assignee
 from ..helpers.saved_views import sanitize_view
 from ..helpers.settings_registry import ALLOWED_SETTING_KEYS
@@ -159,6 +160,8 @@ _TASK_FIELD_TYPES: dict[str, type | tuple[type, ...]] = {
     "mirror_todo_use_default": bool,
     "complete_when": dict,
     "notification_texts": dict,
+    "ask_result": bool,
+    "on_fail": dict,
 }
 
 
@@ -216,6 +219,9 @@ def _sanitize_history(history: Any) -> list[dict[str, Any]]:
             clean.pop("purchase", None)
         if "cost_basis" in clean and clean["cost_basis"] != "use":
             clean.pop("cost_basis", None)
+        # D#321: passed or failed, or nothing.
+        if "result" in clean and clean_result(clean["result"]) is None:
+            clean.pop("result", None)
         # The day a reset restarted the cycle on (anchors the history edit).
         if "reset_date" in clean and (not isinstance(clean["reset_date"], str) or parse_iso_date(clean["reset_date"]) is None):
             clean.pop("reset_date", None)
@@ -1216,6 +1222,9 @@ def _shape_tasks(run: _ImportRun, draft: _ObjectDraft) -> None:
         _shape_task(run, draft, task)
         draft.import_tasks[task_id] = task.data
         draft.import_obj["task_ids"].append(task_id)
+    # D#321: every task got a fresh id; the rules that name another task of
+    # the object, and a pause that waits for one, follow to the new ids.
+    remap_references(draft.import_tasks, draft.task_id_map)
 
 
 def _copied_task(hass: HomeAssistant, obj_id: str, task_entry: dict[str, Any], task_id: str, task_name: str) -> dict[str, Any]:
@@ -1281,6 +1290,9 @@ def _copied_task(hass: HomeAssistant, obj_id: str, task_entry: dict[str, Any], t
         "ref_no",
         "on_complete_action",
         "quick_complete_defaults",
+        # D#321 (the ids in on_fail are re-pointed in _shape_tasks).
+        "ask_result",
+        "on_fail",
         "assignee_pool",
         "required_completion_fields",
         "rotation_strategy",
@@ -1332,6 +1344,9 @@ def _check_task_fields(draft: _ObjectDraft, task: _TaskDraft) -> None:
         task_data["paused_at"] = marker
     if (end := pause_end_day(task_entry.get("paused_until"))) is not None:
         task_data["paused_until"] = end
+    # D#321: the task a pause waits for, by its id in the file.
+    if "paused_at" in task_data and isinstance(task_entry.get(PAUSED_FOR_KEY), str):
+        task_data[PAUSED_FOR_KEY] = task_entry[PAUSED_FOR_KEY]
 
     # The fleet's single aggregate task keeps its marker (detail view
     # renders the battery section; the fleet reconcile repairs its

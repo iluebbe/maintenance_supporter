@@ -1808,6 +1808,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Uspešno",
+        "failed": "Neuspešno"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Čiščenje",
@@ -2021,6 +2027,10 @@
         "consume_parts": {
           "name": "Porabi dele",
           "description": "Knjiži dele, povezane z opravilom, za to opravljanje, tudi kadar je »Opravljeno ob« pred zadnjim opravljanjem opravila. Trenutno opravljanje jih knjiži v vsakem primeru; vnos za nazaj pa le, če je to vklopljeno. Deli se odštejejo od današnje zaloge."
+        },
+        "result": {
+          "name": "Rezultat",
+          "description": "Kako je šlo, pri preizkusu ali pregledu: uspešno ali neuspešno. Zgodovina to prikaže. Ob neuspešnem rezultatu nadaljevalno opravilo takoj zapade, opravila, ki morajo nanj čakati, pa se začasno ustavijo."
         }
       }
     },

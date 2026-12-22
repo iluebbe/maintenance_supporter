@@ -53,6 +53,7 @@ from ..helpers.parts import PART_REF_FIELD, sanitize_consumes_parts
 from ..helpers.permissions import require_write
 from ..helpers.phases import apply_phase_fields, clamp_phase_cursor
 from ..helpers.reading_slots import sanitize_reading_slots
+from ..helpers.result_check import cap_result_fields
 from ..helpers.sanitize import (
     cap_action_field,
     cap_quick_complete_defaults_field,
@@ -333,6 +334,9 @@ TASK_UPDATE_FIELD_MAP = {
     # v1.3.0
     "on_complete_action": "on_complete_action",
     "quick_complete_defaults": "quick_complete_defaults",
+    # D#321: the completion asks passed or failed; what follows a failed one.
+    "ask_result": "ask_result",
+    "on_fail": "on_fail",
 }
 
 
@@ -424,6 +428,11 @@ _TASK_FIELDS: dict[str, Any] = {
     # identical validation behaviour.
     "on_complete_action": vol.Any(dict, None),
     "quick_complete_defaults": vol.Any(dict, None),
+    # D#321: {"due", "pause"?, "pause_self"?} — loose here, cleaned against
+    # the object's own tasks by helpers/result_check.cap_result_fields at
+    # both write paths (None, or no question, clears it).
+    "ask_result": vol.Any(bool, None),
+    "on_fail": vol.Any(dict, None),
 }
 
 #: The only field task/create requires.
@@ -674,10 +683,17 @@ async def ws_create_task(
         task_data["on_complete_action"] = msg["on_complete_action"]
     if isinstance(msg.get("quick_complete_defaults"), dict):
         task_data["quick_complete_defaults"] = msg["quick_complete_defaults"]
+    # D#321: stored only when the task asks; what follows a failed result
+    # names tasks of this object, nothing else.
+    if msg.get("ask_result") is True:
+        task_data["ask_result"] = True
+        if msg.get("on_fail"):
+            task_data["on_fail"] = msg["on_fail"]
 
     cap_action_field(task_data)
     stamp_action_owner(task_data, connection.user.id if connection.user else None)
     cap_quick_complete_defaults_field(task_data)
+    cap_result_fields(task_data, own_id=task_id, known_ids=set(entry.data.get(CONF_TASKS) or {}))
 
     # Dry-run mode: validate only, do not persist
     if msg.get("dry_run"):
@@ -1010,6 +1026,9 @@ async def ws_update_task(
     cap_action_field(task)
     settle_action_owner(task, stored_task.get("on_complete_action"), connection.user.id if connection.user else None)
     cap_quick_complete_defaults_field(task)
+    # D#321: the verbatim copy above stores a False and a null; only a True
+    # is kept, with a rule that names tasks of this object.
+    cap_result_fields(task, own_id=task_id, known_ids=set(entry.data.get(CONF_TASKS) or {}))
     if "labels" in task:
         task["labels"] = sanitize_labels(task["labels"])
     if "required_completion_fields" in task:

@@ -222,7 +222,9 @@ auto-resumes on `until`. Resume: `{entry_id, task_id, undo?}` → `{"success": t
 recurring task restarts a fresh cycle from today (`undo: true` keeps its dates).
 An object resume leaves a
 task paused on its own paused. Task payloads carry `paused`, `paused_at`,
-`paused_until`. Errors: `archived` / `already_paused` / `not_paused` /
+`paused_until`, and `paused_for` (2.129, D#321: the id of the task a failed
+result made this one wait for; completing or skipping that task resumes it, and
+so does a resume here). Errors: `archived` / `already_paused` / `not_paused` /
 `invalid_date`.
 
 ### `object/replace` — `@require_write` (v2.20)
@@ -463,6 +465,8 @@ object, `limit_reached` past 200 tasks (archived ones do not count).
   "custom_icon": "mdi:air-filter",     // per-task icon
   "nfc_tag_id": "…",                   // duplicate = warning, not error
   "require_tag_scan": false,           // 2.67 proof of presence: only an NFC/QR scan may complete
+  "ask_result": false,                 // D#321 (2.129): completing asks passed|failed, the history entry keeps it as `result`; stored only when true
+  "on_fail": {"due": "<task_id>", "pause": ["<task_id>"], "pause_self": true}, // D#321: after a failed result `due` becomes due at once, `pause` (and the task itself with pause_self) pause until `due` is completed or skipped. Tasks of the same object only (others are dropped), needs ask_result; null clears
   "allow_skip": true,                  // #150: false = skip lock (server refuses task/skip + voice SkipTask)
   "notify_enabled": true,              // #173: false = no reminders for this task (status, repeats, lead-time, bundles); stored only when false
   "notify_icon": "mdi:air-filter",     // #185: push-notification icon override (mdi:…, ≤64); null/"" = the maintenance type's default; malformed = invalid_icon
@@ -567,7 +571,7 @@ the others are saved.
 items (without a shared `changes`) to undo.
 
 ### Task actions (no write gate)
-- `task/complete` `{entry_id, task_id, notes?, cost? (-1e6..1e6; below zero = a credit), duration? (min, 0..525600), checklist_state? {str:bool}, feedback? (needed|not_needed|not_sure), photo_doc_ids? [doc id, max 10]}` → `{"success": true, "undo": bool}` (`undo`: `task/undo` can take it back); a repeat of a completion just recorded (a double tap) records nothing and answers `{"success": true, "undo": false, "already_recorded_seconds": n}` — photos are documents uploaded beforehand via `POST /api/maintenance_supporter/document/upload` (multipart `entry_id`, `tags=photo`, `file`, the file last: from a user without write access a file that comes before its tag is refused unread); the history entry stores them as `photo_doc_ids` (entries written before 2.75 carry a single `photo_doc_id`, still accepted on input) — refused with `tag_scan_required` when the task has `require_tag_scan` (only the NFC handler, `task/quick_complete` and the `complete` service with `via_tag_scan: true` pass). Also takes `completed_at` (see *Backdated completions*), `reading_value` / `reading_values` (*Meter readings*), `used_parts` (*Spare parts*) and `restock_quantity` (a buy task). `via_tag_scan: true` exists here too — it is the panel's QR deep-link fallback and ASSERTS that someone scanned the tag at the thing: an assistant must never send it. Other refusals: `too_early` (completion window), `completion_details_required` (required fields), `task_inactive` (archived / disabled / paused)
+- `task/complete` `{entry_id, task_id, notes?, cost? (-1e6..1e6; below zero = a credit), duration? (min, 0..525600), checklist_state? {str:bool}, feedback? (needed|not_needed|not_sure), result? (passed|failed), photo_doc_ids? [doc id, max 10]}` → `{"success": true, "undo": bool}` (`undo`: `task/undo` can take it back); a repeat of a completion just recorded (a double tap) records nothing and answers `{"success": true, "undo": false, "already_recorded_seconds": n}` — photos are documents uploaded beforehand via `POST /api/maintenance_supporter/document/upload` (multipart `entry_id`, `tags=photo`, `file`, the file last: from a user without write access a file that comes before its tag is refused unread); the history entry stores them as `photo_doc_ids` (entries written before 2.75 carry a single `photo_doc_id`, still accepted on input) — refused with `tag_scan_required` when the task has `require_tag_scan` (only the NFC handler, `task/quick_complete` and the `complete` service with `via_tag_scan: true` pass). Also takes `completed_at` (see *Backdated completions*), `reading_value` / `reading_values` (*Meter readings*), `used_parts` (*Spare parts*) and `restock_quantity` (a buy task). `via_tag_scan: true` exists here too — it is the panel's QR deep-link fallback and ASSERTS that someone scanned the tag at the thing: an assistant must never send it. Other refusals: `too_early` (completion window), `completion_details_required` (required fields), `task_inactive` (archived / disabled / paused). `result` (2.129, D#321) is stored on the history entry whenever it is sent; on a task with `ask_result` a `failed` runs the task's `on_fail` (the follow-up task due at once, the named tasks paused with `paused_for` = that task's id until it is completed or skipped). The server does not demand it: an assistant asks the person and sends what they said, never a guess
 - `task/quick_complete` `{entry_id, task_id, source? (qr|panel, default qr)}` → `{"success": true, "via": "quick", "undo": bool}` — records the task's prefill; needs *Quick complete* on (`quick_complete_defaults` present, `{}` included), else `no_defaults`. Only `source: qr` (the code on the thing) counts as the tag scan; `panel` is a tap in the panel or on a card
 - `task/checklist_progress` `{entry_id, task_id, checklist_state (req, {item text: bool})}` →
   `{"success": true, "checklist_state": {...}}` — persists in-cycle ticks WITHOUT
@@ -1087,7 +1091,7 @@ reduced view: no parts / history / nested-schedule extras (tabular by design
 `{entry_ids?:[...], date_from?, date_to?}` → `{csv}`. Columns: `object`, `task`,
 `timestamp` (local, `YYYY-MM-DD HH:MM`), `type`, `ref_no`, `completed_by` (the
 person's name), `cost`, `parts_cost`, `duration`, `reading`, `feedback`,
-`notes`. `date_from` / `date_to` are inclusive local days (`invalid_date`
+`result` (2.129: `passed` / `failed`, D#321), `notes`. `date_from` / `date_to` are inclusive local days (`invalid_date`
 otherwise). The `export_data` action writes the same table with
 `format: history_csv` (to `maintenance_history.csv`).
 

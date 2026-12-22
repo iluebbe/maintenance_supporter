@@ -95,6 +95,7 @@ const EVERYTHING = {
   documentation_url: "https://example.com/manual", custom_icon: "mdi:air-filter", notify_icon: "mdi:bell", enabled: false,
   checklist: ["Switch off", "Brush the fins"], required_completion_fields: ["notes", "cost"],
   nfc_tag_id: "tag1", require_tag_scan: true, allow_skip: false,
+  ask_result: true, on_fail: { due: "t-replace", pause: ["t-clean"], pause_self: true },
   quick_complete_defaults: { notes: "Done", cost: 5, feedback: "not_needed" },
   complete_when: { entity_id: "binary_sensor.door", to_state: "on", for_minutes: 2 },
   consumes_parts: [{ part_id: "p1", quantity: 1 }, { part_id: "p9", entry_id: "e2", quantity: 2 }],

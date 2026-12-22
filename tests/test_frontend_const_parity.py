@@ -854,6 +854,7 @@ _TRACE_UNLABELLED = frozenset(
         "archived_reason",
         "paused_at",
         "paused_until",
+        "paused_for",  # D#321: the task a pause waits for, set by a failed result
     }
 )
 
@@ -1109,3 +1110,29 @@ def test_twin_rules_read_as_the_panel_reads_them() -> None:
     for c in vectors["quick_complete_on"]:
         assert quick_complete_on(c["task"]) is c["on"], c
 
+
+
+def test_ts_completion_results_match_backend() -> None:
+    """D#321: the complete dialog offers the answers the server stores, in
+    the order it asks them; the history entry's type names the same two, and
+    each has its text."""
+    from custom_components.maintenance_supporter.const import CompletionResult
+    from custom_components.maintenance_supporter.helpers.result_check import COMPLETION_RESULTS
+
+    src = (_FRONTEND / "helpers" / "result-check.ts").read_text(encoding="utf-8")
+    m = re.search(r"export const COMPLETION_RESULTS: readonly CompletionResult\[\] = \[([^\]]*)\]", src)
+    assert m, "COMPLETION_RESULTS not found in result-check.ts"
+    assert _quoted_strings(m.group(1)) == list(COMPLETION_RESULTS) == [r.value for r in CompletionResult]
+    union = re.search(r"export type CompletionResult = ([^;]+);", src)
+    assert union, "CompletionResult not found in result-check.ts"
+    assert _quoted_strings(union.group(1)) == list(COMPLETION_RESULTS)
+    types = (_FRONTEND / "types.ts").read_text(encoding="utf-8")
+    entry = re.search(r"^  result\?: ([^;]+);", types, re.M)
+    assert entry, "HistoryEntry.result not found in types.ts"
+    assert _quoted_strings(entry.group(1)) == list(COMPLETION_RESULTS)
+    labels = re.search(r"export const RESULT_LABELS: Record<CompletionResult, string> = \{(.*?)\};", src, re.S)
+    assert labels, "RESULT_LABELS not found in result-check.ts"
+    keys = dict(re.findall(r"([a-z_]+): \"([a-z_]+)\"", labels.group(1)))
+    assert list(keys) == list(COMPLETION_RESULTS)
+    en = json.loads((_LOCALES_DIR / "en.json").read_text(encoding="utf-8"))
+    assert all(en.get(key) for key in keys.values()), keys

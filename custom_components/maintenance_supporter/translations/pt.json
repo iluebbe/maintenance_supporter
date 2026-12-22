@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Aprovado",
+        "failed": "Reprovado"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Limpeza",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Consumir peças",
           "description": "Regista as peças associadas à tarefa para esta conclusão mesmo quando a data de conclusão é anterior à última conclusão da tarefa. Uma conclusão atual regista-as de qualquer forma; uma introduzida posteriormente só com esta opção. As peças saem do stock de hoje."
+        },
+        "result": {
+          "name": "Resultado",
+          "description": "Como correu, num teste ou numa inspeção: aprovado ou reprovado. O histórico mostra-o. Um resultado reprovado faz vencer a tarefa de seguimento e pausa as tarefas que devem esperar por ela."
         }
       }
     },

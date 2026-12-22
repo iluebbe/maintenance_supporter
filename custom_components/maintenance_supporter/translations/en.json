@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Passed",
+        "failed": "Failed"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Cleaning",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Consume parts",
           "description": "Book the parts linked to the task for this completion even when Completed at lies before the task's latest completion. A current completion books them anyway; a backfilled one only does with this switched on. The parts come off today's stock."
+        },
+        "result": {
+          "name": "Result",
+          "description": "How it went, for a test or an inspection: passed or failed. The history shows it. A failed result makes the task's follow-up task due and pauses the tasks set to wait for it."
         }
       }
     },

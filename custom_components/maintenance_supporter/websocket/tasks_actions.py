@@ -36,6 +36,7 @@ from ..helpers.object_ready import async_wait_object_ready
 from ..helpers.parts import MAX_PART_STOCK, sanitize_consumes_parts, valid_expiry
 from ..helpers.phases import effective_field
 from ..helpers.reading_slots import resolve_reading_values
+from ..helpers.result_check import COMPLETION_RESULTS
 from ..helpers.shared_parts import foreign_part_resolver
 from ..helpers.ws_errors import send_domain_error, send_exception_error
 from . import (
@@ -82,6 +83,8 @@ def _refuse_too_early(connection: websocket_api.ActiveConnection, msg: dict[str,
             None,
         ),
         vol.Optional("feedback"): vol.Any(vol.All(str, vol.Length(max=MAX_TEXT_LENGTH)), None),
+        # D#321: passed or failed, the answer of a task that asks.
+        vol.Optional("result"): vol.Any(vol.In(COMPLETION_RESULTS), None),
         # #133: when the maintenance was actually performed (ISO datetime,
         # naive = local). Backfills a past completion; must not be in the
         # future — the coordinator validates and splits latest-vs-backfill.
@@ -226,6 +229,7 @@ async def ws_complete_task(
             duration=msg.get("duration"),
             checklist_state=msg.get("checklist_state"),
             feedback=msg.get("feedback"),
+            result=msg.get("result"),
             photo_doc_ids=photo_doc_ids or None,
             reading_value=msg.get("reading_value"),
             reading_values=reading_values,

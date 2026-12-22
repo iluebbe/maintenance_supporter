@@ -24,6 +24,7 @@ import { triggerValueText, type TriggerValueContext } from "../helpers/trigger-v
 import { entityName, triggerEntityIds } from "../helpers/trigger-entities";
 import { stampMs } from "../helpers/ha-time";
 import { ruleStateWords } from "../helpers/state-text";
+import { RESULT_ICONS, RESULT_LABELS, resultOf } from "../helpers/result-check";
 import { EDITABLE_HISTORY_TYPES } from "../status-constants";
 
 // Moved to status-constants (the calendar card's bundle shares it, FE-5).
@@ -217,6 +218,15 @@ function renderHistoryReadings(entry: HistoryEntry, ctx: HistoryEntryContext) {
   return nothing;
 }
 
+/** D#321: how a test or an inspection went, beside the entry's kind
+ *  (inside its label: the row spreads its children apart). */
+function renderResult(entry: HistoryEntry, L: string) {
+  const result = resultOf(entry.result);
+  return result
+    ? html`<span class="history-result ${result}"><ha-icon .icon=${RESULT_ICONS[result]}></ha-icon>${t(RESULT_LABELS[result], L)}</span>`
+    : nothing;
+}
+
 export function renderHistoryEntry(entry: HistoryEntry, ctx: HistoryEntryContext, opts: HistoryEntryOptions = {}) {
   const L = ctx.lang;
   const { compact = false, showRef = true, showBadges = true, showEdit = true, showHead = true } = opts;
@@ -237,7 +247,7 @@ export function renderHistoryEntry(entry: HistoryEntry, ctx: HistoryEntryContext
           </div>`}
       <div class="history-content">
         ${showHead ? html`<div class="history-row">
-          <strong>${t(entry.type, L)}</strong>
+          <strong>${t(entry.type, L)}${renderResult(entry, L)}</strong>
           ${showRef ? renderRefChip(entryRefOf(ctx, entry), t("ref_number", L)) : nothing}
           ${showBadges && entry.phase_id ? html`<span class="history-phase-badge">${ctx.phaseNames?.[entry.phase_id] || entry.phase_id}</span>` : nothing}
           ${showBadges && entry.auto ? html`<span class="history-auto-badge">${t("history_auto", L)}</span>` : nothing}

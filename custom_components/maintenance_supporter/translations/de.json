@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Bestanden",
+        "failed": "Nicht bestanden"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Reinigung",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Teile verbrauchen",
           "description": "Bucht die mit der Aufgabe verknüpften Teile für diese Erledigung auch dann, wenn „Erledigt am“ vor der letzten Erledigung der Aufgabe liegt. Eine aktuelle Erledigung bucht sie ohnehin, eine nachgetragene nur mit diesem Schalter. Die Teile gehen vom heutigen Bestand ab."
+        },
+        "result": {
+          "name": "Ergebnis",
+          "description": "Wie es ausging, bei einem Test oder einer Prüfung: bestanden oder nicht bestanden. Der Verlauf zeigt es. Ein nicht bestandenes Ergebnis macht die Folgeaufgabe der Aufgabe fällig und pausiert die Aufgaben, die darauf warten sollen."
         }
       }
     },

@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Megfelelt",
+        "failed": "Nem felelt meg"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Tisztítás",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Alkatrészek felhasználása",
           "description": "A feladathoz kapcsolt alkatrészeket akkor is elkönyveli ehhez az elvégzéshez, ha az elvégzés dátuma a feladat legutóbbi elvégzése előtti. Az aktuális elvégzés mindig elkönyveli őket, az utólag rögzített csak ezzel a kapcsolóval. Az alkatrészek a mai készletből fogynak."
+        },
+        "result": {
+          "name": "Eredmény",
+          "description": "Hogyan sikerült a teszt vagy az ellenőrzés: megfelelt vagy nem felelt meg. Az előzmények megjelenítik. A nem megfelelt eredmény esedékessé teszi a feladat követő feladatát, és szünetelteti a rá váró feladatokat."
         }
       }
     },

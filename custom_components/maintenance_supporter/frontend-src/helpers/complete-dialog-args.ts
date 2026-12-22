@@ -23,6 +23,7 @@ import { currencySymbolOf, formatQty } from "../styles";
 import { partCostMode, type PartsCostMode } from "./parts-cost";
 import { quickCompleteValues, type QuickCompleteValues } from "./quick-complete";
 import { rotationOf, type RotatingTask } from "./stand-in";
+import { asksResult, failedOutcome, type FailedOutcome } from "./result-check";
 
 /** Wire-shaped (snake_case) argument bag — what `dialog-mount.openCompleteDialog`
  *  has always accepted, now complete. */
@@ -80,6 +81,10 @@ export interface CompleteDialogArgs {
   parts_cost_mode?: PartsCostMode;
   /** #233: the task's Quick complete prefill, the dialog's starting values. */
   prefill?: QuickCompleteValues | null;
+  /** D#321: the task asks whether it passed or failed, and what a failed
+   *  result does (the names of the task made due and of the paused ones). */
+  ask_result?: boolean;
+  failed_outcome?: FailedOutcome | null;
 }
 
 export interface BuildCompleteDialogArgsOptions {
@@ -89,8 +94,9 @@ export interface BuildCompleteDialogArgsOptions {
   /** The task, when the caller has it — null keeps the dialog usable with
    *  just the name (the panel's deep-link path may race the object list). */
   task: MaintenanceTask | null | undefined;
-  /** The object list the parts/restock lookups resolve against. */
-  objects: readonly PartOwner[];
+  /** The object list the parts/restock lookups resolve against; its
+   *  tasks name what a failed result does (D#321). */
+  objects: ReadonlyArray<PartOwner & { tasks?: ReadonlyArray<{ id: string; name: string }> }>;
   lang: string;
   /** Task-level checklist, already feature-gated by the caller (undefined
    *  = feature off / nothing to show). */
@@ -186,6 +192,8 @@ export function buildCompleteDialogArgs(o: BuildCompleteDialogArgsOptions): Comp
       : (o.partsCostMode ?? "purchase"),
     prefill: quickCompleteValues(task),
     rotation: rotationOf(task),
+    ask_result: asksResult(task),
+    failed_outcome: failedOutcome(task, own?.tasks),
   };
 }
 
@@ -197,7 +205,8 @@ export type CompleteDialogTarget = Pick<
   | "requiredFields" | "taskType" | "readingUnit" | "readings" | "readingHistory" | "parts" | "consumesParts"
   | "phaseLabel" | "requireTagScan" | "restockDefault" | "restockUnitCost" | "restockPackage" | "restockShelfLife" | "restockDated"
   | "restockPackageSize" | "restockUnit"
-  | "currencySymbol" | "consumesInfo" | "checklistPrefill" | "viaTagScan" | "partsCostMode" | "prefill" | "rotation" | "open"
+  | "currencySymbol" | "consumesInfo" | "checklistPrefill" | "viaTagScan" | "partsCostMode" | "prefill" | "rotation"
+  | "askResult" | "failedOutcome" | "open"
 >;
 
 /** Assign every field (always-assign — see module doc) and open the dialog. */
@@ -235,5 +244,7 @@ export function fillAndOpenCompleteDialog(
   dlg.partsCostMode = args.parts_cost_mode ?? "purchase";
   dlg.prefill = args.prefill ?? null;
   dlg.rotation = args.rotation ?? null;
+  dlg.askResult = !!args.ask_result;
+  dlg.failedOutcome = args.failed_outcome ?? null;
   dlg.open({ viaTagScan: !!args.via_tag_scan });
 }

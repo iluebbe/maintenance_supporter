@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Geslaagd",
+        "failed": "Niet geslaagd"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Reiniging",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Onderdelen verbruiken",
           "description": "Boekt de aan de taak gekoppelde onderdelen voor deze voltooiing, ook als Voltooid op vóór de laatste voltooiing van de taak ligt. Een actuele voltooiing boekt ze sowieso, een achteraf ingevoerde alleen met deze schakelaar. De onderdelen gaan van de huidige voorraad af."
+        },
+        "result": {
+          "name": "Resultaat",
+          "description": "Hoe het ging, bij een test of een inspectie: geslaagd of niet geslaagd. De geschiedenis toont het. Bij een niet geslaagd resultaat is de vervolgtaak van de taak meteen aan de beurt en worden de taken gepauzeerd die erop moeten wachten."
         }
       }
     },

@@ -27,6 +27,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..const import CONF_OBJECT, CONF_TASKS
 from .dates import parse_iso_date
+from .result_check import PAUSED_FOR_KEY
 from .schedule import is_recurring
 
 if TYPE_CHECKING:
@@ -229,6 +230,7 @@ def resume_task_data(task_id: str, task_data: dict[str, Any], store: Maintenance
     td = dict(task_data)
     td.pop("paused_at", None)
     td.pop("paused_until", None)
+    td.pop(PAUSED_FOR_KEY, None)
     if td.get("archived_at") is None and wants_fresh_cycle(td):
         reanchor_recurring_task(task_id, store=store, today_iso=today_iso, task_data=td)
     return td

@@ -43,7 +43,11 @@ PARTS: dict[str, tuple[str, int]] = {
     "coordinator": ("MaintenanceCoordinator", 250),
     "coordinator_base": ("CoordinatorBase", 400),
     "coordinator_refresh": ("RefreshMixin", 1100),
-    "coordinator_lifecycle": ("LifecycleMixin", 1175),
+    # 2.129 (D#321): what follows a failed result is lifecycle work. It makes a
+    # sibling task due through the coordinator's own persist path and pauses
+    # and resumes tasks, so it lives here (about 105 lines); the rules it
+    # follows are in helpers/result_check.
+    "coordinator_lifecycle": ("LifecycleMixin", 1280),
     "coordinator_triggers": ("TriggerBridgeMixin", 280),
 }
 

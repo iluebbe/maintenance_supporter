@@ -13,6 +13,7 @@ import { parseDurationMinutes } from "../helpers/duration";
 import { mirrorChoice } from "../helpers/mirror-lists";
 import { ownTextKinds } from "../helpers/notification-texts";
 import { quickCompleteOn } from "../helpers/quick-complete";
+import { asksResult } from "../helpers/result-check";
 import { cleanWeekdays } from "../helpers/rotation-turns";
 import { COMPLETE_WHEN_FOR_MINUTES_RANGE } from "../helpers/setting-ranges";
 import { partLinkKey } from "../helpers/shared-parts";
@@ -48,7 +49,7 @@ export type TaskForm = HostOf<
   | "_lang" | "_lastPerformed" | "_liveBaselineValue" | "_loadedLastPerformed" | "_loadedResponsibleUserId"
   | "mirrorTodoDefault" | "_mirrorTodoEntities" | "_mirrorTodoMode" | "_name" | "_nfcTagId" | "_notes"
   | "_notifyEnabled" | "_notifyIcon" | "_notifyTexts" | "_notifyTextsOpen" | "_nth" | "_nthWeekday"
-  | "_openedRule"
+  | "_openedRule" | "_askResult" | "_onFailDue" | "_onFailPause" | "_onFailPauseSelf"
   | "_objectMirrorLists" | "parts" | "_phaseDefs" | "_phaseSeq" | "_phasesOpen" | "_priority" | "_qcCost"
   | "_qcDuration" | "_qcFeedback" | "_qcNotes" | "_qcValuesOpen" | "_quickOn" | "_readings" | "_readingsOpen" | "_readingUnit"
   | "_requiredCompletion" | "_requireTagScan" | "_responsibleUserId" | "_rotationStrategy" | "_scheduleTime"
@@ -207,6 +208,11 @@ export function loadTask(form: TaskForm, task: MaintenanceTask): void {
   form._nfcTagId = task.nfc_tag_id || "";
   form._requireTagScan = !!task.require_tag_scan;
   form._allowSkip = task.allow_skip !== false;
+  // D#321: the rule is read whole; one of a task that does not ask is none.
+  form._askResult = asksResult(task);
+  form._onFailDue = (form._askResult && task.on_fail?.due) || "";
+  form._onFailPause = form._onFailDue ? [...(task.on_fail?.pause ?? [])] : [];
+  form._onFailPauseSelf = !!form._onFailDue && task.on_fail?.pause_self === true;
   form._notifyEnabled = task.notify_enabled !== false;
   form._readingUnit = task.reading_unit || "";
   form._readings = (task.readings || []).map((s) => ({ ...s }));
@@ -384,6 +390,10 @@ export function resetFormFields(form: TaskForm): void {
   form._nfcTagId = "";
   form._requireTagScan = false;
   form._allowSkip = true;
+  form._askResult = false;
+  form._onFailDue = "";
+  form._onFailPause = [];
+  form._onFailPauseSelf = false;
   // "No notifications" of the task edited before carried into the next
   // New task (bug audit 2026-10-16, P2).
   form._notifyEnabled = true;
@@ -681,6 +691,7 @@ export function ruleDraftOf(form: TaskForm): RuleDraft {
     requiredCount: form._requiredCompletion.length,
     allowSkip: form._allowSkip,
     requireTagScan: form._requireTagScan,
+    askResult: form._askResult,
     completesOnRecovery: form._autoCompleteOnRecovery && !form._holdUntilDone,
     checklistCount: form.checklistsEnabled ? form._checklistText.split("\n").filter((s) => s.trim()).length : 0,
     partsCount: Object.keys(form._consumesParts).length,

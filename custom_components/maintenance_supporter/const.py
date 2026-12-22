@@ -1022,6 +1022,13 @@ class MaintenanceFeedback(StrEnum):
     NOT_SURE = "not_sure"
 
 
+class CompletionResult(StrEnum):
+    """D#321: how the work went, where a task asks (helpers/result_check)."""
+
+    PASSED = "passed"
+    FAILED = "failed"
+
+
 class TriggerEntityState(StrEnum):
     """State of a trigger entity from the integration's perspective."""
 

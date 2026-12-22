@@ -21,7 +21,10 @@ What an undo covers, precisely:
 * the sensor trigger's progress a completion or a skip reset (the runtime
   hours, the counter's baseline, the counted changes): the object reloads so
   its triggers count on from there. A pump at 180 of 200 hours read 0 after
-  an undone mis-tap (bug audit 2026-10-17, T-9).
+  an undone mis-tap (bug audit 2026-10-17, T-9);
+* what a completion changed on the object's other tasks (D#321): the task a
+  failed result made due, the tasks it paused, and the tasks that started
+  again because the one they waited for was done.
 
 What it cannot take back, and does not pretend to: events that were fired
 (automations already ran), notifications that were sent, an on-complete
@@ -63,6 +66,8 @@ from ..parts_runtime import (
 )
 from ..shopping_sync import schedule_resync
 from .aggregate import get_object_entries, store_of, store_or_cached
+from .entry_tasks import write_tasks
+from .result_check import PAUSED_FOR_KEY
 from .task_persist import async_delete_task
 
 UNDO_WINDOW = timedelta(minutes=10)
@@ -101,6 +106,13 @@ STATIC_FIELDS = ("responsible_user_id", "notes")
 #: reconcile created a second one (DRY audit 2026-10-12, BR5-A2).
 RESTORE_ONLY_FIELDS = ("part_ref",)
 
+#: D#321, what a completion can change on the object's OTHER tasks
+#: (helpers/result_check): the cycle of a follow-up task a failed result
+#: made due and of a task that started again (Store fields), and a pause
+#: set or ended (entry fields; the completed task can be paused too).
+OTHER_TASK_FIELDS = ("last_performed", "last_planned_due", "planned_day", "due_override")
+PAUSE_FIELDS = ("paused_at", "paused_until", PAUSED_FOR_KEY)
+
 #: The actions that reset the task's sensor triggers (they close the cycle).
 TRIGGER_RESETTING_KINDS = frozenset({"completed", "skipped", "reading"})
 
@@ -127,6 +139,9 @@ class Snapshot:
     # The triggers' progress before the action (T-9); never compared, it
     # moves with the sensors.
     trigger_runtime: Any = None
+    # D#321: every task of the object: ``{"store": OTHER_TASK_FIELDS (empty
+    # for the task itself, ``task`` has them), "entry": PAUSE_FIELDS}``.
+    others: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
 
 
 @dataclass
@@ -172,6 +187,16 @@ def capture(hass: HomeAssistant, entry_id: str, task_id: str | None) -> Snapshot
         snap.static = {key: copy.deepcopy(static.get(key)) for key in STATIC_FIELDS}
         snap.restore_only = {key: copy.deepcopy(static.get(key)) for key in RESTORE_ONLY_FIELDS}
         snap.trigger_runtime = copy.deepcopy(state.get("trigger_runtime"))
+        # D#321: a completion reaches the object's other tasks. The list is
+        # one object's, and four dates and a pause each.
+        for other_id, other in (entry.data.get(CONF_TASKS) or {}).items() if entry is not None else ():
+            if not isinstance(other, dict):
+                continue
+            other_state = {} if other_id == task_id else store.get_task_state(other_id)
+            snap.others[other_id] = {
+                "store": {} if other_id == task_id else {key: other_state.get(key) for key in OTHER_TASK_FIELDS},
+                "entry": {key: other.get(key) for key in PAUSE_FIELDS},
+            }
     nm = hass.data.get(DOMAIN, {}).get(NOTIFICATION_MANAGER_KEY)
     if task_id and nm is not None:
         snap.snooze = dict(nm.task_snooze_state(entry_id, task_id))
@@ -316,12 +341,26 @@ def _changed_piles(record: UndoRecord) -> dict[tuple[str, str], float]:
     }
 
 
+def _changed_others(record: UndoRecord) -> list[str]:
+    """The tasks of the object the action changed besides its own record
+    (D#321), as far as they existed before it."""
+    return [
+        task_id
+        for task_id, after in record.after.others.items()
+        if task_id in record.before.others and record.before.others[task_id] != after
+    ]
+
+
 def unchanged_since(hass: HomeAssistant, record: UndoRecord) -> bool:
     """Whether everything the action touched still looks as it left it."""
     now = capture(hass, record.after.entry_id, record.after.task_id)
     if record.after.task is not None and now.task is not None:
         if now.task != record.after.task or now.static != record.after.static:
             return False
+    # D#321: the follow-up task was done meanwhile, or somebody resumed a
+    # task the completion paused: putting it back would undo their action.
+    if any(now.others.get(task_id) != record.after.others[task_id] for task_id in _changed_others(record)):
+        return False
     if now.snooze != record.after.snooze:
         return False
     return all(now.stocks.get(key) == record.after.stocks.get(key) for key in _changed_stocks(record)) and all(
@@ -344,10 +383,17 @@ async def async_restore(hass: HomeAssistant, record: UndoRecord) -> None:
     # carries its part link again when the stock change re-plans the buy
     # tasks — otherwise that re-plan created a second reminder.
     if coordinator is not None and before.task_id and before.task is not None:
+        # D#321: the other tasks first, so the refresh the task's own
+        # restore ends with reads them as they were.
+        pauses_changed = await _async_restore_other_tasks(hass, entry, record)
         static = {**before.static, **before.restore_only}
         if before.task != record.after.task or static != {**record.after.static, **record.after.restore_only}:
             await coordinator.async_restore_task_fields(before.task_id, dict(before.task), static)
-        await _async_restore_trigger_progress(hass, entry, record)
+        reloading = await _async_restore_trigger_progress(hass, entry, record)
+        if pauses_changed and not reloading and entry is not None:
+            # A task paused again has triggers to take down, one that is no
+            # longer paused needs its own: only a reload does that.
+            hass.config_entries.async_schedule_reload(entry.entry_id)
     elif entry is not None and before.task_id and before.task is None and record.after.task is not None:
         # A task the action made: "bought …" with no buy reminder open books
         # the purchase on a new one. It goes, with the purchase's history
@@ -413,21 +459,64 @@ async def async_restore(hass: HomeAssistant, record: UndoRecord) -> None:
         hass.config_entries.async_update_entry(part_entry, data={**part_entry.data, CONF_PARTS: parts})
 
 
-async def _async_restore_trigger_progress(hass: HomeAssistant, entry: Any, record: UndoRecord) -> None:
+async def _async_restore_other_tasks(hass: HomeAssistant, entry: Any, record: UndoRecord) -> bool:
+    """Put the object's other tasks back as the action found them (D#321):
+    the date of the task a failed result made due, the cycle of a task that
+    started again, and every pause it set or ended. True when a pause
+    changed (the caller reloads the object).
+
+    Read and written in one go; the Store's save is the only await, last.
+    """
+    changed = _changed_others(record)
+    if entry is None or not changed:
+        return False
+    store = store_or_cached(hass, entry)
+    tasks = entry.data.get(CONF_TASKS) or {}
+    repaused: dict[str, dict[str, Any]] = {}
+    store_changed = False
+    for task_id in changed:
+        before, after = record.before.others[task_id], record.after.others[task_id]
+        stored = tasks.get(task_id)
+        if not isinstance(stored, dict):
+            continue
+        if store is not None and before["store"] != after["store"]:
+            store.update_task_state(task_id, **before["store"])
+            store_changed = True
+        if before["entry"] != after["entry"]:
+            task = dict(stored)
+            paused = before["entry"].get("paused_at") is not None
+            for key, value in before["entry"].items():
+                # A pause is stored with its end, None for "no date"
+                # (domain.tasks.async_pause_task): put back the same way.
+                if value is None and not (paused and key == "paused_until"):
+                    task.pop(key, None)
+                else:
+                    task[key] = value
+            repaused[task_id] = task
+    if repaused:
+        write_tasks(hass, entry, repaused)
+    if store is not None and store_changed:
+        await store.async_save()
+    return bool(repaused)
+
+
+async def _async_restore_trigger_progress(hass: HomeAssistant, entry: Any, record: UndoRecord) -> bool:
     """The trigger progress the undone completion or skip reset (T-9).
 
     The live triggers hold their count in memory, so the object reloads
-    and they read it back from the Store.
+    and they read it back from the Store. True when it asked for that
+    reload.
     """
     before = record.before
     if record.kind not in TRIGGER_RESETTING_KINDS or entry is None or before.task_id is None:
-        return
+        return False
     static = (entry.data.get(CONF_TASKS) or {}).get(before.task_id) or {}
     store = store_of(entry)
     if not isinstance(static.get("trigger_config"), dict) or store is None:
-        return
+        return False
     if store.get_task_state(before.task_id).get("trigger_runtime") == before.trigger_runtime:
-        return
+        return False
     store.update_task_state(before.task_id, trigger_runtime=copy.deepcopy(before.trigger_runtime))
     await store.async_save()
     hass.config_entries.async_schedule_reload(entry.entry_id)
+    return True

@@ -803,6 +803,8 @@ _ATTR_EXEMPT = {
     "weekday_assignees": "D#284 the person per weekday — the responsible person it yields is the attribute; the map is served via WS",
     "mirror_todo_use_default": "#231 opt-out of the default to-do lists — plumbing config, not routable state; served via WS",
     "complete_when": "D#229 completion entity + state — plumbing config, not routable state; served via WS",
+    "ask_result": "D#321 whether the complete dialog asks passed or failed — dialog config, not routable state; the answer rides the task_completed event (result)",
+    "on_fail": "D#321 what a failed result makes due and pauses (task ids) — plumbing config; its effect IS the other tasks' state; served via WS",
     "schedule_time": "sub-day refinement of due_date; panel/WS surface it",
     "earliest_completion_days": "completion-window config, not routable state",
     "on_complete_action": "nested service-call config (data minimisation)",

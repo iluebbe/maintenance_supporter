@@ -59,6 +59,8 @@ class HistoryEntry(TypedDict):
     trigger_change: NotRequired[dict[str, str] | None]
     checklist_state: NotRequired[dict[str, bool] | None]
     feedback: NotRequired[str | None]
+    # D#321: "passed" or "failed", where the task asks and somebody answered.
+    result: NotRequired[str | None]
     completed_by: NotRequired[str | None]
     # The account the completion was entered on when it counts for somebody
     # else: a shared device (credit to whoever was on duty), or the person
@@ -121,6 +123,16 @@ class CompleteWhen(TypedDict):
     to_state: str
     any_time: NotRequired[bool]
     for_minutes: NotRequired[int]
+
+
+class OnFail(TypedDict):
+    """D#321: what follows a failed result (helpers/result_check). ``due``:
+    the task of the same object that becomes due at once; ``pause``: tasks
+    that pause until it is done, and ``pause_self`` the task itself."""
+
+    due: str
+    pause: NotRequired[list[str]]
+    pause_self: NotRequired[bool]
 
 
 class NotificationText(TypedDict, total=False):
@@ -282,6 +294,9 @@ class StoredTask(TypedDict, total=False):
     required_completion_fields: list[str]
     on_complete_action: dict[str, Any] | None
     quick_complete_defaults: dict[str, Any] | None
+    # D#321: the completion asks passed or failed; what follows a failed one.
+    ask_result: bool
+    on_fail: OnFail | None
     consumes_parts: list[dict[str, Any]]
     part_ref: dict[str, str]
     # Notifications and to-do lists
@@ -295,6 +310,8 @@ class StoredTask(TypedDict, total=False):
     archived_reason: str | None
     paused_at: str | None
     paused_until: str | None
+    # D#321: the task whose completion ends the pause (a failed result set it).
+    paused_for: str | None
     # The battery fleet's one task (const.BATTERY_FLEET_TASK_FLAG)
     battery_fleet_task: bool
 

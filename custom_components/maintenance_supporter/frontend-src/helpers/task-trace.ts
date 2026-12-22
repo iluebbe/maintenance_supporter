@@ -14,6 +14,7 @@
 import { countText, formatDate, formatDateTime, formatNumber, formatRecurrence, formatUnit, monthName, t, withUnit } from "../styles";
 import { historyNoteLine } from "./history-note";
 import { whoCompleted } from "./object-history";
+import { RESULT_LABELS, resultOf } from "./result-check";
 import { conditionText } from "./task-rules";
 import { triggerValueText } from "./trigger-value";
 import { spanText } from "./span-text";
@@ -331,6 +332,9 @@ export const FIELD_LABELS: Record<string, string> = {
   rotation_strategy: "rotation_strategy",
   nfc_tag_id: "nfc_tag_id",
   require_tag_scan: "require_tag_scan",
+  // D#321
+  ask_result: "ask_result_label",
+  on_fail: "on_fail_label",
   // The dialog asks both the other way round: its values are turned too.
   allow_skip: "disallow_skip",
   notify_enabled: "no_notifications",
@@ -566,6 +570,9 @@ function historyDetails(h: HistoryEntry, lang: string): TraceDetail[] {
   const checklist = h.checklist_state && typeof h.checklist_state === "object" ? Object.values(h.checklist_state) : [];
   if (checklist.length) details.push({ label: t("checklist", L), value: `${checklist.filter(Boolean).length}/${checklist.length}` });
   if (h.feedback) details.push({ label: t("was_maintenance_needed", L), value: t(`feedback_${h.feedback}`, L) });
+  // D#321: the history's own row says it as a badge, which the trace's step does not draw.
+  const result = resultOf(h.result);
+  if (result) details.push({ label: t("result_label", L), value: t(RESULT_LABELS[result], L) });
   return details;
 }
 

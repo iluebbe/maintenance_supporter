@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Vyhovělo",
+        "failed": "Nevyhovělo"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Čištění",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Spotřebovat díly",
           "description": "Zaúčtuje díly propojené s úkolem pro toto dokončení, i když datum dokončení leží před posledním dokončením úkolu. Aktuální dokončení je zaúčtuje vždy, zpětně zadané jen s tímto přepínačem. Díly se odečtou z dnešní zásoby."
+        },
+        "result": {
+          "name": "Výsledek",
+          "description": "Jak to dopadlo, u testu nebo kontroly: vyhovělo, nebo nevyhovělo. Zobrazí se v historii. Nevyhovující výsledek nastaví navazující úkol jako splatný a pozastaví úkoly, které na něj mají čekat."
         }
       }
     },

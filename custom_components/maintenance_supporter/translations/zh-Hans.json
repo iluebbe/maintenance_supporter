@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "通过",
+        "failed": "未通过"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "清洁",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "消耗备件",
           "description": "即使完成时间早于该任务最近一次完成，也为本次完成记录任务关联的备件。当前的完成始终会记录，补录的完成只有开启此项才会记录。备件从今天的库存中扣除。"
+        },
+        "result": {
+          "name": "结果",
+          "description": "测试或检查的结果：通过或未通过。历史记录会显示。未通过时，任务的后续任务立即到期，并暂停设置为等待它的任务。"
         }
       }
     },

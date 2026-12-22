@@ -67,6 +67,12 @@ _CONFIG_FLOW_SIBLING_WRITERS = {
 # ─── Intentional divergences (each needs a reason) ──────────────────────────
 # Panel-only: advanced completion features the legacy config-flow never grew.
 PANEL_ONLY = {
+    # D#321: the result question and what a failed result does. The rule
+    # picks tasks of the object from a list the panel dialog has (the
+    # object's tasks); the legacy flow edits one task without the others
+    # around it. The question without the rule would be half the feature.
+    "ask_result",
+    "on_fail",
     "on_complete_action",  # service call fired on completion (v1.3.0)
     "quick_complete_defaults",  # prefilled notes/cost/duration/feedback
     # Spare-parts consumption links (2.23): parts themselves are managed in the

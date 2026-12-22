@@ -1807,6 +1807,12 @@
     }
   },
   "selector": {
+    "completion_result": {
+      "options": {
+        "passed": "Hyväksytty",
+        "failed": "Hylätty"
+      }
+    },
     "maintenance_type": {
       "options": {
         "cleaning": "Puhdistus",
@@ -2020,6 +2026,10 @@
         "consume_parts": {
           "name": "Kuluta osat",
           "description": "Kirjaa tehtävään liitetyt osat tälle suoritukselle myös silloin, kun suorituspäivä on ennen tehtävän viimeisintä suoritusta. Nykyinen suoritus kirjaa ne joka tapauksessa, jälkikäteen lisätty vain tällä valinnalla. Osat vähennetään tämän päivän varastosta."
+        },
+        "result": {
+          "name": "Tulos",
+          "description": "Miten testi tai tarkastus meni: hyväksytty tai hylätty. Historia näyttää sen. Hylätty tulos asettaa tehtävän jatkotehtävän erääntyneeksi ja keskeyttää tehtävät, joiden on määrä odottaa sitä."
         }
       }
     },

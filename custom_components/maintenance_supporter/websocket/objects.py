@@ -48,6 +48,7 @@ from ..helpers.object_names import name_taken, unique_object_name
 from ..helpers.parts import PART_REF_FIELD, map_part_links
 from ..helpers.pause import reanchor_recurring_task, wants_fresh_cycle
 from ..helpers.permissions import require_write
+from ..helpers.result_check import remap_references
 from ..helpers.sanitize import strip_object_reference, strip_task_runtime_state
 from ..helpers.shared_parts import async_relink_history, borrowed_part_ids, pool_handover, relink_borrowers
 from ..helpers.task_origin import ORIGIN_KEY, task_origin
@@ -448,7 +449,8 @@ async def ws_duplicate_object(
     created_today = dt_util.now().date().isoformat()
     _carry_template_since(entry.data, new_obj)
     new_tasks: dict[str, Any] = {}
-    for src_task in entry.data.get(CONF_TASKS, {}).values():
+    task_id_map: dict[str, str] = {}
+    for src_id, src_task in entry.data.get(CONF_TASKS, {}).items():
         # Auto "buy" reminders belong to the reconciler of the SOURCE's parts.
         if src_task.get(PART_REF_FIELD):
             continue
@@ -469,7 +471,10 @@ async def ws_duplicate_object(
             task.pop(ORIGIN_KEY, None)
         task = _remap_own_part_links(task, part_id_map, entry.entry_id)
         new_tasks[task_id] = task
+        task_id_map[src_id] = task_id
         new_obj["task_ids"].append(task_id)
+    # D#321: what follows a failed result names the copies.
+    remap_references(new_tasks, task_id_map)
 
     result = await hass.config_entries.flow.async_init(
         DOMAIN,
@@ -846,7 +851,8 @@ async def ws_replace_object(
     created_today = dt_util.now().date().isoformat()
     _carry_template_since(entry.data, new_obj)
     new_tasks: dict[str, Any] = {}
-    for src_task in entry.data.get(CONF_TASKS, {}).values():
+    task_id_map: dict[str, str] = {}
+    for src_id, src_task in entry.data.get(CONF_TASKS, {}).items():
         # Auto "buy" reminders are transient reconciler-owned state — the
         # successor's own reconcile recreates one if the carried part is low.
         if src_task.get("part_ref"):
@@ -863,7 +869,10 @@ async def ws_replace_object(
         # stops consuming it.
         task = _remap_own_part_links(task, part_id_map, entry.entry_id)
         new_tasks[task_id] = task
+        task_id_map[src_id] = task_id
         new_obj["task_ids"].append(task_id)
+    # D#321: what follows a failed result names the successor's tasks.
+    remap_references(new_tasks, task_id_map)
 
     # The new unit is usually a new device in Home Assistant, not the old
     # one: carried over verbatim, the successor kept watching the retired

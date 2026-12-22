@@ -9,6 +9,7 @@ import type { HistoryEntry, ReadingValue } from "../types";
 import { historyPhotoIds } from "./history-photos";
 import { entrySpend } from "./parts-cost";
 import { stampDate, stampMs } from "./ha-time";
+import { resultOf, type CompletionResult } from "./result-check";
 import { t } from "../styles";
 
 /** One merged lifecycle row: a task's history entry plus its task identity. */
@@ -52,6 +53,8 @@ export interface ObjectHistoryEntry {
   photoIds: string[];
   /** Checklist ticks recorded with the completion, null without one. */
   checklist: { done: number; total: number } | null;
+  /** D#321: how a test or an inspection went, null where nobody said. */
+  result: CompletionResult | null;
 }
 
 /** Mirrors the backend's per-task history retention cap — a full history of
@@ -166,6 +169,7 @@ export function mergeObjectHistory(
         parts: (h.used_parts || []).filter((p) => p && (p.name || p.part_id)).map((p) => ({ name: p.name || p.part_id, quantity: typeof p.quantity === "number" ? p.quantity : 1 })),
         photoIds: historyPhotoIds(h),
         checklist: ticks && ticks.length ? { done: ticks.filter(Boolean).length, total: ticks.length } : null,
+        result: resultOf(h.result),
       });
     }
   }
