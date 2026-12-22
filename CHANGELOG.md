@@ -4,6 +4,8 @@ All notable changes to Maintenance Supporter are documented in this file.
 
 ## [Unreleased]
 
+## [2.129.0] - 2026-12-22
+
 ### ✨ New
 
 - **Passed or failed** (discussion #321, thanks DVDet). A test or an inspection is done either way, but

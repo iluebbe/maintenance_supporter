@@ -1,2 +1,0 @@
-/*! maintenance_supporter frontend 2.128.0 */
-import{a as n}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-6INQ5HTN.js";import{e as r}from"/maintenance_supporter_panelfiles/panel-chunks/chunk-I2TR4WPX.js";function l(e,t){return n("ha-alert")?r`<ha-alert alert-type=${e} class="notice notice-${e}">${t}</ha-alert>`:r`<div class=${e==="warning"?"error warning":"error"}>${t}</div>`}function i(e){e?.querySelector(".content > .notice, .content > .error")?.scrollIntoView?.({block:"nearest"})}export{l as a,i as b};
