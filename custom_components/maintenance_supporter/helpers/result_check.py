@@ -11,9 +11,11 @@ For a failed one the task says what follows (``on_fail``):
   of the device that failed its test);
 * ``pause`` / ``pause_self``: tasks of the object, and the task itself, that
   pause until that task is done (nobody tests and cleans a device that is
-  to be replaced). Each carries ``paused_for``, the id of the task it waits
-  for, and completing that task (or skipping it) starts them again with a
-  fresh cycle. A pause somebody set by hand has no such marker and stays.
+  to be replaced). Each carries ``paused_for``: the id of every task it waits
+  for, with the day the test failed (two tests of one object can each name
+  another task to be done). Completing such a task (or skipping it) ends that
+  wait, and with the last one the task starts again with a fresh cycle. A
+  pause somebody set by hand has no such marker and stays.
 
 The failed completion counts as done like any other: the next test comes
 after the task's interval, there are not two reminders for one device.
@@ -32,6 +34,7 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING, Any
 
 from ..const import MAX_TASKS_PER_OBJECT, CompletionResult
+from .dates import parse_iso_date
 
 if TYPE_CHECKING:
     # The pause helper imports this module, and the models import the
@@ -40,7 +43,8 @@ if TYPE_CHECKING:
 
 ASK_RESULT_KEY = "ask_result"
 ON_FAIL_KEY = "on_fail"
-#: On a paused task: the id of the task whose completion ends the pause.
+#: On a paused task: the tasks whose completion ends the pause, each with the
+#: day its test failed (``{id: "YYYY-MM-DD"}``).
 PAUSED_FOR_KEY = "paused_for"
 
 #: The answers, in the order they are asked.
@@ -144,18 +148,43 @@ def follow_up_day(last_performed: object, today: date) -> date:
     return today + timedelta(days=1) if isinstance(last_performed, str) and last_performed[:10] >= today.isoformat() else today
 
 
+def clean_waits(value: object) -> dict[str, str]:
+    """A ``paused_for`` as it is stored: task id to the day the test failed,
+    without what is neither (a hand-edited backup)."""
+    if not isinstance(value, Mapping):
+        return {}
+    waits = {tid: day for raw, day in value.items() if (tid := _clean_id(raw)) is not None and isinstance(day, str) and parse_iso_date(day)}
+    return dict(list(waits.items())[:MAX_TASKS_PER_OBJECT])
+
+
+def waits_of(task: Mapping[str, Any]) -> dict[str, str]:
+    """What a paused task waits for: task id to the day its test failed.
+    Empty for a pause set by hand and for a task that is not paused."""
+    return clean_waits(task.get(PAUSED_FOR_KEY)) if task.get("paused_at") is not None else {}
+
+
 def waiting_for(tasks: Mapping[str, Mapping[str, Any]], task_id: str, *, done: str | None = None) -> list[str]:
     """The tasks paused until *task_id* is done; with ``done`` (the day it
     was, ``YYYY-MM-DD``) those whose test had failed by then: a job done
     before the failure is no answer to it."""
-    return [
-        tid
-        for tid, task in tasks.items()
-        if isinstance(task, Mapping)
-        and task.get("paused_at") is not None
-        and task.get(PAUSED_FOR_KEY) == task_id
-        and (done is None or str(task["paused_at"])[:10] <= done)
-    ]
+    waiting: list[str] = []
+    for tid, task in tasks.items():
+        failed = waits_of(task).get(task_id) if isinstance(task, Mapping) else None
+        if failed is not None and (done is None or failed <= done):
+            waiting.append(tid)
+    return waiting
+
+
+def without_wait(task: Mapping[str, Any], task_id: str) -> dict[str, Any]:
+    """*task* no longer waiting for *task_id*. With nothing left to wait for
+    the marker goes; whether the pause goes too is the caller's."""
+    new_task = dict(task)
+    left = {tid: day for tid, day in waits_of(task).items() if tid != task_id}
+    if left:
+        new_task[PAUSED_FOR_KEY] = left
+    else:
+        new_task.pop(PAUSED_FOR_KEY, None)
+    return new_task
 
 
 def without_references(task: Mapping[str, Any], gone_id: str) -> dict[str, Any] | None:
@@ -163,8 +192,8 @@ def without_references(task: Mapping[str, Any], gone_id: str) -> dict[str, Any] 
     another object), or None when it points at nothing of it.
 
     A rule that made the gone task due goes as a whole; one that only paused
-    it keeps the rest. A task that waited for it stays paused, as a pause
-    somebody set: it is resumed by hand.
+    it keeps the rest. A task that waited for it alone stays paused, as a
+    pause somebody set: it is resumed by hand.
     """
     changed = False
     new_task = dict(task)
@@ -180,8 +209,8 @@ def without_references(task: Mapping[str, Any], gone_id: str) -> dict[str, Any] 
                 new_rule["pause"] = kept
             new_task[ON_FAIL_KEY] = new_rule
             changed = True
-    if task.get(PAUSED_FOR_KEY) == gone_id:
-        new_task.pop(PAUSED_FOR_KEY)
+    if gone_id in waits_of(task):
+        new_task = without_wait(new_task, gone_id)
         changed = True
     return new_task if changed else None
 
@@ -222,10 +251,8 @@ def remap_references(tasks: dict[str, dict[str, Any]], id_map: Mapping[str, str]
             if rule.get("pause_self") is True:
                 mapped["pause_self"] = True
             task[ON_FAIL_KEY] = mapped
-        waits_for = task.get(PAUSED_FOR_KEY)
-        if waits_for is not None:
-            if isinstance(waits_for, str) and waits_for in id_map and task.get("paused_at") is not None:
-                task[PAUSED_FOR_KEY] = id_map[waits_for]
-            else:
-                task.pop(PAUSED_FOR_KEY)
+        waits = {id_map[tid]: day for tid, day in waits_of(task).items() if tid in id_map}
+        task.pop(PAUSED_FOR_KEY, None)
+        if waits:
+            task[PAUSED_FOR_KEY] = waits
         cap_result_fields(task, own_id=new_id, known_ids=set(tasks))

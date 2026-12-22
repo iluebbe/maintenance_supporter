@@ -12,6 +12,7 @@
 
 import { html, nothing, type TemplateResult } from "lit";
 import { haHas } from "./ha-has";
+import { clickOnActivationKey } from "./keyboard";
 
 export interface TabDef<K extends string> {
   key: K;
@@ -37,7 +38,7 @@ export function renderTabBar<K extends string>(tabs: Array<TabDef<K> | false | n
   return html`
     <div class="tab-bar">
       ${list.map((tab) => html`
-        <div class="tab${tab.cls ? " " + tab.cls : ""} ${tab.key === active ? "active" : ""}" @click=${() => select(tab.key)}>
+        <div class="tab${tab.cls ? " " + tab.cls : ""} ${tab.key === active ? "active" : ""}" role="button" tabindex="0" @keydown=${clickOnActivationKey} aria-pressed=${tab.key === active ? "true" : "false"} @click=${() => select(tab.key)}>
           ${tab.label}
         </div>`)}
       ${trailing}

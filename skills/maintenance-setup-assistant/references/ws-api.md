@@ -222,9 +222,9 @@ auto-resumes on `until`. Resume: `{entry_id, task_id, undo?}` → `{"success": t
 recurring task restarts a fresh cycle from today (`undo: true` keeps its dates).
 An object resume leaves a
 task paused on its own paused. Task payloads carry `paused`, `paused_at`,
-`paused_until`, and `paused_for` (2.129, D#321: the id of the task a failed
-result made this one wait for; completing or skipping that task resumes it, and
-so does a resume here). Errors: `archived` / `already_paused` / `not_paused` /
+`paused_until`, and `paused_for` (2.129, D#321: `{task_id: day}`, the
+tasks failed results made this one wait for, each with the day its test failed;
+completing or skipping the last of them resumes it, and so does a resume here). Errors: `archived` / `already_paused` / `not_paused` /
 `invalid_date`.
 
 ### `object/replace` — `@require_write` (v2.20)

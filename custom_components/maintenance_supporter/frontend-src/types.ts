@@ -391,8 +391,9 @@ export interface MaintenanceTask {
   paused?: boolean;
   paused_at?: string | null;
   paused_until?: string | null;
-  /** D#321: the task whose completion ends this pause (a failed result set it). */
-  paused_for?: string | null;
+  /** D#321: the tasks whose completion ends this pause, each with the
+   *  day its test failed (a failed result set it). */
+  paused_for?: Record<string, string> | null;
   days_until_due?: number | null;
   next_due?: string | null;
   /** #189: titles of the calendar events behind next_due (calendar kind). */

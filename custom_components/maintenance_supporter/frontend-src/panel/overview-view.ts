@@ -23,6 +23,7 @@ import { type ListToolbarHost, renderFilterPane, renderListToolbar } from "./lis
 import { renderTaskDetail, type TaskDetailHost } from "./task-detail-context";
 import { isQuick, openCompleteDialogForRow, renderGroupedTasks, renderOrderButton, renderRowActions, renderTaskTable, type TaskTableHost } from "./task-table";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 /** What this module reads and calls on the panel. */
 export type OverviewHost = Pick<
@@ -50,31 +51,34 @@ export function renderOverview(host: OverviewHost) {
     ${s
       ? html`
           <div class="stats-bar">
-            <div class="stat-item clickable"
+            <div class="stat-item clickable" role="button" tabindex="0" @keydown=${clickOnActivationKey}
                  @click=${() => host._showAllObjects()}
                  title=${t("show_all_objects", L)}>
               <span class="stat-value">${s.total_objects}</span>
               <span class="stat-label">${t("objects", L)}</span>
             </div>
-            <div class="stat-item clickable"
+            <div class="stat-item clickable" role="button" tabindex="0" @keydown=${clickOnActivationKey}
                  @click=${() => host._filterByStatus("")}
                  title=${t("show_all_tasks", L)}>
               <span class="stat-value">${s.total_tasks}</span>
               <span class="stat-label">${t("tasks", L)}</span>
             </div>
-            <div class="stat-item clickable ${host._filterStatus === "overdue" && host._overviewTab === "dashboard" ? "active" : ""}"
+            <div class="stat-item clickable ${host._filterStatus === "overdue" && host._overviewTab === "dashboard" ? "active" : ""}" role="button" tabindex="0" @keydown=${clickOnActivationKey}
+                 aria-pressed=${host._filterStatus === "overdue" && host._overviewTab === "dashboard" ? "true" : "false"}
                  @click=${() => host._filterByStatus("overdue")}
                  title=${t("filter_to_overdue", L)}>
               <span class="stat-value" style="color: var(--error-color)">${s.overdue}</span>
               <span class="stat-label">${t("overdue", L)}</span>
             </div>
-            <div class="stat-item clickable ${host._filterStatus === "due_soon" && host._overviewTab === "dashboard" ? "active" : ""}"
+            <div class="stat-item clickable ${host._filterStatus === "due_soon" && host._overviewTab === "dashboard" ? "active" : ""}" role="button" tabindex="0" @keydown=${clickOnActivationKey}
+                 aria-pressed=${host._filterStatus === "due_soon" && host._overviewTab === "dashboard" ? "true" : "false"}
                  @click=${() => host._filterByStatus("due_soon")}
                  title=${t("filter_to_due_soon", L)}>
               <span class="stat-value" style="color: var(--warning-color)">${s.due_soon}</span>
               <span class="stat-label">${t("due_soon", L)}</span>
             </div>
-            <div class="stat-item clickable ${host._filterStatus === "triggered" && host._overviewTab === "dashboard" ? "active" : ""}"
+            <div class="stat-item clickable ${host._filterStatus === "triggered" && host._overviewTab === "dashboard" ? "active" : ""}" role="button" tabindex="0" @keydown=${clickOnActivationKey}
+                 aria-pressed=${host._filterStatus === "triggered" && host._overviewTab === "dashboard" ? "true" : "false"}
                  @click=${() => host._filterByStatus("triggered")}
                  title=${t("filter_to_triggered", L)}>
               <span class="stat-value" style="color: #ff5722">${s.triggered}</span>
@@ -172,7 +176,7 @@ function renderTodaySection(host: OverviewHost, titleKey: string, rows: TaskRow[
         <div class="today-row" @click=${() => host._showTask(row.entry_id, row.task_id)}>
           <span class="today-dot ${row.trigger_active ? "triggered" : row.status}"></span>
           <div class="today-main">
-            <div class="today-task">${host._listRef(row.entry_id, row.task_id)}${renderTaskTitle(row.task_name, row.next_event_titles, row.trigger_detail)}</div>
+            <div class="today-task" role="button" tabindex="0" @keydown=${clickOnActivationKey}>${host._listRef(row.entry_id, row.task_id)}${renderTaskTitle(row.task_name, row.next_event_titles, row.trigger_detail)}</div>
             <div class="today-object">
               <span class="today-object-text">${row.object_name} · ${row.days_until_due == null
                 // No due date (a triggered sensor task): when it was last

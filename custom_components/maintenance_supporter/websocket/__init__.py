@@ -273,7 +273,8 @@ def _build_task_summary(
         "paused": task_data.get("paused_at") is not None,
         "paused_at": task_data.get("paused_at"),
         "paused_until": task_data.get("paused_until"),
-        # D#321: the task whose completion ends the pause (None = by hand or date).
+        # D#321: the tasks whose completion ends the pause, each with the day its
+        # test failed (None = ends by hand or date).
         "paused_for": task_data.get("paused_for"),
         # D#284: under the by-weekday rotation the due date's weekday decides.
         "responsible_user_id": current_assignee(task_data, ct.next_due) if rotates_by_weekday(task_data) else task_data.get("responsible_user_id"),

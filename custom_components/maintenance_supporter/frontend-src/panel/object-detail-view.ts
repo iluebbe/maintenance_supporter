@@ -26,6 +26,7 @@ import { renderTaskDetail, type TaskDetailHost } from "./task-detail-context";
 import { renderOrderButton, renderRowActions, type TaskTableHost } from "./task-table";
 import { docBadgeTitle, MORE_PATH, type ObjectSection } from "./types";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 /** What this module reads and calls on the panel. */
 export type ObjectDetailHost = Pick<
@@ -269,7 +270,7 @@ export function renderObjectPage(host: ObjectDetailHost, obj: MaintenanceObjectR
                   ? html`<span class="doc-badge" title="${docBadgeTitle(task.document_count, L)}"><ha-icon icon="mdi:paperclip"></ha-icon>${task.document_count}</span>`
                   : nothing}
               </span>
-              <span class="cell task-name">${host._listRef(obj.entry_id, task.id)}${renderTaskTitle(task.name, task.next_event_titles, triggerDetailText(task, host._lang))}</span>
+              <span class="cell task-name" role="button" tabindex="0" @keydown=${clickOnActivationKey}>${host._listRef(obj.entry_id, task.id)}${renderTaskTitle(task.name, task.next_event_titles, triggerDetailText(task, host._lang))}</span>
               <span class="task-sub${taskUserIds(task).length ? '' : ' task-sub-empty'}">${renderUserBadge(task, (id) => host._userService?.getUserName(id) ?? null, (id) => host._userService?.getPerson(id) ?? null)}</span>
               <span class="cell type">${taskTypeLabel(task.type, L)}</span>
               <span class="due-cell">

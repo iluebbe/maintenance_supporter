@@ -17,7 +17,7 @@ import { isSafeLink } from "../helpers/url";
 import { formatBytes } from "../helpers/format-bytes";
 import type { HomeAssistant } from "../types";
 import { notice } from "../helpers/notice";
-import { onActivationKey } from "../helpers/keyboard";
+import { clickOnActivationKey, onActivationKey } from "../helpers/keyboard";
 
 interface StorageSummary {
   total_bytes: number;
@@ -177,7 +177,7 @@ export class MaintenanceStorageSectionCard extends LitElement {
 
   private _renderResult(doc: SearchResult, L: string) {
     return html`
-      <div class="obj-row result-row" title=${t("doc_open", L)} @click=${() => this._openResult(doc)}>
+      <div class="obj-row clickable result-row" role="button" tabindex="0" @keydown=${clickOnActivationKey} title=${t("doc_open", L)} @click=${() => this._openResult(doc)}>
         <ha-icon icon=${doc.kind === "weblink" ? "mdi:link-variant" : "mdi:file-document-outline"}></ha-icon>
         <div class="result-info">
           <div class="result-title">${docDisplayName(doc)}</div>

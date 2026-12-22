@@ -42,6 +42,7 @@ import "../components/task-documents";
 import "../components/task-trace-view";
 import { renderTabBar as tabBar } from "../helpers/tab-bar";
 import { mirrorListsOf } from "../helpers/mirror-lists";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 export interface TaskDetailContext {
   lang: string;
@@ -70,7 +71,7 @@ export interface TaskDetailContext {
   buyPart?: MaintenancePart | null;
   /** D#321: the name of the task this one is paused for (a failed result
    *  paused it until that task is done); null otherwise. */
-  waitsFor?: string | null;
+  waitsFor?: string[];
   /** D#321: a failed result made the task due; its moved date is no
    *  postponement. */
   broughtForward?: boolean;
@@ -201,16 +202,16 @@ function renderTaskHeader(task: MaintenanceTask, ctx: TaskDetailContext) {
   return html`
     <div class="task-header">
       <div class="task-header-title">
-        <span class="task-name-breadcrumb" @click=${() => ctx.showTaskView()}>${renderTaskTitle(task.name, task.next_event_titles, triggerDetailText(task, L))}</span>
+        <span class="task-name-breadcrumb" role="button" tabindex="0" @keydown=${clickOnActivationKey} @click=${() => ctx.showTaskView()}>${renderTaskTitle(task.name, task.next_event_titles, triggerDetailText(task, L))}</span>
         ${renderRefChip(ctx.taskRef ?? null, t("ref_number", L))}
-        <span class="object-name-breadcrumb" @click=${() => ctx.showObject()}>${ctx.objectName}</span>
+        <span class="object-name-breadcrumb" role="button" tabindex="0" @keydown=${clickOnActivationKey} @click=${() => ctx.showObject()}>${ctx.objectName}</span>
         ${renderStatusBadge(task, L, "chip")}
         ${task.paused && task.paused_until ? html`<span class="postponed-badge paused-until" title="${t("task_paused", L)}">
           <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${t("paused_until_label", L)} ${formatDate(task.paused_until, L)}
         </span>` : nothing}
-        ${task.paused && ctx.waitsFor ? html`<span class="postponed-badge paused-until paused-for" title="${t("task_paused", L)}">
-          <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${t("paused_for_label", L).split("{task}").join(ctx.waitsFor)}
-        </span>` : nothing}
+        ${task.paused ? (ctx.waitsFor ?? []).map((name) => html`<span class="postponed-badge paused-until paused-for" title="${t("task_paused", L)}">
+          <ha-icon icon="mdi:pause-circle-outline"></ha-icon>${t("paused_for_label", L).split("{task}").join(name)}
+        </span>`) : nothing}
         ${order ? html`<span class="postponed-badge on-order" title="${t("part_order_hint", L)}">
           <ha-icon icon="mdi:truck-delivery-outline"></ha-icon>${orderText(order, L)}
         </span>` : nothing}
@@ -235,7 +236,7 @@ function renderTaskHeader(task: MaintenanceTask, ctx: TaskDetailContext) {
           : nothing}
         ${task.nfc_tag_id
           ? html`<span class="nfc-badge" title="${t("nfc_tag_id", L)}: ${task.nfc_tag_id}"><ha-icon icon="mdi:nfc-variant"></ha-icon> NFC</span>`
-          : !isOperator ? html`<span class="nfc-badge unlinked" title="${t("nfc_link_hint", L)}"
+          : !isOperator ? html`<span class="nfc-badge unlinked" title="${t("nfc_link_hint", L)}" aria-label=${t("nfc_link_hint", L)} role="button" tabindex="0" @keydown=${clickOnActivationKey}
               @click=${() => ctx.openEdit(task)}>
               <ha-icon icon="mdi:nfc-variant"></ha-icon>
             </span>` : nothing
@@ -323,7 +324,7 @@ function renderPhasesCard(task: MaintenanceTask, ctx: TaskDetailContext) {
           const name = task.phases?.[id]?.name || id;
           const last = lastByPhase.get(id);
           return html`
-            <div class="phase-step ${i === cursor ? "current" : ""}"
+            <div class="phase-step ${i === cursor ? "current" : ""}" role=${i === cursor ? nothing : "button"} tabindex=${i === cursor ? nothing : "0"} @keydown=${clickOnActivationKey}
               title=${i === cursor ? t("phase_current", L) : t("phase_set", L)}
               @click=${() => { if (i !== cursor) ctx.setPhaseCursor(i); }}>
               <span class="phase-step-name">${i + 1}. ${name}</span>

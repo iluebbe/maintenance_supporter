@@ -97,7 +97,7 @@ from ..helpers.parts_cost import parts_value, refresh_parts_cost
 from ..helpers.pause import pause_end_day
 from ..helpers.phases import clamp_phase_cursor, sanitize_phase_defs, sanitize_phase_sequence
 from ..helpers.reading_slots import history_reading_values
-from ..helpers.result_check import PAUSED_FOR_KEY, clean_result, remap_references
+from ..helpers.result_check import PAUSED_FOR_KEY, clean_result, clean_waits, remap_references
 from ..helpers.sanitize import ACTION_OWNER_KEY, sanitize_group, sanitize_mirror_todo_entities, seed_rotation_assignee
 from ..helpers.saved_views import sanitize_view
 from ..helpers.settings_registry import ALLOWED_SETTING_KEYS
@@ -1344,9 +1344,9 @@ def _check_task_fields(draft: _ObjectDraft, task: _TaskDraft) -> None:
         task_data["paused_at"] = marker
     if (end := pause_end_day(task_entry.get("paused_until"))) is not None:
         task_data["paused_until"] = end
-    # D#321: the task a pause waits for, by its id in the file.
-    if "paused_at" in task_data and isinstance(task_entry.get(PAUSED_FOR_KEY), str):
-        task_data[PAUSED_FOR_KEY] = task_entry[PAUSED_FOR_KEY]
+    # D#321: the tasks a pause waits for, by their ids in the file.
+    if "paused_at" in task_data and (waits := clean_waits(task_entry.get(PAUSED_FOR_KEY))):
+        task_data[PAUSED_FOR_KEY] = waits
 
     # The fleet's single aggregate task keeps its marker (detail view
     # renders the battery section; the fleet reconcile repairs its

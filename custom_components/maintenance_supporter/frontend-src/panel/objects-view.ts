@@ -12,7 +12,7 @@ import { warrantyStatus } from "../helpers/warranty";
 import { OBJECT_COLUMNS } from "../helpers/object-columns";
 import { downloadTextFile } from "../helpers/download";
 import { notesPlainText } from "../helpers/notes-markdown";
-import { areaLabel } from "../helpers/area-history";
+import { areaLabel, byGroupName } from "../helpers/area-history";
 import type { MaintenanceObjectResponse } from "../types";
 import type { MaintenanceObjectDialog } from "../components/object-dialog";
 import { haToday } from "../helpers/ha-time";
@@ -23,6 +23,7 @@ import { collapsible } from "../helpers/collapsible";
 import { filterSelect } from "./list-toolbar";
 import { docBadgeTitle, type GroupByMode, type ObjectSortMode } from "./types";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 /** What this module reads and calls on the panel. */
 export type ObjectsViewHost = Pick<
@@ -70,12 +71,13 @@ export function renderAllObjects(host: ObjectsViewHost) {
   // garage sits inside Vehicles only where Vehicles is listed too.
   const groupedByArea = (): Array<[string, MaintenanceObjectResponse[]]> => {
     const map = new Map<string, MaintenanceObjectResponse[]>();
+    const noArea = t("no_area", L);
     for (const obj of visible) {
-      const key = areaLabel(obj.object.area_id, host.hass?.areas, t("no_area", L));
+      const key = areaLabel(obj.object.area_id, host.hass?.areas, noArea);
       if (!map.has(key)) map.set(key, []);
       map.get(key)!.push(obj);
     }
-    return [...map.entries()].sort(([a], [b]) => a.localeCompare(b));
+    return [...map.entries()].sort(byGroupName(noArea));
   };
 
   return html`
@@ -229,7 +231,7 @@ export function renderObjectCard(host: ObjectsViewHost, obj: MaintenanceObjectRe
         : nothing}
       ${overdue ? html`<span class="overdue-dot" title="${t("has_overdue", L)}"></span>` : nothing}
       <div class="object-card-header">
-        <span class="object-card-name">${host._objRef(obj.object)}${obj.object.name}</span>
+        <span class="object-card-name" role=${bulk ? nothing : "button"} tabindex=${bulk ? nothing : "0"} @keydown=${clickOnActivationKey}>${host._objRef(obj.object)}${obj.object.name}</span>
         ${obj.object.paused
           ? html`<span class="paused-badge" title="${t("object_paused_badge", L)}${obj.object.paused_until ? ` — ${formatDate(obj.object.paused_until, L)}` : ""}">
               <ha-icon icon="mdi:pause-circle-outline"></ha-icon>
@@ -392,7 +394,7 @@ function renderObjectNameCell(host: ObjectsViewHost, obj: MaintenanceObjectRespo
           @click=${(e: Event) => { e.stopPropagation(); toggleObjTree(host, obj.entry_id); }}
           ><ha-icon icon=${open ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon></button>`
       : align ? html`<span class="object-tree-spacer"></span>` : nothing}
-    <span class="objects-table-name">${host._objRef(o)}${o.name}</span>
+    <span class="objects-table-name" role=${host._bulk.objMode ? nothing : "button"} tabindex=${host._bulk.objMode ? nothing : "0"} @keydown=${clickOnActivationKey}>${host._objRef(o)}${o.name}</span>
     ${kids && !open ? html`<span class="object-tree-count" title=${t("sub_objects", L)}>${kids}</span>` : nothing}
     ${o.document_count
       ? html`<span class="doc-badge" title="${docBadgeTitle(o.document_count, L)}">

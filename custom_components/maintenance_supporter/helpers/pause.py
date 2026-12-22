@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..const import CONF_OBJECT, CONF_TASKS
 from .dates import parse_iso_date
-from .result_check import PAUSED_FOR_KEY, waiting_for
+from .result_check import PAUSED_FOR_KEY, waiting_for, waits_of, without_wait
 from .schedule import is_recurring
 
 if TYPE_CHECKING:
@@ -245,6 +245,16 @@ def resume_task_data(
     return td
 
 
+def stop_waiting(
+    task_id: str, tasks: Mapping[str, Mapping[str, Any]], follow_id: str, store: MaintenanceStore | None, today_iso: str
+) -> dict[str, Any]:
+    """A task that waited for *follow_id* (D#321), now that this one is done
+    or gone: started again, or still paused when another failed test has it
+    wait for a second task."""
+    left = without_wait(tasks[task_id], follow_id)
+    return left if waits_of(left) else resume_task_data(task_id, tasks, store, today_iso)
+
+
 def release_from_inert(entry_data: Mapping[str, Any], store: MaintenanceStore | None, today_iso: str) -> dict[str, Any] | None:
     """The object's tasks with those started again whose follow-up task
     (D#321) was archived or switched off since: it can no longer be done, so
@@ -256,10 +266,11 @@ def release_from_inert(entry_data: Mapping[str, Any], store: MaintenanceStore | 
     if (entry_data.get(CONF_OBJECT) or {}).get("archived_at") is not None:
         return None
     released: dict[str, Any] = {}
+    now: dict[str, Mapping[str, Any]] = dict(tasks)
     for follow_id, follow in tasks.items():
         if follow.get("archived_at") is None and follow.get("enabled", True) is not False:
             continue
-        for tid in waiting_for(tasks, follow_id):
+        for tid in waiting_for(now, follow_id):
             if tasks[tid].get("archived_at") is None:
-                released[tid] = resume_task_data(tid, tasks, store, today_iso)
+                now[tid] = released[tid] = stop_waiting(tid, now, follow_id, store, today_iso)
     return {**tasks, **released} if released else None

@@ -51,6 +51,7 @@ import "./ms-date-field";
 import type { HomeAssistant, MaintenanceObjectResponse } from "../types";
 import { completedByLabel } from "../helpers/object-history";
 import { RESULT_LABELS } from "../helpers/result-check";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 /** Rows of the merged history shown before "Show all". */
 const HISTORY_PAGE = 25;
@@ -406,7 +407,7 @@ export class MaintenanceAreaView extends LitElement {
             <tbody>
               ${byObject.map((r) => html`
                 <tr class="objects-table-row" @click=${() => this._openObject(r.entryId)}>
-                  <td><span class="objects-table-name">${r.objectName}</span></td>
+                  <td><span class="objects-table-name" role="button" tabindex="0" @keydown=${clickOnActivationKey}>${r.objectName}</span></td>
                   <td class="num">${formatNumber(r.completions, L)}</td>
                   <td class="num">${formatCost(r.cost, cur, L)}</td>
                   <td class="num">

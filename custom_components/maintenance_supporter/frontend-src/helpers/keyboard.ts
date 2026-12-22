@@ -6,7 +6,9 @@
  * only, none of them could be reached or used by keyboard (audit 2026-10-17,
  * P-13). They carry `role="menuitem"` / `role="button"` and `tabindex="0"`;
  * this handler, on the item or on its menu, makes Enter and Space act like a
- * click.
+ * click. In a row with buttons of its own the row's NAME carries them: its
+ * click bubbles to the row, and nothing focusable stands inside another.
+ * tests/test_keyboard_reach.py finds a click that no key reaches.
  */
 export function clickOnActivationKey(e: KeyboardEvent): void {
   if (e.key !== "Enter" && e.key !== " ") return;

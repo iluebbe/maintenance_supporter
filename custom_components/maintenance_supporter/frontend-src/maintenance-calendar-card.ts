@@ -53,6 +53,7 @@ import { fetchStatistics } from "./helpers/objects-fetch";
 import { ObjectsFollower, firstObjects, liveObjects } from "./helpers/objects-hub";
 import { mergeSubscriptionEvent } from "./helpers/subscription-merge";
 import { StatesRedrawGate } from "./helpers/hass-changes";
+import { clickOnActivationKey } from "./helpers/keyboard";
 import type {
   HomeAssistant,
   MaintenanceObjectResponse,
@@ -482,7 +483,7 @@ export class MaintenanceCalendarCard extends LitElement {
         ? t(ev.history_type, L)
         : t(ev.status, L);
       return html`
-        <div class="cal-event ${projClass}"
+        <div class="cal-event ${projClass}" role="button" tabindex="0" @keydown=${clickOnActivationKey}
           @click=${() => this._onEventClick(ev)}>
           ${sourceIcon}
           <span class="cal-status-pill ${statusClass}" title=${badgeLabel}><ha-icon class="cal-state-icon"

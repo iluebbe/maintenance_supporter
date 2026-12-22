@@ -15,7 +15,8 @@ All notable changes to Maintenance Supporter are documented in this file.
   history CSV and the `task_completed` event (`result`).
   A failed result can make **another task of the object due at once** and **pause tasks until that
   task is done**. A smoke alarm that fails its test: *Replace the alarm* is due today, and the test and
-  *Vacuum the vents* wait, with *until “Replace the alarm” is done* on them. Completing or skipping the
+  *Vacuum the vents* wait, with *until “Replace the alarm” is done* on them (after two failed tests, until both
+  follow-up tasks are done). Completing or skipping the
   replacement starts them again with a fresh cycle. A pause you set by hand is left alone, and Undo
   takes all of it back. The failed test counts as done, so one device does not remind twice.
   Where nobody can be asked (Quick complete, a notification's button, an NFC tag, a to-do list, voice)
@@ -41,6 +42,10 @@ All notable changes to Maintenance Supporter are documented in this file.
     Philips pet feeder and the ventilation filter in Bosch HomeCom Easy.
   - *Completing also resets the counter* on Xiaomi Vacuum (filter, brushes, mop) and Dreo (filter), and for the
     new parts of Roomba+, Dreame and Candy. Tasks adopted before are offered it in the dialog.
+
+- **Everything by keyboard.** The rows of the task lists, *Today*, the object and area lists and the cards, the tiles
+  above the list, the breadcrumbs, the history's filters, the steps of a phased task and the calendar's entries could only
+  be clicked. *Tab* reaches them now, with a ring around the one that has the focus, and *Enter* or *Space* opens it.
 
 ### 🐛 Fixed
 
@@ -93,7 +98,7 @@ All notable changes to Maintenance Supporter are documented in this file.
   data says so and keeps its buttons. A switch with thousands of changes is no longer a flat line.
 - **Notes.** A link into an app always belongs to the note on screen; it could open the one shown before. In one-line notes
   a date or an ordinal at the start stays ("15. Dezember"), and printed addresses keep their underscores.
-- **Lists.** While selecting, a click on the object's name ticks the row. Bulk actions count and change only what the list
+- **Lists.** Grouped by area, *No area* stands at the end, not in the middle of the alphabet. While selecting, a click on the object's name ticks the row. Bulk actions count and change only what the list
   shows.
 - **Finding the way.** Back to a deleted task shows its object. What was opened while the panel reloads stays open. After an
   update of Home Assistant in a hidden tab the panel notices that it is out of date.

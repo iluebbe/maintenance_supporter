@@ -9,6 +9,7 @@ import { hasObjectForTask } from "../helpers/object-tree";
 import type { MaintenanceObjectDialog } from "../components/object-dialog";
 import type { MaintenanceTaskDialog } from "../components/task-dialog";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 /** What this module reads and calls on the panel. */
 export type CreateMenuHost = Pick<
@@ -101,8 +102,8 @@ export function renderGettingStartedChips(host: CreateMenuHost, L: string) {
         ${chips.map((c) => html`
           <div class="gs-chip" @click=${() => c.run()}>
             <ha-icon icon="${c.icon}"></ha-icon>
-            <span>${c.text}</span>
-            <span class="gs-chip-x" title="${t("dismiss", L)}"
+            <span role="button" tabindex="0" @keydown=${clickOnActivationKey}>${c.text}</span>
+            <span class="gs-chip-x" title="${t("dismiss", L)}" aria-label=${t("dismiss", L)} role="button" tabindex="0" @keydown=${clickOnActivationKey}
               @click=${(e: Event) => { e.stopPropagation(); dismissGettingStarted(host, c.id); }}>
               <ha-icon icon="mdi:close"></ha-icon>
             </span>

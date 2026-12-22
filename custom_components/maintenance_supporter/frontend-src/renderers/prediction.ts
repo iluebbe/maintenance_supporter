@@ -3,6 +3,7 @@
 import { html, nothing } from "lit";
 import { t, formatDate, fireMoreInfo, formatNumber, formatDueDays, pluralKey } from "../styles";
 import type { MaintenanceTask, AdvancedFeatures } from "../types";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 /** The predicted days, whole and at least one: "~0 days" read as today and
  *  "~1 days" was English for no language. */
@@ -60,7 +61,7 @@ export function renderPredictionSection(task: MaintenanceTask, lang: string, fea
             <ha-svg-icon path="M15,13V5A3,3 0 0,0 12,2A3,3 0 0,0 9,5V13A5,5 0 0,0 7,17A5,5 0 0,0 12,22A5,5 0 0,0 17,17A5,5 0 0,0 15,13M12,4A1,1 0 0,1 13,5V8H11V5A1,1 0 0,1 12,4Z"></ha-svg-icon>
             <span class="prediction-label">${t("environmental_adjustment", lang)}</span>
             <span class="prediction-value">${formatNumber(task.environmental_factor!, lang, 2)}x</span>
-            ${task.environmental_entity ? html`<span class="prediction-entity entity-link" @click=${(ev: Event) => fireMoreInfo(ev, task.environmental_entity!)}>${task.environmental_entity}</span>` : nothing}
+            ${task.environmental_entity ? html`<span class="prediction-entity entity-link" role="button" tabindex="0" @keydown=${clickOnActivationKey} @click=${(ev: Event) => fireMoreInfo(ev, task.environmental_entity!)}>${task.environmental_entity}</span>` : nothing}
           </div>
         ` : nothing}
       </div>

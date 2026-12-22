@@ -83,14 +83,15 @@ describe("R3: what the completion dialog says a failed result does", () => {
     failedOutcome(TEST as never, [TEST, { ...REPLACE, ...rep }, { ...CLEAN, ...clean }] as never);
 
   it("nothing follows for a task that is archived, off, done or paused", () => {
-    for (const over of [{ archived_at: "2026-01-01" }, { enabled: false }, { is_done: true }, { paused_at: "2026-01-01" }, { paused_at: "2026-01-01", paused_for: "other" }]) {
+    for (const over of [{ archived_at: "2026-01-01" }, { enabled: false }, { is_done: true }, { paused_at: "2026-01-01" }, { paused_at: "2026-01-01", paused_for: { other: "2026-01-01" } }]) {
       expect(outcome(over), JSON.stringify(over)).to.deep.equal({ due: "Replace", paused: [], nothing: true });
     }
     const text = failedOutcomeText(outcome({ is_done: true })!, "en");
     expect(text).to.contain("“Replace” cannot become due");
     expect(text).to.not.contain("at once");
     // One that waits for this very task is let go first.
-    expect(outcome({ paused_at: "2026-01-01", paused_for: "test" })?.nothing).to.equal(undefined);
+    expect(outcome({ paused_at: "2026-01-01", paused_for: { test: "2026-01-01" } })?.nothing).to.equal(undefined);
+    expect(outcome({ paused_at: "2026-01-01", paused_for: { test: "2026-01-01", other: "2026-01-01" } })?.nothing, "it waits for another one as well").to.equal(true);
   });
 
   it("nothing follows for a task that needs its sensor and its interval while the sensor is quiet", () => {
@@ -106,7 +107,8 @@ describe("R3: what the completion dialog says a failed result does", () => {
     expect(outcome()?.paused).to.deep.equal(["Clean", "Test"]);
     expect(outcome({}, { archived_at: "2026-01-01" })?.paused).to.deep.equal(["Test"]);
     expect(outcome({}, { paused_at: "2026-01-01" })?.paused).to.deep.equal(["Test"]);
-    expect(outcome({}, { paused_at: "2026-01-01", paused_for: "test" })?.paused).to.deep.equal(["Clean", "Test"]);
+    expect(outcome({}, { paused_at: "2026-01-01", paused_for: { test: "2026-01-01" } })?.paused).to.deep.equal(["Clean", "Test"]);
+    expect(outcome({}, { paused_at: "2026-01-01", paused_for: { other: "2026-01-01" } })?.paused, "it waits for this one too").to.deep.equal(["Clean", "Test"]);
   });
 
   it("no sentence for a completion dated before the last one", async () => {
@@ -127,12 +129,12 @@ describe("R3: what the completion dialog says a failed result does", () => {
 
 describe("R4: a task brought forward by a failed result is not postponed", () => {
   const REPLACE = { ...BASE, id: "rep", name: "Replace", status: "overdue", days_until_due: 0, due_override: "2026-12-22" };
-  const waiting = { ...BASE, id: "test", name: "Test", status: "paused", paused: true, paused_at: "2026-12-22T10:00:00+00:00", paused_for: "rep", days_until_due: null };
+  const waiting = { ...BASE, id: "test", name: "Test", status: "paused", paused: true, paused_at: "2026-12-22T10:00:00+00:00", paused_for: { rep: "2026-12-22" }, days_until_due: null };
 
   it("as long as another task waits for it", () => {
     expect(broughtForward("rep", [waiting])).to.equal(true);
     expect(broughtForward("rep", [{ ...waiting, paused_at: null }])).to.equal(false);
-    expect(broughtForward("rep", [{ ...waiting, paused_for: "other" }])).to.equal(false);
+    expect(broughtForward("rep", [{ ...waiting, paused_for: { other: "2026-01-01" } }])).to.equal(false);
     expect(broughtForward("rep", null)).to.equal(false);
     const ctxOf = (tasks: unknown[]) => taskDetailCtx({
       _getObject: () => ({ entry_id: "e1", object: { name: "Alarm" }, tasks }), hass: createMockHass().hass,

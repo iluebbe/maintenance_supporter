@@ -3,7 +3,7 @@
  * the window itself is kept by panel/virtual-list-controller.ts. */
 
 import { html, nothing, type TemplateResult } from "lit";
-import { onActivationKey } from "../helpers/keyboard";
+import { clickOnActivationKey, onActivationKey } from "../helpers/keyboard";
 import { checkField } from "../helpers/check-field";
 import { repeat } from "lit/directives/repeat.js";
 import { guard } from "lit/directives/guard.js";
@@ -14,7 +14,7 @@ import { quickCompleteOn } from "../helpers/quick-complete";
 import { completesItself } from "../helpers/completes-itself";
 import { cycleSpanDays, daysProgress } from "../helpers/interval";
 import { renderTaskTitle, taskTitleText } from "../helpers/event-titles";
-import { areaLabel } from "../helpers/area-history";
+import { areaLabel, byGroupName } from "../helpers/area-history";
 import type { MaintenanceTask, TaskRow } from "../types";
 import { renderTriggerProgress, renderMiniSparkline, computeTrend, renderDueText } from "../renderers/progress";
 import { renderPeopleChip } from "../helpers/person";
@@ -183,11 +183,12 @@ function renderVirtSizerRow(host: TaskTableHost, rows: TaskRow[]) {
 
 export function renderGroupedTasks(host: TaskTableHost, rows: TaskRow[], L: string) {
   const groups = new Map<string, TaskRow[]>();
-  const noneLabel = t("unassigned", L);
+  // What belongs nowhere goes to the bottom, under the name its grouping gives it.
+  const noneLabel = t(host._groupByMode === "area" ? "no_area" : "unassigned", L);
   for (const row of rows) {
     let keys: string[] = [];
     if (host._groupByMode === "area") {
-      keys = [areaLabel(row.area_id, host.hass?.areas, t("no_area", L))];
+      keys = [areaLabel(row.area_id, host.hass?.areas, noneLabel)];
     } else if (host._groupByMode === "user") {
       // A shared task with nobody responsible is listed under each of its
       // people, as the person filter lists it (D#110).
@@ -204,12 +205,7 @@ export function renderGroupedTasks(host: TaskTableHost, rows: TaskRow[], L: stri
       groups.get(k)!.push(row);
     }
   }
-  const sorted = [...groups.entries()].sort(([a], [b]) => {
-    // Push "unassigned" / "no area" to bottom
-    if (a === noneLabel && b !== noneLabel) return 1;
-    if (b === noneLabel && a !== noneLabel) return -1;
-    return a.localeCompare(b);
-  });
+  const sorted = [...groups.entries()].sort(byGroupName(noneLabel));
   const icon = host._groupByMode === "area" ? mdiMapMarkerOutline
     : host._groupByMode === "group" ? mdiFolderOutline
     : host._groupByMode === "object" ? mdiCubeOutline
@@ -338,7 +334,8 @@ function renderOverviewRow(host: TaskTableHost, row: TaskRow) {
   const bulkSelected = host._bulk.mode && host._bulk.selected.has(host._bulk.key(row));
   // The whole row opens the task, as on the Today tab (a click between the
   // cells did nothing); while selecting it ticks the row, as a card does on
-  // the objects page.
+  // the objects page. By keyboard the task's name is the way in (its key
+  // press clicks the row), or the row's checkbox while selecting.
   const open = () => (host._bulk.mode ? host._bulk.toggleRow(row) : host._showTask(row.entry_id, row.task_id));
   return html`
     <div @click=${open} class="task-row${!row.enabled ? ' task-disabled' : ''}${bulkSelected ? ' bulk-selected' : ''}${host._splitActive() && row.entry_id === host._selectedEntryId && row.task_id === host._selectedTaskId ? ' selected' : ''}">
@@ -356,7 +353,7 @@ function renderOverviewRow(host: TaskTableHost, row: TaskRow) {
       </span>
       <span class="row-head">
         <span class="cell object-name" @click=${(e: Event) => { if (host._bulk.mode) return; e.stopPropagation(); host._showObject(row.entry_id); }}>${row.object_name}</span>
-        <span class="cell task-name">${host._listRef(row.entry_id, row.task_id)}${renderTaskTitle(row.task_name, row.next_event_titles, row.trigger_detail)}</span>
+        <span class="cell task-name" role=${host._bulk.mode ? nothing : "button"} tabindex=${host._bulk.mode ? nothing : "0"} @keydown=${clickOnActivationKey}>${host._listRef(row.entry_id, row.task_id)}${renderTaskTitle(row.task_name, row.next_event_titles, row.trigger_detail)}</span>
       </span>
       <span class="task-sub${hasSub ? '' : ' task-sub-empty'}">
         ${row.group_names.length > 0 ? html`

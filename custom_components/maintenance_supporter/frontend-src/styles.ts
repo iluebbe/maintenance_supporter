@@ -1428,6 +1428,11 @@ export const sharedStyles = css`
   }
   .sensor-row:hover { background: var(--secondary-background-color); }
   .sensor-row:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+  /* What a click opens and a key press too (helpers/keyboard): the ring of
+     HA's buttons. No weight of its own, a place that draws another keeps it. */
+  :where([role="button"]):focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; border-radius: 4px; }
+  /* Names that end in an ellipsis are cut at their box, some at their row's. */
+  .task-name:focus-visible, .today-task:focus-visible { outline-offset: -1px; }
   .sensor-badge { flex: none; }
   ha-icon.sensor-badge { width: 40px; display: flex; justify-content: center; color: var(--state-icon-color); }
   .sensor-info { flex: 1; min-width: 0; }

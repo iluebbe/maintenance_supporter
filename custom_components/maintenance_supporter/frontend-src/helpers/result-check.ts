@@ -85,14 +85,19 @@ type FollowTask = Pick<MaintenanceTask, "id" | "name">
   & Partial<Pick<MaintenanceTask,
     "archived_at" | "enabled" | "is_done" | "paused_at" | "paused_for" | "interval_days" | "schedule" | "trigger_config" | "trigger_active" | "status">>;
 
+/** The ids of the tasks a paused task waits for; none for a pause by hand. */
+function waitIds(task: Partial<Pick<MaintenanceTask, "paused_at" | "paused_for">> | null | undefined): string[] {
+  return task?.paused_at ? Object.keys(task.paused_for ?? {}) : [];
+}
+
 /** Does the server leave this task alone instead of making it due
  *  (coordinator_lifecycle `_async_make_due`)? It is archived, switched off,
  *  done for good or paused, or it needs its sensor and its interval both
  *  and the sensor is quiet. One that waits for `failedId` itself is let go
- *  first and does become due. */
+ *  first and does become due, unless it waits for another one too. */
 function cannotBecomeDue(task: FollowTask, failedId: string): boolean {
   if (task.archived_at || task.enabled === false || task.is_done) return true;
-  if (task.paused_at && task.paused_for !== failedId) return true;
+  if (task.paused_at && waitIds(task).join() !== failedId) return true;
   const needsBoth = task.trigger_config?.trigger_combinator === "all"
     && ((task.interval_days ?? 0) > 0 || (task.schedule?.kind === "interval" && (task.schedule.every ?? 0) > 0));
   // Due already, it keeps its date and the others still wait for it.
@@ -102,7 +107,7 @@ function cannotBecomeDue(task: FollowTask, failedId: string): boolean {
 /** What a failed result of `task` does, or null: it does not ask, has no
  *  rule, or the task to make due is gone. Left out of the paused ones: a
  *  task that is gone, and one the server does not pause (archived, or
- *  paused already for another reason). */
+ *  paused by hand; one that waits already waits for this one as well). */
 export function failedOutcome(
   task: Pick<MaintenanceTask, "id" | "name" | "ask_result" | "on_fail"> | null | undefined,
   tasks: ReadonlyArray<FollowTask> | null | undefined,
@@ -115,7 +120,7 @@ export function failedOutcome(
   if (cannotBecomeDue(due, task!.id)) return { due: due.name, paused: [], nothing: true };
   const paused = (rule.pause ?? [])
     .map(byId)
-    .filter((other): other is FollowTask => !!other?.name && !other.archived_at && (!other.paused_at || other.paused_for === task!.id))
+    .filter((other): other is FollowTask => !!other?.name && !other.archived_at && (!other.paused_at || waitIds(other).length > 0))
     .map((other) => other.name);
   if (rule.pause_self && task!.name) paused.push(task!.name);
   return { due: due.name, paused };
@@ -128,14 +133,14 @@ export function failedOutcomeText(outcome: FailedOutcome, lang: string): string 
   return t(key, lang).split("{task}").join(outcome.due).split("{tasks}").join(outcome.paused.join(", "));
 }
 
-/** The name of the task a paused task waits for (a failed result paused
- *  it), or null: not paused that way, or that task is gone. */
-export function waitsForName(
+/** The names of the tasks a paused task waits for (failed results paused
+ *  it); none: not paused that way, or those tasks are gone. */
+export function waitsForNames(
   task: Pick<MaintenanceTask, "paused_at" | "paused_for"> | null | undefined,
   tasks: ReadonlyArray<{ id: string; name: string }> | null | undefined,
-): string | null {
-  if (!task?.paused_at || !task.paused_for) return null;
-  return (tasks ?? []).find((other) => other.id === task.paused_for)?.name ?? null;
+): string[] {
+  const ids = waitIds(task);
+  return (tasks ?? []).filter((other) => ids.includes(other.id)).map((other) => other.name);
 }
 
 /** Is the task's moved date one a failed result gave it? Other tasks wait
@@ -144,7 +149,7 @@ export function broughtForward(
   taskId: string,
   tasks: ReadonlyArray<Pick<MaintenanceTask, "paused_at" | "paused_for">> | null | undefined,
 ): boolean {
-  return (tasks ?? []).some((other) => !!other.paused_at && other.paused_for === taskId);
+  return (tasks ?? []).some((other) => waitIds(other).includes(taskId));
 }
 
 /** The colour of an answer where the history draws its kinds in colour. */

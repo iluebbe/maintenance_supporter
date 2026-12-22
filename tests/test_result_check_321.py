@@ -27,10 +27,12 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry, async_
 from custom_components.maintenance_supporter.const import CONF_TASKS, DOMAIN, EVENT_TASK_COMPLETED, GLOBAL_UNIQUE_ID
 from custom_components.maintenance_supporter.export import build_export_data
 from custom_components.maintenance_supporter.helpers.csv_handler import export_history_csv
+from custom_components.maintenance_supporter.helpers.pause import release_from_inert
 from custom_components.maintenance_supporter.helpers.result_check import (
     asks_result,
     cap_result_fields,
     clean_result,
+    clean_waits,
     detach,
     follow_up_day,
     on_fail_of,
@@ -38,6 +40,7 @@ from custom_components.maintenance_supporter.helpers.result_check import (
     sanitize_on_fail,
     scrub_references,
     waiting_for,
+    waits_of,
     without_references,
 )
 from custom_components.maintenance_supporter.helpers.sanitize import cap_task_fields, strip_task_runtime_state
@@ -117,6 +120,10 @@ def test_what_follows_needs_the_question() -> None:
     assert cap_task_fields({"id": TEST, "name": "T", "ask_result": True, "on_fail": {**RULE, "pause": [CLEAN, CLEAN]}})["on_fail"] == RULE
 
 
+FAILED_AT = "2026-12-20T10:00:00+00:00"
+FAILED_ON = "2026-12-20"
+
+
 def test_the_answers_and_the_day() -> None:
     assert [clean_result(value) for value in ("passed", "failed", "Passed", "", None, True, 1)] == ["passed", "failed", None, None, None, None, None]
     today = date(2026, 12, 20)
@@ -128,24 +135,24 @@ def test_the_answers_and_the_day() -> None:
 
 def test_a_task_that_goes_takes_its_mentions_along() -> None:
     tasks: dict[str, dict[str, Any]] = {
-        TEST: {"ask_result": True, "on_fail": dict(RULE), "paused_at": "x", "paused_for": REPLACE},
-        CLEAN: {"paused_at": "x", "paused_for": REPLACE},
+        TEST: {"ask_result": True, "on_fail": dict(RULE), "paused_at": FAILED_AT, "paused_for": {REPLACE: FAILED_ON}},
+        CLEAN: {"paused_at": FAILED_AT, "paused_for": {REPLACE: FAILED_ON}},
         REPLACE: {"name": "R"},
     }
     assert waiting_for(tasks, REPLACE) == [TEST, CLEAN]
-    assert waiting_for({**tasks, CLEAN: {"paused_for": REPLACE}}, REPLACE) == [TEST], "resumed by hand meanwhile"
+    assert waiting_for({**tasks, CLEAN: {"paused_for": {REPLACE: FAILED_ON}}}, REPLACE) == [TEST], "resumed by hand meanwhile"
     assert waiting_for(tasks, CLEAN) == []
     # The follow-up task goes: the rule with it, and the pause is a plain one.
-    assert scrub_references(tasks, REPLACE) == {TEST: {"ask_result": True, "paused_at": "x"}, CLEAN: {"paused_at": "x"}}
+    assert scrub_references(tasks, REPLACE) == {TEST: {"ask_result": True, "paused_at": FAILED_AT}, CLEAN: {"paused_at": FAILED_AT}}
     # A paused task goes: the rule keeps the rest.
     assert scrub_references(tasks, CLEAN) == {TEST: {**tasks[TEST], "on_fail": {"due": REPLACE, "pause_self": True}}}
     assert without_references(tasks[REPLACE], CLEAN) is None
     assert without_references({"on_fail": {"due": REPLACE, "pause": [CLEAN, "d"]}}, CLEAN) == {"on_fail": {"due": REPLACE, "pause": ["d"]}}
     assert scrub_references(tasks, "f" * 32) == {}
-    assert detach({"name": "T", "ask_result": True, "on_fail": dict(RULE), "paused_at": "x", "paused_for": REPLACE}) == {
+    assert detach({"name": "T", "ask_result": True, "on_fail": dict(RULE), "paused_at": FAILED_AT, "paused_for": {REPLACE: FAILED_ON}}) == {
         "name": "T",
         "ask_result": True,
-        "paused_at": "x",
+        "paused_at": FAILED_AT,
     }
 
 
@@ -154,23 +161,23 @@ def test_copies_point_at_the_copies() -> None:
     copies: dict[str, dict[str, Any]] = {
         "t2": {"ask_result": True, "on_fail": dict(RULE)},
         "r2": {"name": "R"},
-        "c2": {"paused_at": "x", "paused_for": REPLACE},
+        "c2": {"paused_at": FAILED_AT, "paused_for": {REPLACE: FAILED_ON}},
     }
     remap_references(copies, id_map)
     assert copies == {
         "t2": {"ask_result": True, "on_fail": {"due": "r2", "pause": ["c2"], "pause_self": True}},
         "r2": {"name": "R"},
-        "c2": {"paused_at": "x", "paused_for": "r2"},
+        "c2": {"paused_at": FAILED_AT, "paused_for": {"r2": FAILED_ON}},
     }
     # The follow-up task did not come along (a buy reminder is not copied).
-    partial: dict[str, dict[str, Any]] = {"t2": {"ask_result": True, "on_fail": dict(RULE)}, "c2": {"paused_at": "x", "paused_for": REPLACE}}
+    partial: dict[str, dict[str, Any]] = {"t2": {"ask_result": True, "on_fail": dict(RULE)}, "c2": {"paused_at": FAILED_AT, "paused_for": {REPLACE: FAILED_ON}}}
     remap_references(partial, {TEST: "t2", CLEAN: "c2"})
-    assert partial == {"t2": {"ask_result": True}, "c2": {"paused_at": "x"}}
+    assert partial == {"t2": {"ask_result": True}, "c2": {"paused_at": FAILED_AT}}
     # A marker without a pause is nothing.
-    loose: dict[str, dict[str, Any]] = {"c2": {"paused_for": REPLACE}, "r2": {}}
+    loose: dict[str, dict[str, Any]] = {"c2": {"paused_for": {REPLACE: FAILED_ON}}, "r2": {}}
     remap_references(loose, {CLEAN: "c2", REPLACE: "r2"})
     assert loose == {"c2": {}, "r2": {}}
-    assert "paused_for" not in strip_task_runtime_state({"name": "T", "paused_at": "x", "paused_for": REPLACE})
+    assert "paused_for" not in strip_task_runtime_state({"name": "T", "paused_at": FAILED_AT, "paused_for": {REPLACE: FAILED_ON}})
 
 
 # ─── The completion ─────────────────────────────────────────────────────────
@@ -228,7 +235,9 @@ def _stored(hass: HomeAssistant, obj: MockConfigEntry, task_id: str) -> dict[str
 
 def _pause_of(hass: HomeAssistant, obj: MockConfigEntry, task_id: str) -> tuple[bool, Any]:
     task = _stored(hass, obj, task_id)
-    return task.get("paused_at") is not None, task.get("paused_for")
+    waits = task.get("paused_for")
+    # One name says it for the tests with a single follow-up task.
+    return task.get("paused_at") is not None, next(iter(waits)) if waits and len(waits) == 1 else waits
 
 
 def _view(hass: HomeAssistant, obj: MockConfigEntry, task_id: str) -> Any:
@@ -569,7 +578,7 @@ async def test_the_panel_gets_the_three_fields(hass: HomeAssistant) -> None:
         return _build_task_summary(hass, task_id, merged, coordinator.data[CONF_TASKS].get(task_id))
 
     test = summary(TEST)
-    assert (test["ask_result"], test["on_fail"], test["paused_for"]) == (True, RULE, REPLACE)
+    assert (test["ask_result"], test["on_fail"], test["paused_for"]) == (True, RULE, {REPLACE: _today()})
     assert test["history"][-1]["result"] == "failed"
     replace = summary(REPLACE)
     assert (replace["ask_result"], replace["on_fail"], replace["paused_for"]) == (False, None, None)
@@ -644,7 +653,7 @@ async def test_a_backup_comes_back_with_the_rule_the_pause_and_the_result(hass: 
     (exported,) = payload["objects"]
     by_name = {task["name"]: task for task in exported["tasks"]}
     assert by_name["Test the alarm"]["ask_result"] is True and by_name["Test the alarm"]["on_fail"] == RULE
-    assert by_name["Vacuum the vents"]["paused_for"] == REPLACE
+    assert by_name["Vacuum the vents"]["paused_for"] == {REPLACE: _today()}
     assert by_name["Test the alarm"]["history"][-1]["result"] == "failed"
     exported["object"]["name"] = "Alarm from the backup"
     # A hand-edited file: a result that is none.
@@ -663,7 +672,7 @@ async def test_a_backup_comes_back_with_the_rule_the_pause_and_the_result(hass: 
     assert test["ask_result"] is True
     assert test["on_fail"] == {"due": ids["Replace the alarm"], "pause": [ids["Vacuum the vents"]], "pause_self": True}
     vents = copy.data[CONF_TASKS][ids["Vacuum the vents"]]
-    assert vents.get("paused_at") is not None and vents["paused_for"] == ids["Replace the alarm"]
+    assert vents.get("paused_at") is not None and vents["paused_for"] == {ids["Replace the alarm"]: _today()}
     assert get_task_store_state(hass, copy.entry_id, ids["Test the alarm"])["history"][-1]["result"] == "failed"
     assert "result" not in get_task_store_state(hass, copy.entry_id, ids["Vacuum the vents"])["history"][-1]
     # And it works there: the replacement done starts the copies again.
@@ -677,3 +686,95 @@ async def test_the_history_sheet_has_the_result(hass: HomeAssistant) -> None:
     await _complete(hass, obj, CLEAN)
     rows = list(csv.DictReader(io.StringIO(export_history_csv(hass))))
     assert {row["task"]: row["result"] for row in rows} == {"Test the alarm": "passed", "Vacuum the vents": ""}
+
+
+# ─── Two tests, two follow-up tasks (2.129) ─────────────────────────────────
+
+OTHER_TEST, OTHER_FOLLOW = "7" * 32, "8" * 32
+
+
+async def _two_tests(hass: HomeAssistant) -> MockConfigEntry:
+    """An alarm with a second test, whose failure asks for a new battery and
+    pauses the same vents."""
+    tasks = {
+        TEST: {
+            **build_task_data(task_id=TEST, name="Test the alarm", interval_days=30, last_performed=_ago(40)),
+            "ask_result": True,
+            "on_fail": {"due": REPLACE, "pause": [CLEAN]},
+        },
+        OTHER_TEST: {
+            **build_task_data(task_id=OTHER_TEST, name="Measure the battery", interval_days=30, last_performed=_ago(40)),
+            "ask_result": True,
+            "on_fail": {"due": OTHER_FOLLOW, "pause": [CLEAN]},
+        },
+        REPLACE: build_task_data(task_id=REPLACE, name="Replace the alarm", interval_days=3650, last_performed=_ago(100)),
+        OTHER_FOLLOW: build_task_data(task_id=OTHER_FOLLOW, name="Change the battery", interval_days=700, last_performed=_ago(100)),
+        CLEAN: build_task_data(task_id=CLEAN, name="Vacuum the vents", interval_days=180, last_performed=_ago(10)),
+    }
+    obj = make_object_entry(hass, tasks=tasks, name="Hallway smoke alarm", uid="smoke_two")
+    await setup_integration(hass, make_global_entry(hass), obj)
+    await hass.async_block_till_done()
+    return obj
+
+
+@pytest.mark.parametrize("order", [(REPLACE, OTHER_FOLLOW), (OTHER_FOLLOW, REPLACE)])
+async def test_a_task_two_failed_tests_pause_waits_for_both(hass: HomeAssistant, order: tuple[str, str]) -> None:
+    obj = await _two_tests(hass)
+    await _complete(hass, obj, TEST, result="failed")
+    since = _stored(hass, obj, CLEAN)["paused_at"]
+    await _complete(hass, obj, OTHER_TEST, result="failed")
+    assert _pause_of(hass, obj, CLEAN) == (True, {REPLACE: _today(), OTHER_FOLLOW: _today()})
+    assert _stored(hass, obj, CLEAN)["paused_at"] == since, "paused once, since the first"
+    first, second = order
+    await _complete(hass, obj, first)
+    assert _pause_of(hass, obj, CLEAN) == (True, second), "the other one is still open"
+    assert str(get_task_store_state(hass, obj.entry_id, CLEAN)["last_performed"])[:10] == _ago(10), "no fresh cycle yet"
+    await _complete(hass, obj, second)
+    assert _pause_of(hass, obj, CLEAN) == (False, None)
+    assert "paused_for" not in _stored(hass, obj, CLEAN)
+    assert _view(hass, obj, CLEAN).next_due == (dt_util.now().date() + timedelta(days=180)).isoformat()
+
+
+async def test_a_wait_ends_with_its_task_the_other_goes_on(hass: HomeAssistant) -> None:
+    """Archived, a follow-up task lets go of its own wait only; deleted too."""
+    obj = await _two_tests(hass)
+    await _complete(hass, obj, TEST, result="failed")
+    await _complete(hass, obj, OTHER_TEST, result="failed")
+    waits = _stored(hass, obj, CLEAN)
+    tasks = {**_live(hass, obj).data[CONF_TASKS]}
+    assert without_references(waits, REPLACE) == {**waits, "paused_for": {OTHER_FOLLOW: _today()}}, "deleted"
+    for retired, left in (((REPLACE,), {OTHER_FOLLOW: _today()}), ((REPLACE, OTHER_FOLLOW), None)):
+        now = {tid: {**task, "enabled": tid not in retired} for tid, task in tasks.items()}
+        released = release_from_inert({CONF_TASKS: now, "object": {}}, None, _today())
+        assert released is not None
+        assert released[CLEAN].get("paused_for") == left
+        assert (released[CLEAN].get("paused_at") is None) is (left is None)
+
+
+async def test_the_undo_of_the_second_failure_keeps_the_first(hass: HomeAssistant) -> None:
+    obj = await _two_tests(hass)
+    await _complete(hass, obj, TEST, result="failed")
+    assert_ws_success(await _ws(hass, ws_complete_task, {"entry_id": obj.entry_id, "task_id": OTHER_TEST, "result": "failed"}))
+    assert _pause_of(hass, obj, CLEAN) == (True, {REPLACE: _today(), OTHER_FOLLOW: _today()})
+    assert_ws_success(await _ws(hass, ws_undo_completion, {"entry_id": obj.entry_id, "task_id": OTHER_TEST}))
+    await hass.async_block_till_done()
+    assert _pause_of(hass, obj, CLEAN) == (True, REPLACE)
+
+
+async def test_a_job_done_before_the_later_failure_does_not_answer_it(hass: HomeAssistant) -> None:
+    """Each wait counts from its own failure, not from the first one's."""
+    obj = await _two_tests(hass)
+    noon = dt_util.now().replace(hour=12)
+    await _complete(hass, obj, TEST, result="failed", completed_at=noon - timedelta(days=9))
+    await _complete(hass, obj, OTHER_TEST, result="failed", completed_at=noon - timedelta(days=2))
+    await _complete(hass, obj, OTHER_FOLLOW, completed_at=noon - timedelta(days=5))
+    assert _pause_of(hass, obj, CLEAN) == (True, {REPLACE: _ago(9), OTHER_FOLLOW: _ago(2)})
+    await _complete(hass, obj, REPLACE, completed_at=noon - timedelta(days=5))
+    assert _pause_of(hass, obj, CLEAN) == (True, OTHER_FOLLOW)
+
+
+def test_what_a_backup_says_a_task_waits_for_is_checked() -> None:
+    good = {REPLACE: "2026-12-20"}
+    assert clean_waits({**good, CLEAN: "soon", "": "2026-12-20", "x" * 65: "2026-12-20", TEST: 5}) == good
+    assert [clean_waits(value) for value in (REPLACE, None, [REPLACE], 5)] == [{}] * 4
+    assert waits_of({"paused_for": good}) == {}, "not paused: nothing to wait for"

@@ -299,7 +299,7 @@ def _kitchen_extras() -> dict[str, dict[str, Any]]:
         "alarm_task": task(
             "alarm_task", "Test the alarm", ask_result=True, on_fail={"due": "manual_task", "pause": ["vents_task"], "pause_self": True}
         ),
-        "vents_task": task("vents_task", "Vacuum the vents", paused_at="2026-09-02T08:00:00+00:00", paused_for="manual_task"),
+        "vents_task": task("vents_task", "Vacuum the vents", paused_at="2026-09-02T08:00:00+00:00", paused_for={"manual_task": "2026-09-02"}),
     }
 
 
@@ -501,7 +501,7 @@ async def _snapshot(hass: HomeAssistant) -> tuple[dict[str, Any], set[str]]:
 
     def tr(value: Any, key: str | None = None) -> Any:
         if isinstance(value, dict):
-            if key == "task_pages":
+            if key in ("task_pages", "paused_for"):  # paused_for (D#321): the tasks a pause waits for
                 return {task_name.get(k, f"?{k}"): v for k, v in value.items()}
             if key == "on_fail":  # D#321: the tasks a failed result names
                 named = {**value, "due": task_name.get(value.get("due"), f"?{value.get('due')}")}
@@ -533,7 +533,7 @@ async def _snapshot(hass: HomeAssistant) -> tuple[dict[str, Any], set[str]]:
             return entry_name.get(value, f"?{value}")
         if key == "object_id":
             return object_name.get(value, f"?{value}")
-        if key in ("task_id", "paused_for"):  # paused_for (D#321): the task a pause waits for
+        if key == "task_id":
             return task_name.get(value, f"?{value}")
         if key == "part_id":
             return part_name.get(value, f"?{value}")

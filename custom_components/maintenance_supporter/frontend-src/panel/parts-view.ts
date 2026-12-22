@@ -15,6 +15,7 @@ import { renderExpiryChip } from "../helpers/part-expiry";
 import { runWs } from "../helpers/ws-run";
 import type { PartsOverviewRow } from "./types";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 /** What this module reads and calls on the panel. */
 export type PartsViewHost = Pick<
@@ -113,7 +114,7 @@ function renderAllPartsTable(host: PartsViewHost, rows: PartsOverviewRow[], L: s
             return html`
               <tr class="objects-table-row ${open ? "ap-open" : ""}" data-part=${key} @click=${() => host._showObject(row.entry_id)}>
                 <td class="ap-name">
-                  <span class="objects-table-name">${host._objRef(host._getObject(row.entry_id)?.object)}${row.name}</span>
+                  <span class="objects-table-name" role="button" tabindex="0" @keydown=${clickOnActivationKey}>${host._objRef(host._getObject(row.entry_id)?.object)}${row.name}</span>
                   ${row.low
                     ? html`<ha-icon class="part-low-icon" icon="mdi:cart-arrow-down"
                         title="${t("part_reorder_threshold", L)}: ${row.reorder_threshold}"></ha-icon>`

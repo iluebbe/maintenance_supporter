@@ -26,6 +26,7 @@ import { stampMs } from "../helpers/ha-time";
 import { ruleStateWords } from "../helpers/state-text";
 import { RESULT_ICONS, RESULT_LABELS, resultOf } from "../helpers/result-check";
 import { EDITABLE_HISTORY_TYPES } from "../status-constants";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 // Moved to status-constants (the calendar card's bundle shares it, FE-5).
 export { EDITABLE_HISTORY_TYPES };
@@ -128,13 +129,13 @@ export function renderHistoryFilters(task: MaintenanceTask, ctx: HistoryContext)
           const count = task.history.filter((h) => h.type === type).length;
           if (count === 0) return nothing;
           return html`
-            <span class="filter-chip ${ctx.filter === type ? "active" : ""}"
+            <span class="filter-chip ${ctx.filter === type ? "active" : ""}" role="button" tabindex="0" @keydown=${clickOnActivationKey} aria-pressed=${ctx.filter === type ? "true" : "false"}
               @click=${() => ctx.setFilter(ctx.filter === type ? null : type)}>
               ${t(type, L)} (${count})
             </span>
           `;
         })}
-        ${ctx.filter ? html`<span class="filter-chip clear" @click=${() => ctx.setFilter(null)}>${t("show_all", L)}</span>` : nothing}
+        ${ctx.filter ? html`<span class="filter-chip clear" role="button" tabindex="0" @keydown=${clickOnActivationKey} @click=${() => ctx.setFilter(null)}>${t("show_all", L)}</span>` : nothing}
       </div>
       <div class="filter-controls">
         <input type="text" class="search-input" placeholder="${t("search_notes", L)}..." .value=${ctx.search} @input=${(e: Event) => ctx.setSearch((e.target as HTMLInputElement).value)} />

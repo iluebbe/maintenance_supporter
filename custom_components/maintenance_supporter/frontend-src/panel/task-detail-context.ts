@@ -13,7 +13,7 @@ import type { TaskDetailContext } from "../renderers/task-detail";
 import { isCounterTrigger, isStateRule, triggerUnit } from "../helpers/trigger-entities";
 import { readingSlotDelta } from "../helpers/reading-slots";
 import { buyTaskPart } from "../helpers/part-order";
-import { broughtForward, waitsForName } from "../helpers/result-check";
+import { broughtForward, waitsForNames } from "../helpers/result-check";
 import { type PrintHost, printTaskWorksheet } from "./print";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
 
@@ -125,7 +125,7 @@ export function taskDetailCtx(host: TaskDetailHost, entryId = host._selectedEntr
     },
     isOperator: host._isOperator,
     buyPart: obj ? buyTaskPart([obj], entryId, obj.tasks.find((tk) => tk.id === taskId)) : null,
-    waitsFor: waitsForName(obj?.tasks.find((tk) => tk.id === taskId), obj?.tasks),
+    waitsFor: waitsForNames(obj?.tasks.find((tk) => tk.id === taskId), obj?.tasks),
     broughtForward: broughtForward(taskId, obj?.tasks),
     partOrder: () => { void host._partOrderAction(entryId, taskId); },
     actionLoading: host._actionLoading,

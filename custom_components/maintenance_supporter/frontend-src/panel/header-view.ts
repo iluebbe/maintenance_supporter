@@ -6,6 +6,7 @@ import { t } from "../styles";
 import { areaDisplayName } from "../helpers/area-history";
 import { ancestorsOf } from "../helpers/object-tree";
 import type { MaintenanceSupporterPanel } from "../maintenance-panel";
+import { clickOnActivationKey } from "../helpers/keyboard";
 
 /** What this module reads and calls on the panel. */
 export type HeaderHost = Pick<
@@ -92,7 +93,7 @@ export function renderHeader(host: HeaderHost) {
           (c, i) => html`
             ${i > 0 ? html`<span class="sep">/</span>` : nothing}
             ${c.action
-              ? html`<a @click=${c.action}>${c.label}</a>`
+              ? html`<a role="button" tabindex="0" @keydown=${clickOnActivationKey} @click=${c.action}>${c.label}</a>`
               : html`<span class="current">${c.label}</span>`}
           `
         )}

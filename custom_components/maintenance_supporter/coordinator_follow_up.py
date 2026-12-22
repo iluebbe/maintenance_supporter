@@ -18,8 +18,8 @@ from .const import CONF_TASKS, CompletionResult
 from .coordinator_base import CoordinatorBase
 from .helpers.dates import parse_iso_date
 from .helpers.entry_tasks import write_tasks
-from .helpers.pause import resume_task_data
-from .helpers.result_check import PAUSED_FOR_KEY, follow_up_day, on_fail_of, waiting_for
+from .helpers.pause import stop_waiting
+from .helpers.result_check import PAUSED_FOR_KEY, follow_up_day, on_fail_of, waiting_for, waits_of
 from .helpers.status import needs_both_legs
 from .models.maintenance_task import MaintenanceTask
 from .models.shapes import OnFail
@@ -36,7 +36,8 @@ class FollowUpMixin(CoordinatorBase):
     ) -> None:
         """D#321, after a task's cycle was closed (helpers/result_check): the
         tasks that waited for it start again, each with a fresh cycle from
-        today (the rule of every resume), and a failed result makes the
+        today (the rule of every resume; one that waits for a second task
+        goes on waiting for that), and a failed result makes the
         task's follow-up task due and pauses the tasks that wait for it. A
         skip, a reset and a corrected date do the first half (``result``
         None); ``done_at`` is the moment the task was done.
@@ -64,7 +65,7 @@ class FollowUpMixin(CoordinatorBase):
                 write_tasks(
                     self.hass,
                     self.entry,
-                    {tid: resume_task_data(tid, tasks, self._store, today.isoformat()) for tid in release if tid in tasks},
+                    {tid: stop_waiting(tid, tasks, task_id, self._store, today.isoformat()) for tid in release if tid in tasks},
                 )
                 await self._store.async_save()
                 reload = True
@@ -127,18 +128,27 @@ class FollowUpMixin(CoordinatorBase):
         """Pause the tasks *rule* names until its follow-up task is done
         (D#321); True when one was paused. Read and written in one go. The
         pause begins when the test failed, not when that was entered: a
-        replacement made in between ends it."""
+        replacement made in between ends it. One that waits already waits for
+        this follow-up task as well: started again when the first was done,
+        it ran while the device's other replacement was still open."""
         tasks = self.entry.data.get(CONF_TASKS) or {}
         wanted = [*rule.get("pause", []), *([task_id] if rule.get("pause_self") else [])]
         since = dt_util.as_local(failed_at).isoformat()
+        failed_on = since[:10]
         paused: dict[str, dict[str, Any]] = {}
         for tid in wanted:
             stored = tasks.get(tid)
             # One that is gone or retired has nothing to pause, and a pause
             # somebody set stays theirs: it does not end with the follow-up.
-            if not isinstance(stored, Mapping) or stored.get("archived_at") is not None or stored.get("paused_at") is not None:
+            if not isinstance(stored, Mapping) or stored.get("archived_at") is not None:
                 continue
-            paused[tid] = {**stored, "paused_at": since, "paused_until": None, PAUSED_FOR_KEY: rule["due"]}
+            waits = waits_of(stored)
+            if stored.get("paused_at") is not None and not waits:
+                continue
+            if waits.get(rule["due"], "") >= failed_on:
+                continue
+            marker = {PAUSED_FOR_KEY: {**waits, rule["due"]: failed_on}}
+            paused[tid] = {**stored, **marker} if waits else {**stored, "paused_at": since, "paused_until": None, **marker}
         if paused:
             write_tasks(self.hass, self.entry, paused)
         return bool(paused)

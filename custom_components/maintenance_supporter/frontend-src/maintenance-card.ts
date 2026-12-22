@@ -42,6 +42,7 @@ import type { MaintenanceCompleteDialog, TaskCompletedDetail } from "./component
 import { confirmQuickComplete, offerUndoToast } from "./helpers/undo-completion";
 import { hasObjectForTask } from "./helpers/object-tree";
 import { broughtForward } from "./helpers/result-check";
+import { clickOnActivationKey } from "./helpers/keyboard";
 // The Battery Fleet card ships in this globally-loaded bundle so it is
 // available on every dashboard without another extra_module_url entry.
 import "./components/battery-fleet-card";
@@ -677,7 +678,7 @@ export class MaintenanceSupporterCard extends LitElement {
                          title="${t("open_task", L)}">
                       <div class="status-dot" style="background: ${statusColor(task)}"></div>
                       <div class="task-info">
-                        <div class="task-name">
+                        <div class="task-name" role="button" tabindex="0" @keydown=${clickOnActivationKey}>
                           ${compact && this._assigneeName(task)
                             ? html`<span class="compact-assignee" title="${this._assigneeName(task)}">${this._assigneeAvatars(task)}</span>`
                             : nothing}${renderTaskTitle(task.name, task.next_event_titles, triggerDetailText(task, this._lang))}

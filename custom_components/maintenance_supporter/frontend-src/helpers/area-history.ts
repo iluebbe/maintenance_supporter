@@ -64,6 +64,13 @@ export function areaLabel(areaId: string | null | undefined, areas: AreaRegistry
   return (areaId && areas?.[areaId]?.name) || noAreaLabel;
 }
 
+/** The order of a list grouped by name: A to Z, the group of what belongs
+ *  nowhere (`last`: "No area", "Unassigned") at the end. Grouped by area,
+ *  "No area" stood in the middle of the alphabet (P16, audit 2026-12-22). */
+export function byGroupName(last: string): (a: readonly [string, unknown], b: readonly [string, unknown]) => number {
+  return ([a], [b]) => Number(a === last) - Number(b === last) || a.localeCompare(b);
+}
+
 /** The area's HA name; the raw id for an area HA no longer knows (deleted
  *  since — the objects still point at it); the caller's "No area" label for
  *  the bucket. */

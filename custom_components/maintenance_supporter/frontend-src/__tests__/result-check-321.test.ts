@@ -26,7 +26,7 @@ import { mergeObjectHistory } from "../helpers/object-history.js";
 import { taskDetailCtx, type TaskDetailHost } from "../panel/task-detail-context.js";
 import { renderTaskDetail } from "../renderers/task-detail.js";
 import {
-  COMPLETION_RESULTS, asksResult, failedOutcome, failedOutcomeText, onFailPayload, resultOf, siblingTasks, waitsForName,
+  COMPLETION_RESULTS, asksResult, failedOutcome, failedOutcomeText, onFailPayload, resultOf, siblingTasks, waitsForNames,
 } from "../helpers/result-check.js";
 import { buildServiceRecordHtml, hasDetails, type ServiceRecordLabels } from "../helpers/service-record.js";
 import { completionSentence, type RuleDraft } from "../helpers/task-rules.js";
@@ -101,11 +101,12 @@ describe("D#321: the rule's pure parts", () => {
   });
 
   it("names the task a paused task waits for", () => {
-    const waiting = { paused_at: "2026-12-01T10:00:00+00:00", paused_for: REPLACE.id };
-    expect(waitsForName(waiting, TASKS)).to.equal(REPLACE.name);
-    expect(waitsForName({ ...waiting, paused_for: "gone" }, TASKS)).to.equal(null);
-    expect(waitsForName({ paused_at: null, paused_for: REPLACE.id }, TASKS), "not paused").to.equal(null);
-    expect(waitsForName({ paused_at: waiting.paused_at }, TASKS), "paused by hand").to.equal(null);
+    const waiting = { paused_at: "2026-12-01T10:00:00+00:00", paused_for: { [REPLACE.id]: "2026-12-01" } };
+    expect(waitsForNames(waiting, TASKS)).to.deep.equal([REPLACE.name]);
+    expect(waitsForNames({ ...waiting, paused_for: { [REPLACE.id]: "2026-12-01", [CLEAN.id]: "2026-12-02" } }, TASKS)).to.have.members([REPLACE.name, CLEAN.name]);
+    expect(waitsForNames({ ...waiting, paused_for: { gone: "2026-12-01" } }, TASKS)).to.deep.equal([]);
+    expect(waitsForNames({ paused_at: null, paused_for: { [REPLACE.id]: "2026-12-01" } }, TASKS), "not paused").to.deep.equal([]);
+    expect(waitsForNames({ paused_at: waiting.paused_at }, TASKS), "paused by hand").to.deep.equal([]);
   });
 });
 
@@ -494,16 +495,16 @@ describe("D#321: a task paused by a failed result says what it waits for", () =>
   }
 
   it("on its page, in that task's name", async () => {
-    const { box, ctx } = await page((replaceId) => ({ paused_for: replaceId }));
-    expect(ctx.waitsFor).to.equal(REPLACE.name);
+    const { box, ctx } = await page((replaceId) => ({ paused_for: { [replaceId]: "2026-12-01" } }));
+    expect(ctx.waitsFor).to.deep.equal([REPLACE.name]);
     expect(box.querySelector(".paused-for")!.textContent!.replace(/\s+/g, " ").trim()).to.equal("until “Replace the alarm” is done");
   });
 
   it("not for a pause set by hand, nor when that task is gone", async () => {
     const byHand = await page(() => ({}));
-    expect(byHand.ctx.waitsFor).to.equal(null);
+    expect(byHand.ctx.waitsFor).to.deep.equal([]);
     expect(byHand.box.querySelectorAll(".paused-for").length).to.equal(0);
-    const gone = await page(() => ({ paused_for: "gone" }));
+    const gone = await page(() => ({ paused_for: { gone: "2026-12-01" } }));
     expect(gone.box.querySelectorAll(".paused-for").length).to.equal(0);
   });
 });

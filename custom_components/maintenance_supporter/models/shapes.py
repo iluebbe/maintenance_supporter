@@ -310,8 +310,9 @@ class StoredTask(TypedDict, total=False):
     archived_reason: str | None
     paused_at: str | None
     paused_until: str | None
-    # D#321: the task whose completion ends the pause (a failed result set it).
-    paused_for: str | None
+    # D#321: the tasks whose completion ends the pause, each with the day its
+    # test failed (a failed result set it).
+    paused_for: dict[str, str] | None
     # The battery fleet's one task (const.BATTERY_FLEET_TASK_FLAG)
     battery_fleet_task: bool
 
