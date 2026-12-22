@@ -53,6 +53,13 @@ All notable changes to Maintenance Supporter are documented in this file.
   it.) Resetting the follow-up task, correcting its date or pausing and resuming it could leave the waiting tasks
   paused for years; a follow-up that failed itself let them go too early; a failure entered later ignored a
   replacement made in between; and one that also waits for its sensor kept the others waiting while it was not due.
+  Archived or switched off, the follow-up lets them go as well.
+- **A task brought forward keeps its plan.** With a schedule *from the planned date* or on fixed days, a task done
+  long before its date because a failed test (or you) moved it up lost the next occurrence: an alarm planned for
+  2032 and replaced in 2026 was due again in 2042. It is due in 2032 now. Done shortly before its date, it still
+  covers that date.
+- **"Changes from OK" with a hold time** counts a fault that changes its name in between. A dock that went from *OK*
+  to one error and on to another never became due, however long it was in trouble.
 - **Editing a sensor rule keeps what belongs to it.** Saving a task with a sensor rule and a schedule in the task
   dialog dropped the schedule's weekdays, season and end. Adding, removing or reordering conditions lost the
   progress of a counter or a runtime rule, or gave it to another condition. And a rule moved to another sensor no
@@ -64,7 +71,8 @@ All notable changes to Maintenance Supporter are documented in this file.
 - **A template rule that ended by the clock** (`now()`) between two looks is recorded as done, where the task is set to.
 - **Spare parts:** an order placed after the buy reminder was done gets its *Receive* reminder while the stock is
   low. A renamed part renames its open reminder. Taking back "it arrived" by voice brings back the same reminder. By
-  voice, the shopping list leaves out what is on order.
+  voice, the shopping list leaves out what is on order, and "I bought the filters" without a number books the amount
+  that was ordered.
 - **The next reminder after a tap** goes to the person whose day it is when a task rotates by weekday, not to everybody
   in the rotation.
 - **The task dialog.** Escape while typing a date gives up the date, not the whole dialog. A task made *From a

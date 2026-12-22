@@ -83,6 +83,7 @@ from .helpers.global_options import cleanup_group_refs, entry_option
 from .helpers.i18n import normalize_language
 from .helpers.issues import async_purge_entry_issues, device_link_lost_issue_id
 from .helpers.notification_manager import NotificationManager
+from .helpers.pause import release_from_inert
 from .helpers.places import PLACES_KEY, PlaceArrivals
 from .helpers.reference_numbers import REFERENCE_NUMBERS_KEY, ReferenceNumbers
 from .helpers.rotation_turns import without_stored_weekday_turns
@@ -523,6 +524,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: MaintenanceSupporterConf
         # 2026-12-05, R10-1): one left by 2.125 or 2.126 goes.
         if (healed_tasks := without_stored_weekday_turns(entry.data.get(CONF_TASKS) or {})) is not None:
             hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_TASKS: healed_tasks})
+
+        # D#321: a task that waits for one archived or switched off since
+        # would wait for good.
+        if (freed := release_from_inert(entry.data, store, dt_util.now().date().isoformat())) is not None:
+            hass.config_entries.async_update_entry(entry, data={**entry.data, CONF_TASKS: freed})
+            store.async_delay_save()
 
         # 2.95: tasks created before the fingerprint get their origin once,
         # where it is certain (catalog duty by name + entity, template task

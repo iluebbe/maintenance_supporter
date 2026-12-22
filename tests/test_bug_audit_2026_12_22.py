@@ -12,13 +12,15 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import intent
 from homeassistant.util import dt as dt_util
+from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.maintenance_supporter.const import CONF_PARTS, CONF_TASKS
 from custom_components.maintenance_supporter.helpers.parts import renamed_reminder
 from custom_components.maintenance_supporter.helpers.rule_edit import carried_slots
 from custom_components.maintenance_supporter.helpers.state_rule_start import reseed_edited_state_rule, state_rule_start
 from custom_components.maintenance_supporter.intent import async_setup_intents
-from custom_components.maintenance_supporter.intent_household import INTENT_SHOPPING_LIST
+from custom_components.maintenance_supporter.intent_household import INTENT_BOUGHT_PART, INTENT_SHOPPING_LIST
+from custom_components.maintenance_supporter.models.maintenance_task import MaintenanceTask
 from custom_components.maintenance_supporter.parts_runtime import (
     async_change_part_stock,
     async_part_order,
@@ -26,9 +28,16 @@ from custom_components.maintenance_supporter.parts_runtime import (
     open_buy_task_id,
 )
 from custom_components.maintenance_supporter.repairs import _persist_trigger_repair
-from custom_components.maintenance_supporter.websocket.objects import ws_duplicate_object, ws_pause_object, ws_resume_object
+from custom_components.maintenance_supporter.websocket.objects import (
+    ws_archive_object,
+    ws_duplicate_object,
+    ws_pause_object,
+    ws_resume_object,
+    ws_unarchive_object,
+)
 from custom_components.maintenance_supporter.websocket.parts import ws_update_part
 from custom_components.maintenance_supporter.websocket.tasks import (
+    ws_archive_task,
     ws_complete_task,
     ws_pause_task,
     ws_reset_task,
@@ -38,7 +47,15 @@ from custom_components.maintenance_supporter.websocket.tasks import (
     ws_update_task,
 )
 
-from .conftest import assert_ws_success, build_task_data, make_global_entry, make_object_entry, set_sensor_state, setup_integration
+from .conftest import (
+    assert_ws_success,
+    build_task_data,
+    get_task_store_state,
+    make_global_entry,
+    make_object_entry,
+    set_sensor_state,
+    setup_integration,
+)
 from .test_github_round_2026_11_13 import OIL, _garage, _live
 from .test_notification_walk import LONG, SHORT, SOON, _household, _tap, _tasks
 from .test_result_check_321 import CLEAN, REPLACE, TEST, _ago, _complete, _detector, _history, _pause_of, _stored, _view, _ws
@@ -483,3 +500,125 @@ async def test_c5_what_is_on_order_need_not_be_bought(hass: HomeAssistant) -> No
     await async_part_order(hass, _live(hass, garage), OIL)
     await hass.async_block_till_done()
     assert name not in await said()
+
+
+# ─── What was decided afterwards ─────────────────────────────────────────────
+
+
+async def test_r2_a_follow_up_that_is_retired_releases_the_waiting_tasks(hass: HomeAssistant) -> None:
+    obj = await _detector(hass)
+    await _complete(hass, obj, TEST, result="failed")
+    assert _pause_of(hass, obj, TEST) == (True, REPLACE)
+    assert_ws_success(await _ws(hass, ws_archive_task, {"entry_id": obj.entry_id, "task_id": REPLACE}))
+    await hass.async_block_till_done()
+    for tid in (TEST, CLEAN):
+        assert _pause_of(hass, obj, tid) == (False, None)
+    assert get_task_store_state(hass, obj.entry_id, CLEAN)["last_performed"] == _ago(0), "a fresh cycle, as after every pause"
+
+
+async def test_r2_a_follow_up_that_is_switched_off_releases_them_too(hass: HomeAssistant) -> None:
+    obj = await _detector(hass)
+    await _complete(hass, obj, TEST, result="failed")
+    assert_ws_success(await _ws(hass, ws_update_task, {"entry_id": obj.entry_id, "task_id": REPLACE, "enabled": False}))
+    await hass.async_block_till_done()
+    assert _pause_of(hass, obj, TEST) == (False, None)
+    assert _pause_of(hass, obj, CLEAN) == (False, None)
+
+
+async def test_r2_an_archived_object_keeps_its_wait(hass: HomeAssistant) -> None:
+    obj = await _detector(hass)
+    await _complete(hass, obj, TEST, result="failed")
+    for handler in (ws_archive_object, ws_unarchive_object):
+        assert_ws_success(await _ws(hass, handler, {"entry_id": obj.entry_id}))
+        await hass.async_block_till_done()
+        assert _pause_of(hass, obj, TEST) == (True, REPLACE), handler
+
+
+def _planned(override: str | None, **fields: Any) -> MaintenanceTask:
+    data = {"id": "t", "object_id": "o", "name": "Replace", "last_performed": "2022-01-01", "due_override": override, **fields}
+    return MaintenanceTask.from_dict(data)
+
+
+TEN_YEARS = {"schedule": {"kind": "interval", "every": 10, "unit": "years", "anchor": "planned"}}
+EVERY_MARCH = {"schedule": {"kind": "day_of_month", "day": 15, "months": [3]}, "last_performed": "2026-03-15"}
+
+
+def test_r7_brought_forward_by_years_the_plan_stays(freezer: FrozenDateTimeFactory) -> None:
+    freezer.move_to("2026-12-22 12:00:00+00:00")
+    for close in ("complete", "skip"):
+        task = _planned("2026-12-22", **TEN_YEARS)
+        getattr(task, close)()
+        assert str(task.next_due) == "2032-01-01", close
+    # Never done: the plan counts from the day the task was made.
+    task = _planned("2026-12-22", **{**TEN_YEARS, "last_performed": None, "created_at": "2022-01-01"})
+    task.complete()
+    assert str(task.next_due) == "2032-01-01"
+    # Nobody brought it forward: an early completion covers the coming date.
+    task = _planned(None, **TEN_YEARS)
+    task.complete()
+    assert str(task.next_due) == "2042-01-01"
+
+
+def test_r7_nearer_to_the_coming_date_it_covers_that(freezer: FrozenDateTimeFactory) -> None:
+    freezer.move_to("2031-12-20 12:00:00+00:00")
+    task = _planned("2031-12-20", **TEN_YEARS)
+    task.complete()
+    assert str(task.next_due) == "2042-01-01"
+    freezer.move_to("2026-04-20 12:00:00+00:00")
+    task = _planned("2026-04-20", **EVERY_MARCH)
+    task.complete()
+    assert str(task.next_due) == "2027-03-15"
+    freezer.move_to("2027-03-01 12:00:00+00:00")
+    task = _planned("2027-03-01", **EVERY_MARCH)
+    task.complete()
+    assert str(task.next_due) == "2028-03-15"
+
+
+async def test_t8_a_fault_that_changes_its_name_is_still_held(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
+    rule = {"type": "state_change", "entity_id": ENTITY, "entity_ids": [ENTITY], "trigger_from_state": "ok", "trigger_for_minutes": 10}
+    task = {**build_task_data(task_id=TEST, name="Dock", interval_days=None, schedule_type="sensor_based", last_performed=_ago(5)), "trigger_config": rule}
+    obj = await _one(hass, task, state="ok")
+
+    async def after(minutes: int, state: str | None = None) -> bool:
+        freezer.tick(timedelta(minutes=minutes))
+        async_fire_time_changed(hass, dt_util.utcnow())
+        await hass.async_block_till_done()
+        if state is not None:
+            set_sensor_state(hass, ENTITY, state)
+            await hass.async_block_till_done()
+        return bool(_view(hass, obj, TEST).status == "triggered")
+
+    await after(1, "error_1")
+    await after(2, "error_2")
+    assert not await after(7), "nine minutes away from ok"
+    assert await after(2), "T8: eleven minutes away from ok"
+    # A fault that ends inside the window is still none.
+    assert_ws_success(await _ws(hass, ws_complete_task, {"entry_id": obj.entry_id, "task_id": TEST}))
+    await after(1, "ok")
+    await after(1, "error_1")
+    await after(2, "ok")
+    assert not await after(20)
+
+
+async def test_c5_bought_without_a_number_is_what_was_ordered(hass: HomeAssistant) -> None:
+    await async_setup_intents(hass)
+    garage = await _garage(hass, stock=1)
+    _part(hass, garage, restock_quantity=5)
+    await hass.async_block_till_done()
+    name = _live(hass, garage).data[CONF_PARTS][OIL]["name"]
+
+    async def bought(**said: Any) -> float:
+        before = _live(hass, garage).runtime_data.store.get_part_stock(OIL)
+        slots = {"name": {"value": name}, **{key: {"value": value} for key, value in said.items()}}
+        await intent.async_handle(hass, "test", INTENT_BOUGHT_PART, slots, language="en")
+        await hass.async_block_till_done()
+        return float(_live(hass, garage).runtime_data.store.get_part_stock(OIL) - before)
+
+    await async_part_order(hass, _live(hass, garage), OIL, quantity=2)
+    await hass.async_block_till_done()
+    assert await bought() == 2
+    assert _live(hass, garage).runtime_data.store.get_part_order(OIL) is None
+    assert await bought() == 5, "nothing on order: the usual amount"
+    await async_part_order(hass, _live(hass, garage), OIL, quantity=2)
+    await hass.async_block_till_done()
+    assert await bought(quantity=3) == 3, "a number said counts"

@@ -559,7 +559,7 @@ turns `on` when new firmware is available (2.103.4+).
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `trigger_from_state` | string or list of strings | `""` | Source state to count transitions from (empty = any state). Several states: any one of them counts (2.127+, #167) |
+| `trigger_from_state` | string or list of strings | `""` | Source state to count transitions from (empty = any state). Several states: any one of them counts (2.127+, #167). Without a To state, a hold time (`trigger_for_minutes`) runs on while the entity moves between states outside this list (2.129+) |
 | `trigger_to_state` | string or list of strings | `""` | Target state to count transitions to (empty = any state). Several states: any one of them counts (2.127+, #167) |
 | `trigger_target_changes` | int | *(required)* | Number of transitions before triggering |
 | `trigger_hold_until_done` (2.110+, D#229) | bool | `false` | With `trigger_target_changes: 1` and a From- or To-state: the latch does **not** recover when the entity leaves its alert state; the task stays triggered until it is completed, skipped or reset. Excludes `auto_complete_on_recovery`; holds a threshold and a due date too (2.120+, [shared fields](#shared-trigger-fields)) |

@@ -243,3 +243,23 @@ def resume_task_data(
     if td.get("archived_at") is None and wants_fresh_cycle(td, task_id, tasks):
         reanchor_recurring_task(task_id, store=store, today_iso=today_iso, task_data=td)
     return td
+
+
+def release_from_inert(entry_data: Mapping[str, Any], store: MaintenanceStore | None, today_iso: str) -> dict[str, Any] | None:
+    """The object's tasks with those started again whose follow-up task
+    (D#321) was archived or switched off since: it can no longer be done, so
+    nothing would ever end their pause. None when there are none. Archiving
+    and switching off reload the object whichever way they are done, so its
+    setup is the one place that asks. Mutates the Store's anchors (the caller
+    saves). An archived task, or one in an archived object, stays as it is."""
+    tasks: Mapping[str, Mapping[str, Any]] = entry_data.get(CONF_TASKS) or {}
+    if (entry_data.get(CONF_OBJECT) or {}).get("archived_at") is not None:
+        return None
+    released: dict[str, Any] = {}
+    for follow_id, follow in tasks.items():
+        if follow.get("archived_at") is None and follow.get("enabled", True) is not False:
+            continue
+        for tid in waiting_for(tasks, follow_id):
+            if tasks[tid].get("archived_at") is None:
+                released[tid] = resume_task_data(tid, tasks, store, today_iso)
+    return {**tasks, **released} if released else None

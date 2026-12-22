@@ -61,7 +61,7 @@ from .intent import (
     _spoken_list,
     _task_snapshot,
 )
-from .parts_runtime import async_change_part_stock, async_part_purchase, open_buy_task_id
+from .parts_runtime import async_change_part_stock, async_part_purchase, open_buy_task_id, packages_on_order
 
 # The languages that write a decimal comma: one list for what is heard,
 # said and written into a reminder (helpers/i18n).
@@ -407,8 +407,8 @@ class BoughtPartIntent(intent.IntentHandler):
     intent_type = INTENT_BOUGHT_PART
     description = (
         "Records that spare parts / consumables were bought, matched by the "
-        "part's name: adds quantity to the tracked stock (the part's usual "
-        "restock amount when no quantity is given) and closes its open buy "
+        "part's name: adds quantity to the tracked stock (what is on order, "
+        "else the part's usual restock amount, when no quantity is given) and closes its open buy "
         "reminder. quantity counts what was bought — packages when the part "
         "has a package size (two 500 ml cans = 2). Use for 'I bought four "
         "water filters'."
@@ -432,16 +432,18 @@ class BoughtPartIntent(intent.IntentHandler):
             return err
         assert part is not None
         response = intent_obj.create_response()
-        # What was bought: packages when the part has a package size (#98
-        # follow-up — "I bought two cans"), else units.
-        quantity = packages_bought(part, slots.get("quantity", {}).get("value"))
-
         entry = hass.config_entries.async_get_entry(part["entry_id"])
         if entry is None:
             response.async_set_error(
                 intent.IntentResponseErrorCode.FAILED_TO_HANDLE, _sp("part_not_found", lang, name=name)
             )
             return response
+        # What was bought: packages when the part has a package size (#98
+        # follow-up — "I bought two cans"), else units. Said without a number
+        # it is what was ordered, as when the reminder is completed by voice
+        # (bug audit 2026-12-22, C5).
+        spoken = slots.get("quantity", {}).get("value")
+        quantity = packages_bought(part, spoken if spoken is not None else packages_on_order(entry, part["part_id"]))
         buy_task = open_buy_task_id(entry, part["part_id"])
         before = voice_undo.capture(hass, part["entry_id"], buy_task)
         # Booked like Bought… in the panel: the completion of the part's buy

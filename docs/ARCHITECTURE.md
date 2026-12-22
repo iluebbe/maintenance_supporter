@@ -203,7 +203,7 @@ drifted. The descriptions are hand-written.
 
 ```
 custom_components/maintenance_supporter/
-├── __init__.py                  (1,096 lines)  Setup / unload / removal of the entries, async_migrate_entry, the shared runtime
+├── __init__.py                  (1,103 lines)  Setup / unload / removal of the entries, async_migrate_entry, the shared runtime
 ├── services.py                  (1,339 lines)  The service actions: schemas and handlers, registered from async_setup
 ├── listeners.py                   (420 lines)  Integration-wide event listeners: notification buttons, NFC tags, registry changes,
 │                                               deleted users
@@ -215,7 +215,7 @@ custom_components/maintenance_supporter/
 ├── coordinator_refresh.py       (1,095 lines)  The object coordinator's refresh and status engine
 ├── coordinator_triggers.py        (254 lines)  The object coordinator's bridge to the trigger entities
 ├── storage.py                     (896 lines)  Per-entry Store (dynamic state, migration, part stock)
-├── parts_runtime.py             (1,243 lines)  Spare-parts driver: consume/restock, declarative buy-task reconcile
+├── parts_runtime.py             (1,247 lines)  Spare-parts driver: consume/restock, declarative buy-task reconcile
 ├── shopping_sync.py               (402 lines)  2.67: mirrors auto buy tasks into a user-picked todo.* list (own-rows uid map)
 │
 ├── config_flow.py                 (922 lines)  Initial setup flow + templates
@@ -243,17 +243,17 @@ custom_components/maintenance_supporter/
 ├── button.py                      (132 lines)  Complete / Skip / Reset buttons per task (no global buttons)
 ├── calendar.py                    (537 lines)  MaintenanceCalendar (global, all tasks)
 ├── todo.py                        (179 lines)  Global to-do list aggregating every active task
-├── entity/                      (4,195 lines)  15 files — Entity bases shared by the platforms, the per-area cost sensors, the trigger engine
+├── entity/                      (4,198 lines)  15 files — Entity bases shared by the platforms, the per-area cost sensors, the trigger engine
 │   ├── entity_base.py             (136 lines)  CoordinatorEntity base class
 │   ├── summary_coordinator.py     (123 lines)  No-poll coordinator behind the global summary sensors
 │   ├── area_cost.py               (281 lines)  Maintenance cost per Home Assistant area as sensors (#191)
 │   ├── id_change.py                (27 lines)  In-place entity_id changes (Home Assistant 2026.11, #214)
-│   └── triggers/                (3,621 lines)  10 files — The trigger engine: one class per trigger type
+│   └── triggers/                (3,624 lines)  10 files — The trigger engine: one class per trigger type
 │       ├── __init__.py            (279 lines)  Factory: create_triggers(), multi-entity
 │       ├── base_trigger.py        (674 lines)  Abstract base with availability tracking
 │       ├── threshold.py           (183 lines)  Value above/below trigger
 │       ├── counter.py             (277 lines)  Accumulated value trigger
-│       ├── state_change.py        (629 lines)  State transition counter
+│       ├── state_change.py        (632 lines)  State transition counter
 │       ├── runtime.py             (439 lines)  Accumulated operating hours trigger
 │       ├── compound.py            (560 lines)  AND/OR compound trigger
 │       ├── due_date.py            (100 lines)  Due-date trigger: the device reports WHEN the maintenance is due
@@ -307,7 +307,7 @@ custom_components/maintenance_supporter/
 │                                               DocumentServeView, DocumentExcerptView, DocumentsArchiveView
 ├── intent.py                    (1,041 lines)  8 intents: ListTasks, CompleteTask, TaskInstructions, TaskDue, SnoozeTask, PartStock,
 │                                               PostponeTask, SkipTask
-├── intent_household.py            (570 lines)  7 intents: RecordReading, AddNote, WhoseTurn, ShoppingList, BoughtPart, LowBatteries, Undo
+├── intent_household.py            (572 lines)  7 intents: RecordReading, AddNote, WhoseTurn, ShoppingList, BoughtPart, LowBatteries, Undo
 ├── logbook.py                     (337 lines)  Localized activity-timeline descriptions for lifecycle events
 ├── panel.py                       (144 lines)  Sidebar panel registration
 ├── frontend/                                  Built esbuild output (committed)
@@ -534,7 +534,7 @@ custom_components/maintenance_supporter/
 │   ├── settings/                (2,670 lines)  20 files — The settings view's sections, one module each
 │   └── task-dialog/             (4,480 lines)  19 files — The task dialog's sections, its form state and its save payload
 │
-├── helpers/                    (43,682 lines)  130 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
+├── helpers/                    (43,702 lines)  130 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
 │   ├── notification_manager.py  (2,478 lines)  Multi-channel notification system
 │   ├── notify_hooks.py            (438 lines)  The one send hook (#165): event `maintenance_supporter_notification`, extra-data template, event-only delivery
 │   ├── notify_icons.py             (98 lines)  Notification icons (#185): defaults per maintenance type / kind / fleet, `notify_icon_for`, `is_valid_icon`
@@ -612,7 +612,7 @@ custom_components/maintenance_supporter/
 │   ├── notification_ids.py        (124 lines)  The wire formats of a notification — one builder (and parser) each
 │   ├── notify_targets.py           (71 lines)  Canonical notify-target discovery and the notify-service validation
 │   ├── parts_cost.py              (248 lines)  What the spare parts of a completion cost — and when that counts (#104)
-│   ├── pause.py                   (245 lines)  Object and single-task pause (seasonal mode, #193): markers, auto-resume, fresh-cycle re-anchoring
+│   ├── pause.py                   (265 lines)  Object and single-task pause (seasonal mode, #193): markers, auto-resume, fresh-cycle re-anchoring
 │   ├── phases.py                  (295 lines)  Task phases (#139): a cyclic sequence of different activities on ONE shared cadence
 │   ├── status.py                  (170 lines)  The task-status ladder — ONE implementation for the model and the dict twin
 │   ├── task_fields.py             (153 lines)  Single source of truth for task-field enums + numeric ranges
@@ -670,9 +670,9 @@ custom_components/maintenance_supporter/
 │       ├── wallboxes.py           (196 lines)  EV chargers — cable/plug inspection by delivered energy
 │       └── xiaomi.py               (66 lines)  Xiaomi ecosystem integrations (MIoT / Xiaomi Home) — multi-category
 │
-├── models/                      (1,530 lines)  7 files — Task, object and maintenance-type models, the typed data shapes, the coordinator's task result,
+├── models/                      (1,552 lines)  7 files — Task, object and maintenance-type models, the typed data shapes, the coordinator's task result,
 │   │                                           an entry's runtime data
-│   ├── maintenance_task.py        (861 lines)  Task: schedule, triggers, history, status, on_complete_action,
+│   ├── maintenance_task.py        (883 lines)  Task: schedule, triggers, history, status, on_complete_action,
 │   │                                           quick_complete_defaults, assignee_pool + rotation_strategy
 │   ├── maintenance_object.py      (118 lines)  Object: name, area, manufacturer, model, serial_number,
 │   │                                           installation_date, warranty_expiry (#67), documentation_url, notes

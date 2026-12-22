@@ -239,6 +239,34 @@ class MaintenanceTask:
         self.planned_day = self._schedule().carry_planned_day(intended, grid)
         self.last_planned_due = grid.isoformat()
 
+    def _cover_occurrence(self, day: date) -> None:
+        """Closing the cycle on *day* covers the coming occurrence of a
+        planned series or a calendar kind: that one becomes the anchor.
+
+        Not when the task had been brought forward (a failed test makes its
+        follow-up task due at once, D#321) and *day* is nearer to the
+        occurrence before: an alarm planned for 2032 and replaced in 2026
+        was due again in 2042. The series then keeps its coming date (bug
+        audit 2026-12-22, R7).
+        """
+        schedule = self._schedule()
+        if self.interval_anchor != "planned" and not schedule.is_calendar_kind:
+            return
+        grid = self._planned_grid_due()
+        if grid is None:
+            return
+        override = parse_iso_date(self.due_override)
+        if override is None or override >= grid or (grid - day).days * 2 <= schedule.span_days():
+            self._advance_planned_anchor(grid)
+            return
+        if schedule.is_calendar_kind:
+            return
+        # An interval counts from its anchor: without one it would count
+        # from the day it was done.
+        previous = parse_iso_date(self.last_planned_due) or parse_iso_date(self.last_performed) or parse_iso_date(self.created_at)
+        if previous is not None:
+            self._advance_planned_anchor(previous)
+
     def _schedule(self) -> Schedule:
         """The recurrence as a value object (see docs/design/schedule-model-v2.md).
 
@@ -485,10 +513,7 @@ class MaintenanceTask:
             # cadence permanently (see _planned_grid_due). Calendar kinds keep
             # it too: it is the occurrence this completion covers (early
             # completion — Schedule.next_due).
-            if self.interval_anchor == "planned" or self._schedule().is_calendar_kind:
-                grid = self._planned_grid_due()
-                if grid is not None:
-                    self._advance_planned_anchor(grid)
+            self._cover_occurrence(ts.date())
 
             self.last_performed = ts.date().isoformat()
             self._trigger_active = False
@@ -606,10 +631,7 @@ class MaintenanceTask:
         # next_due, which returns a postpone override (same cadence-shift bug
         # as complete(); see _planned_grid_due). Calendar kinds: the skipped
         # occurrence (see complete()).
-        if self.interval_anchor == "planned" or self._schedule().is_calendar_kind:
-            grid = self._planned_grid_due()
-            if grid is not None:
-                self._advance_planned_anchor(grid)
+        self._cover_occurrence(dt_util.now().date())
 
         # Move last_performed to today to restart the cycle
         self.last_performed = dt_util.now().date().isoformat()

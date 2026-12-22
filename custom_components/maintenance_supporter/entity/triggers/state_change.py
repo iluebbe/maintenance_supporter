@@ -267,13 +267,17 @@ class StateChangeTrigger(BaseTrigger):
         one_sided = self._to_states if self._from_states is None else self._from_states if self._to_states is None else None
         return one_sided is None or not between_selected(one_sided, old, new)
 
+    def _stays_in_alert(self, before: str | None, after: str) -> bool:
+        """Whether both states are among those the rule waits for: two of the
+        To-states or, with a From side alone ("from ok to anything"), two
+        that are not on it. A fault that changes its name is still a fault
+        (bug audit 2026-12-22, T8)."""
+        return self._in_alert_state(before) is True and self._in_alert_state(after) is True
+
     def _still_holds(self, pending: str, live: str) -> bool:
         """Whether the state a hold window waits on still holds: the entity
-        reads it, or moved on to another of the To-states (it stayed in the
-        states the rule waits for; with one To-state that is the same)."""
-        if norm_state(live) == norm_state(pending):
-            return True
-        return self._to_states is not None and between_selected(self._to_states, pending, live)
+        reads it, or moved on to another the rule waits for."""
+        return norm_state(live) == norm_state(pending) or self._stays_in_alert(pending, live)
 
     def _installed_while_down(self) -> bool:
         """Whether an update entity's installed version differs from the one
@@ -306,7 +310,7 @@ class StateChangeTrigger(BaseTrigger):
             self._persist_runtime_soon()
             return
         if norm_state(live_state) != norm_state(restored_state):
-            # It went on to another of the To-states while nothing watched.
+            # It went on to another state the rule waits for while nothing watched.
             restored_state = live_state
         elapsed = (dt_util.utcnow() - restored_dt).total_seconds()
         if elapsed >= self._for_minutes * 60:
@@ -499,12 +503,11 @@ class StateChangeTrigger(BaseTrigger):
             self._interrupted_pending = None
             if (
                 self._pending_state is not None
-                and self._to_states is not None
-                and between_selected(self._to_states, effective_old, new_val)
+                and self._stays_in_alert(effective_old, new_val)
                 and not self._transition_matches(effective_old, new_val)
             ):
-                # From one To-state to another: the entity stayed in the
-                # states the rule waits for, so the window runs on (and the
+                # From one state the rule waits for to another: the entity
+                # stayed among them, so the window runs on (and the
                 # count, once it is over, names the state it ended in).
                 if self._pending_state != new_val:
                     self._pending_state = new_val

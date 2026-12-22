@@ -182,7 +182,11 @@ def ordered_packages(entry: ConfigEntry, task_data: Mapping[str, Any]) -> float 
     the phone, the to-do list, a button or by voice booked the part's
     usual restock amount, 5 for an order of 2, and closed the order
     (audit 2026-11-14, S9-2). None without an open order."""
-    part_id = buy_task_part_id(task_data)
+    return packages_on_order(entry, buy_task_part_id(task_data))
+
+
+def packages_on_order(entry: ConfigEntry, part_id: str | None) -> float | None:
+    """What the part has on order, in packages; None without an open order."""
     store = store_of(entry)
     order = store.get_part_order(part_id) if store is not None and part_id else None
     quantity = order.get("quantity") if order else None
