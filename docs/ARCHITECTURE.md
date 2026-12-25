@@ -2,7 +2,7 @@
 
 A Home Assistant custom integration for tracking, scheduling, and predicting maintenance of household objects and devices. Combines time-based scheduling, sensor-driven triggers, adaptive ML algorithms, and environmental correlation for intelligent maintenance management.
 
-**Version:** 2.129.0 | 487 source files (230 Python + 257 TypeScript) | **98% test coverage** (8,633 backend tests + 2,879 frontend tests)
+**Version:** 2.129.1 | 487 source files (230 Python + 257 TypeScript) | **98% test coverage** (8,643 backend tests + 2,879 frontend tests)
 
 This document is the map: what exists and where. The reasons behind the rules a change has to keep are in the design notes:
 
@@ -1245,7 +1245,7 @@ The rules that are easiest to regress are tripwired:
 
 ## Test Coverage
 
-**8,633 tests** across **467 test files** with **98% code coverage** (plus a 2,879-test frontend suite in real Chromium across 322 spec files, the 34-scenario journey suite, and the live e2e scripts under `e2e/`).
+**8,643 tests** across **467 test files** with **98% code coverage** (plus a 2,879-test frontend suite in real Chromium across 322 spec files, the 34-scenario journey suite, and the live e2e scripts under `e2e/`).
 
 ### Coverage policy
 

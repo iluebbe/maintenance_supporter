@@ -4,6 +4,8 @@ All notable changes to Maintenance Supporter are documented in this file.
 
 ## [Unreleased]
 
+## [2.129.1] - 2026-12-25
+
 ### 🐛 Fixed
 
 - **The news that a task is done could vanish from a phone, or come twice** (#330, thanks agusluques).
@@ -15,6 +17,13 @@ All notable changes to Maintenance Supporter are documented in this file.
   - The copies for the task's people went to their computers with a Companion app too. They go to phones and
     tablets now, as the setting says, and to a computer only when the person has nothing else. To have it on a
     computer as well, add that computer to the household's notify group. Reminders still go to every device.
+
+### 🔒 Security
+
+- **pypdf 7.2.0 or newer.** In older versions a crafted PDF can use a lot of memory while its text is read
+  (GHSA-vxwm-8m4v-3m2w), and the integration reads the text of every PDF you upload to an object. Home Assistant
+  keeps an installed pypdf as long as the integration accepts it, so the minimum is raised: the update and a restart
+  bring the new one.
 
 ## [2.129.0] - 2026-12-22
 
