@@ -752,7 +752,7 @@
           "notification_title_prefix": "加在每條通知標題的前面，適用於所有標題樣式，例如當手機收到多個 Home Assistant 的提醒時填寫住所名稱。留空 = 不加前綴。",
           "notification_language": "通知標題、內文和按鈕的語言。Home Assistant 的語言 = 與以前相同。面板仍使用每個人自己的語言。",
           "notify_completed": "任務完成時通知家庭成員，並附上原因（面板、QR 碼/NFC 掃描、待辦事項列表、語音、感測器恢復等）。「僅自動」只通報無人現場操作的完成：感測器恢復、購物清單勾選、自動化的服務呼叫。",
-          "notify_completed_people": "對於有成員的任務（輪換、「共同負責」或負責人）：成員也會在自己的手機上收到完成通知。選擇「其他成員」時，不傳給完成任務的人。選擇「所有成員」時，完成任務的人一律會收到，即使那不是自己的任務。勿擾時段、任務靜音和每日上限與家庭訊息一樣有效，一次完成只計一次。 完成通知關閉時不起作用。",
+          "notify_completed_people": "對於有成員的任務（輪換、「共同負責」或負責人）：成員也會在自己的手機上收到完成通知。選擇「其他成員」時，不傳給完成任務的人。選擇「所有成員」時，完成任務的人一律會收到，即使那不是自己的任務。勿擾時段、任務靜音和每日上限與家庭訊息一樣有效，一次完成只計一次。 完成通知關閉時不起作用。訊息會傳送到手機和平板電腦，不會傳送到電腦；只有電腦的人會在電腦上收到。",
           "notify_event_only": "每條通知都會觸發事件 maintenance_supporter_notification。開啟後由你的自動化負責全部投遞——重複間隔、靜默時段和每日上限仍決定事件何時觸發。",
           "notify_extra_data": "含 Jinja 的 JSON 或 YAML，合併到每次 notify 呼叫的 data 中（你的鍵優先）。變數：kind, status, priority, labels, notes, area_name, object_name, task_name, object_ref, task_ref, days_until_due, next_due, last_performed, responsible_user_id, sensor_entity_id, url, target, title, message。",
           "reminder_lead_days": "逗號分隔的提前時間，例如 14, 3, 0 — 在每個符合的日期傳送一次額外提醒。留空 = 關閉。",

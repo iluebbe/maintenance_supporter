@@ -685,7 +685,7 @@ class LifecycleMixin(FollowUpMixin):
         # what it told them stays (review 2026-12-06, H4).
         if is_latest:
             handed_on = task.rotation_strategy != BY_WEEKDAY and task.responsible_user_id != pre_rotation_responsible
-            self._clear_notification_state(task_id, reminded=merged[task_id], since=None if handed_on else sent_before)
+            self._clear_notification_state(task_id, reminded=merged[task_id], since=None if handed_on else sent_before, hold=True)
 
         _LOGGER.debug("Maintenance completed: %s on %s", task.name, self.maintenance_object.name)
 
@@ -984,7 +984,7 @@ class LifecycleMixin(FollowUpMixin):
         return nm.sent_marks(self.entry.entry_id, task_id) if isinstance(nm, NotificationManager) else None
 
     def _clear_notification_state(
-        self, task_id: str, *, reminded: Mapping[str, Any] | None = None, since: SentMarks | None = None
+        self, task_id: str, *, reminded: Mapping[str, Any] | None = None, since: SentMarks | None = None, hold: bool = False
     ) -> None:
         """Forget the per-status notification bookkeeping for a task.
 
@@ -996,6 +996,7 @@ class LifecycleMixin(FollowUpMixin):
         audit 2026-10-16, N1; the buttons now also carry the cycle).
         ``since``: :meth:`_sent_marks` from before the new cycle was stored;
         a reminder of the new cycle sent meanwhile stays (N8-1).
+        ``hold``: :meth:`_async_notify_completed` takes it off the phones.
 
         The notification manager lives on the shared runtime; it may be absent
         in tests or during teardown - then there is nothing to clear.
@@ -1006,7 +1007,7 @@ class LifecycleMixin(FollowUpMixin):
         if reminded is None:
             nm.clear_task_state(self.entry.entry_id, task_id)
         else:
-            nm.clear_and_dismiss(self.entry.entry_id, task_id, reminded, since=since)
+            nm.clear_and_dismiss(self.entry.entry_id, task_id, reminded, since=since, hold=hold)
 
     async def skip_maintenance(
         self,
@@ -1109,6 +1110,7 @@ class LifecycleMixin(FollowUpMixin):
         nm = self.hass.data.get(DOMAIN, {}).get(NOTIFICATION_MANAGER_KEY)
         if not isinstance(nm, NotificationManager):
             return
+        reached: list[str] = []
         try:
             await nm.async_task_completed(
                 entry_id=self.entry.entry_id,
@@ -1119,9 +1121,12 @@ class LifecycleMixin(FollowUpMixin):
                 completed_by=completed_by,
                 completed_at=completed_at,
                 task_data=(self.entry.data.get(CONF_TASKS) or {}).get(task_id),
+                reached=reached,
             )
         except Exception:  # a notification must never fail the completion
             _LOGGER.debug("Completion notification failed for %s", task_id, exc_info=True)
+        # The reminder leaves the phones the news did not go to (#330).
+        nm.release_dismissal(self.entry.entry_id, task_id, keep=reached)
 
     def double_tap_age(self, task_id: str) -> float | None:
         """Seconds since the task's last manual completion while that is

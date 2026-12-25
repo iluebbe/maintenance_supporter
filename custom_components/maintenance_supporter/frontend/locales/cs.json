@@ -1425,7 +1425,7 @@
   "settings_notify_completed": "Oznámení o dokončení",
   "settings_notify_completed_hint": "Zpráva pro domácnost, když je úkol dokončen, s důvodem a tím, kdo to udělal. „Jen automatická“ hlásí pouze dokončení, která nikdo neudělal na místě: zotavení senzoru, odškrtnutí v nákupním seznamu, volání služby automatizací. Na službu domácnosti; tiché hodiny a denní limit platí.",
   "settings_notify_completed_people": "Zpráva o dokončení pro osoby úkolu",
-  "settings_notify_completed_people_hint": "Pro úkol s osobami (rotace, „Sdíleno s“ nebo zodpovědná osoba): zprávu o dokončení dostanou také na své vlastní telefony. U volby „ostatní osoby“ se vynechá ten, kdo úkol dokončil. U volby „všechny osoby“ ji vždy dostane i ten, kdo úkol dokončil, i když to není jeho úkol. Tiché hodiny, ztlumení úkolu a denní limit platí jako u zprávy pro domácnost a jedno dokončení se počítá jednou.",
+  "settings_notify_completed_people_hint": "Pro úkol s osobami (rotace, „Sdíleno s“ nebo zodpovědná osoba): zprávu o dokončení dostanou také na své vlastní telefony. U volby „ostatní osoby“ se vynechá ten, kdo úkol dokončil. U volby „všechny osoby“ ji vždy dostane i ten, kdo úkol dokončil, i když to není jeho úkol. Tiché hodiny, ztlumení úkolu a denní limit platí jako u zprávy pro domácnost a jedno dokončení se počítá jednou. Chodí na telefony a tablety, ne na počítače, ledaže má osoba jen počítač.",
   "settings_title_style": "Styl titulku oznámení",
   "settings_title_style_hint": "Co se zobrazuje jako TITULEK oznámení. Výchozí zachovává text podle stavu (např. „Údržba po termínu!“). Název objektu / úkolu pomáhá, když telefon stohuje oznámení.",
   "settings_title_prefix": "Předpona titulku",

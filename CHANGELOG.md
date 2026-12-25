@@ -4,6 +4,18 @@ All notable changes to Maintenance Supporter are documented in this file.
 
 ## [Unreleased]
 
+### 🐛 Fixed
+
+- **The news that a task is done could vanish from a phone, or come twice** (#330, thanks agusluques).
+  - The completion takes the old reminder off the phones, and the news went out beside it under the same tag. When
+    the removal arrived last, it took the news with it. A phone that gets the news is now left out of the removal:
+    the news replaces the reminder there.
+  - With a notify *entity* as the household service (`notify.phone`), or a group of them, the same phone also got
+    the copy for its person through its `notify.mobile_app_…` service. The two count as one phone now.
+  - The copies for the task's people went to their computers with a Companion app too. They go to phones and
+    tablets now, as the setting says, and to a computer only when the person has nothing else. To have it on a
+    computer as well, add that computer to the household's notify group. Reminders still go to every device.
+
 ## [2.129.0] - 2026-12-22
 
 ### ✨ New

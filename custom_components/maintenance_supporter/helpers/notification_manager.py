@@ -8,9 +8,11 @@ from collections.abc import Iterable, Mapping
 from datetime import date, datetime, time, timedelta
 from typing import Any
 
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
@@ -30,6 +32,7 @@ from ..const import (
     CONF_NOTIFY_COMPLETED_PEOPLE,
     CONF_NOTIFY_DUE_SOON_INTERVAL,
     CONF_NOTIFY_EVENT_ONLY,
+    CONF_NOTIFY_EXTRA_DATA,
     CONF_NOTIFY_OVERDUE_INTERVAL,
     CONF_NOTIFY_SERVICE,
     CONF_NOTIFY_TRIGGERED_INTERVAL,
@@ -310,40 +313,77 @@ async def get_user_notify_services(hass: HomeAssistant, user_id: str) -> list[st
     3. Find corresponding notify.mobile_app_* services
     4. Return list of service names
     """
-    device_reg = dr.async_get(hass)
     services: list[str] = []
-    seen: set[str] = set()
-
-    # Find mobile_app config entries for this user
     for entry in hass.config_entries.async_entries("mobile_app"):
         if entry.data.get("user_id") != user_id:
             continue
-
-        # mobile_app registers its notify service as ``notify.mobile_app_<slug>``
-        # where <slug> = slugify(device name): the legacy notify platform
-        # slugifies each target, and mobile_app's target is
-        # ``entry.data[ATTR_DEVICE_NAME]`` ("device_name"). The previous code
-        # used the device IDENTIFIER (a webhook UUID) instead, so the lookup
-        # never matched and user notifications silently fell back to the global
-        # service (#75). Use the entry's device_name (authoritative), plus the
-        # device-registry names as a safety net (older entries without
-        # device_name, or a device the user renamed).
-        candidate_names: set[str] = {entry.data.get("device_name") or ""}
-        for device in dr.async_entries_for_config_entry(device_reg, entry.entry_id):
-            candidate_names.add(device.name_by_user or "")
-            candidate_names.add(device.name or "")
-
-        for name in candidate_names:
-            if not name:
-                continue
-            service = f"mobile_app_{slugify(name)}"
-            if service in seen or not hass.services.has_service("notify", service):
-                continue
-            seen.add(service)
-            services.append(f"notify.{service}")
-            _LOGGER.debug("Found notify service notify.%s for user %s", service, user_id)
-
+        for service in _registration_services(hass, entry):
+            if service not in services:
+                services.append(service)
+                _LOGGER.debug("Found notify service %s for user %s", service, user_id)
     return services
+
+
+def _registration_services(hass: HomeAssistant, entry: ConfigEntry) -> list[str]:
+    """The notify services of one ``mobile_app`` registration (one device).
+
+    mobile_app registers its notify service as ``notify.mobile_app_<slug>``
+    where <slug> = slugify(device name): the legacy notify platform
+    slugifies each target, and mobile_app's target is
+    ``entry.data[ATTR_DEVICE_NAME]`` ("device_name"). The previous code
+    used the device IDENTIFIER (a webhook UUID) instead, so the lookup
+    never matched and user notifications silently fell back to the global
+    service (#75). Use the entry's device_name (authoritative), plus the
+    device-registry names as a safety net (older entries without
+    device_name, or a device the user renamed).
+    """
+    names = [entry.data.get("device_name")]
+    for device in dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id):
+        names += [device.name_by_user, device.name]
+    services = dict.fromkeys(f"mobile_app_{slugify(name)}" for name in names if name)
+    return [f"notify.{service}" for service in services if hass.services.has_service("notify", service)]
+
+
+#: ``os_name`` of the Companion apps for computers, lower case, by its start.
+_COMPUTER_OS = ("mac", "windows", "linux")
+
+
+def _computer_services(hass: HomeAssistant) -> set[str]:
+    """The notify services of the computers a Companion app runs on. A
+    registration that does not name a system we know counts as a phone, and
+    so does a service a phone shares its name with: rather one message too
+    many than one that never comes (#330)."""
+    computers: set[str] = set()
+    phones: set[str] = set()
+    for entry in hass.config_entries.async_entries("mobile_app"):
+        is_computer = str(entry.data.get("os_name") or "").lower().startswith(_COMPUTER_OS)
+        (computers if is_computer else phones).update(_registration_services(hass, entry))
+    return computers - phones
+
+
+def _reached_services(hass: HomeAssistant, target: str, depth: int = 0) -> set[str]:
+    """Every notify service whose device a message to ``target`` reaches:
+    the leaves of a service or notify group, and for a notify *entity* (the
+    newer model; its group entities too) the ``mobile_app`` service of the
+    same registration. The two were taken for two devices, so one phone got
+    the same news twice (#330)."""
+    reached: set[str] = set()
+    for leaf in _notify_leaves(hass, target):
+        reached.add(leaf)
+        domain, _, name = leaf.partition(".")
+        if hass.services.has_service(domain, name):
+            continue
+        state = hass.states.get(leaf)
+        members = state.attributes.get("entity_id") if state is not None else None
+        if isinstance(members, (list, tuple)) and depth < 3:
+            for member in members:
+                reached |= _reached_services(hass, str(member), depth + 1)
+        registered = er.async_get(hass).async_get(leaf)
+        if registered is not None and registered.platform == "mobile_app" and registered.config_entry_id:
+            entry = hass.config_entries.async_get_entry(registered.config_entry_id)
+            if entry is not None:
+                reached.update(_registration_services(hass, entry))
+    return reached
 
 
 def _notify_leaves(hass: HomeAssistant, service: str, depth: int = 0) -> list[str]:
@@ -491,6 +531,9 @@ class NotificationManager:
         # once the task needs no doing after a reload or a restart (DRY audit
         # 2026-10-30, BR6-A1).
         self._on_phones: dict[str, str] = {}
+        # Dismissals waiting for the completion news (release_dismissal):
+        # task key → the reminder's people, and the services that keep it.
+        self._held_dismissals: dict[str, tuple[list[str], list[str]]] = {}
         # The pushes that are about several tasks (an object's bundle, the
         # quiet-hours summary): tag → the tasks it lists and the services
         # it went to. It leaves once none of them needs doing any more;
@@ -1466,6 +1509,7 @@ class NotificationManager:
         completed_by: str | None = None,
         completed_at: str | None = None,
         task_data: Mapping[str, Any] | None = None,
+        reached: list[str] | None = None,
     ) -> bool:
         """#173 follow-up: "activity" notification for a completion — household
         news, nothing to do. Off by default; ``automatic`` announces only
@@ -1481,6 +1525,9 @@ class NotificationManager:
         one event and counts once against the daily cap, however many
         phones it reaches. Without a household service the people still
         get it, as a reminder reaches a person's phones without one.
+
+        ``reached`` collects the services it went to, for
+        :meth:`release_dismissal`.
         """
         mode = str(self._opt(CONF_NOTIFY_COMPLETED))
         if mode == "off" or not self.enabled:
@@ -1537,14 +1584,21 @@ class NotificationManager:
         # and the deep link the context already carries.
         service_data = _service_payload(title, message, tag=task_tag(task_id), url=str(context["url"]))
         sent = await async_emit_and_dispatch(self.hass, self.notify_service, service_data, context)
+        went_to = [self.notify_service] if sent else []
         # D#298: the task's people, on their own phones. Copies of the same
         # news: no second event, and a phone that fails does not keep it
         # from the others.
         for service in people:
             try:
-                sent = await async_emit_and_dispatch(self.hass, service, service_data, context, emit=False) or sent
+                if await async_emit_and_dispatch(self.hass, service, service_data, context, emit=False):
+                    went_to.append(service)
             except (HomeAssistantError, ValueError, TypeError):
                 _LOGGER.exception("Failed to send the completion news to %s", service)
+        sent = sent or bool(went_to)
+        # With "only fire the event" nothing of ours is on a phone, and with
+        # a tag from the extra data the news does not replace the reminder.
+        if reached is not None and not self.event_only and "tag" not in str(self._opt(CONF_NOTIFY_EXTRA_DATA) or ""):
+            reached.extend(went_to)
         if sent:
             # Once, however many services it reached.
             self._daily_count += 1
@@ -1571,7 +1625,10 @@ class NotificationManager:
         ``everyone`` always tells that person, also on a task that is not
         theirs: it is the confirmation. A deactivated account gets nothing. Each
         service once, and none the household message reaches anyway: the
-        household service itself, or a phone in its notify group.
+        household service itself, or a phone in its notify group, by
+        whichever of its two notify targets (:func:`_reached_services`).
+        Their own phones, so not their computers; somebody with nothing
+        but a computer gets it there (#330).
         """
         mode = self._opt(CONF_NOTIFY_COMPLETED_PEOPLE)
         if mode not in (NOTIFY_COMPLETED_PEOPLE_OTHERS, NOTIFY_COMPLETED_PEOPLE_EVERYONE):
@@ -1582,9 +1639,14 @@ class NotificationManager:
         elif completed_by and completed_by not in people:
             people = [*people, completed_by]
         away = away_user_ids(self.hass)
-        services = await self._user_services([user_id for user_id in people if user_id not in away])
-        household = set(_notify_leaves(self.hass, self.notify_service))
-        return [service for service in services if service not in household]
+        computers = _computer_services(self.hass)
+        services: list[str] = []
+        for user_id in people:
+            if user_id not in away:
+                own = await self._user_services([user_id])
+                services.extend([s for s in own if s not in computers] or own)
+        household = _reached_services(self.hass, self.notify_service)
+        return [service for service in dict.fromkeys(services) if service not in household]
 
     def _build_message(
         self,
@@ -2319,6 +2381,7 @@ class NotificationManager:
         *,
         since: SentMarks | None = None,
         reason: str = "done",
+        hold: bool = False,
     ) -> None:
         """:meth:`clear_task_state`, and a reminder of this cycle off the
         phones of the people it went to. ``reminded`` is the task as it was
@@ -2335,7 +2398,10 @@ class NotificationManager:
         hours only held, or that went out in a bundle, replaced nothing:
         the old push leaves, the new marks stay (audit 2026-11-14, N9-1).
         ``reason`` for the trace: done, or reassigned (the people it is
-        for changed, N8-2)."""
+        for changed, N8-2). ``hold``: the reminder leaves the phones with
+        :meth:`release_dismissal`, once it is known where the completion
+        news went."""
+        people = list(task_user_ids(reminded))
         now = self.sent_marks(entry_id, task_id)
         if since is not None and since[0] != now[0]:
             tkey = task_key_of(entry_id, task_id)
@@ -2348,10 +2414,7 @@ class NotificationManager:
                 # stayed with the one who did the work (review 2026-12-06,
                 # H4, follow-up B2). It leaves the other phones.
                 if stood and since[3] != now[3] and tkey in self._pushed_to and rotates_by_weekday(reminded):
-                    self.hass.async_create_task(
-                        self.async_dismiss_task_notification(task_id, user_ids=task_user_ids(reminded), keep=self._pushed_to[tkey]),
-                        f"{DOMAIN} dismiss the previous person's reminder {task_id}",
-                    )
+                    self._dismiss_reminder(entry_id, task_id, people, keep=self._pushed_to[tkey], hold=hold)
                 return
             self._on_phones.pop(tkey, None)
             # Only held: the pushes that list the old cycle lose it. A
@@ -2360,19 +2423,35 @@ class NotificationManager:
                 self._leave_group_pushes(tkey)
             self._dirty()
             record_trace(self.hass, entry_id, task_id, KIND_REMINDER_CLEARED, reason=reason)
-            self.hass.async_create_task(
-                self.async_dismiss_task_notification(task_id, user_ids=task_user_ids(reminded)),
-                f"{DOMAIN} dismiss reminder {task_id}",
-            )
+            self._dismiss_reminder(entry_id, task_id, people, hold=hold)
             return
         dismiss = self.was_reminded(entry_id, task_id)
         self.clear_task_state(entry_id, task_id)
         if dismiss:
             record_trace(self.hass, entry_id, task_id, KIND_REMINDER_CLEARED, reason=reason)
-            self.hass.async_create_task(
-                self.async_dismiss_task_notification(task_id, user_ids=task_user_ids(reminded)),
-                f"{DOMAIN} dismiss reminder {task_id}",
-            )
+            self._dismiss_reminder(entry_id, task_id, people, hold=hold)
+
+    def _dismiss_reminder(self, entry_id: str, task_id: str, people: list[str], *, keep: Iterable[str] = (), hold: bool = False) -> None:
+        """Take a task's reminder off the phones now, or (``hold``) when
+        :meth:`release_dismissal` says so."""
+        self._held_dismissals[task_key_of(entry_id, task_id)] = (people, list(keep))
+        if not hold:
+            self.release_dismissal(entry_id, task_id)
+
+    def release_dismissal(self, entry_id: str, task_id: str, *, keep: Iterable[str] = ()) -> None:
+        """Send the held dismissal of a completed task's reminder, except to
+        ``keep``: the services its completion news went to. The news has
+        the reminder's tag and replaces it there. Both went out side by
+        side, and a dismissal that arrived last took the news off the phone
+        (#330)."""
+        held = self._held_dismissals.pop(task_key_of(entry_id, task_id), None)
+        if held is None:
+            return
+        people, kept = held
+        self.hass.async_create_task(
+            self.async_dismiss_task_notification(task_id, user_ids=people, keep=[*kept, *keep]),
+            f"{DOMAIN} dismiss reminder {task_id}",
+        )
 
     def release_waiting(self, entry_id: str, task_id: str) -> None:
         """A task that cannot notify now (postponed out of its status, muted,

@@ -211,7 +211,7 @@ custom_components/maintenance_supporter/
 ├── const.py                     (1,174 lines)  Constants, enums, defaults, PLATFORMS
 ├── coordinator.py                  (63 lines)  DataUpdateCoordinator per object: the class, put together from the four parts below
 ├── coordinator_base.py            (375 lines)  What every part of the object coordinator shares: its state and the task accessors
-├── coordinator_lifecycle.py     (1,176 lines)  What a person or an automation does to a task: complete, skip, reset, postpone, undo
+├── coordinator_lifecycle.py     (1,181 lines)  What a person or an automation does to a task: complete, skip, reset, postpone, undo
 ├── coordinator_refresh.py       (1,094 lines)  The object coordinator's refresh and status engine
 ├── coordinator_triggers.py        (254 lines)  The object coordinator's bridge to the trigger entities
 ├── storage.py                     (899 lines)  Per-entry Store (dynamic state, migration, part stock)
@@ -535,8 +535,8 @@ custom_components/maintenance_supporter/
 │   ├── settings/                (2,670 lines)  20 files — The settings view's sections, one module each
 │   └── task-dialog/             (4,489 lines)  19 files — The task dialog's sections, its form state and its save payload
 │
-├── helpers/                    (43,996 lines)  130 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
-│   ├── notification_manager.py  (2,478 lines)  Multi-channel notification system
+├── helpers/                    (44,075 lines)  130 files — Rules and services in plain Python behind the coordinator, the WebSocket API and the flows
+│   ├── notification_manager.py  (2,557 lines)  Multi-channel notification system
 │   ├── notify_hooks.py            (438 lines)  The one send hook (#165): event `maintenance_supporter_notification`, extra-data template, event-only delivery
 │   ├── notify_icons.py             (98 lines)  Notification icons (#185): defaults per maintenance type / kind / fleet, `notify_icon_for`, `is_valid_icon`
 │   ├── qrcodegen.py               (702 lines)  Vendored QR library (Nayuki, MIT) — excluded from coverage

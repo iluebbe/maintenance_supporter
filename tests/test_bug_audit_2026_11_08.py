@@ -494,7 +494,7 @@ async def test_n8_2_a_reassigned_task_takes_its_reminder_off_the_old_phones(hass
     assert nm.was_reminded(obj.entry_id, TASK_ID_1)
     dismissed: list[list[str]] = []
 
-    async def _dismiss(task_id: str, user_ids: Any = ()) -> None:
+    async def _dismiss(task_id: str, user_ids: Any = (), *, keep: Any = ()) -> None:
         dismissed.append(list(user_ids))
 
     with patch.object(nm, "async_dismiss_task_notification", _dismiss):

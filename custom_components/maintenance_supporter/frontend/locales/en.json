@@ -1425,7 +1425,7 @@
   "settings_notify_completed": "Completion notifications",
   "settings_notify_completed_hint": "Household news when a task is completed, with the reason and who did it. \"Automatic only\" announces just the completions nobody made on the spot: sensor recovery, shopping-list check-off, an automation's service call. Sent to the household service; quiet hours and the daily cap apply.",
   "settings_notify_completed_people": "Completion news for the task's people",
-  "settings_notify_completed_people_hint": "For a task with people (a rotation, \"Shared with\" or a responsible person): they also get the completion news on their own phones. With \"other people\", whoever completed the task is left out. With \"everyone\", whoever completed it always hears of it, also on a task that is not theirs. Quiet hours, the task's mute and the daily limit apply as for the household message, and a completion counts once.",
+  "settings_notify_completed_people_hint": "For a task with people (a rotation, \"Shared with\" or a responsible person): they also get the completion news on their own phones. With \"other people\", whoever completed the task is left out. With \"everyone\", whoever completed it always hears of it, also on a task that is not theirs. Quiet hours, the task's mute and the daily limit apply as for the household message, and a completion counts once. It goes to phones and tablets, not to computers, unless a person has only a computer.",
   "settings_title_style": "Notification title style",
   "settings_title_style_hint": "What appears as the notification's TITLE. Default keeps the per-status text (e.g. 'Maintenance overdue!'). Object name / Task name help when phone notifications stack.",
   "settings_title_prefix": "Title prefix",
